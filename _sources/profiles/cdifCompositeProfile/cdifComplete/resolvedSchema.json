@@ -1201,213 +1201,238 @@
                           ]
                         },
                         {
-                          "anyOf": [
-                            {
-                              "title": "Data Cube Type",
-                              "description": "Multi-dimensional data cube structure using DDI-CDI. Typed as ada:dataCube and cdi:StructuredDataSet per CDIF 2026 alignment.",
-                              "type": "object",
-                              "properties": {
-                                "@type": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "string"
-                                  },
+                          "if": {
+                            "required": [
+                              "@type"
+                            ],
+                            "properties": {
+                              "@type": {
+                                "type": "array",
+                                "contains": {
+                                  "const": "cdi:StructuredDataSet"
+                                }
+                              }
+                            }
+                          },
+                          "then": {
+                            "title": "Data Cube Type",
+                            "description": "Multi-dimensional data cube structure using DDI-CDI. Typed as ada:dataCube and cdi:StructuredDataSet per CDIF 2026 alignment.",
+                            "type": "object",
+                            "properties": {
+                              "@type": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "allOf": [
+                                  {
+                                    "contains": {
+                                      "const": "cdi:StructuredDataSet"
+                                    }
+                                  }
+                                ]
+                              },
+                              "cdif:hasPhysicalMapping": {
+                                "type": "array",
+                                "description": "Links variables to their physical representation in this dataset.",
+                                "items": {
                                   "allOf": [
                                     {
-                                      "contains": {
-                                        "const": "cdi:StructuredDataSet"
+                                      "$ref": "#/$defs/CdifPhysicalMapping"
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "cdi:locator": {
+                                          "type": "string",
+                                          "description": "String that can be used by software to locate values of the variable in this physical dataset (DDI-CDI LocatorMapping.locator)."
+                                        }
                                       }
                                     }
                                   ]
+                                }
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "if": {
+                            "required": [
+                              "@type"
+                            ],
+                            "properties": {
+                              "@type": {
+                                "type": "array",
+                                "contains": {
+                                  "const": "cdi:TabularTextDataSet"
+                                }
+                              }
+                            }
+                          },
+                          "then": {
+                            "type": "object",
+                            "title": "Tabular Data Type",
+                            "description": "Tabular data type aligned with CDIF 2026 schema using DDI-CDI and CSVW properties. Typed as cdi:TabularTextDataSet.",
+                            "properties": {
+                              "@type": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
                                 },
-                                "cdif:hasPhysicalMapping": {
-                                  "type": "array",
-                                  "description": "Links variables to their physical representation in this dataset.",
-                                  "items": {
-                                    "allOf": [
-                                      {
-                                        "$ref": "#/$defs/CdifPhysicalMapping"
-                                      },
-                                      {
-                                        "type": "object",
-                                        "properties": {
-                                          "cdi:locator": {
-                                            "type": "string",
-                                            "description": "String that can be used by software to locate values of the variable in this physical dataset (DDI-CDI LocatorMapping.locator)."
-                                          }
-                                        }
-                                      }
-                                    ]
+                                "minItems": 2,
+                                "allOf": [
+                                  {
+                                    "contains": {
+                                      "const": "cdi:TabularTextDataSet"
+                                    }
                                   }
+                                ]
+                              },
+                              "cdi:arrayBase": {
+                                "type": "integer"
+                              },
+                              "cdi:commentPrefix": {
+                                "type": "string",
+                                "description": "Character(s) that mark a line as a comment."
+                              },
+                              "cdi:delimiter": {
+                                "type": "string",
+                                "description": "Field delimiter (e.g., \",\" or tab)."
+                              },
+                              "cdi:hasHeader": {
+                                "type": "boolean",
+                                "default": true
+                              },
+                              "cdi:headerRowCount": {
+                                "type": "integer",
+                                "default": 1
+                              },
+                              "cdi:isDelimited": {
+                                "type": "boolean",
+                                "description": "Schema constraint is that one of {'isDelimited','isFixedWidth'} must be present with a True value; the other one may be present or omitted, but if present must have a false value."
+                              },
+                              "cdi:isFixedWidth": {
+                                "type": "boolean"
+                              },
+                              "cdi:lineTerminator": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Allowed line terminators, in order (default [CRLF, LF])."
+                              },
+                              "cdi:quoteCharacter": {
+                                "type": "string",
+                                "default": "\""
+                              },
+                              "cdi:skipBlankRows": {
+                                "type": "boolean",
+                                "default": false
+                              },
+                              "cdi:skipDataColumns": {
+                                "type": "integer",
+                                "default": 0
+                              },
+                              "cdi:skipInitialSpace": {
+                                "type": "boolean",
+                                "default": true
+                              },
+                              "cdi:skipRows": {
+                                "type": "integer",
+                                "default": 0
+                              },
+                              "cdi:escapeCharacter": {
+                                "type": "string",
+                                "description": "The character used to escape special characters in the data. From DDI-CDI PhysicalSegmentLayout.escapeCharacter."
+                              },
+                              "cdi:headerIsCaseSensitive": {
+                                "type": "boolean",
+                                "default": false,
+                                "description": "Whether column header names are case-sensitive. From DDI-CDI PhysicalSegmentLayout.headerIsCaseSensitive."
+                              },
+                              "cdi:treatConsecutiveDelimitersAsOne": {
+                                "type": "boolean",
+                                "default": false,
+                                "description": "Whether consecutive delimiters should be treated as a single delimiter. From DDI-CDI PhysicalSegmentLayout.treatConsecutiveDelimitersAsOne."
+                              },
+                              "cdi:tableDirection": {
+                                "type": "string",
+                                "default": "Auto",
+                                "enum": [
+                                  "Auto",
+                                  "Ltr",
+                                  "Rtl"
+                                ],
+                                "description": "Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection, TableDirectionValues enumeration)."
+                              },
+                              "cdi:textDirection": {
+                                "type": "string",
+                                "enum": [
+                                  "Auto",
+                                  "Inherit",
+                                  "Ltr",
+                                  "Rtl"
+                                ],
+                                "description": "Reading order of text within cells (DDI-CDI TabularTextDataSet.textDirection, TextDirectionValues enumeration)."
+                              },
+                              "cdi:trim": {
+                                "type": "string",
+                                "enum": [
+                                  "Both",
+                                  "End",
+                                  "Neither",
+                                  "Start"
+                                ],
+                                "description": "Which spaces to remove from a data value (DDI-CDI TabularTextDataSet.trim, TrimValues enumeration)."
+                              },
+                              "cdif:hasPhysicalMapping": {
+                                "type": "array",
+                                "description": "Links variables to their physical representation in this dataset.",
+                                "items": {
+                                  "$ref": "#/$defs/CdifPhysicalMapping"
+                                }
+                              },
+                              "schema:additionalProperty": {
+                                "description": "Soft-typed extension properties. The row and column counts live here rather than as bare properties, so that each carries a schema:propertyID identifying the concept it quantifies - DDI Discovery caseQuantity for the row count and variableQuantity for the column count. As bare unprefixed `countRows`/`countColumns` they were the only two properties on this class with no namespace and no definition, so nothing said what they meant or tied them to a vocabulary.",
+                                "type": "array",
+                                "items": {
+                                  "$ref": "#/$defs/AdditionalProperty"
                                 }
                               }
                             },
-                            {
-                              "type": "object",
-                              "title": "Tabular Data Type",
-                              "description": "Tabular data type aligned with CDIF 2026 schema using DDI-CDI and CSVW properties. Typed as cdi:TabularTextDataSet.",
-                              "properties": {
-                                "@type": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "string"
+                            "oneOf": [
+                              {
+                                "properties": {
+                                  "cdi:isDelimited": {
+                                    "const": true
                                   },
-                                  "minItems": 2,
-                                  "allOf": [
-                                    {
-                                      "contains": {
-                                        "const": "cdi:TabularTextDataSet"
-                                      }
-                                    }
-                                  ]
-                                },
-                                "cdi:arrayBase": {
-                                  "type": "integer"
-                                },
-                                "cdi:commentPrefix": {
-                                  "type": "string",
-                                  "description": "Character(s) that mark a line as a comment."
-                                },
-                                "cdi:delimiter": {
-                                  "type": "string",
-                                  "description": "Field delimiter (e.g., \",\" or tab)."
-                                },
-                                "cdi:hasHeader": {
-                                  "type": "boolean",
-                                  "default": true
-                                },
-                                "cdi:headerRowCount": {
-                                  "type": "integer",
-                                  "default": 1
-                                },
-                                "cdi:isDelimited": {
-                                  "type": "boolean",
-                                  "description": "Schema constraint is that one of {'isDelimited','isFixedWidth'} must be present with a True value; the other one may be present or omitted, but if present must have a false value."
-                                },
-                                "cdi:isFixedWidth": {
-                                  "type": "boolean"
-                                },
-                                "cdi:lineTerminator": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "string"
-                                  },
-                                  "description": "Allowed line terminators, in order (default [CRLF, LF])."
-                                },
-                                "cdi:quoteCharacter": {
-                                  "type": "string",
-                                  "default": "\""
-                                },
-                                "cdi:skipBlankRows": {
-                                  "type": "boolean",
-                                  "default": false
-                                },
-                                "cdi:skipDataColumns": {
-                                  "type": "integer",
-                                  "default": 0
-                                },
-                                "cdi:skipInitialSpace": {
-                                  "type": "boolean",
-                                  "default": true
-                                },
-                                "cdi:skipRows": {
-                                  "type": "integer",
-                                  "default": 0
-                                },
-                                "cdi:escapeCharacter": {
-                                  "type": "string",
-                                  "description": "The character used to escape special characters in the data. From DDI-CDI PhysicalSegmentLayout.escapeCharacter."
-                                },
-                                "cdi:headerIsCaseSensitive": {
-                                  "type": "boolean",
-                                  "default": false,
-                                  "description": "Whether column header names are case-sensitive. From DDI-CDI PhysicalSegmentLayout.headerIsCaseSensitive."
-                                },
-                                "cdi:treatConsecutiveDelimitersAsOne": {
-                                  "type": "boolean",
-                                  "default": false,
-                                  "description": "Whether consecutive delimiters should be treated as a single delimiter. From DDI-CDI PhysicalSegmentLayout.treatConsecutiveDelimitersAsOne."
-                                },
-                                "cdi:tableDirection": {
-                                  "type": "string",
-                                  "default": "Auto",
-                                  "enum": [
-                                    "Auto",
-                                    "Ltr",
-                                    "Rtl"
-                                  ],
-                                  "description": "Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection, TableDirectionValues enumeration)."
-                                },
-                                "cdi:textDirection": {
-                                  "type": "string",
-                                  "enum": [
-                                    "Auto",
-                                    "Inherit",
-                                    "Ltr",
-                                    "Rtl"
-                                  ],
-                                  "description": "Reading order of text within cells (DDI-CDI TabularTextDataSet.textDirection, TextDirectionValues enumeration)."
-                                },
-                                "cdi:trim": {
-                                  "type": "string",
-                                  "enum": [
-                                    "Both",
-                                    "End",
-                                    "Neither",
-                                    "Start"
-                                  ],
-                                  "description": "Which spaces to remove from a data value (DDI-CDI TabularTextDataSet.trim, TrimValues enumeration)."
-                                },
-                                "cdif:hasPhysicalMapping": {
-                                  "type": "array",
-                                  "description": "Links variables to their physical representation in this dataset.",
-                                  "items": {
-                                    "$ref": "#/$defs/CdifPhysicalMapping"
+                                  "cdi:isFixedWidth": {
+                                    "const": false
                                   }
                                 },
-                                "schema:additionalProperty": {
-                                  "description": "Soft-typed extension properties. The row and column counts live here rather than as bare properties, so that each carries a schema:propertyID identifying the concept it quantifies - DDI Discovery caseQuantity for the row count and variableQuantity for the column count. As bare unprefixed `countRows`/`countColumns` they were the only two properties on this class with no namespace and no definition, so nothing said what they meant or tied them to a vocabulary.",
-                                  "type": "array",
-                                  "items": {
-                                    "$ref": "#/$defs/AdditionalProperty"
-                                  }
-                                }
+                                "required": [
+                                  "cdi:isDelimited"
+                                ]
                               },
-                              "oneOf": [
-                                {
-                                  "properties": {
-                                    "cdi:isDelimited": {
-                                      "const": true
-                                    },
-                                    "cdi:isFixedWidth": {
-                                      "const": false
-                                    }
+                              {
+                                "properties": {
+                                  "cdi:isDelimited": {
+                                    "const": false
                                   },
-                                  "required": [
-                                    "cdi:isDelimited"
-                                  ]
+                                  "cdi:isFixedWidth": {
+                                    "const": true
+                                  }
                                 },
-                                {
-                                  "properties": {
-                                    "cdi:isDelimited": {
-                                      "const": false
-                                    },
-                                    "cdi:isFixedWidth": {
-                                      "const": true
-                                    }
-                                  },
-                                  "required": [
-                                    "cdi:isFixedWidth"
-                                  ]
-                                }
-                              ],
-                              "required": [
-                                "@type",
-                                "cdif:hasPhysicalMapping"
-                              ]
-                            },
-                            {}
-                          ]
+                                "required": [
+                                  "cdi:isFixedWidth"
+                                ]
+                              }
+                            ],
+                            "required": [
+                              "@type",
+                              "cdif:hasPhysicalMapping"
+                            ]
+                          }
                         }
                       ]
                     }
@@ -3525,104 +3550,10 @@
         }
       },
       "then": {
-        "description": "Standalone data-structure object (one of the four variants). The structure is the subject of the record, not something attached to downloadable data, so no schema:DataDownload appears: a distribution here would be describing a different resource than the one the record is about.",
+        "description": "Standalone data-structure object (one of the three layouts). The structure is the subject of the record, not something attached to downloadable data, so no schema:DataDownload appears: a distribution here would be describing a different resource than the one the record is about.",
         "allOf": [
           {
             "anyOf": [
-              {
-                "type": "object",
-                "description": "Data organization based on reusable data structure components.",
-                "properties": {
-                  "@type": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "contains": {
-                      "const": "cdi:DataStructure"
-                    },
-                    "minItems": 1
-                  },
-                  "@id": {
-                    "type": "string",
-                    "description": "Identifier for this DataStructure node"
-                  },
-                  "cdif:has_ForeignKey": {
-                    "description": "Variables whose values identify records in a different dataset.",
-                    "type": "array",
-                    "items": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/$defs/ForeignKey"
-                        },
-                        {
-                          "$ref": "#/$defs/ObjectReference"
-                        }
-                      ]
-                    },
-                    "minItems": 1
-                  },
-                  "cdi:has_DataStructureComponent": {
-                    "type": "array",
-                    "items": {
-                      "anyOf": [
-                        {
-                          "title": "DDI-CDI Data Structure Component",
-                          "description": "Role given to a represented variable in the context of a long or wide data structure to identify the units associated to data points, and in dimensional and key value data structures to provide identifying fields for the instance values.",
-                          "anyOf": [
-                            {
-                              "$ref": "#/$defs/IdentifierComponent"
-                            },
-                            {
-                              "$ref": "#/$defs/MeasureComponent"
-                            },
-                            {
-                              "$ref": "#/$defs/AttributeComponent"
-                            },
-                            {
-                              "$ref": "#/$defs/DimensionComponent"
-                            },
-                            {
-                              "$ref": "#/$defs/VariableValueComponent"
-                            },
-                            {
-                              "$ref": "#/$defs/VariableDescriptorComponent"
-                            }
-                          ]
-                        },
-                        {
-                          "$ref": "#/$defs/ObjectReference"
-                        }
-                      ]
-                    },
-                    "minItems": 1
-                  },
-                  "cdif:has_PrimaryKey": {
-                    "$ref": "#/$defs/CdifKey",
-                    "description": "Variables in the structure that uniquely identify a record."
-                  }
-                },
-                "required": [
-                  "@type"
-                ],
-                "anyOf": [
-                  {
-                    "required": [
-                      "cdi:has_DataStructureComponent"
-                    ]
-                  },
-                  {
-                    "required": [
-                      "cdif:has_ForeignKey"
-                    ]
-                  },
-                  {
-                    "required": [
-                      "cdif:has_PrimaryKey"
-                    ]
-                  }
-                ]
-              },
               {
                 "type": "object",
                 "description": "Structure of a dimensional data set (organized collection of multidimensional data). It is described by dimension, measure and attribute components.",
@@ -3634,6 +3565,11 @@
                     },
                     "contains": {
                       "const": "cdi:DimensionalDataStructure"
+                    },
+                    "not": {
+                      "contains": {
+                        "const": "cdi:DataStructure"
+                      }
                     },
                     "minItems": 1
                   },
@@ -3656,6 +3592,27 @@
                         },
                         {
                           "$ref": "#/$defs/DimensionComponent"
+                        },
+                        {
+                          "$ref": "#/$defs/ObjectReference"
+                        }
+                      ]
+                    },
+                    "contains": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "@type"
+                          ],
+                          "properties": {
+                            "@type": {
+                              "type": "array",
+                              "contains": {
+                                "const": "cdi:DimensionComponent"
+                              }
+                            }
+                          }
                         },
                         {
                           "$ref": "#/$defs/ObjectReference"
@@ -3700,6 +3657,11 @@
                     },
                     "contains": {
                       "const": "cdi:LongDataStructure"
+                    },
+                    "not": {
+                      "contains": {
+                        "const": "cdi:DataStructure"
+                      }
                     },
                     "minItems": 1
                   },
@@ -3775,6 +3737,11 @@
                     },
                     "contains": {
                       "const": "cdi:WideDataStructure"
+                    },
+                    "not": {
+                      "contains": {
+                        "const": "cdi:DataStructure"
+                      }
                     },
                     "minItems": 1
                   },
@@ -6096,102 +6063,8 @@
     "IsStructuredByProperty": {
       "anyOf": [
         {
-          "description": "Reusable data-structure description for this distribution. One of the four DataStructure variants (DataStructure, Dimensional, Long, Wide) as an inline definition, or an @id reference to one declared elsewhere in the document or published at a resolvable URI. (A profile may further require the inline form via SHACL.)",
+          "description": "Reusable data-structure description for this distribution. One of the three layouts (Dimensional, Long, Wide) as an inline definition, or an @id reference to one declared elsewhere in the document or published at a resolvable URI. (A profile may further require the inline form via SHACL.)",
           "anyOf": [
-            {
-              "type": "object",
-              "description": "Data organization based on reusable data structure components.",
-              "properties": {
-                "@type": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "contains": {
-                    "const": "cdi:DataStructure"
-                  },
-                  "minItems": 1
-                },
-                "@id": {
-                  "type": "string",
-                  "description": "Identifier for this DataStructure node"
-                },
-                "cdif:has_ForeignKey": {
-                  "description": "Variables whose values identify records in a different dataset.",
-                  "type": "array",
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/ForeignKey"
-                      },
-                      {
-                        "$ref": "#/$defs/ObjectReference"
-                      }
-                    ]
-                  },
-                  "minItems": 1
-                },
-                "cdi:has_DataStructureComponent": {
-                  "type": "array",
-                  "items": {
-                    "anyOf": [
-                      {
-                        "title": "DDI-CDI Data Structure Component",
-                        "description": "Role given to a represented variable in the context of a long or wide data structure to identify the units associated to data points, and in dimensional and key value data structures to provide identifying fields for the instance values.",
-                        "anyOf": [
-                          {
-                            "$ref": "#/$defs/IdentifierComponent"
-                          },
-                          {
-                            "$ref": "#/$defs/MeasureComponent"
-                          },
-                          {
-                            "$ref": "#/$defs/AttributeComponent"
-                          },
-                          {
-                            "$ref": "#/$defs/DimensionComponent"
-                          },
-                          {
-                            "$ref": "#/$defs/VariableValueComponent"
-                          },
-                          {
-                            "$ref": "#/$defs/VariableDescriptorComponent"
-                          }
-                        ]
-                      },
-                      {
-                        "$ref": "#/$defs/ObjectReference"
-                      }
-                    ]
-                  },
-                  "minItems": 1
-                },
-                "cdif:has_PrimaryKey": {
-                  "$ref": "#/$defs/CdifKey",
-                  "description": "Variables in the structure that uniquely identify a record."
-                }
-              },
-              "required": [
-                "@type"
-              ],
-              "anyOf": [
-                {
-                  "required": [
-                    "cdi:has_DataStructureComponent"
-                  ]
-                },
-                {
-                  "required": [
-                    "cdif:has_ForeignKey"
-                  ]
-                },
-                {
-                  "required": [
-                    "cdif:has_PrimaryKey"
-                  ]
-                }
-              ]
-            },
             {
               "type": "object",
               "description": "Structure of a dimensional data set (organized collection of multidimensional data). It is described by dimension, measure and attribute components.",
@@ -6203,6 +6076,11 @@
                   },
                   "contains": {
                     "const": "cdi:DimensionalDataStructure"
+                  },
+                  "not": {
+                    "contains": {
+                      "const": "cdi:DataStructure"
+                    }
                   },
                   "minItems": 1
                 },
@@ -6225,6 +6103,27 @@
                       },
                       {
                         "$ref": "#/$defs/DimensionComponent"
+                      },
+                      {
+                        "$ref": "#/$defs/ObjectReference"
+                      }
+                    ]
+                  },
+                  "contains": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "required": [
+                          "@type"
+                        ],
+                        "properties": {
+                          "@type": {
+                            "type": "array",
+                            "contains": {
+                              "const": "cdi:DimensionComponent"
+                            }
+                          }
+                        }
                       },
                       {
                         "$ref": "#/$defs/ObjectReference"
@@ -6269,6 +6168,11 @@
                   },
                   "contains": {
                     "const": "cdi:LongDataStructure"
+                  },
+                  "not": {
+                    "contains": {
+                      "const": "cdi:DataStructure"
+                    }
                   },
                   "minItems": 1
                 },
@@ -6345,6 +6249,11 @@
                   "contains": {
                     "const": "cdi:WideDataStructure"
                   },
+                  "not": {
+                    "contains": {
+                      "const": "cdi:DataStructure"
+                    }
+                  },
                   "minItems": 1
                 },
                 "@id": {
@@ -6405,102 +6314,8 @@
           "type": "array",
           "minItems": 1,
           "items": {
-            "description": "Reusable data-structure description for this distribution. One of the four DataStructure variants (DataStructure, Dimensional, Long, Wide) as an inline definition, or an @id reference to one declared elsewhere in the document or published at a resolvable URI. (A profile may further require the inline form via SHACL.)",
+            "description": "Reusable data-structure description for this distribution. One of the three layouts (Dimensional, Long, Wide) as an inline definition, or an @id reference to one declared elsewhere in the document or published at a resolvable URI. (A profile may further require the inline form via SHACL.)",
             "anyOf": [
-              {
-                "type": "object",
-                "description": "Data organization based on reusable data structure components.",
-                "properties": {
-                  "@type": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "contains": {
-                      "const": "cdi:DataStructure"
-                    },
-                    "minItems": 1
-                  },
-                  "@id": {
-                    "type": "string",
-                    "description": "Identifier for this DataStructure node"
-                  },
-                  "cdif:has_ForeignKey": {
-                    "description": "Variables whose values identify records in a different dataset.",
-                    "type": "array",
-                    "items": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/$defs/ForeignKey"
-                        },
-                        {
-                          "$ref": "#/$defs/ObjectReference"
-                        }
-                      ]
-                    },
-                    "minItems": 1
-                  },
-                  "cdi:has_DataStructureComponent": {
-                    "type": "array",
-                    "items": {
-                      "anyOf": [
-                        {
-                          "title": "DDI-CDI Data Structure Component",
-                          "description": "Role given to a represented variable in the context of a long or wide data structure to identify the units associated to data points, and in dimensional and key value data structures to provide identifying fields for the instance values.",
-                          "anyOf": [
-                            {
-                              "$ref": "#/$defs/IdentifierComponent"
-                            },
-                            {
-                              "$ref": "#/$defs/MeasureComponent"
-                            },
-                            {
-                              "$ref": "#/$defs/AttributeComponent"
-                            },
-                            {
-                              "$ref": "#/$defs/DimensionComponent"
-                            },
-                            {
-                              "$ref": "#/$defs/VariableValueComponent"
-                            },
-                            {
-                              "$ref": "#/$defs/VariableDescriptorComponent"
-                            }
-                          ]
-                        },
-                        {
-                          "$ref": "#/$defs/ObjectReference"
-                        }
-                      ]
-                    },
-                    "minItems": 1
-                  },
-                  "cdif:has_PrimaryKey": {
-                    "$ref": "#/$defs/CdifKey",
-                    "description": "Variables in the structure that uniquely identify a record."
-                  }
-                },
-                "required": [
-                  "@type"
-                ],
-                "anyOf": [
-                  {
-                    "required": [
-                      "cdi:has_DataStructureComponent"
-                    ]
-                  },
-                  {
-                    "required": [
-                      "cdif:has_ForeignKey"
-                    ]
-                  },
-                  {
-                    "required": [
-                      "cdif:has_PrimaryKey"
-                    ]
-                  }
-                ]
-              },
               {
                 "type": "object",
                 "description": "Structure of a dimensional data set (organized collection of multidimensional data). It is described by dimension, measure and attribute components.",
@@ -6512,6 +6327,11 @@
                     },
                     "contains": {
                       "const": "cdi:DimensionalDataStructure"
+                    },
+                    "not": {
+                      "contains": {
+                        "const": "cdi:DataStructure"
+                      }
                     },
                     "minItems": 1
                   },
@@ -6534,6 +6354,27 @@
                         },
                         {
                           "$ref": "#/$defs/DimensionComponent"
+                        },
+                        {
+                          "$ref": "#/$defs/ObjectReference"
+                        }
+                      ]
+                    },
+                    "contains": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "@type"
+                          ],
+                          "properties": {
+                            "@type": {
+                              "type": "array",
+                              "contains": {
+                                "const": "cdi:DimensionComponent"
+                              }
+                            }
+                          }
                         },
                         {
                           "$ref": "#/$defs/ObjectReference"
@@ -6578,6 +6419,11 @@
                     },
                     "contains": {
                       "const": "cdi:LongDataStructure"
+                    },
+                    "not": {
+                      "contains": {
+                        "const": "cdi:DataStructure"
+                      }
                     },
                     "minItems": 1
                   },
@@ -6653,6 +6499,11 @@
                     },
                     "contains": {
                       "const": "cdi:WideDataStructure"
+                    },
+                    "not": {
+                      "contains": {
+                        "const": "cdi:DataStructure"
+                      }
                     },
                     "minItems": 1
                   },

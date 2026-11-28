@@ -322,7 +322,25 @@ $defs:
           - "@type"
           - "schema:name"
           - "schema:encodingFormat"
-      - anyOf:
-          - $ref: ../../../cdifDataType/cdifDataCube/schema.yaml
-          - $ref: ../../../cdifDataType/cdifTabularData/schema.yaml
-          - {}
+      # A file that says it is a data cube or a tabular dataset is held to that
+      # type's rules; any other file is not. Until 2026-11-27 this was an anyOf
+      # with an empty branch, which every file satisfied, so neither set of rules
+      # ever ran.
+      - if:
+          required: ['@type']
+          properties:
+            '@type':
+              type: array
+              contains:
+                const: 'cdi:StructuredDataSet'
+        then:
+          $ref: ../../../cdifDataType/cdifDataCube/schema.yaml
+      - if:
+          required: ['@type']
+          properties:
+            '@type':
+              type: array
+              contains:
+                const: 'cdi:TabularTextDataSet'
+        then:
+          $ref: ../../../cdifDataType/cdifTabularData/schema.yaml

@@ -10,7 +10,7 @@
 
 # Validates tabular data nodes typed as cdi:TabularTextDataSet.
 # JSON schema requires @type containing cdi:TabularTextDataSet, and
-# oneOf: isDelimited=true or isFixedWidth=true.
+# oneOf: exactly one of isDelimited=true or isFixedWidth=true.
 cdifd:tabularDataShape
     a sh:NodeShape ;
     sh:targetClass cdi:TabularTextDataSet ;
@@ -19,7 +19,7 @@ cdifd:tabularDataShape
     # rules.shacl that both this block's consumer (cdifManifest) and
     # cdifDataDescription reach. Kept here, the rule never entered a
     # data-description bundle. See that file for the measurement.
-    sh:or (
+    sh:xone (
         [sh:property [
             sh:path cdi:isDelimited ;
             sh:hasValue true ;
@@ -29,5 +29,5 @@ cdifd:tabularDataShape
             sh:hasValue true ;
         ]]
     ) ;
-    sh:message "A TabularTextDataSet must specify either cdi:isDelimited=true or cdi:isFixedWidth=true." ;
+    sh:message "A TabularTextDataSet must set exactly one of cdi:isDelimited and cdi:isFixedWidth to true." ;
     .

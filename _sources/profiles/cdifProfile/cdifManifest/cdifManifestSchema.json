@@ -293,15 +293,40 @@
                     ]
                 },
                 {
-                    "anyOf": [
-                        {
-                            "$ref": "../../../cdifDataType/cdifDataCube/cdifDataCubeSchema.json"
-                        },
-                        {
-                            "$ref": "../../../cdifDataType/cdifTabularData/cdifTabularDataSchema.json"
-                        },
-                        {}
-                    ]
+                    "if": {
+                        "required": [
+                            "@type"
+                        ],
+                        "properties": {
+                            "@type": {
+                                "type": "array",
+                                "contains": {
+                                    "const": "cdi:StructuredDataSet"
+                                }
+                            }
+                        }
+                    },
+                    "then": {
+                        "$ref": "../../../cdifDataType/cdifDataCube/cdifDataCubeSchema.json"
+                    }
+                },
+                {
+                    "if": {
+                        "required": [
+                            "@type"
+                        ],
+                        "properties": {
+                            "@type": {
+                                "type": "array",
+                                "contains": {
+                                    "const": "cdi:TabularTextDataSet"
+                                }
+                            }
+                        }
+                    },
+                    "then": {
+                        "$ref": "../../../cdifDataType/cdifTabularData/cdifTabularDataSchema.json"
+                    }
                 }
             ]
         }

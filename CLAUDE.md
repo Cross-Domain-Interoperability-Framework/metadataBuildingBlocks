@@ -519,6 +519,36 @@ their refs are resolved over the network at their build time, not ours.
   `sh:node` adds nested `sh:detail` results, and `validate_shacl.py` and `validate_examples.py`
   both count every `sh:ValidationResult` node, so one bad bound reported three times.
 
+- **`cdi:DataStructure` is abstract: no record types a structure with it** (the user's decision,
+  2026-11-27). A record states `cdi:DimensionalDataStructure`, `cdi:LongDataStructure` or
+  `cdi:WideDataStructure`, and not the superclass beside it. The generic `$defs/DataStructure` is
+  gone, each layout carries `not: contains` on `@type`, and SHACL rejects the stated type and holds
+  each layout to its component kinds (Long: exactly one identifier, descriptor and value). Until
+  then, adding the superclass to a Long structure let it pass on the generic rules alone. No record
+  in mBB, the release clones, `geochemBuildingBlocks`, XAS-CDIF or `cdifnexmetadata` used the
+  generic type. **One consequence:** a structure that is only keys can no longer be written (every
+  layout requires components). A Dimensional structure **requires a dimension component** (or an
+  undescribed `@id` reference; the user's decision, 2026-11-27, replacing an earlier
+  dimension-or-measure rule). Whether it should also exclude identifier components is still open.
+  The converters were brought into line the same week, and checked against these rules on
+  2026-11-28 with 0 structure findings: the Croissant importer emits a `cdi:WideDataStructure` per
+  table for keys and references (`converters#61`), and `cdifnexmetadata` marks `NXdata` axes as
+  dimensions and falls back to Wide when there is none (`cdifnexmetadata#3`; its 63 sample records
+  with a structure and the 14 XAS-CDIF release examples on `updates` all pass, while the three
+  samples as they were before that merge still fail, so the check does fire). **Still failing, not
+  rechecked since 2026-11-27:** geochem's base and product examples, whose Dimensional structures
+  have only measures. Geochem pins a snapshot tag, so they break only when the pin moves.
+
+- **An empty branch in an `anyOf` switches its siblings off.** `cdifManifest` held archive parts to
+  `anyOf: [cdifDataCube, cdifTabularData, {}]`, so neither block's rules ever ran on a file in an
+  archive. It is now `if`/`then` on the part's `@type` (2026-11-27). SHACL's tabular shape moved
+  from `sh:or` to `sh:xone` to match the schema's "exactly one of delimited or fixed width"; it
+  still has no datatype checks on tabular properties, so a numeric delimiter fails only the schema.
+- **`schema:variableMeasured: []` in a data description record is deliberate** (`ce49f83baa`): the
+  property is required but may be empty, and only a non-empty one pins `data_description`
+  conformance, so a record can compose the profile and describe no variables. A 2026-11 review
+  reports it as a hole; adding `minItems: 1` would break the ADA records that commit was made for.
+
 - **A SHACL target selected by the property under test cannot fail.** `xasFacility`'s shape
   targeted Places *by* their `schema:additionalType`, then asserted that same property — so every
   node reaching the constraint already satisfied it. Measured 2026-09-27: a facility with

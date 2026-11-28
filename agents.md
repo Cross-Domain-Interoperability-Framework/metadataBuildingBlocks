@@ -369,11 +369,11 @@ Profile-level `if/then` constraints on `schema:distribution.items` (inline in th
 
 | `@type` includes... | `cdif:hasPhysicalMapping` | `cdi:isStructuredBy` |
 |---|---|---|
-| `cdi:TabularTextDataSet` or `cdi:StructuredDataSet` | **required** | any DataStructure variant |
-| `cdi:PhysicalDataSet` (no subclass) | not required at this level | required on the distribution; abstract `cdi:DataStructure` only — Long/Dimensional/Wide forbidden (an `@id`-only reference also passes) |
+| `cdi:TabularTextDataSet` or `cdi:StructuredDataSet` | **required** | a Dimensional, Long or Wide structure |
+| `cdi:PhysicalDataSet` (no subclass) | not required at this level | if present, a Dimensional, Long or Wide structure, or an `@id` reference |
 | `schema:WebAPI` | not required on the distribution itself | **not required on the distribution**; required on each `schema:potentialAction.schema:result` (see below) |
 
-The bare-`cdi:PhysicalDataSet` case is the "structure reuse" pattern: a dataset that points at a Data Structure node defining RepresentedVariables + components without committing to a specific physical file layout.
+`cdi:DataStructure` is abstract: no record types a structure with it, alone or beside a layout type. The bare-`cdi:PhysicalDataSet` case is the "structure reuse" pattern: a dataset that points at a data structure without committing to a specific physical file layout.
 
 ### WebAPI `schema:potentialAction.schema:result` physical realization
 

@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "DDI-CDI Data Structure",
-    "description": "Adds data-structure description to a CDIF metadata record. Defines the cdi:DataStructure family of types ($defs DataStructure / DimensionalDataStructure / LongDataStructure / WideDataStructure, plus the supporting Component / Key / RepresentedVariable types). A distribution attaches a structure via cdi:isStructuredBy on its schema:DataDownload item; the structure value is any of the four DataStructure variants. Metadata records must declare conformance to cdif/data_structure/1.0.",
+    "description": "Adds data-structure description to a CDIF metadata record. Defines the three data-structure layouts ($defs DimensionalDataStructure / LongDataStructure / WideDataStructure, plus the supporting Component / Key / RepresentedVariable types). A distribution attaches a structure via cdi:isStructuredBy on its schema:DataDownload item; the structure value is one of the three layouts. cdi:DataStructure is abstract and never appears in a record. Metadata records must declare conformance to cdif/data_structure/2.0.",
     "type": "object",
     "properties": {
         "@context": {
@@ -33,13 +33,10 @@
         }
     },
     "then": {
-        "description": "Standalone data-structure object (one of the four variants). The structure is the subject of the record, not something attached to downloadable data, so no schema:DataDownload appears: a distribution here would be describing a different resource than the one the record is about.",
+        "description": "Standalone data-structure object (one of the three layouts). The structure is the subject of the record, not something attached to downloadable data, so no schema:DataDownload appears: a distribution here would be describing a different resource than the one the record is about.",
         "allOf": [
             {
                 "anyOf": [
-                    {
-                        "$ref": "#/$defs/DataStructure"
-                    },
                     {
                         "$ref": "#/$defs/DimensionalDataStructure"
                     },
@@ -202,11 +199,8 @@
             ]
         },
         "IsStructuredByValue": {
-            "description": "Reusable data-structure description for this distribution. One of the four DataStructure variants (DataStructure, Dimensional, Long, Wide) as an inline definition, or an @id reference to one declared elsewhere in the document or published at a resolvable URI. (A profile may further require the inline form via SHACL.)",
+            "description": "Reusable data-structure description for this distribution. One of the three layouts (Dimensional, Long, Wide) as an inline definition, or an @id reference to one declared elsewhere in the document or published at a resolvable URI. (A profile may further require the inline form via SHACL.)",
             "anyOf": [
-                {
-                    "$ref": "#/$defs/DataStructure"
-                },
                 {
                     "$ref": "#/$defs/DimensionalDataStructure"
                 },
@@ -275,79 +269,6 @@
                 }
             }
         },
-        "DataStructure": {
-            "type": "object",
-            "description": "Data organization based on reusable data structure components.",
-            "properties": {
-                "@type": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    },
-                    "contains": {
-                        "const": "cdi:DataStructure"
-                    },
-                    "minItems": 1
-                },
-                "@id": {
-                    "type": "string",
-                    "description": "Identifier for this DataStructure node"
-                },
-                "cdif:has_ForeignKey": {
-                    "description": "Variables whose values identify records in a different dataset.",
-                    "type": "array",
-                    "items": {
-                        "anyOf": [
-                            {
-                                "$ref": "#/$defs/ForeignKey"
-                            },
-                            {
-                                "$ref": "../../../cdifDataType/objectReference/objectReferenceSchema.json"
-                            }
-                        ]
-                    },
-                    "minItems": 1
-                },
-                "cdi:has_DataStructureComponent": {
-                    "type": "array",
-                    "items": {
-                        "anyOf": [
-                            {
-                                "$ref": "../../../cdifDataType/cdifDataStructureComponent/cdifDataStructureComponentSchema.json"
-                            },
-                            {
-                                "$ref": "../../../cdifDataType/objectReference/objectReferenceSchema.json"
-                            }
-                        ]
-                    },
-                    "minItems": 1
-                },
-                "cdif:has_PrimaryKey": {
-                    "description": "Variables in the structure that uniquely identify a record.",
-                    "$ref": "#/$defs/PrimaryKey"
-                }
-            },
-            "required": [
-                "@type"
-            ],
-            "anyOf": [
-                {
-                    "required": [
-                        "cdi:has_DataStructureComponent"
-                    ]
-                },
-                {
-                    "required": [
-                        "cdif:has_ForeignKey"
-                    ]
-                },
-                {
-                    "required": [
-                        "cdif:has_PrimaryKey"
-                    ]
-                }
-            ]
-        },
         "DimensionalDataStructure": {
             "type": "object",
             "description": "Structure of a dimensional data set (organized collection of multidimensional data). It is described by dimension, measure and attribute components.",
@@ -359,6 +280,11 @@
                     },
                     "contains": {
                         "const": "cdi:DimensionalDataStructure"
+                    },
+                    "not": {
+                        "contains": {
+                            "const": "cdi:DataStructure"
+                        }
                     },
                     "minItems": 1
                 },
@@ -381,6 +307,27 @@
                             },
                             {
                                 "$ref": "../../../cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/DimensionComponent"
+                            },
+                            {
+                                "$ref": "../../../cdifDataType/objectReference/objectReferenceSchema.json"
+                            }
+                        ]
+                    },
+                    "contains": {
+                        "anyOf": [
+                            {
+                                "type": "object",
+                                "required": [
+                                    "@type"
+                                ],
+                                "properties": {
+                                    "@type": {
+                                        "type": "array",
+                                        "contains": {
+                                            "const": "cdi:DimensionComponent"
+                                        }
+                                    }
+                                }
                             },
                             {
                                 "$ref": "../../../cdifDataType/objectReference/objectReferenceSchema.json"
@@ -425,6 +372,11 @@
                     },
                     "contains": {
                         "const": "cdi:LongDataStructure"
+                    },
+                    "not": {
+                        "contains": {
+                            "const": "cdi:DataStructure"
+                        }
                     },
                     "minItems": 1
                 },
@@ -500,6 +452,11 @@
                     },
                     "contains": {
                         "const": "cdi:WideDataStructure"
+                    },
+                    "not": {
+                        "contains": {
+                            "const": "cdi:DataStructure"
+                        }
                     },
                     "minItems": 1
                 },
