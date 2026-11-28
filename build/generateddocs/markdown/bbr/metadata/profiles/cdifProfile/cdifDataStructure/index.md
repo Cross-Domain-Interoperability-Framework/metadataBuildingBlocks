@@ -10,11 +10,9 @@ Data organization based on reusable data structure components.
 ## Examples
 
 ### Minimal CDIF Data Structure
-A bare cdi:DataStructure root with a single cdi:has_DataStructureComponent
-entry, given as an @id-reference to a component declared elsewhere in the
-document. The base DataStructure variant imposes no constraints on which
-component subclasses are present — useful when the layout doesn't fit the
-Dimensional / Long / Wide shapes.
+A minimal cdi:WideDataStructure as the root of the document, naming its
+components. cdi:DataStructure itself is abstract and is never used in a
+record.
 #### json
 ```json
 {
@@ -461,14 +459,14 @@ ComponentPosition wrapper.
 
 <https://example.org/struct/vitalsLong/pk> a cdif:Key ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/measureName> ;
-            cdi:value 2 ],
+            cdi:indexes <https://example.org/var/observedAt> ;
+            cdi:value 3 ],
         [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/patientId> ;
             cdi:value 1 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/observedAt> ;
-            cdi:value 3 ] .
+            cdi:indexes <https://example.org/var/measureName> ;
+            cdi:value 2 ] .
 
 <https://example.org/struct/vitalsLong/rv/measureValue> a cdi:RepresentedVariable ;
     cdif:hasIntendedDataType "xsd:decimal" ;
@@ -483,10 +481,10 @@ ComponentPosition wrapper.
     cdif:name "patient_id" .
 
 <https://example.org/struct/vitalsLong/vd/measureName> a cdi:DescriptorValueDomain ;
-    cdif:takesValuesFrom [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/heartRate> ;
-            cdif:value "heart_rate" ],
-        [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/systolicBP> ;
-            cdif:value "systolic_bp" ] .
+    cdif:takesValuesFrom [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/systolicBP> ;
+            cdif:value "systolic_bp" ],
+        [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/heartRate> ;
+            cdif:value "heart_rate" ] .
 
 <https://example.org/struct/vitalsLong/comp/measureValue> a cdi:VariableValueComponent ;
     cdif:isDefinedBy_Variable <https://example.org/struct/vitalsLong/rv/measureValue> .
@@ -1414,11 +1412,11 @@ constraint had never been shown to accept a valid case.
 $schema: https://json-schema.org/draft/2020-12/schema
 title: DDI-CDI Data Structure
 description: Adds data-structure description to a CDIF metadata record. Defines the
-  cdi:DataStructure family of types ($defs DataStructure / DimensionalDataStructure
-  / LongDataStructure / WideDataStructure, plus the supporting Component / Key / RepresentedVariable
-  types). A distribution attaches a structure via cdi:isStructuredBy on its schema:DataDownload
-  item; the structure value is any of the four DataStructure variants. Metadata records
-  must declare conformance to cdif/data_structure/1.0.
+  three data-structure layouts ($defs DimensionalDataStructure / LongDataStructure
+  / WideDataStructure, plus the supporting Component / Key / RepresentedVariable types).
+  A distribution attaches a structure via cdi:isStructuredBy on its schema:DataDownload
+  item; the structure value is one of the three layouts. cdi:DataStructure is abstract
+  and never appears in a record. Metadata records must declare conformance to cdif/data_structure/2.0.
 type: object
 properties:
   '@context':
@@ -1440,13 +1438,12 @@ if:
         - cdi:LongDataStructure
         - cdi:WideDataStructure
 then:
-  description: 'Standalone data-structure object (one of the four variants). The structure
+  description: 'Standalone data-structure object (one of the three layouts). The structure
     is the subject of the record, not something attached to downloadable data, so
     no schema:DataDownload appears: a distribution here would be describing a different
     resource than the one the record is about.'
   allOf:
   - anyOf:
-    - $ref: '#/$defs/DataStructure'
     - $ref: '#/$defs/DimensionalDataStructure'
     - $ref: '#/$defs/LongDataStructure'
     - $ref: '#/$defs/WideDataStructure'
@@ -1541,12 +1538,10 @@ $defs:
         $ref: '#/$defs/IsStructuredByValue'
   IsStructuredByValue:
     description: Reusable data-structure description for this distribution. One of
-      the four DataStructure variants (DataStructure, Dimensional, Long, Wide) as
-      an inline definition, or an @id reference to one declared elsewhere in the document
-      or published at a resolvable URI. (A profile may further require the inline
-      form via SHACL.)
+      the three layouts (Dimensional, Long, Wide) as an inline definition, or an @id
+      reference to one declared elsewhere in the document or published at a resolvable
+      URI. (A profile may further require the inline form via SHACL.)
     anyOf:
-    - $ref: '#/$defs/DataStructure'
     - $ref: '#/$defs/DimensionalDataStructure'
     - $ref: '#/$defs/LongDataStructure'
     - $ref: '#/$defs/WideDataStructure'
@@ -1586,50 +1581,6 @@ $defs:
           properties:
             schema:result:
               $ref: '#/$defs/StructuredDataDownload'
-  DataStructure:
-    type: object
-    description: Data organization based on reusable data structure components.
-    properties:
-      '@type':
-        type: array
-        items:
-          type: string
-        contains:
-          const: cdi:DataStructure
-        minItems: 1
-      '@id':
-        type: string
-        description: Identifier for this DataStructure node
-      cdif:has_ForeignKey:
-        description: Variables whose values identify records in a different dataset.
-        type: array
-        items:
-          anyOf:
-          - $ref: '#/$defs/ForeignKey'
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        minItems: 1
-        x-jsonld-id: https://w3id.org/cdif/has_ForeignKey
-      cdi:has_DataStructureComponent:
-        type: array
-        items:
-          anyOf:
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        minItems: 1
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
-      cdif:has_PrimaryKey:
-        description: Variables in the structure that uniquely identify a record.
-        $ref: '#/$defs/PrimaryKey'
-        x-jsonld-id: https://w3id.org/cdif/has_PrimaryKey
-    required:
-    - '@type'
-    anyOf:
-    - required:
-      - cdi:has_DataStructureComponent
-    - required:
-      - cdif:has_ForeignKey
-    - required:
-      - cdif:has_PrimaryKey
   DimensionalDataStructure:
     type: object
     description: Structure of a dimensional data set (organized collection of multidimensional
@@ -1641,6 +1592,9 @@ $defs:
           type: string
         contains:
           const: cdi:DimensionalDataStructure
+        not:
+          contains:
+            const: cdi:DataStructure
         minItems: 1
       '@id':
         type: string
@@ -1653,6 +1607,17 @@ $defs:
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/MeasureComponent
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/AttributeComponent
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/DimensionComponent
+          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+        contains:
+          anyOf:
+          - type: object
+            required:
+            - '@type'
+            properties:
+              '@type':
+                type: array
+                contains:
+                  const: cdi:DimensionComponent
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         minItems: 1
         x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
@@ -1684,6 +1649,9 @@ $defs:
           type: string
         contains:
           const: cdi:LongDataStructure
+        not:
+          contains:
+            const: cdi:DataStructure
         minItems: 1
       '@id':
         type: string
@@ -1733,6 +1701,9 @@ $defs:
           type: string
         contains:
           const: cdi:WideDataStructure
+        not:
+          contains:
+            const: cdi:DataStructure
         minItems: 1
       '@id':
         type: string
@@ -1907,7 +1878,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-27'
+  dateOfLastChange: '2026-11-28'
 
 ```
 
@@ -1922,9 +1893,9 @@ Links to the schema:
 ```jsonld
 {
   "@context": {
+    "schema": "http://schema.org/",
     "cdif": "https://w3id.org/cdif/",
     "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
-    "schema": "http://schema.org/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "dcterms": "http://purl.org/dc/terms/",

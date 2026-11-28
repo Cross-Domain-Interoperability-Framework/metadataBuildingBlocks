@@ -550,7 +550,7 @@
         "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifCore",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCore/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -661,7 +661,7 @@
         "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -983,14 +983,14 @@
         "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
     },
     "cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure": {
       "title": "DDI-CDI Data Structure",
-      "description": "Adds data-structure description to a CDIF metadata record. Defines the cdi:DataStructure family of types ($defs DataStructure / DimensionalDataStructure / LongDataStructure / WideDataStructure, plus the supporting Component / Key / RepresentedVariable types). A distribution attaches a structure via cdi:isStructuredBy on its schema:DataDownload item; the structure value is any of the four DataStructure variants. Metadata records must declare conformance to cdif/data_structure/1.0.",
+      "description": "Adds data-structure description to a CDIF metadata record. Defines the three data-structure layouts ($defs DimensionalDataStructure / LongDataStructure / WideDataStructure, plus the supporting Component / Key / RepresentedVariable types). A distribution attaches a structure via cdi:isStructuredBy on its schema:DataDownload item; the structure value is one of the three layouts. cdi:DataStructure is abstract and never appears in a record. Metadata records must declare conformance to cdif/data_structure/2.0.",
       "type": "object",
       "properties": {
         "@context": {
@@ -1024,13 +1024,10 @@
         }
       },
       "then": {
-        "description": "Standalone data-structure object (one of the four variants). The structure is the subject of the record, not something attached to downloadable data, so no schema:DataDownload appears: a distribution here would be describing a different resource than the one the record is about.",
+        "description": "Standalone data-structure object (one of the three layouts). The structure is the subject of the record, not something attached to downloadable data, so no schema:DataDownload appears: a distribution here would be describing a different resource than the one the record is about.",
         "allOf": [
           {
             "anyOf": [
-              {
-                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure/$defs/DataStructure"
-              },
               {
                 "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure/$defs/DimensionalDataStructure"
               },
@@ -1212,11 +1209,8 @@
           ]
         },
         "IsStructuredByValue": {
-          "description": "Reusable data-structure description for this distribution. One of the four DataStructure variants (DataStructure, Dimensional, Long, Wide) as an inline definition, or an @id reference to one declared elsewhere in the document or published at a resolvable URI. (A profile may further require the inline form via SHACL.)",
+          "description": "Reusable data-structure description for this distribution. One of the three layouts (Dimensional, Long, Wide) as an inline definition, or an @id reference to one declared elsewhere in the document or published at a resolvable URI. (A profile may further require the inline form via SHACL.)",
           "anyOf": [
-            {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure/$defs/DataStructure"
-            },
             {
               "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure/$defs/DimensionalDataStructure"
             },
@@ -1287,88 +1281,6 @@
             }
           }
         },
-        "DataStructure": {
-          "type": "object",
-          "description": "Data organization based on reusable data structure components.",
-          "properties": {
-            "@type": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "contains": {
-                "enum": [
-                  "cdi:DataStructure"
-                ]
-              },
-              "minItems": 1
-            },
-            "@id": {
-              "type": "string",
-              "description": "Identifier for this DataStructure node"
-            },
-            "cdif:has_ForeignKey": {
-              "description": "Variables whose values identify records in a different dataset.",
-              "type": "array",
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure/$defs/ForeignKey"
-                  },
-                  {
-                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
-                  }
-                ]
-              },
-              "minItems": 1,
-              "x-jsonld-id": "https://w3id.org/cdif/has_ForeignKey"
-            },
-            "cdi:has_DataStructureComponent": {
-              "type": "array",
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent"
-                  },
-                  {
-                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
-                  }
-                ]
-              },
-              "minItems": 1,
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent"
-            },
-            "cdif:has_PrimaryKey": {
-              "description": "Variables in the structure that uniquely identify a record.",
-              "x-jsonld-id": "https://w3id.org/cdif/has_PrimaryKey",
-              "allOf": [
-                {
-                  "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure/$defs/PrimaryKey"
-                }
-              ]
-            }
-          },
-          "required": [
-            "@type"
-          ],
-          "anyOf": [
-            {
-              "required": [
-                "cdi:has_DataStructureComponent"
-              ]
-            },
-            {
-              "required": [
-                "cdif:has_ForeignKey"
-              ]
-            },
-            {
-              "required": [
-                "cdif:has_PrimaryKey"
-              ]
-            }
-          ]
-        },
         "DimensionalDataStructure": {
           "type": "object",
           "description": "Structure of a dimensional data set (organized collection of multidimensional data). It is described by dimension, measure and attribute components.",
@@ -1382,6 +1294,13 @@
                 "enum": [
                   "cdi:DimensionalDataStructure"
                 ]
+              },
+              "not": {
+                "contains": {
+                  "enum": [
+                    "cdi:DataStructure"
+                  ]
+                }
               },
               "minItems": 1
             },
@@ -1404,6 +1323,29 @@
                   },
                   {
                     "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent/$defs/DimensionComponent"
+                  },
+                  {
+                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
+                  }
+                ]
+              },
+              "contains": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "@type"
+                    ],
+                    "properties": {
+                      "@type": {
+                        "type": "array",
+                        "contains": {
+                          "enum": [
+                            "cdi:DimensionComponent"
+                          ]
+                        }
+                      }
+                    }
                   },
                   {
                     "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
@@ -1457,6 +1399,13 @@
                 "enum": [
                   "cdi:LongDataStructure"
                 ]
+              },
+              "not": {
+                "contains": {
+                  "enum": [
+                    "cdi:DataStructure"
+                  ]
+                }
               },
               "minItems": 1
             },
@@ -1540,6 +1489,13 @@
                 "enum": [
                   "cdi:WideDataStructure"
                 ]
+              },
+              "not": {
+                "contains": {
+                  "enum": [
+                    "cdi:DataStructure"
+                  ]
+                }
               },
               "minItems": 1
             },
@@ -1767,7 +1723,7 @@
         "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -2341,7 +2297,7 @@
         "itemIdentifier": "cdif.bbr.metadata.xasProperties.xasCore",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "1.2",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasCore/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -2580,7 +2536,7 @@
         "itemIdentifier": "cdif.bbr.metadata.xasProperties.xasOptional",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "1.2",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasOptional/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -2603,7 +2559,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.objectReference",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -2691,7 +2647,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.linkRole",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/linkRole/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -2711,7 +2667,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -2852,7 +2808,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.labeledLink",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/labeledLink/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -2925,7 +2881,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.identifier",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -2952,7 +2908,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifConceptOrTerm",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTerm/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -3183,7 +3139,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.dataDownload",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/dataDownload/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -3274,7 +3230,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.webAPI",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/webAPI/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -3434,7 +3390,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.person",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -3569,7 +3525,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.organization",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -3678,7 +3634,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.agentInRole",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/agentInRole/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -3780,7 +3736,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.monetaryGrant",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/monetaryGrant/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -3840,7 +3796,7 @@
         "itemIdentifier": "cdif.bbr.metadata.provProperties.generatedBy",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/provProperties/generatedBy/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -3871,7 +3827,7 @@
         "itemIdentifier": "cdif.bbr.metadata.provProperties.derivedFrom",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/provProperties/derivedFrom/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -4038,7 +3994,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifCatalogRecord",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.2",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifCatalogRecord/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -4191,7 +4147,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.variableMeasured",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/variableMeasured/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -4453,7 +4409,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.spatialExtent",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/spatialExtent/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -4778,7 +4734,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.temporalExtent",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/temporalExtent/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -4849,7 +4805,7 @@
         "itemIdentifier": "cdif.bbr.metadata.qualityProperties.qualityMeasure",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/qualityProperties/qualityMeasure/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -4938,7 +4894,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifKey",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifKey/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -5301,7 +5257,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifStatistics",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifStatistics/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -5506,7 +5462,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifInstanceVariable",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.2",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifInstanceVariable/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -5850,7 +5806,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifValueDomain",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifValueDomain/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -6003,7 +5959,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifPhysicalMapping",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifPhysicalMapping/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -6066,7 +6022,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifTextMapping",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTextMapping/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -6114,7 +6070,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifLocatorMapping",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifLocatorMapping/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -6156,7 +6112,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifDataFingerprint",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataFingerprint/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -6300,7 +6256,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifTabularTextDataSet",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularTextDataSet/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -6325,7 +6281,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifStructuredDataSet",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifStructuredDataSet/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -6654,7 +6610,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -7438,7 +7394,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifProvActivity",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifProvActivity/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -7536,7 +7492,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.additionalProperty",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/additionalProperty/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -7761,7 +7717,7 @@
         "itemIdentifier": "cdif.bbr.metadata.xasProperties.xasGeneratedBy",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "1.0",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasGeneratedBy/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -7861,7 +7817,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.definedTerm",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -7985,7 +7941,7 @@
         "itemIdentifier": "cdif.bbr.metadata.xasProperties.xasSample",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "1.0",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasSample/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -8502,7 +8458,7 @@
         "itemIdentifier": "cdif.bbr.metadata.skosProperties.skosConcept",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -8700,7 +8656,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.action",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/action/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -8793,7 +8749,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifEnumerationDomain",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifEnumerationDomain/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -9175,7 +9131,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifRepresentedVariable/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -9305,7 +9261,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifDescriptorVariable",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDescriptorVariable/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -9825,7 +9781,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.instrument",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.2",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/instrument/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -9891,7 +9847,7 @@
         "itemIdentifier": "cdif.bbr.metadata.xasProperties.xasFacility",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "1.0",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasFacility/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -9954,7 +9910,7 @@
         "itemIdentifier": "cdif.bbr.metadata.xasProperties.xasInstrument",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "1.0",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasInstrument/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -10013,7 +9969,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.actionResult",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/actionResult/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -10341,7 +10297,7 @@
         "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-27"
+        "dateOfLastChange": "2026-11-28"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCodelist/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -10389,7 +10345,7 @@
     "itemIdentifier": "cdif.bbr.metadata.profiles.cdifCompositeProfile.xasDocument",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "1.2",
-    "dateOfLastChange": "2026-11-27"
+    "dateOfLastChange": "2026-11-28"
   },
   "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
 }

@@ -293,15 +293,40 @@
           ]
         },
         {
-          "anyOf": [
-            {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataCube/schema.json"
-            },
-            {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularData/schema.json"
-            },
-            {}
-          ]
+          "if": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "type": "array",
+                "contains": {
+                  "const": "cdi:StructuredDataSet"
+                }
+              }
+            }
+          },
+          "then": {
+            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataCube/schema.json"
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "type": "array",
+                "contains": {
+                  "const": "cdi:TabularTextDataSet"
+                }
+              }
+            }
+          },
+          "then": {
+            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularData/schema.json"
+          }
         }
       ]
     }
@@ -310,6 +335,6 @@
     "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifManifest",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-11-27"
+    "dateOfLastChange": "2026-11-28"
   }
 }

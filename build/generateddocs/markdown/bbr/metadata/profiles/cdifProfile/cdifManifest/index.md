@@ -689,15 +689,31 @@ $defs:
       - '@type'
       - schema:name
       - schema:encodingFormat
-    - anyOf:
-      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataCube/schema.yaml
-      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularData/schema.yaml
-      - {}
+    - if:
+        required:
+        - '@type'
+        properties:
+          '@type':
+            type: array
+            contains:
+              const: cdi:StructuredDataSet
+      then:
+        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataCube/schema.yaml
+    - if:
+        required:
+        - '@type'
+        properties:
+          '@type':
+            type: array
+            contains:
+              const: cdi:TabularTextDataSet
+      then:
+        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularData/schema.yaml
 x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifManifest
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-27'
+  dateOfLastChange: '2026-11-28'
 
 ```
 
