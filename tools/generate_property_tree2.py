@@ -293,7 +293,14 @@ def resolve_node(schema):
     before this. Not a new classification, just the same default applied one level
     out.
     """
-    node = merge_allof(deref(schema))
+    node = deref(schema)
+    if isinstance(node, dict) and ("then" in node or "else" in node):
+        # a node's own conditional, as on a union arm that is {type, if, then}:
+        # the same thing as an allOf member holding it
+        conditional = {k: node[k] for k in ("if", "then", "else") if k in node}
+        node = {k: v for k, v in node.items() if k not in conditional}
+        node["allOf"] = list(node.get("allOf", [])) + [conditional]
+    node = merge_allof(node)
     if isinstance(node, dict) and node.get("type") is None:
         # likewise a node carrying only `items` is an array: a conditional's
         # refinement of schema:potentialAction states nothing else
@@ -423,6 +430,18 @@ def collect_root_properties(schema):
     return props
 
 
+def adds_properties(outer, arms):
+    """True if some arm declares a property the outer object does not.
+
+    Arms that only choose among @type tokens, restate the outer properties, or only
+    list `required` are constraints on one object and not alternative shapes, and
+    splitting on them would print the same object once per arm.
+    """
+    known = set(outer.get("properties", {}))
+    return any(not name.startswith("@") and name not in known
+               for arm in arms for name in resolve_node(arm).get("properties", {}))
+
+
 def expand_union(any_of, _depth=0):
     """Deref each member and splice nested anyOf/oneOf unions into one flat list.
 
@@ -443,6 +462,14 @@ def expand_union(any_of, _depth=0):
         if (nested and item.get("type") is None and "enum" not in item
                 and _depth < MAX_DEPTH):
             out.extend(expand_union(nested, _depth + 1))
+        elif nested and _depth < MAX_DEPTH and adds_properties(item, nested):
+            # {type: object, properties, anyOf: [...]}: the inner arms declare the
+            # properties, as in the ODRL target and party unions. Showing the outer
+            # object alone listed only @context.
+            own = {k: v for k, v in item.items() if k not in ("anyOf", "oneOf")}
+            for arm in expand_union(nested, _depth + 1):
+                props = {**own.get("properties", {}), **arm.get("properties", {})}
+                out.append({**own, **arm, "properties": props})
         else:
             out.append(item)
 

@@ -1599,12 +1599,14 @@ Generates `propertyTree_2` worksheets from resolved JSON Schemas. Walks the full
 **Conditional rules:** properties declared in the `then` / `else` of an `allOf` member are
 shown, merged with the unconditional ones. Where they sit beside a union, as
 `schema:distribution` does in the composite profiles, each goes to the arm that already
-declares it, otherwise to the first object arm (the data download). Both since 2026-11-28;
-until then the data description, manifest and provenance sheets, and the composite sheets that
-include data description, omitted these properties. **Still missing as of that date, cause not
-established:** 38 properties in `cdifAccess`, three `nde:` journal terms in `cdifNIAID` and
-`dcterms:conformsTo` in `cdifDiscovery`. To check a sheet, compare the property names the
-schema declares with the labels in the sheet: a row count does not show a missing property.
+declares it, otherwise to the first object arm (the data download). A union arm's own
+`if` / `then` is read the same way (`nde:citedBy` in `cdifNIAID`), and a union nested inside an
+object arm is split into its arms when one of them declares a property the outer object lacks
+(the ODRL target and party unions; also `cdif:statistics`, which showed only
+`object reference`). All since 2026-11-28; until then the sheets concerned omitted these
+properties. To check a sheet, compare the property names the schema declares with the labels in
+the sheet, matching both `name -- type` and `name (contains ...)`: a row count does not show a
+missing property, and matching only the first form reports ones that are there.
 
 **Usage:**
 ```bash
