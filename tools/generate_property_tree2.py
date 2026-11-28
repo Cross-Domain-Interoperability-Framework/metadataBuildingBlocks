@@ -206,6 +206,10 @@ def merge_allof(schema, _depth=0):
     them, every one printing as a bare name with no type and no children because
     emit_property had no allOf case and fell through to its fallback.
 
+    A conditional member's then / else also contributes its properties, as a union:
+    cdifManifest holds an archived file to the tabular or data cube rules through
+    if / then, and those rules are the only place the properties are declared.
+
     This is a DISPLAY merge, not validation semantics: the first member to supply a
     keyword wins, and no attempt is made to intersect two unions. resolve_schema.py
     owns real allOf composition.
@@ -217,11 +221,13 @@ def merge_allof(schema, _depth=0):
     merged = {k: v for k, v in schema.items() if k != "allOf"}
     props = dict(merged.get("properties", {}))
     required = list(merged.get("required", []))
+    conditional = []
 
     for member in members:
         member = deref(member)
         if "allOf" in member:
             member = merge_allof(member, _depth + 1)
+        conditional.extend(member[k] for k in ("then", "else") if k in member)
         props.update(member.get("properties", {}))
         required.extend(r for r in member.get("required", [])
                         if r not in required)
@@ -230,12 +236,47 @@ def merge_allof(schema, _depth=0):
             if key not in merged and key in member:
                 merged[key] = member[key]
 
+    # After the unconditional members, so a branch refines them and never replaces
+    # them. What a branch requires is conditional, so `required` is left alone.
+    for branch in conditional:
+        branch = merge_allof(deref(branch), _depth + 1)
+        for name, sub in branch.get("properties", {}).items():
+            if isinstance(sub, dict):  # `false` forbids a property, it adds none
+                props[name] = (merge_refinement(props[name], sub)
+                               if name in props else sub)
+
     if props:
         merged["properties"] = props
         merged.setdefault("type", "object")
+        for key in ("anyOf", "oneOf"):
+            if key in merged:
+                merged[key] = place_in_arms(merged[key], props)
     if required:
         merged["required"] = required
     return merged
+
+
+def place_in_arms(arms, props):
+    """Copy properties that sit beside a union into the arm that will show them.
+
+    emit_property reads anyOf / oneOf in preference to properties, so a property left
+    beside the union renders nowhere. In a composite, schema:distribution is
+    allOf[{anyOf: [download, WebAPI]}, {allOf: [if / then, ...]}], and every tabular
+    property was lost this way. A property goes to the object arms that already declare
+    it, otherwise to the first object arm, which in those unions is the data download.
+    A union with no object arm is returned unchanged.
+    """
+    resolved = [resolve_node(arm) for arm in arms]
+    objects = [i for i, arm in enumerate(resolved)
+               if arm.get("properties") and not is_id_only_object(arm)]
+    if not objects:
+        return arms
+    arms = list(arms)
+    for name, sub in props.items():
+        declaring = [i for i in objects if name in resolved[i]["properties"]]
+        for i in declaring or objects[:1]:
+            arms[i] = merge_refinement(arms[i], {"properties": {name: sub}})
+    return arms
 
 
 def resolve_node(schema):
@@ -253,10 +294,14 @@ def resolve_node(schema):
     out.
     """
     node = merge_allof(deref(schema))
-    if (isinstance(node, dict) and node.get("type") is None
-            and isinstance(node.get("properties"), dict)):
-        node = dict(node)
-        node["type"] = "object"
+    if isinstance(node, dict) and node.get("type") is None:
+        # likewise a node carrying only `items` is an array: a conditional's
+        # refinement of schema:potentialAction states nothing else
+        for keyword, kind in (("properties", "object"), ("items", "array")):
+            if isinstance(node.get(keyword), dict):
+                node = dict(node)
+                node["type"] = kind
+                break
     return node
 
 

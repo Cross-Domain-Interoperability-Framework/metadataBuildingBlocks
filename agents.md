@@ -1596,6 +1596,16 @@ Generates `propertyTree_2` worksheets from resolved JSON Schemas. Walks the full
 
 **Recursion handling:** Types are expanded once per branch; revisiting a `@type` value in the same lineage stops expansion. Maximum nesting depth is 6 levels.
 
+**Conditional rules:** properties declared in the `then` / `else` of an `allOf` member are
+shown, merged with the unconditional ones. Where they sit beside a union, as
+`schema:distribution` does in the composite profiles, each goes to the arm that already
+declares it, otherwise to the first object arm (the data download). Both since 2026-11-28;
+until then the data description, manifest and provenance sheets, and the composite sheets that
+include data description, omitted these properties. **Still missing as of that date, cause not
+established:** 38 properties in `cdifAccess`, three `nde:` journal terms in `cdifNIAID` and
+`dcterms:conformsTo` in `cdifDiscovery`. To check a sheet, compare the property names the
+schema declares with the labels in the sheet: a row count does not show a missing property.
+
 **Usage:**
 ```bash
 # Every profile block under _sources/profiles/ (both families), 15 as of 2026-11-25
