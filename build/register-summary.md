@@ -354,7 +354,7 @@ W3C ODRL 2.2 Party (a person, organization or agent identified by IRI) or PartyC
 
 **Type:** schema
 
-Schema to documennt a person or organization in a role relative to some resoruce, uses schema.org/Role construct. Defines properties: @type, schema:roleName, schema:contributor. Uses building blocks: definedTerm (schemaorgProperties), person (schemaorgProperties), organization (schemaorgProperties).
+Schema to document a person or organization in a role relative to some resource, uses schema.org/Role construct. Defines properties: @type, schema:roleName, schema:contributor. Uses building blocks: definedTerm (schemaorgProperties), person (schemaorgProperties), organization (schemaorgProperties).
 
 ### `cdif.bbr.metadata.schemaorgProperties.dataDownload` — DataDownload
 

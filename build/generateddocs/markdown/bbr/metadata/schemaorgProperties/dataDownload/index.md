@@ -468,7 +468,7 @@ ex:DataDownloadComplete_001 a schema1:DataDownload ;
 
 ```yaml
 $schema: https://json-schema.org/draft/2020-12/schema
-description: schema to document file-based access to a resoruce via URL, based on
+description: schema to document file-based access to a resource via URL, based on
   schema.org/DataDownload
 type: object
 properties:

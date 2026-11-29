@@ -403,7 +403,7 @@ properties:
       description: uri for specifications that this metadata record conforms to
       $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     minItems: 1
-    description: uri for specifications that this metadata record conforms to. Minimimally
+    description: uri for specifications that this metadata record conforms to. Minimally
       should specify uri for CDIF discovery profile.
     x-jsonld-id: http://purl.org/dc/terms/conformsTo
   schema:maintainer:

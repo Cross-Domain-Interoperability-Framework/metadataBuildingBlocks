@@ -880,6 +880,14 @@ contentSize), and full schema:subjectOf CatalogRecord.
                     cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/sourceCruise> ;
                     cdif:index 4 ;
                     cdif:physicalDataType "String" ],
+                [ cdi:decimalPositions 1 ;
+                    cdi:isRequired true ;
+                    cdi:nullSequence "-999.9" ;
+                    cdi:scale 1 ;
+                    cdif:format "0.0" ;
+                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/measurementDepth> ;
+                    cdif:index 1 ;
+                    cdif:physicalDataType "Numeric" ],
                 [ cdi:decimalPositions 2 ;
                     cdi:defaultValue "NaN" ;
                     cdi:isRequired false ;
@@ -890,14 +898,6 @@ contentSize), and full schema:subjectOf CatalogRecord.
                     cdif:format "0.00" ;
                     cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/seaWaterTemp> ;
                     cdif:index 2 ;
-                    cdif:physicalDataType "Numeric" ],
-                [ cdi:decimalPositions 1 ;
-                    cdi:isRequired true ;
-                    cdi:nullSequence "-999.9" ;
-                    cdi:scale 1 ;
-                    cdif:format "0.0" ;
-                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/measurementDepth> ;
-                    cdif:index 1 ;
                     cdif:physicalDataType "Numeric" ],
                 [ cdi:isRequired true ;
                     cdi:length 20 ;
@@ -1048,12 +1048,10 @@ type: object
 properties:
   '@context':
     type: object
-    description: Additional JSON-LD namespace prefixes for discovery and data description.
+    description: 'Additional JSON-LD namespace prefixes used by the data description
+      properties: cdi (DDI-CDI) and cdif. Discovery''s prefixes (geosparql, dqv) are
+      declared by the Discovery profile, which uses them.'
     properties:
-      geosparql:
-        const: http://www.opengis.net/ont/geosparql#
-      dqv:
-        const: http://www.w3.org/ns/dqv#
       cdi:
         const: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
       cdif:

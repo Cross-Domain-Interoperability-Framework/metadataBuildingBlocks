@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.schemaorgProperties.agentInRole` *v0.1*
 
-Schema to documennt a person or organization in a role relative to some resoruce, uses schema.org/Role construct. Defines properties: @type, schema:roleName, schema:contributor. Uses building blocks: definedTerm (schemaorgProperties), person (schemaorgProperties), organization (schemaorgProperties).
+Schema to document a person or organization in a role relative to some resource, uses schema.org/Role construct. Defines properties: @type, schema:roleName, schema:contributor. Uses building blocks: definedTerm (schemaorgProperties), person (schemaorgProperties), organization (schemaorgProperties).
 
 [*Status*](http://www.opengis.net/def/status): Under development
 

@@ -211,7 +211,7 @@ $defs:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
   CdifCodelistConcept:
     description: A SKOS Concept constrained for CDIF codelist use. Must have a resolvable
-      @id, skos:inScheme, skos:notation, and skos:prefLabel. Becasue JSON-LD is an
+      @id, skos:inScheme, skos:notation, and skos:prefLabel. Because JSON-LD is an
       open-world implementation, any other skos properties may be included.
     type: object
     properties:

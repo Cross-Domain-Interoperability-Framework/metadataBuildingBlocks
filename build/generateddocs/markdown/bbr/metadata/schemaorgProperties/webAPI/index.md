@@ -775,7 +775,7 @@ ex:WebAPIInput_format a schema1:PropertyValueSpecification ;
 
 ```yaml
 $schema: https://json-schema.org/draft/2020-12/schema
-title: Direct data access to a resource via web servcie
+title: Direct data access to a resource via web service
 description: use schema.org Action to document url or url template and parameters
   to request data through a web accessible location. At this point, schema is set
   up for one action-- an HTTP Get that requests data. The url template parameters

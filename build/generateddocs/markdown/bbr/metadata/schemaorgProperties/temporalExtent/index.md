@@ -494,7 +494,7 @@ $defs:
       time:hasTRS:
         type: string
         description: identifier for a temporal reference system; default is million
-          years before prsent as a decimal number
+          years before present as a decimal number
         default: http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime
         x-jsonld-id: http://www.w3.org/2006/time#hasTRS
       time:numericPosition:
