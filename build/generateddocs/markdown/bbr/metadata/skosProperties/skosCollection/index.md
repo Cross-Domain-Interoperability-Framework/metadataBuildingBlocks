@@ -182,25 +182,12 @@ $defs:
     properties:
       '@context':
         description: JSON-LD context declaring the skos namespace prefix.
-        anyOf:
-        - type: object
-          properties:
-            skos:
-              const: http://www.w3.org/2004/02/skos/core#
-          required:
-          - skos
-        - type: array
-          items:
-            anyOf:
-            - type: string
-            - type: object
-          contains:
-            type: object
-            properties:
-              skos:
-                const: http://www.w3.org/2004/02/skos/core#
-            required:
-            - skos
+        type: object
+        properties:
+          skos:
+            const: http://www.w3.org/2004/02/skos/core#
+        required:
+        - skos
       '@id':
         type: string
         description: URI identifier for this collection.
@@ -277,25 +264,12 @@ $defs:
     properties:
       '@context':
         description: JSON-LD context declaring the skos namespace prefix.
-        anyOf:
-        - type: object
-          properties:
-            skos:
-              const: http://www.w3.org/2004/02/skos/core#
-          required:
-          - skos
-        - type: array
-          items:
-            anyOf:
-            - type: string
-            - type: object
-          contains:
-            type: object
-            properties:
-              skos:
-                const: http://www.w3.org/2004/02/skos/core#
-            required:
-            - skos
+        type: object
+        properties:
+          skos:
+            const: http://www.w3.org/2004/02/skos/core#
+        required:
+        - skos
       '@id':
         type: string
         description: URI identifier for this ordered collection.
