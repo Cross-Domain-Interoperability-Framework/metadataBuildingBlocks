@@ -49,11 +49,22 @@ cdifd:CDIFCodelistConceptShape a sh:NodeShape ;
             sh:message "Every concept must declare skos:inScheme referencing its ConceptScheme." ;
             sh:path skos:inScheme ] ,
         [ a sh:PropertyShape ;
-            sh:minCount 1 ;
-            sh:message "skos:prefLabel is required on every concept." ;
-            sh:path skos:prefLabel ] ,
-        [ a sh:PropertyShape ;
             sh:datatype xsd:string ;
             sh:minCount 1 ;
             sh:message "skos:notation is required on every concept." ;
             sh:path skos:notation ] .
+
+# prefLabel on a codelist concept, checked here only when the concept is NOT typed
+# skos:Concept. A typed concept is already held to prefLabel by
+# skosv:conceptPrefLabelProperty (skosProperties/skosConcept), which reaches every
+# bundle this file reaches, so checking it here too reported one missing label
+# twice. Codelist concepts need not be typed, and for an untyped one this is the
+# only prefLabel check. A separate node shape, so the or-failure reports this
+# message rather than the IRI message above.
+cdifd:CDIFCodelistConceptPrefLabelShape a sh:NodeShape ;
+    sh:targetObjectsOf skos:hasTopConcept ;
+    sh:targetObjectsOf skos:narrower ;
+    sh:or ( [ sh:class skos:Concept ]
+            [ sh:path skos:prefLabel ;
+              sh:minCount 1 ] ) ;
+    sh:message "skos:prefLabel is required on every concept." .
