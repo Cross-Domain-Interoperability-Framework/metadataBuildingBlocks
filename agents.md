@@ -1747,6 +1747,18 @@ per-file extension difference (`CDIFXASDocumentImplementationGuide.md` cites
 `example_dds_framed.jsonld` as the profile-canonical reference, so that name is load-bearing).
 `tools/sync_release_repos.py --check` now reports 12.
 
+**The published schema carries a root `$id`; mBB's does not (since 2026-11-29).** For the repos in
+`SCHEMA_IDS` (the seven 2.0 modules and `profile-niaid`), the sync inserts
+`"$id": "https://w3id.org/cdif/<profile>/<version>/schema"` after `"$schema"` in the copy it writes,
+so the release file differs from `resolvedSchema.json` by that one line, and `--check` compares
+against the stamped text, not the raw file. An entry is allowed only where that w3id URL redirects
+to the repo's own published file, so the `$id` is also its fetch address; that is why the doc-*
+composites (no conformance URI), `profile-provenance` and `profile-access` (no `/schema` rule yet)
+and `XAS-CDIF` (`xasCore/1.2/schema` resolves to the `xasCore` source) have none. **When a
+profile version changes, change its `SCHEMA_IDS` entry and its w3id rule together.** Adding the
+`$id` is safe only while no resolved schema has a `$ref` outside its own document (checked: none
+does), because `$id` sets the base URI relative references resolve against.
+
 **Release model (from v1.1.0, 2026-09-10).** `main` in each release repo is the **current
 release**; GitHub Pages serves it, so the published URLs always show the newest release. New
 work goes on an `updates` branch and reaches `main` by pull request — `main` is protected

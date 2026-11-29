@@ -7,7 +7,8 @@ protected; changes reach it by pull request). Check the checked-out branch befor
 running with --apply, or a sync lands somewhere unintended.
 
 For each (release_repo, mbb_source) pair:
-  - Copy mbb_source/resolvedSchema.json -> release_repo/<StructuredSchema>
+  - Copy mbb_source/resolvedSchema.json -> release_repo/<StructuredSchema>,
+    adding a root "$id" for repos listed in SCHEMA_IDS
   - Run validate_shacl --emit-shapes mbb_source -> release_repo/<Rules.shacl>
   - For each mbb_source/example*.json, copy -> release_repo/examples/<name>
 
@@ -20,6 +21,7 @@ Usage:
     python tools/sync_release_repos.py --apply --repo profile-core   # one repo
 """
 import argparse
+import json
 import shutil
 import subprocess
 import sys
@@ -81,6 +83,64 @@ EXAMPLE_RENAMES = {
     "XAS-CDIF/release": {"example_dds_framed.json": "example_dds_framed.jsonld"},
 }
 
+# The JSON Schema $id stamped on each published StructuredSchema (Wackerow's schema
+# review J2). An entry belongs here only when that w3id URL redirects to THIS repo's
+# published file, so the $id is both the schema's identifier and where it can be
+# fetched; the version in it is the profile version records claim in their catalog
+# record conformsTo. Checked 2026-11-29: each /2.0/schema rule 303s to the repo's
+# `updates` copy, niaid/1.0/schema to the profile-niaid Pages copy. Left out on
+# purpose: the doc-* composites (no conformance URI of their own), profile-provenance
+# and profile-access (no /2.0/schema rule yet: 404), and XAS-CDIF (xasCore/1.2/schema
+# resolves to the xasCore source in mBB, a different file). When a profile version
+# changes, change its entry here and its w3id rule together.
+# mBB's resolvedSchema.json carries no $id: the $id is added only to the published copy.
+# Safe because no resolved schema has a $ref outside its own document, so the base URI
+# an $id sets changes how nothing resolves.
+SCHEMA_IDS = {
+    "profile-core": "https://w3id.org/cdif/core/2.0/schema",
+    "profile-discovery": "https://w3id.org/cdif/discovery/2.0/schema",
+    "profile-manifest": "https://w3id.org/cdif/manifest/2.0/schema",
+    "profile-datadescription": "https://w3id.org/cdif/data_description/2.0/schema",
+    "profile-datastructure": "https://w3id.org/cdif/data_structure/2.0/schema",
+    "profile-codelist": "https://w3id.org/cdif/codelist/2.0/schema",
+    "profile-conceptscheme": "https://w3id.org/cdif/conceptscheme/2.0/schema",
+    "profile-niaid": "https://w3id.org/cdif/niaid/1.0/schema",
+}
+
+
+def published_schema_text(mbb_schema: Path, repo: str) -> str:
+    """The StructuredSchema text a release repo should hold: mBB's resolvedSchema.json,
+    with `"$id"` inserted after `"$schema"` when the repo has an entry in SCHEMA_IDS.
+
+    The line is inserted into the text rather than by re-serializing the JSON, so the
+    published copy keeps the resolver's exact formatting and differs from mBB's by one
+    line, which keeps a sync diff readable.
+    """
+    text = mbb_schema.read_bytes().decode("utf-8").replace("\r\n", "\n")
+    sid = SCHEMA_IDS.get(repo)
+    if not sid:
+        return text
+    lines = text.split("\n")
+    if not lines[1].lstrip().startswith('"$schema"'):
+        raise ValueError(f"{mbb_schema}: expected \"$schema\" on line 2 to place $id after it")
+    if '"$id"' in lines[2]:
+        raise ValueError(f"{mbb_schema}: already has a root $id")
+    indent = lines[1][: len(lines[1]) - len(lines[1].lstrip())]
+    lines.insert(2, f'{indent}"$id": "{sid}",')
+    out = "\n".join(lines)
+    json.loads(out)  # still valid JSON
+    return out
+
+
+def text_differs(text: str, dst: Path) -> bool:
+    """True if dst's content differs from `text`, ignoring line endings (see file_differs)."""
+    if not dst.exists():
+        return True
+    try:
+        return dst.read_bytes().decode("utf-8").replace("\r\n", "\n") != text
+    except UnicodeDecodeError:
+        return True
+
 
 def file_differs(src: Path, dst: Path) -> bool:
     """True if the two files differ in content, ignoring line endings.
@@ -128,9 +188,9 @@ def sync_repo(repo: str, src_rel: str, schema_name: str, shacl_name: str, apply:
     rel_schema = release / schema_name
     if not mbb_schema.exists():
         result["schema"] = f"SKIP: {mbb_schema} not found"
-    elif file_differs(mbb_schema, rel_schema):
+    elif text_differs(published := published_schema_text(mbb_schema, repo), rel_schema):
         if apply:
-            shutil.copy2(mbb_schema, rel_schema)
+            rel_schema.write_bytes(published.encode("utf-8"))
         result["schema"] = "WOULD COPY" if not apply else "copied"
     else:
         result["schema"] = "identical"
