@@ -83,7 +83,6 @@
     "schema:additionalType": {
       "description": "identifiers for datatypes from other vocabularies (not schema.org) that apply to this metadata.",
       "type": "array",
-      "minItems": 0,
       "items": {
         "$ref": "#/$defs/cdifConceptOrTermOrString"
       }
@@ -129,7 +128,6 @@
     "schema:conditionsOfAccess": {
       "description": "text statement of conditions for use and access; if an online resource documents the restrictions or a URI is used to identify the conditions, recommend using schema:CreativeWork to provide a label (name) and an identifier (URI or URL). ",
       "type": "array",
-      "minItems": 0,
       "items": {
         "anyOf": [
           {
@@ -148,7 +146,6 @@
     "schema:license": {
       "description": "legal statement of conditions for use and access; recommend using schema:CreativeWork to provide a label (name) for the license, and an identifier. Sources of license identifiers: https://opensource.org/licenses/, https://creativecommons.org/about/cclicenses/, https://spdx.org/licenses/, http://cor.esipfed.org/ont/earthcube/swl. If only a string is provided, it should be an identifier for the license, ideally a resolvable URI",
       "type": "array",
-      "minItems": 0,
       "items": {
         "anyOf": [
           {
@@ -1210,13 +1207,9 @@
                                 "items": {
                                   "type": "string"
                                 },
-                                "allOf": [
-                                  {
-                                    "contains": {
-                                      "const": "cdi:StructuredDataSet"
-                                    }
-                                  }
-                                ]
+                                "contains": {
+                                  "const": "cdi:StructuredDataSet"
+                                }
                               },
                               "cdif:hasPhysicalMapping": {
                                 "type": "array",
@@ -1266,13 +1259,9 @@
                                   "type": "string"
                                 },
                                 "minItems": 2,
-                                "allOf": [
-                                  {
-                                    "contains": {
-                                      "const": "cdi:TabularTextDataSet"
-                                    }
-                                  }
-                                ]
+                                "contains": {
+                                  "const": "cdi:TabularTextDataSet"
+                                }
                               },
                               "cdi:arrayBase": {
                                 "type": "integer"
@@ -1472,8 +1461,7 @@
           },
           "schema:linkRelationship": {
             "$ref": "#/$defs/cdifConceptOrTermOrString",
-            "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for.",
-            "default": "missing"
+            "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for."
           },
           "schema:target": {
             "type": "object",
@@ -1515,7 +1503,6 @@
     "schema:publishingPrinciples": {
       "description": "FDOF digitalObjectMutability, RDA digitalObjectPolicy, FDOF PersistencyPolicy. Policies related to maintenance, update, expected time to live. If an online resource documents the policies or a URI is used to identify the conditions, recommend using schema:CreativeWork to provide a label (name) and an identifier (URI or URL).",
       "type": "array",
-      "minItems": 0,
       "items": {
         "anyOf": [
           {
@@ -2077,8 +2064,7 @@
                                         },
                                         "schema:linkRelationship": {
                                           "$ref": "#/$defs/cdifConceptOrTermOrString",
-                                          "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for.",
-                                          "default": "missing"
+                                          "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for."
                                         },
                                         "schema:target": {
                                           "type": "object",
@@ -4520,22 +4506,18 @@
           ],
           "type": "array",
           "items": {
-            "anyOf": [
-              {
-                "type": "string",
-                "enum": [
-                  "schema:Organization",
-                  "schema:FundingAgency",
-                  "schema:Consortium",
-                  "schema:Corporation",
-                  "schema:EducationalOrganization",
-                  "schema:FundingScheme",
-                  "schema:GovernmentOrganization",
-                  "schema:NGO",
-                  "schema:Project",
-                  "schema:ResearchOrganization"
-                ]
-              }
+            "type": "string",
+            "enum": [
+              "schema:Organization",
+              "schema:FundingAgency",
+              "schema:Consortium",
+              "schema:Corporation",
+              "schema:EducationalOrganization",
+              "schema:FundingScheme",
+              "schema:GovernmentOrganization",
+              "schema:NGO",
+              "schema:Project",
+              "schema:ResearchOrganization"
             ]
           },
           "contains": {
@@ -4701,8 +4683,7 @@
           "description": "string label associated with the variable in the dataset serialization"
         },
         "schema:description": {
-          "type": "string",
-          "default": "missing"
+          "type": "string"
         },
         "schema:alternateName": {
           "type": "array",
@@ -5286,8 +5267,8 @@
                         "schema:url": {
                           "type": "string",
                           "format": "uri",
-                          "description": "Web location of a page describing the codelist.",
-                          "default": "missing"
+                          "description": "Web location of a page describing the codelist. Where there is none, use the OGC nil URI http://www.opengis.net/def/nil/OGC/0/missing, the default.",
+                          "default": "http://www.opengis.net/def/nil/OGC/0/missing"
                         },
                         "schema:license": {
                           "description": "License for the codelist.",
@@ -5751,8 +5732,8 @@
                         "schema:url": {
                           "type": "string",
                           "format": "uri",
-                          "description": "Web location of a page describing the codelist.",
-                          "default": "missing"
+                          "description": "Web location of a page describing the codelist. Where there is none, use the OGC nil URI http://www.opengis.net/def/nil/OGC/0/missing, the default.",
+                          "default": "http://www.opengis.net/def/nil/OGC/0/missing"
                         },
                         "schema:license": {
                           "description": "License for the codelist.",
@@ -8999,8 +8980,7 @@
                               },
                               "schema:linkRelationship": {
                                 "$ref": "#/$defs/cdifConceptOrTermOrString",
-                                "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for.",
-                                "default": "missing"
+                                "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for."
                               },
                               "schema:target": {
                                 "type": "object",
