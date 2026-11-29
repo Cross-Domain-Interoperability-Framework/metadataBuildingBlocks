@@ -7,8 +7,8 @@ Profile for the schema.org implementation of the [Cross Domain Interoperability 
 - **cdifCore** -- all required and optional core metadata properties
 - **Discovery properties** -- measurement technique, variables measured, spatial/temporal coverage, quality measurements
 - **Data description extensions**:
-  - `schema:variableMeasured` items at this level require `cdi:InstanceVariable` typing and `cdif:physicalDataType`
-  - `schema:distribution` items may include `cdi:characterSet`, `cdif:fileSize`, `cdif:fileSizeUofM`
+  - `schema:variableMeasured` items at this level require `cdi:InstanceVariable` typing; `cdif:physicalDataType` is optional but recommended
+  - `schema:distribution` items may include `cdi:characterSet`, `cdi:fingerprint` and `schema:contentSize` (file size, a string such as `"1.2 MB"`)
   - `cdif:hasPrimaryKey` points at a `cdif:Key` node (via the `cdifKey` building block)
   - `cdif:statistics` carries one or more `cdi:Statistics` bundles or a `cdi:StatisticsCollection` (via the `cdifStatistics` building block)
 
