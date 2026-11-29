@@ -506,7 +506,7 @@ x-defs:
           enum:
           - cdi:InstanceVariable
       cdif:physicalDataType:
-        description: identifier or name for the data type concept.
+        description: identifier or name for the data type concept. Optional, but recommended.
         x-jsonld-id: https://w3id.org/cdif/physicalDataType
         allOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifInstanceVariable/$defs/cdifConceptOrTermOrString
@@ -2309,9 +2309,9 @@ x-defs:
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCodelist/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
 title: CDIF Data Description properties
-description: Additional constraints for CDIF data description level. Adds cdif:physicalDataType
-  requirement on variableMeasured items and distribution-level cdi properties for
-  file characterization (characterSet, fileSize, fileSizeUofM).
+description: Additional constraints for CDIF data description level. Recommends (but
+  does not require) cdif:physicalDataType on variableMeasured items, and adds distribution-level
+  cdi properties for file characterization (characterSet, fileSize, fileSizeUofM).
 type: object
 properties:
   '@context':
@@ -2374,7 +2374,8 @@ properties:
       allOf:
       - type: object
         description: All variableMeasured items at data description level must have
-          an @id and cdif:physicalDataType so physical mappings can reference them.
+          an @id so physical mappings can reference them. cdif:physicalDataType is
+          optional but recommended.
         properties:
           '@id':
             type: string
