@@ -129,6 +129,8 @@ metadataBuildingBlocks/
 │   ├── validate_instance.py         # Profile-aware validation tool
 │   ├── validate_examples.py         # Validates all examples against resolved schemas (JSON Schema only)
 │   ├── validate_shacl.py            # Standalone SHACL validation for a BB/profile (gathers rules transitively, expands JSON-LD, runs pyshacl)
+│   ├── test_fail_cases.py           # Do tests/*-fail.json fail JSON Schema for the reason their filename names? (--strict, --coverage)
+│   ├── cross_check_fail_cases.py    # Does SHACL also flag each tests/*-fail.json? Report-only JSON Schema vs SHACL disagreements (see below)
 │   ├── cdif_record_to_html.py       # Renders a CDIF record as tabbed HTML; tabs chosen from the record's declared conformsTo (see below)
 │   ├── cdif_viewer_app.py          # Pick-and-render app for the above; opens a file, a URL or a sample (stdlib http.server)
 │   ├── augment_register.py          # Adds resolvedSchema URLs to register.json
@@ -1262,6 +1264,45 @@ python tools/validate_shacl.py _sources/profiles/cdifCompositeProfile/DiscoveryD
 **Requirements:** `pyshacl` (pulls in `rdflib`, which also provides the JSON-LD parser). Install with `pip install --user pyshacl`.
 
 **Caveat:** it reimplements rule-bundling from the `_sources` `$ref` graph rather than the OGC `build/` bundle, so it can drift from what CI validates — verify against a CI run before treating it as authoritative.
+
+## cross_check_fail_cases.py
+
+The SHACL half of the negative tests. `test_fail_cases.py --strict` proves each
+`tests/*-fail.json` fails **JSON Schema** for the reason its filename names; this runs each one
+through its block's SHACL bundle — built by `validate_shacl.py`'s own functions, so it is the
+bundle `--emit-shapes` writes — with pyshacl `advanced=True`, and reports whether SHACL flags the
+same defect. A disagreement is a finding to read, not a failure: **report-only, always exits 0**
+(1 only if no case matched or `--self-test` fails).
+
+```bash
+python tools/cross_check_fail_cases.py --self-test   # run FIRST: proves the harness can see a flag
+python tools/cross_check_fail_cases.py               # every case: table + counts
+python tools/cross_check_fail_cases.py -f odrl -v    # substring filter; -v lists the new results
+```
+
+Verdicts: `agree` (a new Violation/Warning whose path, message or shape names the property),
+`missed` (a shape that constrains the property selects the node carrying it, and nothing fired),
+`untargeted` (a rule exists but no shape holding it selects that node — usually a standalone item
+fragment whose shape targets it by position in a record), `no-rule` (no `sh:path` is the property),
+`no-shapes` (empty bundle), `error`. "The property" is the last `-`-separated segment of the
+filename stem, matched exactly to an IRI's local name.
+
+Two things it does that a naive version gets wrong:
+
+- **"New" is against the block's valid examples, keyed on the constraint component too.** One
+  `sh:message` often sits above both a `minCount` and a `datatype`, so `schema:description: 42`
+  is reported under *"A description of the resource is recommended"* — the same message a record
+  lacking a description raises. Without the component in the key, that real flag was discarded
+  as pre-existing and three composites read `missed`.
+- **Targeting is measured, not assumed.** Each targeted shape gets a probe copy carrying its
+  targets and an always-failing `sh:class`, so pyshacl lists exactly the nodes it selects. This is
+  the "a harness that builds a node the shape cannot select reports clean on both sides" trap
+  turned into a verdict (`untargeted`), rather than a silent pass.
+
+**Result on 2026-11-29:** over the 138 cases on `main`, agree 54, missed 27, untargeted 16,
+no-rule 31, no-shapes 10, error 0; with the 24 cases from `tests/fill-negative-gaps` (162),
+agree 63, missed 31, untargeted 18, no-rule 37, no-shapes 13. The commit that added the tool records which disagreements are shape
+defects and which are expected; re-run rather than trusting these numbers.
 
 ## cdif_record_to_html.py
 
