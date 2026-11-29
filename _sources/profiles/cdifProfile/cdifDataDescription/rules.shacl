@@ -42,23 +42,13 @@ cdifd:dataDescriptionDatasetShape
 		sh:message "A Dataset declaring conformance to the data_description profile must carry at least one schema:variableMeasured." ;
 	] .
 
-# At the data description level, variableMeasured items typed as
-# cdi:InstanceVariable must include cdif:physicalDataType.
-cdifd:dataDescriptionVariableShape
-	a sh:NodeShape;
-	sh:targetClass cdi:InstanceVariable ;
-    sh:property [
-      sh:path cdif:physicalDataType ;
-      sh:minCount 1 ;
-      sh:severity sh:Warning ;
-      sh:or (
-        [sh:nodeKind sh:IRI]
-        [sh:datatype xsd:string ;
-          sh:minLength 1 ]
-        [sh:class schema:DefinedTerm]
-      ) ;
-      sh:message "For data description level, a cdi:InstanceVariable should specify cdif:physicalDataType."
-    ] .
+# cdif:physicalDataType on a cdi:InstanceVariable is optional but recommended.
+# Both halves of that rule live in cdifDataType/cdifInstanceVariable/rules.shacl
+# (cdifd:CDIFxasInstanceVariableShape: a Warning when it is absent, a Warning when
+# its value is not an IRI, a non-empty string or an identified DefinedTerm), which
+# reaches every bundle this file reaches. cdifd:dataDescriptionVariableShape stood
+# here until 2026-11-29 and restated both, under one message that described only
+# presence, so one missing or malformed value was reported twice.
 
 cdifd:CDIFDataDescriptionConformsToShape a sh:NodeShape ;
     sh:target [
