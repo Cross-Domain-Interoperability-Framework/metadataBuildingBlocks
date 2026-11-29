@@ -243,7 +243,16 @@
           },
           "schema:documentation": {
             "type": "string",
-            "description": "a document that provides a machine-actionable description of a service instance. Examples include OpenAPI documents, OGC Capabilities documents. Software designed to utilise a particular service type will typically include functionality to parse such a description document and engage with the service endpoint. If such a document is available for the service instance providing the resource distribution, it should be included in the distribution metadata."
+            "format": "uri",
+            "description": "a document that provides a machine-actionable description of a service instance. Examples include OpenAPI documents, OGC Capabilities documents. Software designed to utilise a particular service type will typically include functionality to parse such a description document and engage with the service endpoint. If such a document is available for the service instance providing the resource distribution, it should be included in the distribution metadata.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/Shared_8425d567"
+              }
+            ]
           },
           "@id": {
             "type": "string"
@@ -351,8 +360,16 @@
             }
           },
           "schema:termsOfService": {
-            "type": "string",
-            "description": "Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole."
+            "description": "Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole.",
+            "anyOf": [
+              {
+                "type": "string",
+                "default": "not specified"
+              },
+              {
+                "$ref": "#/$defs/Shared_8425d567"
+              }
+            ]
           },
           "schema:potentialAction": {
             "type": "array",
@@ -1932,64 +1949,6 @@
         "skos:inScheme"
       ]
     },
-    "Shared_d6f157fd": {
-      "@id": {
-        "type": "string"
-      },
-      "@type": {
-        "default": [
-          "schema:Organization"
-        ],
-        "type": "array",
-        "items": {
-          "type": "string",
-          "enum": [
-            "schema:Organization"
-          ]
-        }
-      },
-      "schema:additionalType": {
-        "type": "array",
-        "items": {
-          "type": "string",
-          "description": "Additional type URI or label"
-        }
-      },
-      "schema:name": {
-        "type": "string",
-        "description": "string label for organization that is meaningful for human users"
-      },
-      "schema:alternateName": {
-        "description": "other labels by which the organization might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        ]
-      },
-      "schema:description": {
-        "type": "string",
-        "description": "additional information about the agent or their relation to the described resource"
-      },
-      "schema:identifier": {
-        "type": "string",
-        "description": "identifier for organization"
-      },
-      "schema:sameAs": {
-        "type": "array",
-        "description": "other identifiers for the organization",
-        "items": {
-          "type": "string",
-          "description": "Alternate identifier or URL"
-        }
-      }
-    },
     "Shared_6c636ddd": {
       "description": "Either construct, or both. A labeled link is a schema:CreativeWork at a URL; a dcat:Relationship is DCAT's association class for a typed relation to another resource. A node may declare both -- CDIF's own relation examples do -- but NEITHER IS REQUIRED TO ACCOMPANY THE OTHER.\nThat is the whole point of the anyOf. Until 2026-09-08 this block's Relation half required contains: dcat:Relationship while the labeled-link half required contains: schema:CreativeWork, and under allOf both applied to every instance, so an ordinary labeled link was unsatisfiable. Of profile-core's licenses the 29 plain strings and 1 @id-reference passed while the 10 that followed schema.org's own recommendation -- \"use schema:CreativeWork to provide a label (name) for the license\" -- failed. 412782113 fixed that by deleting the dcat:Relationship mandate outright, which left the JSON Schema with no notion of dcat:Relationship at all while rules.shacl went on targeting it as a class. A pure DCAT relation then met a SHACL requirement with no schema counterpart. This anyOf restores the type to the schema WITHOUT restoring the conjunction.",
       "default": [
@@ -2232,6 +2191,64 @@
         "required": [
           "schema:url"
         ]
+      }
+    },
+    "Shared_d6f157fd": {
+      "@id": {
+        "type": "string"
+      },
+      "@type": {
+        "default": [
+          "schema:Organization"
+        ],
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "schema:Organization"
+          ]
+        }
+      },
+      "schema:additionalType": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "description": "Additional type URI or label"
+        }
+      },
+      "schema:name": {
+        "type": "string",
+        "description": "string label for organization that is meaningful for human users"
+      },
+      "schema:alternateName": {
+        "description": "other labels by which the organization might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "schema:description": {
+        "type": "string",
+        "description": "additional information about the agent or their relation to the described resource"
+      },
+      "schema:identifier": {
+        "type": "string",
+        "description": "identifier for organization"
+      },
+      "schema:sameAs": {
+        "type": "array",
+        "description": "other identifiers for the organization",
+        "items": {
+          "type": "string",
+          "description": "Alternate identifier or URL"
+        }
       }
     },
     "Shared_122938fb": {
