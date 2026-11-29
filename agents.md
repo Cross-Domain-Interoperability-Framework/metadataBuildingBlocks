@@ -490,6 +490,14 @@ supports (`detect_conformance`: presence ASK + per-class content SHACL), in
   2026-11-24). `load_bb_conformance` globs the sidecars from a working tree, so an
   uncommitted sidecar changes what one checkout detects and nothing else — which is why
   they are tracked.
+- **Core's presence ASK is its whole required set**, not a marker: every property
+  `cdifCore/schema.yaml` requires that RDF can show (the dataset's IRI, `name`, `identifier`,
+  `dateModified`, `license`/`conditionsOfAccess`, `url`/`distribution`, the bundle landing-page
+  rule, and the `subjectOf` catalog record's `@id`, `@type`, `additionalType` and `about`). Two
+  exceptions: `@context` is JSON syntax, and the record's `dcterms:conformsTo` is the claim
+  detection is compared with, so requiring it would make detection circular. Until 2026-11-28 the
+  ASK was name + identifier only, so a record lacking access, license or dateModified was detected,
+  and its Core claim reported CONSISTENT, while it failed the Core JSON Schema.
 - Both halves are read from the **source** document, never the framed one. Framing
   drops evidence below `schema:distribution`, so detecting from a framed result
   under-reports and manufactures over-claims for correct records.
