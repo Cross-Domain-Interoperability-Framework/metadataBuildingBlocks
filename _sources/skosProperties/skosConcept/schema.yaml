@@ -238,7 +238,12 @@ $defs:
         description: The text content.
       '@language':
         type: string
-        description: BCP 47 language tag (e.g. en, fr, de).
+        description: BCP 47 language tag (e.g. en, en-GB, zh-Hant-TW).
+        pattern: '^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$'
     required:
     - '@value'
     - '@language'
+    # Exactly @value and @language (Wackerow's schema review C6 / H10): until 2026-11-29 the object
+    # was open, so @type beside @language -- an invalid JSON-LD value object -- passed, and the
+    # three copies of this definition disagreed on whether @language was required.
+    additionalProperties: false
