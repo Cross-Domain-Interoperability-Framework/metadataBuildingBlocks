@@ -16,15 +16,29 @@ ex:gom-temp-cube-2025 a schema1:Dataset ;
     schema1:distribution [ a cdi:PhysicalDataSet,
                 cdi:StructuredDataSet,
                 schema1:DataDownload ;
+            schema1:contentSize "184.6 MB" ;
             schema1:contentUrl "https://example.org/data/gom-temp-cube-2025.nc" ;
             schema1:encodingFormat "application/x-netcdf" ;
             schema1:name "Gulf of Maine temperature cube (NetCDF-4)" ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "SHA256" ;
                     spdx:checksumValue "9f3c1a0b4e8d2f1e7a6c5b4d3a2918f0e1d2c3b4a5968778a9b0c1d2e3f40516" ] ;
-            cdif:fileSize 1.846e+02 ;
-            cdif:fileSizeUofM "MB" ;
             cdif:hasPhysicalMapping [ cdi:isRequired true ;
+                    cdi:locator "/time" ;
+                    cdif:format "days since 2024-01-01" ;
+                    cdif:formats_InstanceVariable ex:var-time ;
+                    cdif:physicalDataType "int32" ],
+                [ cdi:isRequired true ;
+                    cdi:locator "/lon" ;
+                    cdif:format "decimal" ;
+                    cdif:formats_InstanceVariable ex:var-lon ;
+                    cdif:physicalDataType "float32" ],
+                [ cdi:isRequired true ;
+                    cdi:locator "/lat" ;
+                    cdif:format "decimal" ;
+                    cdif:formats_InstanceVariable ex:var-lat ;
+                    cdif:physicalDataType "float32" ],
+                [ cdi:isRequired true ;
                     cdi:locator "/temperature" ;
                     cdi:nullSequence "NaN" ;
                     cdif:format "decimal" ;
@@ -34,21 +48,6 @@ ex:gom-temp-cube-2025 a schema1:Dataset ;
                     cdi:locator "/depth" ;
                     cdif:format "decimal" ;
                     cdif:formats_InstanceVariable ex:var-depth ;
-                    cdif:physicalDataType "float32" ],
-                [ cdi:isRequired true ;
-                    cdi:locator "/lat" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-lat ;
-                    cdif:physicalDataType "float32" ],
-                [ cdi:isRequired true ;
-                    cdi:locator "/time" ;
-                    cdif:format "days since 2024-01-01" ;
-                    cdif:formats_InstanceVariable ex:var-time ;
-                    cdif:physicalDataType "int32" ],
-                [ cdi:isRequired true ;
-                    cdi:locator "/lon" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-lon ;
                     cdif:physicalDataType "float32" ] ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID <https://doi.org> ;

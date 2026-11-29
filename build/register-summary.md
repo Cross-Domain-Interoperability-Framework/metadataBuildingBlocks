@@ -378,7 +378,7 @@ Conceptual variable with a substantive value domain specified.
 
 **Type:** schema
 
-Additional constraints for CDIF data description level. Adds cdif:physicalDataType requirement on variableMeasured items and distribution-level cdi properties for file characterization (characterSet, fileSize, fileSizeUofM). Used by CDIFDataDescriptionProfile and CDIFcompleteProfile profiles.
+Additional constraints for CDIF data description level. Recommends (but does not require) cdif:physicalDataType on variableMeasured items, and adds distribution-level properties for file characterization (cdi:characterSet, cdi:fingerprint). File size is schema:contentSize, defined on every distribution. Used by CDIFDataDescriptionProfile and CDIFcompleteProfile profiles.
 
 ### `cdif.bbr.metadata.xasProperties.xasOptional` — Optional Fields for XAS data
 

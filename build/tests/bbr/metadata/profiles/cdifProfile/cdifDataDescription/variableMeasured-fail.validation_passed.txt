@@ -1,5 +1,5 @@
 Validation report for cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription - CDIF Data Description
-Generated 2026-11-29T19:32:43.300504+00:00
+Generated 2026-11-29T19:54:28.038438+00:00
 === General ===
 Test was expected to fail and it did.
 === End General ===
@@ -22,9 +22,10 @@ Failed validating 'required' in schema:
      'description': 'Additional constraints for CDIF data description '
                     'level. Recommends (but does not require) '
                     'cdif:physicalDataType on variableMeasured items, and '
-                    'adds distribution-level cdi properties for file '
-                    'characterization (characterSet, fileSize, '
-                    'fileSizeUofM).',
+                    'adds distribution-level properties for file '
+                    'characterization (cdi:characterSet, cdi:fingerprint). '
+                    'File size is schema:contentSize, defined on every '
+                    'distribution.',
      'type': 'object',
      'properties': {'@context': {'type': 'object',
                                  'description': 'Additional JSON-LD '
@@ -457,8 +458,7 @@ On instance:
                               'schema:contentUrl': 'https://example.org/downloads/ocean-temp-2025.csv',
                               'schema:encodingFormat': ['text/csv'],
                               'cdi:characterSet': 'UTF-8',
-                              'cdif:fileSize': 1.2,
-                              'cdif:fileSizeUofM': 'MB',
+                              'schema:contentSize': '1.2 MB',
                               'cdi:isDelimited': True,
                               'cdi:delimiter': ',',
                               'cdi:hasHeader': True,
@@ -508,8 +508,7 @@ On instance:
                               'schema:contentUrl': 'https://example.org/downloads/ocean-temp-2025.nc',
                               'schema:encodingFormat': ['application/x-netcdf'],
                               'cdi:characterSet': 'UTF-8',
-                              'cdif:fileSize': 240.0,
-                              'cdif:fileSizeUofM': 'MB',
+                              'schema:contentSize': '240.0 MB',
                               'cdif:hasPhysicalMapping': [{'cdif:physicalDataType': 'float32',
                                                            'cdi:locator': '/measurements/seaWaterTemperature',
                                                            'cdi:nullSequence': 'NaN',
@@ -531,70 +530,70 @@ Violation (sh:MinCountConstraintComponent):
   Result path: schema1:variableMeasured
   Message: A Dataset declaring conformance to the data_description profile must carry at least one schema:variableMeasured.
 Focus nodes for _sources/profiles/cdifProfile/cdifDataDescription/rules.shacl:
- - Shape cdifd:structuredDataSetLocatorMappingShape/sh:property/sh:node: *none*
  - Shape cdifd:datasetScopeStatisticsShape: *none*
- - Shape cdifd:CDIFDataDescriptionConformsToShape: *none*
+ - Shape cdifd:structuredDataSetLocatorMappingShape/sh:property/sh:node: *none*
  - Shape cdifd:structuredDataSetLocatorMappingShape: <https://example.org/dataset/oceanTemp2025>/schema1:distribution
  - Shape cdifd:dataDescriptionDatasetShape: *none*
+ - Shape cdifd:CDIFDataDescriptionConformsToShape: *none*
 
 Validation result for _sources/cdifDataType/cdifInstanceVariable/rules.shacl: no results
 Focus nodes for _sources/cdifDataType/cdifInstanceVariable/rules.shacl:
- - Shape _:n3c15da6012da4bdf924a0911dcdd958db74: *none*
- - Shape cdifd:CDIFxasInstanceVariableShape: *none*
- - Shape cdifd:QualifiesCoherenceShape: *none*
- - Shape _:n3c15da6012da4bdf924a0911dcdd958db68: *none*
+ - Shape _:nf03a16438805428991365bf1c1f4b7a1b71: *none*
+ - Shape _:nf03a16438805428991365bf1c1f4b7a1b68: *none*
+ - Shape _:nf03a16438805428991365bf1c1f4b7a1b18: *none*
+ - Shape _:nf03a16438805428991365bf1c1f4b7a1b21: *none*
  - Shape cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first: *none*
- - Shape _:n3c15da6012da4bdf924a0911dcdd958db73: *none*
- - Shape _:n3c15da6012da4bdf924a0911dcdd958db11: *none*
- - Shape _:n3c15da6012da4bdf924a0911dcdd958db76: *none*
- - Shape _:n3c15da6012da4bdf924a0911dcdd958db21: *none*
- - Shape _:n3c15da6012da4bdf924a0911dcdd958db18: *none*
- - Shape cdifd:QualifiesRequiredForAttributeShape: *none*
- - Shape cdifd:CDIFInstanceVariableShape/sh:property/sh:or/rdf:first: *none*
- - Shape _:n3c15da6012da4bdf924a0911dcdd958db67: *none*
- - Shape _:n3c15da6012da4bdf924a0911dcdd958db14: *none*
- - Shape _:n3c15da6012da4bdf924a0911dcdd958db12: *none*
- - Shape cdifd:CDIFInstanceVariableShape: *none*
- - Shape _:n3c15da6012da4bdf924a0911dcdd958db71: *none*
- - Shape _:n3c15da6012da4bdf924a0911dcdd958db19: *none*
- - Shape _:n3c15da6012da4bdf924a0911dcdd958db72: *none*
- - Shape _:n3c15da6012da4bdf924a0911dcdd958db70: *none*
- - Shape _:n3c15da6012da4bdf924a0911dcdd958db17: *none*
  - Shape cdifd:QualifiesNotAllowedWithoutAttributeShape: *none*
+ - Shape _:nf03a16438805428991365bf1c1f4b7a1b73: *none*
+ - Shape _:nf03a16438805428991365bf1c1f4b7a1b76: *none*
+ - Shape cdifd:CDIFInstanceVariableShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:QualifiesRequiredForAttributeShape: *none*
+ - Shape _:nf03a16438805428991365bf1c1f4b7a1b74: *none*
+ - Shape _:nf03a16438805428991365bf1c1f4b7a1b72: *none*
+ - Shape _:nf03a16438805428991365bf1c1f4b7a1b17: *none*
+ - Shape _:nf03a16438805428991365bf1c1f4b7a1b15: *none*
+ - Shape cdifd:CDIFxasInstanceVariableShape: *none*
+ - Shape _:nf03a16438805428991365bf1c1f4b7a1b16: *none*
+ - Shape _:nf03a16438805428991365bf1c1f4b7a1b19: *none*
+ - Shape cdifd:QualifiesCoherenceShape: *none*
+ - Shape _:nf03a16438805428991365bf1c1f4b7a1b67: *none*
+ - Shape cdifd:CDIFInstanceVariableShape: *none*
+ - Shape _:nf03a16438805428991365bf1c1f4b7a1b14: *none*
+ - Shape _:nf03a16438805428991365bf1c1f4b7a1b70: *none*
+ - Shape _:nf03a16438805428991365bf1c1f4b7a1b12: *none*
  - Shape cdifd:InstanceVariableRepresentedVariableExclusivityShape: *none*
- - Shape _:n3c15da6012da4bdf924a0911dcdd958db16: *none*
- - Shape _:n3c15da6012da4bdf924a0911dcdd958db15: *none*
+ - Shape _:nf03a16438805428991365bf1c1f4b7a1b11: *none*
 
 Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:
- - Shape _:nbe590c80e46d48daba1376e9d5b79474b4: *none*
- - Shape cdifd:CDIFDefinedTermShape: *none*
+ - Shape _:ne11313f0553a463692dc8f35dee0a42cb26: *none*
  - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape: *none*
+ - Shape _:ne11313f0553a463692dc8f35dee0a42cb19: *none*
+ - Shape _:ne11313f0553a463692dc8f35dee0a42cb7: *none*
+ - Shape _:ne11313f0553a463692dc8f35dee0a42cb4: *none*
+ - Shape _:ne11313f0553a463692dc8f35dee0a42cb6: *none*
  - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
- - Shape _:nbe590c80e46d48daba1376e9d5b79474b6: *none*
- - Shape _:nbe590c80e46d48daba1376e9d5b79474b19: *none*
- - Shape _:nbe590c80e46d48daba1376e9d5b79474b26: *none*
- - Shape _:nbe590c80e46d48daba1376e9d5b79474b8: *none*
- - Shape _:nbe590c80e46d48daba1376e9d5b79474b10: *none*
- - Shape _:nbe590c80e46d48daba1376e9d5b79474b7: *none*
+ - Shape _:ne11313f0553a463692dc8f35dee0a42cb10: *none*
+ - Shape _:ne11313f0553a463692dc8f35dee0a42cb8: *none*
  - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*
- - Shape _:nbe590c80e46d48daba1376e9d5b79474b5: *none*
+ - Shape _:ne11313f0553a463692dc8f35dee0a42cb5: *none*
 
 Validation result for _sources/schemaorgProperties/identifier/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:
- - Shape _:n2c30ce9e41ea481d9871528cfc790f97b11: *none*
- - Shape _:n2c30ce9e41ea481d9871528cfc790f97b25: *none*
- - Shape _:n2c30ce9e41ea481d9871528cfc790f97b10: *none*
- - Shape _:n2c30ce9e41ea481d9871528cfc790f97b23: *none*
  - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*
- - Shape _:n2c30ce9e41ea481d9871528cfc790f97b20: *none*
- - Shape cdifd:CDIFIdentifierTypeTermShape: *none*
  - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*
- - Shape _:n2c30ce9e41ea481d9871528cfc790f97b21: *none*
- - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*
- - Shape _:n2c30ce9e41ea481d9871528cfc790f97b22: *none*
+ - Shape _:n44509d782f6c4da58de09ccb7b56de85b22: *none*
+ - Shape _:n44509d782f6c4da58de09ccb7b56de85b21: *none*
+ - Shape _:n44509d782f6c4da58de09ccb7b56de85b25: *none*
+ - Shape _:n44509d782f6c4da58de09ccb7b56de85b11: *none*
+ - Shape _:n44509d782f6c4da58de09ccb7b56de85b10: *none*
  - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape _:n44509d782f6c4da58de09ccb7b56de85b23: *none*
+ - Shape _:n44509d782f6c4da58de09ccb7b56de85b20: *none*
  - Shape cdifd:CDIFIdentifierShape: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierTypeTermShape: *none*
 
 Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results
 Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:
@@ -605,46 +604,46 @@ Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:
 Validation result for _sources/cdifDataType/cdifStatistics/rules.shacl: no results
 Focus nodes for _sources/cdifDataType/cdifStatistics/rules.shacl:
  - Shape cdifd:cdifStatisticsShape: *none*
- - Shape cdifd:cdifCategoryStatisticShape: *none*
  - Shape cdifd:cdifStatisticsCollectionShape: *none*
+ - Shape cdifd:cdifCategoryStatisticShape: *none*
 
 Validation result for _sources/schemaorgProperties/variableMeasured/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/variableMeasured/rules.shacl:
- - Shape _:n94013cf0c9cc40a7957cfde0c760b61bb9: *none*
- - Shape _:n94013cf0c9cc40a7957cfde0c760b61bb31: *none*
- - Shape _:n94013cf0c9cc40a7957cfde0c760b61bb11: *none*
- - Shape _:n94013cf0c9cc40a7957cfde0c760b61bb6: *none*
- - Shape _:n94013cf0c9cc40a7957cfde0c760b61bb15: *none*
+ - Shape _:n693a15e5e6a843ddab50bbafb05e16bfb45: *none*
+ - Shape _:n693a15e5e6a843ddab50bbafb05e16bfb38: *none*
  - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*
- - Shape _:n94013cf0c9cc40a7957cfde0c760b61bb13: *none*
- - Shape _:n94013cf0c9cc40a7957cfde0c760b61bb52: *none*
- - Shape _:n94013cf0c9cc40a7957cfde0c760b61bb8: *none*
- - Shape _:n94013cf0c9cc40a7957cfde0c760b61bb39: *none*
+ - Shape _:n693a15e5e6a843ddab50bbafb05e16bfb15: *none*
  - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*
- - Shape _:n94013cf0c9cc40a7957cfde0c760b61bb45: *none*
+ - Shape _:n693a15e5e6a843ddab50bbafb05e16bfb30: *none*
+ - Shape _:n693a15e5e6a843ddab50bbafb05e16bfb53: *none*
+ - Shape _:n693a15e5e6a843ddab50bbafb05e16bfb52: *none*
  - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*
+ - Shape _:n693a15e5e6a843ddab50bbafb05e16bfb46: *none*
+ - Shape _:n693a15e5e6a843ddab50bbafb05e16bfb11: *none*
+ - Shape _:n693a15e5e6a843ddab50bbafb05e16bfb31: *none*
+ - Shape _:n693a15e5e6a843ddab50bbafb05e16bfb12: *none*
+ - Shape _:n693a15e5e6a843ddab50bbafb05e16bfb10: *none*
  - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*
+ - Shape _:n693a15e5e6a843ddab50bbafb05e16bfb13: *none*
+ - Shape _:n693a15e5e6a843ddab50bbafb05e16bfb39: *none*
  - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*
- - Shape _:n94013cf0c9cc40a7957cfde0c760b61bb30: *none*
- - Shape _:n94013cf0c9cc40a7957cfde0c760b61bb53: *none*
- - Shape _:n94013cf0c9cc40a7957cfde0c760b61bb5: *none*
- - Shape _:n94013cf0c9cc40a7957cfde0c760b61bb46: *none*
+ - Shape _:n693a15e5e6a843ddab50bbafb05e16bfb8: *none*
+ - Shape _:n693a15e5e6a843ddab50bbafb05e16bfb6: *none*
+ - Shape _:n693a15e5e6a843ddab50bbafb05e16bfb9: *none*
+ - Shape _:n693a15e5e6a843ddab50bbafb05e16bfb5: *none*
  - Shape cdifd:CDIFVariableMeasuredShape: *none*
- - Shape _:n94013cf0c9cc40a7957cfde0c760b61bb10: *none*
- - Shape _:n94013cf0c9cc40a7957cfde0c760b61bb38: *none*
- - Shape _:n94013cf0c9cc40a7957cfde0c760b61bb12: *none*
 
 Validation result for _sources/schemaorgProperties/labeledLink/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:
- - Shape _:neb5500fa0e0746de818d0c7da2218f5db5: *none*
- - Shape _:neb5500fa0e0746de818d0c7da2218f5db15: *none*
- - Shape _:neb5500fa0e0746de818d0c7da2218f5db6: *none*
- - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*
- - Shape _:neb5500fa0e0746de818d0c7da2218f5db4: *none*
- - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*
- - Shape cdifd:CDIFRelationShape: *none*
- - Shape _:neb5500fa0e0746de818d0c7da2218f5db7: *none*
+ - Shape _:n6f0e0745132f4649868fe07b5244d335b7: *none*
  - Shape cdifd:CDIFLabeledLinkShape: *none*
+ - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*
+ - Shape _:n6f0e0745132f4649868fe07b5244d335b5: *none*
+ - Shape _:n6f0e0745132f4649868fe07b5244d335b15: *none*
+ - Shape _:n6f0e0745132f4649868fe07b5244d335b4: *none*
+ - Shape _:n6f0e0745132f4649868fe07b5244d335b6: *none*
+ - Shape cdifd:CDIFRelationShape: *none*
 
 Validation result for _sources/cdifDataType/cdifKey/rules.shacl: no results
 Focus nodes for _sources/cdifDataType/cdifKey/rules.shacl:
@@ -652,30 +651,30 @@ Focus nodes for _sources/cdifDataType/cdifKey/rules.shacl:
 
 Validation result for _sources/cdifDataType/cdifPhysicalMapping/rules.shacl: no results
 Focus nodes for _sources/cdifDataType/cdifPhysicalMapping/rules.shacl:
- - Shape cdifd:tabularTextDataSetMappingsShape: <https://example.org/dataset/oceanTemp2025>/schema1:distribution
  - Shape cdifd:physicalMappingShape: *none*
+ - Shape cdifd:tabularTextDataSetMappingsShape: <https://example.org/dataset/oceanTemp2025>/schema1:distribution
 
 Validation result for _sources/cdifDataType/cdifValueDomain/rules.shacl: no results
 Focus nodes for _sources/cdifDataType/cdifValueDomain/rules.shacl:
- - Shape cdifd:cdifSubstantiveValueDomainShape: *none*
- - Shape cdifd:cdifValueAndConceptDescriptionBoundsShape: *none*
  - Shape cdifd:cdifSentinelValueDomainShape: *none*
- - Shape cdifd:cdifValueDomainEnumerationRedundancyShape: *none*
  - Shape cdifd:cdifValueDomainContinuousNotEnumerableShape: *none*
+ - Shape cdifd:cdifValueDomainEnumerationRedundancyShape: *none*
+ - Shape cdifd:cdifValueAndConceptDescriptionBoundsShape: *none*
+ - Shape cdifd:cdifSubstantiveValueDomainShape: *none*
 
 Validation result for _sources/cdifDataType/cdifEnumerationDomain/rules.shacl: no results
 Focus nodes for _sources/cdifDataType/cdifEnumerationDomain/rules.shacl:
- - Shape cdifd:cdifEnumerationDomainShape: *none*
- - Shape cdifd:cdifEnumerationDomainValuesStatedShape/sh:or/rdf:first: *none*
- - Shape cdifd:cdifEnumerationDomainValuesStatedShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape cdifd:cdifEnumerationDomainValuesStatedShape: *none*
+ - Shape cdifd:cdifEnumerationDomainValuesStatedShape/sh:or/rdf:first: *none*
+ - Shape cdifd:cdifEnumerationDomainShape: *none*
+ - Shape cdifd:cdifEnumerationDomainValuesStatedShape/sh:or/rdf:rest/rdf:first: *none*
 
 Validation result for _sources/profiles/cdifProfile/cdifCodelist/rules.shacl: no results
 Focus nodes for _sources/profiles/cdifProfile/cdifCodelist/rules.shacl:
- - Shape cdifd:CDIFCodelistConceptShape: *none*
  - Shape cdifd:CDIFCodelistShape: *none*
- - Shape cdifd:CDIFCodelistConceptPrefLabelShape: *none*
  - Shape cdifd:CDIFCodelistConceptPrefLabelShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFCodelistConceptPrefLabelShape: *none*
+ - Shape cdifd:CDIFCodelistConceptShape: *none*
 
 === End SHACL ===
 

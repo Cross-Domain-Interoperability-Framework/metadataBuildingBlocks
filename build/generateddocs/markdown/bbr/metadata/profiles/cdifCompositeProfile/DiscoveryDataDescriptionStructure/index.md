@@ -745,8 +745,7 @@ optional Attribute) and its own cdif:Key.
         "text/csv"
       ],
       "cdi:characterSet": "UTF-8",
-      "cdif:fileSize": 2.4,
-      "cdif:fileSizeUofM": "MB",
+      "schema:contentSize": "2.4 MB",
       "cdi:isDelimited": true,
       "cdi:delimiter": ",",
       "cdi:hasHeader": true,
@@ -1020,8 +1019,7 @@ optional Attribute) and its own cdif:Key.
               "text/csv"
             ],
             "cdi:characterSet": "UTF-8",
-            "cdif:fileSize": 0.5,
-            "cdif:fileSizeUofM": "MB",
+            "schema:contentSize": "0.5 MB",
             "cdi:isDelimited": true,
             "cdi:delimiter": ",",
             "cdi:hasHeader": true,
@@ -1515,8 +1513,7 @@ optional Attribute) and its own cdif:Key.
         "text/csv"
       ],
       "cdi:characterSet": "UTF-8",
-      "cdif:fileSize": 2.4,
-      "cdif:fileSizeUofM": "MB",
+      "schema:contentSize": "2.4 MB",
       "cdi:isDelimited": true,
       "cdi:delimiter": ",",
       "cdi:hasHeader": true,
@@ -1790,8 +1787,7 @@ optional Attribute) and its own cdif:Key.
               "text/csv"
             ],
             "cdi:characterSet": "UTF-8",
-            "cdif:fileSize": 0.5,
-            "cdif:fileSizeUofM": "MB",
+            "schema:contentSize": "0.5 MB",
             "cdi:isDelimited": true,
             "cdi:delimiter": ",",
             "cdi:hasHeader": true,
@@ -2003,27 +1999,26 @@ optional Attribute) and its own cdif:Key.
                             cdi:headerRowCount 1 ;
                             cdi:isDelimited true ;
                             cdi:isStructuredBy <https://example.org/struct/vitalsLong> ;
+                            schema1:contentSize "0.5 MB" ;
                             schema1:contentUrl "https://example.org/api/v1/collections/vitals/items?f=csv" ;
                             schema1:encodingFormat "text/csv" ;
                             schema1:name "Vitals API response (long format)" ;
-                            cdif:fileSize 5e-01 ;
-                            cdif:fileSizeUofM "MB" ;
-                            cdif:hasPhysicalMapping [ cdif:format "decimal" ;
-                                    cdif:formats_InstanceVariable <https://example.org/var/measureValue> ;
-                                    cdif:index 2 ;
-                                    cdif:physicalDataType "decimal" ],
-                                [ cdif:format "string" ;
-                                    cdif:formats_InstanceVariable <https://example.org/var/patientId> ;
-                                    cdif:index 0 ;
+                            cdif:hasPhysicalMapping [ cdif:format "string" ;
+                                    cdif:formats_InstanceVariable <https://example.org/var/measureName> ;
+                                    cdif:index 1 ;
                                     cdif:physicalDataType "string" ],
                                 [ cdif:format "ISO8601" ;
                                     cdif:formats_InstanceVariable <https://example.org/var/observedAt> ;
                                     cdif:index 3 ;
                                     cdif:physicalDataType "dateTime" ],
                                 [ cdif:format "string" ;
-                                    cdif:formats_InstanceVariable <https://example.org/var/measureName> ;
-                                    cdif:index 1 ;
-                                    cdif:physicalDataType "string" ] ] ;
+                                    cdif:formats_InstanceVariable <https://example.org/var/patientId> ;
+                                    cdif:index 0 ;
+                                    cdif:physicalDataType "string" ],
+                                [ cdif:format "decimal" ;
+                                    cdif:formats_InstanceVariable <https://example.org/var/measureValue> ;
+                                    cdif:index 2 ;
+                                    cdif:physicalDataType "decimal" ] ] ;
                     schema1:target [ a schema1:EntryPoint ;
                             schema1:contentType "text/csv" ;
                             schema1:description "OGC API Features endpoint returning vitals observations as long-format CSV." ;
@@ -2043,11 +2038,10 @@ optional Attribute) and its own cdif:Key.
             cdi:headerRowCount 1 ;
             cdi:isDelimited true ;
             cdi:isStructuredBy <https://example.org/struct/vitalsLong> ;
+            schema1:contentSize "2.4 MB" ;
             schema1:contentUrl "https://example.org/downloads/vitals-long.csv" ;
             schema1:encodingFormat "text/csv" ;
             schema1:name "vitals-long.csv" ;
-            cdif:fileSize 2.4e+00 ;
-            cdif:fileSizeUofM "MB" ;
             cdif:hasPhysicalMapping [ cdif:format "decimal" ;
                     cdif:formats_InstanceVariable <https://example.org/var/measureValue> ;
                     cdif:index 2 ;
@@ -2056,14 +2050,14 @@ optional Attribute) and its own cdif:Key.
                     cdif:formats_InstanceVariable <https://example.org/var/measureName> ;
                     cdif:index 1 ;
                     cdif:physicalDataType "string" ],
-                [ cdif:format "string" ;
-                    cdif:formats_InstanceVariable <https://example.org/var/patientId> ;
-                    cdif:index 0 ;
-                    cdif:physicalDataType "string" ],
                 [ cdif:format "ISO8601" ;
                     cdif:formats_InstanceVariable <https://example.org/var/observedAt> ;
                     cdif:index 3 ;
-                    cdif:physicalDataType "dateTime" ] ] ;
+                    cdif:physicalDataType "dateTime" ],
+                [ cdif:format "string" ;
+                    cdif:formats_InstanceVariable <https://example.org/var/patientId> ;
+                    cdif:index 0 ;
+                    cdif:physicalDataType "string" ] ] ;
     schema1:funding <https://example.org/grant/nih-R01-XXXX> ;
     schema1:identifier "https://doi.org/10.1234/vitals-long-2025" ;
     schema1:inLanguage "en" ;
@@ -2132,11 +2126,11 @@ optional Attribute) and its own cdif:Key.
             cdi:indexes <https://example.org/var/measureName> ;
             cdi:value 2 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/observedAt> ;
-            cdi:value 3 ],
-        [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/patientId> ;
-            cdi:value 1 ] .
+            cdi:value 1 ],
+        [ a cdi:ComponentPosition ;
+            cdi:indexes <https://example.org/var/observedAt> ;
+            cdi:value 3 ] .
 
 <https://example.org/grant/nih-R01-XXXX> a schema1:MonetaryGrant ;
     schema1:funder <https://ror.org/01cwqze88> ;
@@ -2166,11 +2160,11 @@ optional Attribute) and its own cdif:Key.
             cdi:indexes <https://example.org/var/measureName> ;
             cdi:value 2 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/patientId> ;
-            cdi:value 1 ],
-        [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/observedAt> ;
-            cdi:value 3 ] .
+            cdi:value 3 ],
+        [ a cdi:ComponentPosition ;
+            cdi:indexes <https://example.org/var/patientId> ;
+            cdi:value 1 ] .
 
 <https://example.org/struct/vitalsLong/rv/diastolicBP> a cdi:RepresentedVariable ;
     cdi:simpleUnitOfMeasure "mmHg" ;
@@ -2193,14 +2187,14 @@ optional Attribute) and its own cdif:Key.
     cdif:name "body_temperature_celsius" .
 
 <https://example.org/struct/vitalsLong/vd/measureName> a cdi:DescriptorValueDomain ;
-    cdif:takesValuesFrom [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/temperatureC> ;
-            cdif:value "temp_c" ],
-        [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/heartRate> ;
+    cdif:takesValuesFrom [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/heartRate> ;
             cdif:value "heart_rate" ],
-        [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/diastolicBP> ;
-            cdif:value "diastolic_bp" ],
         [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/systolicBP> ;
-            cdif:value "systolic_bp" ] .
+            cdif:value "systolic_bp" ],
+        [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/temperatureC> ;
+            cdif:value "temp_c" ],
+        [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/diastolicBP> ;
+            cdif:value "diastolic_bp" ] .
 
 <https://orcid.org/0000-0001-8898-3457> a schema1:Person ;
     schema1:identifier [ a schema1:PropertyValue ;

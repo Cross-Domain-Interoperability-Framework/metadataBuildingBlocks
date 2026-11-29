@@ -3,13 +3,13 @@
 
 `cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription` *v0.1*
 
-Additional constraints for CDIF data description level. Adds cdif:physicalDataType requirement on variableMeasured items and distribution-level cdi properties for file characterization (characterSet, fileSize, fileSizeUofM). Used by CDIFDataDescriptionProfile and CDIFcompleteProfile profiles.
+Additional constraints for CDIF data description level. Recommends (but does not require) cdif:physicalDataType on variableMeasured items, and adds distribution-level properties for file characterization (cdi:characterSet, cdi:fingerprint). File size is schema:contentSize, defined on every distribution. Used by CDIFDataDescriptionProfile and CDIFcompleteProfile profiles.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
 ## Description
 
-Additional constraints for CDIF data description level metadata. Adds the `cdif:physicalDataType` requirement on variableMeasured items (PropertyValue-type variables must specify their physical data type at this level). Adds distribution-level properties: `cdif:hasPhysicalMapping` (per-field physical mappings linking measured variables to their physical representation, via the `cdifPhysicalMapping` building block) and the file-characterization properties `cdi:characterSet`, `cdif:fileSize`, and `cdif:fileSizeUofM`.
+Additional constraints for CDIF data description level metadata. Recommends (but does not require) `cdif:physicalDataType` on variableMeasured items. Adds distribution-level properties: `cdif:hasPhysicalMapping` (per-field physical mappings linking measured variables to their physical representation, via the `cdifPhysicalMapping` building block) and the file-characterization properties `cdi:characterSet` and `cdi:fingerprint`. File size is `schema:contentSize` (a string such as `"1.2 MB"`), which every distribution already has.
 
 `cdi:isStructuredBy` is **not** part of the data description level — pointing a distribution at a full Data Structure node is a Data Structure profile concern. The data description level describes variables (`schema:variableMeasured` with `cdif:role`), the primary key (`cdif:hasPrimaryKey` on the dataset), summary statistics (`cdif:statistics`), and per-field physical mappings (`cdif:hasPhysicalMapping` on distributions).
 
@@ -175,7 +175,7 @@ Canonical ddicdiInstanceVariable requires only @type, so there is no
 ### Complete CDIF Data Description
 Ocean-temperature dataset with full data-description level properties
 including variable types, distribution file characterization (charset,
-fileSize, fileSizeUofM), and full schema:subjectOf CatalogRecord.
+contentSize), and full schema:subjectOf CatalogRecord.
 #### json
 ```json
 {
@@ -405,8 +405,7 @@ fileSize, fileSizeUofM), and full schema:subjectOf CatalogRecord.
         "text/csv"
       ],
       "cdi:characterSet": "UTF-8",
-      "cdif:fileSize": 1.2,
-      "cdif:fileSizeUofM": "MB",
+      "schema:contentSize": "1.2 MB",
       "cdi:isDelimited": true,
       "cdi:delimiter": ",",
       "cdi:hasHeader": true,
@@ -483,8 +482,7 @@ fileSize, fileSizeUofM), and full schema:subjectOf CatalogRecord.
         "application/x-netcdf"
       ],
       "cdi:characterSet": "UTF-8",
-      "cdif:fileSize": 240.0,
-      "cdif:fileSizeUofM": "MB",
+      "schema:contentSize": "240.0 MB",
       "cdif:hasPhysicalMapping": [
         {
           "cdif:physicalDataType": "float32",
@@ -748,8 +746,7 @@ fileSize, fileSizeUofM), and full schema:subjectOf CatalogRecord.
         "text/csv"
       ],
       "cdi:characterSet": "UTF-8",
-      "cdif:fileSize": 1.2,
-      "cdif:fileSizeUofM": "MB",
+      "schema:contentSize": "1.2 MB",
       "cdi:isDelimited": true,
       "cdi:delimiter": ",",
       "cdi:hasHeader": true,
@@ -826,8 +823,7 @@ fileSize, fileSizeUofM), and full schema:subjectOf CatalogRecord.
         "application/x-netcdf"
       ],
       "cdi:characterSet": "UTF-8",
-      "cdif:fileSize": 240.0,
-      "cdif:fileSizeUofM": "MB",
+      "schema:contentSize": "240.0 MB",
       "cdif:hasPhysicalMapping": [
         {
           "cdif:physicalDataType": "float32",
@@ -864,6 +860,23 @@ fileSize, fileSizeUofM), and full schema:subjectOf CatalogRecord.
 <https://example.org/dataset/oceanTemp2025> a schema1:Dataset ;
     schema1:dateModified "2025-09-01" ;
     schema1:distribution [ a cdi:PhysicalDataSet,
+                cdi:StructuredDataSet,
+                schema1:DataDownload ;
+            cdi:characterSet "UTF-8" ;
+            schema1:contentSize "240.0 MB" ;
+            schema1:contentUrl "https://example.org/downloads/ocean-temp-2025.nc" ;
+            schema1:encodingFormat "application/x-netcdf" ;
+            schema1:name "Ocean temperature NetCDF cube" ;
+            cdif:hasPhysicalMapping [ cdi:isRequired true ;
+                    cdi:locator "/measurements/seaWaterTemperature" ;
+                    cdi:nullSequence "NaN" ;
+                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/seaWaterTemp> ;
+                    cdif:physicalDataType "float32" ],
+                [ cdi:isRequired true ;
+                    cdi:locator "/coordinates/depth" ;
+                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/measurementDepth> ;
+                    cdif:physicalDataType "float32" ] ],
+        [ a cdi:PhysicalDataSet,
                 cdi:TabularTextDataSet,
                 schema1:DataDownload ;
             cdi:characterSet "UTF-8" ;
@@ -876,19 +889,26 @@ fileSize, fileSizeUofM), and full schema:subjectOf CatalogRecord.
             cdi:skipBlankRows true ;
             cdi:skipRows 0 ;
             cdi:trim "Both" ;
+            schema1:contentSize "1.2 MB" ;
             schema1:contentUrl "https://example.org/downloads/ocean-temp-2025.csv" ;
             schema1:encodingFormat "text/csv" ;
             schema1:name "Ocean temperature CSV" ;
-            cdif:fileSize 1.2e+00 ;
-            cdif:fileSizeUofM "MB" ;
-            cdif:hasPhysicalMapping [ cdi:isRequired true ;
+            cdif:hasPhysicalMapping [ cdi:isRequired false ;
+                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/sourceCruise> ;
+                    cdif:index 4 ;
+                    cdif:physicalDataType "String" ],
+                [ cdi:decimalPositions 1 ;
+                    cdi:isRequired true ;
+                    cdi:nullSequence "-999.9" ;
+                    cdi:scale 1 ;
+                    cdif:format "0.0" ;
+                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/measurementDepth> ;
+                    cdif:index 1 ;
+                    cdif:physicalDataType "Numeric" ],
+                [ cdi:isRequired true ;
                     cdi:length 20 ;
                     cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/stationId> ;
                     cdif:index 0 ;
-                    cdif:physicalDataType "String" ],
-                [ cdi:isRequired false ;
-                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/sourceCruise> ;
-                    cdif:index 4 ;
                     cdif:physicalDataType "String" ],
                 [ cdi:decimalPositions 2 ;
                     cdi:defaultValue "NaN" ;
@@ -901,36 +921,10 @@ fileSize, fileSizeUofM), and full schema:subjectOf CatalogRecord.
                     cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/seaWaterTemp> ;
                     cdif:index 2 ;
                     cdif:physicalDataType "Numeric" ],
-                [ cdi:decimalPositions 1 ;
-                    cdi:isRequired true ;
-                    cdi:nullSequence "-999.9" ;
-                    cdi:scale 1 ;
-                    cdif:format "0.0" ;
-                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/measurementDepth> ;
-                    cdif:index 1 ;
-                    cdif:physicalDataType "Numeric" ],
                 [ cdi:isRequired false ;
                     cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/qcFlag> ;
                     cdif:index 3 ;
-                    cdif:physicalDataType "Integer" ] ],
-        [ a cdi:PhysicalDataSet,
-                cdi:StructuredDataSet,
-                schema1:DataDownload ;
-            cdi:characterSet "UTF-8" ;
-            schema1:contentUrl "https://example.org/downloads/ocean-temp-2025.nc" ;
-            schema1:encodingFormat "application/x-netcdf" ;
-            schema1:name "Ocean temperature NetCDF cube" ;
-            cdif:fileSize 2.4e+02 ;
-            cdif:fileSizeUofM "MB" ;
-            cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                    cdi:locator "/measurements/seaWaterTemperature" ;
-                    cdi:nullSequence "NaN" ;
-                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/seaWaterTemp> ;
-                    cdif:physicalDataType "float32" ],
-                [ cdi:isRequired true ;
-                    cdi:locator "/coordinates/depth" ;
-                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/measurementDepth> ;
-                    cdif:physicalDataType "float32" ] ] ;
+                    cdif:physicalDataType "Integer" ] ] ;
     schema1:identifier "https://doi.org/10.1234/ocean-temp-2025" ;
     schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
     schema1:name "Ocean Temperature Monitoring Data" ;
@@ -1048,7 +1042,8 @@ $schema: https://json-schema.org/draft/2020-12/schema
 title: CDIF Data Description properties
 description: Additional constraints for CDIF data description level. Recommends (but
   does not require) cdif:physicalDataType on variableMeasured items, and adds distribution-level
-  cdi properties for file characterization (characterSet, fileSize, fileSizeUofM).
+  properties for file characterization (cdi:characterSet, cdi:fingerprint). File size
+  is schema:contentSize, defined on every distribution.
 type: object
 properties:
   '@context':
