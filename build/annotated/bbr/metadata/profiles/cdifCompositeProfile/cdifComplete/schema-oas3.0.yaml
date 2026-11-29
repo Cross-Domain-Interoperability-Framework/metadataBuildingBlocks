@@ -941,9 +941,12 @@ x-defs:
             description: Identifier for this LongDataStructure node
           cdi:has_DataStructureComponent:
             type: array
-            description: A LongDataStructure must include exactly one IdentifierComponent,
+            description: 'A LongDataStructure must include exactly one IdentifierComponent,
               exactly one VariableDescriptorComponent, exactly one VariableValueComponent,
-              plus zero or more AttributeComponents.
+              plus zero or more AttributeComponents. Those three required components
+              must be given inline: the schema recognises a component by its @type,
+              which an @id reference does not carry, so a reference cannot count as
+              one of them. AttributeComponents may be given inline or as @id references.'
             items:
               anyOf:
               - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent/$defs/IdentifierComponent

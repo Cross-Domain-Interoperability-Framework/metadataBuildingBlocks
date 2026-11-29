@@ -459,11 +459,11 @@ ComponentPosition wrapper.
 
 <https://example.org/struct/vitalsLong/pk> a cdif:Key ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/patientId> ;
-            cdi:value 1 ],
-        [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/observedAt> ;
             cdi:value 3 ],
+        [ a cdi:ComponentPosition ;
+            cdi:indexes <https://example.org/var/patientId> ;
+            cdi:value 1 ],
         [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/measureName> ;
             cdi:value 2 ] .
@@ -849,11 +849,11 @@ each cell in the cube.
 
 <https://example.org/struct/salesCube/pk> a cdif:Key ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/quarter> ;
-            cdi:value 2 ],
-        [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/country> ;
             cdi:value 1 ],
+        [ a cdi:ComponentPosition ;
+            cdi:indexes <https://example.org/var/quarter> ;
+            cdi:value 2 ],
         [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/productCategory> ;
             cdi:value 3 ] .
@@ -1658,9 +1658,12 @@ $defs:
         description: Identifier for this LongDataStructure node
       cdi:has_DataStructureComponent:
         type: array
-        description: A LongDataStructure must include exactly one IdentifierComponent,
+        description: 'A LongDataStructure must include exactly one IdentifierComponent,
           exactly one VariableDescriptorComponent, exactly one VariableValueComponent,
-          plus zero or more AttributeComponents.
+          plus zero or more AttributeComponents. Those three required components must
+          be given inline: the schema recognises a component by its @type, which an
+          @id reference does not carry, so a reference cannot count as one of them.
+          AttributeComponents may be given inline or as @id references.'
         items:
           anyOf:
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/IdentifierComponent
