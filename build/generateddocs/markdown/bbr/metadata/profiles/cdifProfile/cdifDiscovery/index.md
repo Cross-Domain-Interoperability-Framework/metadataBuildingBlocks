@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery` *v0.1*
 
-Profile module for discovery metadata. Currently a thin wrapper that composes cdifCore; reserved for discovery-specific extensions (measurement technique, spatial/temporal coverage, quality measurements) that are not part of the cdifCore foundation. INTERPROFILE DEPENDENCY: cdifCore (cdifProfile).
+Profile module that adds discovery properties to a CDIF record: measurement technique, variables measured, spatial and temporal coverage, quality measurements, and the catalog record's discovery conformance. It does not include cdifCore, so on its own it requires nothing; a complete discovery record is validated against the CoreDiscovery composite (cdifCore + cdifDiscovery), published as doc-corediscovery. INTERPROFILE DEPENDENCY: used with cdifCore (cdifProfile), which the composite supplies.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -13,25 +13,33 @@ Profile module for discovery metadata. Currently a thin wrapper that composes cd
 
 Profile module for discovery metadata.
 
-## Status
+## Scope
 
-Placeholder. Currently composes cdifCore via `allOf`; reserved for future
-discovery-specific extensions that are not part of the cdifCore foundation
-(e.g. measurement technique, spatial/temporal coverage, quality measurements
-when those are split out of cdifCore).
+Adds the discovery properties to a CDIF record: `schema:measurementTechnique`,
+`schema:variableMeasured`, `schema:spatialCoverage`, `schema:temporalCoverage`,
+`dqv:hasQualityMeasurement`, and the catalog record's discovery conformance on
+`schema:subjectOf`. All are optional.
+
+This module does **not** include cdifCore, so its schema on its own requires nothing:
+an empty object validates. A complete discovery record is validated against the
+`CoreDiscovery` composite (`allOf` of cdifCore and cdifDiscovery), published as
+[doc-corediscovery](https://github.com/Cross-Domain-Interoperability-Framework/doc-corediscovery).
 
 ## Interprofile dependencies
 
-- `cdifCore` (cdifProfile) — composed via `allOf`
+- `cdifCore` (cdifProfile) — used with it; the `CoreDiscovery` composite supplies it
 
 ## Schema
 
 ```yaml
 $schema: https://json-schema.org/draft/2020-12/schema
 title: CDIF Discovery
-description: Profile module for discovery metadata. Currently a thin wrapper that
-  composes cdifCore; reserved for discovery-specific extensions that are not part
-  of the cdifCore foundation.
+description: 'Profile module that adds discovery properties to a CDIF record: measurement
+  technique, variables measured, spatial and temporal coverage, quality measurements,
+  and the catalog record''s discovery conformance. It does not include cdifCore, so
+  on its own it requires nothing (an empty object validates). A complete discovery
+  record is validated against the CoreDiscovery composite (cdifCore + cdifDiscovery),
+  published as doc-corediscovery.'
 type: object
 properties:
   '@context':
