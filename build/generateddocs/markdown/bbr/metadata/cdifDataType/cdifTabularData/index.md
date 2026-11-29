@@ -172,20 +172,20 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdi:isDelimited
     cdi:skipBlankRows false ;
     cdi:skipInitialSpace true ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "countRows" ;
-            schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
-            schema1:value 1500 ],
-        [ a schema1:PropertyValue ;
             schema1:name "countColumns" ;
             schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
-            schema1:value 5 ] ;
-    cdif:hasPhysicalMapping [ cdif:formats_InstanceVariable ex:var-station-id ;
-            cdif:index 0 ;
-            cdif:physicalDataType "String" ],
-        [ cdif:format "float64" ;
+            schema1:value 5 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "countRows" ;
+            schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
+            schema1:value 1500 ] ;
+    cdif:hasPhysicalMapping [ cdif:format "float64" ;
             cdif:formats_InstanceVariable ex:var-temperature ;
             cdif:index 1 ;
-            cdif:physicalDataType "Numeric" ] .
+            cdif:physicalDataType "Numeric" ],
+        [ cdif:formats_InstanceVariable ex:var-station-id ;
+            cdif:index 0 ;
+            cdif:physicalDataType "String" ] .
 
 
 ```
@@ -462,9 +462,8 @@ properties:
     items:
       type: string
     minItems: 2
-    allOf:
-    - contains:
-        const: cdi:TabularTextDataSet
+    contains:
+      const: cdi:TabularTextDataSet
   cdi:arrayBase:
     type: integer
     x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/arrayBase

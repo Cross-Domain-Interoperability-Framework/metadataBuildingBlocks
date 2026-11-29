@@ -80,7 +80,6 @@ x-defs:
         description: identifiers for datatypes from other vocabularies (not schema.org)
           that apply to this metadata.
         type: array
-        minItems: 0
         items:
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCore/$defs/cdifConceptOrTermOrString
         x-jsonld-id: http://schema.org/additionalType
@@ -125,7 +124,6 @@ x-defs:
           recommend using schema:CreativeWork to provide a label (name) and an identifier
           (URI or URL). '
         type: array
-        minItems: 0
         items:
           anyOf:
           - type: string
@@ -142,7 +140,6 @@ x-defs:
           http://cor.esipfed.org/ont/earthcube/swl. If only a string is provided,
           it should be an identifier for the license, ideally a resolvable URI'
         type: array
-        minItems: 0
         items:
           anyOf:
           - type: string
@@ -187,7 +184,6 @@ x-defs:
           recommend using schema:CreativeWork to provide a label (name) and an identifier
           (URI or URL).
         type: array
-        minItems: 0
         items:
           anyOf:
           - type: string
@@ -1605,7 +1601,6 @@ x-defs:
           value or a plain string label. Required: a typed link whose relationship
           is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink
           is for.'
-        default: missing
         x-jsonld-id: http://schema.org/linkRelationship
         allOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.linkRole/$defs/cdifConceptOrTermOrString
@@ -2288,19 +2283,18 @@ x-defs:
         - schema:Organization
         type: array
         items:
-          anyOf:
-          - type: string
-            enum:
-            - schema:Organization
-            - schema:FundingAgency
-            - schema:Consortium
-            - schema:Corporation
-            - schema:EducationalOrganization
-            - schema:FundingScheme
-            - schema:GovernmentOrganization
-            - schema:NGO
-            - schema:Project
-            - schema:ResearchOrganization
+          type: string
+          enum:
+          - schema:Organization
+          - schema:FundingAgency
+          - schema:Consortium
+          - schema:Corporation
+          - schema:EducationalOrganization
+          - schema:FundingScheme
+          - schema:GovernmentOrganization
+          - schema:NGO
+          - schema:Project
+          - schema:ResearchOrganization
         contains:
           enum:
           - schema:Organization
@@ -2720,7 +2714,6 @@ x-defs:
         x-jsonld-id: http://schema.org/name
       schema:description:
         type: string
-        default: missing
         x-jsonld-id: http://schema.org/description
       schema:alternateName:
         type: array
@@ -4728,10 +4721,9 @@ x-defs:
         type: array
         items:
           type: string
-        allOf:
-        - contains:
-            enum:
-            - cdi:StructuredDataSet
+        contains:
+          enum:
+          - cdi:StructuredDataSet
       cdif:hasPhysicalMapping:
         type: array
         description: Links variables to their physical representation in this dataset.
@@ -4769,10 +4761,9 @@ x-defs:
         items:
           type: string
         minItems: 2
-        allOf:
-        - contains:
-            enum:
-            - cdi:TabularTextDataSet
+        contains:
+          enum:
+          - cdi:TabularTextDataSet
       cdi:arrayBase:
         type: integer
         x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/arrayBase
@@ -7031,8 +7022,10 @@ x-defs:
       schema:url:
         type: string
         format: uri
-        description: Web location of a page describing the codelist.
-        default: missing
+        description: Web location of a page describing the codelist. Where there is
+          none, use the OGC nil URI http://www.opengis.net/def/nil/OGC/0/missing,
+          the default.
+        default: http://www.opengis.net/def/nil/OGC/0/missing
         x-jsonld-id: http://schema.org/url
       schema:license:
         description: License for the codelist.

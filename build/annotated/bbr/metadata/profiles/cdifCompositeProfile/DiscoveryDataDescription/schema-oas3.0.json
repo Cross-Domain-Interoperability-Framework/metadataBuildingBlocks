@@ -87,7 +87,6 @@
         "schema:additionalType": {
           "description": "identifiers for datatypes from other vocabularies (not schema.org) that apply to this metadata.",
           "type": "array",
-          "minItems": 0,
           "items": {
             "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCore/$defs/cdifConceptOrTermOrString"
           },
@@ -147,7 +146,6 @@
         "schema:conditionsOfAccess": {
           "description": "text statement of conditions for use and access; if an online resource documents the restrictions or a URI is used to identify the conditions, recommend using schema:CreativeWork to provide a label (name) and an identifier (URI or URL). ",
           "type": "array",
-          "minItems": 0,
           "items": {
             "anyOf": [
               {
@@ -171,7 +169,6 @@
         "schema:license": {
           "description": "legal statement of conditions for use and access; recommend using schema:CreativeWork to provide a label (name) for the license, and an identifier. Sources of license identifiers: https://opensource.org/licenses/, https://creativecommons.org/about/cclicenses/, https://spdx.org/licenses/, http://cor.esipfed.org/ont/earthcube/swl. If only a string is provided, it should be an identifier for the license, ideally a resolvable URI",
           "type": "array",
-          "minItems": 0,
           "items": {
             "anyOf": [
               {
@@ -224,7 +221,6 @@
         "schema:publishingPrinciples": {
           "description": "FDOF digitalObjectMutability, RDA digitalObjectPolicy, FDOF PersistencyPolicy. Policies related to maintenance, update, expected time to live. If an online resource documents the policies or a URI is used to identify the conditions, recommend using schema:CreativeWork to provide a label (name) and an identifier (URI or URL).",
           "type": "array",
-          "minItems": 0,
           "items": {
             "anyOf": [
               {
@@ -1038,7 +1034,6 @@
         },
         "schema:linkRelationship": {
           "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for.",
-          "default": "missing",
           "x-jsonld-id": "http://schema.org/linkRelationship",
           "allOf": [
             {
@@ -1860,22 +1855,18 @@
           ],
           "type": "array",
           "items": {
-            "anyOf": [
-              {
-                "type": "string",
-                "enum": [
-                  "schema:Organization",
-                  "schema:FundingAgency",
-                  "schema:Consortium",
-                  "schema:Corporation",
-                  "schema:EducationalOrganization",
-                  "schema:FundingScheme",
-                  "schema:GovernmentOrganization",
-                  "schema:NGO",
-                  "schema:Project",
-                  "schema:ResearchOrganization"
-                ]
-              }
+            "type": "string",
+            "enum": [
+              "schema:Organization",
+              "schema:FundingAgency",
+              "schema:Consortium",
+              "schema:Corporation",
+              "schema:EducationalOrganization",
+              "schema:FundingScheme",
+              "schema:GovernmentOrganization",
+              "schema:NGO",
+              "schema:Project",
+              "schema:ResearchOrganization"
             ]
           },
           "contains": {
@@ -2488,7 +2479,6 @@
         },
         "schema:description": {
           "type": "string",
-          "default": "missing",
           "x-jsonld-id": "http://schema.org/description"
         },
         "schema:alternateName": {
@@ -5763,8 +5753,8 @@
         "schema:url": {
           "type": "string",
           "format": "uri",
-          "description": "Web location of a page describing the codelist.",
-          "default": "missing",
+          "description": "Web location of a page describing the codelist. Where there is none, use the OGC nil URI http://www.opengis.net/def/nil/OGC/0/missing, the default.",
+          "default": "http://www.opengis.net/def/nil/OGC/0/missing",
           "x-jsonld-id": "http://schema.org/url"
         },
         "schema:license": {

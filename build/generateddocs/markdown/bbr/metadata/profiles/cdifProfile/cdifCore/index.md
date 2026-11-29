@@ -1228,15 +1228,15 @@ ex:completeCoreDataset99001 a schema1:Dataset ;
     schema1:identifier ex:datasetIdentifier001 ;
     schema1:inLanguage "en" ;
     schema1:keywords [ a schema1:DefinedTerm ;
-            schema1:identifier "https://vocab.nerc.ac.uk/collection/P01/current/TEMPPR01/" ;
-            schema1:inDefinedTermSet "https://vocab.nerc.ac.uk/collection/P01/current/" ;
-            schema1:name "Sea water temperature" ;
-            schema1:termCode "TEMPPR01" ],
-        [ a schema1:DefinedTerm ;
             schema1:identifier "https://vocab.nerc.ac.uk/collection/L06/current/46/" ;
             schema1:inDefinedTermSet "https://vocab.nerc.ac.uk/collection/L06/current/" ;
             schema1:name "Argo" ;
             schema1:termCode "L06:46" ],
+        [ a schema1:DefinedTerm ;
+            schema1:identifier "https://vocab.nerc.ac.uk/collection/P01/current/TEMPPR01/" ;
+            schema1:inDefinedTermSet "https://vocab.nerc.ac.uk/collection/P01/current/" ;
+            schema1:name "Sea water temperature" ;
+            schema1:termCode "TEMPPR01" ],
         "ocean temperature" ;
     schema1:license <https://creativecommons.org/licenses/by/4.0/> ;
     schema1:name "Global Ocean Temperature Profiles 2010-2024" ;
@@ -1418,7 +1418,6 @@ properties:
     description: identifiers for datatypes from other vocabularies (not schema.org)
       that apply to this metadata.
     type: array
-    minItems: 0
     items:
       $ref: '#/$defs/cdifConceptOrTermOrString'
     x-jsonld-id: http://schema.org/additionalType
@@ -1462,7 +1461,6 @@ properties:
       using schema:CreativeWork to provide a label (name) and an identifier (URI or
       URL). '
     type: array
-    minItems: 0
     items:
       anyOf:
       - type: string
@@ -1478,7 +1476,6 @@ properties:
       a string is provided, it should be an identifier for the license, ideally a
       resolvable URI'
     type: array
-    minItems: 0
     items:
       anyOf:
       - type: string
@@ -1520,7 +1517,6 @@ properties:
       recommend using schema:CreativeWork to provide a label (name) and an identifier
       (URI or URL).
     type: array
-    minItems: 0
     items:
       anyOf:
       - type: string

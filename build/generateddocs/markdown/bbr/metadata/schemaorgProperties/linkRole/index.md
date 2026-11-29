@@ -251,7 +251,6 @@ properties:
       value or a plain string label. Required: a typed link whose relationship is
       unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink
       is for.'
-    default: missing
     $ref: '#/$defs/cdifConceptOrTermOrString'
     x-jsonld-id: http://schema.org/linkRelationship
   schema:target:

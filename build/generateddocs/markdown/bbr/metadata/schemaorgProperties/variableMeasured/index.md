@@ -339,7 +339,6 @@ properties:
     x-jsonld-id: http://schema.org/name
   schema:description:
     type: string
-    default: missing
     x-jsonld-id: http://schema.org/description
   schema:alternateName:
     type: array

@@ -144,15 +144,15 @@ use cdi:locator HDF5-style paths for each variable.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 [] a cdi:StructuredDataSet ;
-    cdif:hasPhysicalMapping [ cdi:locator "/pressure[*][*]" ;
-            cdif:format "float64" ;
-            cdif:formats_InstanceVariable ex:var-pressure ;
-            cdif:index 1 ;
-            cdif:physicalDataType "Numeric" ],
-        [ cdi:locator "/temperature[*][*]" ;
+    cdif:hasPhysicalMapping [ cdi:locator "/temperature[*][*]" ;
             cdif:format "float64" ;
             cdif:formats_InstanceVariable ex:var-temperature ;
             cdif:index 0 ;
+            cdif:physicalDataType "Numeric" ],
+        [ cdi:locator "/pressure[*][*]" ;
+            cdif:format "float64" ;
+            cdif:formats_InstanceVariable ex:var-pressure ;
+            cdif:index 1 ;
             cdif:physicalDataType "Numeric" ] .
 
 
@@ -171,9 +171,8 @@ properties:
     type: array
     items:
       type: string
-    allOf:
-    - contains:
-        const: cdi:StructuredDataSet
+    contains:
+      const: cdi:StructuredDataSet
   cdif:hasPhysicalMapping:
     type: array
     description: Links variables to their physical representation in this dataset.

@@ -236,19 +236,18 @@ properties:
     - schema:Organization
     type: array
     items:
-      anyOf:
-      - type: string
-        enum:
-        - schema:Organization
-        - schema:FundingAgency
-        - schema:Consortium
-        - schema:Corporation
-        - schema:EducationalOrganization
-        - schema:FundingScheme
-        - schema:GovernmentOrganization
-        - schema:NGO
-        - schema:Project
-        - schema:ResearchOrganization
+      type: string
+      enum:
+      - schema:Organization
+      - schema:FundingAgency
+      - schema:Consortium
+      - schema:Corporation
+      - schema:EducationalOrganization
+      - schema:FundingScheme
+      - schema:GovernmentOrganization
+      - schema:NGO
+      - schema:Project
+      - schema:ResearchOrganization
     contains:
       const: schema:Organization
     minItems: 1
