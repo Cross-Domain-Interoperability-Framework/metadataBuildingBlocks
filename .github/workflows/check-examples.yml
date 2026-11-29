@@ -25,6 +25,7 @@ on:
       - '_sources/**'
       - 'vendor/**'
       - 'tools/validate_examples.py'
+      - 'tools/test_fail_cases.py'
       - '.github/workflows/check-examples.yml'
   workflow_dispatch:
 
@@ -75,5 +76,22 @@ jobs:
           fi
           if ! grep -q '^SHACL: ' suite.log; then
             echo "::error::no SHACL summary line in the suite output; the pass did not reach its report."
+            exit 1
+          fi
+
+      # The negative cases: every tests/*-fail.json must fail its block's schema, and fail
+      # for the reason its filename names (Wackerow's schema review J4). The OGC
+      # postprocessor runs these files too, but only checks that they fail, and a case
+      # failing on some other constraint asserts nothing. Until 2026-11-29 no workflow ran
+      # this check, so it held only while someone remembered to run it locally.
+      # --strict exits 1 on a case that validates or fails for the wrong reason; a case the
+      # tool cannot load is printed as SKIP and would otherwise pass, so that fails here too.
+      - name: Negative test cases fail for the reason they name
+        run: |
+          set -euo pipefail
+          python tools/test_fail_cases.py --strict 2>&1 | tee fail-cases.log
+          if grep -q '  SKIP  ' fail-cases.log; then
+            echo "::error::a negative test case was skipped (no resolvedSchema.json, or not JSON), so it was never checked."
+            grep '  SKIP  ' fail-cases.log
             exit 1
           fi
