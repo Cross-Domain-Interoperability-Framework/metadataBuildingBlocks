@@ -1034,6 +1034,9 @@ discovery and cdifNIAID.
                     schema1:name "GPT-4o-mini" ;
                     schema1:url "https://openai.com/index/chatgpt" ] ],
         [ a schema1:DefinedTerm ;
+            schema1:about "NIAID classification" ;
+            schema1:name "infectiousAgent" ],
+        [ a schema1:DefinedTerm ;
             schema1:about "topicCategory" ;
             schema1:identifier "topic_3370" ;
             schema1:inDefinedTermSet "EDAM" ;
@@ -1042,9 +1045,6 @@ discovery and cdifNIAID.
             nde:curatedBy [ a schema1:SoftwareApplication ;
                     schema1:name "GPT-4o-mini" ;
                     schema1:url "https://openai.com/index/chatgpt" ] ],
-        [ a schema1:DefinedTerm ;
-            schema1:about "NIAID classification" ;
-            schema1:name "infectiousAgent" ],
         [ a schema1:DefinedTerm ;
             schema1:about "NIAID classification" ;
             schema1:name "host" ],
@@ -1060,13 +1060,6 @@ discovery and cdifNIAID.
         "Rprp" ;
     schema1:license "https://www.proteomexchange.org/pxcollaborativeagreement_2024.pdf" ;
     schema1:measurementTechnique [ a schema1:DefinedTerm ;
-            schema1:identifier "0000470" ;
-            schema1:inDefinedTermSet "OBI" ;
-            schema1:name "mass spectrometry assay" ;
-            schema1:url "http://purl.obolibrary.org/obo/OBI_0000470" ;
-            nde:isCurated true ;
-            nde:originalName "Mass Spectrometry" ],
-        [ a schema1:DefinedTerm ;
             schema1:identifier "0000428" ;
             schema1:inDefinedTermSet "PRIDE" ;
             schema1:name "Bottom-up proteomics" ;
@@ -1078,6 +1071,13 @@ discovery and cdifNIAID.
             schema1:inDefinedTermSet "MMO" ;
             schema1:name "mass spectrometry" ;
             schema1:url "http://purl.obolibrary.org/obo/MMO_0000534" ;
+            nde:isCurated true ;
+            nde:originalName "Mass Spectrometry" ],
+        [ a schema1:DefinedTerm ;
+            schema1:identifier "0000470" ;
+            schema1:inDefinedTermSet "OBI" ;
+            schema1:name "mass spectrometry assay" ;
+            schema1:url "http://purl.obolibrary.org/obo/OBI_0000470" ;
             nde:isCurated true ;
             nde:originalName "Mass Spectrometry" ],
         [ a schema1:DefinedTerm ;
