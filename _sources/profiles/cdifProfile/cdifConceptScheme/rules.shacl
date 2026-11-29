@@ -30,9 +30,9 @@ cdifd:CDIFConceptSchemeShape a sh:NodeShape ;
 # CDIFCodelistConceptShape, which additionally requires skos:inScheme and
 # skos:notation. A codelist is a concept scheme used as a value domain, so it
 # constrains more; do not copy those two rules over without changing the schema.
-cdifd:CDIFConceptSchemeConceptShape a sh:NodeShape ;
-    sh:targetClass skos:Concept ;
-    sh:property [ a sh:PropertyShape ;
-            sh:minCount 1 ;
-            sh:message "skos:prefLabel is required on every concept in a CDIF concept scheme." ;
-            sh:path skos:prefLabel ] .
+#
+# There is no concept shape in this file. The prefLabel rule is
+# skosv:conceptPrefLabelProperty (skosProperties/skosConcept), which this profile's
+# bundle carries and which targets skos:Concept exactly as the
+# cdifd:CDIFConceptSchemeConceptShape that stood here did, so one missing label was
+# reported twice. Removed 2026-11-29.
