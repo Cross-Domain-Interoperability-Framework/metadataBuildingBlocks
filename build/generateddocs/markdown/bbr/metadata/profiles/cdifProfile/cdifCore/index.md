@@ -1205,11 +1205,6 @@ ex:completeCoreDataset99001 a schema1:Dataset ;
     schema1:datePublished "2024-01-10" ;
     schema1:description "Quality-controlled temperature profiles from Argo floats deployed worldwide. Profiles extend from the surface to 2000m depth with 2dbar vertical resolution." ;
     schema1:distribution [ a schema1:DataDownload ;
-            dcterms:conformsTo <https://www.ietf.org/rfc/rfc4180> ;
-            schema1:contentUrl "https://example.org/data/ocean-temp-profiles.csv" ;
-            schema1:encodingFormat "text/csv" ;
-            schema1:name "CSV download" ],
-        [ a schema1:DataDownload ;
             dcterms:conformsTo <https://www.unidata.ucar.edu/software/netcdf/> ;
             schema1:contentUrl "https://example.org/data/ocean-temp-profiles.nc" ;
             schema1:description "Complete dataset in CF-compliant NetCDF4 format" ;
@@ -1218,7 +1213,12 @@ ex:completeCoreDataset99001 a schema1:Dataset ;
             schema1:provider <https://ror.org/04t3en479> ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "checksumAlgorithm_sha256" ;
-                    spdx:checksumValue "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2" ] ] ;
+                    spdx:checksumValue "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2" ] ],
+        [ a schema1:DataDownload ;
+            dcterms:conformsTo <https://www.ietf.org/rfc/rfc4180> ;
+            schema1:contentUrl "https://example.org/data/ocean-temp-profiles.csv" ;
+            schema1:encodingFormat "text/csv" ;
+            schema1:name "CSV download" ] ;
     schema1:funding [ a schema1:MonetaryGrant ;
             schema1:funder [ a schema1:Organization ;
                     schema1:identifier ex:ercRor ;
@@ -1228,15 +1228,15 @@ ex:completeCoreDataset99001 a schema1:Dataset ;
     schema1:identifier ex:datasetIdentifier001 ;
     schema1:inLanguage "en" ;
     schema1:keywords [ a schema1:DefinedTerm ;
-            schema1:identifier "https://vocab.nerc.ac.uk/collection/L06/current/46/" ;
-            schema1:inDefinedTermSet "https://vocab.nerc.ac.uk/collection/L06/current/" ;
-            schema1:name "Argo" ;
-            schema1:termCode "L06:46" ],
-        [ a schema1:DefinedTerm ;
             schema1:identifier "https://vocab.nerc.ac.uk/collection/P01/current/TEMPPR01/" ;
             schema1:inDefinedTermSet "https://vocab.nerc.ac.uk/collection/P01/current/" ;
             schema1:name "Sea water temperature" ;
             schema1:termCode "TEMPPR01" ],
+        [ a schema1:DefinedTerm ;
+            schema1:identifier "https://vocab.nerc.ac.uk/collection/L06/current/46/" ;
+            schema1:inDefinedTermSet "https://vocab.nerc.ac.uk/collection/L06/current/" ;
+            schema1:name "Argo" ;
+            schema1:termCode "L06:46" ],
         "ocean temperature" ;
     schema1:license <https://creativecommons.org/licenses/by/4.0/> ;
     schema1:name "Global Ocean Temperature Profiles 2010-2024" ;
@@ -1379,25 +1379,13 @@ properties:
       to identify the resource that is the subject of this metadata record, or the
       JSON-LD object that is the digital object containing the metadata information.'
   '@type':
-    description: a schema.org Class that specifies the expected information content
-      for the metadata record. The array must include at least one schema.org type
-      value. Default is schema:Dataset.
+    description: The types of the described resource. The array must include schema:Dataset.
+      Further types may be added, from schema.org (e.g. schema:Collection, schema:SoftwareSourceCode,
+      schema:Product) or from other vocabularies (e.g. dcat:Dataset), so a record
+      can state its domain or catalogue types alongside the schema.org one.
     type: array
     items:
       type: string
-      enum:
-      - schema:CreativeWork
-      - schema:SoftwareApplication
-      - schema:SoftwareSourceCode
-      - schema:Product
-      - schema:WebAPI
-      - schema:Dataset
-      - schema:DigitalDocument
-      - schema:Collection
-      - schema:ImageObject
-      - schema:DataCatalog
-      - schema:DefinedTermSet
-      - schema:MediaObject
     default:
     - schema:Dataset
     minItems: 1
