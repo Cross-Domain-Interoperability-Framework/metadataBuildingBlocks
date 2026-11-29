@@ -830,14 +830,14 @@ referencing the code-list concept).
     cdif:indexedBy <https://example.org/mics/mwi2019/var/HH14> .
 
 <https://example.org/mics/mwi2019/var/HH14/statistics/count> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "Total" ;
-            cdi:content 26882 ;
-            cdi:typeOfNumericValue "decimal" ],
-        [ cdi:computationBase "MissingOnly" ;
+    cdi:statistic [ cdi:computationBase "MissingOnly" ;
             cdi:content 1463 ;
             cdi:typeOfNumericValue "decimal" ],
         [ cdi:computationBase "ValidOnly" ;
             cdi:content 25419 ;
+            cdi:typeOfNumericValue "decimal" ],
+        [ cdi:computationBase "Total" ;
+            cdi:content 26882 ;
             cdi:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "count" .
 
@@ -846,9 +846,21 @@ referencing the code-list concept).
             cdi:content 26882 ;
             cdi:typeOfNumericValue "decimal" ] ;
     cdif:has_CategoryStatistics [ a cdi:CategoryStatistics ;
+            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/1> ;
+            cdi:statistic [ cdi:computationBase "ValidOnly" ;
+                    cdi:content 108 ;
+                    cdi:typeOfNumericValue "decimal" ] ;
+            cdif:typeOfStatistic "frequency" ],
+        [ a cdi:CategoryStatistics ;
             cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/3> ;
             cdi:statistic [ cdi:computationBase "ValidOnly" ;
                     cdi:content 3739 ;
+                    cdi:typeOfNumericValue "decimal" ] ;
+            cdif:typeOfStatistic "frequency" ],
+        [ a cdi:CategoryStatistics ;
+            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/4> ;
+            cdi:statistic [ cdi:computationBase "ValidOnly" ;
+                    cdi:content 75 ;
                     cdi:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
@@ -861,18 +873,6 @@ referencing the code-list concept).
             cdi:for <https://example.org/mics/mwi2019/codelist/HH14-missing/sysmiss> ;
             cdi:statistic [ cdi:computationBase "MissingOnly" ;
                     cdi:content 1463 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
-            cdif:typeOfStatistic "frequency" ],
-        [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/1> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 108 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
-            cdif:typeOfStatistic "frequency" ],
-        [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/4> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 75 ;
                     cdi:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ] ;
     cdif:typeOfStatistic "frequency" .
@@ -1263,10 +1263,10 @@ valid count (26882).
     cdif:indexedBy <https://example.org/mics/mwi2019/var/HH6> .
 
 <https://example.org/mics/mwi2019/var/HH6/statistics/count> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "ValidOnly" ;
+    cdi:statistic [ cdi:computationBase "Total" ;
             cdi:content 26882 ;
             cdi:typeOfNumericValue "decimal" ],
-        [ cdi:computationBase "Total" ;
+        [ cdi:computationBase "ValidOnly" ;
             cdi:content 26882 ;
             cdi:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "count" .
@@ -1317,8 +1317,11 @@ type: object
 properties:
   '@type':
     type: array
-    description: Must include both schema:PropertyValue and cdi:InstanceVariable.
-      Additional types may be included.
+    description: Must include cdi:InstanceVariable. As a schema:variableMeasured item
+      it also carries schema:PropertyValue, or schema:PropertyValueSpecification when
+      it describes a specification (a permitted range, default or unit) rather than
+      measured values; the variableMeasured block checks that half. Additional types
+      may be included.
     items:
       type: string
     contains:
