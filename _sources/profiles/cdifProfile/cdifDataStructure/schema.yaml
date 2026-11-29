@@ -347,6 +347,18 @@ else:
         description: >-
           Variables in the structure that uniquely identify a record.
         '$ref': '#/$defs/PrimaryKey'
+      # As on the Dimensional and Wide layouts. Until 2026-11-29 the Long layout
+      # declared no foreign key, so one was accepted unchecked (the layout is open)
+      # while the guide said Long inherits it.
+      'cdif:has_ForeignKey':
+        description: >-
+          Variables whose values identify records in a different dataset.
+        type: array
+        items:
+          anyOf:
+          - '$ref': '#/$defs/ForeignKey'
+          - '$ref': '../../../cdifDataType/objectReference/schema.yaml'
+        minItems: 1
     required:
     - '@type'
     - 'cdi:has_DataStructureComponent'
