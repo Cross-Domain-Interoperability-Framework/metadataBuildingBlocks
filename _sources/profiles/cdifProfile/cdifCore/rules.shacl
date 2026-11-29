@@ -274,6 +274,20 @@ cdifd:metadataSubjectProperty
     sh:message "link to the target of the metadata node using the about property"
     .
 
+# A catalog record states its type as the IRI reference {"@id": "dcat:CatalogRecord"}. The string
+# "dcat:CatalogRecord" is a literal, not the class: the JSON Schema rejects it, and no record shape
+# in any CDIF rules file selects a node typed that way (all match the IRI only, since 2026-11-29),
+# so without this the node would be misread as a second dataset.
+cdifd:catalogRecordTypeLiteralShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf schema:additionalType ;
+    sh:property [
+        sh:path schema:additionalType ;
+        sh:not [ sh:hasValue "dcat:CatalogRecord" ] ;
+        sh:severity sh:Violation ;
+        sh:message "schema:additionalType gives dcat:CatalogRecord as a string; write it as the IRI reference {\"@id\": \"dcat:CatalogRecord\"}."
+    ] .
+
 cdifd:catalogRecordTypeProperty
     a sh:PropertyShape ;
     sh:path schema:additionalType ;
