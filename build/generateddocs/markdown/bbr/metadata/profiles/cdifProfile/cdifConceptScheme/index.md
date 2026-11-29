@@ -265,9 +265,12 @@ $defs:
         description: The text content.
       '@language':
         type: string
-        description: BCP 47 language tag (e.g. en, fr, de).
+        description: BCP 47 language tag (e.g. en, en-GB, zh-Hant-TW).
+        pattern: ^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$
     required:
     - '@value'
+    - '@language'
+    additionalProperties: false
 x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifConceptScheme
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
