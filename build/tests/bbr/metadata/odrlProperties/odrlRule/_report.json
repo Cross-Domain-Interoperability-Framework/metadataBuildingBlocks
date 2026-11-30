@@ -2,9 +2,871 @@
   "title": "Validation report for cdif.bbr.metadata.odrlProperties.odrlRule - ODRL Rule",
   "bblockName": "ODRL Rule",
   "bblockId": "cdif.bbr.metadata.odrlProperties.odrlRule",
-  "generated": "2026-11-30T05:13:54.715252+00:00",
+  "generated": "2026-11-30T13:52:34.985874+00:00",
   "result": true,
   "items": [
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/odrlProperties/odrlRule/tests/action-fail.json",
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlRule/tests/action-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using action-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "action-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD action-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "action-fail.ttl",
+              "size": 9,
+              "isError": false,
+              "message": "Output Turtle action-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "{'@context': {'odrl': 'http://www.w3.org/ns/odrl/2/'}, '@type': ['odrl:Permission'], 'odrl:target': {'@id': 'https://example.org/dataset/3936/distribution/csv'}, 'odrl:assignee': {'@id': 'https://example.org/user/1'}, 'odrl:duty': [{'@type': ['odrl:Duty'], 'odrl:action': {'@id': 'odrl:attribute'}, 'odrl:consequence': [{'@type': ['odrl:Duty'], 'odrl:action': {'@id': 'odrl:compensate'}}]}]} is not valid under any of the given schemas",
+              "isError": true,
+              "message": "ValidationError: {'@context': {'odrl': 'http://www.w3.org/ns/odrl/2/'}, '@type': ['odrl:Permission'], 'odrl:target': {'@id': 'https://example.org/dataset/3936/distribution/csv'}, 'odrl:assignee': {'@id': 'https://example.org/user/1'}, 'odrl:duty': [{'@type': ['odrl:Duty'], 'odrl:action': {'@id': 'odrl:attribute'}, 'odrl:consequence': [{'@type': ['odrl:Duty'], 'odrl:action': {'@id': 'odrl:compensate'}}]}]} is not valid under any of the given schemas\n\nFailed validating 'anyOf' in schema:\n    {'$schema': 'https://json-schema.org/draft/2020-12/schema',\n     'title': 'ODRL Rule',\n     'description': 'An ODRL 2.2 Rule '\n                    '(https://www.w3.org/TR/odrl-model/#rule): a '\n                    'Permission (may do), a Prohibition (must not do) or a '\n                    'Duty (must do). Every rule has one action and may '\n                    'name its target asset, the parties (assigner, '\n                    'assignee) and constraints. Target and parties may '\n                    'instead be given once at policy level (odrlPolicy), '\n                    'so only the action is required here. A Permission may '\n                    'carry duties that must be fulfilled to exercise it, a '\n                    'Prohibition remedies owed if it is broken, and a Duty '\n                    'consequences owed if it is not fulfilled.',\n     'type': 'object',\n     'properties': {'@context': {'type': 'object',\n                                 'description': 'JSON-LD namespace '\n                                                'prefixes for ODRL '\n                                                'properties.',\n                                 'properties': {'odrl': {'const': 'http://www.w3.org/ns/odrl/2/'}}}},\n     'anyOf': [{'$ref': '#/$defs/Permission'},\n               {'$ref': '#/$defs/Prohibition'},\n               {'$ref': '#/$defs/Duty'}],\n     '$defs': {'Target': {'description': 'The asset, as a reference or an '\n                                         'Asset or AssetCollection node.',\n                          'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},\n                                    {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/odrlProperties/odrlAsset/schema.yaml'}]},\n               'PartyRef': {'description': 'A party, as a reference or a '\n                                           'Party or PartyCollection node.',\n                            'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},\n                                      {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/odrlProperties/odrlParty/schema.yaml'}]},\n               'Rule': {'type': 'object',\n                        'properties': {'@id': {'type': 'string',\n                                               'format': 'iri'},\n                                       '@type': {'type': 'array',\n                                                 'items': {'type': 'string'}},\n                                       'odrl:target': {'$ref': '#/$defs/Target',\n                                                       'x-jsonld-id': 'http://www.w3.org/ns/odrl/2/target'},\n                                       'odrl:output': {'description': 'An '\n                                                                      'asset '\n                                                                      'created '\n                                                                      'by '\n                                                                      'exercising '\n                                                                      'the '\n                                                                      'action, '\n                                                                      'e.g. '\n                                                                      'the '\n                                                                      'result '\n                                                                      'of '\n                                                                      'odrl:derive.',\n                                                       '$ref': '#/$defs/Target',\n                                                       'x-jsonld-id': 'http://www.w3.org/ns/odrl/2/output'},\n                                       'odrl:action': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/odrlProperties/odrlAction/schema.yaml',\n                                                       'x-jsonld-id': 'http://www.w3.org/ns/odrl/2/action'},\n                                       'odrl:assigner': {'$ref': '#/$defs/PartyRef',\n                                                         'x-jsonld-id': 'http://www.w3.org/ns/odrl/2/assigner'},\n                                       'odrl:assignee': {'$ref': '#/$defs/PartyRef',\n                                                         'x-jsonld-id': 'http://www.w3.org/ns/odrl/2/assignee'},\n                                       'odrl:constraint': {'type': 'array',\n                                                           'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/odrlProperties/odrlConstraint/schema.yaml'},\n                                                           'x-jsonld-id': 'http://www.w3.org/ns/odrl/2/constraint'}},\n                        'required': ['odrl:action']},\n               'Permission': {'allOf': [{'$ref': '#/$defs/Rule'},\n                                        {'properties': {'@type': {'contains': {'const': 'odrl:Permission'}},\n                                                        'odrl:duty': {'description': 'Duties '\n                                                                                     'that '\n                                                                                     'must '\n                                                                                     'be '\n                                                                                     'fulfilled '\n                                                                                     'before '\n                                                                                     'the '\n                                                                                     'permission '\n                                                                                     'can '\n                                                                                     'be '\n                                                                                     'exercised.',\n                                                                      'type': 'array',\n                                                                      'items': {'$ref': '#/$defs/Duty'},\n                                                                      'x-jsonld-id': 'http://www.w3.org/ns/odrl/2/duty'}}}]},\n               'Prohibition': {'allOf': [{'$ref': '#/$defs/Rule'},\n                                         {'properties': {'@type': {'contains': {'const': 'odrl:Prohibition'}},\n                                                         'odrl:remedy': {'description': 'Duties '\n                                                                                        'owed '\n                                                                                        'if '\n                                                                                        'the '\n                                                                                        'prohibition '\n                                                                                        'is '\n                                                                                        'infringed.',\n                                                                         'type': 'array',\n                                                                         'items': {'$ref': '#/$defs/Duty'},\n                                                                         'x-jsonld-id': 'http://www.w3.org/ns/odrl/2/remedy'}}}]},\n               'Duty': {'allOf': [{'$ref': '#/$defs/Rule'},\n                                  {'properties': {'@type': {'contains': {'const': 'odrl:Duty'}},\n                                                  'odrl:consequence': {'description': 'Further '\n                                                                                      'duties '\n                                                                                      'owed '\n                                                                                      'if '\n                                                                                      'this '\n                                                                                      'duty '\n                                                                                      'is '\n                                                                                      'not '\n                                                                                      'fulfilled.',\n                                                                       'type': 'array',\n                                                                       'items': {'$ref': '#/$defs/Duty'},\n                                                                       'x-jsonld-id': 'http://www.w3.org/ns/odrl/2/consequence'}}}]}},\n     'x-jsonld-prefixes': {'odrl': 'http://www.w3.org/ns/odrl/2/'},\n     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.odrlProperties.odrlRule',\n                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2026-11-30'},\n     '$id': 'file:///github/workspace/build/annotated/bbr/metadata/odrlProperties/odrlRule/schema.yaml'}\n\nOn instance:\n    {'@context': {'odrl': 'http://www.w3.org/ns/odrl/2/'},\n     '@type': ['odrl:Permission'],\n     'odrl:target': {'@id': 'https://example.org/dataset/3936/distribution/csv'},\n     'odrl:assignee': {'@id': 'https://example.org/user/1'},\n     'odrl:duty': [{'@type': ['odrl:Duty'],\n                    'odrl:action': {'@id': 'odrl:attribute'},\n                    'odrl:consequence': [{'@type': ['odrl:Duty'],\n                                          'odrl:action': {'@id': 'odrl:compensate'}}]}]}"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/odrlProperties/odrlRule/rules.shacl",
+              "graph": "@prefix odrl: <http://www.w3.org/ns/odrl/2/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode [ a odrl:Permission ;\n                    odrl:assignee <https://example.org/user/1> ;\n                    odrl:duty [ a odrl:Duty ;\n                            odrl:action odrl:attribute ;\n                            odrl:consequence [ a odrl:Duty ;\n                                    odrl:action odrl:compensate ] ] ;\n                    odrl:target <https://example.org/dataset/3936/distribution/csv> ] ;\n            sh:resultMessage \"An ODRL rule (permission, prohibition or duty) must have exactly one odrl:action.\" ;\n            sh:resultPath odrl:action ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:maxCount 1 ;\n                    sh:message \"An ODRL rule (permission, prohibition or duty) must have exactly one odrl:action.\" ;\n                    sh:minCount 1 ;\n                    sh:path odrl:action ] ] .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/odrlProperties/odrlRule/rules.shacl: 1 violation"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "N6d2c8989f4b749658016e793c8c77aea",
+              "resultPath": "odrl:action",
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+              "sourceShape": null,
+              "sourceShapeDescription": "cdifd:ODRLRuleShape/sh:property (path odrl:action)",
+              "value": null,
+              "resultMessage": "An ODRL rule (permission, prohibition or duty) must have exactly one odrl:action.",
+              "shaclFile": "_sources/odrlProperties/odrlRule/rules.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:MinCountConstraintComponent):\n  Source shape: cdifd:ODRLRuleShape/sh:property (path odrl:action)\n  Focus node: _:N6d2c8989f4b749658016e793c8c77aea\n  Result path: odrl:action\n  Message: An ODRL rule (permission, prohibition or duty) must have exactly one odrl:action."
+            },
+            {
+              "shaclFile": "_sources/odrlProperties/odrlRule/rules.shacl",
+              "focusNodes": {
+                "cdifd:ODRLRuleShape": {
+                  "nodes": [
+                    "_:N6d2c8989f4b749658016e793c8c77aea",
+                    "_:Nf85fb4613e68407d978ce43a31611999",
+                    "_:Nf228e49f121d4fa79984909aabec87fa"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/odrlProperties/odrlRule/rules.shacl:\n - Shape cdifd:ODRLRuleShape: _:N6d2c8989f4b749658016e793c8c77aea,_:Nf85fb4613e68407d978ce43a31611999,_:Nf228e49f121d4fa79984909aabec87fa\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/odrlProperties/odrlAction/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/odrlProperties/odrlAction/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/odrlProperties/odrlAction/rules.shacl",
+              "focusNodes": {
+                "cdifd:ODRLActionShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLActionShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLActionShape": {
+                  "nodes": [
+                    "odrl:attribute",
+                    "odrl:compensate"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/odrlProperties/odrlAction/rules.shacl:\n - Shape cdifd:ODRLActionShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLActionShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:ODRLActionShape: odrl:attribute,odrl:compensate\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/odrlProperties/odrlConstraint/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/odrlProperties/odrlConstraint/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/odrlProperties/odrlConstraint/rules.shacl",
+              "focusNodes": {
+                "cdifd:ODRLConstraintShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLLogicalConstraintShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLConstraintSlotShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/odrlProperties/odrlConstraint/rules.shacl:\n - Shape cdifd:ODRLConstraintShape: *none*\n - Shape cdifd:ODRLLogicalConstraintShape: *none*\n - Shape cdifd:ODRLConstraintSlotShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/odrlProperties/odrlAsset/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/odrlProperties/odrlAsset/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/odrlProperties/odrlAsset/rules.shacl",
+              "focusNodes": {
+                "cdifd:ODRLAssetCollectionShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetRoleShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetCollectionShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetRoleShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetRoleShape": {
+                  "nodes": [
+                    "<https://example.org/dataset/3936/distribution/csv>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/odrlProperties/odrlAsset/rules.shacl:\n - Shape cdifd:ODRLAssetCollectionShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:ODRLAssetShape: *none*\n - Shape cdifd:ODRLAssetCollectionShape: *none*\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLAssetRoleShape: <https://example.org/dataset/3936/distribution/csv>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/odrlProperties/odrlParty/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/odrlProperties/odrlParty/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/odrlProperties/odrlParty/rules.shacl",
+              "focusNodes": {
+                "cdifd:ODRLPartyRoleShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLPartyCollectionShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLPartyShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLPartyRoleShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLPartyCollectionShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLPartyRoleShape": {
+                  "nodes": [
+                    "<https://example.org/user/1>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/odrlProperties/odrlParty/rules.shacl:\n - Shape cdifd:ODRLPartyRoleShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:ODRLPartyCollectionShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLPartyShape: *none*\n - Shape cdifd:ODRLPartyRoleShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLPartyCollectionShape: *none*\n - Shape cdifd:ODRLPartyRoleShape: <https://example.org/user/1>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/organization/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
+              "focusNodes": {
+                "_:n0667e33f2cab40a09a5cf6769abbd785b3": {
+                  "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape _:n0667e33f2cab40a09a5cf6769abbd785b3: *none*\n - Shape cdifd:CDIFOrganizationShape: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
+              "focusNodes": {
+                "_:nbee514957c244c08b3c63433c288805bb7": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb8": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb26": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb10": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb19": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb4": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb6": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb5": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:nbee514957c244c08b3c63433c288805bb7: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb8: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb26: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb10: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb19: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb4: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb6: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb5: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/identifier/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
+              "focusNodes": {
+                "cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:n6ebf83bec49448c291674db52b9016dbb11": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "_:n6ebf83bec49448c291674db52b9016dbb10": {
+                  "nodes": []
+                },
+                "_:n6ebf83bec49448c291674db52b9016dbb23": {
+                  "nodes": []
+                },
+                "_:n6ebf83bec49448c291674db52b9016dbb25": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape": {
+                  "nodes": []
+                },
+                "_:n6ebf83bec49448c291674db52b9016dbb20": {
+                  "nodes": []
+                },
+                "_:n6ebf83bec49448c291674db52b9016dbb21": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:n6ebf83bec49448c291674db52b9016dbb22": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb11: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb10: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb23: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb25: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb20: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb21: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb22: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "focusNodes": {
+                "skosv:prefLabelUniqueLangShape": {
+                  "nodes": []
+                },
+                "skosv:conceptBroaderNotSelfShape": {
+                  "nodes": []
+                },
+                "skosv:ConceptShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape skosv:prefLabelUniqueLangShape: *none*\n - Shape skosv:conceptBroaderNotSelfShape: *none*\n - Shape skosv:ConceptShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/person/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/person/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/person/rules.shacl",
+              "focusNodes": {
+                "cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:contactPointProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFContactPointShape": {
+                  "nodes": []
+                },
+                "cdifd:affiliationProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nd63e1d5f32074e13a9fb3d214d7de892b21": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape": {
+                  "nodes": []
+                },
+                "cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFContactPointShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/person/rules.shacl:\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*\n - Shape _:nd63e1d5f32074e13a9fb3d214d7de892b21: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/odrlProperties/odrlRule/tests/duty-fail.json",
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlRule/tests/duty-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using duty-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "duty-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD duty-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "duty-fail.ttl",
+              "size": 9,
+              "isError": false,
+              "message": "Output Turtle duty-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "'odrl:action' is a required property",
+              "isError": true,
+              "message": "ValidationError: 'odrl:action' is a required property\n\nFailed validating 'required' in schema[0]['allOf'][1]['properties']['odrl:duty']['items']['allOf'][0]:\n    {'type': 'object',\n     'properties': {'@id': {'type': 'string', 'format': 'iri'},\n                    '@type': {'type': 'array', 'items': {'type': 'string'}},\n                    'odrl:target': {'$ref': '#/$defs/Target',\n                                    'x-jsonld-id': 'http://www.w3.org/ns/odrl/2/target'},\n                    'odrl:output': {'description': 'An asset created by '\n                                                   'exercising the action, '\n                                                   'e.g. the result of '\n                                                   'odrl:derive.',\n                                    '$ref': '#/$defs/Target',\n                                    'x-jsonld-id': 'http://www.w3.org/ns/odrl/2/output'},\n                    'odrl:action': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/odrlProperties/odrlAction/schema.yaml',\n                                    'x-jsonld-id': 'http://www.w3.org/ns/odrl/2/action'},\n                    'odrl:assigner': {'$ref': '#/$defs/PartyRef',\n                                      'x-jsonld-id': 'http://www.w3.org/ns/odrl/2/assigner'},\n                    'odrl:assignee': {'$ref': '#/$defs/PartyRef',\n                                      'x-jsonld-id': 'http://www.w3.org/ns/odrl/2/assignee'},\n                    'odrl:constraint': {'type': 'array',\n                                        'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/odrlProperties/odrlConstraint/schema.yaml'},\n                                        'x-jsonld-id': 'http://www.w3.org/ns/odrl/2/constraint'}},\n     'required': ['odrl:action']}\n\nOn instance['odrl:duty'][0]:\n    {'@type': ['odrl:Duty'],\n     'odrl:consequence': [{'@type': ['odrl:Duty'],\n                           'odrl:action': {'@id': 'odrl:compensate'}}]}"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/odrlProperties/odrlRule/rules.shacl",
+              "graph": "@prefix odrl: <http://www.w3.org/ns/odrl/2/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode [ a odrl:Duty ;\n                    odrl:consequence [ a odrl:Duty ;\n                            odrl:action odrl:compensate ] ] ;\n            sh:resultMessage \"An ODRL rule (permission, prohibition or duty) must have exactly one odrl:action.\" ;\n            sh:resultPath odrl:action ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:maxCount 1 ;\n                    sh:message \"An ODRL rule (permission, prohibition or duty) must have exactly one odrl:action.\" ;\n                    sh:minCount 1 ;\n                    sh:path odrl:action ] ] .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/odrlProperties/odrlRule/rules.shacl: 1 violation"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "N4d92511f38154bf88f164cad16d21163",
+              "resultPath": "odrl:action",
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+              "sourceShape": null,
+              "sourceShapeDescription": "cdifd:ODRLRuleShape/sh:property (path odrl:action)",
+              "value": null,
+              "resultMessage": "An ODRL rule (permission, prohibition or duty) must have exactly one odrl:action.",
+              "shaclFile": "_sources/odrlProperties/odrlRule/rules.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:MinCountConstraintComponent):\n  Source shape: cdifd:ODRLRuleShape/sh:property (path odrl:action)\n  Focus node: _:N4d92511f38154bf88f164cad16d21163\n  Result path: odrl:action\n  Message: An ODRL rule (permission, prohibition or duty) must have exactly one odrl:action."
+            },
+            {
+              "shaclFile": "_sources/odrlProperties/odrlRule/rules.shacl",
+              "focusNodes": {
+                "cdifd:ODRLRuleShape": {
+                  "nodes": [
+                    "_:N4d92511f38154bf88f164cad16d21163",
+                    "_:Nac968f0c023b47cf9cf1cc198a1c5010",
+                    "_:N2b30087aa30a4957bd4468619ade6f15"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/odrlProperties/odrlRule/rules.shacl:\n - Shape cdifd:ODRLRuleShape: _:N4d92511f38154bf88f164cad16d21163,_:Nac968f0c023b47cf9cf1cc198a1c5010,_:N2b30087aa30a4957bd4468619ade6f15\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/odrlProperties/odrlAction/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/odrlProperties/odrlAction/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/odrlProperties/odrlAction/rules.shacl",
+              "focusNodes": {
+                "cdifd:ODRLActionShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLActionShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLActionShape": {
+                  "nodes": [
+                    "odrl:distribute",
+                    "odrl:compensate"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/odrlProperties/odrlAction/rules.shacl:\n - Shape cdifd:ODRLActionShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLActionShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:ODRLActionShape: odrl:distribute,odrl:compensate\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/odrlProperties/odrlConstraint/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/odrlProperties/odrlConstraint/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/odrlProperties/odrlConstraint/rules.shacl",
+              "focusNodes": {
+                "cdifd:ODRLConstraintShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLLogicalConstraintShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLConstraintSlotShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/odrlProperties/odrlConstraint/rules.shacl:\n - Shape cdifd:ODRLConstraintShape: *none*\n - Shape cdifd:ODRLLogicalConstraintShape: *none*\n - Shape cdifd:ODRLConstraintSlotShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/odrlProperties/odrlAsset/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/odrlProperties/odrlAsset/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/odrlProperties/odrlAsset/rules.shacl",
+              "focusNodes": {
+                "cdifd:ODRLAssetCollectionShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetRoleShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetCollectionShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetRoleShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetRoleShape": {
+                  "nodes": [
+                    "<https://example.org/dataset/3936/distribution/csv>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/odrlProperties/odrlAsset/rules.shacl:\n - Shape cdifd:ODRLAssetCollectionShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:ODRLAssetShape: *none*\n - Shape cdifd:ODRLAssetCollectionShape: *none*\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLAssetRoleShape: <https://example.org/dataset/3936/distribution/csv>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/odrlProperties/odrlParty/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/odrlProperties/odrlParty/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/odrlProperties/odrlParty/rules.shacl",
+              "focusNodes": {
+                "cdifd:ODRLPartyRoleShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLPartyCollectionShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLPartyShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLPartyRoleShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLPartyCollectionShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLPartyRoleShape": {
+                  "nodes": [
+                    "<https://example.org/user/1>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/odrlProperties/odrlParty/rules.shacl:\n - Shape cdifd:ODRLPartyRoleShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:ODRLPartyCollectionShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLPartyShape: *none*\n - Shape cdifd:ODRLPartyRoleShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLPartyCollectionShape: *none*\n - Shape cdifd:ODRLPartyRoleShape: <https://example.org/user/1>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/organization/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
+              "focusNodes": {
+                "_:n0667e33f2cab40a09a5cf6769abbd785b3": {
+                  "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape _:n0667e33f2cab40a09a5cf6769abbd785b3: *none*\n - Shape cdifd:CDIFOrganizationShape: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
+              "focusNodes": {
+                "_:nbee514957c244c08b3c63433c288805bb7": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb8": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb26": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb10": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb19": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb4": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb6": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb5": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:nbee514957c244c08b3c63433c288805bb7: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb8: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb26: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb10: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb19: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb4: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb6: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb5: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/identifier/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
+              "focusNodes": {
+                "cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:n6ebf83bec49448c291674db52b9016dbb11": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "_:n6ebf83bec49448c291674db52b9016dbb10": {
+                  "nodes": []
+                },
+                "_:n6ebf83bec49448c291674db52b9016dbb23": {
+                  "nodes": []
+                },
+                "_:n6ebf83bec49448c291674db52b9016dbb25": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape": {
+                  "nodes": []
+                },
+                "_:n6ebf83bec49448c291674db52b9016dbb20": {
+                  "nodes": []
+                },
+                "_:n6ebf83bec49448c291674db52b9016dbb21": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:n6ebf83bec49448c291674db52b9016dbb22": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb11: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb10: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb23: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb25: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb20: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb21: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb22: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "focusNodes": {
+                "skosv:prefLabelUniqueLangShape": {
+                  "nodes": []
+                },
+                "skosv:conceptBroaderNotSelfShape": {
+                  "nodes": []
+                },
+                "skosv:ConceptShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape skosv:prefLabelUniqueLangShape: *none*\n - Shape skosv:conceptBroaderNotSelfShape: *none*\n - Shape skosv:ConceptShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/person/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/person/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/person/rules.shacl",
+              "focusNodes": {
+                "cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:contactPointProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFContactPointShape": {
+                  "nodes": []
+                },
+                "cdifd:affiliationProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nd63e1d5f32074e13a9fb3d214d7de892b21": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape": {
+                  "nodes": []
+                },
+                "cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFContactPointShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/person/rules.shacl:\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*\n - Shape _:nd63e1d5f32074e13a9fb3d214d7de892b21: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*\n"
+            }
+          ]
+        }
+      ]
+    },
     {
       "source": {
         "type": "EXAMPLE",
@@ -75,14 +937,14 @@
               "focusNodes": {
                 "cdifd:ODRLRuleShape": {
                   "nodes": [
-                    "_:N5d5409825f8a49a6aa7722e84d8985be",
-                    "_:Nb93b83575a074b9a949b4be258b5acb7",
-                    "_:Ne50b2202433c4796b825eb7ac17e4f31"
+                    "_:Ncf9b6c679d8742809ad2e51d47abfb39",
+                    "_:N10679e38bb84478b9cba96e7820e9bf8",
+                    "_:Nb5cd1d62a1884147a1b96bd37df29c78"
                   ]
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/odrlProperties/odrlRule/rules.shacl:\n - Shape cdifd:ODRLRuleShape: _:N5d5409825f8a49a6aa7722e84d8985be,_:Nb93b83575a074b9a949b4be258b5acb7,_:Ne50b2202433c4796b825eb7ac17e4f31\n"
+              "message": "Focus nodes for _sources/odrlProperties/odrlRule/rules.shacl:\n - Shape cdifd:ODRLRuleShape: _:Ncf9b6c679d8742809ad2e51d47abfb39,_:N10679e38bb84478b9cba96e7820e9bf8,_:Nb5cd1d62a1884147a1b96bd37df29c78\n"
             },
             {
               "op": "shacl-report",
@@ -97,19 +959,19 @@
                 "cdifd:ODRLActionShape/sh:or/rdf:first": {
                   "nodes": []
                 },
+                "cdifd:ODRLActionShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
                 "cdifd:ODRLActionShape": {
                   "nodes": [
                     "odrl:distribute",
-                    "odrl:attribute",
-                    "odrl:compensate"
+                    "odrl:compensate",
+                    "odrl:attribute"
                   ]
-                },
-                "cdifd:ODRLActionShape/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/odrlProperties/odrlAction/rules.shacl:\n - Shape cdifd:ODRLActionShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLActionShape: odrl:distribute,odrl:attribute,odrl:compensate\n - Shape cdifd:ODRLActionShape/sh:or/rdf:rest/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/odrlProperties/odrlAction/rules.shacl:\n - Shape cdifd:ODRLActionShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLActionShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:ODRLActionShape: odrl:distribute,odrl:compensate,odrl:attribute\n"
             },
             {
               "op": "shacl-report",
@@ -121,18 +983,18 @@
             {
               "shaclFile": "_sources/odrlProperties/odrlConstraint/rules.shacl",
               "focusNodes": {
-                "cdifd:ODRLConstraintSlotShape": {
-                  "nodes": []
-                },
                 "cdifd:ODRLConstraintShape": {
                   "nodes": []
                 },
                 "cdifd:ODRLLogicalConstraintShape": {
                   "nodes": []
+                },
+                "cdifd:ODRLConstraintSlotShape": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/odrlProperties/odrlConstraint/rules.shacl:\n - Shape cdifd:ODRLConstraintSlotShape: *none*\n - Shape cdifd:ODRLConstraintShape: *none*\n - Shape cdifd:ODRLLogicalConstraintShape: *none*\n"
+              "message": "Focus nodes for _sources/odrlProperties/odrlConstraint/rules.shacl:\n - Shape cdifd:ODRLConstraintShape: *none*\n - Shape cdifd:ODRLLogicalConstraintShape: *none*\n - Shape cdifd:ODRLConstraintSlotShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -144,29 +1006,29 @@
             {
               "shaclFile": "_sources/odrlProperties/odrlAsset/rules.shacl",
               "focusNodes": {
-                "cdifd:ODRLAssetRoleShape": {
-                  "nodes": [
-                    "<https://example.org/dataset/3936/distribution/csv>"
-                  ]
-                },
-                "cdifd:ODRLAssetCollectionShape": {
-                  "nodes": []
-                },
-                "cdifd:ODRLAssetShape": {
-                  "nodes": []
-                },
-                "cdifd:ODRLAssetRoleShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
                 "cdifd:ODRLAssetCollectionShape/sh:or/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:ODRLAssetRoleShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
+                },
+                "cdifd:ODRLAssetShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetCollectionShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetRoleShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetRoleShape": {
+                  "nodes": [
+                    "<https://example.org/dataset/3936/distribution/csv>"
+                  ]
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/odrlProperties/odrlAsset/rules.shacl:\n - Shape cdifd:ODRLAssetRoleShape: <https://example.org/dataset/3936/distribution/csv>\n - Shape cdifd:ODRLAssetCollectionShape: *none*\n - Shape cdifd:ODRLAssetShape: *none*\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLAssetCollectionShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:rest/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/odrlProperties/odrlAsset/rules.shacl:\n - Shape cdifd:ODRLAssetCollectionShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:ODRLAssetShape: *none*\n - Shape cdifd:ODRLAssetCollectionShape: *none*\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLAssetRoleShape: <https://example.org/dataset/3936/distribution/csv>\n"
             },
             {
               "op": "shacl-report",
@@ -178,9 +1040,6 @@
             {
               "shaclFile": "_sources/odrlProperties/odrlParty/rules.shacl",
               "focusNodes": {
-                "cdifd:ODRLPartyCollectionShape": {
-                  "nodes": []
-                },
                 "cdifd:ODRLPartyRoleShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
@@ -190,17 +1049,20 @@
                 "cdifd:ODRLPartyShape": {
                   "nodes": []
                 },
+                "cdifd:ODRLPartyRoleShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLPartyCollectionShape": {
+                  "nodes": []
+                },
                 "cdifd:ODRLPartyRoleShape": {
                   "nodes": [
                     "<https://example.org/user/1>"
                   ]
-                },
-                "cdifd:ODRLPartyRoleShape/sh:or/rdf:first": {
-                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/odrlProperties/odrlParty/rules.shacl:\n - Shape cdifd:ODRLPartyCollectionShape: *none*\n - Shape cdifd:ODRLPartyRoleShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:ODRLPartyCollectionShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLPartyShape: *none*\n - Shape cdifd:ODRLPartyRoleShape: <https://example.org/user/1>\n - Shape cdifd:ODRLPartyRoleShape/sh:or/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/odrlProperties/odrlParty/rules.shacl:\n - Shape cdifd:ODRLPartyRoleShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:ODRLPartyCollectionShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLPartyShape: *none*\n - Shape cdifd:ODRLPartyRoleShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLPartyCollectionShape: *none*\n - Shape cdifd:ODRLPartyRoleShape: <https://example.org/user/1>\n"
             },
             {
               "op": "shacl-report",
@@ -212,21 +1074,21 @@
             {
               "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
               "focusNodes": {
-                "cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
+                "_:n0667e33f2cab40a09a5cf6769abbd785b3": {
                   "nodes": []
                 },
                 "cdifd:CDIFOrganizationShape": {
                   "nodes": []
                 },
-                "_:n193e9a9771b74b6d810a4718d9827dbcb3": {
+                "cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape: *none*\n - Shape _:n193e9a9771b74b6d810a4718d9827dbcb3: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape _:n0667e33f2cab40a09a5cf6769abbd785b3: *none*\n - Shape cdifd:CDIFOrganizationShape: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -238,45 +1100,45 @@
             {
               "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
               "focusNodes": {
-                "_:nd1cdef754a2244ebafb873381daa71ceb10": {
+                "_:nbee514957c244c08b3c63433c288805bb7": {
                   "nodes": []
                 },
-                "_:nd1cdef754a2244ebafb873381daa71ceb5": {
-                  "nodes": []
-                },
-                "_:nd1cdef754a2244ebafb873381daa71ceb19": {
-                  "nodes": []
-                },
-                "_:nd1cdef754a2244ebafb873381daa71ceb6": {
-                  "nodes": []
-                },
-                "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "_:nd1cdef754a2244ebafb873381daa71ceb8": {
-                  "nodes": []
-                },
-                "cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first": {
+                "_:nbee514957c244c08b3c63433c288805bb8": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape": {
                   "nodes": []
                 },
-                "_:nd1cdef754a2244ebafb873381daa71ceb26": {
+                "_:nbee514957c244c08b3c63433c288805bb26": {
                   "nodes": []
                 },
-                "_:nd1cdef754a2244ebafb873381daa71ceb4": {
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "_:nd1cdef754a2244ebafb873381daa71ceb7": {
+                "_:nbee514957c244c08b3c63433c288805bb10": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb19": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb4": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb6": {
+                  "nodes": []
+                },
+                "_:nbee514957c244c08b3c63433c288805bb5": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:nd1cdef754a2244ebafb873381daa71ceb10: *none*\n - Shape _:nd1cdef754a2244ebafb873381daa71ceb5: *none*\n - Shape _:nd1cdef754a2244ebafb873381daa71ceb19: *none*\n - Shape _:nd1cdef754a2244ebafb873381daa71ceb6: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape _:nd1cdef754a2244ebafb873381daa71ceb8: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n - Shape _:nd1cdef754a2244ebafb873381daa71ceb26: *none*\n - Shape _:nd1cdef754a2244ebafb873381daa71ceb4: *none*\n - Shape _:nd1cdef754a2244ebafb873381daa71ceb7: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:nbee514957c244c08b3c63433c288805bb7: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb8: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb26: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb10: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb19: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb4: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb6: *none*\n - Shape _:nbee514957c244c08b3c63433c288805bb5: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -288,48 +1150,48 @@
             {
               "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
               "focusNodes": {
-                "_:ned43137a31354627b52cee26a3153cdab25": {
+                "cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "_:ned43137a31354627b52cee26a3153cdab21": {
-                  "nodes": []
-                },
-                "_:ned43137a31354627b52cee26a3153cdab23": {
-                  "nodes": []
-                },
-                "_:ned43137a31354627b52cee26a3153cdab22": {
-                  "nodes": []
-                },
-                "_:ned43137a31354627b52cee26a3153cdab11": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierShape/sh:or/rdf:first": {
+                "_:n6ebf83bec49448c291674db52b9016dbb11": {
                   "nodes": []
                 },
                 "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
-                "cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first": {
+                "_:n6ebf83bec49448c291674db52b9016dbb10": {
                   "nodes": []
                 },
-                "cdifd:CDIFIdentifierTypeTermShape": {
+                "_:n6ebf83bec49448c291674db52b9016dbb23": {
                   "nodes": []
                 },
-                "_:ned43137a31354627b52cee26a3153cdab10": {
+                "_:n6ebf83bec49448c291674db52b9016dbb25": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:CDIFIdentifierShape": {
                   "nodes": []
                 },
-                "_:ned43137a31354627b52cee26a3153cdab20": {
+                "_:n6ebf83bec49448c291674db52b9016dbb20": {
+                  "nodes": []
+                },
+                "_:n6ebf83bec49448c291674db52b9016dbb21": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:n6ebf83bec49448c291674db52b9016dbb22": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:ned43137a31354627b52cee26a3153cdab25: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:ned43137a31354627b52cee26a3153cdab21: *none*\n - Shape _:ned43137a31354627b52cee26a3153cdab23: *none*\n - Shape _:ned43137a31354627b52cee26a3153cdab22: *none*\n - Shape _:ned43137a31354627b52cee26a3153cdab11: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape _:ned43137a31354627b52cee26a3153cdab10: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape _:ned43137a31354627b52cee26a3153cdab20: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb11: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb10: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb23: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb25: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb20: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb21: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n6ebf83bec49448c291674db52b9016dbb22: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -364,19 +1226,37 @@
             {
               "shaclFile": "_sources/schemaorgProperties/person/rules.shacl",
               "focusNodes": {
+                "cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:contactPointProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
                 "cdifd:CDIFPersonShape/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "cdifd:CDIFContactPointShape": {
-                  "nodes": []
-                },
-                "cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first": {
+                "cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
+                "cdifd:CDIFContactPointShape": {
+                  "nodes": []
+                },
                 "cdifd:affiliationProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nd63e1d5f32074e13a9fb3d214d7de892b21": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape": {
+                  "nodes": []
+                },
+                "cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFContactPointShape/sh:or/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:CDIFPersonShape": {
@@ -384,28 +1264,10 @@
                 },
                 "cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
-                },
-                "cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "_:n9a813b5c9d524ac0b811d3d8d7cfd6d9b21": {
-                  "nodes": []
-                },
-                "cdifd:contactPointProperty/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:maintainerOrProviderContactPointShape": {
-                  "nodes": []
-                },
-                "cdifd:CDIFContactPointShape/sh:or/rdf:first": {
-                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/person/rules.shacl:\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n9a813b5c9d524ac0b811d3d8d7cfd6d9b21: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/person/rules.shacl:\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*\n - Shape _:nd63e1d5f32074e13a9fb3d214d7de892b21: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*\n"
             }
           ]
         }
@@ -415,8 +1277,8 @@
   "globalErrors": {},
   "hasWarnings": false,
   "counts": {
-    "total": 1,
-    "passed": 1,
+    "total": 3,
+    "passed": 3,
     "failed": 0
   }
 }

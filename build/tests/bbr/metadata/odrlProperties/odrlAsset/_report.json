@@ -2,9 +2,420 @@
   "title": "Validation report for cdif.bbr.metadata.odrlProperties.odrlAsset - ODRL Asset",
   "bblockName": "ODRL Asset",
   "bblockId": "cdif.bbr.metadata.odrlProperties.odrlAsset",
-  "generated": "2026-11-30T05:13:37.109603+00:00",
+  "generated": "2026-11-30T13:52:15.941031+00:00",
   "result": true,
   "items": [
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/odrlProperties/odrlAsset/tests/partOf-fail.json",
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlAsset/tests/partOf-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using partOf-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "partOf-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD partOf-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "partOf-fail.ttl",
+              "size": 3,
+              "isError": false,
+              "message": "Output Turtle partOf-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "Additional properties are not allowed ('@type' was unexpected)",
+              "isError": true,
+              "message": "ValidationError: Additional properties are not allowed ('@type' was unexpected)\n\nFailed validating 'additionalProperties' in schema[0]['properties']['odrl:partOf']['items']:\n    {'$schema': 'https://json-schema.org/draft/2020-12/schema',\n     'title': 'Object Reference',\n     'description': 'A reference to a node defined elsewhere, by its @id.',\n     'type': 'object',\n     'properties': {'@id': {'type': 'string',\n                            'description': 'resolvable @id of the '\n                                           'referenced node'}},\n     'required': ['@id'],\n     'additionalProperties': False,\n     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.cdifDataType.objectReference',\n                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2026-11-30'}}\n\nOn instance['odrl:partOf'][0]:\n    {'@id': 'https://example.org/dataset/3936/distributions',\n     '@type': ['odrl:AssetCollection']}"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/odrlProperties/odrlAsset/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/odrlProperties/odrlAsset/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/odrlProperties/odrlAsset/rules.shacl",
+              "focusNodes": {
+                "cdifd:ODRLAssetRoleShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetShape": {
+                  "nodes": [
+                    "<https://example.org/dataset/3936/distribution/csv>"
+                  ]
+                },
+                "cdifd:ODRLAssetCollectionShape": {
+                  "nodes": [
+                    "<https://example.org/dataset/3936/distributions>"
+                  ]
+                },
+                "cdifd:ODRLAssetRoleShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetCollectionShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetRoleShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/odrlProperties/odrlAsset/rules.shacl:\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLAssetShape: <https://example.org/dataset/3936/distribution/csv>\n - Shape cdifd:ODRLAssetCollectionShape: <https://example.org/dataset/3936/distributions>\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:ODRLAssetCollectionShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLAssetRoleShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/odrlProperties/odrlConstraint/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/odrlProperties/odrlConstraint/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/odrlProperties/odrlConstraint/rules.shacl",
+              "focusNodes": {
+                "cdifd:ODRLConstraintShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLLogicalConstraintShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLConstraintSlotShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/odrlProperties/odrlConstraint/rules.shacl:\n - Shape cdifd:ODRLConstraintShape: *none*\n - Shape cdifd:ODRLLogicalConstraintShape: *none*\n - Shape cdifd:ODRLConstraintSlotShape: *none*\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/odrlProperties/odrlAsset/tests/refinement-fail.json",
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlAsset/tests/refinement-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using refinement-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "refinement-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD refinement-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "refinement-fail.ttl",
+              "size": 2,
+              "isError": false,
+              "message": "Output Turtle refinement-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "['odrl:AssetCollection'] does not contain items matching the given schema",
+              "isError": true,
+              "message": "ValidationError: ['odrl:AssetCollection'] does not contain items matching the given schema\n\nFailed validating 'contains' in schema[0]['properties']['@type']:\n    {'type': 'array',\n     'items': {'type': 'string'},\n     'contains': {'const': 'odrl:Asset'}}\n\nOn instance['@type']:\n    ['odrl:AssetCollection']"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/odrlProperties/odrlAsset/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/odrlProperties/odrlAsset/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/odrlProperties/odrlAsset/rules.shacl",
+              "focusNodes": {
+                "cdifd:ODRLAssetRoleShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetCollectionShape": {
+                  "nodes": [
+                    "_:Nc0e78df3f1294e0985ebd59d5368705e"
+                  ]
+                },
+                "cdifd:ODRLAssetRoleShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetCollectionShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetRoleShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/odrlProperties/odrlAsset/rules.shacl:\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLAssetShape: *none*\n - Shape cdifd:ODRLAssetCollectionShape: _:Nc0e78df3f1294e0985ebd59d5368705e\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:ODRLAssetCollectionShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLAssetRoleShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/odrlProperties/odrlConstraint/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/odrlProperties/odrlConstraint/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/odrlProperties/odrlConstraint/rules.shacl",
+              "focusNodes": {
+                "cdifd:ODRLConstraintShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLLogicalConstraintShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLConstraintSlotShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/odrlProperties/odrlConstraint/rules.shacl:\n - Shape cdifd:ODRLConstraintShape: *none*\n - Shape cdifd:ODRLLogicalConstraintShape: *none*\n - Shape cdifd:ODRLConstraintSlotShape: *none*\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/odrlProperties/odrlAsset/tests/source-fail.json",
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/odrlProperties/odrlAsset/tests/source-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using source-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "source-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD source-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "source-fail.ttl",
+              "size": 6,
+              "isError": false,
+              "message": "Output Turtle source-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "['odrl:AssetCollection'] does not contain items matching the given schema",
+              "isError": true,
+              "message": "ValidationError: ['odrl:AssetCollection'] does not contain items matching the given schema\n\nFailed validating 'contains' in schema[0]['properties']['@type']:\n    {'type': 'array',\n     'items': {'type': 'string'},\n     'contains': {'const': 'odrl:Asset'}}\n\nOn instance['@type']:\n    ['odrl:AssetCollection']"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/odrlProperties/odrlAsset/rules.shacl",
+              "graph": "@prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <https://example.org/dataset/3936/csv-distributions> ;\n            sh:resultMessage \"An odrl:AssetCollection must have an @id IRI or an odrl:source; a refined collection (odrl:refinement) must name its odrl:source.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:OrConstraintComponent ;\n            sh:sourceShape cdifd:ODRLAssetCollectionShape ;\n            sh:value <https://example.org/dataset/3936/csv-distributions> ] .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/odrlProperties/odrlAsset/rules.shacl: 1 violation"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "https://example.org/dataset/3936/csv-distributions",
+              "resultPath": null,
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#OrConstraintComponent",
+              "sourceShape": "https://cdif.org/validation/0.1/shacl#ODRLAssetCollectionShape",
+              "sourceShapeDescription": "cdifd:ODRLAssetCollectionShape",
+              "value": "<https://example.org/dataset/3936/csv-distributions>",
+              "resultMessage": "An odrl:AssetCollection must have an @id IRI or an odrl:source; a refined collection (odrl:refinement) must name its odrl:source.",
+              "shaclFile": "_sources/odrlProperties/odrlAsset/rules.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:OrConstraintComponent):\n  Source shape: cdifd:ODRLAssetCollectionShape\n  Focus node: <https://example.org/dataset/3936/csv-distributions>\n  Value: <https://example.org/dataset/3936/csv-distributions>\n  Message: An odrl:AssetCollection must have an @id IRI or an odrl:source; a refined collection (odrl:refinement) must name its odrl:source."
+            },
+            {
+              "shaclFile": "_sources/odrlProperties/odrlAsset/rules.shacl",
+              "focusNodes": {
+                "cdifd:ODRLAssetRoleShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetCollectionShape": {
+                  "nodes": [
+                    "<https://example.org/dataset/3936/csv-distributions>"
+                  ]
+                },
+                "cdifd:ODRLAssetRoleShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetCollectionShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ODRLAssetRoleShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/odrlProperties/odrlAsset/rules.shacl:\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLAssetShape: *none*\n - Shape cdifd:ODRLAssetCollectionShape: <https://example.org/dataset/3936/csv-distributions>\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:ODRLAssetCollectionShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLAssetRoleShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/odrlProperties/odrlConstraint/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/odrlProperties/odrlConstraint/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/odrlProperties/odrlConstraint/rules.shacl",
+              "focusNodes": {
+                "cdifd:ODRLConstraintShape": {
+                  "nodes": [
+                    "<https://example.org/dataset/3936/csv-distributions>/odrl:refinement"
+                  ]
+                },
+                "cdifd:ODRLLogicalConstraintShape": {
+                  "nodes": []
+                },
+                "cdifd:ODRLConstraintSlotShape": {
+                  "nodes": [
+                    "<https://example.org/dataset/3936/csv-distributions>/odrl:refinement"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/odrlProperties/odrlConstraint/rules.shacl:\n - Shape cdifd:ODRLConstraintShape: <https://example.org/dataset/3936/csv-distributions>/odrl:refinement\n - Shape cdifd:ODRLLogicalConstraintShape: *none*\n - Shape cdifd:ODRLConstraintSlotShape: <https://example.org/dataset/3936/csv-distributions>/odrl:refinement\n"
+            }
+          ]
+        }
+      ]
+    },
     {
       "source": {
         "type": "EXAMPLE",
@@ -73,29 +484,29 @@
             {
               "shaclFile": "_sources/odrlProperties/odrlAsset/rules.shacl",
               "focusNodes": {
-                "cdifd:ODRLAssetRoleShape": {
+                "cdifd:ODRLAssetRoleShape/sh:or/rdf:first": {
                   "nodes": []
-                },
-                "cdifd:ODRLAssetCollectionShape": {
-                  "nodes": [
-                    "_:N164d71fc95e848afaaad5c9b4af7e7cd"
-                  ]
                 },
                 "cdifd:ODRLAssetShape": {
                   "nodes": []
                 },
-                "cdifd:ODRLAssetRoleShape/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
+                "cdifd:ODRLAssetCollectionShape": {
+                  "nodes": [
+                    "_:N199340e11f0a4ae2a4f17d3f052c1274"
+                  ]
                 },
-                "cdifd:ODRLAssetRoleShape/sh:or/rdf:first": {
+                "cdifd:ODRLAssetRoleShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:ODRLAssetCollectionShape/sh:or/rdf:first": {
                   "nodes": []
+                },
+                "cdifd:ODRLAssetRoleShape": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/odrlProperties/odrlAsset/rules.shacl:\n - Shape cdifd:ODRLAssetRoleShape: *none*\n - Shape cdifd:ODRLAssetCollectionShape: _:N164d71fc95e848afaaad5c9b4af7e7cd\n - Shape cdifd:ODRLAssetShape: *none*\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLAssetCollectionShape/sh:or/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/odrlProperties/odrlAsset/rules.shacl:\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLAssetShape: *none*\n - Shape cdifd:ODRLAssetCollectionShape: _:N199340e11f0a4ae2a4f17d3f052c1274\n - Shape cdifd:ODRLAssetRoleShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:ODRLAssetCollectionShape/sh:or/rdf:first: *none*\n - Shape cdifd:ODRLAssetRoleShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -107,22 +518,22 @@
             {
               "shaclFile": "_sources/odrlProperties/odrlConstraint/rules.shacl",
               "focusNodes": {
-                "cdifd:ODRLConstraintSlotShape": {
-                  "nodes": [
-                    "_:Nfebadc0d11164bbda4fe3e7650273ae3"
-                  ]
-                },
                 "cdifd:ODRLConstraintShape": {
                   "nodes": [
-                    "_:Nfebadc0d11164bbda4fe3e7650273ae3"
+                    "_:N0c9b456c6a8041559622585bed4a6c49"
                   ]
                 },
                 "cdifd:ODRLLogicalConstraintShape": {
                   "nodes": []
+                },
+                "cdifd:ODRLConstraintSlotShape": {
+                  "nodes": [
+                    "_:N0c9b456c6a8041559622585bed4a6c49"
+                  ]
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/odrlProperties/odrlConstraint/rules.shacl:\n - Shape cdifd:ODRLConstraintSlotShape: _:Nfebadc0d11164bbda4fe3e7650273ae3\n - Shape cdifd:ODRLConstraintShape: _:Nfebadc0d11164bbda4fe3e7650273ae3\n - Shape cdifd:ODRLLogicalConstraintShape: *none*\n"
+              "message": "Focus nodes for _sources/odrlProperties/odrlConstraint/rules.shacl:\n - Shape cdifd:ODRLConstraintShape: _:N0c9b456c6a8041559622585bed4a6c49\n - Shape cdifd:ODRLLogicalConstraintShape: *none*\n - Shape cdifd:ODRLConstraintSlotShape: _:N0c9b456c6a8041559622585bed4a6c49\n"
             }
           ]
         }
@@ -132,8 +543,8 @@
   "globalErrors": {},
   "hasWarnings": false,
   "counts": {
-    "total": 1,
-    "passed": 1,
+    "total": 4,
+    "passed": 4,
     "failed": 0
   }
 }

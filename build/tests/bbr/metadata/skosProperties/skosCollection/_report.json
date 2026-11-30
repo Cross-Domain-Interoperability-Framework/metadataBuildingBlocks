@@ -2,9 +2,376 @@
   "title": "Validation report for cdif.bbr.metadata.skosProperties.skosCollection - SKOS Collection",
   "bblockName": "SKOS Collection",
   "bblockId": "cdif.bbr.metadata.skosProperties.skosCollection",
-  "generated": "2026-11-30T05:13:36.642491+00:00",
+  "generated": "2026-11-30T13:52:15.324023+00:00",
   "result": true,
   "items": [
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/skosProperties/skosCollection/tests/context-fail.json",
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/skosProperties/skosCollection/tests/context-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using context-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "context-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD context-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "context-fail.ttl",
+              "size": 16,
+              "isError": false,
+              "message": "Output Turtle context-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "{'@context': {'skos': 'https://www.w3.org/2004/02/skos/core#', 'ex': 'https://example.org/vocab/'}, '@id': 'ex:solid-earth-disciplines', '@type': ['skos:Collection'], 'skos:prefLabel': [{'@value': 'Solid Earth Disciplines', '@language': 'en'}], 'skos:definition': 'A grouping of Earth science concepts focused on solid Earth processes.', 'skos:member': [{'@id': 'ex:geology', '@type': ['skos:Concept'], 'skos:prefLabel': 'Geology', 'skos:definition': 'The study of the solid Earth \u2014 its materials, structure, and the processes that shape it.', 'skos:notation': '01', 'skos:inScheme': {'@id': 'ex:earth-science-topics'}}, {'@id': 'ex:geophysics', '@type': ['skos:Concept'], 'skos:prefLabel': 'Geophysics', 'skos:definition': 'The study of the Earth using quantitative physical methods such as seismology, gravity, and magnetism.', 'skos:notation': '03', 'skos:inScheme': {'@id': 'ex:earth-science-topics'}}, {'@id': 'ex:geochemistry'}]} is not valid under any of the given schemas",
+              "isError": true,
+              "message": "ValidationError: {'@context': {'skos': 'https://www.w3.org/2004/02/skos/core#', 'ex': 'https://example.org/vocab/'}, '@id': 'ex:solid-earth-disciplines', '@type': ['skos:Collection'], 'skos:prefLabel': [{'@value': 'Solid Earth Disciplines', '@language': 'en'}], 'skos:definition': 'A grouping of Earth science concepts focused on solid Earth processes.', 'skos:member': [{'@id': 'ex:geology', '@type': ['skos:Concept'], 'skos:prefLabel': 'Geology', 'skos:definition': 'The study of the solid Earth \u2014 its materials, structure, and the processes that shape it.', 'skos:notation': '01', 'skos:inScheme': {'@id': 'ex:earth-science-topics'}}, {'@id': 'ex:geophysics', '@type': ['skos:Concept'], 'skos:prefLabel': 'Geophysics', 'skos:definition': 'The study of the Earth using quantitative physical methods such as seismology, gravity, and magnetism.', 'skos:notation': '03', 'skos:inScheme': {'@id': 'ex:earth-science-topics'}}, {'@id': 'ex:geochemistry'}]} is not valid under any of the given schemas\n\nFailed validating 'anyOf' in schema:\n    {'$schema': 'https://json-schema.org/draft/2020-12/schema',\n     'title': 'SKOS Collection',\n     'description': 'JSON Schema for SKOS Collection and OrderedCollection '\n                    'in JSON-LD form. A Collection is a meaningful '\n                    'grouping of concepts; an OrderedCollection preserves '\n                    'member ordering via the JSON-LD @list construct. '\n                    'Based on the W3C SKOS Reference '\n                    '(https://www.w3.org/TR/skos-reference/).',\n     'anyOf': [{'$ref': '#/$defs/Collection'},\n               {'$ref': '#/$defs/OrderedCollection'}],\n     '$defs': {'Collection': {'type': 'object',\n                              'description': 'A SKOS Collection -- a '\n                                             'meaningful grouping of '\n                                             'concepts. Disjoint with '\n                                             'Concept and ConceptScheme.',\n                              'properties': {'@context': {'description': 'JSON-LD '\n                                                                         'context '\n                                                                         'declaring '\n                                                                         'the '\n                                                                         'skos '\n                                                                         'namespace '\n                                                                         'prefix.',\n                                                          'type': 'object',\n                                                          'properties': {'skos': {'const': 'http://www.w3.org/2004/02/skos/core#'}},\n                                                          'required': ['skos']},\n                                             '@id': {'type': 'string',\n                                                     'description': 'URI '\n                                                                    'identifier '\n                                                                    'for '\n                                                                    'this '\n                                                                    'collection.'},\n                                             '@type': {'type': 'array',\n                                                       'items': {'type': 'string'},\n                                                       'contains': {'const': 'skos:Collection'},\n                                                       'minItems': 1},\n                                             'skos:prefLabel': {'description': 'Preferred '\n                                                                               'lexical '\n                                                                               'label '\n                                                                               'for '\n                                                                               'this '\n                                                                               'collection.',\n                                                                'anyOf': [{'type': 'string'},\n                                                                          {'type': 'array',\n                                                                           'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue'}}],\n                                                                'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#prefLabel'},\n                                             'skos:altLabel': {'description': 'Alternative '\n                                                                              'lexical '\n                                                                              'labels.',\n                                                               'anyOf': [{'type': 'string'},\n                                                                         {'type': 'array',\n                                                                          'items': {'anyOf': [{'type': 'string'},\n                                                                                              {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue'}]}}],\n                                                               'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#altLabel'},\n                                             'skos:notation': {'description': 'Classification '\n                                                                              'code '\n                                                                              'for '\n                                                                              'this '\n                                                                              'collection.',\n                                                               'type': 'array',\n                                                               'items': {'type': 'string'},\n                                                               'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#notation'},\n                                             'skos:definition': {'description': 'Formal '\n                                                                                'explanation '\n                                                                                'of '\n                                                                                'the '\n                                                                                'purpose '\n                                                                                'of '\n                                                                                'this '\n                                                                                'collection.',\n                                                                 'anyOf': [{'type': 'string'},\n                                                                           {'type': 'array',\n                                                                            'items': {'anyOf': [{'type': 'string'},\n                                                                                                {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue'}]}}],\n                                                                 'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#definition'},\n                                             'skos:note': {'description': 'General '\n                                                                          'note '\n                                                                          'about '\n                                                                          'this '\n                                                                          'collection.',\n                                                           'anyOf': [{'type': 'string'},\n                                                                     {'type': 'array',\n                                                                      'items': {'anyOf': [{'type': 'string'},\n                                                                                          {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue'}]}}],\n                                                           'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#note'},\n                                             'skos:member': {'description': 'Members '\n                                                                            'of '\n                                                                            'this '\n                                                                            'collection '\n                                                                            '(concepts '\n                                                                            'or '\n                                                                            'nested '\n                                                                            'collections, '\n                                                                            'inline '\n                                                                            'or '\n                                                                            'by '\n                                                                            '@id '\n                                                                            'reference).',\n                                                             'type': 'array',\n                                                             'minItems': 1,\n                                                             'items': {'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},\n                                                                                 {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml'},\n                                                                                 {'$ref': '#/$defs/Collection'}]},\n                                                             'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#member'}},\n                              'required': ['@type',\n                                           'skos:prefLabel',\n                                           'skos:member']},\n               'OrderedCollection': {'type': 'object',\n                                     'description': 'A SKOS '\n                                                    'OrderedCollection -- '\n                                                    'concepts where both '\n                                                    'grouping and ordering '\n                                                    'are meaningful. '\n                                                    'Subclass of '\n                                                    'Collection. Uses '\n                                                    'JSON-LD @list for the '\n                                                    'member list.',\n                                     'properties': {'@context': {'description': 'JSON-LD '\n                                                                                'context '\n                                                                                'declaring '\n                                                                                'the '\n                                                                                'skos '\n                                                                                'namespace '\n                                                                                'prefix.',\n                                                                 'type': 'object',\n                                                                 'properties': {'skos': {'const': 'http://www.w3.org/2004/02/skos/core#'}},\n                                                                 'required': ['skos']},\n                                                    '@id': {'type': 'string',\n                                                            'description': 'URI '\n                                                                           'identifier '\n                                                                           'for '\n                                                                           'this '\n                                                                           'ordered '\n                                                                           'collection.'},\n                                                    '@type': {'type': 'array',\n                                                              'items': {'type': 'string'},\n                                                              'contains': {'const': 'skos:OrderedCollection'},\n                                                              'minItems': 1},\n                                                    'skos:prefLabel': {'description': 'Preferred '\n                                                                                      'lexical '\n                                                                                      'label '\n                                                                                      'for '\n                                                                                      'this '\n                                                                                      'ordered '\n                                                                                      'collection.',\n                                                                       'anyOf': [{'type': 'string'},\n                                                                                 {'type': 'array',\n                                                                                  'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue'}}],\n                                                                       'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#prefLabel'},\n                                                    'skos:altLabel': {'description': 'Alternative '\n                                                                                     'lexical '\n                                                                                     'labels.',\n                                                                      'anyOf': [{'type': 'string'},\n                                                                                {'type': 'array',\n                                                                                 'items': {'anyOf': [{'type': 'string'},\n                                                                                                     {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue'}]}}],\n                                                                      'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#altLabel'},\n                                                    'skos:notation': {'description': 'Classification '\n                                                                                     'code '\n                                                                                     'for '\n                                                                                     'this '\n                                                                                     'ordered '\n                                                                                     'collection.',\n                                                                      'anyOf': [{'type': 'string'},\n                                                                                {'type': 'array',\n                                                                                 'items': {'type': 'string'}}],\n                                                                      'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#notation'},\n                                                    'skos:memberList': {'description': 'Ordered '\n                                                                                       'list '\n                                                                                       'of '\n                                                                                       'members '\n                                                                                       'using '\n                                                                                       'JSON-LD '\n                                                                                       '@list '\n                                                                                       'construct.',\n                                                                        'type': 'object',\n                                                                        'properties': {'@list': {'type': 'array',\n                                                                                                 'minItems': 1,\n                                                                                                 'items': {'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},\n                                                                                                                     {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml'}]}}},\n                                                                        'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#memberList'}},\n                                     'required': ['@type',\n                                                  'skos:prefLabel',\n                                                  'skos:memberList']}},\n     'x-jsonld-prefixes': {'skos': 'http://www.w3.org/2004/02/skos/core#'},\n     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.skosProperties.skosCollection',\n                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2026-11-30'},\n     '$id': 'file:///github/workspace/build/annotated/bbr/metadata/skosProperties/skosCollection/schema.yaml'}\n\nOn instance:\n    {'@context': {'skos': 'https://www.w3.org/2004/02/skos/core#',\n                  'ex': 'https://example.org/vocab/'},\n     '@id': 'ex:solid-earth-disciplines',\n     '@type': ['skos:Collection'],\n     'skos:prefLabel': [{'@value': 'Solid Earth Disciplines',\n                         '@language': 'en'}],\n     'skos:definition': 'A grouping of Earth science concepts focused on '\n                        'solid Earth processes.',\n     'skos:member': [{'@id': 'ex:geology',\n                      '@type': ['skos:Concept'],\n                      'skos:prefLabel': 'Geology',\n                      'skos:definition': 'The study of the solid Earth \u2014 '\n                                         'its materials, structure, and '\n                                         'the processes that shape it.',\n                      'skos:notation': '01',\n                      'skos:inScheme': {'@id': 'ex:earth-science-topics'}},\n                     {'@id': 'ex:geophysics',\n                      '@type': ['skos:Concept'],\n                      'skos:prefLabel': 'Geophysics',\n                      'skos:definition': 'The study of the Earth using '\n                                         'quantitative physical methods '\n                                         'such as seismology, gravity, and '\n                                         'magnetism.',\n                      'skos:notation': '03',\n                      'skos:inScheme': {'@id': 'ex:earth-science-topics'}},\n                     {'@id': 'ex:geochemistry'}]}"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/skosProperties/skosCollection/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/skosProperties/skosCollection/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/skosProperties/skosCollection/rules.shacl",
+              "focusNodes": {
+                "skosv:CollectionShape": {
+                  "nodes": []
+                },
+                "skosv:OrderedCollectionShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/skosProperties/skosCollection/rules.shacl:\n - Shape skosv:CollectionShape: *none*\n - Shape skosv:OrderedCollectionShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "focusNodes": {
+                "skosv:prefLabelUniqueLangShape": {
+                  "nodes": []
+                },
+                "skosv:conceptBroaderNotSelfShape": {
+                  "nodes": []
+                },
+                "skosv:ConceptShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape skosv:prefLabelUniqueLangShape: *none*\n - Shape skosv:conceptBroaderNotSelfShape: *none*\n - Shape skosv:ConceptShape: *none*\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/skosProperties/skosCollection/tests/member-fail.json",
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/skosProperties/skosCollection/tests/member-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using member-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "member-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD member-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "member-fail.ttl",
+              "size": 3,
+              "isError": false,
+              "message": "Output Turtle member-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "['skos:Collection'] does not contain items matching the given schema",
+              "isError": true,
+              "message": "ValidationError: ['skos:Collection'] does not contain items matching the given schema\n\nFailed validating 'contains' in schema[1]['properties']['@type']:\n    {'type': 'array',\n     'items': {'type': 'string'},\n     'contains': {'const': 'skos:OrderedCollection'},\n     'minItems': 1}\n\nOn instance['@type']:\n    ['skos:Collection']"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/skosProperties/skosCollection/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix skosv: <https://cdif.org/validation/0.1/skos#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <https://example.org/vocab/solid-earth-disciplines> ;\n            sh:resultMessage \"A skos:Collection must have at least one skos:member.\" ;\n            sh:resultPath skos:member ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape skosv:collectionMemberProperty ] .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/skosProperties/skosCollection/rules.shacl: 1 violation"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "https://example.org/vocab/solid-earth-disciplines",
+              "resultPath": "skos:member",
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+              "sourceShape": "https://cdif.org/validation/0.1/skos#collectionMemberProperty",
+              "sourceShapeDescription": "skosv:collectionMemberProperty",
+              "value": null,
+              "resultMessage": "A skos:Collection must have at least one skos:member.",
+              "shaclFile": "_sources/skosProperties/skosCollection/rules.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:MinCountConstraintComponent):\n  Source shape: skosv:collectionMemberProperty\n  Focus node: ex:solid-earth-disciplines\n  Result path: skos:member\n  Message: A skos:Collection must have at least one skos:member."
+            },
+            {
+              "shaclFile": "_sources/skosProperties/skosCollection/rules.shacl",
+              "focusNodes": {
+                "skosv:CollectionShape": {
+                  "nodes": [
+                    "ex:solid-earth-disciplines"
+                  ]
+                },
+                "skosv:OrderedCollectionShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/skosProperties/skosCollection/rules.shacl:\n - Shape skosv:CollectionShape: ex:solid-earth-disciplines\n - Shape skosv:OrderedCollectionShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "focusNodes": {
+                "skosv:prefLabelUniqueLangShape": {
+                  "nodes": []
+                },
+                "skosv:conceptBroaderNotSelfShape": {
+                  "nodes": []
+                },
+                "skosv:ConceptShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape skosv:prefLabelUniqueLangShape: *none*\n - Shape skosv:conceptBroaderNotSelfShape: *none*\n - Shape skosv:ConceptShape: *none*\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/skosProperties/skosCollection/tests/memberList-fail.json",
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/skosProperties/skosCollection/tests/memberList-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using memberList-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "memberList-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD memberList-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "memberList-fail.ttl",
+              "size": 3,
+              "isError": false,
+              "message": "Output Turtle memberList-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "[] should be non-empty",
+              "isError": true,
+              "message": "ValidationError: [] should be non-empty\n\nFailed validating 'minItems' in schema[1]['properties']['skos:memberList']['properties']['@list']:\n    {'type': 'array',\n     'minItems': 1,\n     'items': {'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},\n                         {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml'}]}}\n\nOn instance['skos:memberList']['@list']:\n    []"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/skosProperties/skosCollection/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/skosProperties/skosCollection/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/skosProperties/skosCollection/rules.shacl",
+              "focusNodes": {
+                "skosv:CollectionShape": {
+                  "nodes": []
+                },
+                "skosv:OrderedCollectionShape": {
+                  "nodes": [
+                    "ex:ordered-disciplines"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/skosProperties/skosCollection/rules.shacl:\n - Shape skosv:CollectionShape: *none*\n - Shape skosv:OrderedCollectionShape: ex:ordered-disciplines\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "focusNodes": {
+                "skosv:prefLabelUniqueLangShape": {
+                  "nodes": []
+                },
+                "skosv:conceptBroaderNotSelfShape": {
+                  "nodes": []
+                },
+                "skosv:ConceptShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape skosv:prefLabelUniqueLangShape: *none*\n - Shape skosv:conceptBroaderNotSelfShape: *none*\n - Shape skosv:ConceptShape: *none*\n"
+            }
+          ]
+        }
+      ]
+    },
     {
       "source": {
         "type": "EXAMPLE",
@@ -125,8 +492,8 @@
   "globalErrors": {},
   "hasWarnings": false,
   "counts": {
-    "total": 1,
-    "passed": 1,
+    "total": 4,
+    "passed": 4,
     "failed": 0
   }
 }
