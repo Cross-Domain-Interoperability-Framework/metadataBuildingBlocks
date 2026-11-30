@@ -420,13 +420,13 @@ and three physical-mapping entries.
     cdi:treatConsecutiveDelimitersAsOne false ;
     cdi:trim "Both" ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "countColumns" ;
-            schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
-            schema1:value 3 ],
-        [ a schema1:PropertyValue ;
             schema1:name "countRows" ;
             schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
-            schema1:value 1500 ] ;
+            schema1:value 1500 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "countColumns" ;
+            schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
+            schema1:value 3 ] ;
     cdif:hasPhysicalMapping [ cdi:nullSequence "NA" ;
             cdif:format "YYYY-MM-DD" ;
             cdif:formats_InstanceVariable ex:var-date ;
@@ -615,7 +615,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifTabularData
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-11-30'
 
 ```
 
