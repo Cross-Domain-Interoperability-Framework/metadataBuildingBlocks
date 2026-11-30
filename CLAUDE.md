@@ -45,7 +45,15 @@ python tools/audit_building_blocks.py -c type-enum       # @type enum vs the SHA
 python tools/test_fail_cases.py --strict                 # negative tests fail for their NAMED reason
 python tools/cross_check_fail_cases.py                   # ...and does SHACL flag them too? report-only
 python tools/audit_cdif_vocabulary.py --self-test         # then -o to inventory every cdif: term
+python tools/check_context_pins.py                       # @context pins vs context/cdif-context-2.0.jsonld
 ```
+
+**`context/cdif-context-2.0.jsonld` is the normative prefix table, and records do not reference
+it** -- they keep an inline `@context` object. Every module in `profiles/cdifProfile/` repeats the
+whole table as optional `const` pins, because a `$ref`'d `@context` would be *replaced* by
+`deep_merge` rather than merged. Add a prefix to the file and to all nine modules together;
+`check_context_pins.py` (a gate in `check-examples.yml`) fails until both agree. Details and the
+domain-prefix table are in `agents.md` under *Vocabulary Namespaces*.
 
 **`cdif:` terms are minted and defined nowhere.** Measured 2026-09-28: `https://w3id.org/cdif/`
 returns 200 only because it redirects to the book, while `https://w3id.org/cdif/Key` returns 404 —
