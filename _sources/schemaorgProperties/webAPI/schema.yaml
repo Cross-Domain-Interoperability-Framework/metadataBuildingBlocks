@@ -46,7 +46,11 @@ properties:
     description: actions that can be invoked via the API
     items:
       $ref: '#/$defs/Action'
+# @type is required so that the contains schema:WebAPI above always applies (Wackerow's schema
+# review A5): until 2026-11-29 a WebAPI distribution with no @type passed, because contains is
+# checked only when @type is present. Required as on the DataDownload branch beside it.
 required:
+- '@type'
 - 'schema:serviceType'
 - 'schema:potentialAction'
 - 'schema:termsOfService'
