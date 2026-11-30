@@ -251,6 +251,36 @@ python tools/validate_examples.py --verbose
 python tools/validate_examples.py --filter CDIFDiscovery --verbose
 ```
 
+### Negative tests (`tests/*-fail.json`)
+
+Beside the examples, most blocks carry a `tests/` directory of records that must **not**
+validate. Each is a valid example with one deliberate defect, named for the property it breaks:
+`person/tests/name-fail.json` gives `schema:name` a number, `cdifAccess/tests/hasPolicy-fail.json`
+gives a distribution an empty `odrl:hasPolicy`. 162 cases across 81 of 86 blocks (2026-11-30); the other five
+are pure unions or a `$defs`-only type library, where a single mutation names no property.
+
+They are **not listed in `examples.yaml`**, and should not be. The OGC postprocessor finds them by
+convention, from the `tests/` directory and the `-fail` suffix, and reports each as a test resource
+that is required to fail. It checks only *that* a case fails, though, on any error from JSON Schema
+or SHACL, so three checks divide the work:
+
+| Check | Asks | Where it runs |
+|---|---|---|
+| OGC postprocessor | Does the case fail at all? | `process-bblocks.yml`, `build/tests/report.json` |
+| `tools/test_fail_cases.py --strict` | Does it fail JSON Schema **on the property its filename names**? | `check-examples.yml`, a hard gate |
+| `tools/cross_check_fail_cases.py` | Does SHACL flag the same defect? | locally, report-only |
+
+```bash
+python tools/test_fail_cases.py --strict      # every case fails for the reason it names
+python tools/test_fail_cases.py --coverage    # blocks with no tests/
+python tools/cross_check_fail_cases.py        # JSON Schema vs SHACL disagreements, report-only
+```
+
+To add one, copy a validating example into `tests/`, change exactly one thing, and name the file
+`<property>-fail.json` after the property's local name (`has_Statistics-fail.json`,
+`rdf-value-fail.json`). A case that fails on some other constraint, such as a missing `@type`,
+asserts nothing, and `--strict` rejects it. See `agents.md` for the matcher's rules.
+
 ## Profiles
 
 Profile content is split across two trees (2026-05 reorg):
