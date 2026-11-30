@@ -364,13 +364,17 @@ their refs are resolved over the network at their build time, not ours.
 - **A negative test that fails for the wrong reason asserts nothing.** The OGC layout puts
   `tests/*-fail.json` beside each block, meaning "this must NOT validate". `tools/test_fail_cases.py`
   (added 2026-09-11) checks *why* each one fails, not just that it does. **This has since been
-  fixed and must stay fixed: as of 2026-10-28 it reports 111 of 111 cases failing on the
-  constraint their filename names, 0 asserting nothing, 0 byte-identical copies** (103 of 103 on
-  2026-10-05, before the ODRL blocks). It was far
+  fixed and must stay fixed: as of 2026-11-29 it reports 162 of 162 cases failing on the
+  constraint their filename names, 0 asserting nothing, 0 byte-identical copies** (111 of 111 on
+  2026-10-28, 103 of 103 on 2026-10-05, before the ODRL blocks). It was far
   worse when the tool was written -- 34 cases of which only 5 asserted their own constraint, 20
   byte-identical copies (`affiliation-fail.json` appeared verbatim in eight blocks, including
   `spatialExtent` and `xasDocument`, where affiliation means nothing), and 70 of 93 blocks with no
-  `tests/` at all. **17 of 78 blocks still have none** (2026-10-28), four of them ODRL. Run it with `--strict` to fail on a case
+  `tests/` at all. **5 of 86 blocks still have none** (2026-11-29), and none can have one:
+  `cdifConceptOrTerm`, `cdifConceptOrTermOrString`, `cdifStructuredDataSet` and
+  `provProperties/derivedFrom` are pure unions (a mutation fails every branch and names no
+  property), and `odrlTerms` is a `$defs`-only type library whose root accepts any document --
+  its terms are exercised through `odrlAction`'s `rdf-value-fail.json`. Run it with `--strict` to fail on a case
   that asserts nothing, `--coverage` to list untested blocks. Note the matcher's own limits: an error on `@type` and an
   `anyOf` *message* (which prints the whole instance, so every token "matches") are both
   discounted, while the error *path* counts as strong evidence. Since 2026-10-01 `all_errors`
