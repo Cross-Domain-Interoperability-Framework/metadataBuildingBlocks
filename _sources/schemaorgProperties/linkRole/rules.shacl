@@ -21,6 +21,15 @@ cdifd:CDIFLinkRoleShape
         sh:severity sh:Warning ;
         sh:message "A schema:LinkRole should carry a schema:target naming what is linked to."
     ] ;
+    # What the target IS, kept apart from whether one is present (above). The
+    # schema requires a schema:EntryPoint object; before this, a target of 42
+    # satisfied the presence rule and nothing else looked at it.
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path schema:target ;
+        sh:class schema:EntryPoint ;
+        sh:message "The schema:target of a schema:LinkRole must be a schema:EntryPoint."
+    ] ;
     sh:property [
         a sh:PropertyShape ;
         sh:path schema:linkRelationship ;

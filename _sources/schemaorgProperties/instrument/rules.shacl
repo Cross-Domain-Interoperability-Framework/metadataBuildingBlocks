@@ -50,8 +50,11 @@ cdifd:instrumentNode
     sh:property [
       sh:path schema:description ;
       sh:datatype xsd:string ;
-      sh:severity sh:Info ;
-      sh:message "An instrument should have a text description."
+      # Warning, not Info: the JSON Schema rejects a non-string outright. There is
+      # no minCount, so this checks a description that is present -- the message
+      # used to say "should have", which described a presence rule this is not.
+      sh:severity sh:Warning ;
+      sh:message "schema:description of an instrument, if given, must be a string."
     ] ;
     sh:property [
       sh:path schema:manufacturer ;

@@ -16,6 +16,15 @@ cdifd:CDIFDefinedTermSetShape
         sh:nodeKind sh:BlankNodeOrIRI ;
         sh:message "A schema:DefinedTermSet must contain at least one schema:hasDefinedTerm entry." ;
     ] ;
+    # The value check lives OUTSIDE the sh:or below. Inside it, the datatype on
+    # schema:name ran only when name was the branch that satisfied the or, so a
+    # term set with an IRI @id or an identifier passed with `schema:name: 42`.
+    # No minCount: presence is the or's business, this checks a name that is there.
+    sh:property [
+        sh:path schema:name ;
+        sh:datatype xsd:string ;
+        sh:message "schema:name of a schema:DefinedTermSet, if given, must be a string." ;
+    ] ;
     sh:or (
         [sh:property [
             sh:path schema:name ;

@@ -21,7 +21,16 @@ cdifd:CDIFPersonShape
 		]
 		[sh:property cdifd:personNameProperty ;]
 	);
-	
+	# The value check lives OUTSIDE the sh:or above: inside it, the datatype on
+	# schema:name ran only when name was the branch that satisfied the or, so a
+	# person with an identifier passed with `schema:name: 42`. No minCount --
+	# presence is the or's business.
+	sh:property [
+		sh:path schema:name ;
+		sh:datatype xsd:string ;
+		sh:message "schema:name of a Person, if given, must be a string."
+	];
+
 	sh:property cdifd:contactPointProperty ;
 	sh:property cdifd:affiliationProperty ;
 	sh:message "A person must have a non-empty schema:name or an identifier; a name that is present but empty does not satisfy this. Affiliation to an organization is recommended." 

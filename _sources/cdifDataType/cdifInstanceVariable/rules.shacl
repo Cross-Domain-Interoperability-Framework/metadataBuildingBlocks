@@ -97,13 +97,22 @@ cdifd:CDIFInstanceVariableShape
         	
     sh:property cdifd:name2RequiredProperty;
     sh:property cdifd:name2Property;
+    # Two shapes, because one message cannot serve both: the advisory (present,
+    # and long enough to explain something) stays Info, while the value check
+    # is Warning, since the JSON Schema rejects a non-string description outright.
+    # Declared identically in variableMeasured/rules.shacl; change both.
     sh:property [
        sh:path schema:description;
-       sh:datatype xsd:string ;
         sh:minLength 10;
         sh:severity sh:Info;
         sh:minCount 1;
         sh:message "a variableMeasured should have a text description explaining the variable"
+    ];
+    sh:property [
+       sh:path schema:description;
+       sh:datatype xsd:string ;
+       sh:severity sh:Warning;
+       sh:message "schema:description of a variableMeasured, if given, must be a string."
     ]
   .
   
