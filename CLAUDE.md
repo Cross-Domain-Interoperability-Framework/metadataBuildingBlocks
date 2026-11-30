@@ -43,6 +43,7 @@ python tools/validate_shacl.py <profile-name> --strict   # opt-in SHACL, one tar
 python tools/audit_building_blocks.py                    # files, freshness, examples, SHACL coverage
 python tools/audit_building_blocks.py -c type-enum       # @type enum vs the SHACL list restating it
 python tools/test_fail_cases.py --strict                 # negative tests fail for their NAMED reason
+python tools/cross_check_fail_cases.py                   # ...and does SHACL flag them too? report-only
 python tools/audit_cdif_vocabulary.py --self-test         # then -o to inventory every cdif: term
 ```
 
@@ -382,6 +383,15 @@ their refs are resolved over the network at their build time, not ours.
   leaving it judged on the one error that says nothing — measured as **0 of 125 verdicts changed**,
   because every current case already had top-level evidence. It is hardening for the next such
   case, not a correction; do not read the unchanged count as the change having failed.
+  **Do not "wire" a fail case into `examples.yaml`.** No `examples.yaml` names one, and that is
+  correct. The postprocessor discovers `tests/*-fail*` on its own and marks each `requireFail`;
+  an `examples.yaml` entry would publish it as an example that must *pass*. The postprocessor
+  accepts **any** error as a pass, JSON Schema or SHACL. On 2026-11-30 all 162 passed there, 99
+  on JSON Schema alone. So a green `report.json` says nothing about whether a case fails for its
+  own reason. `test_fail_cases.py --strict` is what checks that, and it has been a hard gate in
+  `check-examples.yml` since 2026-11-29 (#138). `cross_check_fail_cases.py` asks the SHACL
+  question and is report-only. The authoring rules are in `agents.md` under *Building Block
+  Structure*.
 
 - **A rule that stops working looks exactly like a rule that passes.** This is the failure mode
   that cost the most time on 2026-09-08, in five different disguises. `sh:targetObjectsOf` on a

@@ -613,6 +613,7 @@ Each building block directory contains:
 | `context.jsonld` | Yes | JSON-LD namespace prefix mappings |
 | `description.md` | Yes | Human-readable description |
 | `examples.yaml` | No | Example snippets with `ref:` pointing to example JSON files |
+| `tests/<property>-fail.json` | No | Negative cases: records that must NOT validate. Not referenced from `examples.yaml` (see below) |
 
 **Auto-generated files** (do not edit manually — regenerate with the tools below):
 
@@ -741,6 +742,52 @@ $defs:
    apply it to definitions and references alike — encoding one side breaks the join
    instead. The check that catches it is a graph-level one: parse the example and
    compare the triple count for a property against the number of keys in the JSON.
+
+### Negative tests (`tests/*-fail.json`)
+
+A negative case is a record that must **not** validate: a valid example of the block with one
+deliberate defect. 162 cases across 81 of 86 blocks as of 2026-11-30.
+
+**They are not referenced from `examples.yaml`, by design.** The OGC postprocessor discovers any
+file in a block's `tests/` directory and treats one whose name ends `-fail` as required to fail
+(`"type": "TEST_RESOURCE", "requireFail": true` in `build/tests/report.json`). Listing one under
+`examples.yaml` would publish it as an example and make CI require it to *pass*. This is the OGC
+convention unchanged; it is not one of the deltas in the table below.
+
+**The postprocessor's check is weak on its own.** A case passes if *any* error is raised, from
+JSON Schema or SHACL. On the 2026-11-30 run all 162 passed; 99 failed JSON Schema only, 63 failed
+JSON Schema and SHACL. So a case that fails on a missing `@type` instead of the property it was
+written for still reads green there. That is what the two local tools are for:
+
+- `tools/test_fail_cases.py --strict` — the case must fail **JSON Schema on the property its
+  filename names**. A hard gate in `check-examples.yml` since 2026-11-29 (#138), which also fails
+  on a case the tool cannot load (`SKIP`). Section below.
+- `tools/cross_check_fail_cases.py` — does **SHACL** flag the same defect? Report-only; see its
+  section.
+
+Authoring rules:
+
+1. **One defect per case, in an otherwise valid record.** Start from a validating example of the
+   same block. A second defect gives the case two reasons to fail, and the matcher cannot tell
+   which one you meant.
+2. **Name it `<property>-fail.json`**, after the property's local name: `name-fail.json` for
+   `schema:name`, `has_Statistics-fail.json`. Where the local name alone is ambiguous or too short
+   to match safely, keep the prefix with a hyphen: `cdi-for-fail.json` for `cdi:for`,
+   `rdf-value-fail.json` for `rdf:value`. The two tools read the name differently, and both
+   forms satisfy both. `test_fail_cases.py` lowercases the stem, keeps only letters and digits
+   (`cdifor`), and looks for that in an error's path (strong evidence) or message (weak).
+   `cross_check_fail_cases.py` takes the last `-`-separated segment (`for`) and matches it
+   exactly to an IRI's local name.
+3. **Break the property itself**: a wrong type, a value outside an `enum`, a required property
+   removed, an empty array where `minItems: 1`. Not its `@type`: an error on `@type` is discounted,
+   because every `anyOf` branch selection raises one.
+4. **No copies across blocks.** `--strict` also reports byte-identical cases; until 2026-09 one
+   `affiliation-fail.json` sat verbatim in eight blocks, including `spatialExtent`.
+5. **A block that cannot have one is fine.** The five without `tests/` are `cdifConceptOrTerm`,
+   `cdifConceptOrTermOrString`, `cdifStructuredDataSet` and `provProperties/derivedFrom` (pure
+   unions: a mutation fails every branch and names no property) and `odrlTerms` (a `$defs`-only
+   type library whose root accepts any document; its terms are exercised through `odrlAction`).
+   `--coverage` lists them.
 
 ## Validation Workflow
 
@@ -1265,6 +1312,30 @@ python tools/validate_shacl.py _sources/profiles/cdifCompositeProfile/DiscoveryD
 
 **Caveat:** it reimplements rule-bundling from the `_sources` `$ref` graph rather than the OGC `build/` bundle, so it can drift from what CI validates — verify against a CI run before treating it as authoritative.
 
+## test_fail_cases.py
+
+The JSON Schema half of the negative tests (authoring rules under *Building Block Structure*).
+For every `tests/*-fail.json` it validates the case against its **own** block's
+`resolvedSchema.json` and gives one verdict:
+
+- `ok`: it fails, and an error concerns the property the filename names.
+- `MISDIRECTED`: it fails, but on something else, so it would fail the same way with that rule
+  deleted.
+- `DEAD`: it validates cleanly and asserts nothing.
+
+```bash
+python tools/test_fail_cases.py --strict      # exit 1 on any DEAD, MISDIRECTED or byte-identical case
+python tools/test_fail_cases.py --coverage    # also list blocks with no tests/
+```
+
+The matcher (`mentions_subject`) walks every error, including the branch errors inside
+`error.context` of an `anyOf`/`oneOf` failure (`all_errors`). It skips three kinds of evidence:
+an error whose path ends `@type`, a message that prints the whole instance (an `anyOf` message
+contains every token in the document), and "is not of type 'array'". A match in the error
+**path** is the strong evidence. It is the CI gate in `check-examples.yml`, which also fails on
+a `SKIP` (a case with no `resolvedSchema.json`, or not JSON), since a skipped case would
+otherwise pass. **2026-11-30: 162 of 162 `ok`, 0 byte-identical.**
+
 ## cross_check_fail_cases.py
 
 The SHACL half of the negative tests. `test_fail_cases.py --strict` proves each
@@ -1299,10 +1370,13 @@ Two things it does that a naive version gets wrong:
   the "a harness that builds a node the shape cannot select reports clean on both sides" trap
   turned into a verdict (`untargeted`), rather than a silent pass.
 
-**Result on 2026-11-29:** over the 138 cases on `main`, agree 54, missed 27, untargeted 16,
-no-rule 31, no-shapes 10, error 0; with the 24 cases from `tests/fill-negative-gaps` (162),
-agree 63, missed 31, untargeted 18, no-rule 37, no-shapes 13. The commit that added the tool records which disagreements are shape
-defects and which are expected; re-run rather than trusting these numbers.
+**Result on 2026-11-30, 162 cases on `main`:** agree 77, missed 17, untargeted 18, no-rule 37,
+no-shapes 13, error 0. On 2026-11-29 the 138 cases then on `main` gave agree 54, missed 27.
+The shape fixes in #142 account for the change: value checks moved outside the identification
+`sh:or`s, and Info value checks raised to Warning. The remaining `missed` and `no-rule` are mostly
+expected. RDF cannot see an empty array, an array-versus-scalar difference, a sealed reference or
+an `@context` prefix, and several JSON Schema constraints have no SHACL twin. The commit that
+added the tool records the triage; re-run rather than trusting these numbers.
 
 ## cdif_record_to_html.py
 
