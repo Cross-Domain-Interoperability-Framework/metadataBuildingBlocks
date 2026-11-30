@@ -115,6 +115,30 @@ cdifd:spatialExtentDefinedTermShape
 	sh:message "A DefinedTerm must have either a non-empty schema:name or a schema:identifier -- ideally both. A schema:name that is present but empty does not satisfy this." 
 	.
 	
+# Value checks for a DefinedTerm, OUTSIDE the identification sh:or above. Inside
+# it, a value rule ran only on the branch that decided the or, so a term with a
+# usable identifier passed with `schema:name: 42`, and one with a name passed with
+# an identifier of any type. No minCount: presence is the or's business.
+# Declared BYTE-IDENTICALLY in agentInRole/rules.shacl and
+# spatialExtent/rules.shacl, so a bundle carrying both merges it into one shape
+# and reports each finding once. Change both or rename one.
+cdifd:definedTermValueShape
+    a sh:NodeShape ;
+    sh:targetClass schema:DefinedTerm ;
+    sh:property [
+        sh:path schema:name ;
+        sh:datatype xsd:string ;
+        sh:message "schema:name (label) of a DefinedTerm, if given, must be a string."
+    ] ;
+    sh:property [
+        sh:path schema:identifier ;
+        sh:or (
+            [ sh:datatype xsd:string ]
+            [ sh:class schema:PropertyValue ]
+        ) ;
+        sh:message "schema:identifier of a DefinedTerm, if given, must be a string or a schema:PropertyValue."
+    ] .
+
 cdifd:termLabelProperty
 # names must be a literal, .
     a sh:PropertyShape ;

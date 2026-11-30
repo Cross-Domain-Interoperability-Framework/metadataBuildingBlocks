@@ -58,6 +58,19 @@ cdifd:fundingShape
         ]
     );
     sh:message "Funding for creation or maintenance of the resource can be acknowledged using schema:MonetaryGrant with at least one of: a funder, an identifier, a name, or a description.";
+    # Value checks OUTSIDE the sh:or above: inside it, a datatype ran only on the
+    # branch that decided the or, so a grant with a funder passed with
+    # `schema:name: 42`. No minCount -- presence is the or's business.
+    sh:property [
+        sh:path schema:name ;
+        sh:datatype xsd:string ;
+        sh:message "schema:name (title) of a schema:MonetaryGrant, if given, must be a string." ;
+    ] ;
+    sh:property [
+        sh:path schema:description ;
+        sh:datatype xsd:string ;
+        sh:message "schema:description of a schema:MonetaryGrant, if given, must be a string." ;
+    ] ;
     .
 
 cdifd:grantNameProperty

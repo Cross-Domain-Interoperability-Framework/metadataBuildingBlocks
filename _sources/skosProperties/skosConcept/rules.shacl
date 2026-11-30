@@ -10,6 +10,15 @@ skosv:ConceptShape a sh:NodeShape ;
     sh:targetClass skos:Concept ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property skosv:conceptPrefLabelProperty ;
+    # What a prefLabel IS, kept apart from whether one is present: the presence
+    # shape's message ("must have at least one") would misdescribe a label that
+    # is there but is a number. The schema allows a string or a language-tagged
+    # value; both arrive as one of these two datatypes.
+    sh:property [
+        sh:path skos:prefLabel ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+        sh:message "A skos:prefLabel must be a string or a language-tagged string."
+    ] ;
     sh:message "A SKOS Concept must have at least a prefLabel."
     .
 

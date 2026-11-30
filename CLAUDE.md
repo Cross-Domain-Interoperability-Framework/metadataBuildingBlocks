@@ -553,6 +553,29 @@ their refs are resolved over the network at their build time, not ours.
   conformance, so a record can compose the profile and describe no variables. A 2026-11 review
   reports it as a hole; adding `minItems: 1` would break the ADA records that commit was made for.
 
+- **A value rule inside an `sh:or` of alternatives checks only the branch that decided it.**
+  Found 2026-11-29 by `tools/cross_check_fail_cases.py`. `organization`, `person`,
+  `definedTermSet`, `monetaryGrant`, `definedTerm` and `identifier` express "name OR identifier
+  OR an IRI @id" as a node-level `sh:or`, with `sh:datatype xsd:string` on the name *inside* its
+  branch. SHACL stops at the first branch that conforms, so an organization with an IRI passed
+  with `schema:name: 42` -- the datatype ran only on nodes whose name was their sole
+  identification. Each now carries the value check a second time OUTSIDE the `sh:or`, with no
+  `minCount` (presence stays the or's business), so it checks a value that is there and says
+  nothing about one that is not. Do not "simplify" by deleting the in-branch datatype: it is what
+  stops a name of `42` from counting as the identification. The same split applies to any rule
+  that mixes presence and value -- `variableMeasured`'s description shape held `minCount`, a
+  10-character floor and the datatype under one Info message, and is now an Info advisory plus a
+  Warning value check (declared identically in `cdifInstanceVariable`; change both).
+  The same pass added the missing value checks behind presence-only rules (`creator` must be an
+  agent, directly or as `@list` members; `skos:prefLabel` a string or langString; a `LinkRole`'s
+  `schema:target` a `schema:EntryPoint`), a `niaid/1.0` conformance advisory in `niaidDataset`,
+  and raised five Info value checks to Warning where the JSON Schema rejects outright
+  (`actionStatus`, `oa:hasTarget`, `termCode`, instrument and variable descriptions).
+  Cross-check over `main`'s 138 cases: agree 54 -> 68, 0 regressions; the corpus diff is in the
+  commit message. The `agentInRole` and `spatialExtent` DefinedTerm copies still have the old
+  pattern -- `spatialExtent`'s selects every DefinedTerm by class, so a fix there reports one bad
+  name once per copy.
+
 - **A SHACL target selected by the property under test cannot fail.** `xasFacility`'s shape
   targeted Places *by* their `schema:additionalType`, then asserted that same property — so every
   node reaching the constraint already satisfied it. Measured 2026-09-27: a facility with

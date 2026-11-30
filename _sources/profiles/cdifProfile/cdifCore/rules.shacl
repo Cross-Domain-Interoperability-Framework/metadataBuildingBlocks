@@ -107,6 +107,8 @@ cdifd:CDIFDatasetMandatoryShape a sh:NodeShape ;
 		cdifd:accessProperty,
 		cdifd:descriptionProperty,
 		cdifd:creatorProperty,
+		cdifd:creatorValueProperty,
+		cdifd:creatorListMemberProperty,
 		cdifd:keywordsProperty
 .
 
@@ -209,6 +211,35 @@ cdifd:creatorProperty
     sh:minCount 1 ;
     sh:severity sh:Warning ;
     sh:message "At least one creator (author/originator) is recommended"
+    .
+
+# What a creator IS, kept apart from whether there is one (creatorProperty,
+# minCount only, so `schema:creator: [{}]` satisfied it). The schema allows an
+# agent -- a Person, an Organization or an @id reference -- either directly or
+# as a member of a JSON-LD @list, which arrives as an rdf:List node. So a
+# direct value is an agent or a list, and each list member is an agent; the
+# second shape's path reaches no value at all when creator is not a list.
+cdifd:creatorValueProperty
+    a sh:PropertyShape ;
+    sh:path schema:creator ;
+    sh:or (
+        [ sh:nodeKind sh:IRI ]
+        [ sh:class schema:Person ]
+        [ sh:class schema:Organization ]
+        [ sh:property [ sh:path rdf:first ; sh:minCount 1 ] ]
+    ) ;
+    sh:message "Each schema:creator must be a schema:Person, a schema:Organization, an @id reference, or an @list of those."
+    .
+
+cdifd:creatorListMemberProperty
+    a sh:PropertyShape ;
+    sh:path ( schema:creator [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+    sh:or (
+        [ sh:nodeKind sh:IRI ]
+        [ sh:class schema:Person ]
+        [ sh:class schema:Organization ]
+    ) ;
+    sh:message "Each member of a schema:creator @list must be a schema:Person, a schema:Organization or an @id reference."
     .
 
 cdifd:keywordsProperty

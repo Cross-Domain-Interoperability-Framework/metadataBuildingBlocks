@@ -89,8 +89,27 @@ cdifd:CDIFDefinedTermShape
 		sh:path schema:termCode;
 		sh:minCount 0 ;
 		sh:datatype xsd:string;
-		sh:severity sh:Info;
-		sh:message "termCode is a short code or notation for the term within its vocabulary (analogous to skos:notation)"
+		# Warning, not Info: the JSON Schema rejects a non-string outright.
+		sh:severity sh:Warning;
+		sh:message "schema:termCode (a short code or notation for the term within its vocabulary, analogous to skos:notation), if given, must be a string."
+	];
+	# Value checks OUTSIDE the sh:or above: inside it, a value rule ran only on
+	# the branch that decided the or, so a term with a valid termCode passed with
+	# `schema:name: 42` or an identifier of an unrelated type. No minCount --
+	# presence is the or's business. (termCode's own value check is the Info
+	# shape above.)
+	sh:property [
+		sh:path schema:name ;
+		sh:datatype xsd:string ;
+		sh:message "schema:name (label) of a DefinedTerm, if given, must be a string."
+	];
+	sh:property [
+		sh:path schema:identifier ;
+		sh:or (
+			[sh:datatype xsd:string]
+			[sh:class schema:PropertyValue]
+		);
+		sh:message "schema:identifier of a DefinedTerm, if given, must be a string or a schema:PropertyValue."
 	];
 	sh:message "A DefinedTerm must have a name (label), an identifier, OR a termCode. All three are recommended."
 	.

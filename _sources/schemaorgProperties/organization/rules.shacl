@@ -25,6 +25,15 @@ cdifd:CDIFOrganizationShape
 			]
 		]
 	);
+	# The value check lives OUTSIDE the sh:or above: inside it, the datatype on
+	# schema:name ran only when name was the branch that satisfied the or, so an
+	# organization with an IRI @id passed with `schema:name: 42`. No minCount --
+	# presence is the or's business.
+	sh:property [
+		sh:path schema:name ;
+		sh:datatype xsd:string ;
+		sh:message "schema:name of an Organization, if given, must be a string."
+	];
 #	sh:minCount 1;
 #	sh:severity sh:Info;
     sh:message "Organization must have an @id IRI, a non-empty schema:name, or an identifier that is a string. A name that is present but empty does not satisfy this." 

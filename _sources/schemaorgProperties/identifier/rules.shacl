@@ -45,8 +45,21 @@ cdifd:CDIFIdentifierShape
             # sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$";
             sh:pattern "^https?:\\/\\/[^\\s]+$" ;
             sh:message "identifier rules. schema:url is expected to be a resolvable HTTP URI, but we aren't testing to see if the URL resolves..."]
-            ] 
+            ]
     );
+    # Value checks OUTSIDE the sh:or above: inside it, each datatype ran only on
+    # the branch that decided the or, so a valid schema:url let `schema:value: 42`
+    # through and vice versa. No minCount -- presence is the or's business.
+    sh:property [
+            sh:path schema:value ;
+            sh:datatype xsd:string ;
+            sh:message "identifier rules. schema:value of an identifier, if given, must be a string."
+        ];
+    sh:property [
+            sh:path schema:url ;
+            sh:datatype xsd:string ;
+            sh:message "identifier rules. schema:url of an identifier, if given, must be a string."
+        ];
     sh:property [
             sh:path schema:propertyID ;
             sh:minCount 1 ;
