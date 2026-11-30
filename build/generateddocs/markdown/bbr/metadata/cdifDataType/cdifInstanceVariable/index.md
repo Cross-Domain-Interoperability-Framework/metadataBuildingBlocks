@@ -190,7 +190,7 @@ them via schema:variableMeasured.
     }
   ],
   "schema:unitText": "eV",
-  "cdif:identifier": {
+  "schema:identifier": {
     "@type": [
       "cdi:Identifier"
     ],
@@ -256,7 +256,7 @@ them via schema:variableMeasured.
     }
   ],
   "schema:unitText": "eV",
-  "cdif:identifier": {
+  "schema:identifier": {
     "@type": [
       "cdi:Identifier"
     ],
@@ -297,13 +297,13 @@ xas:monochromatorEnergy a cdi:InstanceVariable,
     cdi:takesSubstantiveValuesFrom <https://example.org/value-domain/decimal-eV> ;
     schema1:alternateName "Monochromator energy" ;
     schema1:description "Incident photon energy selected by the monochromator during the XAS scan." ;
+    schema1:identifier [ a cdi:Identifier ;
+            cdi:uri "https://w3id.org/cdif/xas/monochromatorEnergy" ] ;
     schema1:name "energy" ;
     schema1:propertyID xas:monochromatorEnergyConcept ;
     schema1:unitText "eV" ;
     cdif:definition "Incident photon energy selected by the monochromator during the XAS scan." ;
     cdif:displayLabel "Monochromator energy" ;
-    cdif:identifier [ a cdi:Identifier ;
-            cdi:uri "https://w3id.org/cdif/xas/monochromatorEnergy" ] ;
     cdif:name "energy" ;
     cdif:physicalDataType "xsd:decimal" ;
     cdif:qualifies ex:temperatureVariable ;
@@ -830,14 +830,14 @@ referencing the code-list concept).
     cdif:indexedBy <https://example.org/mics/mwi2019/var/HH14> .
 
 <https://example.org/mics/mwi2019/var/HH14/statistics/count> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "MissingOnly" ;
-            cdi:content 1463 ;
+    cdi:statistic [ cdi:computationBase "ValidOnly" ;
+            cdi:content 25419 ;
             cdi:typeOfNumericValue "decimal" ],
         [ cdi:computationBase "Total" ;
             cdi:content 26882 ;
             cdi:typeOfNumericValue "decimal" ],
-        [ cdi:computationBase "ValidOnly" ;
-            cdi:content 25419 ;
+        [ cdi:computationBase "MissingOnly" ;
+            cdi:content 1463 ;
             cdi:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "count" .
 
@@ -846,15 +846,15 @@ referencing the code-list concept).
             cdi:content 26882 ;
             cdi:typeOfNumericValue "decimal" ] ;
     cdif:has_CategoryStatistics [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-missing/sysmiss> ;
-            cdi:statistic [ cdi:computationBase "MissingOnly" ;
-                    cdi:content 1463 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
-            cdif:typeOfStatistic "frequency" ],
-        [ a cdi:CategoryStatistics ;
             cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/4> ;
             cdi:statistic [ cdi:computationBase "ValidOnly" ;
                     cdi:content 75 ;
+                    cdi:typeOfNumericValue "decimal" ] ;
+            cdif:typeOfStatistic "frequency" ],
+        [ a cdi:CategoryStatistics ;
+            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/1> ;
+            cdi:statistic [ cdi:computationBase "ValidOnly" ;
+                    cdi:content 108 ;
                     cdi:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
@@ -870,9 +870,9 @@ referencing the code-list concept).
                     cdi:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/1> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 108 ;
+            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-missing/sysmiss> ;
+            cdi:statistic [ cdi:computationBase "MissingOnly" ;
+                    cdi:content 1463 ;
                     cdi:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ] ;
     cdif:typeOfStatistic "frequency" .
@@ -1263,10 +1263,10 @@ valid count (26882).
     cdif:indexedBy <https://example.org/mics/mwi2019/var/HH6> .
 
 <https://example.org/mics/mwi2019/var/HH6/statistics/count> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "ValidOnly" ;
+    cdi:statistic [ cdi:computationBase "Total" ;
             cdi:content 26882 ;
             cdi:typeOfNumericValue "decimal" ],
-        [ cdi:computationBase "Total" ;
+        [ cdi:computationBase "ValidOnly" ;
             cdi:content 26882 ;
             cdi:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "count" .

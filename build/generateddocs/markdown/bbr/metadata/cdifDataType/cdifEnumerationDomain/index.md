@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.cdifDataType.cdifEnumerationDomain` *v0.1*
 
-Extension point that documents a codification vocabulary as an enumerated value domain. Composes schemaorgProperties/identifier for cdif:identifier; cdif:references accepts a cdifProfile/cdifCodelist, a schemaorgProperties/definedTermSet, or an @id-only id-reference; cdif:purpose uses a plain string.
+Extension point that documents a codification vocabulary as an enumerated value domain. Composes schemaorgProperties/identifier for schema:identifier; cdif:references accepts a cdifProfile/cdifCodelist, a schemaorgProperties/definedTermSet, or an @id-only id-reference; cdif:purpose uses a plain string.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -19,7 +19,7 @@ This is a CDIF profile of the DDI-CDI `EnumerationDomain` extension point. It is
 
 - `@type` must contain `"cdif:EnumerationDomain"`.
 - `@id` — recommended URI for the domain itself.
-- `cdif:identifier` — formal `schema:identifier` for the domain.
+- `schema:identifier` — formal identifier for the domain (a PropertyValue).
 - `schema:name` — short human label.
 - `cdif:references` *(required unless `schema:description` is present)* — anyOf an inline `skos:ConceptScheme` or an `@id`-only id-reference to a domain defined elsewhere. Points at the SKOS concept scheme whose concepts define the permitted values.
 - `schema:description` *(required unless `cdif:references` is present)* — prose statement of the values this domain admits, for a domain that names no codelist.
@@ -99,7 +99,7 @@ schema:inDefinedTermSet here meet the SHACL Warning-level recommendations.
 
 ### Complete CDIF Enumeration Domain
 EU-country EnumerationDomain exercising every schema property at the
-root: cdif:identifier (schema:PropertyValue with propertyID/value/url),
+root: schema:identifier (schema:PropertyValue with propertyID/value/url),
 schema:name, schema:inDefinedTermSet (inline skos:ConceptScheme), and
 cdif:purpose (multilingual InternationalString).
 #### json
@@ -116,7 +116,7 @@ cdif:purpose (multilingual InternationalString).
     "cdif:EnumerationDomain"
   ],
   "@id": "ex:enum-domain/iso3166-eu",
-  "cdif:identifier": {
+  "schema:identifier": {
     "@type": [
       "schema:PropertyValue"
     ],
@@ -158,7 +158,7 @@ cdif:purpose (multilingual InternationalString).
     "cdif:EnumerationDomain"
   ],
   "@id": "ex:enum-domain/iso3166-eu",
-  "cdif:identifier": {
+  "schema:identifier": {
     "@type": [
       "schema:PropertyValue"
     ],
@@ -182,11 +182,11 @@ cdif:purpose (multilingual InternationalString).
 @prefix schema1: <http://schema.org/> .
 
 <https://example.org/enum-domain/iso3166-eu> a cdif:EnumerationDomain ;
-    schema1:name "ISO 3166-1 alpha-2 — EU subset" ;
-    cdif:identifier [ a schema1:PropertyValue ;
+    schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID <https://registry.identifiers.org/registry/cdif> ;
             schema1:url "https://example.org/enum-domain/iso3166-eu" ;
             schema1:value "iso3166-eu" ] ;
+    schema1:name "ISO 3166-1 alpha-2 — EU subset" ;
     cdif:purpose "Subset of ISO 3166-1 alpha-2 country codes covering EU member states." ;
     cdif:references <https://example.org/concept-scheme/iso3166-eu> .
 
@@ -212,10 +212,10 @@ properties:
   '@id':
     type: string
     description: Identifier for this EnumerationDomain node
-  cdif:identifier:
+  schema:identifier:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
     description: Identifier for this enumerated (categorical) domain.
-    x-jsonld-id: https://w3id.org/cdif/identifier
+    x-jsonld-id: http://schema.org/identifier
   schema:name:
     type: string
     description: Human understandable name (linguistic signifier, word, phrase, or

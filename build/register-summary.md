@@ -276,7 +276,7 @@ Physical mapping for a variable in a delimited or fixed-width text dataset. Exte
 
 **Type:** schema
 
-Extension point that documents a codification vocabulary as an enumerated value domain. Composes schemaorgProperties/identifier for cdif:identifier; cdif:references accepts a cdifProfile/cdifCodelist, a schemaorgProperties/definedTermSet, or an @id-only id-reference; cdif:purpose uses a plain string.
+Extension point that documents a codification vocabulary as an enumerated value domain. Composes schemaorgProperties/identifier for schema:identifier; cdif:references accepts a cdifProfile/cdifCodelist, a schemaorgProperties/definedTermSet, or an @id-only id-reference; cdif:purpose uses a plain string.
 
 ### `cdif.bbr.metadata.cdifDataType.cdifOpenApi` — CDIF OpenAPI WebAPI distribution
 

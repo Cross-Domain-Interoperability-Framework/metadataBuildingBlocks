@@ -94,7 +94,7 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
         }
       ],
       "schema:unitText": "eV",
-      "cdif:identifier": "should be URI from nexusFormat organization",
+      "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
       "cdif:simpleUnitOfMeasure": "eV",
       "cdif:uses": [
@@ -120,7 +120,7 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
         }
       ],
       "schema:unitText": "counts",
-      "cdif:identifier": "should be URI from nexusFormat organization",
+      "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
       "cdif:uses": [
         "xas:incidentintensity"
@@ -199,7 +199,7 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
         }
       ],
       "schema:unitText": "eV",
-      "cdif:identifier": "should be URI from nexusFormat organization",
+      "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
       "cdif:simpleUnitOfMeasure": "eV",
       "cdif:uses": [
@@ -225,7 +225,7 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
         }
       ],
       "schema:unitText": "counts",
-      "cdif:identifier": "should be URI from nexusFormat organization",
+      "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
       "cdif:uses": [
         "xas:incidentintensity"
@@ -274,11 +274,11 @@ xas:incidentintensity a cdi:InstanceVariable,
         schema1:PropertyValue ;
     schema1:alternateName "Monitor intensity" ;
     schema1:description "missing, definition of what this variable is about (maybe even an iAdopt description)" ;
+    schema1:identifier "should be URI from nexusFormat organization" ;
     schema1:name "i0 monitory intensity" ;
     schema1:propertyID xas:incidentintensity ;
     schema1:unitText "counts" ;
     cdif:displayLabel "monitor intensity" ;
-    cdif:identifier "should be URI from nexusFormat organization" ;
     cdif:name "i0" ;
     cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
     cdif:uses "xas:incidentintensity" .
@@ -287,11 +287,11 @@ xas:monochromatorenergy a cdi:InstanceVariable,
         schema1:PropertyValue ;
     schema1:alternateName "Monochromator energy" ;
     schema1:description "missing, definition of what this variable is about (maybe even an iAdopt description" ;
+    schema1:identifier "should be URI from nexusFormat organization" ;
     schema1:name "energy" ;
     schema1:propertyID xas:monochromatorenergy ;
     schema1:unitText "eV" ;
     cdif:displayLabel "monochromator energy" ;
-    cdif:identifier "should be URI from nexusFormat organization" ;
     cdif:name "energy" ;
     cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
     cdif:simpleUnitOfMeasure "eV" ;

@@ -440,7 +440,7 @@ cdif:takesValuesFrom, with no cdif:recommendedDataType present.
 A cdif:SubstantiveValueDomain for a five-point Likert scale. The inline
 cdif:EnumerationDomain cites no cdif:references, so it must carry schema:description —
 the conditional branch of that block's if/then rule — and also shows cdif:purpose and a
-cdif:identifier in schema:PropertyValue form.
+schema:identifier in schema:PropertyValue form.
 #### json
 ```json
 {
@@ -461,7 +461,7 @@ cdif:identifier in schema:PropertyValue form.
     "schema:name": "Five-point agreement scale",
     "schema:description": "The ordered categories strongly disagree, disagree, neither agree nor disagree, agree, strongly agree. No external codelist is cited, so the admitted values are stated here in prose.",
     "cdif:purpose": "Record ordered attitudinal responses without committing the survey to an external code register.",
-    "cdif:identifier": {
+    "schema:identifier": {
       "@type": ["schema:PropertyValue"],
       "schema:propertyID": "local",
       "schema:value": "agreement-likert5"
@@ -512,7 +512,7 @@ cdif:identifier in schema:PropertyValue form.
     "schema:name": "Five-point agreement scale",
     "schema:description": "The ordered categories strongly disagree, disagree, neither agree nor disagree, agree, strongly agree. No external codelist is cited, so the admitted values are stated here in prose.",
     "cdif:purpose": "Record ordered attitudinal responses without committing the survey to an external code register.",
-    "cdif:identifier": {
+    "schema:identifier": {
       "@type": [
         "schema:PropertyValue"
       ],
@@ -545,10 +545,10 @@ cdif:identifier in schema:PropertyValue form.
 
 <https://example.org/enum-domain/agreement-likert5> a cdif:EnumerationDomain ;
     schema1:description "The ordered categories strongly disagree, disagree, neither agree nor disagree, agree, strongly agree. No external codelist is cited, so the admitted values are stated here in prose." ;
-    schema1:name "Five-point agreement scale" ;
-    cdif:identifier [ a schema1:PropertyValue ;
+    schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID "local" ;
             schema1:value "agreement-likert5" ] ;
+    schema1:name "Five-point agreement scale" ;
     cdif:purpose "Record ordered attitudinal responses without committing the survey to an external code register." .
 
 <https://example.org/vacd/agreement-likert5> a cdi:ValueAndConceptDescription ;

@@ -186,11 +186,10 @@ properties:
       the external one referenced if externalDefinition is used. Other corresponding
       properties are assumed to be included unchanged if used.
     x-jsonld-id: https://w3id.org/cdif/externalDefinition
-  cdif:identifier:
+  schema:identifier:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
     description: Identifier for objects requiring short- or long-lasting referencing
       and management.
-    x-jsonld-id: https://w3id.org/cdif/identifier
   cdif:name:
     anyOf:
     - type: string
@@ -249,11 +248,10 @@ $defs:
           to duplicate the external one referenced if externalDefinition is used.
           Other corresponding properties are assumed to be included unchanged if used.
         x-jsonld-id: https://w3id.org/cdif/externalDefinition
-      cdif:identifier:
+      schema:identifier:
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
         description: Identifier for objects requiring short- or long-lasting referencing
           and management.
-        x-jsonld-id: https://w3id.org/cdif/identifier
       cdif:name:
         anyOf:
         - type: string
@@ -330,11 +328,10 @@ $defs:
           to duplicate the external one referenced if externalDefinition is used.
           Other corresponding properties are assumed to be included unchanged if used.
         x-jsonld-id: https://w3id.org/cdif/externalDefinition
-      cdif:identifier:
+      schema:identifier:
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
         description: Identifier for objects requiring short- or long-lasting referencing
           and management.
-        x-jsonld-id: https://w3id.org/cdif/identifier
       cdif:name:
         anyOf:
         - type: string
