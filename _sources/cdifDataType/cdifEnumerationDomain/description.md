@@ -8,7 +8,7 @@ This is a CDIF profile of the DDI-CDI `EnumerationDomain` extension point. It is
 
 - `@type` must contain `"cdif:EnumerationDomain"`.
 - `@id` — recommended URI for the domain itself.
-- `cdif:identifier` — formal `schema:identifier` for the domain.
+- `schema:identifier` — formal identifier for the domain (a PropertyValue).
 - `schema:name` — short human label.
 - `cdif:references` *(required unless `schema:description` is present)* — anyOf an inline `skos:ConceptScheme` or an `@id`-only id-reference to a domain defined elsewhere. Points at the SKOS concept scheme whose concepts define the permitted values.
 - `schema:description` *(required unless `cdif:references` is present)* — prose statement of the values this domain admits, for a domain that names no codelist.
