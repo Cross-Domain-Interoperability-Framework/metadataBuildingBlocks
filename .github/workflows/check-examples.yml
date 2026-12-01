@@ -26,6 +26,8 @@ on:
       - 'vendor/**'
       - 'tools/validate_examples.py'
       - 'tools/test_fail_cases.py'
+      - 'tools/check_context_pins.py'
+      - 'context/**'
       - '.github/workflows/check-examples.yml'
   workflow_dispatch:
 
@@ -95,3 +97,15 @@ jobs:
             grep '  SKIP  ' fail-cases.log
             exit 1
           fi
+
+      # The @context prefix pins (review E7): every pin in a schema.yaml must equal the
+      # normative context/cdif-context-2.0.jsonld, every profile module must pin the whole
+      # table, and every profile must pin each prefix it uses. SHACL never sees @context --
+      # only the IRIs it expands to -- so a prefix bound to the wrong IRI passes every shape
+      # silently; these JSON Schema pins are the only check. --self-test first, so a broken
+      # check cannot pass as a clean tree.
+      - name: JSON-LD prefix pins agree with the normative context
+        run: |
+          set -euo pipefail
+          python tools/check_context_pins.py --self-test
+          python tools/check_context_pins.py

@@ -902,21 +902,52 @@ the `cdi:`/`cdif:` namespace rule above.
 
 ## Vocabulary Namespaces
 
-| Prefix | URI | Used In |
+**The shared prefixes are defined by `context/cdif-context-2.0.jsonld`**, the normative CDIF
+context (15 prefixes: `schema`, `dcterms`, `dcat`, `prov`, `spdx`, `skos`, `time`, `xsd`, `rdf`,
+`odrl`, `dqv`, `geosparql`, `cdi`, `cdif`, `wd`). Read the file, not a copy of it here.
+
+Records do **not** reference that file: a CDIF record spells its `@context` out inline, as an
+object. The file states which IRI each prefix stands for, and the schemas enforce it with
+`const` pins on `@context`:
+
+- **Every profile module** (`profiles/cdifProfile/*`) pins the whole table, all optional. A
+  composite merges its modules' pins, so it gets the table too, and so does a module validated
+  on its own. The pins are written into each module rather than `$ref`d from one block, because
+  `resolve_schema.py`'s `deep_merge` merges a `@context` only while it is a plain object of
+  properties; a `$ref` there counts as a complete schema and is *replaced*, dropping the other
+  modules' pins (the 2026-11-07 `@context` trap in CLAUDE.md).
+- **Which prefixes a record must declare** stays per module: `cdifCore` requires `schema`,
+  `dcterms`, `dcat`, `prov`; `cdifCodelist` and `cdifConceptScheme` require `skos`.
+- `cdifCore` and the other modules that had a `@context` require the object form (#121).
+  `cdifManifest` and `cdifProvenance` gained theirs on 2026-11-30 **without** `type: object`, so
+  the RO-Crate and DDI-CDI source files in `profile-provenance/examples/`, which reference
+  remote contexts by URL, keep validating as before; their pins apply wherever the context is an
+  object.
+- `tools/check_context_pins.py` keeps the repeats honest and runs in `check-examples.yml`: every
+  pin equals the table, every module pins the whole table, and every profile pins each prefix it
+  uses in a property name or `const`/`enum` value.
+
+**Why the pins matter:** SHACL never sees `@context`, only the IRIs it expands to. A prefix
+bound to the wrong IRI turns every term using it into an IRI no shape targets, and nothing
+reports it -- `CDIF-XAS-Full.json` hid 2 Violations and 6 Warnings that way. On 2026-11-30 the
+new `cdif` pin in `cdifCore` flagged 11 release documents still binding `cdif` to the draft
+`https://cdif.org/0.1/` (10 ADA records in `doc-corediscovery/examples/adaMetadata/`, plus a
+`profile-manifest` demo). None uses a `cdif:` term, so the binding was a dead leftover; three
+more in `doc-discoverydatadescription` were already failing on Data Description's own pin.
+
+Domain prefixes are pinned by the domain profiles, not the shared table:
+
+| Prefix | URI | Pinned in |
 |---|---|---|
-| `schema` | `http://schema.org/` | Core metadata (name, description, identifier) — all BBs |
-| `ada` | `https://ada.astromat.org/metadata/` | ADA-specific types and properties |
-| `cdi` | `http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/` | Data structure descriptions |
-| `prov` | `http://www.w3.org/ns/prov#` | Provenance (instruments, activities) |
-| `nxs` | `http://purl.org/nexusformat/definitions/` | NeXus instrument/source classes |
-| `csvw` | `http://www.w3.org/ns/csvw#` | Tabular data descriptions |
-| `spdx` | `http://spdx.org/rdf/terms#` | File checksums; SPDX license identifiers (cdifOpenApi) |
-| `oas` | `https://spec.openapis.org/oas/3.1#` | OpenAPI 3.1 Operation/Parameter/RequestBody/Response (cdifOpenApi) |
-| `dcterms` | `http://purl.org/dc/terms/` | Conformance declarations |
-| `dcat` | `http://www.w3.org/ns/dcat#` | Catalog record typing (cdifCatalogRecord) |
-| `geosparql` | `http://www.opengis.net/ont/geosparql#` | Spatial geometry types |
-| `skos` | `http://www.w3.org/2004/02/skos/core#` | SKOS vocabulary (ConceptScheme, Concept, Collection) |
-| `bios` | `https://bioschemas.org/` | Bioschemas lab protocols, samples, workflows |
+| `xas` | `https://w3id.org/cdif/xas/` | `xasDocument` (ADA records bind `xas` to ADA's own namespace, so it cannot be shared) |
+| `nxs` | `https://manual.nexusformat.org/classes/` | `xasDocument` |
+| `bios` | `https://bioschemas.org/` | `cdifNIAID` |
+| `nde`, `cdifniaid` | see `niaidDataset/schema.yaml` | `cdifNIAID` |
+| `cdifa1` | `https://w3id.org/cdif/access/profile1/` | `cdifAccess` |
+| `ada` | `https://ada.astromat.org/metadata/` | `geochemBuildingBlocks` |
+
+`csvw` is no longer used by any schema (retired to `cdi:` delimited-file properties in
+October 2026); some examples still declare it, harmlessly.
 
 ## Domain-Specific Building Blocks (Moved)
 
