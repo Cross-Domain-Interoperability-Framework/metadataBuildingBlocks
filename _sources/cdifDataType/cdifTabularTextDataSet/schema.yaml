@@ -21,12 +21,16 @@ properties:
     description: Field delimiter (e.g., "," or tab).
   cdi:escapeCharacter:
     type: string
+    description: The character used to escape special characters in the data. From DDI-CDI
+      PhysicalSegmentLayout.escapeCharacter.
   cdi:hasHeader:
     type: boolean
     default: true
   cdi:headerIsCaseSensitive:
     type: boolean
     default: false
+    description: Whether column header names are case-sensitive. From DDI-CDI
+      PhysicalSegmentLayout.headerIsCaseSensitive.
   cdi:headerRowCount:
     type: integer
     default: 1
@@ -80,6 +84,8 @@ properties:
   cdi:treatConsecutiveDelimitersAsOne:
     type: boolean
     default: false
+    description: Whether consecutive delimiters should be treated as a single delimiter. From DDI-CDI
+      PhysicalSegmentLayout.treatConsecutiveDelimitersAsOne.
   cdi:trim:
     type: string
     enum:
@@ -95,8 +101,9 @@ properties:
 # point of the class rather than an optional extra. Two layers already said so and
 # neither reached this path:
 #
-#   * cdifTabularData, the near-duplicate of this block that cdifManifest refs,
-#     has carried `required: [cdif:hasPhysicalMapping]` since it was written.
+#   * cdifTabularData, the block cdifManifest refs (a near-duplicate of this one
+#     until 2026-12-01, when it was made to compose it), has carried
+#     `required: [cdif:hasPhysicalMapping]` since it was written.
 #   * cdifd:tabularDataShape enforces it at sh:Violation on any node typed
 #     cdi:TabularTextDataSet, with a message asserting it is "required by the
 #     JSON Schema" -- true on the manifest path only.

@@ -470,7 +470,123 @@
                       "then": {
                         "type": "object",
                         "title": "Tabular Data Type",
-                        "description": "Tabular data type aligned with CDIF 2026 schema using DDI-CDI and CSVW properties. Typed as cdi:TabularTextDataSet.",
+                        "description": "Tabular data type aligned with CDIF 2026 schema using DDI-CDI and CSVW properties. Typed as cdi:TabularTextDataSet. The layout properties (delimiter, header, quoting, skips, directions, trim, ...) are cdifTabularTextDataSet's, composed by allOf; this block adds the @type, the per-field mappings, the row/column counts and the delimited-xor-fixed-width rule.",
+                        "allOf": [
+                          {
+                            "title": "Tabular Text DataSet",
+                            "description": "Dataset-level physical layout properties of a delimited or fixed-width text dataset (CSV, TSV, fixed-width). A subclass of cdi:PhysicalDataSet, carried on a schema:DataDownload distribution dual-typed cdi:TabularTextDataSet. DDI-CDI TabularTextDataSet. This is an attribute mixin (no @type of its own); the @type token is carried by the distribution. Per-field mappings are cdifTextMapping (on cdif:hasPhysicalMapping).",
+                            "type": "object",
+                            "properties": {
+                              "cdi:arrayBase": {
+                                "type": "integer",
+                                "default": 1,
+                                "description": "Index of the first element/column (TabularTextDataSet.arrayBase)."
+                              },
+                              "cdi:commentPrefix": {
+                                "type": "string",
+                                "description": "Character(s) that mark a line as a comment."
+                              },
+                              "cdi:delimiter": {
+                                "type": "string",
+                                "description": "Field delimiter (e.g., \",\" or tab)."
+                              },
+                              "cdi:escapeCharacter": {
+                                "type": "string",
+                                "description": "The character used to escape special characters in the data. From DDI-CDI PhysicalSegmentLayout.escapeCharacter."
+                              },
+                              "cdi:hasHeader": {
+                                "type": "boolean",
+                                "default": true
+                              },
+                              "cdi:headerIsCaseSensitive": {
+                                "type": "boolean",
+                                "default": false,
+                                "description": "Whether column header names are case-sensitive. From DDI-CDI PhysicalSegmentLayout.headerIsCaseSensitive."
+                              },
+                              "cdi:headerRowCount": {
+                                "type": "integer",
+                                "default": 1
+                              },
+                              "cdi:isDelimited": {
+                                "type": "boolean",
+                                "default": true
+                              },
+                              "cdi:isFixedWidth": {
+                                "type": "boolean",
+                                "default": false
+                              },
+                              "cdi:lineTerminator": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Allowed line terminators, in order (default [CRLF, LF])."
+                              },
+                              "cdi:nullSequence": {
+                                "type": "string",
+                                "description": "Value interpreted as null at the dataset level."
+                              },
+                              "cdi:quoteCharacter": {
+                                "type": "string",
+                                "default": "\""
+                              },
+                              "cdi:skipBlankRows": {
+                                "type": "boolean",
+                                "default": false
+                              },
+                              "cdi:skipDataColumns": {
+                                "type": "integer",
+                                "default": 0
+                              },
+                              "cdi:skipInitialSpace": {
+                                "type": "boolean",
+                                "default": true
+                              },
+                              "cdi:skipRows": {
+                                "type": "integer",
+                                "default": 0
+                              },
+                              "cdi:tableDirection": {
+                                "type": "string",
+                                "default": "Auto",
+                                "enum": [
+                                  "Auto",
+                                  "Ltr",
+                                  "Rtl"
+                                ],
+                                "description": "Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection, TableDirectionValues enumeration)."
+                              },
+                              "cdi:textDirection": {
+                                "type": "string",
+                                "enum": [
+                                  "Auto",
+                                  "Inherit",
+                                  "Ltr",
+                                  "Rtl"
+                                ],
+                                "description": "Reading order of text within cells (DDI-CDI TabularTextDataSet.textDirection, TextDirectionValues enumeration)."
+                              },
+                              "cdi:treatConsecutiveDelimitersAsOne": {
+                                "type": "boolean",
+                                "default": false,
+                                "description": "Whether consecutive delimiters should be treated as a single delimiter. From DDI-CDI PhysicalSegmentLayout.treatConsecutiveDelimitersAsOne."
+                              },
+                              "cdi:trim": {
+                                "type": "string",
+                                "enum": [
+                                  "Both",
+                                  "End",
+                                  "Neither",
+                                  "Start"
+                                ],
+                                "description": "Which spaces to remove from a data value (DDI-CDI TabularTextDataSet.trim, TrimValues enumeration)."
+                              }
+                            },
+                            "required": [
+                              "cdif:hasPhysicalMapping"
+                            ]
+                          }
+                        ],
                         "properties": {
                           "@type": {
                             "type": "array",
@@ -481,103 +597,6 @@
                             "contains": {
                               "const": "cdi:TabularTextDataSet"
                             }
-                          },
-                          "cdi:arrayBase": {
-                            "type": "integer"
-                          },
-                          "cdi:commentPrefix": {
-                            "type": "string",
-                            "description": "Character(s) that mark a line as a comment."
-                          },
-                          "cdi:delimiter": {
-                            "type": "string",
-                            "description": "Field delimiter (e.g., \",\" or tab)."
-                          },
-                          "cdi:hasHeader": {
-                            "type": "boolean",
-                            "default": true
-                          },
-                          "cdi:headerRowCount": {
-                            "type": "integer",
-                            "default": 1
-                          },
-                          "cdi:isDelimited": {
-                            "type": "boolean",
-                            "description": "Schema constraint is that one of {'isDelimited','isFixedWidth'} must be present with a True value; the other one may be present or omitted, but if present must have a false value."
-                          },
-                          "cdi:isFixedWidth": {
-                            "type": "boolean"
-                          },
-                          "cdi:lineTerminator": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            },
-                            "description": "Allowed line terminators, in order (default [CRLF, LF])."
-                          },
-                          "cdi:quoteCharacter": {
-                            "type": "string",
-                            "default": "\""
-                          },
-                          "cdi:skipBlankRows": {
-                            "type": "boolean",
-                            "default": false
-                          },
-                          "cdi:skipDataColumns": {
-                            "type": "integer",
-                            "default": 0
-                          },
-                          "cdi:skipInitialSpace": {
-                            "type": "boolean",
-                            "default": true
-                          },
-                          "cdi:skipRows": {
-                            "type": "integer",
-                            "default": 0
-                          },
-                          "cdi:escapeCharacter": {
-                            "type": "string",
-                            "description": "The character used to escape special characters in the data. From DDI-CDI PhysicalSegmentLayout.escapeCharacter."
-                          },
-                          "cdi:headerIsCaseSensitive": {
-                            "type": "boolean",
-                            "default": false,
-                            "description": "Whether column header names are case-sensitive. From DDI-CDI PhysicalSegmentLayout.headerIsCaseSensitive."
-                          },
-                          "cdi:treatConsecutiveDelimitersAsOne": {
-                            "type": "boolean",
-                            "default": false,
-                            "description": "Whether consecutive delimiters should be treated as a single delimiter. From DDI-CDI PhysicalSegmentLayout.treatConsecutiveDelimitersAsOne."
-                          },
-                          "cdi:tableDirection": {
-                            "type": "string",
-                            "default": "Auto",
-                            "enum": [
-                              "Auto",
-                              "Ltr",
-                              "Rtl"
-                            ],
-                            "description": "Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection, TableDirectionValues enumeration)."
-                          },
-                          "cdi:textDirection": {
-                            "type": "string",
-                            "enum": [
-                              "Auto",
-                              "Inherit",
-                              "Ltr",
-                              "Rtl"
-                            ],
-                            "description": "Reading order of text within cells (DDI-CDI TabularTextDataSet.textDirection, TextDirectionValues enumeration)."
-                          },
-                          "cdi:trim": {
-                            "type": "string",
-                            "enum": [
-                              "Both",
-                              "End",
-                              "Neither",
-                              "Start"
-                            ],
-                            "description": "Which spaces to remove from a data value (DDI-CDI TabularTextDataSet.trim, TrimValues enumeration)."
                           },
                           "cdif:hasPhysicalMapping": {
                             "type": "array",

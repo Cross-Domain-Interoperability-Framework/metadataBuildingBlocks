@@ -3,7 +3,15 @@ $schema: https://json-schema.org/draft/2020-12/schema
 type: object
 title: Tabular Data Type
 description: Tabular data type aligned with CDIF 2026 schema using DDI-CDI and CSVW properties. Typed
-  as cdi:TabularTextDataSet.
+  as cdi:TabularTextDataSet. The layout properties (delimiter, header, quoting, skips, directions,
+  trim, ...) are cdifTabularTextDataSet's, composed by allOf; this block adds the @type, the
+  per-field mappings, the row/column counts and the delimited-xor-fixed-width rule.
+# Until 2026-12-01 this block restated every cdifTabularTextDataSet property inline, and the
+# copies had drifted: this one lacked cdi:nullSequence and the arrayBase / isDelimited /
+# isFixedWidth defaults, and the two paths disagreed on cdif:hasPhysicalMapping until
+# 2026-11-06. Composing removes the second definition (review K1).
+allOf:
+- $ref: ../../cdifDataType/cdifTabularTextDataSet/schema.yaml
 properties:
   '@type':
     type: array
@@ -12,88 +20,6 @@ properties:
     minItems: 2
     contains:
       const: cdi:TabularTextDataSet
-  cdi:arrayBase:
-    type: integer
-  cdi:commentPrefix:
-    type: string
-    description: Character(s) that mark a line as a comment.
-  cdi:delimiter:
-    type: string
-    description: Field delimiter (e.g., "," or tab).
-  cdi:hasHeader:
-    type: boolean
-    default: true
-  cdi:headerRowCount:
-    type: integer
-    default: 1
-  cdi:isDelimited:
-    type: boolean
-    description: Schema constraint is that one of {'isDelimited','isFixedWidth'} must be present with
-      a True value; the other one may be present or omitted, but if present must have a false value.
-  cdi:isFixedWidth:
-    type: boolean
-  cdi:lineTerminator:
-    type: array
-    items:
-      type: string
-    description: Allowed line terminators, in order (default [CRLF, LF]).
-
-  cdi:quoteCharacter:
-    type: string
-    default: '"'
-  cdi:skipBlankRows:
-    type: boolean
-    default: false
-  cdi:skipDataColumns:
-    type: integer
-    default: 0
-  cdi:skipInitialSpace:
-    type: boolean
-    default: true
-  cdi:skipRows:
-    type: integer
-    default: 0
-  cdi:escapeCharacter:
-    type: string
-    description: The character used to escape special characters in the data. From DDI-CDI
-      PhysicalSegmentLayout.escapeCharacter.
-  cdi:headerIsCaseSensitive:
-    type: boolean
-    default: false
-    description: Whether column header names are case-sensitive. From DDI-CDI
-      PhysicalSegmentLayout.headerIsCaseSensitive.
-  cdi:treatConsecutiveDelimitersAsOne:
-    type: boolean
-    default: false
-    description: Whether consecutive delimiters should be treated as a single delimiter. From DDI-CDI
-      PhysicalSegmentLayout.treatConsecutiveDelimitersAsOne.
-  cdi:tableDirection:
-    type: string
-    default: Auto
-    enum:
-    - Auto
-    - Ltr
-    - Rtl
-    description: Direction in which columns are arranged in each row (DDI-CDI
-      TabularTextDataSet.tableDirection, TableDirectionValues enumeration).
-  cdi:textDirection:
-    type: string
-    enum:
-    - Auto
-    - Inherit
-    - Ltr
-    - Rtl
-    description: Reading order of text within cells (DDI-CDI TabularTextDataSet.textDirection,
-      TextDirectionValues enumeration).
-  cdi:trim:
-    type: string
-    enum:
-    - Both
-    - End
-    - Neither
-    - Start
-    description: Which spaces to remove from a data value (DDI-CDI TabularTextDataSet.trim,
-      TrimValues enumeration).
   cdif:hasPhysicalMapping:
     type: array
     description: Links variables to their physical representation in this dataset. An item
@@ -129,6 +55,8 @@ properties:
     type: array
     items:
       $ref: '#/$defs/AdditionalProperty'
+# Exactly one of cdi:isDelimited / cdi:isFixedWidth is true: one must be present with a true
+# value; the other may be present or omitted, but if present must be false.
 oneOf:
 - properties:
     cdi:isDelimited:
