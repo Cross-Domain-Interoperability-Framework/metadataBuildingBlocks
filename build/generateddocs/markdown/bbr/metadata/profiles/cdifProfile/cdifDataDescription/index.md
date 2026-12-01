@@ -3,13 +3,13 @@
 
 `cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription` *v0.1*
 
-Additional constraints for CDIF data description level. Recommends (but does not require) cdif:physicalDataType on variableMeasured items, and adds distribution-level properties for file characterization (cdi:characterSet, cdi:fingerprint). File size is schema:contentSize, defined on every distribution. Used by CDIFDataDescriptionProfile and CDIFcompleteProfile profiles.
+Additional constraints for CDIF data description level. Recommends (but does not require) cdif:physicalDataType on variableMeasured items, and adds distribution-level properties for file characterization (cdi:characterSet). File size is schema:contentSize and the checksum is spdx:checksum, both defined on every distribution. Used by CDIFDataDescriptionProfile and CDIFcompleteProfile profiles.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
 ## Description
 
-Additional constraints for CDIF data description level metadata. Recommends (but does not require) `cdif:physicalDataType` on variableMeasured items. Adds distribution-level properties: `cdif:hasPhysicalMapping` (per-field physical mappings linking measured variables to their physical representation, via the `cdifPhysicalMapping` building block) and the file-characterization properties `cdi:characterSet` and `cdi:fingerprint`. File size is `schema:contentSize` (a string such as `"1.2 MB"`), which every distribution already has.
+Additional constraints for CDIF data description level metadata. Recommends (but does not require) `cdif:physicalDataType` on variableMeasured items. Adds distribution-level properties: `cdif:hasPhysicalMapping` (per-field physical mappings linking measured variables to their physical representation, via the `cdifPhysicalMapping` building block) and the file-characterization property `cdi:characterSet`; a distribution's checksum is `spdx:checksum`, from `dataDownload`. File size is `schema:contentSize` (a string such as `"1.2 MB"`), which every distribution already has.
 
 `cdi:isStructuredBy` is **not** part of the data description level — pointing a distribution at a full Data Structure node is a Data Structure profile concern. The data description level describes variables (`schema:variableMeasured` with `cdif:role`), the primary key (`cdif:hasPrimaryKey` on the dataset), summary statistics (`cdif:statistics`), and per-field physical mappings (`cdif:hasPhysicalMapping` on distributions).
 
@@ -860,6 +860,23 @@ contentSize), and full schema:subjectOf CatalogRecord.
 <https://example.org/dataset/oceanTemp2025> a schema1:Dataset ;
     schema1:dateModified "2025-09-01" ;
     schema1:distribution [ a cdi:PhysicalDataSet,
+                cdi:StructuredDataSet,
+                schema1:DataDownload ;
+            cdi:characterSet "UTF-8" ;
+            schema1:contentSize "240.0 MB" ;
+            schema1:contentUrl "https://example.org/downloads/ocean-temp-2025.nc" ;
+            schema1:encodingFormat "application/x-netcdf" ;
+            schema1:name "Ocean temperature NetCDF cube" ;
+            cdif:hasPhysicalMapping [ cdi:isRequired true ;
+                    cdi:locator "/coordinates/depth" ;
+                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/measurementDepth> ;
+                    cdif:physicalDataType "float32" ],
+                [ cdi:isRequired true ;
+                    cdi:locator "/measurements/seaWaterTemperature" ;
+                    cdi:nullSequence "NaN" ;
+                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/seaWaterTemp> ;
+                    cdif:physicalDataType "float32" ] ],
+        [ a cdi:PhysicalDataSet,
                 cdi:TabularTextDataSet,
                 schema1:DataDownload ;
             cdi:characterSet "UTF-8" ;
@@ -907,24 +924,7 @@ contentSize), and full schema:subjectOf CatalogRecord.
                 [ cdi:isRequired false ;
                     cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/qcFlag> ;
                     cdif:index 3 ;
-                    cdif:physicalDataType "Integer" ] ],
-        [ a cdi:PhysicalDataSet,
-                cdi:StructuredDataSet,
-                schema1:DataDownload ;
-            cdi:characterSet "UTF-8" ;
-            schema1:contentSize "240.0 MB" ;
-            schema1:contentUrl "https://example.org/downloads/ocean-temp-2025.nc" ;
-            schema1:encodingFormat "application/x-netcdf" ;
-            schema1:name "Ocean temperature NetCDF cube" ;
-            cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                    cdi:locator "/measurements/seaWaterTemperature" ;
-                    cdi:nullSequence "NaN" ;
-                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/seaWaterTemp> ;
-                    cdif:physicalDataType "float32" ],
-                [ cdi:isRequired true ;
-                    cdi:locator "/coordinates/depth" ;
-                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/measurementDepth> ;
-                    cdif:physicalDataType "float32" ] ] ;
+                    cdif:physicalDataType "Integer" ] ] ;
     schema1:identifier "https://doi.org/10.1234/ocean-temp-2025" ;
     schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
     schema1:name "Ocean Temperature Monitoring Data" ;
@@ -1042,8 +1042,8 @@ $schema: https://json-schema.org/draft/2020-12/schema
 title: CDIF Data Description properties
 description: Additional constraints for CDIF data description level. Recommends (but
   does not require) cdif:physicalDataType on variableMeasured items, and adds distribution-level
-  properties for file characterization (cdi:characterSet, cdi:fingerprint). File size
-  is schema:contentSize, defined on every distribution.
+  properties for file characterization (cdi:characterSet). File size is schema:contentSize
+  and the checksum is spdx:checksum, both defined on every distribution.
 type: object
 properties:
   '@context':
@@ -1190,10 +1190,6 @@ properties:
               type: string
               description: The character set used in the distribution (e.g., UTF-8,
                 ASCII).
-            cdi:fingerprint:
-              description: Integrity fingerprint (checksum/hash) of this distribution's
-                bytes (DDI-CDI DataFingerprint).
-              $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataFingerprint/schema.yaml
       - if:
           properties:
             '@type':

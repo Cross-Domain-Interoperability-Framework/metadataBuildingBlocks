@@ -2,8 +2,8 @@ $schema: https://json-schema.org/draft/2020-12/schema
 title: CDIF Data Description properties
 description: Additional constraints for CDIF data description level. Recommends (but
   does not require) cdif:physicalDataType on variableMeasured items, and adds distribution-level
-  properties for file characterization (cdi:characterSet, cdi:fingerprint). File size
-  is schema:contentSize, defined on every distribution.
+  properties for file characterization (cdi:characterSet). File size is schema:contentSize
+  and the checksum is spdx:checksum, both defined on every distribution.
 type: object
 properties:
   '@context':
@@ -150,10 +150,6 @@ properties:
               type: string
               description: The character set used in the distribution (e.g., UTF-8,
                 ASCII).
-            cdi:fingerprint:
-              description: Integrity fingerprint (checksum/hash) of this distribution's
-                bytes (DDI-CDI DataFingerprint).
-              $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataFingerprint/schema.yaml
       - if:
           properties:
             '@type':

@@ -542,8 +542,9 @@ x-defs:
     title: CDIF Data Description properties
     description: Additional constraints for CDIF data description level. Recommends
       (but does not require) cdif:physicalDataType on variableMeasured items, and
-      adds distribution-level properties for file characterization (cdi:characterSet,
-      cdi:fingerprint). File size is schema:contentSize, defined on every distribution.
+      adds distribution-level properties for file characterization (cdi:characterSet).
+      File size is schema:contentSize and the checksum is spdx:checksum, both defined
+      on every distribution.
     type: object
     properties:
       '@context':
@@ -709,11 +710,6 @@ x-defs:
                   type: string
                   description: The character set used in the distribution (e.g., UTF-8,
                     ASCII).
-                cdi:fingerprint:
-                  description: Integrity fingerprint (checksum/hash) of this distribution's
-                    bytes (DDI-CDI DataFingerprint).
-                  allOf:
-                  - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifDataFingerprint
           - if:
               properties:
                 '@type':
@@ -3537,42 +3533,6 @@ x-defs:
       version: '0.1'
       dateOfLastChange: '2026-11-29'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifLocatorMapping/schema.yaml
-    x-schema-version: https://json-schema.org/draft/2020-12/schema
-  cdif.bbr.metadata.cdifDataType.cdifDataFingerprint:
-    title: Data Fingerprint
-    description: A fingerprint (checksum/hash) of a physical dataset, used to verify
-      integrity. DDI-CDI DataFingerprint datatype, carried on a cdi:PhysicalDataSet
-      (schema:DataDownload distribution) via cdi:fingerprint.
-    type: object
-    properties:
-      cdi:value:
-        type: string
-        description: The fingerprint value (e.g., the hex digest). DataFingerprint.value.
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/value
-      cdi:algorithmSpecification:
-        type: string
-        description: Identifier or name of the algorithm specification (e.g., SHA-256,
-          MD5). DataFingerprint.algorithmSpecification.
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/algorithmSpecification
-      cdi:algorithmVersion:
-        type: string
-        description: Version of the fingerprint algorithm/specification. DataFingerprint.algorithmVersion.
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/algorithmVersion
-      cdi:typeOfFingerprint:
-        type: string
-        description: The kind of fingerprint (e.g., checksum, hash, digest). DataFingerprint.typeOfFingerprint.
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/typeOfFingerprint
-    required:
-    - cdi:value
-    x-jsonld-prefixes:
-      schema: http://schema.org/
-      cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
-    x-bblocks-metadata:
-      itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifDataFingerprint
-      register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
-      version: '0.1'
-      dateOfLastChange: '2026-09-11'
-    x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataFingerprint/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifTabularTextDataSet:
     title: Tabular Text DataSet
