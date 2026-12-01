@@ -9,6 +9,7 @@
       "description": "Additional JSON-LD namespace prefixes for discovery properties.",
       "properties": {
         "schema": {
+          "description": "Must be http://schema.org/ (http, not https). https://schema.org/ is a different IRI: under it schema:Dataset expands to a term no CDIF shape targets, and this const rejects it. Many generators emit an https schema.org context, so check it first when a record fails here (review G11).",
           "default": "http://schema.org/",
           "type": "string"
         },
@@ -1364,7 +1365,7 @@
           },
           "schema:unitText": {
             "type": "string",
-            "description": "unit of measurement as text"
+            "description": "Unit of measurement as text. On a variable typed both schema:PropertyValue and cdi:InstanceVariable, schema:unitText / schema:unitCode are the unit properties, and cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable, or an InstanceVariable that is not also a PropertyValue, uses simpleUnitOfMeasure instead (review F3)."
           },
           "schema:unitCode": {
             "type": "string"
