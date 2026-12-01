@@ -271,7 +271,8 @@ cdifd:cdifDataStructure_inlineStructureShape
 # then the structure's RepresentedVariables live in that external structure. So
 # the dataset's InstanceVariables must reference them by @id, NOT inline a
 # cdi:RepresentedVariable object via cdif:isDefinedBy_RepresentedVariable. SPARQL uses full IRIs to avoid
-# needing sh:prefixes.
+# needing sh:prefixes. Until 2026-12-01 the query followed cdif:uses, which stopped carrying a
+# RepresentedVariable on 2026-09-25, so the rule matched nothing (found by the F4 rename sweep).
 # ------------------------------------------------------------
 cdifds:ReferencedStructureImpliesReferencedRVShape
     a sh:NodeShape ;
@@ -285,7 +286,7 @@ cdifds:ReferencedStructureImpliesReferencedRVShape
                 ?dist <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isStructuredBy> ?s .
                 FILTER NOT EXISTS { ?s <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent> ?c }
                 $this <http://schema.org/variableMeasured> ?iv .
-                ?iv <https://w3id.org/cdif/uses> ?u .
+                ?iv <https://w3id.org/cdif/isDefinedBy_RepresentedVariable> ?u .
                 ?u a <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/RepresentedVariable> .
             }
         """ ;
