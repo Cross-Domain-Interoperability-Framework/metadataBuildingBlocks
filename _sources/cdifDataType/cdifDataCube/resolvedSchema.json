@@ -19,264 +19,7 @@
       "items": {
         "allOf": [
           {
-            "title": "Physical Mapping Type",
-            "description": "Defines implementation-specific properties for the representation of a variable in a dataset. Aligned with CDIF 2026 schema using DDI-CDI flat per-column mapping structure.",
-            "type": "object",
-            "properties": {
-              "@type": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "contains": {
-                  "enum": [
-                    "cdif:PhysicalMapping",
-                    "cdif:TextMapping",
-                    "cdif:LocatorMapping"
-                  ]
-                },
-                "minItems": 1,
-                "description": "Must include a physical-mapping family type. A plain physical mapping uses cdif:PhysicalMapping; the cdifTextMapping / cdifLocatorMapping specializations narrow this to cdif:TextMapping / cdif:LocatorMapping respectively (they compose this schema via allOf, so the base accepts any of the family rather than requiring the cdif:PhysicalMapping token)."
-              },
-              "cdif:index": {
-                "type": "integer",
-                "minimum": 0,
-                "description": "Non-negative integer that orders the fields in the data structure (column number)."
-              },
-              "cdif:format": {
-                "type": "string",
-                "description": "A format for number expressed as a string, or date format like YYYY/MM or MM-DD-YY."
-              },
-              "cdif:physicalDataType": {
-                "title": "CDIF Concept-or-Term-or-String",
-                "description": "identifier or name for the data type concept.",
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "description": "A SKOS concept identified by URI, a schema:DefinedTerm, or an inline cdif:Concept. Shared shape used wherever a CDIF property carries either a controlled-vocabulary reference or an inline concept definition.",
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/ObjectReference",
-                        "description": "reference to a skos concept for the data type"
-                      },
-                      {
-                        "description": "schema.org Defined Term schema.\n\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:DefinedTerm is represented by a single attribute of that class type.\nThe JSON Schema implementation permits the property value to be EITHER a\nplain string (interpreted as schema:name or schema:termCode in the default\nvocabulary) OR a full schema:DefinedTerm object (with explicit @type, name,\nidentifier, termCode, inDefinedTermSet). Consumers should accept either form.\n\nNote that this differs from the cdif Concept policy: a Concept (skos:Concept)\nin CDIF profiles MUST be a controlled-vocabulary entry (object form or\n@id-reference) — plain strings are not permitted for Concept-typed values\nbecause vocabulary identity cannot be recovered from an unscoped label.\n",
-                        "type": "object",
-                        "properties": {
-                          "@type": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            },
-                            "contains": {
-                              "const": "schema:DefinedTerm"
-                            },
-                            "minItems": 1
-                          },
-                          "schema:name": {
-                            "type": "string",
-                            "description": "text label for the term that is useful to human user"
-                          },
-                          "schema:identifier": {
-                            "anyOf": [
-                              {
-                                "type": "string"
-                              },
-                              {
-                                "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. The JSON Schema implementation permits the property value\nto be EITHER a plain string (interpreted as the bare identifier value) OR a\nfull schema:PropertyValue object (with explicit @type, propertyID, value).\nConsumers should accept either form.\n",
-                                "type": "object",
-                                "properties": {
-                                  "@type": {
-                                    "type": "array",
-                                    "items": {
-                                      "type": "string"
-                                    },
-                                    "contains": {
-                                      "const": "schema:PropertyValue"
-                                    },
-                                    "minItems": 1
-                                  },
-                                  "schema:propertyID": {
-                                    "anyOf": [
-                                      {
-                                        "type": "string"
-                                      },
-                                      {
-                                        "$ref": "#/$defs/ObjectReference"
-                                      }
-                                    ],
-                                    "description": "In this context for the schema:PropertyValue, this field is an identifier for the identifier schema, e.g. DOI, ARK.  Get values from https://registry.identifiers.org/registry/ for interoperability. URI-shape values MUST be serialized as JSON-LD IRI references ({\"@id\":\"...\"}) so they participate in RDF entailment; free-label strings remain valid as strings."
-                                  },
-                                  "schema:value": {
-                                    "type": "string",
-                                    "description": "the identifier string. E.g. 10.5066/F7VX0DMQ"
-                                  },
-                                  "schema:url": {
-                                    "type": "string",
-                                    "format": "uri",
-                                    "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
-                                  }
-                                },
-                                "allOf": [
-                                  {
-                                    "required": [
-                                      "@type"
-                                    ]
-                                  },
-                                  {
-                                    "anyOf": [
-                                      {
-                                        "required": [
-                                          "schema:value"
-                                        ]
-                                      },
-                                      {
-                                        "required": [
-                                          "schema:url"
-                                        ]
-                                      }
-                                    ]
-                                  }
-                                ]
-                              }
-                            ]
-                          },
-                          "schema:inDefinedTermSet": {
-                            "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
-                            "anyOf": [
-                              {
-                                "type": "string"
-                              },
-                              {
-                                "$ref": "#/$defs/ObjectReference"
-                              }
-                            ]
-                          },
-                          "schema:termCode": {
-                            "type": "string",
-                            "description": "A representative code for this keyword in the controlled vocabulary. Analogous to skos:Notation"
-                          },
-                          "schema:about": {
-                            "description": "What this term is about, or the part it plays in the record, as EITHER a plain string OR an object reference ({\"@id\": \"<uri>\"}). schema.org lists schema:DefinedTerm in the domain of schema:about. In CDIF records it marks where a keyword came from when that is not the dataset's own description: for example 'DCATtheme' for a keyword taken from dcat:theme, or 'portal level value' for one that describes the source portal and not the dataset.",
-                            "anyOf": [
-                              {
-                                "type": "string"
-                              },
-                              {
-                                "$ref": "#/$defs/ObjectReference"
-                              }
-                            ]
-                          }
-                        },
-                        "allOf": [
-                          {
-                            "required": [
-                              "@type"
-                            ]
-                          },
-                          {
-                            "anyOf": [
-                              {
-                                "required": [
-                                  "schema:name"
-                                ]
-                              },
-                              {
-                                "required": [
-                                  "schema:identifier"
-                                ]
-                              },
-                              {
-                                "required": [
-                                  "schema:termCode"
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "$ref": "#/$defs/Concept"
-                      }
-                    ]
-                  }
-                ]
-              },
-              "cdi:numberPattern": {
-                "type": "string",
-                "description": "Number format pattern for the field (PhysicalMapping.numberPattern). Text-format properties (column width, decimal/digit-group separators, display label) live on cdifTextMapping."
-              },
-              "cdi:nullSequence": {
-                "type": "string",
-                "description": "The value of this property becomes the null annotation for the described column."
-              },
-              "cdi:defaultValue": {
-                "type": "string",
-                "description": "A default string indicating the value to substitute for an empty string."
-              },
-              "cdi:scale": {
-                "type": "integer"
-              },
-              "cdi:decimalPositions": {
-                "type": "integer"
-              },
-              "cdi:minimumLength": {
-                "type": "integer"
-              },
-              "cdi:maximumLength": {
-                "type": "integer"
-              },
-              "cdi:isRequired": {
-                "type": "boolean",
-                "default": false
-              },
-              "cdif:formats_InstanceVariable": {
-                "$ref": "#/$defs/ObjectReference",
-                "description": "Reference to a variable defined in schema:variableMeasured."
-              }
-            },
-            "allOf": [
-              {
-                "if": {
-                  "required": [
-                    "@type"
-                  ],
-                  "properties": {
-                    "@type": {
-                      "contains": {
-                        "const": "cdif:TextMapping"
-                      }
-                    }
-                  }
-                },
-                "then": {
-                  "required": [
-                    "cdif:index"
-                  ]
-                }
-              },
-              {
-                "if": {
-                  "required": [
-                    "@type"
-                  ],
-                  "properties": {
-                    "@type": {
-                      "contains": {
-                        "const": "cdif:LocatorMapping"
-                      }
-                    }
-                  }
-                },
-                "then": {
-                  "required": [
-                    "cdi:locator"
-                  ]
-                }
-              }
-            ]
+            "$ref": "#/$defs/CdifPhysicalMapping"
           },
           {
             "type": "object",
@@ -286,12 +29,376 @@
                 "description": "String that can be used by software to locate values of the variable in this physical dataset (DDI-CDI LocatorMapping.locator)."
               }
             }
+          },
+          {
+            "if": {
+              "required": [
+                "@type"
+              ],
+              "properties": {
+                "@type": {
+                  "contains": {
+                    "const": "cdif:TextMapping"
+                  }
+                }
+              }
+            },
+            "then": {
+              "title": "Text Mapping Type",
+              "description": "Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with text-format properties (column width and number formatting). DDI-CDI TextMapping.",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CdifPhysicalMapping"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "@type": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "contains": {
+                        "const": "cdif:TextMapping"
+                      },
+                      "minItems": 1,
+                      "description": "A cdifTextMapping instance must be typed cdif:TextMapping (not the base cdif:PhysicalMapping). It composes cdifPhysicalMapping via allOf for its properties; the base @type accepts the physical-mapping family."
+                    },
+                    "cdi:length": {
+                      "type": "integer",
+                      "description": "The column width if the tabular text is fixed width (TextMapping.length)."
+                    },
+                    "cdi:defaultDecimalSeparator": {
+                      "type": "string",
+                      "description": "Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator)."
+                    },
+                    "cdi:defaultDigitGroupSeparator": {
+                      "type": "string",
+                      "description": "Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator)."
+                    },
+                    "cdif:displayLabel": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Human-readable label(s) for display. CDIF simplification (plain string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified to a plain string is in the cdif namespace."
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "@type"
+              ],
+              "properties": {
+                "@type": {
+                  "contains": {
+                    "const": "cdif:LocatorMapping"
+                  }
+                }
+              }
+            },
+            "then": {
+              "title": "Locator Mapping Type",
+              "description": "Locates a variable's value(s) within a structured (hierarchical) dataset such as XML or JSON, via a locator expression (e.g., XPath or JSONPath). DDI-CDI LocatorMapping. Used in place of column-index/text mappings for cdi:StructuredDataSet distributions.",
+              "allOf": [
+                {
+                  "$ref": "#/$defs/CdifPhysicalMapping"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "@type": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "contains": {
+                        "const": "cdif:LocatorMapping"
+                      },
+                      "minItems": 1,
+                      "description": "A cdifLocatorMapping instance must be typed cdif:LocatorMapping (not cdif:PhysicalMapping)."
+                    },
+                    "cdi:locator": {
+                      "type": "string",
+                      "description": "Expression locating the variable's value(s) in the structured document (XPath, JSONPath, pointer, etc.). LocatorMapping.locator."
+                    }
+                  },
+                  "required": [
+                    "cdi:locator"
+                  ]
+                }
+              ]
+            }
           }
         ]
       }
     }
   },
   "$defs": {
+    "CdifPhysicalMapping": {
+      "title": "Physical Mapping Type",
+      "description": "Defines implementation-specific properties for the representation of a variable in a dataset. Aligned with CDIF 2026 schema using DDI-CDI flat per-column mapping structure.",
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "contains": {
+            "enum": [
+              "cdif:PhysicalMapping",
+              "cdif:TextMapping",
+              "cdif:LocatorMapping"
+            ]
+          },
+          "minItems": 1,
+          "description": "Must include a physical-mapping family type. A plain physical mapping uses cdif:PhysicalMapping; the cdifTextMapping / cdifLocatorMapping specializations narrow this to cdif:TextMapping / cdif:LocatorMapping respectively (they compose this schema via allOf, so the base accepts any of the family rather than requiring the cdif:PhysicalMapping token)."
+        },
+        "cdif:index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Non-negative integer that orders the fields in the data structure (column number)."
+        },
+        "cdif:format": {
+          "type": "string",
+          "description": "A format for number expressed as a string, or date format like YYYY/MM or MM-DD-YY."
+        },
+        "cdif:physicalDataType": {
+          "title": "CDIF Concept-or-Term-or-String",
+          "description": "identifier or name for the data type concept.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "description": "A SKOS concept identified by URI, a schema:DefinedTerm, or an inline cdif:Concept. Shared shape used wherever a CDIF property carries either a controlled-vocabulary reference or an inline concept definition.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ObjectReference",
+                  "description": "reference to a skos concept for the data type"
+                },
+                {
+                  "description": "schema.org Defined Term schema.\n\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:DefinedTerm is represented by a single attribute of that class type.\nThe JSON Schema implementation permits the property value to be EITHER a\nplain string (interpreted as schema:name or schema:termCode in the default\nvocabulary) OR a full schema:DefinedTerm object (with explicit @type, name,\nidentifier, termCode, inDefinedTermSet). Consumers should accept either form.\n\nNote that this differs from the cdif Concept policy: a Concept (skos:Concept)\nin CDIF profiles MUST be a controlled-vocabulary entry (object form or\n@id-reference) — plain strings are not permitted for Concept-typed values\nbecause vocabulary identity cannot be recovered from an unscoped label.\n",
+                  "type": "object",
+                  "properties": {
+                    "@type": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "contains": {
+                        "const": "schema:DefinedTerm"
+                      },
+                      "minItems": 1
+                    },
+                    "schema:name": {
+                      "type": "string",
+                      "description": "text label for the term that is useful to human user"
+                    },
+                    "schema:identifier": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. The JSON Schema implementation permits the property value\nto be EITHER a plain string (interpreted as the bare identifier value) OR a\nfull schema:PropertyValue object (with explicit @type, propertyID, value).\nConsumers should accept either form.\n",
+                          "type": "object",
+                          "properties": {
+                            "@type": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "contains": {
+                                "const": "schema:PropertyValue"
+                              },
+                              "minItems": 1
+                            },
+                            "schema:propertyID": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "$ref": "#/$defs/ObjectReference"
+                                }
+                              ],
+                              "description": "In this context for the schema:PropertyValue, this field is an identifier for the identifier schema, e.g. DOI, ARK.  Get values from https://registry.identifiers.org/registry/ for interoperability. URI-shape values MUST be serialized as JSON-LD IRI references ({\"@id\":\"...\"}) so they participate in RDF entailment; free-label strings remain valid as strings."
+                            },
+                            "schema:value": {
+                              "type": "string",
+                              "description": "the identifier string. E.g. 10.5066/F7VX0DMQ"
+                            },
+                            "schema:url": {
+                              "type": "string",
+                              "format": "uri",
+                              "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
+                            }
+                          },
+                          "allOf": [
+                            {
+                              "required": [
+                                "@type"
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                {
+                                  "required": [
+                                    "schema:value"
+                                  ]
+                                },
+                                {
+                                  "required": [
+                                    "schema:url"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "schema:inDefinedTermSet": {
+                      "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "$ref": "#/$defs/ObjectReference"
+                        }
+                      ]
+                    },
+                    "schema:termCode": {
+                      "type": "string",
+                      "description": "A representative code for this keyword in the controlled vocabulary. Analogous to skos:Notation"
+                    },
+                    "schema:about": {
+                      "description": "What this term is about, or the part it plays in the record, as EITHER a plain string OR an object reference ({\"@id\": \"<uri>\"}). schema.org lists schema:DefinedTerm in the domain of schema:about. In CDIF records it marks where a keyword came from when that is not the dataset's own description: for example 'DCATtheme' for a keyword taken from dcat:theme, or 'portal level value' for one that describes the source portal and not the dataset.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "$ref": "#/$defs/ObjectReference"
+                        }
+                      ]
+                    }
+                  },
+                  "allOf": [
+                    {
+                      "required": [
+                        "@type"
+                      ]
+                    },
+                    {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "schema:name"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "schema:identifier"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "schema:termCode"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/Concept"
+                }
+              ]
+            }
+          ]
+        },
+        "cdi:numberPattern": {
+          "type": "string",
+          "description": "Number format pattern for the field (PhysicalMapping.numberPattern). Text-format properties (column width, decimal/digit-group separators, display label) live on cdifTextMapping."
+        },
+        "cdi:nullSequence": {
+          "type": "string",
+          "description": "The value of this property becomes the null annotation for the described column."
+        },
+        "cdi:defaultValue": {
+          "type": "string",
+          "description": "A default string indicating the value to substitute for an empty string."
+        },
+        "cdi:scale": {
+          "type": "integer"
+        },
+        "cdi:decimalPositions": {
+          "type": "integer"
+        },
+        "cdi:minimumLength": {
+          "type": "integer"
+        },
+        "cdi:maximumLength": {
+          "type": "integer"
+        },
+        "cdi:isRequired": {
+          "type": "boolean",
+          "default": false
+        },
+        "cdif:formats_InstanceVariable": {
+          "$ref": "#/$defs/ObjectReference",
+          "description": "Reference to a variable defined in schema:variableMeasured."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "contains": {
+                  "const": "cdif:TextMapping"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cdif:index"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "contains": {
+                  "const": "cdif:LocatorMapping"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cdi:locator"
+            ]
+          }
+        }
+      ]
+    },
     "ObjectReference": {
       "title": "Object Reference",
       "description": "A reference to a node defined elsewhere, by its @id.",

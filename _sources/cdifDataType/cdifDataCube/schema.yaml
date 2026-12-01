@@ -23,3 +23,21 @@ properties:
             type: string
             description: String that can be used by software to locate values of the variable in this
               physical dataset (DDI-CDI LocatorMapping.locator).
+      # An item typed cdif:TextMapping or cdif:LocatorMapping is also held to that
+      # specialization (review K2, 2026-12-01).
+      - if:
+          required: ['@type']
+          properties:
+            '@type':
+              contains:
+                const: 'cdif:TextMapping'
+        then:
+          $ref: ../../cdifDataType/cdifTextMapping/schema.yaml
+      - if:
+          required: ['@type']
+          properties:
+            '@type':
+              contains:
+                const: 'cdif:LocatorMapping'
+        then:
+          $ref: ../../cdifDataType/cdifLocatorMapping/schema.yaml
