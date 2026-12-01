@@ -121,7 +121,7 @@ award), and funder (inline Organization with additionalType, ROR identifier).
       "schema:Organization"
     ],
     "schema:additionalType": [
-      "schema:FundingAgency"
+      {"@id": "schema:FundingAgency"}
     ],
     "schema:name": "National Science Foundation",
     "schema:alternateName": "NSF",
@@ -173,7 +173,9 @@ award), and funder (inline Organization with additionalType, ROR identifier).
       "schema:Organization"
     ],
     "schema:additionalType": [
-      "schema:FundingAgency"
+      {
+        "@id": "schema:FundingAgency"
+      }
     ],
     "schema:name": "National Science Foundation",
     "schema:alternateName": "NSF",
@@ -206,7 +208,7 @@ ex:FunderComplete_001 a schema1:MonetaryGrant ;
     schema1:name "Collaborative Research: Ocean Carbon Cycling and Geochemical Tracers" .
 
 <https://ror.org/021nxhr62> a schema1:Organization ;
-    schema1:additionalType "schema:FundingAgency" ;
+    schema1:additionalType schema1:FundingAgency ;
     schema1:alternateName "NSF" ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID <https://registry.identifiers.org/registry/ror> ;
@@ -276,7 +278,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.monetaryGrant
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-30'
+  dateOfLastChange: '2026-12-01'
 
 ```
 

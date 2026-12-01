@@ -42,7 +42,7 @@ Example point location spatial extent instance.
     "schema:Place"
   ],
   "schema:additionalType": [
-    "ex:SamplingStation"
+    {"@id": "ex:SamplingStation"}
   ],
   "schema:identifier": "https://ror.org/03m2x1q45",
   "schema:alternateName": [
@@ -81,7 +81,9 @@ Example point location spatial extent instance.
     "schema:Place"
   ],
   "schema:additionalType": [
-    "ex:SamplingStation"
+    {
+      "@id": "ex:SamplingStation"
+    }
   ],
   "schema:identifier": "https://ror.org/03m2x1q45",
   "schema:alternateName": [
@@ -104,7 +106,7 @@ Example point location spatial extent instance.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 ex:SpatialExtentPoint_mdfd8 a schema1:Place ;
-    schema1:additionalType "ex:SamplingStation" ;
+    schema1:additionalType ex:SamplingStation ;
     schema1:alternateName "LPL Lab" ;
     schema1:geo [ a schema1:GeoCoordinates ;
             schema1:latitude 3.9328e+01 ;
@@ -429,7 +431,7 @@ and geosparql:hasGeometry with WKT polygon and CRS.
     "schema:Place"
   ],
   "schema:additionalType": [
-    "ex:FieldSamplingArea"
+    {"@id": "ex:FieldSamplingArea"}
   ],
   "schema:name": {
     "@type": [
@@ -499,7 +501,9 @@ and geosparql:hasGeometry with WKT polygon and CRS.
     "schema:Place"
   ],
   "schema:additionalType": [
-    "ex:FieldSamplingArea"
+    {
+      "@id": "ex:FieldSamplingArea"
+    }
   ],
   "schema:name": {
     "@type": [
@@ -554,7 +558,7 @@ and geosparql:hasGeometry with WKT polygon and CRS.
 @prefix sf: <http://www.opengis.net/ont/sf#> .
 
 ex:SpatialExtentComplete_001 a schema1:Place ;
-    schema1:additionalType "ex:FieldSamplingArea" ;
+    schema1:additionalType ex:FieldSamplingArea ;
     schema1:alternateName "MBNMS",
         "Monterey Bay" ;
     schema1:geo [ a schema1:GeoShape ;
@@ -762,7 +766,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.spatialExtent
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-30'
+  dateOfLastChange: '2026-12-01'
 
 ```
 

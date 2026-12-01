@@ -265,7 +265,7 @@ contentSize), and full schema:subjectOf CatalogRecord.
       "schema:url": "https://example.org/datasets/ocean-temp-2025/variables/sea_water_temperature",
       "schema:identifier": "ex:dataset/oceanTemp2025/var/seaWaterTemp",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "cdif:name": [
         "sea_water_temperature"
@@ -318,7 +318,7 @@ contentSize), and full schema:subjectOf CatalogRecord.
       "schema:minValue": 0,
       "schema:maxValue": 5000,
       "cdif:physicalDataType": "xsd:decimal",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Dimension",
       "cdif:name": [
         "measurement_depth"
@@ -340,7 +340,7 @@ contentSize), and full schema:subjectOf CatalogRecord.
         "station_id"
       ],
       "cdif:physicalDataType": "xsd:string",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#string",
+      "cdi:intendedDataType": "xsd:string",
       "cdif:role": "Descriptor",
       "cdif:name": [
         "station_id"
@@ -359,7 +359,7 @@ contentSize), and full schema:subjectOf CatalogRecord.
         "qc_flag"
       ],
       "cdif:physicalDataType": "xsd:integer",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#integer",
+      "cdi:intendedDataType": "xsd:integer",
       "cdif:role": "Attribute",
       "cdif:name": [
         "qc_flag"
@@ -606,7 +606,7 @@ contentSize), and full schema:subjectOf CatalogRecord.
       "schema:url": "https://example.org/datasets/ocean-temp-2025/variables/sea_water_temperature",
       "schema:identifier": "ex:dataset/oceanTemp2025/var/seaWaterTemp",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "cdif:name": [
         "sea_water_temperature"
@@ -659,7 +659,7 @@ contentSize), and full schema:subjectOf CatalogRecord.
       "schema:minValue": 0,
       "schema:maxValue": 5000,
       "cdif:physicalDataType": "xsd:decimal",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Dimension",
       "cdif:name": [
         "measurement_depth"
@@ -681,7 +681,7 @@ contentSize), and full schema:subjectOf CatalogRecord.
         "station_id"
       ],
       "cdif:physicalDataType": "xsd:string",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#string",
+      "cdi:intendedDataType": "xsd:string",
       "cdif:role": "Descriptor",
       "cdif:name": [
         "station_id"
@@ -700,7 +700,7 @@ contentSize), and full schema:subjectOf CatalogRecord.
         "qc_flag"
       ],
       "cdif:physicalDataType": "xsd:integer",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#integer",
+      "cdi:intendedDataType": "xsd:integer",
       "cdif:role": "Attribute",
       "cdif:name": [
         "qc_flag"
@@ -860,6 +860,23 @@ contentSize), and full schema:subjectOf CatalogRecord.
 <https://example.org/dataset/oceanTemp2025> a schema1:Dataset ;
     schema1:dateModified "2025-09-01" ;
     schema1:distribution [ a cdi:PhysicalDataSet,
+                cdi:StructuredDataSet,
+                schema1:DataDownload ;
+            cdi:characterSet "UTF-8" ;
+            schema1:contentSize "240.0 MB" ;
+            schema1:contentUrl "https://example.org/downloads/ocean-temp-2025.nc" ;
+            schema1:encodingFormat "application/x-netcdf" ;
+            schema1:name "Ocean temperature NetCDF cube" ;
+            cdif:hasPhysicalMapping [ cdi:isRequired true ;
+                    cdi:locator "/measurements/seaWaterTemperature" ;
+                    cdi:nullSequence "NaN" ;
+                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/seaWaterTemp> ;
+                    cdif:physicalDataType "float32" ],
+                [ cdi:isRequired true ;
+                    cdi:locator "/coordinates/depth" ;
+                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/measurementDepth> ;
+                    cdif:physicalDataType "float32" ] ],
+        [ a cdi:PhysicalDataSet,
                 cdi:TabularTextDataSet,
                 schema1:DataDownload ;
             cdi:characterSet "UTF-8" ;
@@ -876,10 +893,19 @@ contentSize), and full schema:subjectOf CatalogRecord.
             schema1:contentUrl "https://example.org/downloads/ocean-temp-2025.csv" ;
             schema1:encodingFormat "text/csv" ;
             schema1:name "Ocean temperature CSV" ;
-            cdif:hasPhysicalMapping [ cdi:isRequired false ;
+            cdif:hasPhysicalMapping [ cdi:isRequired true ;
+                    cdi:length 20 ;
+                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/stationId> ;
+                    cdif:index 0 ;
+                    cdif:physicalDataType "String" ],
+                [ cdi:isRequired false ;
                     cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/qcFlag> ;
                     cdif:index 3 ;
                     cdif:physicalDataType "Integer" ],
+                [ cdi:isRequired false ;
+                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/sourceCruise> ;
+                    cdif:index 4 ;
+                    cdif:physicalDataType "String" ],
                 [ cdi:decimalPositions 1 ;
                     cdi:isRequired true ;
                     cdi:nullSequence "-999.9" ;
@@ -888,15 +914,6 @@ contentSize), and full schema:subjectOf CatalogRecord.
                     cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/measurementDepth> ;
                     cdif:index 1 ;
                     cdif:physicalDataType "Numeric" ],
-                [ cdi:isRequired false ;
-                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/sourceCruise> ;
-                    cdif:index 4 ;
-                    cdif:physicalDataType "String" ],
-                [ cdi:isRequired true ;
-                    cdi:length 20 ;
-                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/stationId> ;
-                    cdif:index 0 ;
-                    cdif:physicalDataType "String" ],
                 [ cdi:decimalPositions 2 ;
                     cdi:defaultValue "NaN" ;
                     cdi:isRequired false ;
@@ -907,24 +924,7 @@ contentSize), and full schema:subjectOf CatalogRecord.
                     cdif:format "0.00" ;
                     cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/seaWaterTemp> ;
                     cdif:index 2 ;
-                    cdif:physicalDataType "Numeric" ] ],
-        [ a cdi:PhysicalDataSet,
-                cdi:StructuredDataSet,
-                schema1:DataDownload ;
-            cdi:characterSet "UTF-8" ;
-            schema1:contentSize "240.0 MB" ;
-            schema1:contentUrl "https://example.org/downloads/ocean-temp-2025.nc" ;
-            schema1:encodingFormat "application/x-netcdf" ;
-            schema1:name "Ocean temperature NetCDF cube" ;
-            cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                    cdi:locator "/coordinates/depth" ;
-                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/measurementDepth> ;
-                    cdif:physicalDataType "float32" ],
-                [ cdi:isRequired true ;
-                    cdi:locator "/measurements/seaWaterTemperature" ;
-                    cdi:nullSequence "NaN" ;
-                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/seaWaterTemp> ;
-                    cdif:physicalDataType "float32" ] ] ;
+                    cdif:physicalDataType "Numeric" ] ] ;
     schema1:identifier "https://doi.org/10.1234/ocean-temp-2025" ;
     schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
     schema1:name "Ocean Temperature Monitoring Data" ;
@@ -943,7 +943,7 @@ contentSize), and full schema:subjectOf CatalogRecord.
 
 <https://example.org/dataset/oceanTemp2025/var/qcFlag> a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#integer" ;
+    cdi:intendedDataType "xsd:integer" ;
     schema1:description "QARTOD-style quality control flag for the temperature observation" ;
     schema1:name "qc_flag" ;
     schema1:propertyID "qc_flag" ;
@@ -965,7 +965,7 @@ contentSize), and full schema:subjectOf CatalogRecord.
 
 <https://example.org/dataset/oceanTemp2025/var/stationId> a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#string" ;
+    cdi:intendedDataType "xsd:string" ;
     schema1:description "Identifier for the monitoring station" ;
     schema1:identifier "ex:dataset/oceanTemp2025/var/stationId" ;
     schema1:name "station_id" ;
@@ -976,7 +976,7 @@ contentSize), and full schema:subjectOf CatalogRecord.
 
 <https://example.org/dataset/oceanTemp2025/var/measurementDepth> a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdi:intendedDataType "xsd:decimal" ;
     cdi:simpleUnitOfMeasure "m" ;
     schema1:description "Depth below sea surface at which temperature was recorded" ;
     schema1:maxValue 5000 ;
@@ -994,7 +994,7 @@ contentSize), and full schema:subjectOf CatalogRecord.
 
 <https://example.org/dataset/oceanTemp2025/var/seaWaterTemp> a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdi:intendedDataType "xsd:decimal" ;
     cdi:simpleUnitOfMeasure "Cel" ;
     schema1:alternateName "TEMPST01",
         "sst" ;
@@ -1265,7 +1265,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-30'
+  dateOfLastChange: '2026-12-01'
 
 ```
 

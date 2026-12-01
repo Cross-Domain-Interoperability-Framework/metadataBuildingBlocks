@@ -179,10 +179,10 @@ physical mappings.
             "schema:Organization"
           ],
           "schema:additionalType": [
-            "schema:GovernmentOrganization",
-            "schema:ResearchOrganization",
-            "schema:ResearchOrganization",
-            "schema:Project"
+            {"@id": "schema:GovernmentOrganization"},
+            {"@id": "schema:ResearchOrganization"},
+            {"@id": "schema:ResearchOrganization"},
+            {"@id": "schema:Project"}
           ],
           "schema:name": "mDjEBamofgiqGBqfQGfe",
           "schema:alternateName": "TrAuXgjTOCmJVTaf",
@@ -287,7 +287,7 @@ physical mappings.
       "schema:Organization"
     ],
     "schema:additionalType": [
-      "schema:ResearchOrganization",
+      {"@id": "schema:ResearchOrganization"},
       "university"
     ],
     "schema:name": "University of Arizona",
@@ -434,7 +434,7 @@ physical mappings.
               "schema:Organization"
             ],
             "schema:additionalType": [
-              "schema:NGO"
+              {"@id": "schema:NGO"}
             ],
             "schema:name": "Some Data Repository",
             "schema:alternateName": "leJqYoxQIH",
@@ -811,7 +811,7 @@ physical mappings.
       "schema:url": "http://example.com/resource?foo=bar#furlong",
       "schema:identifier": "ex:KJTFKurNFu",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "cdif:name": [
         "RbMivCtraTmzms"
@@ -875,7 +875,7 @@ physical mappings.
       "schema:url": "http://example.com/resource?foo=bar#stone",
       "schema:identifier": "ex:OjHgIDO",
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#float",
+      "cdi:intendedDataType": "xsd:float",
       "cdif:role": "Dimension",
       "cdif:name": [
         "jzgZCegiTFYBSmsSh"
@@ -1265,10 +1265,18 @@ physical mappings.
             "schema:Organization"
           ],
           "schema:additionalType": [
-            "schema:GovernmentOrganization",
-            "schema:ResearchOrganization",
-            "schema:ResearchOrganization",
-            "schema:Project"
+            {
+              "@id": "schema:GovernmentOrganization"
+            },
+            {
+              "@id": "schema:ResearchOrganization"
+            },
+            {
+              "@id": "schema:ResearchOrganization"
+            },
+            {
+              "@id": "schema:Project"
+            }
           ],
           "schema:name": "mDjEBamofgiqGBqfQGfe",
           "schema:alternateName": "TrAuXgjTOCmJVTaf",
@@ -1373,7 +1381,9 @@ physical mappings.
       "schema:Organization"
     ],
     "schema:additionalType": [
-      "schema:ResearchOrganization",
+      {
+        "@id": "schema:ResearchOrganization"
+      },
       "university"
     ],
     "schema:name": "University of Arizona",
@@ -1520,7 +1530,9 @@ physical mappings.
               "schema:Organization"
             ],
             "schema:additionalType": [
-              "schema:NGO"
+              {
+                "@id": "schema:NGO"
+              }
             ],
             "schema:name": "Some Data Repository",
             "schema:alternateName": "leJqYoxQIH",
@@ -1901,7 +1913,7 @@ physical mappings.
       "schema:url": "http://example.com/resource?foo=bar#furlong",
       "schema:identifier": "ex:KJTFKurNFu",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "cdif:name": [
         "RbMivCtraTmzms"
@@ -1965,7 +1977,7 @@ physical mappings.
       "schema:url": "http://example.com/resource?foo=bar#stone",
       "schema:identifier": "ex:OjHgIDO",
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#float",
+      "cdi:intendedDataType": "xsd:float",
       "cdif:role": "Dimension",
       "cdif:name": [
         "jzgZCegiTFYBSmsSh"
@@ -2285,7 +2297,53 @@ ex:YOPx a schema1:Dataset ;
     schema1:dateModified "2020-10-15" ;
     schema1:datePublished "2021-09-05" ;
     schema1:description "Auto generated from JSON schema, values are gobbledegoop. For testing" ;
-    schema1:distribution [ a schema1:WebAPI ;
+    schema1:distribution [ a cdi:PhysicalDataSet,
+                schema1:DataDownload ;
+            dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;
+            schema1:contentUrl "http://example.com/resource?foo=bar#fragment" ;
+            schema1:encodingFormat "text/csv" ;
+            schema1:name "VwuIdrCrJSsrGATePg" ;
+            schema1:provider ex:ABYcNWHKYhTiLLNEzJx ;
+            spdx:checksum [ a spdx:Checksum ;
+                    spdx:algorithm "MD5" ;
+                    spdx:checksumValue "MITGLcmBjeFYWmjP" ] ],
+        [ a cdi:PhysicalDataSet,
+                schema1:DataDownload ;
+            dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;
+            schema1:contentUrl "http://example.com/resource?foo=bar#fragment" ;
+            schema1:encodingFormat "kpZDvhyVo",
+                "sMUGwSqxWzJOYEb",
+                "tNdpXaJgDeWbFkNM" ;
+            schema1:name "MVMpmnCGAggEnsoEgJXH" ;
+            schema1:provider ex:kNKPZsCSWMc,
+                ex:sr68lgy ;
+            spdx:checksum [ a spdx:Checksum ;
+                    spdx:algorithm "j" ;
+                    spdx:checksumValue "h" ] ],
+        [ a cdi:PhysicalDataSet,
+                cdi:StructuredDataSet,
+                schema1:DataDownload ;
+            dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;
+            schema1:contentUrl "http://example.com/data/measurement-cube.nc" ;
+            schema1:encodingFormat "application/x-netcdf" ;
+            schema1:name "Gridded measurement data cube" ;
+            spdx:checksum [ a spdx:Checksum ;
+                    spdx:algorithm "SHA256" ;
+                    spdx:checksumValue "f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3b2a1f6e5" ] ;
+            cdif:hasPhysicalMapping [ cdi:decimalPositions 6 ;
+                    cdi:isRequired true ;
+                    cdi:locator "/measurements/intensity" ;
+                    cdi:scale 1000 ;
+                    cdif:format "decimal" ;
+                    cdif:formats_InstanceVariable ex:OjHgIDO ;
+                    cdif:physicalDataType "float32" ],
+                [ cdi:isRequired true ;
+                    cdi:locator "/measurements/wavelength" ;
+                    cdi:nullSequence "NaN" ;
+                    cdif:format "decimal" ;
+                    cdif:formats_InstanceVariable ex:KJTFKurNFu ;
+                    cdif:physicalDataType "float32" ] ],
+        [ a schema1:WebAPI ;
             schema1:documentation [ a schema1:CreativeWork,
                         dcat:Relationship ;
                     schema1:name "OpenAPI specification for geochemistry data service" ;
@@ -2320,15 +2378,15 @@ ex:YOPx a schema1:Dataset ;
                             schema1:contentUrl "http://example.com/api/v1/collections/geochem/items?f=csv" ;
                             schema1:encodingFormat "text/csv" ;
                             schema1:name "Geochemistry query results" ;
-                            cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                                    cdif:format "decimal" ;
-                                    cdif:formats_InstanceVariable ex:KJTFKurNFu ;
-                                    cdif:index 0 ;
-                                    cdif:physicalDataType "float64" ],
-                                [ cdi:isRequired false ;
+                            cdif:hasPhysicalMapping [ cdi:isRequired false ;
                                     cdif:format "decimal" ;
                                     cdif:formats_InstanceVariable ex:OjHgIDO ;
                                     cdif:index 1 ;
+                                    cdif:physicalDataType "float64" ],
+                                [ cdi:isRequired true ;
+                                    cdif:format "decimal" ;
+                                    cdif:formats_InstanceVariable ex:KJTFKurNFu ;
+                                    cdif:index 0 ;
                                     cdif:physicalDataType "float64" ] ] ;
                     schema1:target [ a schema1:EntryPoint ;
                             schema1:contentType "application/geo+json",
@@ -2345,42 +2403,6 @@ ex:YOPx a schema1:Dataset ;
                     schema1:name "OGC API - Features" ;
                     schema1:termCode "ogcapi-features" ] ;
             schema1:termsOfService "Open access, no authentication required" ],
-        [ a cdi:PhysicalDataSet,
-                schema1:DataDownload ;
-            dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;
-            schema1:contentUrl "http://example.com/resource?foo=bar#fragment" ;
-            schema1:encodingFormat "kpZDvhyVo",
-                "sMUGwSqxWzJOYEb",
-                "tNdpXaJgDeWbFkNM" ;
-            schema1:name "MVMpmnCGAggEnsoEgJXH" ;
-            schema1:provider ex:kNKPZsCSWMc,
-                ex:sr68lgy ;
-            spdx:checksum [ a spdx:Checksum ;
-                    spdx:algorithm "j" ;
-                    spdx:checksumValue "h" ] ],
-        [ a cdi:PhysicalDataSet,
-                cdi:StructuredDataSet,
-                schema1:DataDownload ;
-            dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;
-            schema1:contentUrl "http://example.com/data/measurement-cube.nc" ;
-            schema1:encodingFormat "application/x-netcdf" ;
-            schema1:name "Gridded measurement data cube" ;
-            spdx:checksum [ a spdx:Checksum ;
-                    spdx:algorithm "SHA256" ;
-                    spdx:checksumValue "f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3b2a1f6e5" ] ;
-            cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                    cdi:locator "/measurements/wavelength" ;
-                    cdi:nullSequence "NaN" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:KJTFKurNFu ;
-                    cdif:physicalDataType "float32" ],
-                [ cdi:decimalPositions 6 ;
-                    cdi:isRequired true ;
-                    cdi:locator "/measurements/intensity" ;
-                    cdi:scale 1000 ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:OjHgIDO ;
-                    cdif:physicalDataType "float32" ] ],
         [ a cdi:PhysicalDataSet,
                 cdi:TabularTextDataSet,
                 schema1:DataDownload ;
@@ -2422,18 +2444,14 @@ ex:YOPx a schema1:Dataset ;
                     cdif:format "decimal" ;
                     cdif:formats_InstanceVariable ex:KJTFKurNFu ;
                     cdif:index 0 ;
-                    cdif:physicalDataType "float64" ] ],
-        [ a cdi:PhysicalDataSet,
-                schema1:DataDownload ;
-            dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;
-            schema1:contentUrl "http://example.com/resource?foo=bar#fragment" ;
-            schema1:encodingFormat "text/csv" ;
-            schema1:name "VwuIdrCrJSsrGATePg" ;
-            schema1:provider ex:ABYcNWHKYhTiLLNEzJx ;
-            spdx:checksum [ a spdx:Checksum ;
-                    spdx:algorithm "MD5" ;
-                    spdx:checksumValue "MITGLcmBjeFYWmjP" ] ] ;
+                    cdif:physicalDataType "float64" ] ] ;
     schema1:funding [ a schema1:MonetaryGrant ;
+            schema1:funder <https://ror.org/3572wjht> ;
+            schema1:identifier [ a schema1:PropertyValue ;
+                    schema1:propertyID "grant-id" ;
+                    schema1:value "lieopgXuumP" ] ;
+            schema1:name "fhhbzh" ],
+        [ a schema1:MonetaryGrant ;
             schema1:funder <https://ror.org/fnjrj68> ;
             schema1:identifier [ a schema1:PropertyValue ;
                     schema1:propertyID "grant-id" ;
@@ -2444,33 +2462,27 @@ ex:YOPx a schema1:Dataset ;
             schema1:identifier [ a schema1:PropertyValue ;
                     schema1:propertyID "grant-id" ;
                     schema1:value "LZpo" ] ;
-            schema1:name "ekckpBtI" ],
-        [ a schema1:MonetaryGrant ;
-            schema1:funder <https://ror.org/3572wjht> ;
-            schema1:identifier [ a schema1:PropertyValue ;
-                    schema1:propertyID "grant-id" ;
-                    schema1:value "lieopgXuumP" ] ;
-            schema1:name "fhhbzh" ] ;
+            schema1:name "ekckpBtI" ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID "uSNzhqeEQPKhCj" ;
             schema1:url "http://identifiers.org/sandbox/uSNzhqeEQPKhCj" ] ;
     schema1:inLanguage "bYiJT" ;
     schema1:keywords [ a schema1:DefinedTerm ;
             schema1:identifier [ a schema1:PropertyValue ;
-                    schema1:propertyID ex:rIPXjaCPQX ;
-                    schema1:url "http://example.com/resource/PVSajGtBPsLzeCTLvt" ;
-                    schema1:value "PVSajGtBPsLzeCTLv" ] ;
-            schema1:inDefinedTermSet "EfagQEQtAkwMBDvfKznc" ;
-            schema1:name "MiSqvcp" ;
-            schema1:termCode "bzOl" ],
-        [ a schema1:DefinedTerm ;
-            schema1:identifier [ a schema1:PropertyValue ;
                     schema1:propertyID <https://resource.org/identifier> ;
                     schema1:url "http://example.com/resource/tdUMYBItIwdJe" ;
                     schema1:value "tdUMYBItIwdJe" ] ;
             schema1:inDefinedTermSet "sqH" ;
             schema1:name "TiMuawt" ;
-            schema1:termCode "RUUxHY" ] ;
+            schema1:termCode "RUUxHY" ],
+        [ a schema1:DefinedTerm ;
+            schema1:identifier [ a schema1:PropertyValue ;
+                    schema1:propertyID ex:rIPXjaCPQX ;
+                    schema1:url "http://example.com/resource/PVSajGtBPsLzeCTLvt" ;
+                    schema1:value "PVSajGtBPsLzeCTLv" ] ;
+            schema1:inDefinedTermSet "EfagQEQtAkwMBDvfKznc" ;
+            schema1:name "MiSqvcp" ;
+            schema1:termCode "bzOl" ] ;
     schema1:license "Kmp",
         "dXhuFoqL" ;
     schema1:measurementTechnique [ a schema1:DefinedTerm ;
@@ -2532,22 +2544,22 @@ ex:YOPx a schema1:Dataset ;
         ex:OjHgIDO ;
     schema1:version "OVVAYgJhmFkXyVyedlVo" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf <https://example.org/quality/temperatureAccuracy> ;
-            dqv:value [ a schema1:DefinedTerm ;
-                    schema1:identifier "https://example.org/quality/levels/high" ;
-                    schema1:name "high accuracy" ;
-                    schema1:termCode "HIGH" ] ],
-        [ a dqv:QualityMeasurement ;
             dqv:isMeasurementOf [ a schema1:DefinedTerm ;
                     schema1:identifier "https://example.org/quality/qartod-pass-rate" ;
                     schema1:name "QARTOD primary level pass rate" ] ;
             dqv:value "0.96" ],
         [ a dqv:QualityMeasurement ;
             dqv:isMeasurementOf "completeness" ;
-            dqv:value "0.987" ] .
+            dqv:value "0.987" ],
+        [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf <https://example.org/quality/temperatureAccuracy> ;
+            dqv:value [ a schema1:DefinedTerm ;
+                    schema1:identifier "https://example.org/quality/levels/high" ;
+                    schema1:name "high accuracy" ;
+                    schema1:termCode "HIGH" ] ] .
 
 ex:corzCgjNrGcH a schema1:Organization ;
-    schema1:additionalType "schema:NGO" ;
+    schema1:additionalType schema1:NGO ;
     schema1:alternateName "leJqYoxQIH" ;
     schema1:description "vRzzUAmtNWLgZcgNIC" ;
     schema1:identifier [ a schema1:PropertyValue ;
@@ -2558,7 +2570,7 @@ ex:corzCgjNrGcH a schema1:Organization ;
         "urn:test:WWcBivQCAO" .
 
 ex:exampleOrg_fW a schema1:Organization ;
-    schema1:additionalType "schema:ResearchOrganization",
+    schema1:additionalType schema1:ResearchOrganization,
         "university" ;
     schema1:alternateName "UAz" ;
     schema1:description "University in Tucson, Arizona" ;
@@ -2627,9 +2639,9 @@ ex:sr68lgy a schema1:Organization ;
     schema1:name "Another Provider Org" .
 
 ex:xblzSwEYJKBPpkK a schema1:Organization ;
-    schema1:additionalType "schema:GovernmentOrganization",
-        "schema:Project",
-        "schema:ResearchOrganization" ;
+    schema1:additionalType schema1:GovernmentOrganization,
+        schema1:Project,
+        schema1:ResearchOrganization ;
     schema1:alternateName "TrAuXgjTOCmJVTaf" ;
     schema1:description "wwcOQoCbUe" ;
     schema1:identifier [ a schema1:PropertyValue ;
@@ -2642,7 +2654,7 @@ ex:xblzSwEYJKBPpkK a schema1:Organization ;
 
 ex:OjHgIDO a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#float" ;
+    cdi:intendedDataType "xsd:float" ;
     cdi:simpleUnitOfMeasure "m" ;
     schema1:description "RGKBMBkScTTNQ" ;
     schema1:identifier "ex:OjHgIDO" ;
@@ -2670,7 +2682,7 @@ ex:OjHgIDO a cdi:InstanceVariable,
 
 ex:KJTFKurNFu a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdi:intendedDataType "xsd:decimal" ;
     cdi:simpleUnitOfMeasure "Cel" ;
     schema1:description "EcbPmKQnMCgWozw" ;
     schema1:identifier "ex:KJTFKurNFu" ;
@@ -2842,7 +2854,7 @@ use cdi:locator to point at the NetCDF variable paths.
       "schema:name": "time",
       "schema:description": "Mid-month timestamp of the monthly mean field.",
       "cdif:physicalDataType": "int32",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#date",
+      "cdi:intendedDataType": "xsd:date",
       "cdif:role": "Dimension",
       "cdif:displayLabel": [
         "Time"
@@ -2865,7 +2877,7 @@ use cdi:locator to point at the NetCDF variable paths.
       "schema:name": "depth",
       "schema:description": "Standard ocean depth level below sea surface.",
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#float",
+      "cdi:intendedDataType": "xsd:float",
       "cdif:role": "Dimension",
       "schema:minValue": 0.0,
       "schema:maxValue": 4000.0,
@@ -2888,7 +2900,7 @@ use cdi:locator to point at the NetCDF variable paths.
       "schema:name": "latitude",
       "schema:description": "Cell-centre latitude (WGS84).",
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#float",
+      "cdi:intendedDataType": "xsd:float",
       "cdif:role": "Dimension",
       "schema:minValue": 41.0,
       "schema:maxValue": 45.0,
@@ -2911,7 +2923,7 @@ use cdi:locator to point at the NetCDF variable paths.
       "schema:name": "longitude",
       "schema:description": "Cell-centre longitude (WGS84).",
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#float",
+      "cdi:intendedDataType": "xsd:float",
       "cdif:role": "Dimension",
       "schema:minValue": -71.0,
       "schema:maxValue": -65.0,
@@ -2940,7 +2952,7 @@ use cdi:locator to point at the NetCDF variable paths.
         }
       ],
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#float",
+      "cdi:intendedDataType": "xsd:float",
       "cdif:role": "Measure",
       "schema:minValue": -2.0,
       "schema:maxValue": 28.0,
@@ -3157,7 +3169,7 @@ use cdi:locator to point at the NetCDF variable paths.
       "schema:name": "time",
       "schema:description": "Mid-month timestamp of the monthly mean field.",
       "cdif:physicalDataType": "int32",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#date",
+      "cdi:intendedDataType": "xsd:date",
       "cdif:role": "Dimension",
       "cdif:displayLabel": [
         "Time"
@@ -3180,7 +3192,7 @@ use cdi:locator to point at the NetCDF variable paths.
       "schema:name": "depth",
       "schema:description": "Standard ocean depth level below sea surface.",
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#float",
+      "cdi:intendedDataType": "xsd:float",
       "cdif:role": "Dimension",
       "schema:minValue": 0.0,
       "schema:maxValue": 4000.0,
@@ -3203,7 +3215,7 @@ use cdi:locator to point at the NetCDF variable paths.
       "schema:name": "latitude",
       "schema:description": "Cell-centre latitude (WGS84).",
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#float",
+      "cdi:intendedDataType": "xsd:float",
       "cdif:role": "Dimension",
       "schema:minValue": 41.0,
       "schema:maxValue": 45.0,
@@ -3226,7 +3238,7 @@ use cdi:locator to point at the NetCDF variable paths.
       "schema:name": "longitude",
       "schema:description": "Cell-centre longitude (WGS84).",
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#float",
+      "cdi:intendedDataType": "xsd:float",
       "cdif:role": "Dimension",
       "schema:minValue": -71.0,
       "schema:maxValue": -65.0,
@@ -3255,7 +3267,7 @@ use cdi:locator to point at the NetCDF variable paths.
         }
       ],
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#float",
+      "cdi:intendedDataType": "xsd:float",
       "cdif:role": "Measure",
       "schema:minValue": -2.0,
       "schema:maxValue": 28.0,
@@ -3351,6 +3363,12 @@ ex:gom-temp-cube-2025 a schema1:Dataset ;
                     spdx:algorithm "SHA256" ;
                     spdx:checksumValue "9f3c1a0b4e8d2f1e7a6c5b4d3a2918f0e1d2c3b4a5968778a9b0c1d2e3f40516" ] ;
             cdif:hasPhysicalMapping [ cdi:isRequired true ;
+                    cdi:locator "/temperature" ;
+                    cdi:nullSequence "NaN" ;
+                    cdif:format "decimal" ;
+                    cdif:formats_InstanceVariable ex:var-temperature ;
+                    cdif:physicalDataType "float32" ],
+                [ cdi:isRequired true ;
                     cdi:locator "/lon" ;
                     cdif:format "decimal" ;
                     cdif:formats_InstanceVariable ex:var-lon ;
@@ -3361,21 +3379,15 @@ ex:gom-temp-cube-2025 a schema1:Dataset ;
                     cdif:formats_InstanceVariable ex:var-depth ;
                     cdif:physicalDataType "float32" ],
                 [ cdi:isRequired true ;
-                    cdi:locator "/time" ;
-                    cdif:format "days since 2024-01-01" ;
-                    cdif:formats_InstanceVariable ex:var-time ;
-                    cdif:physicalDataType "int32" ],
-                [ cdi:isRequired true ;
-                    cdi:locator "/temperature" ;
-                    cdi:nullSequence "NaN" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-temperature ;
-                    cdif:physicalDataType "float32" ],
-                [ cdi:isRequired true ;
                     cdi:locator "/lat" ;
                     cdif:format "decimal" ;
                     cdif:formats_InstanceVariable ex:var-lat ;
-                    cdif:physicalDataType "float32" ] ] ;
+                    cdif:physicalDataType "float32" ],
+                [ cdi:isRequired true ;
+                    cdi:locator "/time" ;
+                    cdif:format "days since 2024-01-01" ;
+                    cdif:formats_InstanceVariable ex:var-time ;
+                    cdif:physicalDataType "int32" ] ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID <https://doi.org> ;
             schema1:url "https://doi.org/10.5281/zenodo.4242424" ;
@@ -3410,7 +3422,7 @@ ex:gom-temp-cube-2025 a schema1:Dataset ;
 
 ex:var-depth a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#float" ;
+    cdi:intendedDataType "xsd:float" ;
     schema1:description "Standard ocean depth level below sea surface." ;
     schema1:maxValue 4e+03 ;
     schema1:minValue 0e+00 ;
@@ -3423,7 +3435,7 @@ ex:var-depth a cdi:InstanceVariable,
 
 ex:var-lat a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#float" ;
+    cdi:intendedDataType "xsd:float" ;
     schema1:description "Cell-centre latitude (WGS84)." ;
     schema1:maxValue 4.5e+01 ;
     schema1:minValue 4.1e+01 ;
@@ -3436,7 +3448,7 @@ ex:var-lat a cdi:InstanceVariable,
 
 ex:var-lon a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#float" ;
+    cdi:intendedDataType "xsd:float" ;
     schema1:description "Cell-centre longitude (WGS84)." ;
     schema1:maxValue -6.5e+01 ;
     schema1:minValue -7.1e+01 ;
@@ -3449,7 +3461,7 @@ ex:var-lon a cdi:InstanceVariable,
 
 ex:var-temperature a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#float" ;
+    cdi:intendedDataType "xsd:float" ;
     schema1:description "Monthly mean in-situ sea-water temperature for the cell." ;
     schema1:maxValue 2.8e+01 ;
     schema1:measurementTechnique "Optimal interpolation of CTD and ARGO float observations" ;
@@ -3467,7 +3479,7 @@ ex:var-temperature a cdi:InstanceVariable,
 
 ex:var-time a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#date" ;
+    cdi:intendedDataType "xsd:date" ;
     schema1:description "Mid-month timestamp of the monthly mean field." ;
     schema1:name "time" ;
     cdif:describedUnitOfMeasure [ a schema1:DefinedTerm ;
@@ -3671,7 +3683,7 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
       "schema:name": "station_id",
       "schema:description": "Monitoring station identifier; primary key component.",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#string",
+      "cdi:intendedDataType": "xsd:string",
       "cdif:role": "UnitIdentifier",
       "cdif:displayLabel": [
         "Monitoring station"
@@ -3686,7 +3698,7 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
       "schema:name": "sample_date",
       "schema:description": "Date the water sample was collected; primary key component.",
       "cdif:physicalDataType": "date",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#date",
+      "cdi:intendedDataType": "xsd:date",
       "cdif:role": "Dimension",
       "cdif:displayLabel": [
         "Sampling date"
@@ -3707,7 +3719,7 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
         }
       ],
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 14.0,
@@ -3731,7 +3743,7 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
       "schema:description": "Sea-water temperature at sample depth.",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": -2.0,
       "schema:maxValue": 30.0,
@@ -3757,7 +3769,7 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
       "schema:description": "Practical salinity (PSU).",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 42.0,
@@ -3781,7 +3793,7 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
       "schema:description": "Dissolved oxygen concentration in water.",
       "schema:measurementTechnique": "Optode sensor",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 15.0,
@@ -4069,7 +4081,7 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
       "schema:name": "station_id",
       "schema:description": "Monitoring station identifier; primary key component.",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#string",
+      "cdi:intendedDataType": "xsd:string",
       "cdif:role": "UnitIdentifier",
       "cdif:displayLabel": [
         "Monitoring station"
@@ -4084,7 +4096,7 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
       "schema:name": "sample_date",
       "schema:description": "Date the water sample was collected; primary key component.",
       "cdif:physicalDataType": "date",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#date",
+      "cdi:intendedDataType": "xsd:date",
       "cdif:role": "Dimension",
       "cdif:displayLabel": [
         "Sampling date"
@@ -4105,7 +4117,7 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
         }
       ],
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 14.0,
@@ -4129,7 +4141,7 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
       "schema:description": "Sea-water temperature at sample depth.",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": -2.0,
       "schema:maxValue": 30.0,
@@ -4155,7 +4167,7 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
       "schema:description": "Practical salinity (PSU).",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 42.0,
@@ -4179,7 +4191,7 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
       "schema:description": "Dissolved oxygen concentration in water.",
       "schema:measurementTechnique": "Optode sensor",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 15.0,
@@ -4301,13 +4313,13 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
             cdi:quoteCharacter "\"" ;
             cdi:skipBlankRows true ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
-                    schema1:name "countColumns" ;
-                    schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
-                    schema1:value 6 ],
-                [ a schema1:PropertyValue ;
                     schema1:name "countRows" ;
                     schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
-                    schema1:value 144 ] ;
+                    schema1:value 144 ],
+                [ a schema1:PropertyValue ;
+                    schema1:name "countColumns" ;
+                    schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
+                    schema1:value 6 ] ;
             schema1:contentSize "312 KB" ;
             schema1:contentUrl "https://example.org/data/gom-water-quality-wide-2025.csv" ;
             schema1:encodingFormat "text/csv" ;
@@ -4321,11 +4333,6 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
                     cdif:formats_InstanceVariable ex:var-salinity ;
                     cdif:index 4 ;
                     cdif:physicalDataType "float64" ],
-                [ cdi:isRequired true ;
-                    cdif:format "string" ;
-                    cdif:formats_InstanceVariable ex:var-station ;
-                    cdif:index 0 ;
-                    cdif:physicalDataType "string" ],
                 [ cdi:decimalPositions 2 ;
                     cdi:nullSequence "NA" ;
                     cdif:format "decimal" ;
@@ -4335,20 +4342,25 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
                 [ cdi:decimalPositions 2 ;
                     cdi:nullSequence "NA" ;
                     cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-oxygen ;
-                    cdif:index 5 ;
+                    cdif:formats_InstanceVariable ex:var-ph ;
+                    cdif:index 2 ;
                     cdif:physicalDataType "float64" ],
                 [ cdi:decimalPositions 2 ;
                     cdi:nullSequence "NA" ;
                     cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-ph ;
-                    cdif:index 2 ;
+                    cdif:formats_InstanceVariable ex:var-oxygen ;
+                    cdif:index 5 ;
                     cdif:physicalDataType "float64" ],
                 [ cdi:isRequired true ;
                     cdif:format "YYYY-MM-DD" ;
                     cdif:formats_InstanceVariable ex:var-sample-date ;
                     cdif:index 1 ;
-                    cdif:physicalDataType "date" ] ] ;
+                    cdif:physicalDataType "date" ],
+                [ cdi:isRequired true ;
+                    cdif:format "string" ;
+                    cdif:formats_InstanceVariable ex:var-station ;
+                    cdif:index 0 ;
+                    cdif:physicalDataType "string" ] ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID <https://doi.org> ;
             schema1:url "https://doi.org/10.5281/zenodo.5151515" ;
@@ -4388,15 +4400,15 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
 
 <https://example.org/gom-water-quality-wide-2025/pk> a cdif:Key ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes ex:var-station ;
-            cdi:value 1 ],
-        [ a cdi:ComponentPosition ;
             cdi:indexes ex:var-sample-date ;
-            cdi:value 2 ] .
+            cdi:value 2 ],
+        [ a cdi:ComponentPosition ;
+            cdi:indexes ex:var-station ;
+            cdi:value 1 ] .
 
 ex:var-oxygen a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Dissolved oxygen concentration in water." ;
     schema1:maxValue 1.5e+01 ;
     schema1:measurementTechnique "Optode sensor" ;
@@ -4412,7 +4424,7 @@ ex:var-oxygen a cdi:InstanceVariable,
 
 ex:var-ph a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "pH of the water sample (unitless)." ;
     schema1:maxValue 1.4e+01 ;
     schema1:measurementTechnique "Glass electrode, two-point calibration" ;
@@ -4427,7 +4439,7 @@ ex:var-ph a cdi:InstanceVariable,
 
 ex:var-salinity a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Practical salinity (PSU)." ;
     schema1:maxValue 4.2e+01 ;
     schema1:measurementTechnique "CTD profiler" ;
@@ -4441,7 +4453,7 @@ ex:var-salinity a cdi:InstanceVariable,
 
 ex:var-temperature a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Sea-water temperature at sample depth." ;
     schema1:maxValue 3e+01 ;
     schema1:measurementTechnique "CTD profiler" ;
@@ -4460,7 +4472,7 @@ ex:var-temperature a cdi:InstanceVariable,
 
 ex:var-sample-date a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#date" ;
+    cdi:intendedDataType "xsd:date" ;
     schema1:description "Date the water sample was collected; primary key component." ;
     schema1:name "sample_date" ;
     cdif:displayLabel "Sampling date" ;
@@ -4469,7 +4481,7 @@ ex:var-sample-date a cdi:InstanceVariable,
 
 ex:var-station a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#string" ;
+    cdi:intendedDataType "xsd:string" ;
     schema1:description "Monitoring station identifier; primary key component." ;
     schema1:name "station_id" ;
     cdif:displayLabel "Monitoring station" ;
@@ -4658,7 +4670,7 @@ both validate.
       "schema:name": "station_id",
       "schema:description": "Monitoring station identifier; primary key component.",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#string",
+      "cdi:intendedDataType": "xsd:string",
       "cdif:role": "UnitIdentifier",
       "cdif:displayLabel": [
         "Monitoring station"
@@ -4673,7 +4685,7 @@ both validate.
       "schema:name": "sample_date",
       "schema:description": "Date the water sample was collected; primary key component.",
       "cdif:physicalDataType": "date",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#date",
+      "cdi:intendedDataType": "xsd:date",
       "cdif:role": "Dimension",
       "cdif:displayLabel": [
         "Sampling date"
@@ -4694,7 +4706,7 @@ both validate.
         }
       ],
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 14.0,
@@ -4718,7 +4730,7 @@ both validate.
       "schema:description": "Sea-water temperature at sample depth.",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": -2.0,
       "schema:maxValue": 30.0,
@@ -4744,7 +4756,7 @@ both validate.
       "schema:description": "Practical salinity (PSU).",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 42.0,
@@ -4768,7 +4780,7 @@ both validate.
       "schema:description": "Dissolved oxygen concentration in water.",
       "schema:measurementTechnique": "Optode sensor",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 15.0,
@@ -5045,7 +5057,7 @@ both validate.
       "schema:name": "station_id",
       "schema:description": "Monitoring station identifier; primary key component.",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#string",
+      "cdi:intendedDataType": "xsd:string",
       "cdif:role": "UnitIdentifier",
       "cdif:displayLabel": [
         "Monitoring station"
@@ -5060,7 +5072,7 @@ both validate.
       "schema:name": "sample_date",
       "schema:description": "Date the water sample was collected; primary key component.",
       "cdif:physicalDataType": "date",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#date",
+      "cdi:intendedDataType": "xsd:date",
       "cdif:role": "Dimension",
       "cdif:displayLabel": [
         "Sampling date"
@@ -5081,7 +5093,7 @@ both validate.
         }
       ],
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 14.0,
@@ -5105,7 +5117,7 @@ both validate.
       "schema:description": "Sea-water temperature at sample depth.",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": -2.0,
       "schema:maxValue": 30.0,
@@ -5131,7 +5143,7 @@ both validate.
       "schema:description": "Practical salinity (PSU).",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 42.0,
@@ -5155,7 +5167,7 @@ both validate.
       "schema:description": "Dissolved oxygen concentration in water.",
       "schema:measurementTechnique": "Optode sensor",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 15.0,
@@ -5276,13 +5288,13 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
             cdi:quoteCharacter "\"" ;
             cdi:skipBlankRows true ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
-                    schema1:name "countRows" ;
-                    schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
-                    schema1:value 144 ],
-                [ a schema1:PropertyValue ;
                     schema1:name "countColumns" ;
                     schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
-                    schema1:value 6 ] ;
+                    schema1:value 6 ],
+                [ a schema1:PropertyValue ;
+                    schema1:name "countRows" ;
+                    schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
+                    schema1:value 144 ] ;
             schema1:contentSize "312 KB" ;
             schema1:contentUrl "https://example.org/data/gom-water-quality-wide-2025.csv" ;
             schema1:encodingFormat "text/csv" ;
@@ -5290,23 +5302,22 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "SHA256" ;
                     spdx:checksumValue "2c8e4f1a6d7b9c0e3f5a1b2c4d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e" ] ;
-            cdif:hasPhysicalMapping [ cdi:decimalPositions 3 ;
-                    cdi:nullSequence "NA" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-salinity ;
-                    cdif:index 4 ;
-                    cdif:physicalDataType "float64" ],
-                [ cdi:decimalPositions 2 ;
-                    cdi:nullSequence "NA" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-oxygen ;
-                    cdif:index 5 ;
-                    cdif:physicalDataType "float64" ],
+            cdif:hasPhysicalMapping [ cdi:isRequired true ;
+                    cdif:format "string" ;
+                    cdif:formats_InstanceVariable ex:var-station ;
+                    cdif:index 0 ;
+                    cdif:physicalDataType "string" ],
                 [ cdi:decimalPositions 2 ;
                     cdi:nullSequence "NA" ;
                     cdif:format "decimal" ;
                     cdif:formats_InstanceVariable ex:var-temperature ;
                     cdif:index 3 ;
+                    cdif:physicalDataType "float64" ],
+                [ cdi:decimalPositions 2 ;
+                    cdi:nullSequence "NA" ;
+                    cdif:format "decimal" ;
+                    cdif:formats_InstanceVariable ex:var-ph ;
+                    cdif:index 2 ;
                     cdif:physicalDataType "float64" ],
                 [ cdi:isRequired true ;
                     cdif:format "YYYY-MM-DD" ;
@@ -5316,14 +5327,15 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
                 [ cdi:decimalPositions 2 ;
                     cdi:nullSequence "NA" ;
                     cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-ph ;
-                    cdif:index 2 ;
+                    cdif:formats_InstanceVariable ex:var-oxygen ;
+                    cdif:index 5 ;
                     cdif:physicalDataType "float64" ],
-                [ cdi:isRequired true ;
-                    cdif:format "string" ;
-                    cdif:formats_InstanceVariable ex:var-station ;
-                    cdif:index 0 ;
-                    cdif:physicalDataType "string" ] ] ;
+                [ cdi:decimalPositions 3 ;
+                    cdi:nullSequence "NA" ;
+                    cdif:format "decimal" ;
+                    cdif:formats_InstanceVariable ex:var-salinity ;
+                    cdif:index 4 ;
+                    cdif:physicalDataType "float64" ] ] ;
     schema1:identifier "https://doi.org/10.5281/zenodo.5151515" ;
     schema1:keywords "Gulf of Maine",
         "monitoring",
@@ -5359,15 +5371,15 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
 
 <https://example.org/gom-water-quality-wide-2025/pk> a cdif:Key ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes ex:var-station ;
-            cdi:value 1 ],
-        [ a cdi:ComponentPosition ;
             cdi:indexes ex:var-sample-date ;
-            cdi:value 2 ] .
+            cdi:value 2 ],
+        [ a cdi:ComponentPosition ;
+            cdi:indexes ex:var-station ;
+            cdi:value 1 ] .
 
 ex:var-oxygen a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Dissolved oxygen concentration in water." ;
     schema1:maxValue 1.5e+01 ;
     schema1:measurementTechnique "Optode sensor" ;
@@ -5383,7 +5395,7 @@ ex:var-oxygen a cdi:InstanceVariable,
 
 ex:var-ph a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "pH of the water sample (unitless)." ;
     schema1:maxValue 1.4e+01 ;
     schema1:measurementTechnique "Glass electrode, two-point calibration" ;
@@ -5398,7 +5410,7 @@ ex:var-ph a cdi:InstanceVariable,
 
 ex:var-salinity a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Practical salinity (PSU)." ;
     schema1:maxValue 4.2e+01 ;
     schema1:measurementTechnique "CTD profiler" ;
@@ -5412,7 +5424,7 @@ ex:var-salinity a cdi:InstanceVariable,
 
 ex:var-temperature a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Sea-water temperature at sample depth." ;
     schema1:maxValue 3e+01 ;
     schema1:measurementTechnique "CTD profiler" ;
@@ -5431,7 +5443,7 @@ ex:var-temperature a cdi:InstanceVariable,
 
 ex:var-sample-date a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#date" ;
+    cdi:intendedDataType "xsd:date" ;
     schema1:description "Date the water sample was collected; primary key component." ;
     schema1:name "sample_date" ;
     cdif:displayLabel "Sampling date" ;
@@ -5440,7 +5452,7 @@ ex:var-sample-date a cdi:InstanceVariable,
 
 ex:var-station a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#string" ;
+    cdi:intendedDataType "xsd:string" ;
     schema1:description "Monitoring station identifier; primary key component." ;
     schema1:name "station_id" ;
     cdif:displayLabel "Monitoring station" ;
@@ -5799,16 +5811,16 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
                 schema1:DataDownload ;
             schema1:contentUrl "https://example.org/data/gom-water-quality-wide-2025.csv" ;
             schema1:encodingFormat "text/csv" ;
-            cdif:hasPhysicalMapping [ cdif:formats_InstanceVariable ex:var-station ;
-                    cdif:index 0 ],
-                [ cdif:formats_InstanceVariable ex:var-salinity ;
-                    cdif:index 4 ],
-                [ cdif:formats_InstanceVariable ex:var-temperature ;
-                    cdif:index 3 ],
-                [ cdif:formats_InstanceVariable ex:var-oxygen ;
+            cdif:hasPhysicalMapping [ cdif:formats_InstanceVariable ex:var-oxygen ;
                     cdif:index 5 ],
                 [ cdif:formats_InstanceVariable ex:var-sample-date ;
                     cdif:index 1 ],
+                [ cdif:formats_InstanceVariable ex:var-temperature ;
+                    cdif:index 3 ],
+                [ cdif:formats_InstanceVariable ex:var-salinity ;
+                    cdif:index 4 ],
+                [ cdif:formats_InstanceVariable ex:var-station ;
+                    cdif:index 0 ],
                 [ cdif:formats_InstanceVariable ex:var-ph ;
                     cdif:index 2 ] ] ;
     schema1:identifier "https://doi.org/10.5281/zenodo.5151515" ;
@@ -6041,7 +6053,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "station_id",
       "schema:description": "Monitoring station identifier; unit of observation.",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#string",
+      "cdi:intendedDataType": "xsd:string",
       "cdif:role": "UnitIdentifier",
       "cdif:displayLabel": [
         "Monitoring station"
@@ -6056,7 +6068,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "sample_date",
       "schema:description": "Date the water sample was collected.",
       "cdif:physicalDataType": "date",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#date",
+      "cdi:intendedDataType": "xsd:date",
       "cdif:role": "Dimension",
       "cdif:displayLabel": [
         "Sampling date"
@@ -6071,7 +6083,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "parameter",
       "schema:description": "Descriptor column. Each value names the measured property whose numeric reading is recorded in the value column. Permitted codes are ph, temperature, salinity, dissolved_oxygen.",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#string",
+      "cdi:intendedDataType": "xsd:string",
       "cdif:role": "Descriptor",
       "cdif:displayLabel": [
         "Parameter"
@@ -6086,7 +6098,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "value",
       "schema:description": "Reference column. Holds the numeric value of whichever parameter is named in the descriptor column for that row.",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "ReferenceVariable",
       "cdif:displayLabel": [
         "Measured value"
@@ -6101,7 +6113,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "unit",
       "schema:description": "Reporting unit symbol for the row's value (e.g., Cel, 1, mg/L).",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#string",
+      "cdi:intendedDataType": "xsd:string",
       "cdif:role": "Attribute",
       "cdif:displayLabel": [
         "Unit of measure"
@@ -6120,7 +6132,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:description": "pH parameter. Rows whose descriptor column equals 'ph' record values for this variable.",
       "schema:measurementTechnique": "Glass electrode, two-point calibration",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 14.0,
@@ -6144,7 +6156,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:description": "Temperature parameter. Rows whose descriptor column equals 'temperature' record values for this variable.",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": -2.0,
       "schema:maxValue": 30.0,
@@ -6170,7 +6182,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:description": "Practical salinity parameter. Rows whose descriptor column equals 'salinity' record values for this variable.",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 42.0,
@@ -6194,7 +6206,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:description": "Dissolved oxygen parameter. Rows whose descriptor column equals 'dissolved_oxygen' record values for this variable.",
       "schema:measurementTechnique": "Optode sensor",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 15.0,
@@ -6448,7 +6460,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "station_id",
       "schema:description": "Monitoring station identifier; unit of observation.",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#string",
+      "cdi:intendedDataType": "xsd:string",
       "cdif:role": "UnitIdentifier",
       "cdif:displayLabel": [
         "Monitoring station"
@@ -6463,7 +6475,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "sample_date",
       "schema:description": "Date the water sample was collected.",
       "cdif:physicalDataType": "date",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#date",
+      "cdi:intendedDataType": "xsd:date",
       "cdif:role": "Dimension",
       "cdif:displayLabel": [
         "Sampling date"
@@ -6478,7 +6490,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "parameter",
       "schema:description": "Descriptor column. Each value names the measured property whose numeric reading is recorded in the value column. Permitted codes are ph, temperature, salinity, dissolved_oxygen.",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#string",
+      "cdi:intendedDataType": "xsd:string",
       "cdif:role": "Descriptor",
       "cdif:displayLabel": [
         "Parameter"
@@ -6493,7 +6505,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "value",
       "schema:description": "Reference column. Holds the numeric value of whichever parameter is named in the descriptor column for that row.",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "ReferenceVariable",
       "cdif:displayLabel": [
         "Measured value"
@@ -6508,7 +6520,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "unit",
       "schema:description": "Reporting unit symbol for the row's value (e.g., Cel, 1, mg/L).",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#string",
+      "cdi:intendedDataType": "xsd:string",
       "cdif:role": "Attribute",
       "cdif:displayLabel": [
         "Unit of measure"
@@ -6527,7 +6539,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:description": "pH parameter. Rows whose descriptor column equals 'ph' record values for this variable.",
       "schema:measurementTechnique": "Glass electrode, two-point calibration",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 14.0,
@@ -6551,7 +6563,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:description": "Temperature parameter. Rows whose descriptor column equals 'temperature' record values for this variable.",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": -2.0,
       "schema:maxValue": 30.0,
@@ -6577,7 +6589,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:description": "Practical salinity parameter. Rows whose descriptor column equals 'salinity' record values for this variable.",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 42.0,
@@ -6601,7 +6613,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:description": "Dissolved oxygen parameter. Rows whose descriptor column equals 'dissolved_oxygen' record values for this variable.",
       "schema:measurementTechnique": "Optode sensor",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdi:intendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 15.0,
@@ -6698,13 +6710,13 @@ ex:gom-water-quality-long-2025 a schema1:Dataset ;
             cdi:quoteCharacter "\"" ;
             cdi:skipBlankRows true ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
-                    schema1:name "countRows" ;
-                    schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
-                    schema1:value 576 ],
-                [ a schema1:PropertyValue ;
                     schema1:name "countColumns" ;
                     schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
-                    schema1:value 5 ] ;
+                    schema1:value 5 ],
+                [ a schema1:PropertyValue ;
+                    schema1:name "countRows" ;
+                    schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
+                    schema1:value 576 ] ;
             schema1:contentSize "712 KB" ;
             schema1:contentUrl "https://example.org/data/gom-water-quality-long-2025.csv" ;
             schema1:encodingFormat "text/csv" ;
@@ -6713,10 +6725,10 @@ ex:gom-water-quality-long-2025 a schema1:Dataset ;
                     spdx:algorithm "SHA256" ;
                     spdx:checksumValue "8b1a7c3e5d9f0a2b4c6d8e0f1a3b5c7d9e1f2a4b6c8d0e2f4a6b8c0d2e4f6a8b" ] ;
             cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                    cdif:format "string" ;
-                    cdif:formats_InstanceVariable ex:var-station ;
-                    cdif:index 0 ;
-                    cdif:physicalDataType "string" ],
+                    cdif:format "YYYY-MM-DD" ;
+                    cdif:formats_InstanceVariable ex:var-sample-date ;
+                    cdif:index 1 ;
+                    cdif:physicalDataType "date" ],
                 [ cdi:isRequired true ;
                     cdi:nullSequence "NA" ;
                     cdif:format "decimal" ;
@@ -6724,18 +6736,18 @@ ex:gom-water-quality-long-2025 a schema1:Dataset ;
                     cdif:index 3 ;
                     cdif:physicalDataType "float64" ],
                 [ cdi:isRequired true ;
-                    cdif:format "YYYY-MM-DD" ;
-                    cdif:formats_InstanceVariable ex:var-sample-date ;
-                    cdif:index 1 ;
-                    cdif:physicalDataType "date" ],
-                [ cdif:format "string" ;
-                    cdif:formats_InstanceVariable ex:var-unit ;
-                    cdif:index 4 ;
+                    cdif:format "string" ;
+                    cdif:formats_InstanceVariable ex:var-station ;
+                    cdif:index 0 ;
                     cdif:physicalDataType "string" ],
                 [ cdi:isRequired true ;
                     cdif:format "string" ;
                     cdif:formats_InstanceVariable ex:var-parameter ;
                     cdif:index 2 ;
+                    cdif:physicalDataType "string" ],
+                [ cdif:format "string" ;
+                    cdif:formats_InstanceVariable ex:var-unit ;
+                    cdif:index 4 ;
                     cdif:physicalDataType "string" ] ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID <https://doi.org> ;
@@ -6779,7 +6791,7 @@ ex:gom-water-quality-long-2025 a schema1:Dataset ;
 
 ex:var-dissolved-oxygen a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Dissolved oxygen parameter. Rows whose descriptor column equals 'dissolved_oxygen' record values for this variable." ;
     schema1:maxValue 1.5e+01 ;
     schema1:measurementTechnique "Optode sensor" ;
@@ -6795,7 +6807,7 @@ ex:var-dissolved-oxygen a cdi:InstanceVariable,
 
 ex:var-ph a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "pH parameter. Rows whose descriptor column equals 'ph' record values for this variable." ;
     schema1:maxValue 1.4e+01 ;
     schema1:measurementTechnique "Glass electrode, two-point calibration" ;
@@ -6809,7 +6821,7 @@ ex:var-ph a cdi:InstanceVariable,
 
 ex:var-salinity a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Practical salinity parameter. Rows whose descriptor column equals 'salinity' record values for this variable." ;
     schema1:maxValue 4.2e+01 ;
     schema1:measurementTechnique "CTD profiler" ;
@@ -6823,7 +6835,7 @@ ex:var-salinity a cdi:InstanceVariable,
 
 ex:var-temperature a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Temperature parameter. Rows whose descriptor column equals 'temperature' record values for this variable." ;
     schema1:maxValue 3e+01 ;
     schema1:measurementTechnique "CTD profiler" ;
@@ -6839,7 +6851,7 @@ ex:var-temperature a cdi:InstanceVariable,
 
 ex:var-parameter a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#string" ;
+    cdi:intendedDataType "xsd:string" ;
     schema1:description "Descriptor column. Each value names the measured property whose numeric reading is recorded in the value column. Permitted codes are ph, temperature, salinity, dissolved_oxygen." ;
     schema1:name "parameter" ;
     cdif:displayLabel "Parameter" ;
@@ -6848,7 +6860,7 @@ ex:var-parameter a cdi:InstanceVariable,
 
 ex:var-sample-date a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#date" ;
+    cdi:intendedDataType "xsd:date" ;
     schema1:description "Date the water sample was collected." ;
     schema1:name "sample_date" ;
     cdif:displayLabel "Sampling date" ;
@@ -6857,7 +6869,7 @@ ex:var-sample-date a cdi:InstanceVariable,
 
 ex:var-station a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#string" ;
+    cdi:intendedDataType "xsd:string" ;
     schema1:description "Monitoring station identifier; unit of observation." ;
     schema1:name "station_id" ;
     cdif:displayLabel "Monitoring station" ;
@@ -6866,7 +6878,7 @@ ex:var-station a cdi:InstanceVariable,
 
 ex:var-unit a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#string" ;
+    cdi:intendedDataType "xsd:string" ;
     schema1:description "Reporting unit symbol for the row's value (e.g., Cel, 1, mg/L)." ;
     schema1:name "unit" ;
     cdif:displayLabel "Unit of measure" ;
@@ -6879,7 +6891,7 @@ ex:var-unit a cdi:InstanceVariable,
 
 ex:var-value a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Reference column. Holds the numeric value of whichever parameter is named in the descriptor column for that row." ;
     schema1:name "value" ;
     cdif:displayLabel "Measured value" ;
@@ -8970,20 +8982,20 @@ its own cdif:hasPhysicalMapping.
     schema1:inLanguage "en" ;
     schema1:keywords [ a schema1:DefinedTerm ;
             schema1:identifier [ a schema1:PropertyValue ;
-                    schema1:propertyID <https://vocab.nerc.ac.uk/collection/P02/current/> ;
-                    schema1:url "https://vocab.nerc.ac.uk/collection/P02/current/CTMP/" ;
-                    schema1:value "AirTemp" ] ;
-            schema1:inDefinedTermSet "https://vocab.nerc.ac.uk/collection/P02/current/" ;
-            schema1:name "Air temperature" ;
-            schema1:termCode "AirTemp" ],
-        [ a schema1:DefinedTerm ;
-            schema1:identifier [ a schema1:PropertyValue ;
                     schema1:propertyID <https://vocab.nerc.ac.uk/collection/L05/current/> ;
                     schema1:url "https://vocab.nerc.ac.uk/collection/L05/current/CLIMOBS/" ;
                     schema1:value "CLIMOBS" ] ;
             schema1:inDefinedTermSet "https://vocab.nerc.ac.uk/collection/L05/current/" ;
             schema1:name "Climate observation" ;
             schema1:termCode "CLIMOBS" ],
+        [ a schema1:DefinedTerm ;
+            schema1:identifier [ a schema1:PropertyValue ;
+                    schema1:propertyID <https://vocab.nerc.ac.uk/collection/P02/current/> ;
+                    schema1:url "https://vocab.nerc.ac.uk/collection/P02/current/CTMP/" ;
+                    schema1:value "AirTemp" ] ;
+            schema1:inDefinedTermSet "https://vocab.nerc.ac.uk/collection/P02/current/" ;
+            schema1:name "Air temperature" ;
+            schema1:termCode "AirTemp" ],
         "Flagstaff",
         "weather" ;
     schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
@@ -9063,17 +9075,7 @@ its own cdif:hasPhysicalMapping.
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm "spdx:checksumAlgorithm_sha256" ;
             spdx:checksumValue "9a4ee2f7ba1b3c1d5a6f7b0e2f3a4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d" ] ;
-    cdif:hasPhysicalMapping [ cdi:nullSequence "" ;
-            cdif:format "string" ;
-            cdif:formats_InstanceVariable <https://example.org/var/qcFlag> ;
-            cdif:index 4 ;
-            cdif:physicalDataType "string" ],
-        [ cdi:nullSequence "NA" ;
-            cdif:format "decimal" ;
-            cdif:formats_InstanceVariable <https://example.org/var/dailyMinTemperature> ;
-            cdif:index 2 ;
-            cdif:physicalDataType "float64" ],
-        [ cdi:nullSequence "NA" ;
+    cdif:hasPhysicalMapping [ cdi:nullSequence "NA" ;
             cdif:format "decimal" ;
             cdif:formats_InstanceVariable <https://example.org/var/dailyMaxTemperature> ;
             cdif:index 3 ;
@@ -9100,7 +9102,17 @@ its own cdif:hasPhysicalMapping.
             cdif:format "YYYY-MM-DD" ;
             cdif:formats_InstanceVariable <https://example.org/var/observationDate> ;
             cdif:index 0 ;
-            cdif:physicalDataType "date" ] .
+            cdif:physicalDataType "date" ],
+        [ cdi:nullSequence "NA" ;
+            cdif:format "decimal" ;
+            cdif:formats_InstanceVariable <https://example.org/var/dailyMinTemperature> ;
+            cdif:index 2 ;
+            cdif:physicalDataType "float64" ],
+        [ cdi:nullSequence "" ;
+            cdif:format "string" ;
+            cdif:formats_InstanceVariable <https://example.org/var/qcFlag> ;
+            cdif:index 4 ;
+            cdif:physicalDataType "string" ] .
 
 <https://example.org/dist/airtemp-flg-2024.nc> a cdi:PhysicalDataSet,
         cdi:StructuredDataSet,
@@ -9384,7 +9396,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.DiscoveryDataDescription
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-30'
+  dateOfLastChange: '2026-12-01'
 
 ```
 

@@ -95,10 +95,10 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
       ],
       "schema:unitText": "eV",
       "schema:identifier": "should be URI from nexusFormat organization",
-      "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:physicalDataType": "xsd:decimal",
       "cdif:simpleUnitOfMeasure": "eV",
       "cdif:uses": [
-        "xas:monochromatorenergy"
+        {"@id": "xas:monochromatorenergy"}
       ],
       "cdif:name": "energy",
       "cdif:displayLabel": "monochromator energy"
@@ -121,9 +121,9 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
       ],
       "schema:unitText": "counts",
       "schema:identifier": "should be URI from nexusFormat organization",
-      "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:physicalDataType": "xsd:decimal",
       "cdif:uses": [
-        "xas:incidentintensity"
+        {"@id": "xas:incidentintensity"}
       ],
       "cdif:name": "i0",
       "cdif:displayLabel": "monitor intensity"
@@ -200,10 +200,12 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
       ],
       "schema:unitText": "eV",
       "schema:identifier": "should be URI from nexusFormat organization",
-      "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:physicalDataType": "xsd:decimal",
       "cdif:simpleUnitOfMeasure": "eV",
       "cdif:uses": [
-        "xas:monochromatorenergy"
+        {
+          "@id": "xas:monochromatorenergy"
+        }
       ],
       "cdif:name": "energy",
       "cdif:displayLabel": "monochromator energy"
@@ -226,9 +228,11 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
       ],
       "schema:unitText": "counts",
       "schema:identifier": "should be URI from nexusFormat organization",
-      "cdif:physicalDataType": "https://www.w3.org/TR/xmlschema-2/#decimal",
+      "cdif:physicalDataType": "xsd:decimal",
       "cdif:uses": [
-        "xas:incidentintensity"
+        {
+          "@id": "xas:incidentintensity"
+        }
       ],
       "cdif:name": "i0",
       "cdif:displayLabel": "monitor intensity"
@@ -280,8 +284,8 @@ xas:incidentintensity a cdi:InstanceVariable,
     schema1:unitText "counts" ;
     cdif:displayLabel "monitor intensity" ;
     cdif:name "i0" ;
-    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
-    cdif:uses "xas:incidentintensity" .
+    cdif:physicalDataType "xsd:decimal" ;
+    cdif:uses xas:incidentintensity .
 
 xas:monochromatorenergy a cdi:InstanceVariable,
         schema1:PropertyValue ;
@@ -293,9 +297,9 @@ xas:monochromatorenergy a cdi:InstanceVariable,
     schema1:unitText "eV" ;
     cdif:displayLabel "monochromator energy" ;
     cdif:name "energy" ;
-    cdif:physicalDataType "https://www.w3.org/TR/xmlschema-2/#decimal" ;
+    cdif:physicalDataType "xsd:decimal" ;
     cdif:simpleUnitOfMeasure "eV" ;
-    cdif:uses "xas:monochromatorenergy" .
+    cdif:uses xas:monochromatorenergy .
 
 
 ```
@@ -478,7 +482,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.xasProperties.xasOptional
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.2'
-  dateOfLastChange: '2026-11-30'
+  dateOfLastChange: '2026-12-01'
 
 ```
 

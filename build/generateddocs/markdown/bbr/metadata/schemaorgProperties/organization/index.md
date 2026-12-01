@@ -29,7 +29,7 @@ Example organization instance.
     "schema:Organization"
   ],
   "schema:additionalType": [
-    "schema:ResearchOrganization",
+    {"@id": "schema:ResearchOrganization"},
     "university"
   ],
   "schema:name": "University of Arizona",
@@ -71,7 +71,9 @@ Example organization instance.
     "schema:Organization"
   ],
   "schema:additionalType": [
-    "schema:ResearchOrganization",
+    {
+      "@id": "schema:ResearchOrganization"
+    },
     "university"
   ],
   "schema:name": "University of Arizona",
@@ -99,7 +101,7 @@ Example organization instance.
 @prefix schema1: <http://schema.org/> .
 
 ex:exampleOrg_fW a schema1:Organization ;
-    schema1:additionalType "schema:ResearchOrganization",
+    schema1:additionalType schema1:ResearchOrganization,
         "university" ;
     schema1:alternateName "UAz" ;
     schema1:description "University in Tucson, Arizona" ;
@@ -129,8 +131,8 @@ name, alternateName, description, identifier (ROR), and sameAs (string and objec
     "schema:Organization"
   ],
   "schema:additionalType": [
-    "schema:ResearchOrganization",
-    "schema:EducationalOrganization"
+    {"@id": "schema:ResearchOrganization"},
+    {"@id": "schema:EducationalOrganization"}
   ],
   "schema:name": "Massachusetts Institute of Technology",
   "schema:alternateName": ["MIT", "Massachusetts Inst. of Technology"],
@@ -173,8 +175,12 @@ name, alternateName, description, identifier (ROR), and sameAs (string and objec
     "schema:Organization"
   ],
   "schema:additionalType": [
-    "schema:ResearchOrganization",
-    "schema:EducationalOrganization"
+    {
+      "@id": "schema:ResearchOrganization"
+    },
+    {
+      "@id": "schema:EducationalOrganization"
+    }
   ],
   "schema:name": "Massachusetts Institute of Technology",
   "schema:alternateName": [
@@ -207,8 +213,8 @@ name, alternateName, description, identifier (ROR), and sameAs (string and objec
 @prefix schema1: <http://schema.org/> .
 
 ex:OrgComplete_001 a schema1:Organization ;
-    schema1:additionalType "schema:EducationalOrganization",
-        "schema:ResearchOrganization" ;
+    schema1:additionalType schema1:EducationalOrganization,
+        schema1:ResearchOrganization ;
     schema1:alternateName "MIT",
         "Massachusetts Inst. of Technology" ;
     schema1:description "Private research university in Cambridge, Massachusetts, founded in 1861" ;
@@ -306,7 +312,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.organization
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-30'
+  dateOfLastChange: '2026-12-01'
 
 ```
 

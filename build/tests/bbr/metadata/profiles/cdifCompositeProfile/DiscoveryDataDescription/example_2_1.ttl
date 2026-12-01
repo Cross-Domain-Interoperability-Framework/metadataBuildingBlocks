@@ -24,6 +24,12 @@ ex:gom-temp-cube-2025 a schema1:Dataset ;
                     spdx:algorithm "SHA256" ;
                     spdx:checksumValue "9f3c1a0b4e8d2f1e7a6c5b4d3a2918f0e1d2c3b4a5968778a9b0c1d2e3f40516" ] ;
             cdif:hasPhysicalMapping [ cdi:isRequired true ;
+                    cdi:locator "/temperature" ;
+                    cdi:nullSequence "NaN" ;
+                    cdif:format "decimal" ;
+                    cdif:formats_InstanceVariable ex:var-temperature ;
+                    cdif:physicalDataType "float32" ],
+                [ cdi:isRequired true ;
                     cdi:locator "/lon" ;
                     cdif:format "decimal" ;
                     cdif:formats_InstanceVariable ex:var-lon ;
@@ -34,21 +40,15 @@ ex:gom-temp-cube-2025 a schema1:Dataset ;
                     cdif:formats_InstanceVariable ex:var-depth ;
                     cdif:physicalDataType "float32" ],
                 [ cdi:isRequired true ;
-                    cdi:locator "/time" ;
-                    cdif:format "days since 2024-01-01" ;
-                    cdif:formats_InstanceVariable ex:var-time ;
-                    cdif:physicalDataType "int32" ],
-                [ cdi:isRequired true ;
-                    cdi:locator "/temperature" ;
-                    cdi:nullSequence "NaN" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-temperature ;
-                    cdif:physicalDataType "float32" ],
-                [ cdi:isRequired true ;
                     cdi:locator "/lat" ;
                     cdif:format "decimal" ;
                     cdif:formats_InstanceVariable ex:var-lat ;
-                    cdif:physicalDataType "float32" ] ] ;
+                    cdif:physicalDataType "float32" ],
+                [ cdi:isRequired true ;
+                    cdi:locator "/time" ;
+                    cdif:format "days since 2024-01-01" ;
+                    cdif:formats_InstanceVariable ex:var-time ;
+                    cdif:physicalDataType "int32" ] ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID <https://doi.org> ;
             schema1:url "https://doi.org/10.5281/zenodo.4242424" ;
@@ -83,7 +83,7 @@ ex:gom-temp-cube-2025 a schema1:Dataset ;
 
 ex:var-depth a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#float" ;
+    cdi:intendedDataType "xsd:float" ;
     schema1:description "Standard ocean depth level below sea surface." ;
     schema1:maxValue 4e+03 ;
     schema1:minValue 0e+00 ;
@@ -96,7 +96,7 @@ ex:var-depth a cdi:InstanceVariable,
 
 ex:var-lat a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#float" ;
+    cdi:intendedDataType "xsd:float" ;
     schema1:description "Cell-centre latitude (WGS84)." ;
     schema1:maxValue 4.5e+01 ;
     schema1:minValue 4.1e+01 ;
@@ -109,7 +109,7 @@ ex:var-lat a cdi:InstanceVariable,
 
 ex:var-lon a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#float" ;
+    cdi:intendedDataType "xsd:float" ;
     schema1:description "Cell-centre longitude (WGS84)." ;
     schema1:maxValue -6.5e+01 ;
     schema1:minValue -7.1e+01 ;
@@ -122,7 +122,7 @@ ex:var-lon a cdi:InstanceVariable,
 
 ex:var-temperature a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#float" ;
+    cdi:intendedDataType "xsd:float" ;
     schema1:description "Monthly mean in-situ sea-water temperature for the cell." ;
     schema1:maxValue 2.8e+01 ;
     schema1:measurementTechnique "Optimal interpolation of CTD and ARGO float observations" ;
@@ -140,7 +140,7 @@ ex:var-temperature a cdi:InstanceVariable,
 
 ex:var-time a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "https://www.w3.org/TR/xmlschema-2/#date" ;
+    cdi:intendedDataType "xsd:date" ;
     schema1:description "Mid-month timestamp of the monthly mean field." ;
     schema1:name "time" ;
     cdif:describedUnitOfMeasure [ a schema1:DefinedTerm ;

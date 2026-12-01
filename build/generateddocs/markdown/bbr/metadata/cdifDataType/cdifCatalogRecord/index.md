@@ -144,7 +144,7 @@ and full metadata-about-metadata structure.
         "schema:Organization"
       ],
       "schema:additionalType": [
-        "schema:Consortium"
+        {"@id": "schema:Consortium"}
       ],
       "schema:name": "Big Wildlife Consortium",
       "schema:alternateName": "BWC",
@@ -250,7 +250,9 @@ and full metadata-about-metadata structure.
         "schema:Organization"
       ],
       "schema:additionalType": [
-        "schema:Consortium"
+        {
+          "@id": "schema:Consortium"
+        }
       ],
       "schema:name": "Big Wildlife Consortium",
       "schema:alternateName": "BWC",
@@ -333,7 +335,7 @@ ex:URIforMetadata3575 a schema1:Dataset ;
     schema1:name "Goodge, Alice" .
 
 <https://ror.org/04jpmwt24> a schema1:Organization ;
-    schema1:additionalType "schema:Consortium" ;
+    schema1:additionalType schema1:Consortium ;
     schema1:alternateName "BWC" ;
     schema1:description "Description of organizatioan BWC" ;
     schema1:identifier [ a schema1:PropertyValue ;
@@ -476,7 +478,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifCatalogRecord
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.2'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-12-01'
 
 ```
 

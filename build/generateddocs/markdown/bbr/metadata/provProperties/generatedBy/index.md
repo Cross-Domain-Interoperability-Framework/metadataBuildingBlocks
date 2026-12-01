@@ -31,8 +31,8 @@ very simple implementation for discovery-level representation of instruments or 
     "@type": ["prov:Activity"],
     "schema:name":"example generatedBy",
     "prov:used": [
-        "nerc:collection/L05/current/134",
-        "nerc:collection/B76/current/B7600031"
+        {"@id": "nerc:collection/L05/current/134"},
+        {"@id": "nerc:collection/B76/current/B7600031"}
     ]
 }
 ```
@@ -59,8 +59,12 @@ very simple implementation for discovery-level representation of instruments or 
   ],
   "schema:name": "example generatedBy",
   "prov:used": [
-    "nerc:collection/L05/current/134",
-    "nerc:collection/B76/current/B7600031"
+    {
+      "@id": "nerc:collection/L05/current/134"
+    },
+    {
+      "@id": "nerc:collection/B76/current/B7600031"
+    }
   ]
 }
 ```
@@ -72,8 +76,8 @@ very simple implementation for discovery-level representation of instruments or 
 
 <ex:generatedBy_345y254h> a prov:Activity ;
     schema1:name "example generatedBy" ;
-    prov:used "nerc:collection/B76/current/B7600031",
-        "nerc:collection/L05/current/134" .
+    prov:used <https://vocab.nerc.ac.uk/collection/B76/current/B7600031>,
+        <https://vocab.nerc.ac.uk/collection/L05/current/134> .
 
 
 ```
@@ -129,7 +133,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.provProperties.generatedBy
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-25'
+  dateOfLastChange: '2026-12-01'
 
 ```
 

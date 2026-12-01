@@ -212,10 +212,10 @@ In **Markdown** format.
             "schema:Organization"
           ],
           "schema:additionalType": [
-            "schema:GovernmentOrganization",
-            "schema:ResearchOrganization",
-            "schema:ResearchOrganization",
-            "schema:Project"
+            {"@id": "schema:GovernmentOrganization"},
+            {"@id": "schema:ResearchOrganization"},
+            {"@id": "schema:ResearchOrganization"},
+            {"@id": "schema:Project"}
           ],
           "schema:name": "mDjEBamofgiqGBqfQGfe",
           "schema:alternateName": "TrAuXgjTOCmJVTaf",
@@ -326,7 +326,7 @@ In **Markdown** format.
       "schema:Organization"
     ],
     "schema:additionalType": [
-      "schema:ResearchOrganization",
+      {"@id": "schema:ResearchOrganization"},
       "university"
     ],
     "schema:name": "University of Arizona",
@@ -472,7 +472,7 @@ In **Markdown** format.
               "schema:Organization"
             ],
             "schema:additionalType": [
-              "schema:NGO"
+              {"@id": "schema:NGO"}
             ],
             "schema:name": "Some Data Repository",
             "schema:alternateName": "leJqYoxQIH",
@@ -858,10 +858,18 @@ In **Markdown** format.
             "schema:Organization"
           ],
           "schema:additionalType": [
-            "schema:GovernmentOrganization",
-            "schema:ResearchOrganization",
-            "schema:ResearchOrganization",
-            "schema:Project"
+            {
+              "@id": "schema:GovernmentOrganization"
+            },
+            {
+              "@id": "schema:ResearchOrganization"
+            },
+            {
+              "@id": "schema:ResearchOrganization"
+            },
+            {
+              "@id": "schema:Project"
+            }
           ],
           "schema:name": "mDjEBamofgiqGBqfQGfe",
           "schema:alternateName": "TrAuXgjTOCmJVTaf",
@@ -972,7 +980,9 @@ In **Markdown** format.
       "schema:Organization"
     ],
     "schema:additionalType": [
-      "schema:ResearchOrganization",
+      {
+        "@id": "schema:ResearchOrganization"
+      },
       "university"
     ],
     "schema:name": "University of Arizona",
@@ -1118,7 +1128,9 @@ In **Markdown** format.
               "schema:Organization"
             ],
             "schema:additionalType": [
-              "schema:NGO"
+              {
+                "@id": "schema:NGO"
+              }
             ],
             "schema:name": "Some Data Repository",
             "schema:alternateName": "leJqYoxQIH",
@@ -1386,15 +1398,6 @@ ex:YOPx123 a schema1:Dataset ;
     schema1:distribution [ a schema1:DataDownload ;
             dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;
             schema1:contentUrl "http://example.com/resource?foo=bar#fragment" ;
-            schema1:encodingFormat "text/csv" ;
-            schema1:name "VwuIdrCrJSsrGATePg" ;
-            schema1:provider ex:ABYcNWHKYhTiLLNEzJx ;
-            spdx:checksum [ a spdx:Checksum ;
-                    spdx:algorithm "MD5" ;
-                    spdx:checksumValue "MITGLcmBjeFYWmjP" ] ],
-        [ a schema1:DataDownload ;
-            dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;
-            schema1:contentUrl "http://example.com/resource?foo=bar#fragment" ;
             schema1:encodingFormat "kpZDvhyVo",
                 "sMUGwSqxWzJOYEb",
                 "tNdpXaJgDeWbFkNM" ;
@@ -1403,8 +1406,23 @@ ex:YOPx123 a schema1:Dataset ;
                 ex:sr68lgy ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "j" ;
-                    spdx:checksumValue "h" ] ] ;
+                    spdx:checksumValue "h" ] ],
+        [ a schema1:DataDownload ;
+            dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;
+            schema1:contentUrl "http://example.com/resource?foo=bar#fragment" ;
+            schema1:encodingFormat "text/csv" ;
+            schema1:name "VwuIdrCrJSsrGATePg" ;
+            schema1:provider ex:ABYcNWHKYhTiLLNEzJx ;
+            spdx:checksum [ a spdx:Checksum ;
+                    spdx:algorithm "MD5" ;
+                    spdx:checksumValue "MITGLcmBjeFYWmjP" ] ] ;
     schema1:funding [ a schema1:MonetaryGrant ;
+            schema1:funder <https://ror.org/sejer4w6u8> ;
+            schema1:identifier [ a schema1:PropertyValue ;
+                    schema1:propertyID "grant-id" ;
+                    schema1:value "LZpo" ] ;
+            schema1:name "ekckpBtI" ],
+        [ a schema1:MonetaryGrant ;
             schema1:funder <https://ror.org/fnjrj68> ;
             schema1:identifier [ a schema1:PropertyValue ;
                     schema1:propertyID "grant-id" ;
@@ -1415,13 +1433,7 @@ ex:YOPx123 a schema1:Dataset ;
             schema1:identifier [ a schema1:PropertyValue ;
                     schema1:propertyID "grant-id" ;
                     schema1:value "lieopgXuumP" ] ;
-            schema1:name "fhhbzh" ],
-        [ a schema1:MonetaryGrant ;
-            schema1:funder <https://ror.org/sejer4w6u8> ;
-            schema1:identifier [ a schema1:PropertyValue ;
-                    schema1:propertyID "grant-id" ;
-                    schema1:value "LZpo" ] ;
-            schema1:name "ekckpBtI" ] ;
+            schema1:name "fhhbzh" ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID "uSNzhqeEQPKhCj" ;
             schema1:url "http://identifiers.org/sandbox/uSNzhqeEQPKhCj" ] ;
@@ -1565,7 +1577,7 @@ ex:PersonExample_zZc_asContributor a schema1:Person ;
         "uri:test:43737" .
 
 ex:corzCgjNrGcH a schema1:Organization ;
-    schema1:additionalType "schema:NGO" ;
+    schema1:additionalType schema1:NGO ;
     schema1:alternateName "leJqYoxQIH" ;
     schema1:description "vRzzUAmtNWLgZcgNIC" ;
     schema1:identifier [ a schema1:PropertyValue ;
@@ -1576,7 +1588,7 @@ ex:corzCgjNrGcH a schema1:Organization ;
         "urn:test:WWcBivQCAO" .
 
 ex:exampleOrg_fW a schema1:Organization ;
-    schema1:additionalType "schema:ResearchOrganization",
+    schema1:additionalType schema1:ResearchOrganization,
         "university" ;
     schema1:alternateName "UAz" ;
     schema1:description "University in Tucson, Arizona" ;
@@ -1637,9 +1649,9 @@ ex:sr68lgy a schema1:Organization ;
     schema1:name "Another Provider Org" .
 
 ex:xblzSwEYJKBPpkK a schema1:Organization ;
-    schema1:additionalType "schema:GovernmentOrganization",
-        "schema:Project",
-        "schema:ResearchOrganization" ;
+    schema1:additionalType schema1:GovernmentOrganization,
+        schema1:Project,
+        schema1:ResearchOrganization ;
     schema1:alternateName "TrAuXgjTOCmJVTaf" ;
     schema1:description "wwcOQoCbUe" ;
     schema1:identifier [ a schema1:PropertyValue ;
@@ -3213,6 +3225,11 @@ ex:completeDiscoveryDataset42 a schema1:Dataset ;
     schema1:sameAs <https://n2t.net/ark:/99999/fk4nadw2024>,
         "https://doi.org/10.5281/zenodo.42042042" ;
     schema1:spatialCoverage [ a schema1:Place ;
+            schema1:geo [ a schema1:GeoCoordinates ;
+                    schema1:latitude 5.655e+01 ;
+                    schema1:longitude -5.258e+01 ] ;
+            schema1:name "AR7W Transect Station 12" ],
+        [ a schema1:Place ;
             schema1:additionalType "ocean basin" ;
             schema1:alternateName "Labrador Sea",
                 "Mer du Labrador" ;
@@ -3226,12 +3243,7 @@ ex:completeDiscoveryDataset42 a schema1:Dataset ;
                     schema1:termCode "mrgid:4287" ] ;
             geosparql:hasGeometry [ a sf:Polygon ;
                     geosparql:asWKT "POLYGON((-60 53, -45 53, -45 65, -60 65, -60 53))"^^<['geosparql:wktLiteral']> ;
-                    geosparql:crs <http://www.opengis.net/def/crs/OGC/1.3/CRS84> ] ],
-        [ a schema1:Place ;
-            schema1:geo [ a schema1:GeoCoordinates ;
-                    schema1:latitude 5.655e+01 ;
-                    schema1:longitude -5.258e+01 ] ;
-            schema1:name "AR7W Transect Station 12" ] ;
+                    geosparql:crs <http://www.opengis.net/def/crs/OGC/1.3/CRS84> ] ] ;
     schema1:subjectOf ex:metadataRecord42 ;
     schema1:temporalCoverage [ a time:ProperInterval ;
             schema1:description "Observation period spanning 10 winter convection seasons" ;
@@ -3250,19 +3262,19 @@ ex:completeDiscoveryDataset42 a schema1:Dataset ;
         ex:varTemperature ;
     schema1:version "2.1" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf "Completeness" ;
-            dqv:value [ a schema1:DefinedTerm ;
-                    schema1:identifier "https://example.org/completeness-vocab/COMPLETE" ;
-                    schema1:inDefinedTermSet "https://example.org/completeness-vocab" ;
-                    schema1:name "Complete" ;
-                    schema1:termCode "COMPLETE" ] ],
-        [ a dqv:QualityMeasurement ;
             dqv:isMeasurementOf [ a schema1:DefinedTerm ;
                     schema1:identifier "https://vocab.nerc.ac.uk/collection/P01/current/TEMPACCR/" ;
                     schema1:inDefinedTermSet "https://vocab.nerc.ac.uk/collection/P01/current/" ;
                     schema1:name "Temperature sensor accuracy" ;
                     schema1:termCode "TEMPACCR" ] ;
-            dqv:value "±0.001°C (ITS-90)" ] ;
+            dqv:value "±0.001°C (ITS-90)" ],
+        [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf "Completeness" ;
+            dqv:value [ a schema1:DefinedTerm ;
+                    schema1:identifier "https://example.org/completeness-vocab/COMPLETE" ;
+                    schema1:inDefinedTermSet "https://example.org/completeness-vocab" ;
+                    schema1:name "Complete" ;
+                    schema1:termCode "COMPLETE" ] ] ;
     prov:wasDerivedFrom ex:rawCTDCasts ;
     prov:wasGeneratedBy [ a prov:Activity ;
             prov:used ex:ar7wCruiseProgram,
@@ -3403,7 +3415,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.CoreDiscovery
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-30'
+  dateOfLastChange: '2026-12-01'
 
 ```
 
