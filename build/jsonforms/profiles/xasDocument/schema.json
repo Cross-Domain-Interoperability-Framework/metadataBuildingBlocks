@@ -213,302 +213,105 @@
           "properties": {
             "cdif:hasPhysicalMapping": {
               "type": "array",
-              "description": "Per-field physical mappings linking the variables measured by this DataDownload distribution to their physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping or one of its specializations (cdifTextMapping for tabular text, cdifLocatorMapping for structured data); the dataset-type branches below tighten the item type.",
+              "description": "Per-field physical mappings linking the variables measured by this DataDownload distribution to their physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping; an item typed cdif:TextMapping or cdif:LocatorMapping is also held to that specialization (cdifTextMapping for tabular text, cdifLocatorMapping for structured data). Dispatch is on @type, not anyOf: with anyOf, a TextMapping matched the open base branch and its own properties were never checked (review K2, 2026-12-01).",
               "items": {
-                "anyOf": [
-                  {
-                    "title": "Physical Mapping Type",
-                    "description": "Defines implementation-specific properties for the representation of a variable in a dataset. Aligned with CDIF 2026 schema using DDI-CDI flat per-column mapping structure.",
-                    "type": "object",
-                    "properties": {
-                      "@type": {
-                        "type": "array",
-                        "items": {
-                          "type": "string",
-                          "enum": [
-                            "cdif:PhysicalMapping",
-                            "cdif:TextMapping",
-                            "cdif:LocatorMapping"
-                          ]
-                        },
-                        "description": "Must include a physical-mapping family type. A plain physical mapping uses cdif:PhysicalMapping; the cdifTextMapping / cdifLocatorMapping specializations narrow this to cdif:TextMapping / cdif:LocatorMapping respectively (they compose this schema via allOf, so the base accepts any of the family rather than requiring the cdif:PhysicalMapping token).",
-                        "default": [
-                          "cdif:PhysicalMapping"
-                        ]
-                      },
-                      "cdif:index": {
-                        "type": "integer",
-                        "minimum": 0,
-                        "description": "Non-negative integer that orders the fields in the data structure (column number)."
-                      },
-                      "cdif:format": {
-                        "type": "string",
-                        "description": "A format for number expressed as a string, or date format like YYYY/MM or MM-DD-YY."
-                      },
-                      "cdif:physicalDataType": {
-                        "$ref": "#/$defs/Shared_1f4d710d"
-                      },
-                      "cdi:numberPattern": {
-                        "type": "string",
-                        "description": "Number format pattern for the field (PhysicalMapping.numberPattern). Text-format properties (column width, decimal/digit-group separators, display label) live on cdifTextMapping."
-                      },
-                      "cdi:nullSequence": {
-                        "type": "string",
-                        "description": "The value of this property becomes the null annotation for the described column."
-                      },
-                      "cdi:defaultValue": {
-                        "type": "string",
-                        "description": "A default string indicating the value to substitute for an empty string."
-                      },
-                      "cdi:scale": {
-                        "type": "integer"
-                      },
-                      "cdi:decimalPositions": {
-                        "type": "integer"
-                      },
-                      "cdi:minimumLength": {
-                        "type": "integer"
-                      },
-                      "cdi:maximumLength": {
-                        "type": "integer"
-                      },
-                      "cdi:isRequired": {
-                        "type": "boolean",
-                        "default": false
-                      },
-                      "cdif:formats_InstanceVariable": {
-                        "title": "Object Reference",
-                        "description": "Reference to a variable defined in schema:variableMeasured.",
-                        "type": "object",
-                        "properties": {
-                          "@id": {
-                            "type": "string",
-                            "description": "resolvable @id of the referenced node"
-                          }
-                        },
-                        "required": [
-                          "@id"
-                        ],
-                        "additionalProperties": false
-                      }
-                    },
-                    "if": {
-                      "required": [
-                        "@type"
-                      ],
-                      "properties": {
-                        "@type": {}
-                      }
-                    },
-                    "then": {
-                      "required": [
-                        "cdif:index"
+                "properties": {
+                  "@type": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "cdif:PhysicalMapping",
+                        "cdif:TextMapping",
+                        "cdif:LocatorMapping"
                       ]
-                    }
+                    },
+                    "description": "Must include a physical-mapping family type. A plain physical mapping uses cdif:PhysicalMapping; the cdifTextMapping / cdifLocatorMapping specializations narrow this to cdif:TextMapping / cdif:LocatorMapping respectively (they compose this schema via allOf, so the base accepts any of the family rather than requiring the cdif:PhysicalMapping token).",
+                    "default": [
+                      "cdif:PhysicalMapping"
+                    ]
                   },
-                  {
-                    "title": "Text Mapping Type",
-                    "description": "Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with text-format properties (column width and number formatting). DDI-CDI TextMapping.",
-                    "properties": {
-                      "@type": {
-                        "type": "array",
-                        "items": {
-                          "type": "string",
-                          "enum": [
-                            "cdif:TextMapping"
-                          ]
-                        },
-                        "description": "A cdifTextMapping instance must be typed cdif:TextMapping (not the base cdif:PhysicalMapping). It composes cdifPhysicalMapping via allOf for its properties; the base @type accepts the physical-mapping family.",
-                        "default": [
-                          "cdif:TextMapping"
-                        ]
-                      },
-                      "cdif:index": {
-                        "type": "integer",
-                        "minimum": 0,
-                        "description": "Non-negative integer that orders the fields in the data structure (column number)."
-                      },
-                      "cdif:format": {
-                        "type": "string",
-                        "description": "A format for number expressed as a string, or date format like YYYY/MM or MM-DD-YY."
-                      },
-                      "cdif:physicalDataType": {
-                        "$ref": "#/$defs/Shared_1f4d710d"
-                      },
-                      "cdi:numberPattern": {
-                        "type": "string",
-                        "description": "Number format pattern for the field (PhysicalMapping.numberPattern). Text-format properties (column width, decimal/digit-group separators, display label) live on cdifTextMapping."
-                      },
-                      "cdi:nullSequence": {
-                        "type": "string",
-                        "description": "The value of this property becomes the null annotation for the described column."
-                      },
-                      "cdi:defaultValue": {
-                        "type": "string",
-                        "description": "A default string indicating the value to substitute for an empty string."
-                      },
-                      "cdi:scale": {
-                        "type": "integer"
-                      },
-                      "cdi:decimalPositions": {
-                        "type": "integer"
-                      },
-                      "cdi:minimumLength": {
-                        "type": "integer"
-                      },
-                      "cdi:maximumLength": {
-                        "type": "integer"
-                      },
-                      "cdi:isRequired": {
-                        "type": "boolean",
-                        "default": false
-                      },
-                      "cdif:formats_InstanceVariable": {
-                        "title": "Object Reference",
-                        "description": "Reference to a variable defined in schema:variableMeasured.",
-                        "type": "object",
-                        "properties": {
-                          "@id": {
-                            "type": "string",
-                            "description": "resolvable @id of the referenced node"
-                          }
-                        },
-                        "required": [
-                          "@id"
-                        ],
-                        "additionalProperties": false
-                      },
-                      "cdi:length": {
-                        "type": "integer",
-                        "description": "The column width if the tabular text is fixed width (TextMapping.length)."
-                      },
-                      "cdi:defaultDecimalSeparator": {
-                        "type": "string",
-                        "description": "Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator)."
-                      },
-                      "cdi:defaultDigitGroupSeparator": {
-                        "type": "string",
-                        "description": "Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator)."
-                      },
-                      "cdif:displayLabel": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        },
-                        "description": "Human-readable label(s) for display. CDIF simplification (plain string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified to a plain string is in the cdif namespace."
-                      }
-                    },
-                    "type": "object",
-                    "if": {
-                      "required": [
-                        "@type"
-                      ],
-                      "properties": {
-                        "@type": {}
-                      }
-                    },
-                    "then": {
-                      "required": [
-                        "cdif:index"
-                      ]
-                    }
+                  "cdif:index": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "Non-negative integer that orders the fields in the data structure (column number)."
                   },
-                  {
-                    "title": "Locator Mapping Type",
-                    "description": "Locates a variable's value(s) within a structured (hierarchical) dataset such as XML or JSON, via a locator expression (e.g., XPath or JSONPath). DDI-CDI LocatorMapping. Used in place of column-index/text mappings for cdi:StructuredDataSet distributions.",
-                    "properties": {
-                      "@type": {
-                        "type": "array",
-                        "items": {
-                          "type": "string",
-                          "enum": [
-                            "cdif:LocatorMapping"
-                          ]
-                        },
-                        "description": "A cdifLocatorMapping instance must be typed cdif:LocatorMapping (not cdif:PhysicalMapping).",
-                        "default": [
-                          "cdif:LocatorMapping"
-                        ]
+                  "cdif:format": {
+                    "type": "string",
+                    "description": "A format for number expressed as a string, or date format like YYYY/MM or MM-DD-YY."
+                  },
+                  "cdif:physicalDataType": {
+                    "title": "CDIF Concept-or-Term-or-String",
+                    "description": "identifier or name for the data type concept.",
+                    "anyOf": [
+                      {
+                        "type": "string"
                       },
-                      "cdif:index": {
-                        "type": "integer",
-                        "minimum": 0,
-                        "description": "Non-negative integer that orders the fields in the data structure (column number)."
-                      },
-                      "cdif:format": {
-                        "type": "string",
-                        "description": "A format for number expressed as a string, or date format like YYYY/MM or MM-DD-YY."
-                      },
-                      "cdif:physicalDataType": {
-                        "$ref": "#/$defs/Shared_1f4d710d"
-                      },
-                      "cdi:numberPattern": {
-                        "type": "string",
-                        "description": "Number format pattern for the field (PhysicalMapping.numberPattern). Text-format properties (column width, decimal/digit-group separators, display label) live on cdifTextMapping."
-                      },
-                      "cdi:nullSequence": {
-                        "type": "string",
-                        "description": "The value of this property becomes the null annotation for the described column."
-                      },
-                      "cdi:defaultValue": {
-                        "type": "string",
-                        "description": "A default string indicating the value to substitute for an empty string."
-                      },
-                      "cdi:scale": {
-                        "type": "integer"
-                      },
-                      "cdi:decimalPositions": {
-                        "type": "integer"
-                      },
-                      "cdi:minimumLength": {
-                        "type": "integer"
-                      },
-                      "cdi:maximumLength": {
-                        "type": "integer"
-                      },
-                      "cdi:isRequired": {
-                        "type": "boolean",
-                        "default": false
-                      },
-                      "cdif:formats_InstanceVariable": {
-                        "title": "Object Reference",
-                        "description": "Reference to a variable defined in schema:variableMeasured.",
-                        "type": "object",
-                        "properties": {
-                          "@id": {
-                            "type": "string",
-                            "description": "resolvable @id of the referenced node"
-                          }
-                        },
-                        "required": [
-                          "@id"
-                        ],
-                        "additionalProperties": false
-                      },
-                      "cdi:locator": {
-                        "type": "string",
-                        "description": "Expression locating the variable's value(s) in the structured document (XPath, JSONPath, pointer, etc.). LocatorMapping.locator."
+                      {
+                        "$ref": "#/$defs/Shared_326bc324"
                       }
-                    },
+                    ]
+                  },
+                  "cdi:numberPattern": {
+                    "type": "string",
+                    "description": "Number format pattern for the field (PhysicalMapping.numberPattern). Text-format properties (column width, decimal/digit-group separators, display label) live on cdifTextMapping."
+                  },
+                  "cdi:nullSequence": {
+                    "type": "string",
+                    "description": "The value of this property becomes the null annotation for the described column."
+                  },
+                  "cdi:defaultValue": {
+                    "type": "string",
+                    "description": "A default string indicating the value to substitute for an empty string."
+                  },
+                  "cdi:scale": {
+                    "type": "integer"
+                  },
+                  "cdi:decimalPositions": {
+                    "type": "integer"
+                  },
+                  "cdi:minimumLength": {
+                    "type": "integer"
+                  },
+                  "cdi:maximumLength": {
+                    "type": "integer"
+                  },
+                  "cdi:isRequired": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "cdif:formats_InstanceVariable": {
+                    "title": "Object Reference",
+                    "description": "Reference to a variable defined in schema:variableMeasured.",
                     "type": "object",
-                    "if": {
-                      "required": [
-                        "@type"
-                      ],
-                      "properties": {
-                        "@type": {}
+                    "properties": {
+                      "@id": {
+                        "type": "string",
+                        "description": "resolvable @id of the referenced node"
                       }
-                    },
-                    "then": {
-                      "required": [
-                        "cdif:index"
-                      ]
                     },
                     "required": [
-                      "cdi:locator"
-                    ]
+                      "@id"
+                    ],
+                    "additionalProperties": false
                   }
-                ]
+                },
+                "title": "Physical Mapping Type",
+                "description": "Defines implementation-specific properties for the representation of a variable in a dataset. Aligned with CDIF 2026 schema using DDI-CDI flat per-column mapping structure.",
+                "type": "object",
+                "if": {
+                  "required": [
+                    "@type"
+                  ],
+                  "properties": {
+                    "@type": {}
+                  }
+                },
+                "then": {
+                  "required": [
+                    "cdif:index"
+                  ]
+                }
               }
             },
             "cdi:characterSet": {
@@ -2070,14 +1873,14 @@
           "cdi:takesSentinelValuesFrom": {
             "type": "array",
             "items": {
-              "$ref": "#/$defs/Shared_d8ac91d8"
+              "$ref": "#/$defs/Shared_d2779510"
             },
             "description": "Sentinel (missing / not-applicable) value domain(s) for this variable (RepresentedVariable.takesSentinelValuesFrom)."
           },
           "cdi:takesSubstantiveValuesFrom": {
             "anyOf": [
               {
-                "$ref": "#/$defs/Shared_b10d9cee"
+                "$ref": "#/$defs/Shared_32dae6d9"
               },
               {
                 "title": "Object Reference",
@@ -2408,12 +2211,25 @@
       ]
     },
     "CdifCodelistConcept": {
-      "description": "A SKOS Concept constrained for CDIF codelist use. Must have a resolvable @id, skos:inScheme, skos:notation, and skos:prefLabel. Because JSON-LD is an open-world implementation, any other skos properties may be included.",
+      "description": "A SKOS Concept constrained for CDIF codelist use. Must be typed skos:Concept and have a resolvable @id, skos:inScheme, skos:notation, and skos:prefLabel. Because JSON-LD is an open-world implementation, any other skos properties may be included.",
       "type": "object",
       "properties": {
         "@id": {
           "type": "string",
           "description": "Globally unique, resolvable URI for this concept."
+        },
+        "@type": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "skos:Concept"
+            ]
+          },
+          "description": "Must include skos:Concept. Required (review G2, 2026-12-01), as the scheme's skos:ConceptScheme is; until then an untyped concept validated.",
+          "default": [
+            "skos:Concept"
+          ]
         },
         "skos:inScheme": {
           "description": "The concept scheme this concept belongs to. Required for CDIF codelist concepts.",
@@ -2507,6 +2323,7 @@
       },
       "required": [
         "@id",
+        "@type",
         "skos:inScheme",
         "skos:prefLabel",
         "skos:notation"
@@ -4002,18 +3819,6 @@
         }
       ]
     },
-    "Shared_1f4d710d": {
-      "title": "CDIF Concept-or-Term-or-String",
-      "description": "identifier or name for the data type concept.",
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "$ref": "#/$defs/Shared_326bc324"
-        }
-      ]
-    },
     "Shared_5f8d8dec": {
       "@type": {
         "default": [
@@ -5407,10 +5212,10 @@
         "$ref": "#/$defs/Shared_2bef25ee"
       }
     },
-    "Shared_9993d402": {
+    "Shared_d79bf645": {
       "type": "object",
       "title": "CDIF Codelist",
-      "description": "A controlled-vocabulary codelist implemented as a skos:ConceptScheme constrained for CDIF use. The scheme must have a resolvable @id and identify its top concepts via skos:hasTopConcept; each concept (CdifCodelistConcept) must have a resolvable @id, skos:inScheme, skos:prefLabel, and skos:notation. Hierarchical concepts must declare both skos:narrower (for JSON tree traversal) and skos:broader (for upward navigation) where hierarchy exists. CDIF metadata properties (schema:identifier, schema:dateModified, schema:license or schema:conditionsOfAccess) take precedence over the equivalent dcterms properties from the base skos:ConceptScheme.",
+      "description": "A controlled-vocabulary codelist implemented as a skos:ConceptScheme constrained for CDIF use. The scheme must have a resolvable @id and identify its top concepts via skos:hasTopConcept; scheme and concepts are typed skos:ConceptScheme and skos:Concept. Each concept (CdifCodelistConcept) must have a resolvable @id, skos:inScheme, skos:prefLabel, and skos:notation. Hierarchical concepts must declare both skos:narrower (for JSON tree traversal) and skos:broader (for upward navigation) where hierarchy exists. CDIF metadata properties (schema:identifier, schema:dateModified, schema:license or schema:conditionsOfAccess) take precedence over the equivalent dcterms properties from the base skos:ConceptScheme.",
       "properties": {
         "$ref": "#/$defs/Shared_ba59fa78"
       },
@@ -5428,17 +5233,18 @@
       ],
       "required": [
         "@id",
+        "@type",
         "skos:prefLabel",
         "schema:identifier",
         "schema:dateModified",
         "skos:hasTopConcept"
       ]
     },
-    "Shared_84707cb2": {
+    "Shared_4d3b76eb": {
       "description": "CDIF codelist (skos:ConceptScheme) whose concepts define the allowed values of this enumeration domain.",
       "anyOf": [
         {
-          "$ref": "#/$defs/Shared_9993d402"
+          "$ref": "#/$defs/Shared_d79bf645"
         },
         {
           "title": "Object Reference",
@@ -5457,7 +5263,7 @@
         }
       ]
     },
-    "Shared_82ccb17a": {
+    "Shared_ad60203e": {
       "@type": {
         "type": "array",
         "items": {
@@ -5482,7 +5288,7 @@
         "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic)."
       },
       "cdif:references": {
-        "$ref": "#/$defs/Shared_84707cb2"
+        "$ref": "#/$defs/Shared_4d3b76eb"
       },
       "cdif:purpose": {
         "type": "string",
@@ -5493,12 +5299,12 @@
         "description": "Prose statement of the values this domain admits. Required when cdif:references is absent, so that a domain naming no codelist still says what it enumerates."
       }
     },
-    "Shared_48b21d9c": {
+    "Shared_40decda0": {
       "title": "CDIF Enumeration Domain",
       "description": "A base class acting as an extension point to allow a codification vocabulary to be documented as enumerated value domain.",
       "type": "object",
       "properties": {
-        "$ref": "#/$defs/Shared_82ccb17a"
+        "$ref": "#/$defs/Shared_ad60203e"
       },
       "required": [
         "@type"
@@ -5510,10 +5316,10 @@
         ]
       }
     },
-    "Shared_f04a44a8": {
+    "Shared_4ceb8d90": {
       "anyOf": [
         {
-          "$ref": "#/$defs/Shared_48b21d9c"
+          "$ref": "#/$defs/Shared_40decda0"
         },
         {
           "title": "Object Reference",
@@ -5694,7 +5500,7 @@
         }
       ]
     },
-    "Shared_394f336a": {
+    "Shared_35b70ed5": {
       "@type": {
         "type": "array",
         "items": {
@@ -5712,7 +5518,7 @@
         "description": "Identifier for this SentinelValueDomain node"
       },
       "cdif:takesValuesFrom": {
-        "$ref": "#/$defs/Shared_f04a44a8"
+        "$ref": "#/$defs/Shared_4ceb8d90"
       },
       "cdif:displayLabel": {
         "type": "string",
@@ -5725,11 +5531,11 @@
         "$ref": "#/$defs/Shared_ec6c3e37"
       }
     },
-    "Shared_267e44d3": {
+    "Shared_a8b6f6b1": {
       "type": "object",
       "description": "Specification of possible sentinel values used by a variable. Sentinel values are special values used to indicate various invalid conditions for a variable, e.g. below detection, missing value.",
       "properties": {
-        "$ref": "#/$defs/Shared_394f336a"
+        "$ref": "#/$defs/Shared_35b70ed5"
       },
       "required": [
         "@type"
@@ -5747,10 +5553,10 @@
         }
       ]
     },
-    "Shared_d8ac91d8": {
+    "Shared_d2779510": {
       "anyOf": [
         {
-          "$ref": "#/$defs/Shared_267e44d3"
+          "$ref": "#/$defs/Shared_a8b6f6b1"
         },
         {
           "title": "Object Reference",
@@ -5769,7 +5575,7 @@
         }
       ]
     },
-    "Shared_0f1a1fab": {
+    "Shared_2fe0046a": {
       "@type": {
         "type": "array",
         "items": {
@@ -5787,7 +5593,7 @@
         "description": "Identifier for this SubstantiveValueDomain node"
       },
       "cdif:takesValuesFrom": {
-        "$ref": "#/$defs/Shared_f04a44a8"
+        "$ref": "#/$defs/Shared_4ceb8d90"
       },
       "cdif:displayLabel": {
         "type": "string",
@@ -5800,11 +5606,11 @@
         "$ref": "#/$defs/Shared_ec6c3e37"
       }
     },
-    "Shared_b10d9cee": {
+    "Shared_32dae6d9": {
       "type": "object",
       "description": "Value domain for a substantive conceptual domain. Typically a description and/or enumeration of allowed values of interest.",
       "properties": {
-        "$ref": "#/$defs/Shared_0f1a1fab"
+        "$ref": "#/$defs/Shared_2fe0046a"
       },
       "required": [
         "@type"
@@ -6060,17 +5866,17 @@
         }
       ]
     },
-    "Shared_623291d2": {
+    "Shared_f1953a8f": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/Shared_d8ac91d8"
+        "$ref": "#/$defs/Shared_d2779510"
       },
       "description": "Sentinel (missing / not-applicable) value domain(s) for this RepresentedVariable (RepresentedVariable.takesSentinelValuesFrom)."
     },
-    "Shared_ef301690": {
+    "Shared_3554af17": {
       "anyOf": [
         {
-          "$ref": "#/$defs/Shared_b10d9cee"
+          "$ref": "#/$defs/Shared_32dae6d9"
         },
         {
           "title": "Object Reference",
@@ -6247,7 +6053,7 @@
         }
       ]
     },
-    "Shared_580c00b1": {
+    "Shared_0cab863c": {
       "@type": {
         "type": "array",
         "items": {
@@ -6271,10 +6077,10 @@
         "$ref": "#/$defs/Shared_d84df8ba"
       },
       "cdi:takesSentinelValuesFrom": {
-        "$ref": "#/$defs/Shared_623291d2"
+        "$ref": "#/$defs/Shared_f1953a8f"
       },
       "cdi:takesSubstantiveValuesFrom": {
-        "$ref": "#/$defs/Shared_ef301690"
+        "$ref": "#/$defs/Shared_3554af17"
       },
       "cdi:simpleUnitOfMeasure": {
         "$ref": "#/$defs/Shared_4abc71b6"
@@ -6324,22 +6130,22 @@
         "$ref": "#/$defs/Shared_d8d0bff9"
       }
     },
-    "Shared_5bbb5b84": {
+    "Shared_4784c107": {
       "title": "DDI-CDI Represented Variable",
       "description": "Conceptual variable with a substantive value domain specified.",
       "type": "object",
       "properties": {
-        "$ref": "#/$defs/Shared_580c00b1"
+        "$ref": "#/$defs/Shared_0cab863c"
       },
       "required": [
         "@type"
       ]
     },
-    "Shared_a7ea7c32": {
+    "Shared_f2bdb147": {
       "description": "The variable this component is a role of -- a RepresentedVariable or an InstanceVariable, inline or by @id reference. See the note above $defs.",
       "anyOf": [
         {
-          "$ref": "#/$defs/Shared_5bbb5b84"
+          "$ref": "#/$defs/Shared_4784c107"
         },
         {
           "$ref": "#/$defs/CdifInstanceVariable"
@@ -6368,7 +6174,7 @@
       },
       "description": "Qualifies the purpose or use expressed as a paired external controlled vocabulary."
     },
-    "Shared_29d7dab9": {
+    "Shared_13c6b89c": {
       "@id": {
         "type": "string",
         "description": "Identifier for this DataStructureComponent node"
@@ -6377,7 +6183,7 @@
         "$ref": "#/$defs/Shared_5a76843a"
       },
       "cdif:isDefinedBy_Variable": {
-        "$ref": "#/$defs/Shared_a7ea7c32"
+        "$ref": "#/$defs/Shared_f2bdb147"
       },
       "cdif:semantic": {
         "$ref": "#/$defs/Shared_40e9d032"
@@ -6395,10 +6201,10 @@
         ]
       }
     },
-    "Shared_dff14b9b": {
+    "Shared_1aedcb01": {
       "description": "Role given to a represented variable in the context of a long or wide data structure to identify the units associated to data points, and in dimensional and key value data structures to provide identifying fields for the instance values.",
       "properties": {
-        "$ref": "#/$defs/Shared_29d7dab9"
+        "$ref": "#/$defs/Shared_13c6b89c"
       },
       "type": "object",
       "required": [
@@ -6406,7 +6212,7 @@
         "cdif:isDefinedBy_Variable"
       ]
     },
-    "Shared_3d17b41a": {
+    "Shared_ff6a9c0b": {
       "@id": {
         "type": "string",
         "description": "Identifier for this DataStructureComponent node"
@@ -6415,7 +6221,7 @@
         "$ref": "#/$defs/Shared_5a76843a"
       },
       "cdif:isDefinedBy_Variable": {
-        "$ref": "#/$defs/Shared_a7ea7c32"
+        "$ref": "#/$defs/Shared_f2bdb147"
       },
       "cdif:semantic": {
         "$ref": "#/$defs/Shared_40e9d032"
@@ -6447,10 +6253,10 @@
         "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
       }
     },
-    "Shared_9fb58e74": {
+    "Shared_bcee93c2": {
       "description": "Role given to a represented variable in the context of a data structure to hold the observed/derived values.",
       "properties": {
-        "$ref": "#/$defs/Shared_3d17b41a"
+        "$ref": "#/$defs/Shared_ff6a9c0b"
       },
       "type": "object",
       "required": [
@@ -6462,7 +6268,7 @@
       "default": false,
       "description": "Indicates whether categories at a specific level can be combined to provide the value for their shared parent category. Value is True if categories can be added together (collapsed) to create higher-level categories. An example would be age categories: five-year age categories can be collapsed into 10-year age categories."
     },
-    "Shared_9106710f": {
+    "Shared_d27c4618": {
       "@id": {
         "type": "string",
         "description": "Identifier for this DataStructureComponent node"
@@ -6471,7 +6277,7 @@
         "$ref": "#/$defs/Shared_5a76843a"
       },
       "cdif:isDefinedBy_Variable": {
-        "$ref": "#/$defs/Shared_a7ea7c32"
+        "$ref": "#/$defs/Shared_f2bdb147"
       },
       "cdif:semantic": {
         "$ref": "#/$defs/Shared_40e9d032"
@@ -6492,10 +6298,10 @@
         "$ref": "#/$defs/Shared_008d4524"
       }
     },
-    "Shared_38b5f8de": {
+    "Shared_32803711": {
       "description": "Role given to a represented variable in the context of a dimensional data structure to identify the universes associated with data points. The variable acts as a field in the compound identifier (the key structure) to disambiguate the cells in the multi-dimensional \"cube\".  AG: references to the variables which are the components of a compound identifier, in which each variable is a single field - an axis - in a coordinate system addressing a location in a matrix. These variables are often categorical, but also commonly include time. Unlike other Components, they may be ordered using instances of cdi:ComponentPosition.",
       "properties": {
-        "$ref": "#/$defs/Shared_9106710f"
+        "$ref": "#/$defs/Shared_d27c4618"
       },
       "type": "object",
       "required": [
@@ -6503,7 +6309,7 @@
         "cdif:isDefinedBy_Variable"
       ]
     },
-    "Shared_d91b06a0": {
+    "Shared_320cb6ff": {
       "@id": {
         "type": "string",
         "description": "Identifier for this DataStructureComponent node"
@@ -6512,7 +6318,7 @@
         "$ref": "#/$defs/Shared_5a76843a"
       },
       "cdif:isDefinedBy_Variable": {
-        "$ref": "#/$defs/Shared_a7ea7c32"
+        "$ref": "#/$defs/Shared_f2bdb147"
       },
       "cdif:semantic": {
         "$ref": "#/$defs/Shared_40e9d032"
@@ -6530,10 +6336,10 @@
         ]
       }
     },
-    "Shared_e56fb951": {
+    "Shared_671327ba": {
       "description": "Role given to a represented variable in the context of a data structure to record values of multiple variables.",
       "properties": {
-        "$ref": "#/$defs/Shared_d91b06a0"
+        "$ref": "#/$defs/Shared_320cb6ff"
       },
       "type": "object",
       "required": [
@@ -6555,43 +6361,43 @@
       ],
       "additionalProperties": false
     },
-    "Shared_43ed1285": {
+    "Shared_9b38695c": {
       "anyOf": [
         {
-          "$ref": "#/$defs/Shared_5bbb5b84"
+          "$ref": "#/$defs/Shared_4784c107"
         },
         {
           "$ref": "#/$defs/Shared_d565d2bc"
         }
       ]
     },
-    "Shared_642ef76d": {
+    "Shared_39bea823": {
       "cdif:value": {
         "type": "string",
         "description": "The code value as it appears in the descriptor column."
       },
       "cdif:isDefinedBy": {
-        "$ref": "#/$defs/Shared_43ed1285"
+        "$ref": "#/$defs/Shared_9b38695c"
       }
     },
-    "Shared_163b71ea": {
+    "Shared_81d07895": {
       "type": "object",
       "properties": {
-        "$ref": "#/$defs/Shared_642ef76d"
+        "$ref": "#/$defs/Shared_39bea823"
       },
       "required": [
         "cdif:value",
         "cdif:isDefinedBy"
       ]
     },
-    "Shared_0ad95e32": {
+    "Shared_63e61f7f": {
       "type": "array",
       "description": "Ordered list of descriptor entries. Each entry has a cdif:value (the code as it appears in the descriptor column) and a cdif:isDefinedBy pointer to the RepresentedVariable that the code names.",
       "items": {
-        "$ref": "#/$defs/Shared_163b71ea"
+        "$ref": "#/$defs/Shared_81d07895"
       }
     },
-    "Shared_021093fc": {
+    "Shared_d1f6667f": {
       "@type": {
         "type": "array",
         "items": {
@@ -6609,21 +6415,21 @@
         "description": "Identifier for this DescriptorValueDomain node"
       },
       "cdif:takesValuesFrom": {
-        "$ref": "#/$defs/Shared_0ad95e32"
+        "$ref": "#/$defs/Shared_63e61f7f"
       }
     },
-    "Shared_ae1e8631": {
+    "Shared_a0bbcfad": {
       "type": "object",
       "description": "A cdi:DescriptorValueDomain enumerating the codes that can appear in the descriptor column, each paired (via cdif:isDefinedBy) with the RepresentedVariable that the code names.",
       "properties": {
-        "$ref": "#/$defs/Shared_021093fc"
+        "$ref": "#/$defs/Shared_d1f6667f"
       },
       "required": [
         "@type",
         "cdif:takesValuesFrom"
       ]
     },
-    "Shared_27fb7c36": {
+    "Shared_544f4ca8": {
       "@type": {
         "type": "array",
         "items": {
@@ -6641,7 +6447,7 @@
         "description": "Identifier for this DescriptorVariable node"
       },
       "cdif:hasValuesFrom": {
-        "$ref": "#/$defs/Shared_ae1e8631"
+        "$ref": "#/$defs/Shared_a0bbcfad"
       },
       "cdif:name": {
         "anyOf": [
@@ -6658,12 +6464,12 @@
         "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
       }
     },
-    "Shared_44216e1a": {
+    "Shared_86752ff2": {
       "title": "DDI-CDI Descriptor Variable",
       "type": "object",
       "description": "Variable that provides codes for variable identification in the context of a data structure. Descriptor Variables hold values which reference the logical variables in the data set, indicating which one the associated value in the corresponding Reference Variable is a measure/value for. Descriptor Variables are presentational variables found only in Long Data Sets. EA models this as its own association (connector 345) rather than a formal redefinition of the inherited isDefinedBy (connector 429), but CDIF treats it as a redefinition: the variable a VariableDescriptorComponent is a role of IS its DescriptorVariable, so the inherited property is disallowed below rather than left available.",
       "properties": {
-        "$ref": "#/$defs/Shared_27fb7c36"
+        "$ref": "#/$defs/Shared_544f4ca8"
       },
       "required": [
         "@type",
@@ -6671,7 +6477,7 @@
         "cdif:name"
       ]
     },
-    "Shared_b00ded89": {
+    "Shared_321f4325": {
       "@id": {
         "type": "string",
         "description": "Identifier for this DataStructureComponent node"
@@ -6680,7 +6486,7 @@
         "$ref": "#/$defs/Shared_5a76843a"
       },
       "cdif:isDefinedBy_Variable": {
-        "$ref": "#/$defs/Shared_a7ea7c32"
+        "$ref": "#/$defs/Shared_f2bdb147"
       },
       "cdif:semantic": {
         "$ref": "#/$defs/Shared_40e9d032"
@@ -6698,7 +6504,7 @@
         ]
       },
       "cdif:isDefinedBy_DescriptorVariable": {
-        "$ref": "#/$defs/Shared_44216e1a"
+        "$ref": "#/$defs/Shared_86752ff2"
       },
       "cdi:refersTo": {
         "title": "Object Reference",
@@ -6716,10 +6522,10 @@
         "additionalProperties": false
       }
     },
-    "Shared_886a8ca9": {
+    "Shared_3a056065": {
       "description": "Role given to a represented variable in the context of a data structure to provide codes for variable identification.",
       "properties": {
-        "$ref": "#/$defs/Shared_b00ded89"
+        "$ref": "#/$defs/Shared_321f4325"
       },
       "type": "object",
       "required": [
@@ -6727,22 +6533,22 @@
         "cdif:isDefinedBy_DescriptorVariable"
       ]
     },
-    "Shared_67f7275f": {
+    "Shared_3defa004": {
       "anyOf": [
         {
-          "$ref": "#/$defs/Shared_dff14b9b"
+          "$ref": "#/$defs/Shared_1aedcb01"
         },
         {
-          "$ref": "#/$defs/Shared_9fb58e74"
+          "$ref": "#/$defs/Shared_bcee93c2"
         },
         {
-          "$ref": "#/$defs/Shared_38b5f8de"
+          "$ref": "#/$defs/Shared_32803711"
         },
         {
-          "$ref": "#/$defs/Shared_e56fb951"
+          "$ref": "#/$defs/Shared_671327ba"
         },
         {
-          "$ref": "#/$defs/Shared_886a8ca9"
+          "$ref": "#/$defs/Shared_3a056065"
         },
         {
           "title": "Object Reference",
@@ -6761,14 +6567,14 @@
         }
       ]
     },
-    "Shared_14d82fb7": {
+    "Shared_51ca96bf": {
       "type": "array",
       "description": "The data structure components whose observations this attribute qualifies. Any component except another AttributeComponent, inline or by @id reference.",
       "items": {
-        "$ref": "#/$defs/Shared_67f7275f"
+        "$ref": "#/$defs/Shared_3defa004"
       }
     },
-    "Shared_b15d8c2a": {
+    "Shared_ccb2c605": {
       "@id": {
         "type": "string",
         "description": "Identifier for this DataStructureComponent node"
@@ -6777,7 +6583,7 @@
         "$ref": "#/$defs/Shared_5a76843a"
       },
       "cdif:isDefinedBy_Variable": {
-        "$ref": "#/$defs/Shared_a7ea7c32"
+        "$ref": "#/$defs/Shared_f2bdb147"
       },
       "cdif:semantic": {
         "$ref": "#/$defs/Shared_40e9d032"
@@ -6795,32 +6601,32 @@
         ]
       },
       "cdif:qualifies": {
-        "$ref": "#/$defs/Shared_14d82fb7"
+        "$ref": "#/$defs/Shared_51ca96bf"
       }
     },
-    "Shared_bdc24b58": {
+    "Shared_34e1d550": {
       "description": "Role given to a represented variable in the context of a data structure to qualify observations or provide other types of supplementary information.",
       "properties": {
-        "$ref": "#/$defs/Shared_b15d8c2a"
+        "$ref": "#/$defs/Shared_ccb2c605"
       },
       "type": "object",
       "required": [
         "@type"
       ]
     },
-    "Shared_03f2243f": {
+    "Shared_a003c778": {
       "anyOf": [
         {
-          "$ref": "#/$defs/Shared_dff14b9b"
+          "$ref": "#/$defs/Shared_1aedcb01"
         },
         {
-          "$ref": "#/$defs/Shared_9fb58e74"
+          "$ref": "#/$defs/Shared_bcee93c2"
         },
         {
-          "$ref": "#/$defs/Shared_bdc24b58"
+          "$ref": "#/$defs/Shared_34e1d550"
         },
         {
-          "$ref": "#/$defs/Shared_38b5f8de"
+          "$ref": "#/$defs/Shared_32803711"
         },
         {
           "title": "Object Reference",
@@ -6839,10 +6645,10 @@
         }
       ]
     },
-    "Shared_e1716b35": {
+    "Shared_ec551ce9": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/Shared_03f2243f"
+        "$ref": "#/$defs/Shared_a003c778"
       }
     },
     "Shared_8b026563": {
@@ -6995,7 +6801,7 @@
         "$ref": "#/$defs/Shared_e2a116c6"
       }
     },
-    "Shared_7d2c3310": {
+    "Shared_5b766d28": {
       "@type": {
         "type": "array",
         "items": {
@@ -7013,7 +6819,7 @@
         "description": "Identifier for this DimensionalDataStructure node"
       },
       "cdi:has_DataStructureComponent": {
-        "$ref": "#/$defs/Shared_e1716b35"
+        "$ref": "#/$defs/Shared_ec551ce9"
       },
       "cdif:has_PrimaryKey": {
         "$ref": "#/$defs/Shared_8b026563"
@@ -7022,30 +6828,30 @@
         "$ref": "#/$defs/Shared_a51ba04e"
       }
     },
-    "Shared_f7b1a16f": {
+    "Shared_77f9d0f0": {
       "type": "object",
       "description": "Structure of a dimensional data set (organized collection of multidimensional data). It is described by dimension, measure and attribute components.",
       "properties": {
-        "$ref": "#/$defs/Shared_7d2c3310"
+        "$ref": "#/$defs/Shared_5b766d28"
       },
       "required": [
         "@type",
         "cdi:has_DataStructureComponent"
       ]
     },
-    "Shared_040c3199": {
+    "Shared_7fd7e8b0": {
       "anyOf": [
         {
-          "$ref": "#/$defs/Shared_dff14b9b"
+          "$ref": "#/$defs/Shared_1aedcb01"
         },
         {
-          "$ref": "#/$defs/Shared_886a8ca9"
+          "$ref": "#/$defs/Shared_3a056065"
         },
         {
-          "$ref": "#/$defs/Shared_e56fb951"
+          "$ref": "#/$defs/Shared_671327ba"
         },
         {
-          "$ref": "#/$defs/Shared_bdc24b58"
+          "$ref": "#/$defs/Shared_34e1d550"
         },
         {
           "title": "Object Reference",
@@ -7064,16 +6870,16 @@
         }
       ]
     },
-    "Shared_68010190": {
+    "Shared_e68f5c08": {
       "type": "array",
       "description": "A LongDataStructure must include exactly one IdentifierComponent, exactly one VariableDescriptorComponent, exactly one VariableValueComponent, plus zero or more AttributeComponents. Those three required components must be given inline: the schema recognises a component by its @type, which an @id reference does not carry, so a reference cannot count as one of them. AttributeComponents may be given inline or as @id references.",
       "items": {
-        "$ref": "#/$defs/Shared_040c3199"
+        "$ref": "#/$defs/Shared_7fd7e8b0"
       },
       "minContains": 1,
       "maxContains": 1
     },
-    "Shared_b2130ae1": {
+    "Shared_ffaf3263": {
       "@type": {
         "type": "array",
         "items": {
@@ -7091,7 +6897,7 @@
         "description": "Identifier for this LongDataStructure node"
       },
       "cdi:has_DataStructureComponent": {
-        "$ref": "#/$defs/Shared_68010190"
+        "$ref": "#/$defs/Shared_e68f5c08"
       },
       "cdif:has_PrimaryKey": {
         "$ref": "#/$defs/Shared_8b026563"
@@ -7100,27 +6906,27 @@
         "$ref": "#/$defs/Shared_a51ba04e"
       }
     },
-    "Shared_2bad6904": {
+    "Shared_62acfd5e": {
       "type": "object",
       "description": "Structure of a long dataset (organized collection of long data). It is described by identifier, measure, attribute, variable descriptor and variable value components.",
       "properties": {
-        "$ref": "#/$defs/Shared_b2130ae1"
+        "$ref": "#/$defs/Shared_ffaf3263"
       },
       "required": [
         "@type",
         "cdi:has_DataStructureComponent"
       ]
     },
-    "Shared_0fd57b44": {
+    "Shared_32341eda": {
       "anyOf": [
         {
-          "$ref": "#/$defs/Shared_dff14b9b"
+          "$ref": "#/$defs/Shared_1aedcb01"
         },
         {
-          "$ref": "#/$defs/Shared_9fb58e74"
+          "$ref": "#/$defs/Shared_bcee93c2"
         },
         {
-          "$ref": "#/$defs/Shared_bdc24b58"
+          "$ref": "#/$defs/Shared_34e1d550"
         },
         {
           "title": "Object Reference",
@@ -7139,13 +6945,13 @@
         }
       ]
     },
-    "Shared_f683ce33": {
+    "Shared_5d98e0bf": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/Shared_0fd57b44"
+        "$ref": "#/$defs/Shared_32341eda"
       }
     },
-    "Shared_76994c83": {
+    "Shared_f25654ae": {
       "@type": {
         "type": "array",
         "items": {
@@ -7163,7 +6969,7 @@
         "description": "Identifier for this WideDataStructure node"
       },
       "cdi:has_DataStructureComponent": {
-        "$ref": "#/$defs/Shared_f683ce33"
+        "$ref": "#/$defs/Shared_5d98e0bf"
       },
       "cdif:has_PrimaryKey": {
         "$ref": "#/$defs/Shared_8b026563"
@@ -7172,28 +6978,28 @@
         "$ref": "#/$defs/Shared_a51ba04e"
       }
     },
-    "Shared_86775383": {
+    "Shared_750a85d4": {
       "type": "object",
       "description": "Structure of a wide dataset (organized collection of wide data). It is described by identifier, measure and attribute components.",
       "properties": {
-        "$ref": "#/$defs/Shared_76994c83"
+        "$ref": "#/$defs/Shared_f25654ae"
       },
       "required": [
         "@type",
         "cdi:has_DataStructureComponent"
       ]
     },
-    "Shared_b9b55144": {
+    "Shared_8deecca4": {
       "description": "Reusable data-structure description for this distribution. One of the three layouts (Dimensional, Long, Wide) as an inline definition, or an @id reference to one declared elsewhere in the document or published at a resolvable URI. (A profile may further require the inline form via SHACL.)",
       "anyOf": [
         {
-          "$ref": "#/$defs/Shared_f7b1a16f"
+          "$ref": "#/$defs/Shared_77f9d0f0"
         },
         {
-          "$ref": "#/$defs/Shared_2bad6904"
+          "$ref": "#/$defs/Shared_62acfd5e"
         },
         {
-          "$ref": "#/$defs/Shared_86775383"
+          "$ref": "#/$defs/Shared_750a85d4"
         },
         {
           "title": "Object Reference",
@@ -7212,31 +7018,31 @@
         }
       ]
     },
-    "Shared_79b429d3": {
+    "Shared_69664877": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/Shared_b9b55144"
+        "$ref": "#/$defs/Shared_8deecca4"
       }
     },
-    "Shared_a3b5bbfc": {
+    "Shared_cf468ca6": {
       "anyOf": [
         {
-          "$ref": "#/$defs/Shared_b9b55144"
+          "$ref": "#/$defs/Shared_8deecca4"
         },
         {
-          "$ref": "#/$defs/Shared_79b429d3"
+          "$ref": "#/$defs/Shared_69664877"
         }
       ]
     },
-    "Shared_4c68f858": {
+    "Shared_4a3fa641": {
       "cdi:isStructuredBy": {
-        "$ref": "#/$defs/Shared_a3b5bbfc"
+        "$ref": "#/$defs/Shared_cf468ca6"
       }
     },
-    "Shared_8c3be95a": {
+    "Shared_bd3f41a8": {
       "type": "object",
       "properties": {
-        "$ref": "#/$defs/Shared_4c68f858"
+        "$ref": "#/$defs/Shared_4a3fa641"
       }
     }
   },
@@ -7280,7 +7086,7 @@
     ]
   },
   "else": {
-    "description": "A CDIF dataset described by a data structure. Must declare conformance to data_structure/1.1 and attach the structure to a distribution.",
+    "description": "A CDIF dataset described by a data structure. Must declare conformance to data_structure/2.0 and attach the structure to a distribution.",
     "required": [
       "schema:subjectOf",
       "schema:distribution"
@@ -7300,12 +7106,12 @@
           "type": "object",
           "properties": {
             "cdi:isStructuredBy": {
-              "$ref": "#/$defs/Shared_a3b5bbfc"
+              "$ref": "#/$defs/Shared_cf468ca6"
             },
             "schema:hasPart": {
               "type": "array",
               "items": {
-                "$ref": "#/$defs/Shared_8c3be95a"
+                "$ref": "#/$defs/Shared_bd3f41a8"
               }
             },
             "schema:potentialAction": {
@@ -7314,7 +7120,7 @@
                 "type": "object",
                 "properties": {
                   "schema:result": {
-                    "$ref": "#/$defs/Shared_8c3be95a"
+                    "$ref": "#/$defs/Shared_bd3f41a8"
                   }
                 }
               }
