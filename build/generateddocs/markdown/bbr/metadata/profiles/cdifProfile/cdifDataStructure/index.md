@@ -459,14 +459,14 @@ ComponentPosition wrapper.
 
 <https://example.org/struct/vitalsLong/pk> a cdif:Key ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/observedAt> ;
-            cdi:value 3 ],
+            cdi:indexes <https://example.org/var/measureName> ;
+            cdi:value 2 ],
         [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/patientId> ;
             cdi:value 1 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/measureName> ;
-            cdi:value 2 ] .
+            cdi:indexes <https://example.org/var/observedAt> ;
+            cdi:value 3 ] .
 
 <https://example.org/struct/vitalsLong/rv/measureValue> a cdi:RepresentedVariable ;
     cdif:hasIntendedDataType "xsd:decimal" ;
@@ -1423,8 +1423,36 @@ properties:
     type: object
     description: JSON-LD namespace prefixes for data structure description.
     properties:
+      schema:
+        const: http://schema.org/
+      dcterms:
+        const: http://purl.org/dc/terms/
+      dcat:
+        const: http://www.w3.org/ns/dcat#
+      prov:
+        const: http://www.w3.org/ns/prov#
+      spdx:
+        const: http://spdx.org/rdf/terms#
+      skos:
+        const: http://www.w3.org/2004/02/skos/core#
+      time:
+        const: http://www.w3.org/2006/time#
+      xsd:
+        const: http://www.w3.org/2001/XMLSchema#
+      rdf:
+        const: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+      odrl:
+        const: http://www.w3.org/ns/odrl/2/
+      dqv:
+        const: http://www.w3.org/ns/dqv#
+      geosparql:
+        const: http://www.opengis.net/ont/geosparql#
+      cdi:
+        const: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
       cdif:
         const: https://w3id.org/cdif/
+      wd:
+        const: https://www.wikidata.org/entity/
 if:
   required:
   - '@type'

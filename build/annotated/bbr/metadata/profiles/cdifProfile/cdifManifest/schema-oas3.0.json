@@ -1293,6 +1293,86 @@
   "description": "Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Marks the catalog record as conformant to the CDIF manifest spec (https://w3id.org/cdif/manifest/2.0) and declares schema:hasPart in the two places a package needs it \u2014 on the Dataset, for parts that are independently accessible at their own addresses, and on a schema:distribution item, for component files inside an archive (ZIP, etc.) that have no address of their own. Both part shapes carry schema:about, so a part that describes another \u2014 a codebook, a data dictionary, a metadata sidecar \u2014 can say which one. The base schema:distribution anyOf [DataDownload, WebAPI] contributed by cdifCore is preserved \u2014 this BB only adds property constraints, no new anyOf branch. (Merged from the previous cdifProfile/cdifArchive BB, which held only the $defs for ArchivePart; everything now lives here.)",
   "type": "object",
   "properties": {
+    "@context": {
+      "description": "JSON-LD context declaring the namespace prefixes used in the record. Where it is an object, each shared prefix it declares must be bound to the IRI in the normative CDIF context, context/cdif-context-2.0.jsonld. This module does not require the object form; cdifCore, which every dataset composite includes, does.",
+      "properties": {
+        "schema": {
+          "enum": [
+            "http://schema.org/"
+          ]
+        },
+        "dcterms": {
+          "enum": [
+            "http://purl.org/dc/terms/"
+          ]
+        },
+        "dcat": {
+          "enum": [
+            "http://www.w3.org/ns/dcat#"
+          ]
+        },
+        "prov": {
+          "enum": [
+            "http://www.w3.org/ns/prov#"
+          ]
+        },
+        "spdx": {
+          "enum": [
+            "http://spdx.org/rdf/terms#"
+          ]
+        },
+        "skos": {
+          "enum": [
+            "http://www.w3.org/2004/02/skos/core#"
+          ]
+        },
+        "time": {
+          "enum": [
+            "http://www.w3.org/2006/time#"
+          ]
+        },
+        "xsd": {
+          "enum": [
+            "http://www.w3.org/2001/XMLSchema#"
+          ]
+        },
+        "rdf": {
+          "enum": [
+            "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+          ]
+        },
+        "odrl": {
+          "enum": [
+            "http://www.w3.org/ns/odrl/2/"
+          ]
+        },
+        "dqv": {
+          "enum": [
+            "http://www.w3.org/ns/dqv#"
+          ]
+        },
+        "geosparql": {
+          "enum": [
+            "http://www.opengis.net/ont/geosparql#"
+          ]
+        },
+        "cdi": {
+          "enum": [
+            "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
+          ]
+        },
+        "cdif": {
+          "enum": [
+            "https://w3id.org/cdif/"
+          ]
+        },
+        "wd": {
+          "enum": [
+            "https://www.wikidata.org/entity/"
+          ]
+        }
+      }
+    },
     "schema:subjectOf": {
       "properties": {
         "dcterms:conformsTo": {
@@ -1664,7 +1744,7 @@
     "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifManifest",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-11-29"
+    "dateOfLastChange": "2026-11-30"
   },
   "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
 }

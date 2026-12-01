@@ -1017,16 +1017,19 @@ discovery and cdifNIAID.
             nde:originalName "Marine Plankton Environmental Sample" ] ;
     schema1:keywords [ a schema1:DefinedTerm ;
             schema1:about "topicCategory" ;
-            schema1:identifier "topic_3370" ;
+            schema1:identifier "topic_3174" ;
             schema1:inDefinedTermSet "EDAM" ;
-            schema1:name "Analytical chemistry" ;
-            schema1:url "http://edamontology.org/topic_3370" ;
+            schema1:name "Metagenomics" ;
+            schema1:url "http://edamontology.org/topic_3174" ;
             nde:curatedBy [ a schema1:SoftwareApplication ;
                     schema1:name "GPT-4o-mini" ;
                     schema1:url "https://openai.com/index/chatgpt" ] ],
         [ a schema1:DefinedTerm ;
             schema1:about "NIAID classification" ;
             schema1:name "infectiousAgent" ],
+        [ a schema1:DefinedTerm ;
+            schema1:about "NIAID classification" ;
+            schema1:name "host" ],
         [ a schema1:DefinedTerm ;
             schema1:about "topicCategory" ;
             schema1:identifier "topic_0121" ;
@@ -1038,16 +1041,13 @@ discovery and cdifNIAID.
                     schema1:url "https://openai.com/index/chatgpt" ] ],
         [ a schema1:DefinedTerm ;
             schema1:about "topicCategory" ;
-            schema1:identifier "topic_3174" ;
+            schema1:identifier "topic_3370" ;
             schema1:inDefinedTermSet "EDAM" ;
-            schema1:name "Metagenomics" ;
-            schema1:url "http://edamontology.org/topic_3174" ;
+            schema1:name "Analytical chemistry" ;
+            schema1:url "http://edamontology.org/topic_3370" ;
             nde:curatedBy [ a schema1:SoftwareApplication ;
                     schema1:name "GPT-4o-mini" ;
                     schema1:url "https://openai.com/index/chatgpt" ] ],
-        [ a schema1:DefinedTerm ;
-            schema1:about "NIAID classification" ;
-            schema1:name "host" ],
         "",
         "2dlc",
         "Automated",
@@ -1060,13 +1060,6 @@ discovery and cdifNIAID.
         "Rprp" ;
     schema1:license "https://www.proteomexchange.org/pxcollaborativeagreement_2024.pdf" ;
     schema1:measurementTechnique [ a schema1:DefinedTerm ;
-            schema1:identifier "0003229" ;
-            schema1:inDefinedTermSet "OBI" ;
-            schema1:name "plasma proteomics assay" ;
-            schema1:url "http://purl.obolibrary.org/obo/OBI_0003229" ;
-            nde:isCurated true ;
-            nde:originalName "Shotgun proteomics" ],
-        [ a schema1:DefinedTerm ;
             schema1:identifier "0000534" ;
             schema1:inDefinedTermSet "MMO" ;
             schema1:name "mass spectrometry" ;
@@ -1080,6 +1073,13 @@ discovery and cdifNIAID.
             schema1:url "http://purl.obolibrary.org/obo/OBI_0000470" ;
             nde:isCurated true ;
             nde:originalName "Mass Spectrometry" ],
+        [ a schema1:DefinedTerm ;
+            schema1:identifier "0003229" ;
+            schema1:inDefinedTermSet "OBI" ;
+            schema1:name "plasma proteomics assay" ;
+            schema1:url "http://purl.obolibrary.org/obo/OBI_0003229" ;
+            nde:isCurated true ;
+            nde:originalName "Shotgun proteomics" ],
         [ a schema1:DefinedTerm ;
             schema1:identifier "0000428" ;
             schema1:inDefinedTermSet "PRIDE" ;

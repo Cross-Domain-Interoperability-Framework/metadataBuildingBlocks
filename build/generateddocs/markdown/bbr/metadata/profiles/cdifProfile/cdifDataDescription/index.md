@@ -876,11 +876,10 @@ contentSize), and full schema:subjectOf CatalogRecord.
             schema1:contentUrl "https://example.org/downloads/ocean-temp-2025.csv" ;
             schema1:encodingFormat "text/csv" ;
             schema1:name "Ocean temperature CSV" ;
-            cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                    cdi:length 20 ;
-                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/stationId> ;
-                    cdif:index 0 ;
-                    cdif:physicalDataType "String" ],
+            cdif:hasPhysicalMapping [ cdi:isRequired false ;
+                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/qcFlag> ;
+                    cdif:index 3 ;
+                    cdif:physicalDataType "Integer" ],
                 [ cdi:decimalPositions 1 ;
                     cdi:isRequired true ;
                     cdi:nullSequence "-999.9" ;
@@ -893,6 +892,11 @@ contentSize), and full schema:subjectOf CatalogRecord.
                     cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/sourceCruise> ;
                     cdif:index 4 ;
                     cdif:physicalDataType "String" ],
+                [ cdi:isRequired true ;
+                    cdi:length 20 ;
+                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/stationId> ;
+                    cdif:index 0 ;
+                    cdif:physicalDataType "String" ],
                 [ cdi:decimalPositions 2 ;
                     cdi:defaultValue "NaN" ;
                     cdi:isRequired false ;
@@ -903,11 +907,7 @@ contentSize), and full schema:subjectOf CatalogRecord.
                     cdif:format "0.00" ;
                     cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/seaWaterTemp> ;
                     cdif:index 2 ;
-                    cdif:physicalDataType "Numeric" ],
-                [ cdi:isRequired false ;
-                    cdif:formats_InstanceVariable <https://example.org/dataset/oceanTemp2025/var/qcFlag> ;
-                    cdif:index 3 ;
-                    cdif:physicalDataType "Integer" ] ],
+                    cdif:physicalDataType "Numeric" ] ],
         [ a cdi:PhysicalDataSet,
                 cdi:StructuredDataSet,
                 schema1:DataDownload ;
@@ -1052,10 +1052,36 @@ properties:
       properties: cdi (DDI-CDI) and cdif. Discovery''s prefixes (geosparql, dqv) are
       declared by the Discovery profile, which uses them.'
     properties:
+      schema:
+        const: http://schema.org/
+      dcterms:
+        const: http://purl.org/dc/terms/
+      dcat:
+        const: http://www.w3.org/ns/dcat#
+      prov:
+        const: http://www.w3.org/ns/prov#
+      spdx:
+        const: http://spdx.org/rdf/terms#
+      skos:
+        const: http://www.w3.org/2004/02/skos/core#
+      time:
+        const: http://www.w3.org/2006/time#
+      xsd:
+        const: http://www.w3.org/2001/XMLSchema#
+      rdf:
+        const: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+      odrl:
+        const: http://www.w3.org/ns/odrl/2/
+      dqv:
+        const: http://www.w3.org/ns/dqv#
+      geosparql:
+        const: http://www.opengis.net/ont/geosparql#
       cdi:
         const: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
       cdif:
         const: https://w3id.org/cdif/
+      wd:
+        const: https://www.wikidata.org/entity/
   cdif:hasPrimaryKey:
     anyOf:
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifKey/schema.yaml
