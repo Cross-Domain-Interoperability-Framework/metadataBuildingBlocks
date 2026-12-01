@@ -229,13 +229,7 @@ SPDX checksum on the archive distribution, and a full hasPart manifest.
           "schema:encodingFormat": [
             "text/csv"
           ],
-          "schema:size": {
-            "@type": [
-              "schema:QuantitativeValue"
-            ],
-            "schema:value": 245000,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "245000",
           "spdx:checksum": {
             "@type": [
               "spdx:Checksum"
@@ -343,13 +337,7 @@ SPDX checksum on the archive distribution, and a full hasPart manifest.
           "schema:encodingFormat": [
             "text/csv"
           ],
-          "schema:size": {
-            "@type": [
-              "schema:QuantitativeValue"
-            ],
-            "schema:value": 245000,
-            "schema:unitText": "byte"
-          },
+          "schema:contentSize": "245000",
           "spdx:checksum": {
             "@type": [
               "spdx:Checksum"
@@ -387,7 +375,6 @@ SPDX checksum on the archive distribution, and a full hasPart manifest.
 @prefix ex: <https://example.org/> .
 @prefix schema1: <http://schema.org/> .
 @prefix spdx: <http://spdx.org/rdf/terms#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <file:///github/workspace/#metadata-json> a schema1:MediaObject ;
     schema1:about <file:///github/workspace/#data-csv> ;
@@ -417,12 +404,10 @@ ex:metadata_archive_001 a schema1:Dataset ;
     schema1:additionalType dcat:CatalogRecord .
 
 <file:///github/workspace/#data-csv> a schema1:MediaObject ;
+    schema1:contentSize "245000" ;
     schema1:description "Tabular geochemical analysis results" ;
     schema1:encodingFormat "text/csv" ;
     schema1:name "results.csv" ;
-    schema1:size [ a schema1:QuantitativeValue ;
-            schema1:unitText "byte" ;
-            schema1:value 245000 ] ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm "sha256" ;
             spdx:checksumValue "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2" ] .
@@ -635,31 +620,21 @@ $defs:
             preferred where the value comes from a controlled vocabulary.'
           items:
             $ref: '#/$defs/cdifConceptOrTermOrString'
-        schema:size:
-          type: object
-          description: File size as a QuantitativeValue.
-          properties:
-            '@type':
-              type: array
-              items:
-                type: string
-              contains:
-                const: schema:QuantitativeValue
-              minItems: 1
-            schema:value:
-              type: number
-              description: Numeric size value.
-            schema:unitText:
-              type: string
-              description: Unit of measure for size (e.g. 'byte').
+        schema:contentSize:
+          type: string
+          description: File size of this component, preferably a byte count (e.g.
+            '245000'); a size with a unit such as '2.5 MB' is accepted. Per schema.org/contentSize,
+            whose domain is schema:MediaObject, which a part here is required to be.
+            The same property as a distribution's file size (dataDownload); schema:size,
+            which this slot used until 2026-11-30, is schema.org's property for product
+            sizes.
         schema:width:
           type: object
           description: Pixel width of a raster file, as a QuantitativeValue. schema:width
             has schema:MediaObject in its domain, which a part here is required to
             be, so no more specific type such as schema:ImageObject is needed. A QuantitativeValue
             rather than a bare number because the same property carries physical dimensions
-            elsewhere, so the unit has to be stated -- and because schema:size beside
-            it already takes this shape.
+            elsewhere, so the unit has to be stated.
           properties:
             '@type':
               type: array
@@ -680,8 +655,7 @@ $defs:
             has schema:MediaObject in its domain, which a part here is required to
             be, so no more specific type such as schema:ImageObject is needed. A QuantitativeValue
             rather than a bare number because the same property carries physical dimensions
-            elsewhere, so the unit has to be stated -- and because schema:size beside
-            it already takes this shape.
+            elsewhere, so the unit has to be stated.
           properties:
             '@type':
               type: array
@@ -750,7 +724,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifManifest
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-30'
+  dateOfLastChange: '2026-12-01'
 
 ```
 
