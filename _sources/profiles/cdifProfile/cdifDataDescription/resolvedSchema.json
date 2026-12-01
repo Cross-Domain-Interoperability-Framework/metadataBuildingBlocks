@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "CDIF Data Description properties",
-  "description": "Additional constraints for CDIF data description level. Recommends (but does not require) cdif:physicalDataType on variableMeasured items, and adds distribution-level properties for file characterization (cdi:characterSet, cdi:fingerprint). File size is schema:contentSize, defined on every distribution.",
+  "description": "Additional constraints for CDIF data description level. Recommends (but does not require) cdif:physicalDataType on variableMeasured items, and adds distribution-level properties for file characterization (cdi:characterSet). File size is schema:contentSize and the checksum is spdx:checksum, both defined on every distribution.",
   "type": "object",
   "properties": {
     "@context": {
@@ -1663,32 +1663,6 @@
                 "cdi:characterSet": {
                   "type": "string",
                   "description": "The character set used in the distribution (e.g., UTF-8, ASCII)."
-                },
-                "cdi:fingerprint": {
-                  "title": "Data Fingerprint",
-                  "description": "Integrity fingerprint (checksum/hash) of this distribution's bytes (DDI-CDI DataFingerprint).",
-                  "type": "object",
-                  "properties": {
-                    "cdi:value": {
-                      "type": "string",
-                      "description": "The fingerprint value (e.g., the hex digest). DataFingerprint.value."
-                    },
-                    "cdi:algorithmSpecification": {
-                      "type": "string",
-                      "description": "Identifier or name of the algorithm specification (e.g., SHA-256, MD5). DataFingerprint.algorithmSpecification."
-                    },
-                    "cdi:algorithmVersion": {
-                      "type": "string",
-                      "description": "Version of the fingerprint algorithm/specification. DataFingerprint.algorithmVersion."
-                    },
-                    "cdi:typeOfFingerprint": {
-                      "type": "string",
-                      "description": "The kind of fingerprint (e.g., checksum, hash, digest). DataFingerprint.typeOfFingerprint."
-                    }
-                  },
-                  "required": [
-                    "cdi:value"
-                  ]
                 }
               }
             }

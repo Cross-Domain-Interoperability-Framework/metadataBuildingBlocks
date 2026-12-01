@@ -43,7 +43,6 @@ metadataBuildingBlocks/
 │   │   ├── cdifLocatorMapping/      # CDIF LocatorMapping — per-field locator for structured data
 │   │   ├── cdifTabularTextDataSet/  # CDIF TabularTextDataSet co-type on a DataDownload
 │   │   ├── cdifStructuredDataSet/   # CDIF StructuredDataSet co-type on a DataDownload
-│   │   ├── cdifDataFingerprint/     # CDIF DataFingerprint (checksum/hash on a distribution)
 │   │   ├── cdifStatistics/          # CDIF Statistics / CategoryStatistics / StatisticsCollection
 │   │   ├── cdifOpenApi/             # OpenAPI-aligned WebAPI distribution (alternative to schemaorgProperties/webAPI)
 │   │   ├── cdifKey/                 # CDIF Key — ordered set of cdi:InstanceVariables that uniquely identify a data instance
@@ -109,7 +108,7 @@ metadataBuildingBlocks/
 │       ├── cdifProfile/             # Profile MODULE BBs (tight; each adds one slice; NO composes of cdifCore)
 │       │   ├── cdifCore/            # Foundational schema:Dataset shape (identifiers, distribution, agents, license, subjectOf → CatalogRecord, etc.)
 │       │   ├── cdifDiscovery/       # Discovery extensions: measurementTechnique, variableMeasured, spatialCoverage, temporalCoverage, hasQualityMeasurement
-│       │   ├── cdifDataDescription/ # Per-variable physicalDataType, primaryKey, statistics, distribution-level cdif:hasPhysicalMapping (PhysicalMapping / TextMapping / LocatorMapping), cdi:characterSet, cdi:fingerprint
+│       │   ├── cdifDataDescription/ # Per-variable physicalDataType, primaryKey, statistics, distribution-level cdif:hasPhysicalMapping (PhysicalMapping / TextMapping / LocatorMapping), cdi:characterSet
 │       │   ├── cdifDataStructure/   # cdi:isStructuredBy on each distribution → DataStructure / Dimensional / Long / Wide variants; six component subtypes; PrimaryKey + ForeignKey over RepresentedVariables (each membership wrapped with required cdif:position integer)
 │       │   ├── cdifManifest/  # schema:hasPart on a DataDownload (ZIP etc.); required when encodingFormat contains application/zip; conformsTo cdif/manifest/1.0. Merged from the previous cdifArchive BB; archivePart $defs are local
 │       │   ├── cdifProvenance/      # prov:wasGeneratedBy → cdifProvActivity[] (instruments, agents, methodology, temporal bounds, action chaining)
@@ -337,7 +336,7 @@ A `cdi:PhysicalDataSet` is implemented as a `schema:DataDownload` distribution, 
 
 - **`cdi:TabularTextDataSet`** → mixes in `cdifTabularTextDataSet` (delimited/fixed-width layout: `cdi:delimiter`, `cdi:hasHeader`, `cdi:headerRowCount`, `cdi:quoteCharacter`, `cdi:lineTerminator`, `cdi:tableDirection` / `cdi:textDirection` / `cdi:trim` as `string`+`enum`, …). Per-field mappings are `cdifTextMapping`.
 - **`cdi:StructuredDataSet`** → mixes in `cdifStructuredDataSet` (XML/JSON; `cdif:encoding`). Fields are located with `cdifLocatorMapping` (`cdi:locator` = XPath/JSONPath) rather than a column index — enforced by the `cdifd:structuredDataSetLocatorMappingShape` SHACL rule (Violation) in `cdifDataDescription/rules.shacl`, because the JSON Schema keeps `cdif:hasPhysicalMapping` permissive.
-- Every `schema:DataDownload` may carry `cdi:fingerprint` → `cdifDataFingerprint` (checksum/hash datatype) and `cdi:characterSet`.
+- Every `schema:DataDownload` may carry `cdi:characterSet`. Its checksum is `spdx:checksum` (from `dataDownload`); `cdi:fingerprint` and the `cdifDataFingerprint` block were retired to `archive/` on 2026-11-30 (review F2).
 
 `cdif:hasPhysicalMapping` items are `anyOf[cdifPhysicalMapping, cdifTextMapping, cdifLocatorMapping]`. **Mapping class split:** `cdifPhysicalMapping` is the serialization-agnostic base (`cdif:index`, `cdif:format`, `cdif:physicalDataType`, `cdi:numberPattern`, `cdi:scale`, null sequence, …); `cdifTextMapping` extends it with text specifics (`cdi:length`, decimal/digit separators, `cdif:displayLabel`); `cdifLocatorMapping` adds `cdi:locator` for structured documents. `cdifTabularTextDataSet` / `cdifStructuredDataSet` are typeless attribute mixins flagged `isTypeLibrary: true` (no examples — the `@type` token lives on the distribution). `cdifDataCube` (also a `cdi:StructuredDataSet`) uses the same `cdi:locator`.
 

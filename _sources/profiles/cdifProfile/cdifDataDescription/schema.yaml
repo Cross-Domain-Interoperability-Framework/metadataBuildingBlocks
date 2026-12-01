@@ -3,8 +3,9 @@ $schema: https://json-schema.org/draft/2020-12/schema
 title: CDIF Data Description properties
 description: Additional constraints for CDIF data description level. Recommends
   (but does not require) cdif:physicalDataType on variableMeasured items, and adds
-  distribution-level properties for file characterization (cdi:characterSet,
-  cdi:fingerprint). File size is schema:contentSize, defined on every distribution.
+  distribution-level properties for file characterization (cdi:characterSet). File
+  size is schema:contentSize and the checksum is spdx:checksum, both defined on every
+  distribution.
 type: object
 properties:
   '@context':
@@ -161,11 +162,9 @@ properties:
             'cdi:characterSet':
               type: string
               description: The character set used in the distribution (e.g., UTF-8, ASCII).
-            'cdi:fingerprint':
-              description: >-
-                Integrity fingerprint (checksum/hash) of this distribution's bytes
-                (DDI-CDI DataFingerprint).
-              '$ref': '../../../cdifDataType/cdifDataFingerprint/schema.yaml'
+            # No cdi:fingerprint (DDI-CDI DataFingerprint): a distribution's checksum is
+            # spdx:checksum, defined on every DataDownload by dataDownload (review F2,
+            # 2026-11-30). The cdifDataFingerprint block is in archive/.
       # A schema:DataDownload also typed cdi:TabularTextDataSet carries the
       # delimited/fixed-width layout attributes (delimiter, hasHeader, quoteCharacter,
       # ...). Per-field text-format mappings (cdifTextMapping) are available via the
