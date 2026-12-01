@@ -4,8 +4,9 @@ title: CDIF Codelist
 description: >-
   A controlled-vocabulary codelist implemented as a skos:ConceptScheme
   constrained for CDIF use. The scheme must have a resolvable @id and identify
-  its top concepts via skos:hasTopConcept; each concept (CdifCodelistConcept)
-  must have a resolvable @id, skos:inScheme, skos:prefLabel, and skos:notation.
+  its top concepts via skos:hasTopConcept; scheme and concepts are typed
+  skos:ConceptScheme and skos:Concept. Each concept (CdifCodelistConcept) must
+  have a resolvable @id, skos:inScheme, skos:prefLabel, and skos:notation.
   Hierarchical concepts must declare both skos:narrower (for JSON tree traversal)
   and skos:broader (for upward navigation) where hierarchy exists. CDIF metadata
   properties (schema:identifier, schema:dateModified, schema:license or
@@ -199,6 +200,7 @@ anyOf:
   - 'schema:conditionsOfAccess'
 required:
 - '@id'
+- '@type'
 - 'skos:prefLabel'
 - 'schema:identifier'
 - 'schema:dateModified'
@@ -207,8 +209,9 @@ $defs:
   cdifConceptOrTermOrString:
     $ref: ../../../cdifDataType/cdifConceptOrTermOrString/schema.yaml
   CdifCodelistConcept:
-    description: A SKOS Concept constrained for CDIF codelist use. Must have a
-      resolvable @id, skos:inScheme, skos:notation, and skos:prefLabel. Because
+    description: A SKOS Concept constrained for CDIF codelist use. Must be typed
+      skos:Concept and have a resolvable @id, skos:inScheme, skos:notation, and
+      skos:prefLabel. Because
       JSON-LD is an open-world implementation, any other skos properties may be
       included.
     type: object
@@ -216,6 +219,15 @@ $defs:
       '@id':
         type: string
         description: Globally unique, resolvable URI for this concept.
+      '@type':
+        type: array
+        items:
+          type: string
+        contains:
+          const: skos:Concept
+        minItems: 1
+        description: Must include skos:Concept. Required (review G2, 2026-12-01), as the
+          scheme's skos:ConceptScheme is; until then an untyped concept validated.
       'skos:inScheme':
         description: The concept scheme this concept belongs to. Required for
           CDIF codelist concepts.
@@ -270,6 +282,7 @@ $defs:
           $ref: ../../../cdifDataType/objectReference/schema.yaml
     required:
     - '@id'
+    - '@type'
     - 'skos:inScheme'
     - 'skos:prefLabel'
     - 'skos:notation'

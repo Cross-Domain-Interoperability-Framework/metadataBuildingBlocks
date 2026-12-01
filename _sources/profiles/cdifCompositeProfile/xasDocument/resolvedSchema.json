@@ -672,87 +672,115 @@
                   "properties": {
                     "cdif:hasPhysicalMapping": {
                       "type": "array",
-                      "description": "Per-field physical mappings linking the variables measured by this DataDownload distribution to their physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping or one of its specializations (cdifTextMapping for tabular text, cdifLocatorMapping for structured data); the dataset-type branches below tighten the item type.",
+                      "description": "Per-field physical mappings linking the variables measured by this DataDownload distribution to their physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping; an item typed cdif:TextMapping or cdif:LocatorMapping is also held to that specialization (cdifTextMapping for tabular text, cdifLocatorMapping for structured data). Dispatch is on @type, not anyOf: with anyOf, a TextMapping matched the open base branch and its own properties were never checked (review K2, 2026-12-01).",
                       "items": {
-                        "anyOf": [
+                        "allOf": [
                           {
                             "$ref": "#/$defs/CdifPhysicalMapping"
                           },
                           {
-                            "title": "Text Mapping Type",
-                            "description": "Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with text-format properties (column width and number formatting). DDI-CDI TextMapping.",
-                            "allOf": [
-                              {
-                                "$ref": "#/$defs/CdifPhysicalMapping"
-                              },
-                              {
-                                "type": "object",
-                                "properties": {
-                                  "@type": {
-                                    "type": "array",
-                                    "items": {
-                                      "type": "string"
-                                    },
-                                    "contains": {
-                                      "const": "cdif:TextMapping"
-                                    },
-                                    "minItems": 1,
-                                    "description": "A cdifTextMapping instance must be typed cdif:TextMapping (not the base cdif:PhysicalMapping). It composes cdifPhysicalMapping via allOf for its properties; the base @type accepts the physical-mapping family."
-                                  },
-                                  "cdi:length": {
-                                    "type": "integer",
-                                    "description": "The column width if the tabular text is fixed width (TextMapping.length)."
-                                  },
-                                  "cdi:defaultDecimalSeparator": {
-                                    "type": "string",
-                                    "description": "Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator)."
-                                  },
-                                  "cdi:defaultDigitGroupSeparator": {
-                                    "type": "string",
-                                    "description": "Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator)."
-                                  },
-                                  "cdif:displayLabel": {
-                                    "type": "array",
-                                    "items": {
-                                      "type": "string"
-                                    },
-                                    "description": "Human-readable label(s) for display. CDIF simplification (plain string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified to a plain string is in the cdif namespace."
+                            "if": {
+                              "required": [
+                                "@type"
+                              ],
+                              "properties": {
+                                "@type": {
+                                  "contains": {
+                                    "const": "cdif:TextMapping"
                                   }
                                 }
                               }
-                            ]
+                            },
+                            "then": {
+                              "title": "Text Mapping Type",
+                              "description": "Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with text-format properties (column width and number formatting). DDI-CDI TextMapping.",
+                              "allOf": [
+                                {
+                                  "$ref": "#/$defs/CdifPhysicalMapping"
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "@type": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "contains": {
+                                        "const": "cdif:TextMapping"
+                                      },
+                                      "minItems": 1,
+                                      "description": "A cdifTextMapping instance must be typed cdif:TextMapping (not the base cdif:PhysicalMapping). It composes cdifPhysicalMapping via allOf for its properties; the base @type accepts the physical-mapping family."
+                                    },
+                                    "cdi:length": {
+                                      "type": "integer",
+                                      "description": "The column width if the tabular text is fixed width (TextMapping.length)."
+                                    },
+                                    "cdi:defaultDecimalSeparator": {
+                                      "type": "string",
+                                      "description": "Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator)."
+                                    },
+                                    "cdi:defaultDigitGroupSeparator": {
+                                      "type": "string",
+                                      "description": "Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator)."
+                                    },
+                                    "cdif:displayLabel": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "description": "Human-readable label(s) for display. CDIF simplification (plain string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified to a plain string is in the cdif namespace."
+                                    }
+                                  }
+                                }
+                              ]
+                            }
                           },
                           {
-                            "title": "Locator Mapping Type",
-                            "description": "Locates a variable's value(s) within a structured (hierarchical) dataset such as XML or JSON, via a locator expression (e.g., XPath or JSONPath). DDI-CDI LocatorMapping. Used in place of column-index/text mappings for cdi:StructuredDataSet distributions.",
-                            "allOf": [
-                              {
-                                "$ref": "#/$defs/CdifPhysicalMapping"
-                              },
-                              {
-                                "type": "object",
-                                "properties": {
-                                  "@type": {
-                                    "type": "array",
-                                    "items": {
-                                      "type": "string"
-                                    },
-                                    "contains": {
-                                      "const": "cdif:LocatorMapping"
-                                    },
-                                    "minItems": 1,
-                                    "description": "A cdifLocatorMapping instance must be typed cdif:LocatorMapping (not cdif:PhysicalMapping)."
-                                  },
-                                  "cdi:locator": {
-                                    "type": "string",
-                                    "description": "Expression locating the variable's value(s) in the structured document (XPath, JSONPath, pointer, etc.). LocatorMapping.locator."
+                            "if": {
+                              "required": [
+                                "@type"
+                              ],
+                              "properties": {
+                                "@type": {
+                                  "contains": {
+                                    "const": "cdif:LocatorMapping"
                                   }
-                                },
-                                "required": [
-                                  "cdi:locator"
-                                ]
+                                }
                               }
-                            ]
+                            },
+                            "then": {
+                              "title": "Locator Mapping Type",
+                              "description": "Locates a variable's value(s) within a structured (hierarchical) dataset such as XML or JSON, via a locator expression (e.g., XPath or JSONPath). DDI-CDI LocatorMapping. Used in place of column-index/text mappings for cdi:StructuredDataSet distributions.",
+                              "allOf": [
+                                {
+                                  "$ref": "#/$defs/CdifPhysicalMapping"
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "@type": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "contains": {
+                                        "const": "cdif:LocatorMapping"
+                                      },
+                                      "minItems": 1,
+                                      "description": "A cdifLocatorMapping instance must be typed cdif:LocatorMapping (not cdif:PhysicalMapping)."
+                                    },
+                                    "cdi:locator": {
+                                      "type": "string",
+                                      "description": "Expression locating the variable's value(s) in the structured document (XPath, JSONPath, pointer, etc.). LocatorMapping.locator."
+                                    }
+                                  },
+                                  "required": [
+                                    "cdi:locator"
+                                  ]
+                                }
+                              ]
+                            }
                           }
                         ]
                       }
@@ -927,87 +955,115 @@
                             "properties": {
                               "cdif:hasPhysicalMapping": {
                                 "type": "array",
-                                "description": "Per-field physical mappings for the API response - the response is another physical realization of the dataset's variables. Each item is a cdifPhysicalMapping or one of its specializations (cdifTextMapping / cdifLocatorMapping).",
+                                "description": "Per-field physical mappings for the API response - the response is another physical realization of the dataset's variables. Each item is a cdifPhysicalMapping, held to cdifTextMapping / cdifLocatorMapping when typed as one.",
                                 "items": {
-                                  "anyOf": [
+                                  "allOf": [
                                     {
                                       "$ref": "#/$defs/CdifPhysicalMapping"
                                     },
                                     {
-                                      "title": "Text Mapping Type",
-                                      "description": "Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with text-format properties (column width and number formatting). DDI-CDI TextMapping.",
-                                      "allOf": [
-                                        {
-                                          "$ref": "#/$defs/CdifPhysicalMapping"
-                                        },
-                                        {
-                                          "type": "object",
-                                          "properties": {
-                                            "@type": {
-                                              "type": "array",
-                                              "items": {
-                                                "type": "string"
-                                              },
-                                              "contains": {
-                                                "const": "cdif:TextMapping"
-                                              },
-                                              "minItems": 1,
-                                              "description": "A cdifTextMapping instance must be typed cdif:TextMapping (not the base cdif:PhysicalMapping). It composes cdifPhysicalMapping via allOf for its properties; the base @type accepts the physical-mapping family."
-                                            },
-                                            "cdi:length": {
-                                              "type": "integer",
-                                              "description": "The column width if the tabular text is fixed width (TextMapping.length)."
-                                            },
-                                            "cdi:defaultDecimalSeparator": {
-                                              "type": "string",
-                                              "description": "Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator)."
-                                            },
-                                            "cdi:defaultDigitGroupSeparator": {
-                                              "type": "string",
-                                              "description": "Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator)."
-                                            },
-                                            "cdif:displayLabel": {
-                                              "type": "array",
-                                              "items": {
-                                                "type": "string"
-                                              },
-                                              "description": "Human-readable label(s) for display. CDIF simplification (plain string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified to a plain string is in the cdif namespace."
+                                      "if": {
+                                        "required": [
+                                          "@type"
+                                        ],
+                                        "properties": {
+                                          "@type": {
+                                            "contains": {
+                                              "const": "cdif:TextMapping"
                                             }
                                           }
                                         }
-                                      ]
+                                      },
+                                      "then": {
+                                        "title": "Text Mapping Type",
+                                        "description": "Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with text-format properties (column width and number formatting). DDI-CDI TextMapping.",
+                                        "allOf": [
+                                          {
+                                            "$ref": "#/$defs/CdifPhysicalMapping"
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "@type": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string"
+                                                },
+                                                "contains": {
+                                                  "const": "cdif:TextMapping"
+                                                },
+                                                "minItems": 1,
+                                                "description": "A cdifTextMapping instance must be typed cdif:TextMapping (not the base cdif:PhysicalMapping). It composes cdifPhysicalMapping via allOf for its properties; the base @type accepts the physical-mapping family."
+                                              },
+                                              "cdi:length": {
+                                                "type": "integer",
+                                                "description": "The column width if the tabular text is fixed width (TextMapping.length)."
+                                              },
+                                              "cdi:defaultDecimalSeparator": {
+                                                "type": "string",
+                                                "description": "Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator)."
+                                              },
+                                              "cdi:defaultDigitGroupSeparator": {
+                                                "type": "string",
+                                                "description": "Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator)."
+                                              },
+                                              "cdif:displayLabel": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string"
+                                                },
+                                                "description": "Human-readable label(s) for display. CDIF simplification (plain string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified to a plain string is in the cdif namespace."
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
                                     },
                                     {
-                                      "title": "Locator Mapping Type",
-                                      "description": "Locates a variable's value(s) within a structured (hierarchical) dataset such as XML or JSON, via a locator expression (e.g., XPath or JSONPath). DDI-CDI LocatorMapping. Used in place of column-index/text mappings for cdi:StructuredDataSet distributions.",
-                                      "allOf": [
-                                        {
-                                          "$ref": "#/$defs/CdifPhysicalMapping"
-                                        },
-                                        {
-                                          "type": "object",
-                                          "properties": {
-                                            "@type": {
-                                              "type": "array",
-                                              "items": {
-                                                "type": "string"
-                                              },
-                                              "contains": {
-                                                "const": "cdif:LocatorMapping"
-                                              },
-                                              "minItems": 1,
-                                              "description": "A cdifLocatorMapping instance must be typed cdif:LocatorMapping (not cdif:PhysicalMapping)."
-                                            },
-                                            "cdi:locator": {
-                                              "type": "string",
-                                              "description": "Expression locating the variable's value(s) in the structured document (XPath, JSONPath, pointer, etc.). LocatorMapping.locator."
+                                      "if": {
+                                        "required": [
+                                          "@type"
+                                        ],
+                                        "properties": {
+                                          "@type": {
+                                            "contains": {
+                                              "const": "cdif:LocatorMapping"
                                             }
-                                          },
-                                          "required": [
-                                            "cdi:locator"
-                                          ]
+                                          }
                                         }
-                                      ]
+                                      },
+                                      "then": {
+                                        "title": "Locator Mapping Type",
+                                        "description": "Locates a variable's value(s) within a structured (hierarchical) dataset such as XML or JSON, via a locator expression (e.g., XPath or JSONPath). DDI-CDI LocatorMapping. Used in place of column-index/text mappings for cdi:StructuredDataSet distributions.",
+                                        "allOf": [
+                                          {
+                                            "$ref": "#/$defs/CdifPhysicalMapping"
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "@type": {
+                                                "type": "array",
+                                                "items": {
+                                                  "type": "string"
+                                                },
+                                                "contains": {
+                                                  "const": "cdif:LocatorMapping"
+                                                },
+                                                "minItems": 1,
+                                                "description": "A cdifLocatorMapping instance must be typed cdif:LocatorMapping (not cdif:PhysicalMapping)."
+                                              },
+                                              "cdi:locator": {
+                                                "type": "string",
+                                                "description": "Expression locating the variable's value(s) in the structured document (XPath, JSONPath, pointer, etc.). LocatorMapping.locator."
+                                              }
+                                            },
+                                            "required": [
+                                              "cdi:locator"
+                                            ]
+                                          }
+                                        ]
+                                      }
                                     }
                                   ]
                                 }
@@ -4234,7 +4290,7 @@
         ]
       },
       "else": {
-        "description": "A CDIF dataset described by a data structure. Must declare conformance to data_structure/1.1 and attach the structure to a distribution.",
+        "description": "A CDIF dataset described by a data structure. Must declare conformance to data_structure/2.0 and attach the structure to a distribution.",
         "required": [
           "schema:subjectOf",
           "schema:distribution"
@@ -5748,7 +5804,7 @@
                     {
                       "type": "object",
                       "title": "CDIF Codelist",
-                      "description": "A controlled-vocabulary codelist implemented as a skos:ConceptScheme constrained for CDIF use. The scheme must have a resolvable @id and identify its top concepts via skos:hasTopConcept; each concept (CdifCodelistConcept) must have a resolvable @id, skos:inScheme, skos:prefLabel, and skos:notation. Hierarchical concepts must declare both skos:narrower (for JSON tree traversal) and skos:broader (for upward navigation) where hierarchy exists. CDIF metadata properties (schema:identifier, schema:dateModified, schema:license or schema:conditionsOfAccess) take precedence over the equivalent dcterms properties from the base skos:ConceptScheme.",
+                      "description": "A controlled-vocabulary codelist implemented as a skos:ConceptScheme constrained for CDIF use. The scheme must have a resolvable @id and identify its top concepts via skos:hasTopConcept; scheme and concepts are typed skos:ConceptScheme and skos:Concept. Each concept (CdifCodelistConcept) must have a resolvable @id, skos:inScheme, skos:prefLabel, and skos:notation. Hierarchical concepts must declare both skos:narrower (for JSON tree traversal) and skos:broader (for upward navigation) where hierarchy exists. CDIF metadata properties (schema:identifier, schema:dateModified, schema:license or schema:conditionsOfAccess) take precedence over the equivalent dcterms properties from the base skos:ConceptScheme.",
                       "properties": {
                         "@context": {
                           "description": "JSON-LD context (an object) declaring the skos namespace prefix and any additional prefixes used in concept URIs.",
@@ -6003,6 +6059,7 @@
                       ],
                       "required": [
                         "@id",
+                        "@type",
                         "skos:prefLabel",
                         "schema:identifier",
                         "schema:dateModified",
@@ -6270,7 +6327,7 @@
                     {
                       "type": "object",
                       "title": "CDIF Codelist",
-                      "description": "A controlled-vocabulary codelist implemented as a skos:ConceptScheme constrained for CDIF use. The scheme must have a resolvable @id and identify its top concepts via skos:hasTopConcept; each concept (CdifCodelistConcept) must have a resolvable @id, skos:inScheme, skos:prefLabel, and skos:notation. Hierarchical concepts must declare both skos:narrower (for JSON tree traversal) and skos:broader (for upward navigation) where hierarchy exists. CDIF metadata properties (schema:identifier, schema:dateModified, schema:license or schema:conditionsOfAccess) take precedence over the equivalent dcterms properties from the base skos:ConceptScheme.",
+                      "description": "A controlled-vocabulary codelist implemented as a skos:ConceptScheme constrained for CDIF use. The scheme must have a resolvable @id and identify its top concepts via skos:hasTopConcept; scheme and concepts are typed skos:ConceptScheme and skos:Concept. Each concept (CdifCodelistConcept) must have a resolvable @id, skos:inScheme, skos:prefLabel, and skos:notation. Hierarchical concepts must declare both skos:narrower (for JSON tree traversal) and skos:broader (for upward navigation) where hierarchy exists. CDIF metadata properties (schema:identifier, schema:dateModified, schema:license or schema:conditionsOfAccess) take precedence over the equivalent dcterms properties from the base skos:ConceptScheme.",
                       "properties": {
                         "@context": {
                           "description": "JSON-LD context (an object) declaring the skos namespace prefix and any additional prefixes used in concept URIs.",
@@ -6525,6 +6582,7 @@
                       ],
                       "required": [
                         "@id",
+                        "@type",
                         "skos:prefLabel",
                         "schema:identifier",
                         "schema:dateModified",
@@ -8108,12 +8166,23 @@
       "additionalProperties": false
     },
     "CdifCodelistConcept": {
-      "description": "A SKOS Concept constrained for CDIF codelist use. Must have a resolvable @id, skos:inScheme, skos:notation, and skos:prefLabel. Because JSON-LD is an open-world implementation, any other skos properties may be included.",
+      "description": "A SKOS Concept constrained for CDIF codelist use. Must be typed skos:Concept and have a resolvable @id, skos:inScheme, skos:notation, and skos:prefLabel. Because JSON-LD is an open-world implementation, any other skos properties may be included.",
       "type": "object",
       "properties": {
         "@id": {
           "type": "string",
           "description": "Globally unique, resolvable URI for this concept."
+        },
+        "@type": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "contains": {
+            "const": "skos:Concept"
+          },
+          "minItems": 1,
+          "description": "Must include skos:Concept. Required (review G2, 2026-12-01), as the scheme's skos:ConceptScheme is; until then an untyped concept validated."
         },
         "skos:inScheme": {
           "description": "The concept scheme this concept belongs to. Required for CDIF codelist concepts.",
@@ -8181,6 +8250,7 @@
       },
       "required": [
         "@id",
+        "@type",
         "skos:inScheme",
         "skos:prefLabel",
         "skos:notation"

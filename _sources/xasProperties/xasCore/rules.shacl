@@ -9,17 +9,11 @@
 @base <https://www.ogc.org/rules/template/> .
 
 
-cdifd:CDIFDataDownloadShape
-    a sh:NodeShape ;
-    sh:targetClass schema:DataDownload ;
-	sh:property [
-    	sh:path schema:contentUrl;
-    	sh:minCount 1 ;
-    	sh:datatype xsd:string ;
-        sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$";
-    	];
-    sh:message "a datadownload must have a URL that will get the described resource" ;
-	.
+# No cdifd:CDIFDataDownloadShape here: $defs/DataDownload $refs
+# schemaorgProperties/dataDownload, whose rules.shacl defines that shape and so
+# travels into every bundle that includes this block. The copy that stood here
+# targeted every DataDownload by class, which put API action results back in
+# scope (review register SH-2.1-contentUrl, 2026-12-01).
 
 cdifd:XasCoreConformsToShape a sh:NodeShape ;
     sh:target [
