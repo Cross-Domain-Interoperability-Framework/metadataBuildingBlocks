@@ -243,12 +243,11 @@ properties:
       type: string
       description: human intelligible name for variable that conveys semantics
   schema:measurementTechnique:
-    anyOf:
-    - type: string
-    - description: reference to a skos concept
-      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-    - $ref: '#/$defs/DefinedTerm'
-    description: Text description or URI identifying the measurement method.
+    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+    description: Text description or URI identifying the measurement method. A string,
+      an object reference, a schema:DefinedTerm or an inline skos:Concept, the shared
+      cdifConceptOrTermOrString union used for the dataset-level property; until 2026-12-01
+      this hand-written anyOf omitted skos:Concept (review K6).
   schema:statType:
     anyOf:
     - type: string
@@ -283,7 +282,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.statisticalVariable
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-25'
+  dateOfLastChange: '2026-12-01'
 
 ```
 
@@ -299,6 +298,7 @@ Links to the schema:
 {
   "@context": {
     "schema": "http://schema.org/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
     "@version": 1.1
   }
 }

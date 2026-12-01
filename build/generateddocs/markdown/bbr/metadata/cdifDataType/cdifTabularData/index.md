@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.cdifDataType.cdifTabularData` *v0.1*
 
-metadata to document physical data structure, mapping DDI/CDI instance variable to implementation  in a particualr serializtion. This extension plugs into the description of a particular file in a distribution, e.g. schema:DataDownload. Defines properties: @type, cdi:arrayBase, cdi:commentPrefix, cdi:delimiter, cdi:hasHeader, cdi:headerRowCount, cdi:isDelimited, cdi:isFixedWidth, cdi:lineTerminator, cdi:quoteCharacter, cdi:skipBlankRows, cdi:skipDataColumns, cdi:skipInitialSpace, cdi:skipRows, cdi:escapeCharacter, cdi:headerIsCaseSensitive, cdi:treatConsecutiveDelimitersAsOne, cdi:tableDirection, cdi:textDirection, cdi:trim, cdif:hasPhysicalMapping, countRows, countColumns. Uses building blocks: cdifPhysicalMapping (cdifDataType).
+metadata to document physical data structure, mapping DDI/CDI instance variable to implementation  in a particualr serializtion. This extension plugs into the description of a particular file in a distribution, e.g. schema:DataDownload. Defines properties: @type, cdi:arrayBase, cdi:commentPrefix, cdi:delimiter, cdi:hasHeader, cdi:headerRowCount, cdi:isDelimited, cdi:isFixedWidth, cdi:lineTerminator, cdi:quoteCharacter, cdi:skipBlankRows, cdi:skipDataColumns, cdi:skipInitialSpace, cdi:skipRows, cdi:escapeCharacter, cdi:headerIsCaseSensitive, cdi:treatConsecutiveDelimitersAsOne, cdi:tableDirection, cdi:textDirection, cdi:trim, cdif:hasPhysicalMapping, countRows, countColumns. Uses building blocks: cdifTabularTextDataSet (layout properties, by allOf), cdifPhysicalMapping (cdifDataType).
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -172,20 +172,20 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdi:isDelimited
     cdi:skipBlankRows false ;
     cdi:skipInitialSpace true ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "countColumns" ;
-            schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
-            schema1:value 5 ],
-        [ a schema1:PropertyValue ;
             schema1:name "countRows" ;
             schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
-            schema1:value 1500 ] ;
-    cdif:hasPhysicalMapping [ cdif:format "float64" ;
+            schema1:value 1500 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "countColumns" ;
+            schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
+            schema1:value 5 ] ;
+    cdif:hasPhysicalMapping [ cdif:formats_InstanceVariable ex:var-station-id ;
+            cdif:index 0 ;
+            cdif:physicalDataType "String" ],
+        [ cdif:format "float64" ;
             cdif:formats_InstanceVariable ex:var-temperature ;
             cdif:index 1 ;
-            cdif:physicalDataType "Numeric" ],
-        [ cdif:formats_InstanceVariable ex:var-station-id ;
-            cdif:index 0 ;
-            cdif:physicalDataType "String" ] .
+            cdif:physicalDataType "Numeric" ] .
 
 
 ```
@@ -420,23 +420,23 @@ and three physical-mapping entries.
     cdi:treatConsecutiveDelimitersAsOne false ;
     cdi:trim "Both" ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "countRows" ;
-            schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
-            schema1:value 1500 ],
-        [ a schema1:PropertyValue ;
             schema1:name "countColumns" ;
             schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
-            schema1:value 3 ] ;
-    cdif:hasPhysicalMapping [ cdi:nullSequence "NA" ;
-            cdif:format "YYYY-MM-DD" ;
-            cdif:formats_InstanceVariable ex:var-date ;
-            cdif:index 1 ;
-            cdif:physicalDataType "Date" ],
-        [ cdi:isRequired true ;
+            schema1:value 3 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "countRows" ;
+            schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
+            schema1:value 1500 ] ;
+    cdif:hasPhysicalMapping [ cdi:isRequired true ;
             cdi:length 16 ;
             cdif:formats_InstanceVariable ex:var-station-id ;
             cdif:index 0 ;
             cdif:physicalDataType "String" ],
+        [ cdi:nullSequence "NA" ;
+            cdif:format "YYYY-MM-DD" ;
+            cdif:formats_InstanceVariable ex:var-date ;
+            cdif:index 1 ;
+            cdif:physicalDataType "Date" ],
         [ cdi:decimalPositions 2 ;
             cdi:length 12 ;
             cdi:scale 1 ;
@@ -455,7 +455,12 @@ $schema: https://json-schema.org/draft/2020-12/schema
 type: object
 title: Tabular Data Type
 description: Tabular data type aligned with CDIF 2026 schema using DDI-CDI and CSVW
-  properties. Typed as cdi:TabularTextDataSet.
+  properties. Typed as cdi:TabularTextDataSet. The layout properties (delimiter, header,
+  quoting, skips, directions, trim, ...) are cdifTabularTextDataSet's, composed by
+  allOf; this block adds the @type, the per-field mappings, the row/column counts
+  and the delimited-xor-fixed-width rule.
+allOf:
+- $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularTextDataSet/schema.yaml
 properties:
   '@type':
     type: array
@@ -464,106 +469,6 @@ properties:
     minItems: 2
     contains:
       const: cdi:TabularTextDataSet
-  cdi:arrayBase:
-    type: integer
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/arrayBase
-  cdi:commentPrefix:
-    type: string
-    description: Character(s) that mark a line as a comment.
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/commentPrefix
-  cdi:delimiter:
-    type: string
-    description: Field delimiter (e.g., "," or tab).
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/delimiter
-  cdi:hasHeader:
-    type: boolean
-    default: true
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/hasHeader
-  cdi:headerRowCount:
-    type: integer
-    default: 1
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/headerRowCount
-  cdi:isDelimited:
-    type: boolean
-    description: Schema constraint is that one of {'isDelimited','isFixedWidth'} must
-      be present with a True value; the other one may be present or omitted, but if
-      present must have a false value.
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDelimited
-  cdi:isFixedWidth:
-    type: boolean
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isFixedWidth
-  cdi:lineTerminator:
-    type: array
-    items:
-      type: string
-    description: Allowed line terminators, in order (default [CRLF, LF]).
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/lineTerminator
-  cdi:quoteCharacter:
-    type: string
-    default: '"'
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/quoteCharacter
-  cdi:skipBlankRows:
-    type: boolean
-    default: false
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/skipBlankRows
-  cdi:skipDataColumns:
-    type: integer
-    default: 0
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/skipDataColumns
-  cdi:skipInitialSpace:
-    type: boolean
-    default: true
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/skipInitialSpace
-  cdi:skipRows:
-    type: integer
-    default: 0
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/skipRows
-  cdi:escapeCharacter:
-    type: string
-    description: The character used to escape special characters in the data. From
-      DDI-CDI PhysicalSegmentLayout.escapeCharacter.
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/escapeCharacter
-  cdi:headerIsCaseSensitive:
-    type: boolean
-    default: false
-    description: Whether column header names are case-sensitive. From DDI-CDI PhysicalSegmentLayout.headerIsCaseSensitive.
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/headerIsCaseSensitive
-  cdi:treatConsecutiveDelimitersAsOne:
-    type: boolean
-    default: false
-    description: Whether consecutive delimiters should be treated as a single delimiter.
-      From DDI-CDI PhysicalSegmentLayout.treatConsecutiveDelimitersAsOne.
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/treatConsecutiveDelimitersAsOne
-  cdi:tableDirection:
-    type: string
-    default: Auto
-    enum:
-    - Auto
-    - Ltr
-    - Rtl
-    description: Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection,
-      TableDirectionValues enumeration).
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/tableDirection
-  cdi:textDirection:
-    type: string
-    enum:
-    - Auto
-    - Inherit
-    - Ltr
-    - Rtl
-    description: Reading order of text within cells (DDI-CDI TabularTextDataSet.textDirection,
-      TextDirectionValues enumeration).
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/textDirection
-  cdi:trim:
-    type: string
-    enum:
-    - Both
-    - End
-    - Neither
-    - Start
-    description: Which spaces to remove from a data value (DDI-CDI TabularTextDataSet.trim,
-      TrimValues enumeration).
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/trim
   cdif:hasPhysicalMapping:
     type: array
     description: Links variables to their physical representation in this dataset.
@@ -652,10 +557,10 @@ Links to the schema:
 ```jsonld
 {
   "@context": {
-    "cdif": "https://w3id.org/cdif/",
     "schema": "http://schema.org/",
-    "ada": "https://ada.astromat.org/metadata/",
     "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdif": "https://w3id.org/cdif/",
+    "ada": "https://ada.astromat.org/metadata/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "nxs": "https://manual.nexusformat.org/classes/",
     "@version": 1.1

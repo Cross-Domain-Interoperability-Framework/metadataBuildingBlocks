@@ -54,6 +54,8 @@ properties:
     x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/delimiter
   cdi:escapeCharacter:
     type: string
+    description: The character used to escape special characters in the data. From
+      DDI-CDI PhysicalSegmentLayout.escapeCharacter.
     x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/escapeCharacter
   cdi:hasHeader:
     type: boolean
@@ -62,6 +64,7 @@ properties:
   cdi:headerIsCaseSensitive:
     type: boolean
     default: false
+    description: Whether column header names are case-sensitive. From DDI-CDI PhysicalSegmentLayout.headerIsCaseSensitive.
     x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/headerIsCaseSensitive
   cdi:headerRowCount:
     type: integer
@@ -99,7 +102,10 @@ properties:
     x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/skipDataColumns
   cdi:skipInitialSpace:
     type: boolean
-    default: true
+    description: Whether whitespace at the start of a value is ignored. No default
+      -- DDI-CDI defines none and quotes two sources that disagree (CSVW false, Frictionless
+      CSV Dialect true); the default of true this carried until 2026-12-01 picked
+      one silently (review G6).
     x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/skipInitialSpace
   cdi:skipRows:
     type: integer
@@ -128,6 +134,8 @@ properties:
   cdi:treatConsecutiveDelimitersAsOne:
     type: boolean
     default: false
+    description: Whether consecutive delimiters should be treated as a single delimiter.
+      From DDI-CDI PhysicalSegmentLayout.treatConsecutiveDelimitersAsOne.
     x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/treatConsecutiveDelimitersAsOne
   cdi:trim:
     type: string

@@ -185,7 +185,7 @@ cdif:displayLabel, and cdif:recommendedDataType (two xsd: types).
   },
   "@type": ["cdif:SubstantiveValueDomain"],
   "@id": "ex:vd/country-iso3166",
-  "cdif:displayLabel": "ISO 3166-1 alpha-2 country code",
+  "cdif:displayLabel": ["ISO 3166-1 alpha-2 country code"],
   "cdif:takesValuesFrom": {
     "@type": ["cdif:EnumerationDomain"],
     "@id": "ex:enum-domain/iso3166",
@@ -224,7 +224,9 @@ cdif:displayLabel, and cdif:recommendedDataType (two xsd: types).
     "cdif:SubstantiveValueDomain"
   ],
   "@id": "ex:vd/country-iso3166",
-  "cdif:displayLabel": "ISO 3166-1 alpha-2 country code",
+  "cdif:displayLabel": [
+    "ISO 3166-1 alpha-2 country code"
+  ],
   "cdif:takesValuesFrom": {
     "@type": [
       "cdif:EnumerationDomain"
@@ -279,7 +281,7 @@ a regular expression.
   },
   "@type": ["cdif:SubstantiveValueDomain"],
   "@id": "ex:vd/air-temperature-degc",
-  "cdif:displayLabel": "Air temperature (degrees Celsius)",
+  "cdif:displayLabel": ["Air temperature (degrees Celsius)"],
   "cdif:recommendedDataType": ["xsd:double", "xsd:decimal"],
   "cdi:isDescribedBy": {
     "@type": ["cdi:ValueAndConceptDescription"],
@@ -319,7 +321,9 @@ a regular expression.
     "cdif:SubstantiveValueDomain"
   ],
   "@id": "ex:vd/air-temperature-degc",
-  "cdif:displayLabel": "Air temperature (degrees Celsius)",
+  "cdif:displayLabel": [
+    "Air temperature (degrees Celsius)"
+  ],
   "cdif:recommendedDataType": [
     "xsd:double",
     "xsd:decimal"
@@ -380,7 +384,7 @@ cdif:takesValuesFrom, with no cdif:recommendedDataType present.
   },
   "@type": ["cdif:SubstantiveValueDomain"],
   "@id": "ex:vd/lithology",
-  "cdif:displayLabel": "Lithology",
+  "cdif:displayLabel": ["Lithology"],
   "cdif:takesValuesFrom": {
     "@id": "ex:enum-domain/cgi-simple-lithology"
   },
@@ -412,7 +416,9 @@ cdif:takesValuesFrom, with no cdif:recommendedDataType present.
     "cdif:SubstantiveValueDomain"
   ],
   "@id": "ex:vd/lithology",
-  "cdif:displayLabel": "Lithology",
+  "cdif:displayLabel": [
+    "Lithology"
+  ],
   "cdif:takesValuesFrom": {
     "@id": "ex:enum-domain/cgi-simple-lithology"
   },
@@ -453,7 +459,7 @@ schema:identifier in schema:PropertyValue form.
   },
   "@type": ["cdif:SubstantiveValueDomain"],
   "@id": "ex:vd/agreement-likert5",
-  "cdif:displayLabel": "Level of agreement (five-point Likert scale)",
+  "cdif:displayLabel": ["Level of agreement (five-point Likert scale)"],
   "cdif:recommendedDataType": ["xsd:token"],
   "cdif:takesValuesFrom": {
     "@type": ["cdif:EnumerationDomain"],
@@ -500,7 +506,9 @@ schema:identifier in schema:PropertyValue form.
     "cdif:SubstantiveValueDomain"
   ],
   "@id": "ex:vd/agreement-likert5",
-  "cdif:displayLabel": "Level of agreement (five-point Likert scale)",
+  "cdif:displayLabel": [
+    "Level of agreement (five-point Likert scale)"
+  ],
   "cdif:recommendedDataType": [
     "xsd:token"
   ],
@@ -576,7 +584,7 @@ both pairs on one domain would be contradictory.
   },
   "@type": ["cdif:SubstantiveValueDomain"],
   "@id": "ex:vd/collection-year",
-  "cdif:displayLabel": "Year of collection",
+  "cdif:displayLabel": ["Year of collection"],
   "cdif:recommendedDataType": ["xsd:gYear"],
   "cdi:isDescribedBy": {
     "@type": ["cdi:ValueAndConceptDescription"],
@@ -614,7 +622,9 @@ both pairs on one domain would be contradictory.
     "cdif:SubstantiveValueDomain"
   ],
   "@id": "ex:vd/collection-year",
-  "cdif:displayLabel": "Year of collection",
+  "cdif:displayLabel": [
+    "Year of collection"
+  ],
   "cdif:recommendedDataType": [
     "xsd:gYear"
   ],
@@ -668,7 +678,7 @@ inclusive lower bound of zero.
   },
   "@type": ["cdif:SubstantiveValueDomain"],
   "@id": "ex:vd/specimen-count",
-  "cdif:displayLabel": "Number of specimens",
+  "cdif:displayLabel": ["Number of specimens"],
   "cdif:recommendedDataType": ["xsd:nonNegativeInteger"],
   "cdi:isDescribedBy": {
     "@type": ["cdi:ValueAndConceptDescription"],
@@ -704,7 +714,9 @@ inclusive lower bound of zero.
     "cdif:SubstantiveValueDomain"
   ],
   "@id": "ex:vd/specimen-count",
-  "cdif:displayLabel": "Number of specimens",
+  "cdif:displayLabel": [
+    "Number of specimens"
+  ],
   "cdif:recommendedDataType": [
     "xsd:nonNegativeInteger"
   ],
@@ -756,7 +768,7 @@ that does cite cdif:references, and an inline cdi:ValueAndConceptDescription.
   },
   "@type": ["cdif:SentinelValueDomain"],
   "@id": "ex:vd/missing-value-codes",
-  "cdif:displayLabel": "Missing and below-detection codes",
+  "cdif:displayLabel": ["Missing and below-detection codes"],
   "cdif:recommendedDataType": ["xsd:int"],
   "cdif:takesValuesFrom": {
     "@type": ["cdif:EnumerationDomain"],
@@ -801,7 +813,9 @@ that does cite cdif:references, and an inline cdi:ValueAndConceptDescription.
     "cdif:SentinelValueDomain"
   ],
   "@id": "ex:vd/missing-value-codes",
-  "cdif:displayLabel": "Missing and below-detection codes",
+  "cdif:displayLabel": [
+    "Missing and below-detection codes"
+  ],
   "cdif:recommendedDataType": [
     "xsd:int"
   ],
@@ -944,8 +958,15 @@ $defs:
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         x-jsonld-id: https://w3id.org/cdif/takesValuesFrom
       cdif:displayLabel:
-        type: string
-        description: 'A human-readable display label for the object. '
+        type: array
+        items:
+          type: string
+        minItems: 1
+        description: 'Human-readable display label(s) for the domain. An array, as
+          on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable,
+          UnitType); this site and the sentinel domain''s were the only plain strings
+          until 2026-12-01 (review F8). The RDF is unchanged: a string and a one-item
+          array give the same triple.'
         x-jsonld-id: https://w3id.org/cdif/displayLabel
       cdif:recommendedDataType:
         type: array
@@ -992,9 +1013,12 @@ $defs:
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         x-jsonld-id: https://w3id.org/cdif/takesValuesFrom
       cdif:displayLabel:
-        type: string
-        description: A human-readable display label for the object. Supports the use
-          of multiple languages. Repeat for labels with different content, for example,
+        type: array
+        items:
+          type: string
+        minItems: 1
+        description: Human-readable display label(s) for the domain (an array since
+          2026-12-01, review F8). Repeat for labels with different content, for example,
           labels with differing length limitations.
         x-jsonld-id: https://w3id.org/cdif/displayLabel
       cdif:recommendedDataType:
