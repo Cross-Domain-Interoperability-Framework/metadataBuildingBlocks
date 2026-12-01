@@ -294,7 +294,7 @@ Profile content is split across two trees (2026-05 reorg):
 | Composite | Composes (allOf) | Notes |
 |---|---|---|
 | `CoreDiscovery` | cdifCore + cdifDiscovery | Smallest valid CDIF dataset metadata record |
-| `DiscoveryDataDescription` | cdifCore + cdifDiscovery + cdifDataDescription | Adds per-variable physical types, primary key, statistics, per-distribution physical mappings, file fingerprint |
+| `DiscoveryDataDescription` | cdifCore + cdifDiscovery + cdifDataDescription | Adds per-variable physical types, primary key, statistics, per-distribution physical mappings |
 | `DiscoveryDataDescriptionStructure` | + cdifDataStructure | Full DDI-CDI structural complexity (DataStructure variants Dimensional / Long / Wide, six component subtypes, PrimaryKey / ForeignKey over RepresentedVariables with `cdif:position`) |
 | `xasDocument` | cdifCore + cdifDiscovery + cdifDataDescription + cdifDataStructure + xasProperties (xasCore, xasOptional) | X-ray Absorption Spectroscopy document profile (conformance URI `xasDocument/1.2`; supersedes the archived 5-profile `XASdata` composite) |
 | `cdifComplete` | cdifCore + cdifDiscovery + cdifDataDescription + cdifDataStructure + cdifManifest + cdifProvenance | Everything |
@@ -305,7 +305,7 @@ Profile content is split across two trees (2026-05 reorg):
 |---|---|
 | `cdifCore` | Foundational schema:Dataset shape — identifiers, name/description, distribution, license, agents, dateModified, subjectOf → CatalogRecord |
 | `cdifDiscovery` | `schema:measurementTechnique`, `schema:variableMeasured` (PropertyValue), `schema:spatialCoverage`, `schema:temporalCoverage`, `dqv:hasQualityMeasurement` |
-| `cdifDataDescription` | `cdif:hasPrimaryKey`, `cdif:statistics`, InstanceVariable with `cdif:physicalDataType`, `cdif:hasPhysicalMapping` (PhysicalMapping / TextMapping / LocatorMapping), `cdi:characterSet`, `cdi:fingerprint`, DataDownload co-typing as `cdi:TabularTextDataSet` / `cdi:StructuredDataSet` |
+| `cdifDataDescription` | `cdif:hasPrimaryKey`, `cdif:statistics`, InstanceVariable with `cdif:physicalDataType`, `cdif:hasPhysicalMapping` (PhysicalMapping / TextMapping / LocatorMapping), `cdi:characterSet`, DataDownload co-typing as `cdi:TabularTextDataSet` / `cdi:StructuredDataSet` |
 | `cdifDataStructure` | Distribution-level `cdi:isStructuredBy` → DataStructure / Dimensional / Long / Wide; six component subtypes; `cdif:has_PrimaryKey` + `cdif:has_ForeignKey` over RepresentedVariables (membership wrapped in a `cdi:ComponentPosition` carrying `cdi:indexes` (an `@id` reference only) and a required 1-based `cdi:value`). Both take a `cdif:Key`; there is no separate `cdif:PrimaryKey` class |
 | `cdifManifest` | `schema:hasPart` on a DataDownload listing schema:MediaObject component files. Conditional: when `schema:encodingFormat` contains `application/zip`, `schema:hasPart` is required. Requires `cdif:manifest/1.0` conformsTo. (Merged from the previous `cdifArchive` BB.) |
 | `cdifProvenance` | `prov:wasGeneratedBy` → ProvActivity array (instruments, agents, temporal bounds, methodology, action chaining) |
@@ -336,7 +336,7 @@ For example, `cdifProvActivity` defines the schema for a single provenance Activ
 | Category | Directory | Description |
 |----------|-----------|-------------|
 | schemaorgProperties | `_sources/schemaorgProperties/` | schema.org vocabulary building blocks (person, organization, identifier, definedTerm, instrument, etc.) |
-| cdifDataType | `_sources/cdifDataType/` | CDIF data-type / value-object building blocks: `cdifInstanceVariable`, `cdifKey`, `cdifEnumerationDomain`, `cdifValueDomain`, `cdifRepresentedVariable`, `cdifDataStructureComponent`, `cdifDescriptorVariable`, `cdifPhysicalMapping`, `cdifTextMapping`, `cdifLocatorMapping`, `cdifTabularTextDataSet`, `cdifStructuredDataSet`, `cdifDataFingerprint`, `cdifStatistics`, `cdifCatalogRecord`, `cdifReference`, `objectReference`, `cdifProvActivity`, `cdifOpenApi`, `cdifTabularData`, `cdifDataCube`, `cdifLongData`. (Renamed from `cdifProperties` in the 2026-05 reorg; profile-level BBs that compose these moved to `_sources/profiles/cdifProfile/`.) |
+| cdifDataType | `_sources/cdifDataType/` | CDIF data-type / value-object building blocks: `cdifInstanceVariable`, `cdifKey`, `cdifEnumerationDomain`, `cdifValueDomain`, `cdifRepresentedVariable`, `cdifDataStructureComponent`, `cdifDescriptorVariable`, `cdifPhysicalMapping`, `cdifTextMapping`, `cdifLocatorMapping`, `cdifTabularTextDataSet`, `cdifStructuredDataSet`, `cdifStatistics`, `cdifCatalogRecord`, `cdifReference`, `objectReference`, `cdifProvActivity`, `cdifOpenApi`, `cdifTabularData`, `cdifDataCube`, `cdifLongData`. (Renamed from `cdifProperties` in the 2026-05 reorg; profile-level BBs that compose these moved to `_sources/profiles/cdifProfile/`.) |
 | ddiProperties | `archive/ddiProperties/` | DDI-CDI vocabulary building blocks. **Archived 2026-10-05** -- reference-only, `$ref`d by no active CDIF schema. |
 | provProperties | `_sources/provProperties/` | PROV-O provenance (generatedBy, derivedFrom, provActivity) |
 | skosProperties | `_sources/skosProperties/` | W3C SKOS vocabulary building blocks (ConceptScheme, Concept, Collection) |

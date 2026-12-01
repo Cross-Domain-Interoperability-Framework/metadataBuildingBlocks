@@ -262,3 +262,20 @@ Nothing in `_sources/` is affected. The hand-made per-type sheets **inside** the
 `*_properties.xlsx` workbooks were deliberately left where they are: they cannot be moved without
 an openpyxl rewrite of workbooks that are otherwise generated artifacts, and that rewrite is what
 truncates the kind of content a `git mv` preserves.
+
+## cdifDataType/cdifDataFingerprint
+
+Archived 2026-11-30, review item F2: a distribution's checksum was statable two ways.
+`cdifDataDescription` added `cdi:fingerprint` (this block, the DDI-CDI `DataFingerprint`
+datatype: `cdi:value`, `cdi:algorithmSpecification`, `cdi:algorithmVersion`,
+`cdi:typeOfFingerprint`) to every `schema:DataDownload`, while `dataDownload` already
+defines `spdx:checksum` (`spdx:algorithm`, `spdx:checksumValue`) on every distribution
+and `cdifManifest` uses it on archive parts. `spdx:checksum` is the one kept.
+
+`cdi:fingerprint` was `$ref`d from nowhere else and used by no example outside this block.
+`cdi:algorithmVersion` and `cdi:typeOfFingerprint` have no `spdx:Checksum` counterpart; the
+algorithm name carries the version where it matters (`sha256`, `sha3-256`). The
+DataDownload branch in `cdifDataDescription` is not sealed, so a record still carrying
+`cdi:fingerprint` keeps validating -- the property is simply no longer declared.
+Domain repos that resolved it did so through a pinned snapshot tag
+(`geochemBuildingBlocks` `vendor/remote/.../snapshot-2026-11-24`), which still serves it.
