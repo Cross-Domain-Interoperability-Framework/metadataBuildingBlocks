@@ -836,14 +836,14 @@ referencing the code-list concept).
     cdif:indexedBy <https://example.org/mics/mwi2019/var/HH14> .
 
 <https://example.org/mics/mwi2019/var/HH14/statistics/count> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "MissingOnly" ;
+    cdi:statistic [ cdi:computationBase "Total" ;
+            cdi:content 26882 ;
+            cdi:typeOfNumericValue "decimal" ],
+        [ cdi:computationBase "MissingOnly" ;
             cdi:content 1463 ;
             cdi:typeOfNumericValue "decimal" ],
         [ cdi:computationBase "ValidOnly" ;
             cdi:content 25419 ;
-            cdi:typeOfNumericValue "decimal" ],
-        [ cdi:computationBase "Total" ;
-            cdi:content 26882 ;
             cdi:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "count" .
 
@@ -858,9 +858,9 @@ referencing the code-list concept).
                     cdi:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/1> ;
+            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/2> ;
             cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 108 ;
+                    cdi:content 21497 ;
                     cdi:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
@@ -870,15 +870,15 @@ referencing the code-list concept).
                     cdi:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/2> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 21497 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
-            cdif:typeOfStatistic "frequency" ],
-        [ a cdi:CategoryStatistics ;
             cdi:for <https://example.org/mics/mwi2019/codelist/HH14-missing/sysmiss> ;
             cdi:statistic [ cdi:computationBase "MissingOnly" ;
                     cdi:content 1463 ;
+                    cdi:typeOfNumericValue "decimal" ] ;
+            cdif:typeOfStatistic "frequency" ],
+        [ a cdi:CategoryStatistics ;
+            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/1> ;
+            cdi:statistic [ cdi:computationBase "ValidOnly" ;
+                    cdi:content 108 ;
                     cdi:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ] ;
     cdif:typeOfStatistic "frequency" .
@@ -1284,15 +1284,15 @@ valid count (26882).
             cdi:content 26882 ;
             cdi:typeOfNumericValue "decimal" ] ;
     cdif:has_CategoryStatistics [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH6-area/2> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 22946 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
-            cdif:typeOfStatistic "frequency" ],
-        [ a cdi:CategoryStatistics ;
             cdi:for <https://example.org/mics/mwi2019/codelist/HH6-area/1> ;
             cdi:statistic [ cdi:computationBase "ValidOnly" ;
                     cdi:content 3936 ;
+                    cdi:typeOfNumericValue "decimal" ] ;
+            cdif:typeOfStatistic "frequency" ],
+        [ a cdi:CategoryStatistics ;
+            cdi:for <https://example.org/mics/mwi2019/codelist/HH6-area/2> ;
+            cdi:statistic [ cdi:computationBase "ValidOnly" ;
+                    cdi:content 22946 ;
                     cdi:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ] ;
     cdif:typeOfStatistic "frequency" .
@@ -1351,13 +1351,24 @@ properties:
       names the unit a row describes; Measure holds observed/derived values; Attribute
       qualifies an observation; Dimension addresses a cell in a multi-dimensional
       cube; Descriptor names the variable that a Reference column records values for
-      (long format); ReferenceVariable holds those recorded values.
+      (long format); ReferenceVariable holds those recorded values. Within a data
+      structure, the type of the component that references this variable governs (UnitIdentifier
+      = cdi:IdentifierComponent, Measure = cdi:MeasureComponent, Attribute = cdi:AttributeComponent,
+      Dimension = cdi:DimensionComponent, Descriptor = cdi:VariableDescriptorComponent,
+      ReferenceVariable = cdi:VariableValueComponent), and cdif:role should agree
+      with it. It is kept because it is the only role carrier in a Data Description
+      record that has no structure (review F5).
     x-jsonld-id: https://w3id.org/cdif/role
   cdif:simpleUnitOfMeasure:
     description: The unit in which the data values are measured (kg, pound, euro),
       expressed as a simple string, in cases where no additional information is available
       (in the legacy system) or needed (as in the case of broad agreement within the
-      community of use [i.e., ISO country codes, currencies, etc. in SDMX])
+      community of use [i.e., ISO country codes, currencies, etc. in SDMX]). Which
+      unit property to use -- a variable typed both schema:PropertyValue and cdi:InstanceVariable
+      (the usual schema:variableMeasured item) states its unit with schema:unitText
+      / schema:unitCode, and this property may also appear, since the model is open-world;
+      a cdi:InstanceVariable that is not also a schema:PropertyValue uses this property
+      (review F3).
     type: string
     x-jsonld-id: https://w3id.org/cdif/simpleUnitOfMeasure
   cdif:uses:
@@ -1442,7 +1453,10 @@ properties:
       use cdif:simpleUnitOfMeasure instead.
     x-jsonld-id: https://w3id.org/cdif/describedUnitOfMeasure
   cdif:qualifies:
-    description: reference to an instance variable defined for this dataset
+    description: Reference to the instance variable, defined for this dataset, that
+      this attribute variable qualifies. For Data Description records with no data
+      structure; within a structure, the cdi:AttributeComponent's cdif:qualifies governs,
+      and this should agree with it (review G5).
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     x-jsonld-id: https://w3id.org/cdif/qualifies
 allOf:

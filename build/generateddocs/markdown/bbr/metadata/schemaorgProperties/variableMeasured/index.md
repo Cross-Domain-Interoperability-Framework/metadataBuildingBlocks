@@ -364,7 +364,10 @@ properties:
     x-jsonld-id: http://schema.org/propertyID
   schema:unitText:
     type: string
-    description: unit of measurement as text
+    description: Unit of measurement as text. On a variable typed both schema:PropertyValue
+      and cdi:InstanceVariable, schema:unitText / schema:unitCode are the unit properties,
+      and cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable, or an InstanceVariable
+      that is not also a PropertyValue, uses simpleUnitOfMeasure instead (review F3).
     x-jsonld-id: http://schema.org/unitText
   schema:unitCode:
     anyOf:

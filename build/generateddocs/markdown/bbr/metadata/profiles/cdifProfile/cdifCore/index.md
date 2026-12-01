@@ -1358,6 +1358,10 @@ properties:
     properties:
       schema:
         const: http://schema.org/
+        description: 'Must be http://schema.org/ (http, not https). https://schema.org/
+          is a different IRI: under it schema:Dataset expands to a term no CDIF shape
+          targets, and this const rejects it. Many generators emit an https schema.org
+          context, so check it first when a record fails here (review G11).'
       dcterms:
         const: http://purl.org/dc/terms/
       dcat:
@@ -1732,7 +1736,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifCore
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-30'
+  dateOfLastChange: '2026-12-01'
 
 ```
 
