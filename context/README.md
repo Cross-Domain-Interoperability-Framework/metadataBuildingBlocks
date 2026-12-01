@@ -17,6 +17,9 @@ What the pins mean for a record:
 - Which prefixes a record must declare is set per profile: `cdifCore` requires `schema`,
   `dcterms`, `dcat` and `prov`, and the codelist and concept-scheme profiles require `skos`.
   Declare every other prefix the record uses.
+- `schema` is `http://schema.org/`, not `https://schema.org/`. The two are different IRIs,
+  and many generators emit the https form; a record binding it fails the `cdifCore` pin, and
+  under it `schema:Dataset` would expand to a term no CDIF shape targets.
 - Prefixes not in this table (`ex:`, `ada:`, a project's own vocabulary) are allowed and
   unconstrained here. Domain profiles pin their own: `xasDocument` pins `xas` and `nxs`,
   `cdifNIAID` pins `bios`, `nde` and `cdifniaid`, `cdifAccess` pins `cdifa1`.

@@ -9,7 +9,8 @@
       "description": "JSON-LD context declaring namespace prefixes used in the metadata record.",
       "properties": {
         "schema": {
-          "const": "http://schema.org/"
+          "const": "http://schema.org/",
+          "description": "Must be http://schema.org/ (http, not https). https://schema.org/ is a different IRI: under it schema:Dataset expands to a term no CDIF shape targets, and this const rejects it. Many generators emit an https schema.org context, so check it first when a record fails here (review G11)."
         },
         "dcterms": {
           "const": "http://purl.org/dc/terms/"
