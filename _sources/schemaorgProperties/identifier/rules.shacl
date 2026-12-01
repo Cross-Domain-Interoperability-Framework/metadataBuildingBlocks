@@ -69,9 +69,12 @@ cdifd:CDIFIdentifierShape
         	[sh:datatype xsd:string ;
                sh:minLength 5 ]
         	[sh:class schema:DefinedTerm ]
-        )];
-            sh:message "identifier rules. for an identifier, the property ID is expected to specify an identifier scheme.Get values from https://registry.identifiers.org/registry/ for interoperability"
-        ;
+        ) ;
+            # Until 2026-12-01 a ")];" closed this property shape before the message, so the
+            # message attached to the node shape: a missing propertyID got pyshacl's default text,
+            # and a node-level failure (no value or url) was reported with this message.
+            sh:message "identifier rules. for an identifier, the property ID is expected to specify an identifier scheme. Get values from https://registry.identifiers.org/registry/ for interoperability"
+        ] ;
     sh:message "identifier rules. the context of an identifier, the PropertyValue provides the identifier value string-- either as a schema:value or a url. The value can be either a full URI or identifier token part of URI if a url is provided. url value must be a resolvable URI that identifies the resource."
      .
      
