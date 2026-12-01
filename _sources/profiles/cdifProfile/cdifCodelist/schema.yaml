@@ -123,7 +123,13 @@ properties:
       spelling variants, obsolete names) go on `skos:altLabel`, NOT on
       `prefLabel`. A concept scheme has exactly one preferred label per
       language.
-    type: string
+    anyOf:
+    - type: string
+    - $ref: '#/$defs/LanguageTaggedValue'
+    - type: array
+      minItems: 1
+      items:
+        $ref: '#/$defs/LanguageTaggedValue'
   'skos:definition':
     description: Formal explanation of the meaning or purpose of this concept scheme.
     type: string
@@ -229,7 +235,13 @@ $defs:
           **Relationship to skos:altLabel.** Alternate labels (acronyms,
           spelling variants, obsolete names) go on `skos:altLabel`, NOT on
           `prefLabel`. A concept has exactly one preferred label per language.
-        type: string
+        anyOf:
+        - type: string
+        - $ref: '#/$defs/LanguageTaggedValue'
+        - type: array
+          minItems: 1
+          items:
+            $ref: '#/$defs/LanguageTaggedValue'
       'skos:notation':
         description: Classification code for this concept within a scheme.
         type: string
@@ -261,3 +273,22 @@ $defs:
     - 'skos:inScheme'
     - 'skos:prefLabel'
     - 'skos:notation'
+  LanguageTaggedValue:
+    type: object
+    # A copy of skosConcept's LanguageTaggedValue, kept identical: this module is self-contained.
+    # Where a profile reaches both through cdifEnumerationDomain the resolver keeps both, the
+    # second as SkosConcept_LanguageTaggedValue; identical content, so no verdict differs.
+    description: An RDF literal value with a language tag, serialized as a
+      JSON-LD value object.
+    properties:
+      '@value':
+        type: string
+        description: The text content.
+      '@language':
+        type: string
+        description: BCP 47 language tag (e.g. en, en-GB, zh-Hant-TW).
+        pattern: '^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$'
+    required:
+    - '@value'
+    - '@language'
+    additionalProperties: false
