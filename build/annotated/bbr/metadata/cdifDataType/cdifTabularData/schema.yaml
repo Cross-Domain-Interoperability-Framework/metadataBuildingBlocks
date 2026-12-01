@@ -114,8 +114,30 @@ properties:
   cdif:hasPhysicalMapping:
     type: array
     description: Links variables to their physical representation in this dataset.
+      An item typed cdif:TextMapping or cdif:LocatorMapping is also held to that specialization
+      (review K2, 2026-12-01); before, only the base was applied and a TextMapping's
+      own properties went unchecked.
     items:
-      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifPhysicalMapping/schema.yaml
+      allOf:
+      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifPhysicalMapping/schema.yaml
+      - if:
+          required:
+          - '@type'
+          properties:
+            '@type':
+              contains:
+                const: cdif:TextMapping
+        then:
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTextMapping/schema.yaml
+      - if:
+          required:
+          - '@type'
+          properties:
+            '@type':
+              contains:
+                const: cdif:LocatorMapping
+        then:
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifLocatorMapping/schema.yaml
     x-jsonld-id: https://w3id.org/cdif/hasPhysicalMapping
   schema:additionalProperty:
     description: Soft-typed extension properties. The row and column counts live here
@@ -162,4 +184,4 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifTabularData
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-12-01'

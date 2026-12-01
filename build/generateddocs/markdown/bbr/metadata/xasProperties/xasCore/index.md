@@ -897,14 +897,14 @@ ex:xas-dataset-001 a schema1:Dataset,
                         schema1:Thing,
                         prov:Entity ;
                     schema1:additionalProperty [ a schema1:PropertyValue ;
-                            schema1:name "crystal type" ;
-                            schema1:propertyID xas:monochromatortype ;
-                            schema1:value "Si(111)" ],
-                        [ a schema1:PropertyValue ;
                             schema1:name "d-spacing" ;
                             schema1:propertyID xas:dspacing ;
                             schema1:unitText "Angstrom" ;
                             schema1:value "3.13550" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "crystal type" ;
+                            schema1:propertyID xas:monochromatortype ;
+                            schema1:value "Si(111)" ],
                         [ a schema1:PropertyValue ;
                             schema1:name "reflection plane (hkl)" ;
                             schema1:propertyID xas:reflectionplane ;
@@ -1346,7 +1346,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.xasProperties.xasCore
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.2'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-12-01'
 
 ```
 

@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist` *v0.1*
 
-A controlled-vocabulary codelist as a skos:ConceptScheme constrained for CDIF use: resolvable @id, schema:identifier and schema:dateModified, schema:license or schema:conditionsOfAccess, and skos:hasTopConcept whose items are CdifCodelistConcept (each requiring @id, skos:inScheme, skos:prefLabel, skos:notation; hierarchy expressed via paired skos:narrower/skos:broader). Referenced by CDIFCodelistProfile and by cdifEnumerationDomain (cdif:references).
+A controlled-vocabulary codelist as a skos:ConceptScheme constrained for CDIF use: resolvable @id, @type skos:ConceptScheme, schema:identifier and schema:dateModified, schema:license or schema:conditionsOfAccess, and skos:hasTopConcept whose items are CdifCodelistConcept (each requiring @id, @type skos:Concept, skos:inScheme, skos:prefLabel, skos:notation; hierarchy expressed via paired skos:narrower/skos:broader). Referenced by CDIFCodelistProfile and by cdifEnumerationDomain (cdif:references).
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -34,12 +34,13 @@ type: object
 title: CDIF Codelist
 description: A controlled-vocabulary codelist implemented as a skos:ConceptScheme
   constrained for CDIF use. The scheme must have a resolvable @id and identify its
-  top concepts via skos:hasTopConcept; each concept (CdifCodelistConcept) must have
-  a resolvable @id, skos:inScheme, skos:prefLabel, and skos:notation. Hierarchical
-  concepts must declare both skos:narrower (for JSON tree traversal) and skos:broader
-  (for upward navigation) where hierarchy exists. CDIF metadata properties (schema:identifier,
-  schema:dateModified, schema:license or schema:conditionsOfAccess) take precedence
-  over the equivalent dcterms properties from the base skos:ConceptScheme.
+  top concepts via skos:hasTopConcept; scheme and concepts are typed skos:ConceptScheme
+  and skos:Concept. Each concept (CdifCodelistConcept) must have a resolvable @id,
+  skos:inScheme, skos:prefLabel, and skos:notation. Hierarchical concepts must declare
+  both skos:narrower (for JSON tree traversal) and skos:broader (for upward navigation)
+  where hierarchy exists. CDIF metadata properties (schema:identifier, schema:dateModified,
+  schema:license or schema:conditionsOfAccess) take precedence over the equivalent
+  dcterms properties from the base skos:ConceptScheme.
 properties:
   '@context':
     description: JSON-LD context (an object) declaring the skos namespace prefix and
@@ -236,6 +237,7 @@ anyOf:
   - schema:conditionsOfAccess
 required:
 - '@id'
+- '@type'
 - skos:prefLabel
 - schema:identifier
 - schema:dateModified
@@ -244,14 +246,24 @@ $defs:
   cdifConceptOrTermOrString:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
   CdifCodelistConcept:
-    description: A SKOS Concept constrained for CDIF codelist use. Must have a resolvable
-      @id, skos:inScheme, skos:notation, and skos:prefLabel. Because JSON-LD is an
-      open-world implementation, any other skos properties may be included.
+    description: A SKOS Concept constrained for CDIF codelist use. Must be typed skos:Concept
+      and have a resolvable @id, skos:inScheme, skos:notation, and skos:prefLabel.
+      Because JSON-LD is an open-world implementation, any other skos properties may
+      be included.
     type: object
     properties:
       '@id':
         type: string
         description: Globally unique, resolvable URI for this concept.
+      '@type':
+        type: array
+        items:
+          type: string
+        contains:
+          const: skos:Concept
+        minItems: 1
+        description: Must include skos:Concept. Required (review G2, 2026-12-01),
+          as the scheme's skos:ConceptScheme is; until then an untyped concept validated.
       skos:inScheme:
         description: The concept scheme this concept belongs to. Required for CDIF
           codelist concepts.
@@ -321,6 +333,7 @@ $defs:
         x-jsonld-id: http://www.w3.org/2004/02/skos/core#broader
     required:
     - '@id'
+    - '@type'
     - skos:inScheme
     - skos:prefLabel
     - skos:notation

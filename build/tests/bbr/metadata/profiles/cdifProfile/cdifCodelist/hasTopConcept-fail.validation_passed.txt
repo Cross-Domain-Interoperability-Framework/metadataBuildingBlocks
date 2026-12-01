@@ -1,0 +1,229 @@
+Validation report for cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist - CDIF Codelist
+Generated 2026-12-01T17:30:13.197687+00:00
+=== General ===
+Test was expected to fail and it did.
+=== End General ===
+
+=== Files ===
+Using hasTopConcept-fail.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD hasTopConcept-fail.jsonld created
+Output Turtle hasTopConcept-fail.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: '@type' is a required property
+
+Failed validating 'required' in schema['properties']['skos:hasTopConcept']['items']:
+    {'description': 'A SKOS Concept constrained for CDIF codelist use. '
+                    'Must be typed skos:Concept and have a resolvable @id, '
+                    'skos:inScheme, skos:notation, and skos:prefLabel. '
+                    'Because JSON-LD is an open-world implementation, any '
+                    'other skos properties may be included.',
+     'type': 'object',
+     'properties': {'@id': {'type': 'string',
+                            'description': 'Globally unique, resolvable '
+                                           'URI for this concept.'},
+                    '@type': {'type': 'array',
+                              'items': {'type': 'string'},
+                              'contains': {'const': 'skos:Concept'},
+                              'minItems': 1,
+                              'description': 'Must include skos:Concept. '
+                                             'Required (review G2, '
+                                             "2026-12-01), as the scheme's "
+                                             'skos:ConceptScheme is; until '
+                                             'then an untyped concept '
+                                             'validated.'},
+                    'skos:inScheme': {'description': 'The concept scheme '
+                                                     'this concept belongs '
+                                                     'to. Required for '
+                                                     'CDIF codelist '
+                                                     'concepts.',
+                                      'type': 'array',
+                                      'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                      'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#inScheme'},
+                    'skos:prefLabel': {'description': 'Preferred lexical '
+                                                      'label for this '
+                                                      'concept. A single '
+                                                      'string,\n'
+                                                      'a single '
+                                                      'language-tagged '
+                                                      'value, or an array '
+                                                      'of language-tagged '
+                                                      'values.\n'
+                                                      'Each language '
+                                                      'should appear at '
+                                                      'most once.\n'
+                                                      '\n'
+                                                      '**Uniqueness '
+                                                      'rule.** Each '
+                                                      'language should '
+                                                      'appear at most once '
+                                                      'in the\n'
+                                                      'set of prefLabel '
+                                                      'values. Two '
+                                                      'prefLabel values '
+                                                      'with duplicate '
+                                                      '`@language`\n'
+                                                      'tags are '
+                                                      'non-conformant. '
+                                                      'Consumers may '
+                                                      'reject or '
+                                                      'arbitrarily pick '
+                                                      'one.\n'
+                                                      '\n'
+                                                      '**Relationship to '
+                                                      'skos:altLabel.** '
+                                                      'Alternate labels '
+                                                      '(acronyms,\n'
+                                                      'spelling variants, '
+                                                      'obsolete names) go '
+                                                      'on `skos:altLabel`, '
+                                                      'NOT on\n'
+                                                      '`prefLabel`. A '
+                                                      'concept has exactly '
+                                                      'one preferred label '
+                                                      'per language.\n',
+                                       'anyOf': [{'type': 'string'},
+                                                 {'$ref': '#/$defs/LanguageTaggedValue'},
+                                                 {'type': 'array',
+                                                  'minItems': 1,
+                                                  'items': {'$ref': '#/$defs/LanguageTaggedValue'}}],
+                                       'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#prefLabel'},
+                    'skos:notation': {'description': 'Classification code '
+                                                     'for this concept '
+                                                     'within a scheme.',
+                                      'type': 'string',
+                                      'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#notation'},
+                    'skos:definition': {'description': 'Formal definition '
+                                                       'of this concept. '
+                                                       'Optional for CDIF '
+                                                       'codelist concepts. '
+                                                       'A plain string.',
+                                        'type': 'string',
+                                        'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#definition'},
+                    'skos:narrower': {'description': 'Narrower (child) '
+                                                     'concepts. If '
+                                                     'present, each inline '
+                                                     'concept must also '
+                                                     'declare skos:broader '
+                                                     'pointing back to the '
+                                                     'parent concept. Both '
+                                                     'skos:narrower and '
+                                                     'skos:broader must be '
+                                                     'explicit in CDIF '
+                                                     'codelists.',
+                                      'type': 'array',
+                                      'items': {'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                          {'allOf': [{'$ref': '#/$defs/CdifCodelistConcept'},
+                                                                     {'required': ['skos:broader']}]}]},
+                                      'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#narrower'},
+                    'skos:broader': {'description': 'Broader (parent) '
+                                                    'concepts. Required on '
+                                                    'any concept that '
+                                                    'appears as a '
+                                                    'skos:narrower value '
+                                                    'of another concept. '
+                                                    'CDIF requires both '
+                                                    'directions to be '
+                                                    'explicit for '
+                                                    'hierarchy traversal.',
+                                     'type': 'array',
+                                     'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                     'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#broader'}},
+     'required': ['@id',
+                  '@type',
+                  'skos:inScheme',
+                  'skos:prefLabel',
+                  'skos:notation']}
+
+On instance['skos:hasTopConcept'][0]:
+    {'@id': 'mat:material',
+     'skos:prefLabel': {'@value': 'Material', '@language': 'en'},
+     'skos:definition': 'Top Concept in iSamples Material Category scheme',
+     'skos:inScheme': [{'@id': 'mat:materialsvocabulary'}],
+     'skos:narrower': [{'@id': 'mat:organicmaterial',
+                        '@type': ['skos:Concept'],
+                        'skos:prefLabel': 'Organic material',
+                        'skos:definition': 'Material derived from living '
+                                           'organisms and composed '
+                                           'primarily of one or more very '
+                                           'large molecules of biological '
+                                           'origin.',
+                        'skos:inScheme': [{'@id': 'mat:materialsvocabulary'}],
+                        'skos:broader': [{'@id': 'mat:material'}],
+                        'skos:notation': 'organicmaterial'},
+                       {'@id': 'mat:earthmaterial',
+                        '@type': ['skos:Concept'],
+                        'skos:prefLabel': 'Natural Solid Material',
+                        'skos:definition': 'A naturally occurring solid '
+                                           'material that is not '
+                                           'anthropogenic, biogenic, or '
+                                           'ice.',
+                        'skos:inScheme': [{'@id': 'mat:materialsvocabulary'}],
+                        'skos:broader': [{'@id': 'mat:material'}],
+                        'skos:notation': 'earthmaterial'}],
+     'skos:notation': 'material'}
+=== End JSON Schema ===
+
+=== SHACL ===
+Validation result for _sources/profiles/cdifProfile/cdifCodelist/rules.shacl: 1 violation
+
+** Validation error **
+Violation (sh:ClassConstraintComponent):
+  Source shape: cdifd:CDIFCodelistShape/sh:property (path skos:hasTopConcept)
+  Focus node: mat:materialsvocabulary
+  Result path: skos:hasTopConcept
+  Value: mat:material
+  Message: A codelist must declare at least one skos:hasTopConcept.
+Focus nodes for _sources/profiles/cdifProfile/cdifCodelist/rules.shacl:
+ - Shape cdifd:CDIFCodelistConceptShape: mat:organicmaterial,mat:material,mat:earthmaterial
+ - Shape cdifd:CDIFCodelistShape: mat:materialsvocabulary
+ - Shape cdifd:CDIFCodelistConceptPrefLabelShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFCodelistConceptPrefLabelShape: mat:organicmaterial,mat:material,mat:earthmaterial
+
+Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:
+ - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*
+ - Shape _:n87fa0556f5e74f3da3bb39b4c9549a46b7: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape _:n87fa0556f5e74f3da3bb39b4c9549a46b5: *none*
+ - Shape _:n87fa0556f5e74f3da3bb39b4c9549a46b10: *none*
+ - Shape _:n87fa0556f5e74f3da3bb39b4c9549a46b19: *none*
+ - Shape _:n87fa0556f5e74f3da3bb39b4c9549a46b4: *none*
+ - Shape _:n87fa0556f5e74f3da3bb39b4c9549a46b6: *none*
+ - Shape _:n87fa0556f5e74f3da3bb39b4c9549a46b26: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape _:n87fa0556f5e74f3da3bb39b4c9549a46b33: *none*
+ - Shape _:n87fa0556f5e74f3da3bb39b4c9549a46b8: *none*
+ - Shape cdifd:CDIFDefinedTermShape: *none*
+
+Validation result for _sources/schemaorgProperties/identifier/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:
+ - Shape _:nf4460f4f5ddf49f7977e6a97128503f6b25: *none*
+ - Shape cdifd:CDIFIdentifierShape: *none*
+ - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*
+ - Shape _:nf4460f4f5ddf49f7977e6a97128503f6b27: *none*
+ - Shape _:nf4460f4f5ddf49f7977e6a97128503f6b24: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*
+ - Shape _:nf4460f4f5ddf49f7977e6a97128503f6b12: *none*
+ - Shape cdifd:CDIFIdentifierTypeTermShape: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape _:nf4460f4f5ddf49f7977e6a97128503f6b22: *none*
+ - Shape _:nf4460f4f5ddf49f7977e6a97128503f6b23: *none*
+ - Shape _:nf4460f4f5ddf49f7977e6a97128503f6b13: *none*
+
+Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results
+Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:
+ - Shape skosv:conceptBroaderNotSelfShape: mat:organicmaterial,mat:earthmaterial
+ - Shape skosv:ConceptShape/sh:property/sh:or/rdf:first: *none*
+ - Shape _:nfcad6eae104649dc85f9b5d8292ea5ffb3: *none*
+ - Shape skosv:ConceptShape: mat:organicmaterial,mat:earthmaterial
+ - Shape skosv:prefLabelUniqueLangShape: mat:organicmaterial,mat:earthmaterial
+
+=== End SHACL ===
+

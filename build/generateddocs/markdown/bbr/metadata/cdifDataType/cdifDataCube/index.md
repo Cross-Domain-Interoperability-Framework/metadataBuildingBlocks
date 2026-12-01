@@ -144,15 +144,15 @@ use cdi:locator HDF5-style paths for each variable.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 [] a cdi:StructuredDataSet ;
-    cdif:hasPhysicalMapping [ cdi:locator "/pressure[*][*]" ;
-            cdif:format "float64" ;
-            cdif:formats_InstanceVariable ex:var-pressure ;
-            cdif:index 1 ;
-            cdif:physicalDataType "Numeric" ],
-        [ cdi:locator "/temperature[*][*]" ;
+    cdif:hasPhysicalMapping [ cdi:locator "/temperature[*][*]" ;
             cdif:format "float64" ;
             cdif:formats_InstanceVariable ex:var-temperature ;
             cdif:index 0 ;
+            cdif:physicalDataType "Numeric" ],
+        [ cdi:locator "/pressure[*][*]" ;
+            cdif:format "float64" ;
+            cdif:formats_InstanceVariable ex:var-pressure ;
+            cdif:index 1 ;
             cdif:physicalDataType "Numeric" ] .
 
 
@@ -186,6 +186,24 @@ properties:
             description: String that can be used by software to locate values of the
               variable in this physical dataset (DDI-CDI LocatorMapping.locator).
             x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/locator
+      - if:
+          required:
+          - '@type'
+          properties:
+            '@type':
+              contains:
+                const: cdif:TextMapping
+        then:
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTextMapping/schema.yaml
+      - if:
+          required:
+          - '@type'
+          properties:
+            '@type':
+              contains:
+                const: cdif:LocatorMapping
+        then:
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifLocatorMapping/schema.yaml
     x-jsonld-id: https://w3id.org/cdif/hasPhysicalMapping
 x-jsonld-prefixes:
   cdif: https://w3id.org/cdif/
@@ -196,7 +214,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifDataCube
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-12-01'
 
 ```
 

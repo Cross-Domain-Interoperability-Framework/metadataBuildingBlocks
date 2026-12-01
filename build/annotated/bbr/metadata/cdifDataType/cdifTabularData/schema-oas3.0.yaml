@@ -114,6 +114,96 @@ x-defs:
       dateOfLastChange: '2026-11-29'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifPhysicalMapping/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
+  cdif.bbr.metadata.cdifDataType.cdifTextMapping:
+    title: Text Mapping Type
+    description: Physical mapping for a variable in a delimited or fixed-width text
+      dataset. Extends cdifPhysicalMapping with text-format properties (column width
+      and number formatting). DDI-CDI TextMapping.
+    allOf:
+    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularData/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifPhysicalMapping
+    - type: object
+      properties:
+        '@type':
+          type: array
+          items:
+            type: string
+          contains:
+            enum:
+            - cdif:TextMapping
+          minItems: 1
+          description: A cdifTextMapping instance must be typed cdif:TextMapping (not
+            the base cdif:PhysicalMapping). It composes cdifPhysicalMapping via allOf
+            for its properties; the base @type accepts the physical-mapping family.
+        cdi:length:
+          type: integer
+          description: The column width if the tabular text is fixed width (TextMapping.length).
+          x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/length
+        cdi:defaultDecimalSeparator:
+          type: string
+          description: Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator).
+          x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/defaultDecimalSeparator
+        cdi:defaultDigitGroupSeparator:
+          type: string
+          description: Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator).
+          x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/defaultDigitGroupSeparator
+        cdif:displayLabel:
+          type: array
+          items:
+            type: string
+          description: Human-readable label(s) for display. CDIF simplification (plain
+            string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay.
+            Per the cdi/cdif namespace policy a structured-string type simplified
+            to a plain string is in the cdif namespace.
+          x-jsonld-id: https://w3id.org/cdif/displayLabel
+    x-jsonld-prefixes:
+      schema: http://schema.org/
+      cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+      cdif: https://w3id.org/cdif/
+    x-bblocks-metadata:
+      itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifTextMapping
+      register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
+      version: '0.1'
+      dateOfLastChange: '2026-11-29'
+    x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTextMapping/schema.yaml
+    x-schema-version: https://json-schema.org/draft/2020-12/schema
+  cdif.bbr.metadata.cdifDataType.cdifLocatorMapping:
+    title: Locator Mapping Type
+    description: Locates a variable's value(s) within a structured (hierarchical)
+      dataset such as XML or JSON, via a locator expression (e.g., XPath or JSONPath).
+      DDI-CDI LocatorMapping. Used in place of column-index/text mappings for cdi:StructuredDataSet
+      distributions.
+    allOf:
+    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularData/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifPhysicalMapping
+    - type: object
+      properties:
+        '@type':
+          type: array
+          items:
+            type: string
+          contains:
+            enum:
+            - cdif:LocatorMapping
+          minItems: 1
+          description: A cdifLocatorMapping instance must be typed cdif:LocatorMapping
+            (not cdif:PhysicalMapping).
+        cdi:locator:
+          type: string
+          description: Expression locating the variable's value(s) in the structured
+            document (XPath, JSONPath, pointer, etc.). LocatorMapping.locator.
+          x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/locator
+      required:
+      - cdi:locator
+    x-jsonld-prefixes:
+      schema: http://schema.org/
+      cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+      cdif: https://w3id.org/cdif/
+    x-bblocks-metadata:
+      itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifLocatorMapping
+      register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
+      version: '0.1'
+      dateOfLastChange: '2026-11-29'
+    x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifLocatorMapping/schema.yaml
+    x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.additionalProperty:
     type: object
     title: additionalProperty PropertyValue
@@ -757,8 +847,32 @@ properties:
   cdif:hasPhysicalMapping:
     type: array
     description: Links variables to their physical representation in this dataset.
+      An item typed cdif:TextMapping or cdif:LocatorMapping is also held to that specialization
+      (review K2, 2026-12-01); before, only the base was applied and a TextMapping's
+      own properties went unchecked.
     items:
-      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularData/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifPhysicalMapping
+      allOf:
+      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularData/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifPhysicalMapping
+      - if:
+          required:
+          - '@type'
+          properties:
+            '@type':
+              contains:
+                enum:
+                - cdif:TextMapping
+        then:
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularData/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifTextMapping
+      - if:
+          required:
+          - '@type'
+          properties:
+            '@type':
+              contains:
+                enum:
+                - cdif:LocatorMapping
+        then:
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularData/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifLocatorMapping
     x-jsonld-id: https://w3id.org/cdif/hasPhysicalMapping
   schema:additionalProperty:
     description: Soft-typed extension properties. The row and column counts live here
@@ -805,5 +919,5 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifTabularData
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-29'
+  dateOfLastChange: '2026-12-01'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

@@ -849,11 +849,11 @@ each cell in the cube.
 
 <https://example.org/struct/salesCube/pk> a cdif:Key ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/productCategory> ;
-            cdi:value 3 ],
-        [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/country> ;
             cdi:value 1 ],
+        [ a cdi:ComponentPosition ;
+            cdi:indexes <https://example.org/var/productCategory> ;
+            cdi:value 3 ],
         [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/quarter> ;
             cdi:value 2 ] .
@@ -1480,7 +1480,7 @@ then:
       - schema:distribution
 else:
   description: A CDIF dataset described by a data structure. Must declare conformance
-    to data_structure/1.1 and attach the structure to a distribution.
+    to data_structure/2.0 and attach the structure to a distribution.
   required:
   - schema:subjectOf
   - schema:distribution
