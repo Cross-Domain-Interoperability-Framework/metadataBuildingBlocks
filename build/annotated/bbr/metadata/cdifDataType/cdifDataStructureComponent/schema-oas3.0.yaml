@@ -382,7 +382,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-11-30'
+      dateOfLastChange: '2026-12-01'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifRepresentedVariable/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifInstanceVariable:
@@ -694,7 +694,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifDescriptorVariable
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-11-30'
+      dateOfLastChange: '2026-12-01'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDescriptorVariable/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.definedTerm:
@@ -1321,7 +1321,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifValueDomain
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-11-30'
+      dateOfLastChange: '2026-12-01'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifValueDomain/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.labeledLink:
@@ -1944,7 +1944,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifEnumerationDomain
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-11-30'
+      dateOfLastChange: '2026-12-01'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifEnumerationDomain/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist:
@@ -2089,7 +2089,13 @@ x-defs:
           on the codelist itself.\n\n**Relationship to skos:altLabel.** Alternate
           labels (acronyms,\nspelling variants, obsolete names) go on `skos:altLabel`,
           NOT on\n`prefLabel`. A concept scheme has exactly one preferred label per\nlanguage.\n"
-        type: string
+        anyOf:
+        - type: string
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/LanguageTaggedValue
+        - type: array
+          minItems: 1
+          items:
+            $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/LanguageTaggedValue
         x-jsonld-id: http://www.w3.org/2004/02/skos/core#prefLabel
       skos:definition:
         description: Formal explanation of the meaning or purpose of this concept
@@ -2217,7 +2223,13 @@ x-defs:
               `prefLabel`. A concept has exactly one preferred label per language.
 
               '
-            type: string
+            anyOf:
+            - type: string
+            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/LanguageTaggedValue
+            - type: array
+              minItems: 1
+              items:
+                $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/LanguageTaggedValue
             x-jsonld-id: http://www.w3.org/2004/02/skos/core#prefLabel
           skos:notation:
             description: Classification code for this concept within a scheme.
@@ -2254,6 +2266,22 @@ x-defs:
         - skos:inScheme
         - skos:prefLabel
         - skos:notation
+      LanguageTaggedValue:
+        type: object
+        description: An RDF literal value with a language tag, serialized as a JSON-LD
+          value object.
+        properties:
+          '@value':
+            type: string
+            description: The text content.
+          '@language':
+            type: string
+            description: BCP 47 language tag (e.g. en, en-GB, zh-Hant-TW).
+            pattern: ^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$
+        required:
+        - '@value'
+        - '@language'
+        additionalProperties: false
     x-jsonld-prefixes:
       skos: http://www.w3.org/2004/02/skos/core#
       dcterms: http://purl.org/dc/terms/
@@ -2262,7 +2290,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-11-30'
+      dateOfLastChange: '2026-12-01'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCodelist/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
 title: DDI-CDI Data Structure Component
@@ -2487,5 +2515,5 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-30'
+  dateOfLastChange: '2026-12-01'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

@@ -88,7 +88,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifEnumerationDomain",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-30"
+        "dateOfLastChange": "2026-12-01"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifEnumerationDomain/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -376,7 +376,21 @@
         },
         "skos:prefLabel": {
           "description": "Preferred lexical label for the concept scheme. Required. A single\nstring, a single language-tagged value, or an array of language-tagged\nvalues.\n\n**Uniqueness rule.** Each language should appear at most once in the\nset of prefLabel values. Two prefLabel values with duplicate `@language`\ntags are non-conformant. Consumers may reject or arbitrarily pick one.\n\n**Multilinguality.** For codelists intended for multilingual use,\nsupply an array of language-tagged values \u2014 one per supported locale.\nWhen a bare string is supplied (no `@language` tag), consumers treat\nit as untagged and MAY infer the language from the enclosing document's\n`@context` or from `schema:inLanguage` on the codelist itself.\n\n**Relationship to skos:altLabel.** Alternate labels (acronyms,\nspelling variants, obsolete names) go on `skos:altLabel`, NOT on\n`prefLabel`. A concept scheme has exactly one preferred label per\nlanguage.\n",
-          "type": "string",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifValueDomain/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/LanguageTaggedValue"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifValueDomain/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/LanguageTaggedValue"
+              }
+            }
+          ],
           "x-jsonld-id": "http://www.w3.org/2004/02/skos/core#prefLabel"
         },
         "skos:definition": {
@@ -520,7 +534,21 @@
             },
             "skos:prefLabel": {
               "description": "Preferred lexical label for this concept. A single string,\na single language-tagged value, or an array of language-tagged values.\nEach language should appear at most once.\n\n**Uniqueness rule.** Each language should appear at most once in the\nset of prefLabel values. Two prefLabel values with duplicate `@language`\ntags are non-conformant. Consumers may reject or arbitrarily pick one.\n\n**Relationship to skos:altLabel.** Alternate labels (acronyms,\nspelling variants, obsolete names) go on `skos:altLabel`, NOT on\n`prefLabel`. A concept has exactly one preferred label per language.\n",
-              "type": "string",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifValueDomain/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/LanguageTaggedValue"
+                },
+                {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifValueDomain/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/LanguageTaggedValue"
+                  }
+                }
+              ],
               "x-jsonld-id": "http://www.w3.org/2004/02/skos/core#prefLabel"
             },
             "skos:notation": {
@@ -572,6 +600,26 @@
             "skos:prefLabel",
             "skos:notation"
           ]
+        },
+        "LanguageTaggedValue": {
+          "type": "object",
+          "description": "An RDF literal value with a language tag, serialized as a JSON-LD value object.",
+          "properties": {
+            "@value": {
+              "type": "string",
+              "description": "The text content."
+            },
+            "@language": {
+              "type": "string",
+              "description": "BCP 47 language tag (e.g. en, en-GB, zh-Hant-TW).",
+              "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
+            }
+          },
+          "required": [
+            "@value",
+            "@language"
+          ],
+          "additionalProperties": false
         }
       },
       "x-jsonld-prefixes": {
@@ -583,7 +631,7 @@
         "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-30"
+        "dateOfLastChange": "2026-12-01"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCodelist/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -1586,7 +1634,7 @@
     "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifValueDomain",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-11-30"
+    "dateOfLastChange": "2026-12-01"
   },
   "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
 }
