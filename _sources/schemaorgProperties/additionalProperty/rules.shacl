@@ -48,18 +48,27 @@ cdifd:CDIFadditionalPropertyShape
         ]; 
         
      
+    # Presence and value are separate shapes, each with its own message (as in
+    # variableMeasured/rules.shacl). Until 2026-12-01 a ")];" closed the one shape before its
+    # message, which attached to the node shape instead, and that message described only the
+    # value, so it would have told a record with no propertyID that its value had the wrong form.
     sh:property [
-        sh:path schema:propertyID;
+        sh:path schema:propertyID ;
         sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "An additional property should have a schema:propertyID identifying the kind of property it represents."
+    ] ;
+    sh:property [
+        sh:path schema:propertyID ;
         sh:severity sh:Warning ;
         sh:or (
         	[sh:nodeKind sh:IRI]
         	[sh:datatype xsd:string ;
                sh:minLength 5 ]
         	[sh:class schema:DefinedTerm ]
-        )];
-        sh:message "The propertyID identifies the kind of property represented by the variable. a propertyID must be a uri reference, a name string, or a schema:DefinedTerm"
-        ;
+        ) ;
+        sh:message "The propertyID identifies the kind of property represented. A propertyID must be a URI reference, a name string, or a schema:DefinedTerm."
+    ] ;
 		
     sh:message "the context of an identifier, the PropertyValue provides the identifier value string-- either as a schema:value or a url. The value can be either a full URI or identifier token part of URI if a url is provided. url value must be a resolvable URI that identifies the resource."
      .
