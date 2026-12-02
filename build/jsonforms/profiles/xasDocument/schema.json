@@ -2561,22 +2561,19 @@
       "description": "Schema.org PropertyValue-based variableMeasured. Defines properties for a measured variable in a dataset, typed as schema:PropertyValue.",
       "if": {
         "required": [
-          "cdif:isDefinedBy_RepresentedVariable"
-        ]
+          "cdif:role"
+        ],
+        "properties": {
+          "cdif:role": {
+            "default": "Attribute",
+            "type": "string"
+          }
+        }
       },
       "then": {
-        "properties": {
-          "cdi:takesSubstantiveValuesFrom": false,
-          "cdi:takesSentinelValuesFrom": false,
-          "cdif:hasIntendedDataType": false,
-          "cdif:describedUnitOfMeasure": false,
-          "cdif:unitOfMeasureKind": false,
-          "cdi:measures": false,
-          "cdif:externalDefinition": false,
-          "cdif:uses_Concept": false,
-          "cdif:definition": false
-        },
-        "description": "When cdif:isDefinedBy_RepresentedVariable is present, the represented-variable-level properties live on that RepresentedVariable and may not be declared inline on the InstanceVariable."
+        "required": [
+          "cdif:qualifies"
+        ]
       }
     },
     "Concept": {
