@@ -15,28 +15,59 @@
 # 1000 Genomes data collections on ftp://, NCBI GEO on ftp:// or a cloud bucket on
 # s3:// or gs://. derivedFrom's CreativeWork branch uses the same pattern.
 #
-# A Warning, not a Violation, as of 2026-11-19. The target is the CLASS, so the
-# rule reaches every schema:CreativeWork in the graph, not only the slots that
-# $ref this block (schema:license, conditionsOfAccess, publishingPrinciples,
-# documentation, termsOfService, spdx:license, cdif:externalDefinition,
-# prov:wasDerivedFrom). An intermediate provenance result typed CreativeWork with
-# no web location -- a code assignment, a theme -- was a Violation though nothing
-# about it is wrong (profile-provenance-draft, SCENARIO_qualitative.md). The same
-# over-reach as action/rules.shacl's type-selected target (CLAUDE.md). In those
-# slots the JSON Schema still REQUIRES schema:url of a CreativeWork (schema.yaml's
-# if/then), so a labeled link without one still fails there; the SHACL is now
-# advisory everywhere else.
+# Presence and value are two shapes, each selected by what makes it true (review
+# SH-2.1, M4). Until 2026-12-02 one shape targeted the CLASS schema:CreativeWork and
+# asked every node of that type for a url: an intermediate provenance result typed
+# CreativeWork with no web location (profile-provenance-draft,
+# SCENARIO_qualitative.md), or a catalog record or dataset that also declared
+# CreativeWork. That was made a Warning on 2026-11-19; the target is fixed here.
+#
+# Presence follows the JSON Schema, which requires schema:url of a CreativeWork only
+# in the slots that $ref this block (schema.yaml's if/then): the CreativeWork-typed
+# values of the properties listed in the target. A value of those properties that is
+# a string, a bare {@id} reference or another class is not selected. Still a Warning.
+# The list is the reverse-$ref set of labeledLink, measured 2026-12-02: cdifCore
+# (license, conditionsOfAccess, publishingPrinciples, and prov:wasDerivedFrom through
+# derivedFrom), webAPI and cdifOpenApi (documentation, termsOfService, spdx:license),
+# cdifRepresentedVariable (cdif:externalDefinition), variableMeasured (schema:url). A
+# new slot that $refs labeledLink must be added here.
 cdifd:CDIFLabeledLinkShape
     a sh:NodeShape ;
-    sh:targetClass schema:CreativeWork ;
-	sh:property [
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            PREFIX spdx: <http://spdx.org/rdf/terms#>
+            PREFIX cdif: <https://w3id.org/cdif/>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            SELECT DISTINCT ?this WHERE {
+                ?s (schema:license|schema:conditionsOfAccess|schema:publishingPrinciples
+                    |schema:documentation|schema:termsOfService|spdx:license
+                    |cdif:externalDefinition|prov:wasDerivedFrom|schema:url) ?this .
+                ?this a schema:CreativeWork .
+            }
+        """ ;
+    ] ;
+    sh:property [
         sh:path schema:url ;
         sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "A labeled link (a schema:CreativeWork given as a licence, terms of service, documentation, publishing principles, conditions of access, external definition or source) should have a schema:url."
+        ]
+        .
+
+# The url's form, wherever a CreativeWork carries one. Selected by class on purpose:
+# it says nothing about a node with no url, so it cannot over-reach, and it keeps the
+# block's own standalone examples checked.
+cdifd:CDIFLabeledLinkUrlValueShape
+    a sh:NodeShape ;
+    sh:targetClass schema:CreativeWork ;
+    sh:property [
+        sh:path schema:url ;
         sh:datatype xsd:string ;
-        # sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$";
         sh:pattern "^(https?|ftps?|sftp|s3|gs)://[^\\s]+$" ;
         sh:severity sh:Warning ;
-        sh:message "A schema:CreativeWork should have a schema:url, an http(s), ftp(s), sftp, s3 or gs URL. Whether it resolves is not tested."
+        sh:message "A schema:CreativeWork's schema:url should be an http(s), ftp(s), sftp, s3 or gs URL. Whether it resolves is not tested."
         ]
         .
 
@@ -67,11 +98,11 @@ cdifd:CDIFLabeledLinkShape
 # and CDIF's own corpus could not have caught it because every example here
 # declares both co-types.
 #
-# The url requirement is unchanged for anything that IS a CreativeWork:
-# CDIFLabeledLinkShape above targets schema:CreativeWork and asks for it there (a
-# Warning since 2026-11-19; the JSON Schema still requires it in the slots that use
-# this block), so CDIF's own relation examples -- which declare both types -- still
-# need one. What changed is only that being a dcat:Relationship no longer implies it.
+# The url requirement is unchanged for a CreativeWork in a labeled-link slot:
+# CDIFLabeledLinkShape above asks for it there (a Warning since 2026-11-19, and
+# selected by slot rather than by class since 2026-12-02, matching the JSON Schema),
+# so CDIF's own relation examples -- which declare both types -- still need one.
+# What changed is only that being a dcat:Relationship no longer implies it.
 #
 # This finishes 412782113, which removed the unsatisfiable dcat:Relationship
 # co-type mandate from the schema and claimed "Schema and SHACL now agree". They
