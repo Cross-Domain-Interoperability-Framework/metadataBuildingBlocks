@@ -2,9 +2,350 @@
   "title": "Validation report for cdif.bbr.metadata.schemaorgProperties.dataDownload - DataDownload",
   "bblockName": "DataDownload",
   "bblockId": "cdif.bbr.metadata.schemaorgProperties.dataDownload",
-  "generated": "2026-12-02T20:12:21.190194+00:00",
+  "generated": "2026-12-02T20:32:05.577041+00:00",
   "result": true,
   "items": [
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/schemaorgProperties/dataDownload/tests/checksum-fail.json",
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/dataDownload/tests/checksum-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using checksum-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "checksum-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD checksum-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "checksum-fail.ttl",
+              "size": 26,
+              "isError": false,
+              "message": "Output Turtle checksum-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "'spdx:checksumValue' is a required property",
+              "isError": true,
+              "message": "ValidationError: 'spdx:checksumValue' is a required property\n\nFailed validating 'required' in schema['properties']['spdx:checksum']:\n    {'type': 'object',\n     'description': 'A string value calculated from the content of the '\n                    'resource representation, used to test if content has '\n                    'been modified. The checksum is a property of a '\n                    'particular distribution/DataDownload.',\n     'properties': {'@type': {'type': 'array',\n                              'items': {'type': 'string'},\n                              'contains': {'const': 'spdx:Checksum'},\n                              'minItems': 1},\n                    'spdx:algorithm': {'type': 'string'},\n                    'spdx:checksumValue': {'type': 'string'}},\n     'required': ['@type', 'spdx:algorithm', 'spdx:checksumValue']}\n\nOn instance['spdx:checksum']:\n    {'@type': ['spdx:Checksum'], 'spdx:algorithm': 'MD5'}"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
+              "graph": "@prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode [ a spdx:Checksum ;\n                    spdx:algorithm \"MD5\" ] ;\n            sh:resultMessage \"an spdx:Checksum must give its spdx:checksumValue as a string.\" ;\n            sh:resultPath spdx:checksumValue ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape cdifd:checksumValueProperty ] .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/dataDownload/rules.shacl: 1 violation"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "Nd3fc820b91c247d78958c10cc176a1cb",
+              "resultPath": "spdx:checksumValue",
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+              "sourceShape": "https://cdif.org/validation/0.1/shacl#checksumValueProperty",
+              "sourceShapeDescription": "cdifd:checksumValueProperty",
+              "value": null,
+              "resultMessage": "an spdx:Checksum must give its spdx:checksumValue as a string.",
+              "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:MinCountConstraintComponent):\n  Source shape: cdifd:checksumValueProperty\n  Focus node: _:Nd3fc820b91c247d78958c10cc176a1cb\n  Result path: spdx:checksumValue\n  Message: an spdx:Checksum must give its spdx:checksumValue as a string."
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
+              "focusNodes": {
+                "<https://www.ogc.org/rules/template/#ConformsToInfo>": {
+                  "nodes": [
+                    "_:N666d08d8dd364db0b296a27db38a9308"
+                  ]
+                },
+                "cdifd:CDIFCollectionDownloadHasPartShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDataDownloadContentUrlValueShape": {
+                  "nodes": []
+                },
+                "cdifd:checksumNode": {
+                  "nodes": [
+                    "_:Nd3fc820b91c247d78958c10cc176a1cb"
+                  ]
+                },
+                "cdifd:CDIFDataDownloadShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape <https://www.ogc.org/rules/template/#ConformsToInfo>: _:N666d08d8dd364db0b296a27db38a9308\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:checksumNode: _:Nd3fc820b91c247d78958c10cc176a1cb\n - Shape cdifd:CDIFDataDownloadShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
+              "focusNodes": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb26": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb7": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb6": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb8": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb10": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb33": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb4": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb19": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb5": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb26: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb7: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb6: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb8: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb10: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb33: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb4: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb19: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb5: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/identifier/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
+              "focusNodes": {
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b21": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b13": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b23": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b20": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b12": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b25": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b22": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b21: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b13: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b23: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b20: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b12: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b25: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b22: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "focusNodes": {
+                "skosv:ConceptShape": {
+                  "nodes": []
+                },
+                "skosv:prefLabelUniqueLangShape": {
+                  "nodes": []
+                },
+                "skosv:conceptBroaderNotSelfShape": {
+                  "nodes": []
+                },
+                "skosv:ConceptShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nc4ba51b82bd44123810497a9308405e1b3": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape skosv:ConceptShape: *none*\n - Shape skosv:prefLabelUniqueLangShape: *none*\n - Shape skosv:conceptBroaderNotSelfShape: *none*\n - Shape skosv:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:nc4ba51b82bd44123810497a9308405e1b3: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/organization/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
+              "focusNodes": {
+                "cdifd:CDIFOrganizationShape": {
+                  "nodes": [
+                    "<https://ror.org/347237>"
+                  ]
+                },
+                "_:n1c7f4c60e9b04715ab48c0d8ae54666ab3": {
+                  "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape: <https://ror.org/347237>\n - Shape _:n1c7f4c60e9b04715ab48c0d8ae54666ab3: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/person/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/person/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/person/rules.shacl",
+              "focusNodes": {
+                "cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFContactPointShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:affiliationProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nb904b3d9cdc6411cad34301de18a69dbb22": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:contactPointProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFContactPointShape": {
+                  "nodes": [
+                    "<https://orcid.org/3333-4444-5565>/schema1:contactPoint"
+                  ]
+                },
+                "cdifd:CDIFPersonShape": {
+                  "nodes": [
+                    "<https://orcid.org/3333-4444-5565>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/person/rules.shacl:\n - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*\n - Shape _:nb904b3d9cdc6411cad34301de18a69dbb22: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape: <https://orcid.org/3333-4444-5565>/schema1:contactPoint\n - Shape cdifd:CDIFPersonShape: <https://orcid.org/3333-4444-5565>\n"
+            }
+          ]
+        }
+      ]
+    },
     {
       "source": {
         "type": "TEST_RESOURCE",
@@ -66,7 +407,7 @@
               "exception": "ValidationError",
               "errorMessage": "'schema:contentUrl' is a required property",
               "isError": true,
-              "message": "ValidationError: 'schema:contentUrl' is a required property\n\nFailed validating 'required' in schema['allOf'][0]['then']:\n    {'required': ['schema:contentUrl']}\n\nOn instance:\n    {'@context': {'schema': 'http://schema.org/',\n                  'ex': 'https://example.org/',\n                  'xsd': 'http://www.w3.org/2001/XMLSchema#',\n                  'dcterms': 'http://purl.org/dc/terms/'},\n     '@type': ['schema:DataDownload'],\n     'schema:name': 'Water levels in Beartooth reservoir, 1992-2020',\n     'schema:encodingFormat': ['text/csv'],\n     'spdx:checksum': {'@type': ['spdx:Checksum'],\n                       'spdx:algorithm': 'MD5',\n                       'spdx:checksumValue': 'd41d8cd98f00b204e9800998ecf8427e'},\n     'schema:provider': [{'@id': 'https://orcid.org/3333-4444-5565',\n                          '@type': ['schema:Person'],\n                          'schema:name': 'Severus Data',\n                          'schema:alternateName': 'the datameister',\n                          'schema:affiliation': {'@id': 'https://ror.org/347237',\n                                                 '@type': ['schema:Organization'],\n                                                 'schema:additionalType': ['Data '\n                                                                           'repository'],\n                                                 'schema:name': 'Houndstooth '\n                                                                'Data '\n                                                                'Repository',\n                                                 'schema:identifier': 'https://ror.org/347237'},\n                          'schema:contactPoint': {'@type': ['schema:ContactPoint'],\n                                                  'schema:email': 'joe@email.org'},\n                          'schema:description': 'Earth Science Data '\n                                                'Custodian',\n                          'schema:identifier': {'@type': ['schema:PropertyValue'],\n                                                'schema:propertyID': {'@id': 'https://registry.identifiers.org/registry/orcid'},\n                                                'schema:value': '3333-4444-5565',\n                                                'schema:url': 'https://orcid.org/3333-4444-5565'}}],\n     'dcterms:conformsTo': [{'@id': 'http://www.opengis.net/def/nil/OGC/0/missing'}]}"
+              "message": "ValidationError: 'schema:contentUrl' is a required property\n\nFailed validating 'required' in schema['allOf'][0]['then']:\n    {'required': ['schema:contentUrl']}\n\nOn instance:\n    {'@context': {'schema': 'http://schema.org/',\n                  'ex': 'https://example.org/',\n                  'xsd': 'http://www.w3.org/2001/XMLSchema#',\n                  'dcterms': 'http://purl.org/dc/terms/',\n                  'spdx': 'http://spdx.org/rdf/terms#'},\n     '@type': ['schema:DataDownload'],\n     'schema:name': 'Water levels in Beartooth reservoir, 1992-2020',\n     'schema:encodingFormat': ['text/csv'],\n     'spdx:checksum': {'@type': ['spdx:Checksum'],\n                       'spdx:algorithm': 'MD5',\n                       'spdx:checksumValue': 'd41d8cd98f00b204e9800998ecf8427e'},\n     'schema:provider': [{'@id': 'https://orcid.org/3333-4444-5565',\n                          '@type': ['schema:Person'],\n                          'schema:name': 'Severus Data',\n                          'schema:alternateName': 'the datameister',\n                          'schema:affiliation': {'@id': 'https://ror.org/347237',\n                                                 '@type': ['schema:Organization'],\n                                                 'schema:additionalType': ['Data '\n                                                                           'repository'],\n                                                 'schema:name': 'Houndstooth '\n                                                                'Data '\n                                                                'Repository',\n                                                 'schema:identifier': 'https://ror.org/347237'},\n                          'schema:contactPoint': {'@type': ['schema:ContactPoint'],\n                                                  'schema:email': 'joe@email.org'},\n                          'schema:description': 'Earth Science Data '\n                                                'Custodian',\n                          'schema:identifier': {'@type': ['schema:PropertyValue'],\n                                                'schema:propertyID': {'@id': 'https://registry.identifiers.org/registry/orcid'},\n                                                'schema:value': '3333-4444-5565',\n                                                'schema:url': 'https://orcid.org/3333-4444-5565'}}],\n     'dcterms:conformsTo': [{'@id': 'http://www.opengis.net/def/nil/OGC/0/missing'}]}"
             }
           ]
         },
@@ -77,14 +418,14 @@
             {
               "op": "shacl-report",
               "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
-              "graph": "@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix ns1: <spdx:> .\n@prefix schema1: <http://schema.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode [ a schema1:DataDownload ;\n                    dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;\n                    schema1:encodingFormat \"text/csv\" ;\n                    schema1:name \"Water levels in Beartooth reservoir, 1992-2020\" ;\n                    schema1:provider <https://orcid.org/3333-4444-5565> ;\n                    ns1:checksum [ a ns1:Checksum ;\n                            ns1:algorithm \"MD5\" ;\n                            ns1:checksumValue \"d41d8cd98f00b204e9800998ecf8427e\" ] ] ;\n            sh:resultMessage \"a DataDownload must have a schema:contentUrl that will get the described resource (unless it is also typed schema:Collection and lists its members in schema:hasPart, or is the schema:result of an Action)\" ;\n            sh:resultPath schema1:contentUrl ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"a DataDownload must have a schema:contentUrl that will get the described resource (unless it is also typed schema:Collection and lists its members in schema:hasPart, or is the schema:result of an Action)\" ;\n                    sh:minCount 1 ;\n                    sh:path schema1:contentUrl ] ] .\n\n",
+              "graph": "@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix schema1: <http://schema.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode [ a schema1:DataDownload ;\n                    dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;\n                    schema1:encodingFormat \"text/csv\" ;\n                    schema1:name \"Water levels in Beartooth reservoir, 1992-2020\" ;\n                    schema1:provider <https://orcid.org/3333-4444-5565> ;\n                    spdx:checksum [ a spdx:Checksum ;\n                            spdx:algorithm \"MD5\" ;\n                            spdx:checksumValue \"d41d8cd98f00b204e9800998ecf8427e\" ] ] ;\n            sh:resultMessage \"a DataDownload must have a schema:contentUrl that will get the described resource (unless it is also typed schema:Collection and lists its members in schema:hasPart, or is the schema:result of an Action)\" ;\n            sh:resultPath schema1:contentUrl ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"a DataDownload must have a schema:contentUrl that will get the described resource (unless it is also typed schema:Collection and lists its members in schema:hasPart, or is the schema:result of an Action)\" ;\n                    sh:minCount 1 ;\n                    sh:path schema1:contentUrl ] ] .\n\n",
               "isError": false,
               "message": "Validation result for _sources/schemaorgProperties/dataDownload/rules.shacl: 1 violation"
             },
             {
               "op": "shacl-result",
               "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "N115c0c4c3ca6430badecd326f6fce2d7",
+              "focusNode": "Ndfb64e0e25b540d3bbe668f8396aecb8",
               "resultPath": "schema1:contentUrl",
               "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
               "sourceShape": null,
@@ -94,28 +435,33 @@
               "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
               "isError": true,
               "severity": "error",
-              "message": "Violation (sh:MinCountConstraintComponent):\n  Source shape: cdifd:CDIFDataDownloadShape/sh:property (path schema1:contentUrl)\n  Focus node: _:N115c0c4c3ca6430badecd326f6fce2d7\n  Result path: schema1:contentUrl\n  Message: a DataDownload must have a schema:contentUrl that will get the described resource (unless it is also typed schema:Collection and lists its members in schema:hasPart, or is the schema:result of an Action)"
+              "message": "Violation (sh:MinCountConstraintComponent):\n  Source shape: cdifd:CDIFDataDownloadShape/sh:property (path schema1:contentUrl)\n  Focus node: _:Ndfb64e0e25b540d3bbe668f8396aecb8\n  Result path: schema1:contentUrl\n  Message: a DataDownload must have a schema:contentUrl that will get the described resource (unless it is also typed schema:Collection and lists its members in schema:hasPart, or is the schema:result of an Action)"
             },
             {
               "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
               "focusNodes": {
-                "cdifd:CDIFCollectionDownloadHasPartShape": {
-                  "nodes": []
+                "<https://www.ogc.org/rules/template/#ConformsToInfo>": {
+                  "nodes": [
+                    "_:Ndfb64e0e25b540d3bbe668f8396aecb8"
+                  ]
                 },
-                "cdifd:CDIFDataDownloadShape": {
+                "cdifd:CDIFCollectionDownloadHasPartShape": {
                   "nodes": []
                 },
                 "cdifd:CDIFDataDownloadContentUrlValueShape": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/template/#ConformsToInfo>": {
+                "cdifd:checksumNode": {
                   "nodes": [
-                    "_:N115c0c4c3ca6430badecd326f6fce2d7"
+                    "_:N763993ab1cd2416eaf629e646dfa1eef"
                   ]
+                },
+                "cdifd:CDIFDataDownloadShape": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape <https://www.ogc.org/rules/template/#ConformsToInfo>: _:N115c0c4c3ca6430badecd326f6fce2d7\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape <https://www.ogc.org/rules/template/#ConformsToInfo>: _:Ndfb64e0e25b540d3bbe668f8396aecb8\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:checksumNode: _:N763993ab1cd2416eaf629e646dfa1eef\n - Shape cdifd:CDIFDataDownloadShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -127,22 +473,16 @@
             {
               "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
               "focusNodes": {
-                "_:n1e8874704b174743a30203c46d346080b19": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb26": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb7": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb6": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "_:n1e8874704b174743a30203c46d346080b26": {
-                  "nodes": []
-                },
-                "cdifd:CDIFDefinedTermShape": {
-                  "nodes": []
-                },
-                "_:n1e8874704b174743a30203c46d346080b7": {
-                  "nodes": []
-                },
-                "_:n1e8874704b174743a30203c46d346080b10": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first": {
@@ -151,24 +491,30 @@
                 "cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b8": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb8": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b4": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb10": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b5": {
+                "cdifd:CDIFDefinedTermShape": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b33": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb33": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b6": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb4": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb19": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb5": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:n1e8874704b174743a30203c46d346080b19: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b26: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b7: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b10: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b8: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b4: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b5: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b33: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b6: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb26: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb7: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb6: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb8: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb10: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb33: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb4: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb19: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb5: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -180,48 +526,48 @@
             {
               "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
               "focusNodes": {
-                "_:ndee783af883e4fe58446d29360f5b6f3b25": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierTypeTermShape": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b13": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierShape": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b23": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b20": {
-                  "nodes": []
-                },
                 "cdifd:CDIFIdentifierShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b12": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b21": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "_:ndee783af883e4fe58446d29360f5b6f3b22": {
+                "cdifd:CDIFIdentifierShape": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b21": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b13": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b23": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b20": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b12": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b25": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b22": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b25: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b13: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b23: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b20: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b12: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b21: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b22: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b21: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b13: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b23: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b20: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b12: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b25: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b22: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -233,24 +579,24 @@
             {
               "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
               "focusNodes": {
-                "_:n154f7f6681724bdba8124b4649a74340b3": {
-                  "nodes": []
-                },
                 "skosv:ConceptShape": {
                   "nodes": []
                 },
                 "skosv:prefLabelUniqueLangShape": {
                   "nodes": []
                 },
+                "skosv:conceptBroaderNotSelfShape": {
+                  "nodes": []
+                },
                 "skosv:ConceptShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "skosv:conceptBroaderNotSelfShape": {
+                "_:nc4ba51b82bd44123810497a9308405e1b3": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:n154f7f6681724bdba8124b4649a74340b3: *none*\n - Shape skosv:ConceptShape: *none*\n - Shape skosv:prefLabelUniqueLangShape: *none*\n - Shape skosv:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape skosv:conceptBroaderNotSelfShape: *none*\n"
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape skosv:ConceptShape: *none*\n - Shape skosv:prefLabelUniqueLangShape: *none*\n - Shape skosv:conceptBroaderNotSelfShape: *none*\n - Shape skosv:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:nc4ba51b82bd44123810497a9308405e1b3: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -267,18 +613,18 @@
                     "<https://ror.org/347237>"
                   ]
                 },
-                "_:n0ca917601b1f44ebab9de088d4cd2464b3": {
-                  "nodes": []
-                },
-                "cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first": {
+                "_:n1c7f4c60e9b04715ab48c0d8ae54666ab3": {
                   "nodes": []
                 },
                 "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
                   "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape: <https://ror.org/347237>\n - Shape _:n0ca917601b1f44ebab9de088d4cd2464b3: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape: <https://ror.org/347237>\n - Shape _:n1c7f4c60e9b04715ab48c0d8ae54666ab3: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -290,27 +636,37 @@
             {
               "shaclFile": "_sources/schemaorgProperties/person/rules.shacl",
               "focusNodes": {
-                "cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:CDIFPersonShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:affiliationProperty/sh:or/rdf:first": {
+                "cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
-                "cdifd:CDIFPersonShape": {
-                  "nodes": [
-                    "<https://orcid.org/3333-4444-5565>"
-                  ]
+                "cdifd:CDIFContactPointShape/sh:or/rdf:first": {
+                  "nodes": []
                 },
-                "_:n87f4553cb2794be7ab8121c65693c083b22": {
+                "cdifd:affiliationProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nb904b3d9cdc6411cad34301de18a69dbb22": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:contactPointProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:CDIFContactPointShape": {
@@ -318,24 +674,14 @@
                     "<https://orcid.org/3333-4444-5565>/schema1:contactPoint"
                   ]
                 },
-                "cdifd:contactPointProperty/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:CDIFContactPointShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:maintainerOrProviderContactPointShape": {
-                  "nodes": []
-                },
-                "cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
+                "cdifd:CDIFPersonShape": {
+                  "nodes": [
+                    "<https://orcid.org/3333-4444-5565>"
+                  ]
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/person/rules.shacl:\n - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape: <https://orcid.org/3333-4444-5565>\n - Shape _:n87f4553cb2794be7ab8121c65693c083b22: *none*\n - Shape cdifd:CDIFContactPointShape: <https://orcid.org/3333-4444-5565>/schema1:contactPoint\n - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/person/rules.shacl:\n - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*\n - Shape _:nb904b3d9cdc6411cad34301de18a69dbb22: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape: <https://orcid.org/3333-4444-5565>/schema1:contactPoint\n - Shape cdifd:CDIFPersonShape: <https://orcid.org/3333-4444-5565>\n"
             }
           ]
         }
@@ -402,7 +748,7 @@
               "exception": "ValidationError",
               "errorMessage": "'schema:hasPart' is a required property",
               "isError": true,
-              "message": "ValidationError: 'schema:hasPart' is a required property\n\nFailed validating 'required' in schema['allOf'][0]['else']:\n    {'required': ['schema:hasPart']}\n\nOn instance:\n    {'@context': {'schema': 'http://schema.org/',\n                  'ex': 'https://example.org/',\n                  'xsd': 'http://www.w3.org/2001/XMLSchema#',\n                  'dcterms': 'http://purl.org/dc/terms/'},\n     '@type': ['schema:DataDownload', 'schema:Collection'],\n     'schema:name': 'Beartooth reservoir water levels, archive',\n     'schema:contentUrl': 'https://example.org/data/beartooth.zip',\n     'schema:encodingFormat': ['application/zip'],\n     'spdx:checksum': {'@type': ['spdx:Checksum'],\n                       'spdx:algorithm': 'MD5',\n                       'spdx:checksumValue': 'd41d8cd98f00b204e9800998ecf8427e'},\n     'schema:provider': [{'@id': 'https://orcid.org/3333-4444-5565',\n                          '@type': ['schema:Person'],\n                          'schema:name': 'Severus Data',\n                          'schema:alternateName': 'the datameister',\n                          'schema:affiliation': {'@id': 'https://ror.org/347237',\n                                                 '@type': ['schema:Organization'],\n                                                 'schema:additionalType': ['Data '\n                                                                           'repository'],\n                                                 'schema:name': 'Houndstooth '\n                                                                'Data '\n                                                                'Repository',\n                                                 'schema:identifier': 'https://ror.org/347237'},\n                          'schema:contactPoint': {'@type': ['schema:ContactPoint'],\n                                                  'schema:email': 'joe@email.org'},\n                          'schema:description': 'Earth Science Data '\n                                                'Custodian',\n                          'schema:identifier': {'@type': ['schema:PropertyValue'],\n                                                'schema:propertyID': {'@id': 'https://registry.identifiers.org/registry/orcid'},\n                                                'schema:value': '3333-4444-5565',\n                                                'schema:url': 'https://orcid.org/3333-4444-5565'}}],\n     'dcterms:conformsTo': [{'@id': 'http://www.opengis.net/def/nil/OGC/0/missing'}]}"
+              "message": "ValidationError: 'schema:hasPart' is a required property\n\nFailed validating 'required' in schema['allOf'][0]['else']:\n    {'required': ['schema:hasPart']}\n\nOn instance:\n    {'@context': {'schema': 'http://schema.org/',\n                  'ex': 'https://example.org/',\n                  'xsd': 'http://www.w3.org/2001/XMLSchema#',\n                  'dcterms': 'http://purl.org/dc/terms/',\n                  'spdx': 'http://spdx.org/rdf/terms#'},\n     '@type': ['schema:DataDownload', 'schema:Collection'],\n     'schema:name': 'Beartooth reservoir water levels, archive',\n     'schema:contentUrl': 'https://example.org/data/beartooth.zip',\n     'schema:encodingFormat': ['application/zip'],\n     'spdx:checksum': {'@type': ['spdx:Checksum'],\n                       'spdx:algorithm': 'MD5',\n                       'spdx:checksumValue': 'd41d8cd98f00b204e9800998ecf8427e'},\n     'schema:provider': [{'@id': 'https://orcid.org/3333-4444-5565',\n                          '@type': ['schema:Person'],\n                          'schema:name': 'Severus Data',\n                          'schema:alternateName': 'the datameister',\n                          'schema:affiliation': {'@id': 'https://ror.org/347237',\n                                                 '@type': ['schema:Organization'],\n                                                 'schema:additionalType': ['Data '\n                                                                           'repository'],\n                                                 'schema:name': 'Houndstooth '\n                                                                'Data '\n                                                                'Repository',\n                                                 'schema:identifier': 'https://ror.org/347237'},\n                          'schema:contactPoint': {'@type': ['schema:ContactPoint'],\n                                                  'schema:email': 'joe@email.org'},\n                          'schema:description': 'Earth Science Data '\n                                                'Custodian',\n                          'schema:identifier': {'@type': ['schema:PropertyValue'],\n                                                'schema:propertyID': {'@id': 'https://registry.identifiers.org/registry/orcid'},\n                                                'schema:value': '3333-4444-5565',\n                                                'schema:url': 'https://orcid.org/3333-4444-5565'}}],\n     'dcterms:conformsTo': [{'@id': 'http://www.opengis.net/def/nil/OGC/0/missing'}]}"
             }
           ]
         },
@@ -413,14 +759,14 @@
             {
               "op": "shacl-report",
               "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
-              "graph": "@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix ns1: <spdx:> .\n@prefix schema1: <http://schema.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode [ a schema1:Collection,\n                        schema1:DataDownload ;\n                    dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;\n                    schema1:contentUrl \"https://example.org/data/beartooth.zip\" ;\n                    schema1:encodingFormat \"application/zip\" ;\n                    schema1:name \"Beartooth reservoir water levels, archive\" ;\n                    schema1:provider <https://orcid.org/3333-4444-5565> ;\n                    ns1:checksum [ a ns1:Checksum ;\n                            ns1:algorithm \"MD5\" ;\n                            ns1:checksumValue \"d41d8cd98f00b204e9800998ecf8427e\" ] ] ;\n            sh:resultMessage \"a DataDownload typed schema:Collection (an archive or bundle) must list its component files in schema:hasPart\" ;\n            sh:resultPath schema1:hasPart ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"a DataDownload typed schema:Collection (an archive or bundle) must list its component files in schema:hasPart\" ;\n                    sh:minCount 1 ;\n                    sh:path schema1:hasPart ] ] .\n\n",
+              "graph": "@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix schema1: <http://schema.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode [ a schema1:Collection,\n                        schema1:DataDownload ;\n                    dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;\n                    schema1:contentUrl \"https://example.org/data/beartooth.zip\" ;\n                    schema1:encodingFormat \"application/zip\" ;\n                    schema1:name \"Beartooth reservoir water levels, archive\" ;\n                    schema1:provider <https://orcid.org/3333-4444-5565> ;\n                    spdx:checksum [ a spdx:Checksum ;\n                            spdx:algorithm \"MD5\" ;\n                            spdx:checksumValue \"d41d8cd98f00b204e9800998ecf8427e\" ] ] ;\n            sh:resultMessage \"a DataDownload typed schema:Collection (an archive or bundle) must list its component files in schema:hasPart\" ;\n            sh:resultPath schema1:hasPart ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"a DataDownload typed schema:Collection (an archive or bundle) must list its component files in schema:hasPart\" ;\n                    sh:minCount 1 ;\n                    sh:path schema1:hasPart ] ] .\n\n",
               "isError": false,
               "message": "Validation result for _sources/schemaorgProperties/dataDownload/rules.shacl: 1 violation"
             },
             {
               "op": "shacl-result",
               "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "N84cbc390148a4694b1cdea97f81ebdb2",
+              "focusNode": "N0f75411e9b9e4d08ba86c5c087de3afd",
               "resultPath": "schema1:hasPart",
               "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
               "sourceShape": null,
@@ -430,28 +776,33 @@
               "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
               "isError": true,
               "severity": "error",
-              "message": "Violation (sh:MinCountConstraintComponent):\n  Source shape: cdifd:CDIFCollectionDownloadHasPartShape/sh:property (path schema1:hasPart)\n  Focus node: _:N84cbc390148a4694b1cdea97f81ebdb2\n  Result path: schema1:hasPart\n  Message: a DataDownload typed schema:Collection (an archive or bundle) must list its component files in schema:hasPart"
+              "message": "Violation (sh:MinCountConstraintComponent):\n  Source shape: cdifd:CDIFCollectionDownloadHasPartShape/sh:property (path schema1:hasPart)\n  Focus node: _:N0f75411e9b9e4d08ba86c5c087de3afd\n  Result path: schema1:hasPart\n  Message: a DataDownload typed schema:Collection (an archive or bundle) must list its component files in schema:hasPart"
             },
             {
               "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
               "focusNodes": {
-                "cdifd:CDIFCollectionDownloadHasPartShape": {
-                  "nodes": []
+                "<https://www.ogc.org/rules/template/#ConformsToInfo>": {
+                  "nodes": [
+                    "_:N0f75411e9b9e4d08ba86c5c087de3afd"
+                  ]
                 },
-                "cdifd:CDIFDataDownloadShape": {
+                "cdifd:CDIFCollectionDownloadHasPartShape": {
                   "nodes": []
                 },
                 "cdifd:CDIFDataDownloadContentUrlValueShape": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/template/#ConformsToInfo>": {
+                "cdifd:checksumNode": {
                   "nodes": [
-                    "_:N84cbc390148a4694b1cdea97f81ebdb2"
+                    "_:N68842d409eee4db89d86e46bcb85ab9a"
                   ]
+                },
+                "cdifd:CDIFDataDownloadShape": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape <https://www.ogc.org/rules/template/#ConformsToInfo>: _:N84cbc390148a4694b1cdea97f81ebdb2\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape <https://www.ogc.org/rules/template/#ConformsToInfo>: _:N0f75411e9b9e4d08ba86c5c087de3afd\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:checksumNode: _:N68842d409eee4db89d86e46bcb85ab9a\n - Shape cdifd:CDIFDataDownloadShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -463,22 +814,16 @@
             {
               "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
               "focusNodes": {
-                "_:n1e8874704b174743a30203c46d346080b19": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb26": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb7": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb6": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "_:n1e8874704b174743a30203c46d346080b26": {
-                  "nodes": []
-                },
-                "cdifd:CDIFDefinedTermShape": {
-                  "nodes": []
-                },
-                "_:n1e8874704b174743a30203c46d346080b7": {
-                  "nodes": []
-                },
-                "_:n1e8874704b174743a30203c46d346080b10": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first": {
@@ -487,24 +832,30 @@
                 "cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b8": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb8": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b4": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb10": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b5": {
+                "cdifd:CDIFDefinedTermShape": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b33": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb33": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b6": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb4": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb19": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb5": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:n1e8874704b174743a30203c46d346080b19: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b26: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b7: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b10: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b8: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b4: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b5: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b33: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b6: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb26: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb7: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb6: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb8: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb10: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb33: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb4: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb19: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb5: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -516,48 +867,48 @@
             {
               "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
               "focusNodes": {
-                "_:ndee783af883e4fe58446d29360f5b6f3b25": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierTypeTermShape": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b13": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierShape": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b23": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b20": {
-                  "nodes": []
-                },
                 "cdifd:CDIFIdentifierShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b12": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b21": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "_:ndee783af883e4fe58446d29360f5b6f3b22": {
+                "cdifd:CDIFIdentifierShape": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b21": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b13": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b23": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b20": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b12": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b25": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b22": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b25: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b13: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b23: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b20: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b12: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b21: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b22: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b21: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b13: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b23: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b20: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b12: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b25: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b22: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -569,24 +920,24 @@
             {
               "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
               "focusNodes": {
-                "_:n154f7f6681724bdba8124b4649a74340b3": {
-                  "nodes": []
-                },
                 "skosv:ConceptShape": {
                   "nodes": []
                 },
                 "skosv:prefLabelUniqueLangShape": {
                   "nodes": []
                 },
+                "skosv:conceptBroaderNotSelfShape": {
+                  "nodes": []
+                },
                 "skosv:ConceptShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "skosv:conceptBroaderNotSelfShape": {
+                "_:nc4ba51b82bd44123810497a9308405e1b3": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:n154f7f6681724bdba8124b4649a74340b3: *none*\n - Shape skosv:ConceptShape: *none*\n - Shape skosv:prefLabelUniqueLangShape: *none*\n - Shape skosv:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape skosv:conceptBroaderNotSelfShape: *none*\n"
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape skosv:ConceptShape: *none*\n - Shape skosv:prefLabelUniqueLangShape: *none*\n - Shape skosv:conceptBroaderNotSelfShape: *none*\n - Shape skosv:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:nc4ba51b82bd44123810497a9308405e1b3: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -603,18 +954,18 @@
                     "<https://ror.org/347237>"
                   ]
                 },
-                "_:n0ca917601b1f44ebab9de088d4cd2464b3": {
-                  "nodes": []
-                },
-                "cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first": {
+                "_:n1c7f4c60e9b04715ab48c0d8ae54666ab3": {
                   "nodes": []
                 },
                 "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
                   "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape: <https://ror.org/347237>\n - Shape _:n0ca917601b1f44ebab9de088d4cd2464b3: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape: <https://ror.org/347237>\n - Shape _:n1c7f4c60e9b04715ab48c0d8ae54666ab3: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -626,27 +977,37 @@
             {
               "shaclFile": "_sources/schemaorgProperties/person/rules.shacl",
               "focusNodes": {
-                "cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:CDIFPersonShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:affiliationProperty/sh:or/rdf:first": {
+                "cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
-                "cdifd:CDIFPersonShape": {
-                  "nodes": [
-                    "<https://orcid.org/3333-4444-5565>"
-                  ]
+                "cdifd:CDIFContactPointShape/sh:or/rdf:first": {
+                  "nodes": []
                 },
-                "_:n87f4553cb2794be7ab8121c65693c083b22": {
+                "cdifd:affiliationProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nb904b3d9cdc6411cad34301de18a69dbb22": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:contactPointProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:CDIFContactPointShape": {
@@ -654,24 +1015,14 @@
                     "<https://orcid.org/3333-4444-5565>/schema1:contactPoint"
                   ]
                 },
-                "cdifd:contactPointProperty/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:CDIFContactPointShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:maintainerOrProviderContactPointShape": {
-                  "nodes": []
-                },
-                "cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
+                "cdifd:CDIFPersonShape": {
+                  "nodes": [
+                    "<https://orcid.org/3333-4444-5565>"
+                  ]
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/person/rules.shacl:\n - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape: <https://orcid.org/3333-4444-5565>\n - Shape _:n87f4553cb2794be7ab8121c65693c083b22: *none*\n - Shape cdifd:CDIFContactPointShape: <https://orcid.org/3333-4444-5565>/schema1:contactPoint\n - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/person/rules.shacl:\n - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*\n - Shape _:nb904b3d9cdc6411cad34301de18a69dbb22: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape: <https://orcid.org/3333-4444-5565>/schema1:contactPoint\n - Shape cdifd:CDIFPersonShape: <https://orcid.org/3333-4444-5565>\n"
             }
           ]
         }
@@ -756,23 +1107,28 @@
             {
               "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
               "focusNodes": {
-                "cdifd:CDIFCollectionDownloadHasPartShape": {
-                  "nodes": []
+                "<https://www.ogc.org/rules/template/#ConformsToInfo>": {
+                  "nodes": [
+                    "_:N5ca73804cf604113981770d2bba7370d"
+                  ]
                 },
-                "cdifd:CDIFDataDownloadShape": {
+                "cdifd:CDIFCollectionDownloadHasPartShape": {
                   "nodes": []
                 },
                 "cdifd:CDIFDataDownloadContentUrlValueShape": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/template/#ConformsToInfo>": {
+                "cdifd:checksumNode": {
                   "nodes": [
-                    "_:N0770f6b47fe24122bcf7d0671cb2752a"
+                    "_:Nd81432f99d1e488692af286053c3557c"
                   ]
+                },
+                "cdifd:CDIFDataDownloadShape": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape <https://www.ogc.org/rules/template/#ConformsToInfo>: _:N0770f6b47fe24122bcf7d0671cb2752a\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape <https://www.ogc.org/rules/template/#ConformsToInfo>: _:N5ca73804cf604113981770d2bba7370d\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:checksumNode: _:Nd81432f99d1e488692af286053c3557c\n - Shape cdifd:CDIFDataDownloadShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -784,22 +1140,16 @@
             {
               "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
               "focusNodes": {
-                "_:n1e8874704b174743a30203c46d346080b19": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb26": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb7": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb6": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "_:n1e8874704b174743a30203c46d346080b26": {
-                  "nodes": []
-                },
-                "cdifd:CDIFDefinedTermShape": {
-                  "nodes": []
-                },
-                "_:n1e8874704b174743a30203c46d346080b7": {
-                  "nodes": []
-                },
-                "_:n1e8874704b174743a30203c46d346080b10": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first": {
@@ -808,24 +1158,30 @@
                 "cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b8": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb8": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b4": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb10": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b5": {
+                "cdifd:CDIFDefinedTermShape": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b33": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb33": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b6": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb4": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb19": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb5": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:n1e8874704b174743a30203c46d346080b19: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b26: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b7: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b10: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b8: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b4: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b5: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b33: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b6: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb26: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb7: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb6: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb8: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb10: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb33: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb4: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb19: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb5: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -837,48 +1193,48 @@
             {
               "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
               "focusNodes": {
-                "_:ndee783af883e4fe58446d29360f5b6f3b25": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierTypeTermShape": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b13": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierShape": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b23": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b20": {
-                  "nodes": []
-                },
                 "cdifd:CDIFIdentifierShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b12": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b21": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "_:ndee783af883e4fe58446d29360f5b6f3b22": {
+                "cdifd:CDIFIdentifierShape": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b21": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b13": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b23": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b20": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b12": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b25": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b22": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b25: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b13: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b23: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b20: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b12: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b21: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b22: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b21: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b13: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b23: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b20: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b12: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b25: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b22: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -890,24 +1246,24 @@
             {
               "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
               "focusNodes": {
-                "_:n154f7f6681724bdba8124b4649a74340b3": {
-                  "nodes": []
-                },
                 "skosv:ConceptShape": {
                   "nodes": []
                 },
                 "skosv:prefLabelUniqueLangShape": {
                   "nodes": []
                 },
+                "skosv:conceptBroaderNotSelfShape": {
+                  "nodes": []
+                },
                 "skosv:ConceptShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "skosv:conceptBroaderNotSelfShape": {
+                "_:nc4ba51b82bd44123810497a9308405e1b3": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:n154f7f6681724bdba8124b4649a74340b3: *none*\n - Shape skosv:ConceptShape: *none*\n - Shape skosv:prefLabelUniqueLangShape: *none*\n - Shape skosv:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape skosv:conceptBroaderNotSelfShape: *none*\n"
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape skosv:ConceptShape: *none*\n - Shape skosv:prefLabelUniqueLangShape: *none*\n - Shape skosv:conceptBroaderNotSelfShape: *none*\n - Shape skosv:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:nc4ba51b82bd44123810497a9308405e1b3: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -924,18 +1280,18 @@
                     "<https://ror.org/347237>"
                   ]
                 },
-                "_:n0ca917601b1f44ebab9de088d4cd2464b3": {
-                  "nodes": []
-                },
-                "cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first": {
+                "_:n1c7f4c60e9b04715ab48c0d8ae54666ab3": {
                   "nodes": []
                 },
                 "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
                   "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape: <https://ror.org/347237>\n - Shape _:n0ca917601b1f44ebab9de088d4cd2464b3: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape: <https://ror.org/347237>\n - Shape _:n1c7f4c60e9b04715ab48c0d8ae54666ab3: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -947,27 +1303,37 @@
             {
               "shaclFile": "_sources/schemaorgProperties/person/rules.shacl",
               "focusNodes": {
-                "cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:CDIFPersonShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:affiliationProperty/sh:or/rdf:first": {
+                "cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
-                "cdifd:CDIFPersonShape": {
-                  "nodes": [
-                    "<https://orcid.org/3333-4444-5565>"
-                  ]
+                "cdifd:CDIFContactPointShape/sh:or/rdf:first": {
+                  "nodes": []
                 },
-                "_:n87f4553cb2794be7ab8121c65693c083b22": {
+                "cdifd:affiliationProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nb904b3d9cdc6411cad34301de18a69dbb22": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:contactPointProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:CDIFContactPointShape": {
@@ -975,24 +1341,14 @@
                     "<https://orcid.org/3333-4444-5565>/schema1:contactPoint"
                   ]
                 },
-                "cdifd:contactPointProperty/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:CDIFContactPointShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:maintainerOrProviderContactPointShape": {
-                  "nodes": []
-                },
-                "cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
+                "cdifd:CDIFPersonShape": {
+                  "nodes": [
+                    "<https://orcid.org/3333-4444-5565>"
+                  ]
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/person/rules.shacl:\n - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape: <https://orcid.org/3333-4444-5565>\n - Shape _:n87f4553cb2794be7ab8121c65693c083b22: *none*\n - Shape cdifd:CDIFContactPointShape: <https://orcid.org/3333-4444-5565>/schema1:contactPoint\n - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/person/rules.shacl:\n - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*\n - Shape _:nb904b3d9cdc6411cad34301de18a69dbb22: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape: <https://orcid.org/3333-4444-5565>/schema1:contactPoint\n - Shape cdifd:CDIFPersonShape: <https://orcid.org/3333-4444-5565>\n"
             }
           ]
         }
@@ -1066,23 +1422,28 @@
             {
               "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
               "focusNodes": {
-                "cdifd:CDIFCollectionDownloadHasPartShape": {
-                  "nodes": []
+                "<https://www.ogc.org/rules/template/#ConformsToInfo>": {
+                  "nodes": [
+                    "_:N305d3b9a5a634afda8f0f4ecfcb67524"
+                  ]
                 },
-                "cdifd:CDIFDataDownloadShape": {
+                "cdifd:CDIFCollectionDownloadHasPartShape": {
                   "nodes": []
                 },
                 "cdifd:CDIFDataDownloadContentUrlValueShape": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/template/#ConformsToInfo>": {
+                "cdifd:checksumNode": {
                   "nodes": [
-                    "_:N9a387e7038d4423183c27d00d465418d"
+                    "_:N353d8db8748c428b9d68663139b18bcd"
                   ]
+                },
+                "cdifd:CDIFDataDownloadShape": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape <https://www.ogc.org/rules/template/#ConformsToInfo>: _:N9a387e7038d4423183c27d00d465418d\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape <https://www.ogc.org/rules/template/#ConformsToInfo>: _:N305d3b9a5a634afda8f0f4ecfcb67524\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:checksumNode: _:N353d8db8748c428b9d68663139b18bcd\n - Shape cdifd:CDIFDataDownloadShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1094,22 +1455,16 @@
             {
               "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
               "focusNodes": {
-                "_:n1e8874704b174743a30203c46d346080b19": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb26": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb7": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb6": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "_:n1e8874704b174743a30203c46d346080b26": {
-                  "nodes": []
-                },
-                "cdifd:CDIFDefinedTermShape": {
-                  "nodes": []
-                },
-                "_:n1e8874704b174743a30203c46d346080b7": {
-                  "nodes": []
-                },
-                "_:n1e8874704b174743a30203c46d346080b10": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first": {
@@ -1118,24 +1473,30 @@
                 "cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b8": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb8": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b4": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb10": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b5": {
+                "cdifd:CDIFDefinedTermShape": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b33": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb33": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b6": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb4": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb19": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb5": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:n1e8874704b174743a30203c46d346080b19: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b26: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b7: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b10: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b8: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b4: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b5: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b33: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b6: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb26: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb7: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb6: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb8: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb10: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb33: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb4: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb19: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb5: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1147,48 +1508,48 @@
             {
               "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
               "focusNodes": {
-                "_:ndee783af883e4fe58446d29360f5b6f3b25": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierTypeTermShape": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b13": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierShape": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b23": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b20": {
-                  "nodes": []
-                },
                 "cdifd:CDIFIdentifierShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b12": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b21": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "_:ndee783af883e4fe58446d29360f5b6f3b22": {
+                "cdifd:CDIFIdentifierShape": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b21": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b13": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b23": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b20": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b12": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b25": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b22": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b25: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b13: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b23: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b20: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b12: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b21: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b22: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b21: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b13: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b23: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b20: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b12: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b25: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b22: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1200,24 +1561,24 @@
             {
               "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
               "focusNodes": {
-                "_:n154f7f6681724bdba8124b4649a74340b3": {
-                  "nodes": []
-                },
                 "skosv:ConceptShape": {
                   "nodes": []
                 },
                 "skosv:prefLabelUniqueLangShape": {
                   "nodes": []
                 },
+                "skosv:conceptBroaderNotSelfShape": {
+                  "nodes": []
+                },
                 "skosv:ConceptShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "skosv:conceptBroaderNotSelfShape": {
+                "_:nc4ba51b82bd44123810497a9308405e1b3": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:n154f7f6681724bdba8124b4649a74340b3: *none*\n - Shape skosv:ConceptShape: *none*\n - Shape skosv:prefLabelUniqueLangShape: *none*\n - Shape skosv:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape skosv:conceptBroaderNotSelfShape: *none*\n"
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape skosv:ConceptShape: *none*\n - Shape skosv:prefLabelUniqueLangShape: *none*\n - Shape skosv:conceptBroaderNotSelfShape: *none*\n - Shape skosv:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:nc4ba51b82bd44123810497a9308405e1b3: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1234,18 +1595,18 @@
                     "<https://ror.org/347237>"
                   ]
                 },
-                "_:n0ca917601b1f44ebab9de088d4cd2464b3": {
-                  "nodes": []
-                },
-                "cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first": {
+                "_:n1c7f4c60e9b04715ab48c0d8ae54666ab3": {
                   "nodes": []
                 },
                 "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
                   "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape: <https://ror.org/347237>\n - Shape _:n0ca917601b1f44ebab9de088d4cd2464b3: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape: <https://ror.org/347237>\n - Shape _:n1c7f4c60e9b04715ab48c0d8ae54666ab3: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1257,27 +1618,37 @@
             {
               "shaclFile": "_sources/schemaorgProperties/person/rules.shacl",
               "focusNodes": {
-                "cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:CDIFPersonShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:affiliationProperty/sh:or/rdf:first": {
+                "cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
-                "cdifd:CDIFPersonShape": {
-                  "nodes": [
-                    "<https://orcid.org/3333-4444-5565>"
-                  ]
+                "cdifd:CDIFContactPointShape/sh:or/rdf:first": {
+                  "nodes": []
                 },
-                "_:n87f4553cb2794be7ab8121c65693c083b22": {
+                "cdifd:affiliationProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nb904b3d9cdc6411cad34301de18a69dbb22": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:contactPointProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:CDIFContactPointShape": {
@@ -1285,24 +1656,14 @@
                     "<https://orcid.org/3333-4444-5565>/schema1:contactPoint"
                   ]
                 },
-                "cdifd:contactPointProperty/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:CDIFContactPointShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:maintainerOrProviderContactPointShape": {
-                  "nodes": []
-                },
-                "cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
+                "cdifd:CDIFPersonShape": {
+                  "nodes": [
+                    "<https://orcid.org/3333-4444-5565>"
+                  ]
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/person/rules.shacl:\n - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape: <https://orcid.org/3333-4444-5565>\n - Shape _:n87f4553cb2794be7ab8121c65693c083b22: *none*\n - Shape cdifd:CDIFContactPointShape: <https://orcid.org/3333-4444-5565>/schema1:contactPoint\n - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/person/rules.shacl:\n - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*\n - Shape _:nb904b3d9cdc6411cad34301de18a69dbb22: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape: <https://orcid.org/3333-4444-5565>/schema1:contactPoint\n - Shape cdifd:CDIFPersonShape: <https://orcid.org/3333-4444-5565>\n"
             }
           ]
         }
@@ -1376,23 +1737,28 @@
             {
               "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
               "focusNodes": {
-                "cdifd:CDIFCollectionDownloadHasPartShape": {
-                  "nodes": []
+                "<https://www.ogc.org/rules/template/#ConformsToInfo>": {
+                  "nodes": [
+                    "ex:DataDownloadComplete_001"
+                  ]
                 },
-                "cdifd:CDIFDataDownloadShape": {
+                "cdifd:CDIFCollectionDownloadHasPartShape": {
                   "nodes": []
                 },
                 "cdifd:CDIFDataDownloadContentUrlValueShape": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/template/#ConformsToInfo>": {
+                "cdifd:checksumNode": {
                   "nodes": [
-                    "ex:DataDownloadComplete_001"
+                    "ex:DataDownloadComplete_001/spdx:checksum"
                   ]
+                },
+                "cdifd:CDIFDataDownloadShape": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape <https://www.ogc.org/rules/template/#ConformsToInfo>: ex:DataDownloadComplete_001\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape <https://www.ogc.org/rules/template/#ConformsToInfo>: ex:DataDownloadComplete_001\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:checksumNode: ex:DataDownloadComplete_001/spdx:checksum\n - Shape cdifd:CDIFDataDownloadShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1404,22 +1770,16 @@
             {
               "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
               "focusNodes": {
-                "_:n1e8874704b174743a30203c46d346080b19": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb26": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb7": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb6": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "_:n1e8874704b174743a30203c46d346080b26": {
-                  "nodes": []
-                },
-                "cdifd:CDIFDefinedTermShape": {
-                  "nodes": []
-                },
-                "_:n1e8874704b174743a30203c46d346080b7": {
-                  "nodes": []
-                },
-                "_:n1e8874704b174743a30203c46d346080b10": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first": {
@@ -1428,24 +1788,30 @@
                 "cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b8": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb8": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b4": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb10": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b5": {
+                "cdifd:CDIFDefinedTermShape": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b33": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb33": {
                   "nodes": []
                 },
-                "_:n1e8874704b174743a30203c46d346080b6": {
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb4": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb19": {
+                  "nodes": []
+                },
+                "_:n5c8d12e8d3b94e5280965ff597c685bdb5": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:n1e8874704b174743a30203c46d346080b19: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b26: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b7: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b10: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b8: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b4: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b5: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b33: *none*\n - Shape _:n1e8874704b174743a30203c46d346080b6: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb26: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb7: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb6: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb8: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb10: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb33: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb4: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb19: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:n5c8d12e8d3b94e5280965ff597c685bdb5: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1457,48 +1823,48 @@
             {
               "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
               "focusNodes": {
-                "_:ndee783af883e4fe58446d29360f5b6f3b25": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierTypeTermShape": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b13": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierShape": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b23": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b20": {
-                  "nodes": []
-                },
                 "cdifd:CDIFIdentifierShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b12": {
-                  "nodes": []
-                },
-                "_:ndee783af883e4fe58446d29360f5b6f3b21": {
-                  "nodes": []
-                },
-                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "_:ndee783af883e4fe58446d29360f5b6f3b22": {
+                "cdifd:CDIFIdentifierShape": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b21": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b13": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b23": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b20": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b12": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b25": {
+                  "nodes": []
+                },
+                "_:nae28fafc6d6d4328bba55b9b8f5918c1b22": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b25: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b13: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b23: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b20: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b12: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b21: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:ndee783af883e4fe58446d29360f5b6f3b22: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b21: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b13: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b23: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b20: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b12: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b25: *none*\n - Shape _:nae28fafc6d6d4328bba55b9b8f5918c1b22: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1510,24 +1876,24 @@
             {
               "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
               "focusNodes": {
-                "_:n154f7f6681724bdba8124b4649a74340b3": {
-                  "nodes": []
-                },
                 "skosv:ConceptShape": {
                   "nodes": []
                 },
                 "skosv:prefLabelUniqueLangShape": {
                   "nodes": []
                 },
+                "skosv:conceptBroaderNotSelfShape": {
+                  "nodes": []
+                },
                 "skosv:ConceptShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "skosv:conceptBroaderNotSelfShape": {
+                "_:nc4ba51b82bd44123810497a9308405e1b3": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:n154f7f6681724bdba8124b4649a74340b3: *none*\n - Shape skosv:ConceptShape: *none*\n - Shape skosv:prefLabelUniqueLangShape: *none*\n - Shape skosv:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape skosv:conceptBroaderNotSelfShape: *none*\n"
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape skosv:ConceptShape: *none*\n - Shape skosv:prefLabelUniqueLangShape: *none*\n - Shape skosv:conceptBroaderNotSelfShape: *none*\n - Shape skosv:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape _:nc4ba51b82bd44123810497a9308405e1b3: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1545,18 +1911,18 @@
                     "<https://orcid.org/0000-0002-5678-1234>/schema1:affiliation"
                   ]
                 },
-                "_:n0ca917601b1f44ebab9de088d4cd2464b3": {
-                  "nodes": []
-                },
-                "cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first": {
+                "_:n1c7f4c60e9b04715ab48c0d8ae54666ab3": {
                   "nodes": []
                 },
                 "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
                   "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape: ex:DataDownloadComplete_001/schema1:provider,<https://orcid.org/0000-0002-5678-1234>/schema1:affiliation\n - Shape _:n0ca917601b1f44ebab9de088d4cd2464b3: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape: ex:DataDownloadComplete_001/schema1:provider,<https://orcid.org/0000-0002-5678-1234>/schema1:affiliation\n - Shape _:n1c7f4c60e9b04715ab48c0d8ae54666ab3: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1568,27 +1934,37 @@
             {
               "shaclFile": "_sources/schemaorgProperties/person/rules.shacl",
               "focusNodes": {
-                "cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:CDIFPersonShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:affiliationProperty/sh:or/rdf:first": {
+                "cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
-                "cdifd:CDIFPersonShape": {
-                  "nodes": [
-                    "<https://orcid.org/0000-0002-5678-1234>"
-                  ]
+                "cdifd:CDIFContactPointShape/sh:or/rdf:first": {
+                  "nodes": []
                 },
-                "_:n87f4553cb2794be7ab8121c65693c083b22": {
+                "cdifd:affiliationProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "_:nb904b3d9cdc6411cad34301de18a69dbb22": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:contactPointProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:CDIFContactPointShape": {
@@ -1596,24 +1972,14 @@
                     "<https://orcid.org/0000-0002-5678-1234>/schema1:contactPoint"
                   ]
                 },
-                "cdifd:contactPointProperty/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:CDIFContactPointShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:maintainerOrProviderContactPointShape": {
-                  "nodes": []
-                },
-                "cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
+                "cdifd:CDIFPersonShape": {
+                  "nodes": [
+                    "<https://orcid.org/0000-0002-5678-1234>"
+                  ]
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/person/rules.shacl:\n - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape: <https://orcid.org/0000-0002-5678-1234>\n - Shape _:n87f4553cb2794be7ab8121c65693c083b22: *none*\n - Shape cdifd:CDIFContactPointShape: <https://orcid.org/0000-0002-5678-1234>/schema1:contactPoint\n - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/person/rules.shacl:\n - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*\n - Shape _:nb904b3d9cdc6411cad34301de18a69dbb22: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape: <https://orcid.org/0000-0002-5678-1234>/schema1:contactPoint\n - Shape cdifd:CDIFPersonShape: <https://orcid.org/0000-0002-5678-1234>\n"
             }
           ]
         }
@@ -1623,8 +1989,8 @@
   "globalErrors": {},
   "hasWarnings": false,
   "counts": {
-    "total": 5,
-    "passed": 5,
+    "total": 6,
+    "passed": 6,
     "failed": 0
   }
 }

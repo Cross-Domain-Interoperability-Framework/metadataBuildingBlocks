@@ -39,7 +39,8 @@ Defintion of properties to describe file-based distribution of a resource on the
     "schema": "http://schema.org/",
     "ex": "https://example.org/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
-    "dcterms": "http://purl.org/dc/terms/"
+    "dcterms": "http://purl.org/dc/terms/",
+    "spdx": "http://spdx.org/rdf/terms#"
   },
   "@type": [
     "schema:DataDownload"
@@ -116,7 +117,8 @@ Defintion of properties to describe file-based distribution of a resource on the
       "schema": "http://schema.org/",
       "ex": "https://example.org/",
       "xsd": "http://www.w3.org/2001/XMLSchema#",
-      "dcterms": "http://purl.org/dc/terms/"
+      "dcterms": "http://purl.org/dc/terms/",
+      "spdx": "http://spdx.org/rdf/terms#"
     }
   ],
   "@type": [
@@ -183,8 +185,8 @@ Defintion of properties to describe file-based distribution of a resource on the
 #### ttl
 ```ttl
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix ns1: <spdx:> .
 @prefix schema1: <http://schema.org/> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
 
 <https://orcid.org/3333-4444-5565> a schema1:Person ;
     schema1:affiliation <https://ror.org/347237> ;
@@ -209,9 +211,9 @@ Defintion of properties to describe file-based distribution of a resource on the
     schema1:encodingFormat "text/csv" ;
     schema1:name "Water levels in Beartooth reservoir, 1992-2020" ;
     schema1:provider <https://orcid.org/3333-4444-5565> ;
-    ns1:checksum [ a ns1:Checksum ;
-            ns1:algorithm "MD5" ;
-            ns1:checksumValue "d41d8cd98f00b204e9800998ecf8427e" ] .
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm "MD5" ;
+            spdx:checksumValue "d41d8cd98f00b204e9800998ecf8427e" ] .
 
 
 ```
