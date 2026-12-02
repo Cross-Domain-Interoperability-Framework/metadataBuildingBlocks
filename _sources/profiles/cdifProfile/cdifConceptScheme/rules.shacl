@@ -1,5 +1,6 @@
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix schema: <http://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -36,3 +37,19 @@ cdifd:CDIFConceptSchemeShape a sh:NodeShape ;
 # bundle carries and which targets skos:Concept exactly as the
 # cdifd:CDIFConceptSchemeConceptShape that stood here did, so one missing label was
 # reported twice. Removed 2026-11-29.
+
+# ------------------------------------------------------------
+# dcat:CatalogRecord is never an rdf:type (review G1). A catalog record is a
+# schema:Dataset marked by schema:additionalType {"@id": "dcat:CatalogRecord"}; every
+# catalog-record rule selects it that way, so a node typed dcat:CatalogRecord instead
+# is checked by none of them. Selected by class, so it fires on any node in the graph.
+# Declared identically in cdifCatalogRecord, cdifCodelist and cdifConceptScheme; change
+# all three.
+# ------------------------------------------------------------
+cdifd:catalogRecordNotAClassShape
+    a sh:NodeShape ;
+    sh:targetClass dcat:CatalogRecord ;
+    sh:not [ sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:severity sh:Violation ;
+    sh:message "dcat:CatalogRecord must not be an @type. Type the catalog record schema:Dataset and give dcat:CatalogRecord in schema:additionalType as the IRI reference {\"@id\": \"dcat:CatalogRecord\"}." ;
+    .
