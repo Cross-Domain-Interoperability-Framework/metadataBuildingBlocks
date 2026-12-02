@@ -1403,10 +1403,12 @@ properties:
       to identify the resource that is the subject of this metadata record, or the
       JSON-LD object that is the digital object containing the metadata information.'
   '@type':
-    description: The types of the described resource. The array must include schema:Dataset.
+    description: 'The types of the described resource. The array must include schema:Dataset.
       Further types may be added, from schema.org (e.g. schema:Collection, schema:SoftwareSourceCode,
       schema:Product) or from other vocabularies (e.g. dcat:Dataset), so a record
-      can state its domain or catalogue types alongside the schema.org one.
+      can state its domain or catalogue types alongside the schema.org one. dcat:CatalogRecord
+      is not one of them: a catalog record is marked by schema:additionalType {"@id":
+      "dcat:CatalogRecord"}, never by @type.'
     type: array
     items:
       type: string
@@ -1415,6 +1417,11 @@ properties:
     minItems: 1
     contains:
       const: schema:Dataset
+    not:
+      contains:
+        enum:
+        - dcat:CatalogRecord
+        - http://www.w3.org/ns/dcat#CatalogRecord
   schema:name:
     type: string
     description: A descriptive name of a dataset (e.g., 'Snow depth in Northern Hemisphere').

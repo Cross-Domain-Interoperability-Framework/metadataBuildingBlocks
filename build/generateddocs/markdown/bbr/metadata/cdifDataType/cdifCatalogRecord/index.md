@@ -361,9 +361,12 @@ ex:URIforMetadata3575 a schema1:Dataset ;
 ```yaml
 $schema: https://json-schema.org/draft/2020-12/schema
 type: object
-description: see https://github.com/Cross-Domain-Interoperability-Framework/Discovery/issues/13
+description: 'A catalog record, the metadata about a CDIF description. It is typed
+  schema:Dataset and marked as a catalog record by the IRI reference {"@id": "dcat:CatalogRecord"}
+  in schema:additionalType. dcat:CatalogRecord is never an @type, on this node or
+  any other (review G1). See https://github.com/Cross-Domain-Interoperability-Framework/Discovery/issues/13
   for discussion on how to make assertion about the sample registration and metadata
-  distinct from statements about the physical object
+  distinct from statements about the physical object'
 properties:
   '@type':
     type: array
@@ -371,6 +374,11 @@ properties:
       type: string
     contains:
       const: schema:Dataset
+    not:
+      contains:
+        enum:
+        - dcat:CatalogRecord
+        - http://www.w3.org/ns/dcat#CatalogRecord
     minItems: 1
   schema:additionalType:
     type: array

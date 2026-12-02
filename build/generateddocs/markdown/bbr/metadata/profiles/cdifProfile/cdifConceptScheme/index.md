@@ -153,6 +153,11 @@ properties:
           type: string
         contains:
           const: schema:Dataset
+        not:
+          contains:
+            enum:
+            - dcat:CatalogRecord
+            - http://www.w3.org/ns/dcat#CatalogRecord
         minItems: 1
       schema:additionalType:
         type: array

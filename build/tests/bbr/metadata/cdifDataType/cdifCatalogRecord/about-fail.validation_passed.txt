@@ -1,5 +1,5 @@
 Validation report for cdif.bbr.metadata.cdifDataType.cdifCatalogRecord - CDIF Catalog Record
-Generated 2026-12-02T14:03:09.108234+00:00
+Generated 2026-12-02T14:08:04.529170+00:00
 === General ===
 Test was expected to fail and it did.
 === End General ===
@@ -19,7 +19,12 @@ ValidationError: 'schema:about' is a required property
 Failed validating 'required' in schema:
     {'$schema': 'https://json-schema.org/draft/2020-12/schema',
      'type': 'object',
-     'description': 'see '
+     'description': 'A catalog record, the metadata about a CDIF '
+                    'description. It is typed schema:Dataset and marked as '
+                    'a catalog record by the IRI reference {"@id": '
+                    '"dcat:CatalogRecord"} in schema:additionalType. '
+                    'dcat:CatalogRecord is never an @type, on this node or '
+                    'any other (review G1). See '
                     'https://github.com/Cross-Domain-Interoperability-Framework/Discovery/issues/13 '
                     'for discussion on how to make assertion about the '
                     'sample registration and metadata distinct from '
@@ -27,6 +32,8 @@ Failed validating 'required' in schema:
      'properties': {'@type': {'type': 'array',
                               'items': {'type': 'string'},
                               'contains': {'const': 'schema:Dataset'},
+                              'not': {'contains': {'enum': ['dcat:CatalogRecord',
+                                                            'http://www.w3.org/ns/dcat#CatalogRecord']}},
                               'minItems': 1},
                     'schema:additionalType': {'type': 'array',
                                               'description': 'Additional '
@@ -269,71 +276,73 @@ On instance:
 === SHACL ===
 Validation result for _sources/cdifDataType/cdifCatalogRecord/rules.shacl: no results
 Focus nodes for _sources/cdifDataType/cdifCatalogRecord/rules.shacl:
+ - Shape cdifd:catalogRecordNotAClassShape/sh:not: *none*
  - Shape cdifd:CDIFCatalogRecordShape: *none*
+ - Shape cdifd:catalogRecordNotAClassShape: *none*
 
 Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:
- - Shape _:n97c286ad6feb44e4addc87efee144a5ab5: *none*
- - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*
- - Shape _:n97c286ad6feb44e4addc87efee144a5ab19: *none*
- - Shape cdifd:CDIFDefinedTermShape: *none*
- - Shape _:n97c286ad6feb44e4addc87efee144a5ab33: *none*
- - Shape _:n97c286ad6feb44e4addc87efee144a5ab26: *none*
- - Shape _:n97c286ad6feb44e4addc87efee144a5ab7: *none*
- - Shape _:n97c286ad6feb44e4addc87efee144a5ab4: *none*
- - Shape _:n97c286ad6feb44e4addc87efee144a5ab8: *none*
+ - Shape _:n042026aa18f34283a435b7598e50ebceb7: *none*
+ - Shape _:n042026aa18f34283a435b7598e50ebceb6: *none*
+ - Shape _:n042026aa18f34283a435b7598e50ebceb4: *none*
+ - Shape _:n042026aa18f34283a435b7598e50ebceb19: *none*
  - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
- - Shape _:n97c286ad6feb44e4addc87efee144a5ab6: *none*
- - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
- - Shape _:n97c286ad6feb44e4addc87efee144a5ab10: *none*
  - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*
+ - Shape _:n042026aa18f34283a435b7598e50ebceb26: *none*
+ - Shape _:n042026aa18f34283a435b7598e50ebceb33: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape _:n042026aa18f34283a435b7598e50ebceb5: *none*
+ - Shape _:n042026aa18f34283a435b7598e50ebceb8: *none*
+ - Shape cdifd:CDIFDefinedTermShape: *none*
+ - Shape _:n042026aa18f34283a435b7598e50ebceb10: *none*
 
 Validation result for _sources/schemaorgProperties/identifier/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:
  - Shape cdifd:CDIFIdentifierTypeTermShape: *none*
- - Shape _:nb27a1f8aa2594d209e94596b263f867db23: *none*
- - Shape _:nb27a1f8aa2594d209e94596b263f867db12: *none*
- - Shape _:nb27a1f8aa2594d209e94596b263f867db13: *none*
- - Shape _:nb27a1f8aa2594d209e94596b263f867db25: *none*
- - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*
- - Shape _:nb27a1f8aa2594d209e94596b263f867db21: *none*
- - Shape cdifd:CDIFIdentifierShape: *none*
- - Shape _:nb27a1f8aa2594d209e94596b263f867db20: *none*
- - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*
- - Shape _:nb27a1f8aa2594d209e94596b263f867db22: *none*
- - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape _:n82d0cfb2c33b4d43b05b077fc6c947e7b12: *none*
  - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*
+ - Shape _:n82d0cfb2c33b4d43b05b077fc6c947e7b21: *none*
+ - Shape _:n82d0cfb2c33b4d43b05b077fc6c947e7b23: *none*
+ - Shape _:n82d0cfb2c33b4d43b05b077fc6c947e7b25: *none*
+ - Shape _:n82d0cfb2c33b4d43b05b077fc6c947e7b22: *none*
+ - Shape _:n82d0cfb2c33b4d43b05b077fc6c947e7b13: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierShape: *none*
+ - Shape _:n82d0cfb2c33b4d43b05b077fc6c947e7b20: *none*
 
 Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results
 Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:
- - Shape skosv:conceptBroaderNotSelfShape: *none*
- - Shape _:na69a27a476004da6a7c58967ade11b62b3: *none*
+ - Shape _:n8750ee0bbb80481c843b6e31a402cb06b3: *none*
  - Shape skosv:ConceptShape/sh:property/sh:or/rdf:first: *none*
  - Shape skosv:ConceptShape: *none*
  - Shape skosv:prefLabelUniqueLangShape: *none*
+ - Shape skosv:conceptBroaderNotSelfShape: *none*
 
 Validation result for _sources/schemaorgProperties/organization/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:
- - Shape _:n726071e949224db4a5dfb5d1750ee958b3: *none*
- - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*
- - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape _:n12ab6b0efd294182a9e306a7fc1e4ec2b3: *none*
  - Shape cdifd:CDIFOrganizationShape: <https://ror.org/04jpmwt24>
+ - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*
 
 Validation result for _sources/schemaorgProperties/person/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/person/rules.shacl:
+ - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape cdifd:maintainerOrProviderContactPointShape: *none*
  - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*
- - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*
- - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*
- - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*
- - Shape cdifd:CDIFPersonShape: <https://orcid.org/3333-4442-9456-9347>
- - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*
- - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*
  - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*
- - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*
- - Shape cdifd:CDIFContactPointShape: <https://orcid.org/3333-4442-9456-9347>/schema1:contactPoint
+ - Shape cdifd:CDIFPersonShape: <https://orcid.org/3333-4442-9456-9347>
  - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*
- - Shape _:n75f68e6cc17743559a33bf194dc5490db22: *none*
+ - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*
+ - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFContactPointShape: <https://orcid.org/3333-4442-9456-9347>/schema1:contactPoint
+ - Shape _:nd4595f7ec1524a8c8683270846d55a26b22: *none*
+ - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*
+ - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*
 
 === End SHACL ===
 

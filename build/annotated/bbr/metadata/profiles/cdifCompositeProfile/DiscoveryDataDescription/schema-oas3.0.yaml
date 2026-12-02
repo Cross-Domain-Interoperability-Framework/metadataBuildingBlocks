@@ -74,10 +74,13 @@ x-defs:
           record, or the JSON-LD object that is the digital object containing the
           metadata information.'
       '@type':
-        description: The types of the described resource. The array must include schema:Dataset.
-          Further types may be added, from schema.org (e.g. schema:Collection, schema:SoftwareSourceCode,
-          schema:Product) or from other vocabularies (e.g. dcat:Dataset), so a record
-          can state its domain or catalogue types alongside the schema.org one.
+        description: 'The types of the described resource. The array must include
+          schema:Dataset. Further types may be added, from schema.org (e.g. schema:Collection,
+          schema:SoftwareSourceCode, schema:Product) or from other vocabularies (e.g.
+          dcat:Dataset), so a record can state its domain or catalogue types alongside
+          the schema.org one. dcat:CatalogRecord is not one of them: a catalog record
+          is marked by schema:additionalType {"@id": "dcat:CatalogRecord"}, never
+          by @type.'
         type: array
         items:
           type: string
@@ -87,6 +90,11 @@ x-defs:
         contains:
           enum:
           - schema:Dataset
+        not:
+          contains:
+            enum:
+            - dcat:CatalogRecord
+            - http://www.w3.org/ns/dcat#CatalogRecord
       schema:name:
         type: string
         description: A descriptive name of a dataset (e.g., 'Snow depth in Northern
@@ -1850,9 +1858,12 @@ x-defs:
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifCatalogRecord:
     type: object
-    description: see https://github.com/Cross-Domain-Interoperability-Framework/Discovery/issues/13
+    description: 'A catalog record, the metadata about a CDIF description. It is typed
+      schema:Dataset and marked as a catalog record by the IRI reference {"@id": "dcat:CatalogRecord"}
+      in schema:additionalType. dcat:CatalogRecord is never an @type, on this node
+      or any other (review G1). See https://github.com/Cross-Domain-Interoperability-Framework/Discovery/issues/13
       for discussion on how to make assertion about the sample registration and metadata
-      distinct from statements about the physical object
+      distinct from statements about the physical object'
     properties:
       '@type':
         type: array
@@ -1861,6 +1872,11 @@ x-defs:
         contains:
           enum:
           - schema:Dataset
+        not:
+          contains:
+            enum:
+            - dcat:CatalogRecord
+            - http://www.w3.org/ns/dcat#CatalogRecord
         minItems: 1
       schema:additionalType:
         type: array
@@ -4346,7 +4362,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifEnumerationDomain
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-01'
+      dateOfLastChange: '2026-12-02'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifEnumerationDomain/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.actionResult:
@@ -4582,6 +4598,11 @@ x-defs:
             contains:
               enum:
               - schema:Dataset
+            not:
+              contains:
+                enum:
+                - dcat:CatalogRecord
+                - http://www.w3.org/ns/dcat#CatalogRecord
             minItems: 1
           schema:additionalType:
             type: array
