@@ -2016,14 +2016,14 @@
         ]
       }
     },
-    "cdif:hasPrimaryKey": {
+    "cdif:has_PrimaryKey": {
       "anyOf": [
         {
           "title": "CDIF Key",
           "description": "Profile of ddi-cdi Key/PrimaryKey: a CDIF Key is the role of an ordered set of cdi:InstanceVariables (referenced via cdifInstanceVariable) that uniquely identify a data instance. Each variable's position in the key is recorded with an explicit cdi:ComponentPosition wrapper carrying cdi:indexes (the variable) and cdi:value (the integer position), matching the canonical DDI-CDI PrimaryKey structure in ddicdiDataStructure.",
           "type": "object",
           "properties": {
-            "$ref": "#/$defs/Shared_625b86d9"
+            "$ref": "#/$defs/Shared_18dc6c79"
           },
           "required": [
             "@type",
@@ -2046,7 +2046,7 @@
           "additionalProperties": false
         }
       ],
-      "description": "Primary key of the dataset: a cdif:Key whose cdif:isComposedOf is an ordered list of cdi:InstanceVariables (from schema:variableMeasured) that uniquely identify each data instance."
+      "description": "Primary key of the dataset: a cdif:Key whose cdif:isComposedOf is an ordered list of cdi:InstanceVariables (from schema:variableMeasured) that uniquely identify each data instance. Named cdif:hasPrimaryKey until 2026-12-01; renamed to match cdif:has_ForeignKey and the structure-level cdif:has_PrimaryKey."
     },
     "cdif:statistics": {
       "type": "array",
@@ -5627,9 +5627,9 @@
         }
       ]
     },
-    "Shared_b523f0fc": {
+    "Shared_c23008d7": {
       "title": "Object Reference",
-      "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document. At dataset level (cdif:hasPrimaryKey) that is a cdi:InstanceVariable in schema:variableMeasured; at data-structure level (cdif:has_PrimaryKey, cdif:has_ForeignKey) it is a cdi:RepresentedVariable in the structure. The value is a bare objectReference either way: a key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists.",
+      "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document. At dataset level (cdif:has_PrimaryKey) that is a cdi:InstanceVariable in schema:variableMeasured; at data-structure level (cdif:has_PrimaryKey, cdif:has_ForeignKey) it is a cdi:RepresentedVariable in the structure. The value is a bare objectReference either way: a key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists.",
       "type": "object",
       "properties": {
         "@id": {
@@ -5648,7 +5648,7 @@
       "default": 1,
       "description": "1-based position of this variable in the ordered key. Pinned to a minimum of 1 because a key that might be 0- or 1-based has ambiguous ordering, which defeats the purpose of recording a position at all -- and because both structure-level key definitions already rejected 0, so the latitude this description used to advertise was never honoured anywhere."
     },
-    "Shared_72273557": {
+    "Shared_2a85ddeb": {
       "@type": {
         "type": "array",
         "items": {
@@ -5666,17 +5666,17 @@
         "description": "Identifier for this ComponentPosition node."
       },
       "cdi:indexes": {
-        "$ref": "#/$defs/Shared_b523f0fc"
+        "$ref": "#/$defs/Shared_c23008d7"
       },
       "cdi:value": {
         "$ref": "#/$defs/Shared_77564a40"
       }
     },
-    "Shared_a5ddede2": {
+    "Shared_c25dce58": {
       "type": "object",
       "description": "ComponentPosition wrapper indexing one variable's position in the key.",
       "properties": {
-        "$ref": "#/$defs/Shared_72273557"
+        "$ref": "#/$defs/Shared_2a85ddeb"
       },
       "required": [
         "@type",
@@ -5684,14 +5684,14 @@
         "cdi:value"
       ]
     },
-    "Shared_46b7b593": {
+    "Shared_ac46bf13": {
       "type": "array",
       "description": "Ordered list of cdi:ComponentPosition wrappers. Each wrapper carries cdi:indexes (an @id-reference to a cdi:InstanceVariable declared elsewhere in the dataset) and cdi:value (the 1-based integer position in the key).",
       "items": {
-        "$ref": "#/$defs/Shared_a5ddede2"
+        "$ref": "#/$defs/Shared_c25dce58"
       }
     },
-    "Shared_625b86d9": {
+    "Shared_18dc6c79": {
       "@type": {
         "type": "array",
         "items": {
@@ -5709,7 +5709,7 @@
         "description": "Identifier for this Key node."
       },
       "cdif:isComposedOf": {
-        "$ref": "#/$defs/Shared_46b7b593"
+        "$ref": "#/$defs/Shared_ac46bf13"
       }
     },
     "Shared_87d479b9": {
@@ -6650,12 +6650,12 @@
         "$ref": "#/$defs/Shared_965fbea1"
       }
     },
-    "Shared_8b026563": {
+    "Shared_24e3a8a0": {
       "title": "CDIF Key",
       "description": "Variables in the structure that uniquely identify a record.",
       "type": "object",
       "properties": {
-        "$ref": "#/$defs/Shared_625b86d9"
+        "$ref": "#/$defs/Shared_18dc6c79"
       },
       "required": [
         "@type",
@@ -6800,7 +6800,7 @@
         "$ref": "#/$defs/Shared_e2a116c6"
       }
     },
-    "Shared_25f41a32": {
+    "Shared_39bc7b62": {
       "@type": {
         "type": "array",
         "items": {
@@ -6821,17 +6821,17 @@
         "$ref": "#/$defs/Shared_a0800d23"
       },
       "cdif:has_PrimaryKey": {
-        "$ref": "#/$defs/Shared_8b026563"
+        "$ref": "#/$defs/Shared_24e3a8a0"
       },
       "cdif:has_ForeignKey": {
         "$ref": "#/$defs/Shared_a51ba04e"
       }
     },
-    "Shared_29d1ef16": {
+    "Shared_c5d4b526": {
       "type": "object",
       "description": "Structure of a dimensional data set (organized collection of multidimensional data). It is described by dimension, measure and attribute components.",
       "properties": {
-        "$ref": "#/$defs/Shared_25f41a32"
+        "$ref": "#/$defs/Shared_39bc7b62"
       },
       "required": [
         "@type",
@@ -6878,7 +6878,7 @@
       "minContains": 1,
       "maxContains": 1
     },
-    "Shared_fb6ef9be": {
+    "Shared_9cedfea7": {
       "@type": {
         "type": "array",
         "items": {
@@ -6899,17 +6899,17 @@
         "$ref": "#/$defs/Shared_620c052f"
       },
       "cdif:has_PrimaryKey": {
-        "$ref": "#/$defs/Shared_8b026563"
+        "$ref": "#/$defs/Shared_24e3a8a0"
       },
       "cdif:has_ForeignKey": {
         "$ref": "#/$defs/Shared_a51ba04e"
       }
     },
-    "Shared_5e535f12": {
+    "Shared_d0a5df39": {
       "type": "object",
       "description": "Structure of a long dataset (organized collection of long data). It is described by identifier, measure, attribute, variable descriptor and variable value components.",
       "properties": {
-        "$ref": "#/$defs/Shared_fb6ef9be"
+        "$ref": "#/$defs/Shared_9cedfea7"
       },
       "required": [
         "@type",
@@ -6950,7 +6950,7 @@
         "$ref": "#/$defs/Shared_ad289881"
       }
     },
-    "Shared_436f1fa2": {
+    "Shared_4ac0ffe7": {
       "@type": {
         "type": "array",
         "items": {
@@ -6971,34 +6971,34 @@
         "$ref": "#/$defs/Shared_7ae07e3d"
       },
       "cdif:has_PrimaryKey": {
-        "$ref": "#/$defs/Shared_8b026563"
+        "$ref": "#/$defs/Shared_24e3a8a0"
       },
       "cdif:has_ForeignKey": {
         "$ref": "#/$defs/Shared_a51ba04e"
       }
     },
-    "Shared_8a10611a": {
+    "Shared_e0428518": {
       "type": "object",
       "description": "Structure of a wide dataset (organized collection of wide data). It is described by identifier, measure and attribute components.",
       "properties": {
-        "$ref": "#/$defs/Shared_436f1fa2"
+        "$ref": "#/$defs/Shared_4ac0ffe7"
       },
       "required": [
         "@type",
         "cdi:has_DataStructureComponent"
       ]
     },
-    "Shared_7e30cb61": {
+    "Shared_dcf19a26": {
       "description": "Reusable data-structure description for this distribution. One of the three layouts (Dimensional, Long, Wide) as an inline definition, or an @id reference to one declared elsewhere in the document or published at a resolvable URI. (A profile may further require the inline form via SHACL.)",
       "anyOf": [
         {
-          "$ref": "#/$defs/Shared_29d1ef16"
+          "$ref": "#/$defs/Shared_c5d4b526"
         },
         {
-          "$ref": "#/$defs/Shared_5e535f12"
+          "$ref": "#/$defs/Shared_d0a5df39"
         },
         {
-          "$ref": "#/$defs/Shared_8a10611a"
+          "$ref": "#/$defs/Shared_e0428518"
         },
         {
           "title": "Object Reference",
@@ -7017,31 +7017,31 @@
         }
       ]
     },
-    "Shared_c1a32cd1": {
+    "Shared_97dd677e": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/Shared_7e30cb61"
+        "$ref": "#/$defs/Shared_dcf19a26"
       }
     },
-    "Shared_2aea1214": {
+    "Shared_5b84596f": {
       "anyOf": [
         {
-          "$ref": "#/$defs/Shared_7e30cb61"
+          "$ref": "#/$defs/Shared_dcf19a26"
         },
         {
-          "$ref": "#/$defs/Shared_c1a32cd1"
+          "$ref": "#/$defs/Shared_97dd677e"
         }
       ]
     },
-    "Shared_ebc8c3a5": {
+    "Shared_2f0914a4": {
       "cdi:isStructuredBy": {
-        "$ref": "#/$defs/Shared_2aea1214"
+        "$ref": "#/$defs/Shared_5b84596f"
       }
     },
-    "Shared_5555e259": {
+    "Shared_3e323816": {
       "type": "object",
       "properties": {
-        "$ref": "#/$defs/Shared_ebc8c3a5"
+        "$ref": "#/$defs/Shared_2f0914a4"
       }
     }
   },
@@ -7105,12 +7105,12 @@
           "type": "object",
           "properties": {
             "cdi:isStructuredBy": {
-              "$ref": "#/$defs/Shared_2aea1214"
+              "$ref": "#/$defs/Shared_5b84596f"
             },
             "schema:hasPart": {
               "type": "array",
               "items": {
-                "$ref": "#/$defs/Shared_5555e259"
+                "$ref": "#/$defs/Shared_3e323816"
               }
             },
             "schema:potentialAction": {
@@ -7119,7 +7119,7 @@
                 "type": "object",
                 "properties": {
                   "schema:result": {
-                    "$ref": "#/$defs/Shared_5555e259"
+                    "$ref": "#/$defs/Shared_3e323816"
                   }
                 }
               }
