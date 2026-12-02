@@ -112,3 +112,63 @@ cdifd:cdifQualifiesTargetShape
     ] ;
     sh:message "cdif:qualifies must not point at another cdi:AttributeComponent: its target is the component whose observations are being qualified. The JSON Schema enforces this for an inline target; this shape covers a target given as an {@id} reference." ;
     .
+
+# ------------------------------------------------------------
+# cdif:role on a variable vs the type of the component that names it (review F5)
+#
+# A variable's cdif:role and the type of a component that references it state the
+# same fact twice. Within a structure the component type governs (see the
+# cdif:role description in cdifInstanceVariable/schema.yaml); this advisory reports
+# a variable whose role disagrees with it. Mapping: UnitIdentifier =
+# IdentifierComponent, Measure = MeasureComponent, Attribute = AttributeComponent,
+# Dimension = DimensionComponent, Descriptor = VariableDescriptorComponent,
+# ReferenceVariable = VariableValueComponent. A variable with no cdif:role is not
+# checked: the property is optional.
+#
+# The variable is reached two ways: cdif:isDefinedBy_Variable naming it directly, or
+# naming a RepresentedVariable that the role-carrying InstanceVariable defers to
+# (cdif:isDefinedBy_RepresentedVariable). A VariableDescriptorComponent names a
+# cdi:DescriptorVariable through cdif:isDefinedBy_DescriptorVariable, and that class
+# declares no cdif:role; isDefinedBy_Variable is disallowed on that component, so
+# the Descriptor row fires only on a record the JSON Schema already rejects. It is
+# kept so the mapping here stays complete. A Warning, because the schema cannot express
+# the agreement and the role is advisory. The severity sits on the node shape:
+# inside an sh:sparql constraint it is not a SHACL term and is ignored.
+# Measured 2026-12-01: 5126 component/role pairs in the converters corpus, 0
+# disagreements; mBB, geochem, XAS-CDIF and the release clones carry no role on a
+# variable that a component names.
+# ------------------------------------------------------------
+cdifd:componentRoleAgreementShape
+    a sh:NodeShape ;
+    sh:targetClass cdi:IdentifierComponent , cdi:MeasureComponent , cdi:AttributeComponent ,
+        cdi:DimensionComponent , cdi:VariableDescriptorComponent , cdi:VariableValueComponent ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message "The variable this component names has cdif:role \"{?role}\", but the component is a {?ctype}, which corresponds to role \"{?expected}\". Within a data structure the component type governs: correct the variable's cdif:role or remove it." ;
+        sh:select """
+            SELECT $this ?value ?role ?ctype ?expected WHERE {
+                # No VALUES: SHACL forbids it in a SPARQL constraint (pyshacl then fails
+                # the whole validation, not just this shape).
+                $this a ?ct .
+                BIND ( IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/IdentifierComponent>, "UnitIdentifier",
+                       IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/MeasureComponent>, "Measure",
+                       IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/AttributeComponent>, "Attribute",
+                       IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/DimensionComponent>, "Dimension",
+                       IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/VariableDescriptorComponent>, "Descriptor",
+                       IF(?ct = <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/VariableValueComponent>, "ReferenceVariable",
+                       "")))))) AS ?expected )
+                FILTER ( ?expected != "" )
+                BIND ( REPLACE(STR(?ct), "^http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/", "cdi:") AS ?ctype )
+                {
+                    $this <https://w3id.org/cdif/isDefinedBy_Variable> ?value .
+                    ?value <https://w3id.org/cdif/role> ?role .
+                } UNION {
+                    $this <https://w3id.org/cdif/isDefinedBy_Variable> ?rv .
+                    ?value <https://w3id.org/cdif/isDefinedBy_RepresentedVariable> ?rv ;
+                           <https://w3id.org/cdif/role> ?role .
+                }
+                FILTER ( STR(?role) != ?expected )
+            }
+        """ ;
+    ] ;
+    .
