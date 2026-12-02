@@ -583,7 +583,7 @@ their refs are resolved over the network at their build time, not ours.
   stops a name of `42` from counting as the identification. The same split applies to any rule
   that mixes presence and value -- `variableMeasured`'s description shape held `minCount`, a
   10-character floor and the datatype under one Info message, and is now an Info advisory plus a
-  Warning value check (declared identically in `cdifInstanceVariable`; change both).
+  Warning value check (once also in `cdifInstanceVariable`; that copy went on 2026-12-01).
   The same pass added the missing value checks behind presence-only rules (`creator` must be an
   agent, directly or as `@list` members; `skos:prefLabel` a string or langString; a `LinkRole`'s
   `schema:target` a `schema:EntryPoint`), a `niaid/1.0` conformance advisory in `niaidDataset`,
@@ -776,12 +776,13 @@ their refs are resolved over the network at their build time, not ours.
   records. Split the same way on 2026-11-06. Treat one `sh:message` above both a `minCount` and a
   value constraint as a defect on sight: the message can only describe one of them, and it will
   describe the wrong one for every record that trips the other.
-  That rule is **declared identically in two blocks** -- `schemaorgProperties/variableMeasured`
-  and `cdifDataType/cdifInstanceVariable` -- so every finding is raised twice. The record viewer
-  dedupes on `(severity, focus, path, message)` and hides it; a raw `validate_shacl.py` report
-  does not. Not deduplicated, because removing either copy risks the rule going silent for a
-  consumer that refs only one of the two blocks -- the move wants its own change, done the way
-  `cdifd:tabularTextDataSetMappingsShape` was moved.
+  That rule was **declared identically in two blocks** -- `schemaorgProperties/variableMeasured`
+  and `cdifDataType/cdifInstanceVariable` -- so every finding was raised twice. **Deduplicated on
+  2026-12-01 (review SH-3.4):** `cdifInstanceVariable`'s shape is gone and
+  `cdifd:CDIFVariableMeasuredShape`'s target also selects nodes typed `cdi:InstanceVariable`.
+  Safe because `cdifInstanceVariable/schema.yaml` `$ref`s `variableMeasured`, so every bundle
+  that reaches the one carries the other. Measured over all 85 bundles: 56 results removed,
+  every one the second copy of a pair, none lost outright.
   **A third instance of the same class, found from geochem on 2026-11-24 and fixed the same day:**
   `cdifd:termLabelProperty` carried `sh:minLength 3` on a DefinedTerm's `schema:name`, so `He`,
   `O2`, `Ka`, `Kb`, `La`, `Lb` and `No` were rejected -- 18 such labels in gBB's
@@ -858,8 +859,9 @@ their refs are resolved over the network at their build time, not ours.
   `sh:minLength 1 -> 3` back into each EMITTED bundle, so both sides come from one emit and no git
   operation is involved: 8 of 8 short names (`Ka`) flip Violation -> clean, and all 16 empty and
   absent cases stay flagged on **both** sides, which is the check that no rule went silent.
-  `cdifd:name3Property` and `cdifd:name2Property` remain the deliberate exceptions: both
-  `sh:Warning`, both asking *"is this name useful?"*, advisory by design -- leave them.
+  `cdifd:name3Property` remains the deliberate exception: `sh:Warning`, asking *"is this name
+  useful?"*, advisory by design -- leave it. (`cdifd:name2Property`, its copy in
+  `cdifInstanceVariable`, went with that block's duplicate variable shape on 2026-12-01.)
   **The six union-branch floors are fixed too (2026-11-24), and five of the six were
   PROPHYLACTIC -- that is the part to remember.** Each was the string branch of a value union --
   `sh:or ( [sh:nodeKind sh:IRI] [sh:datatype xsd:string ; sh:minLength 3] ... )` -- on
@@ -908,7 +910,14 @@ their refs are resolved over the network at their build time, not ours.
   (`cdifCatalogRecord` vs `cdifCore`), `cdifd:CDIFDataDownloadShape` (`dataDownload` vs `xasCore`),
   `cdifd:cdifDataStructure_inlineStructureShape` (`cdifDataStructure` vs
   `DiscoveryDataDescriptionStructure`) and `cdifd:metadataProfileProperty`, in SIX files with FOUR
-  distinct definitions. **The last is fixed; the first three are not.** The other 4 of the 8 are
+  distinct definitions. **All four are fixed:** `metadataProfileProperty` on 2026-11-24,
+  `CDIFDataDownloadShape` in #151 (xasCore's copy deleted), and on 2026-12-01 the catalog-record
+  pair made identical and DiscoveryDataDescriptionStructure's "override" of the inline-structure
+  shape deleted (that shape
+  is now a Warning). A re-sweep that day found 7 shared URIs, all with identical definitions.
+  A related trap from that change: **`sh:severity` inside an `sh:sparql` constraint is not a
+  SHACL term and is ignored** -- put it on the node shape, or the result reports as a
+  Violation whatever it says. The other 4 of the 8 are
   byte-identical and therefore harmless -- `cdifd:termLabelProperty` across three files, plus
   `catalogRecordTypeProperty`, `metadataConformsToPresent` and `metadataSubjectProperty`. A shared
   URI as such is not the defect; a shared URI with DIFFERING definitions is.

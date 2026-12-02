@@ -45,10 +45,6 @@ cdifds:NoDuplicateHasIntendedDataTypeShape
     a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
-        sh:prefixes (
-            [ sh:prefix "cdi"  ; sh:namespace "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/" ]
-            [ sh:prefix "cdif" ; sh:namespace "https://w3id.org/cdif/" ]
-        ) ;
         sh:select """
             PREFIX cdi:  <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
             PREFIX cdif: <https://w3id.org/cdif/>
@@ -72,10 +68,6 @@ cdifds:NoDuplicateDescribedUnitOfMeasureShape
     a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
-        sh:prefixes (
-            [ sh:prefix "cdi"  ; sh:namespace "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/" ]
-            [ sh:prefix "cdif" ; sh:namespace "https://w3id.org/cdif/" ]
-        ) ;
         sh:select """
             PREFIX cdi:  <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
             PREFIX cdif: <https://w3id.org/cdif/>
@@ -103,10 +95,6 @@ cdifds:NoDuplicateSimpleUnitOfMeasureShape
     a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
-        sh:prefixes (
-            [ sh:prefix "cdi"  ; sh:namespace "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/" ]
-            [ sh:prefix "cdif" ; sh:namespace "https://w3id.org/cdif/" ]
-        ) ;
         sh:select """
             PREFIX cdi:  <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
             PREFIX cdif: <https://w3id.org/cdif/>
@@ -130,10 +118,6 @@ cdifds:NoDuplicateTakesSentinelValuesFromShape
     a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
-        sh:prefixes (
-            [ sh:prefix "cdi"  ; sh:namespace "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/" ]
-            [ sh:prefix "cdif" ; sh:namespace "https://w3id.org/cdif/" ]
-        ) ;
         sh:select """
             PREFIX cdi:  <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
             PREFIX cdif: <https://w3id.org/cdif/>
@@ -157,10 +141,6 @@ cdifds:NoDuplicateTakesSubstantiveValuesFromShape
     a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
-        sh:prefixes (
-            [ sh:prefix "cdi"  ; sh:namespace "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/" ]
-            [ sh:prefix "cdif" ; sh:namespace "https://w3id.org/cdif/" ]
-        ) ;
         sh:select """
             PREFIX cdi:  <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
             PREFIX cdif: <https://w3id.org/cdif/>
@@ -187,10 +167,6 @@ cdifds:NoDuplicateQualifiesShape
     a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
-        sh:prefixes (
-            [ sh:prefix "cdi"  ; sh:namespace "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/" ]
-            [ sh:prefix "cdif" ; sh:namespace "https://w3id.org/cdif/" ]
-        ) ;
         sh:select """
             PREFIX cdi:  <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
             PREFIX cdif: <https://w3id.org/cdif/>
@@ -248,19 +224,6 @@ cdifds:RepresentedVariableMustBeInstantiatedShape
     ) ;
     sh:severity sh:Violation ;
     sh:message "This RepresentedVariable is referenced by a DataStructureComponent (cdif:isDefinedBy_Variable) but no InstanceVariable references it via cdif:isDefinedBy_RepresentedVariable. Add an InstanceVariable in schema:variableMeasured whose cdif:isDefinedBy_RepresentedVariable points at this RepresentedVariable, or point the component straight at the InstanceVariable." ;
-    .
-
-# ------------------------------------------------------------
-# Override the standalone profile's inline-only rule.
-#
-# cdifDataStructure/rules.shacl requires cdi:isStructuredBy to resolve to a
-# structure carrying components somewhere in the same document. This is an
-# INSTANCE profile: a dataset may reference an externally-published structure by
-# @id, so we redefine that named shape as a no-op (the SHACL emitter lets this
-# profile's rules.shacl win on the duplicated shape name).
-# ------------------------------------------------------------
-cdifd:cdifDataStructure_inlineStructureShape
-    a sh:NodeShape ;
     .
 
 # ------------------------------------------------------------

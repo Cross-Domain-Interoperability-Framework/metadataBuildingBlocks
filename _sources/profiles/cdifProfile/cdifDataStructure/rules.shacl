@@ -148,23 +148,22 @@ cdifd:cdifDataStructure_WideDataStructureShape
 # Inline-only structure (standalone / self-contained description).
 #
 # The JSON Schema permits a distribution's cdi:isStructuredBy to be EITHER an
-# inline DataStructure OR an @id reference to one (JSON Schema cannot relax a
-# shared definition per-profile). In a self-contained data-structure
-# *description*, the structure must be defined inline: cdi:isStructuredBy must
-# carry cdi:has_DataStructureComponent, not be a bare @id reference.
-#
-# The instance profile (DiscoveryDataDescriptionStructure) OVERRIDES this same
-# named shape with a no-op so that a reference to an externally-published
-# structure is permitted there (the SHACL emitter lets a profile's own
-# rules.shacl win on a duplicated shape name). SPARQL uses full IRIs to avoid
-# needing sh:prefixes.
+# inline DataStructure OR an @id reference to one, everywhere. This advisory
+# reports a reference to a structure the document never defines, so a reader
+# knows the structure lives elsewhere. It is a Warning because the schema accepts
+# that reference. Until 2026-12-01 it was a Violation, and
+# DiscoveryDataDescriptionStructure redeclared it as an empty "override"; SHACL
+# has no override, so validate_shacl.py's dedup took the empty one while the
+# published bundle (a naive union) enforced the Violation (review SH-2.5).
+# SPARQL uses full IRIs to avoid needing sh:prefixes. The severity sits on the
+# node shape: inside an sh:sparql constraint it is not a SHACL term and is ignored.
 # ------------------------------------------------------------
 cdifd:cdifDataStructure_inlineStructureShape
 	a sh:NodeShape ;
 	sh:targetClass schema:Dataset ;
+	sh:severity sh:Warning ;
 	sh:sparql [
-		sh:severity sh:Violation ;
-		sh:message "A distribution's cdi:isStructuredBy must resolve to a structure that carries cdi:has_DataStructureComponent. The components may be written inline or on a node identified by @id elsewhere in the same document -- in RDF both denote the same node, and this rule is satisfied either way. What it rejects is a reference to a structure that is never defined, or a layout that lists no components." ;
+		sh:message "A distribution's cdi:isStructuredBy names a structure that is not defined in this document (no cdi:has_DataStructureComponent on it here). That is allowed when the structure is published elsewhere; otherwise define its components inline or on a node with that @id in this document." ;
 		sh:select """
 			SELECT $this WHERE {
 				$this <http://schema.org/distribution> ?dist .
@@ -196,7 +195,6 @@ cdifd:CDIFDataStructureConformsToShape a sh:NodeShape ;
 		sh:message "A catalog record on a dataset using CDIF data structure properties should include dcterms:conformsTo <https://w3id.org/cdif/data_structure/2.0>." ;
 	] ;
 	sh:target [ a sh:SPARQLTarget ;
-		sh:prefixes cdifd: ;
 		sh:select """
 			PREFIX schema: <http://schema.org/>
 			PREFIX dcat: <http://www.w3.org/ns/dcat#>

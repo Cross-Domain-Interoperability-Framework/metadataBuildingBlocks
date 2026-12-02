@@ -28,10 +28,6 @@ cdifd:CDIFDatasetRecommendedShape a sh:NodeShape ;
 # applies to every dataset description (same target as CDIFDatasetMandatoryShape)
 	sh:target [
 	  a sh:SPARQLTarget ;
-	  sh:prefixes (
-         [ sh:prefix "schema" ; sh:namespace "http://schema.org/" ]
-         [ sh:prefix "ex" ; sh:namespace "https://example.org/" ]
-       );
     sh:select """
        PREFIX schema: <http://schema.org/>
        PREFIX ex: <https://example.org/>
@@ -119,7 +115,6 @@ cdifd:contributorProperty
         [sh:class schema:Organization ]
         [sh:nodeKind sh:IRI ]
     ) ;
-	sh:minCount 0;
    	sh:message "Contributors should be a Role, Person, Organization, or IRI reference to one" ;
     sh:description "https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/schemaorgimplementation.html" ;
     sh:severity sh:Info
@@ -157,7 +152,6 @@ cdifd:distributionProperty
 		sh:or( [sh:class  schema:DataDownload;]
 				[sh:class schema:WebAPI; ]
 				);
-		sh:minCount 0;
 		sh:severity sh:Info;
 		sh:message "a schema:distribution must have either a DataDownload or WebAPI value";
 	.
@@ -168,7 +162,6 @@ cdifd:providerProperty
 		sh:or (  [sh:nodeKind sh:IRI]
 			[sh:class  schema:Person ]
 			[sh:class  schema:Organization ] )  ;
-	sh:minCount 0;
 	sh:severity sh:Info;
 	sh:message "if a provider agent is specified it must be either a schema:Person, schema:Organization, or a resolvable URI";
 	.
@@ -194,7 +187,6 @@ cdifd:policiesProperty
 			];
 		]
 	);
-	sh:minCount 0;
 	sh:severity sh:Info;
 	sh:message "publication principles and policies must be provided as a schema:CreativeWork, with a schema:name and either a link (schema:url) or a description of the policy";
 	.
@@ -231,7 +223,6 @@ cdifd:relatedResourceProperty
 					sh:message "a URL must be provided for a link to a related resource";
 					]
 			];
-	sh:minCount 0;
 	sh:severity sh:Info;
 	sh:message "links to related resource use schema:LinkRole, with a linkRelationship (string or IRI), and at least a target schema:url";
 	.
@@ -259,7 +250,6 @@ cdifd:CDIFDataDownloadDetailShape
 		sh:path schema:provider ;
 			sh:or (  [  sh:class  schema:Person ]
              [sh:class  schema:Organization ] )  ;
-        sh:minCount 0 ;
 		sh:message "Providers must be specified with either a schema:Person or schema:Organization. If more than one data download option is offered, they can be associated with different providers"
 		];
 	sh:property
@@ -276,7 +266,6 @@ cdifd:CDIFDataDownloadDetailShape
 					sh:minCount 1;
 					sh:message "a checksumValue string must be provided in a valid spdx:Checksum instance.";
 					];
-		sh:minCount 0;
 		sh:message "use the spdx:Checksum class to specify a checksum for a distribution file; at a minimum the checksumValue (string) must be specified";
 		]
 .
