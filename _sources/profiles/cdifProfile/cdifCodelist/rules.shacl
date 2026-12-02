@@ -1,5 +1,6 @@
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix schema: <http://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
@@ -68,3 +69,19 @@ cdifd:CDIFCodelistConceptPrefLabelShape a sh:NodeShape ;
             [ sh:path skos:prefLabel ;
               sh:minCount 1 ] ) ;
     sh:message "skos:prefLabel is required on every concept." .
+
+# ------------------------------------------------------------
+# dcat:CatalogRecord is never an rdf:type (review G1). A catalog record is a
+# schema:Dataset marked by schema:additionalType {"@id": "dcat:CatalogRecord"}; every
+# catalog-record rule selects it that way, so a node typed dcat:CatalogRecord instead
+# is checked by none of them. Selected by class, so it fires on any node in the graph.
+# Declared identically in cdifCatalogRecord, cdifCodelist and cdifConceptScheme; change
+# all three.
+# ------------------------------------------------------------
+cdifd:catalogRecordNotAClassShape
+    a sh:NodeShape ;
+    sh:targetClass dcat:CatalogRecord ;
+    sh:not [ sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:severity sh:Violation ;
+    sh:message "dcat:CatalogRecord must not be an @type. Type the catalog record schema:Dataset and give dcat:CatalogRecord in schema:additionalType as the IRI reference {\"@id\": \"dcat:CatalogRecord\"}." ;
+    .

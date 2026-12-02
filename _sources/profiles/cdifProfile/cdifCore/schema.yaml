@@ -62,7 +62,8 @@ properties:
       The types of the described resource. The array must include schema:Dataset. Further types may
       be added, from schema.org (e.g. schema:Collection, schema:SoftwareSourceCode, schema:Product)
       or from other vocabularies (e.g. dcat:Dataset), so a record can state its domain or catalogue
-      types alongside the schema.org one.
+      types alongside the schema.org one. dcat:CatalogRecord is not one of them: a catalog
+      record is marked by schema:additionalType {"@id": "dcat:CatalogRecord"}, never by @type.
     type: array
     # Items are open (Wackerow's schema review B7, recommendation 2.3#10): until 2026-11-29 an
     # enum of twelve schema.org types banned every type outside schema.org, while the contains
@@ -74,6 +75,9 @@ properties:
     minItems: 1
     contains:
       const: schema:Dataset
+    not:
+      contains:
+        enum: ['dcat:CatalogRecord', 'http://www.w3.org/ns/dcat#CatalogRecord']
   'schema:name':
     type: string
     description: A descriptive name of a dataset (e.g., 'Snow depth in Northern Hemisphere'). The name
