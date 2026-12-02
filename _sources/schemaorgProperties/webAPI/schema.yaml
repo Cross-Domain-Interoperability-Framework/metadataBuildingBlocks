@@ -43,8 +43,12 @@ properties:
       service type will typically include functionality to parse such a description document and engage
       with the service endpoint. If such a document is available for the service instance providing the
       resource distribution, it should be included in the distribution metadata.
+    # {@id} branch as on schema:termsOfService above: cdifd:webAPINode accepts sh:nodeKind
+    # sh:IRI here too, and until 2026-12-02 the schema rejected a bare reference.
     anyOf:
     - type: string
+    - description: a reference to the service description document
+      $ref: ../../cdifDataType/objectReference/schema.yaml
     - $ref: '#/$defs/Reference'
   'schema:potentialAction':
     type: array
