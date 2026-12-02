@@ -128,3 +128,25 @@ properties:
 # measured here.
 required:
 - 'cdif:hasPhysicalMapping'
+# Exactly one of cdi:isDelimited / cdi:isFixedWidth is true: one must be present with a true
+# value; the other may be present or omitted, but if present must be false. Moved here from
+# cdifTabularData on 2026-12-02 (review SH-2.4): until then it held on the manifest path only,
+# and a data-description distribution could set neither or both. The cdi:isDelimited default
+# of true does not satisfy it -- a JSON Schema default is an annotation, not a value -- so a
+# delimited file states cdi:isDelimited: true. cdifd:tabularDataShape in this block's
+# rules.shacl is the SHACL twin; both paths reach it.
+oneOf:
+- properties:
+    cdi:isDelimited:
+      const: true
+    cdi:isFixedWidth:
+      const: false
+  required:
+  - cdi:isDelimited
+- properties:
+    cdi:isDelimited:
+      const: false
+    cdi:isFixedWidth:
+      const: true
+  required:
+  - cdi:isFixedWidth

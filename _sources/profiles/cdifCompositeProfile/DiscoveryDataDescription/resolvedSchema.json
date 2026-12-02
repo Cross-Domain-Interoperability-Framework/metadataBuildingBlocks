@@ -915,6 +915,34 @@
                   },
                   "required": [
                     "cdif:hasPhysicalMapping"
+                  ],
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "cdi:isDelimited": {
+                          "const": true
+                        },
+                        "cdi:isFixedWidth": {
+                          "const": false
+                        }
+                      },
+                      "required": [
+                        "cdi:isDelimited"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "cdi:isDelimited": {
+                          "const": false
+                        },
+                        "cdi:isFixedWidth": {
+                          "const": true
+                        }
+                      },
+                      "required": [
+                        "cdi:isFixedWidth"
+                      ]
+                    }
                   ]
                 }
               },
@@ -4069,6 +4097,23 @@
         },
         {
           "$ref": "#/$defs/VariableMeasured"
+        },
+        {
+          "if": {
+            "required": [
+              "cdif:role"
+            ],
+            "properties": {
+              "cdif:role": {
+                "const": "Attribute"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cdif:qualifies"
+            ]
+          }
         },
         {
           "if": {

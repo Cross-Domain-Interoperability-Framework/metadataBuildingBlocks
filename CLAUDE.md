@@ -757,7 +757,10 @@ their refs are resolved over the network at their build time, not ours.
   counterpart in `cdifTabularTextDataSet`. **`cdifTabularData` and `cdifTabularTextDataSet` are
   near-duplicates** -- the same `cdi:` layout properties, one refd only by `cdifManifest` and the
   other only by `cdifDataDescription` -- and that duplication is what let the two paths disagree.
-  It will let them disagree again.
+  It will let them disagree again. **Since 2026-12-02 they no longer can on layout:** `cdifTabularData`
+  composes `cdifTabularTextDataSet` (K1), so the delimited-xor-fixed-width `oneOf` and
+  `tabularDataShape` both moved into `cdifTabularTextDataSet`, the one place both paths reach
+  (review SH-2.4-ttds).
 
 - **A length floor is not a vocabulary check, and one `sh:message` cannot serve two constraints.**
   `cdifInstanceVariable`'s `cdif:physicalDataType` `sh:or` had `sh:datatype xsd:string` with

@@ -40,6 +40,17 @@ cdifd:dataDescriptionDatasetShape
 		sh:minCount 1 ;
 		sh:severity sh:Violation ;
 		sh:message "A Dataset declaring conformance to the data_description profile must carry at least one schema:variableMeasured." ;
+	] ;
+	# The value half, with no minCount (review SH-2.4-ivType). The JSON Schema requires
+	# each variableMeasured item here to carry an @id (physical mappings reference it)
+	# and an @type containing cdi:InstanceVariable; until 2026-12-02 SHACL checked
+	# neither, so a blank, untyped variable produced no result.
+	sh:property [
+		sh:path schema:variableMeasured ;
+		sh:nodeKind sh:IRI ;
+		sh:class cdi:InstanceVariable ;
+		sh:severity sh:Violation ;
+		sh:message "At the data description level each schema:variableMeasured item must have an @id (an IRI, so physical mappings can reference it) and be typed cdi:InstanceVariable." ;
 	] .
 
 # cdif:physicalDataType on a cdi:InstanceVariable is optional but recommended.

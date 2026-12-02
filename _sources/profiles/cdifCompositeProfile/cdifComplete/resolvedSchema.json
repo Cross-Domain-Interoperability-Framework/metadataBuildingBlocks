@@ -844,6 +844,34 @@
                   },
                   "required": [
                     "cdif:hasPhysicalMapping"
+                  ],
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "cdi:isDelimited": {
+                          "const": true
+                        },
+                        "cdi:isFixedWidth": {
+                          "const": false
+                        }
+                      },
+                      "required": [
+                        "cdi:isDelimited"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "cdi:isDelimited": {
+                          "const": false
+                        },
+                        "cdi:isFixedWidth": {
+                          "const": true
+                        }
+                      },
+                      "required": [
+                        "cdi:isFixedWidth"
+                      ]
+                    }
                   ]
                 }
               },
@@ -1195,7 +1223,7 @@
                           "then": {
                             "type": "object",
                             "title": "Tabular Data Type",
-                            "description": "Tabular data type aligned with CDIF 2026 schema using DDI-CDI and CSVW properties. Typed as cdi:TabularTextDataSet. The layout properties (delimiter, header, quoting, skips, directions, trim, ...) are cdifTabularTextDataSet's, composed by allOf; this block adds the @type, the per-field mappings, the row/column counts and the delimited-xor-fixed-width rule.",
+                            "description": "Tabular data type aligned with CDIF 2026 schema using DDI-CDI and CSVW properties. Typed as cdi:TabularTextDataSet. The layout properties (delimiter, header, quoting, skips, directions, trim, ...) are cdifTabularTextDataSet's, composed by allOf; this block adds the @type, the per-field mappings and the row/column counts. The delimited-xor-fixed-width rule is cdifTabularTextDataSet's too.",
                             "allOf": [
                               {
                                 "title": "Tabular Text DataSet",
@@ -1308,6 +1336,34 @@
                                 },
                                 "required": [
                                   "cdif:hasPhysicalMapping"
+                                ],
+                                "oneOf": [
+                                  {
+                                    "properties": {
+                                      "cdi:isDelimited": {
+                                        "const": true
+                                      },
+                                      "cdi:isFixedWidth": {
+                                        "const": false
+                                      }
+                                    },
+                                    "required": [
+                                      "cdi:isDelimited"
+                                    ]
+                                  },
+                                  {
+                                    "properties": {
+                                      "cdi:isDelimited": {
+                                        "const": false
+                                      },
+                                      "cdi:isFixedWidth": {
+                                        "const": true
+                                      }
+                                    },
+                                    "required": [
+                                      "cdi:isFixedWidth"
+                                    ]
+                                  }
                                 ]
                               }
                             ],
@@ -1375,34 +1431,6 @@
                                 }
                               }
                             },
-                            "oneOf": [
-                              {
-                                "properties": {
-                                  "cdi:isDelimited": {
-                                    "const": true
-                                  },
-                                  "cdi:isFixedWidth": {
-                                    "const": false
-                                  }
-                                },
-                                "required": [
-                                  "cdi:isDelimited"
-                                ]
-                              },
-                              {
-                                "properties": {
-                                  "cdi:isDelimited": {
-                                    "const": false
-                                  },
-                                  "cdi:isFixedWidth": {
-                                    "const": true
-                                  }
-                                },
-                                "required": [
-                                  "cdi:isFixedWidth"
-                                ]
-                              }
-                            ],
                             "required": [
                               "@type",
                               "cdif:hasPhysicalMapping"
@@ -4963,6 +4991,23 @@
         },
         {
           "$ref": "#/$defs/VariableMeasured"
+        },
+        {
+          "if": {
+            "required": [
+              "cdif:role"
+            ],
+            "properties": {
+              "cdif:role": {
+                "const": "Attribute"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cdif:qualifies"
+            ]
+          }
         },
         {
           "if": {

@@ -27,3 +27,35 @@ cdifd:cdifKeyShape
 		sh:message "A cdif:Key must have at least one cdif:isComposedOf entry (an @id-reference to a cdi:InstanceVariable)." ;
 	] ;
 	.
+
+# Each cdif:isComposedOf entry is a cdi:ComponentPosition naming exactly one variable
+# (cdi:indexes, an @id reference) at exactly one 1-based position (cdi:value). The JSON
+# Schema requires all three, at every site; until 2026-12-02 SHACL checked only that
+# a key had an entry, so an empty wrapper produced no result (review SH-2.4-key).
+# Selected by the property rather than by class, so a position with no @type is still
+# checked. cdif:isComposedOf is used only by cdif:Key and cdif:ForeignKey;
+# cdifDataStructure, which defines ForeignKey, $refs this block for its PrimaryKey, so
+# every bundle that reaches a ForeignKey carries this shape.
+cdifd:componentPositionShape
+	a sh:NodeShape ;
+	sh:targetObjectsOf cdif:isComposedOf ;
+	sh:class cdi:ComponentPosition ;
+	sh:message "A cdif:isComposedOf entry must be typed cdi:ComponentPosition." ;
+	sh:property [
+		sh:path cdi:indexes ;
+		sh:minCount 1 ;
+		sh:maxCount 1 ;
+		sh:nodeKind sh:IRI ;
+		sh:severity sh:Violation ;
+		sh:message "A cdi:ComponentPosition in a key must carry exactly one cdi:indexes, an @id reference to the variable at that position." ;
+	] ;
+	sh:property [
+		sh:path cdi:value ;
+		sh:minCount 1 ;
+		sh:maxCount 1 ;
+		sh:datatype xsd:integer ;
+		sh:minInclusive 1 ;
+		sh:severity sh:Violation ;
+		sh:message "A cdi:ComponentPosition in a key must carry exactly one cdi:value, the variable's 1-based integer position." ;
+	] ;
+	.
