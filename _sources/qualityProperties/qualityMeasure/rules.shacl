@@ -43,15 +43,21 @@ cdifd:qualityMeasurementNode
 			sh:minCount 1 ;
 			sh:message "a quality measurement must specify the Measurement test with a name, IRI ref, or Defined Term";
 		];
+	# Presence and value are separate shapes: one message cannot describe both.
+	sh:property 
+		[sh:path dqv:value;
+			sh:message "a dataquality measurement must report a result value";
+			sh:minCount 1;
+		] ;
+	# A string or a number. The schema:DefinedTerm branch went on 2026-12-01 (review G7):
+	# a vocabulary term identifies the measure (dqv:isMeasurementOf), not the result.
 	sh:property 
 		[sh:path dqv:value;
 			sh:or ( 
          	[sh:datatype xsd:string]
          	[sh:datatype xsd:decimal]
          	[sh:datatype xsd:integer]
-         	[sh:datatype xsd:double]
-         	[sh:class schema:DefinedTerm] ) ;
-			sh:message "a dataquality measurement must report a result value";
-			sh:minCount 1;
+         	[sh:datatype xsd:double] ) ;
+			sh:message "dqv:value must be a string or a number; name a vocabulary term in dqv:isMeasurementOf, not in the result.";
 		]  
 			.
