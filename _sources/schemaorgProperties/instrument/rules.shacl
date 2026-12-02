@@ -40,13 +40,14 @@ cdifd:instrumentNode
     # schema:category alone reported 17 of 21 instruments as unclassified while
     # their classification sat in the other property.
 
-	# -- INFORMATIONAL (Info) --
+	# -- Value checks --
 
-    sh:property [
-      sh:path schema:identifier ;
-      sh:severity sh:Info ;
-      sh:message "An instrument should have an identifier (schema:identifier)."
-    ] ;
+	# Eight Info property shapes stood here until 2026-12-02, on schema:identifier,
+	# manufacturer, model, owner, contributor, additionalType, url and validFrom. Each
+	# said "should" but carried no constraint component (no minCount), so none could
+	# ever produce a result (review SH-1.2-infoNoConstraint). All eight properties are
+	# optional in the schema; the classification advice is cdifd:instrumentClassified.
+
     sh:property [
       sh:path schema:description ;
       sh:datatype xsd:string ;
@@ -55,43 +56,7 @@ cdifd:instrumentNode
       # used to say "should have", which described a presence rule this is not.
       sh:severity sh:Warning ;
       sh:message "schema:description of an instrument, if given, must be a string."
-    ] ;
-    sh:property [
-      sh:path schema:manufacturer ;
-      sh:severity sh:Info ;
-      sh:message "An instrument should identify its manufacturer (schema:manufacturer)."
-    ] ;
-    sh:property [
-      sh:path schema:model ;
-      sh:severity sh:Info ;
-      sh:message "An instrument should specify its product model (schema:model)."
-    ] ;
-    sh:property [
-      sh:path schema:owner ;
-      sh:severity sh:Info ;
-      sh:message "An instrument should identify its owner (schema:owner)."
-    ] ;
-    sh:property [
-      sh:path schema:contributor ;
-      sh:severity sh:Info ;
-      sh:message "An instrument should identify contributors with roles (e.g. operator, custodian, PI)."
-    ] ;
-    sh:property [
-      sh:path schema:additionalType ;
-      sh:severity sh:Info ;
-      sh:message "An instrument should have a domain-specific type URI (schema:additionalType)."
-    ] ;
-    sh:property [
-      sh:path schema:url ;
-      sh:severity sh:Info ;
-      sh:message "An instrument should have a landing page URL (schema:url)."
-    ] ;
-    sh:property [
-      sh:path schema:validFrom ;
-      sh:severity sh:Info ;
-      sh:message "An instrument should have a commissioned date (schema:validFrom)."
     ] .
-
 
 # Either property satisfies this: schema:category is schema.org's own slot, and
 # schema:additionalType is what CDIF's XAS and geochem records actually use,

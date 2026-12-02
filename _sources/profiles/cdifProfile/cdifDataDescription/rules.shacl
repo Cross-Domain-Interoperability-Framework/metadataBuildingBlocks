@@ -13,7 +13,7 @@
 # At the data description level, every Dataset description must carry
 # schema:variableMeasured (the JSON Schema makes it required). The
 # SPARQL target matches cdifCore's pattern, excluding only catalog-record
-# nodes (schema:about + additionalType dcat:CatalogRecord, the IRI).
+# nodes (additionalType dcat:CatalogRecord, the IRI).
 cdifd:dataDescriptionDatasetShape
 	a sh:NodeShape ;
 	sh:target [
@@ -28,7 +28,6 @@ cdifd:dataDescriptionDatasetShape
 	              ?cr dcterms:conformsTo ?prof .
 	              FILTER( STRSTARTS( STR(?prof), "https://w3id.org/cdif/data_description/" ) )
 	              MINUS {
-	                ?this schema:about ?x .
 	                ?this schema:additionalType ?at .
 	                FILTER( ?at = <http://www.w3.org/ns/dcat#CatalogRecord> )
 	              }
@@ -69,7 +68,6 @@ cdifd:CDIFDataDescriptionConformsToShape a sh:NodeShape ;
             SELECT ?this
             WHERE {
             ?this a schema:Dataset ;
-             schema:about ?parent ;
              schema:additionalType ?at .
              FILTER( ?at = <http://www.w3.org/ns/dcat#CatalogRecord> )
             }

@@ -28,7 +28,15 @@ cdifd:CDIFCodelistShape a sh:NodeShape ;
             sh:class skos:Concept ;
             sh:minCount 1 ;
             sh:message "A codelist must declare at least one skos:hasTopConcept." ;
-            sh:path skos:hasTopConcept ] ;
+            sh:path skos:hasTopConcept ] .
+
+# License or conditions of access on a codelist. A separate node shape (review
+# SH-1.4-multiMsg): until 2026-12-02 this sh:or sat on CDIFCodelistShape beside its
+# sh:nodeKind, and the shape carried both messages, so a codelist with a blank-node
+# @id was also told it lacked a licence, and one lacking a licence was told its @id
+# was not an IRI.
+cdifd:CDIFCodelistAccessShape a sh:NodeShape ;
+    sh:targetClass skos:ConceptScheme ;
     sh:or ( [ a sh:PropertyShape ;
                 sh:path schema:license ;
                 sh:minCount 1 ]

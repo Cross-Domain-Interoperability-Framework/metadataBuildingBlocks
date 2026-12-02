@@ -11,28 +11,11 @@
 cdifd:qualityMeasurementNode
 	a sh:NodeShape; 
 	sh:targetClass dqv:QualityMeasurement ;
-	
-	sh:target [
-	  a sh:SPARQLTarget ;
- # query to get PropertyValues that are for additionalProperty, not others
-      sh:select  """
-      PREFIX schema: <http://schema.org/>
-      PREFIX dqv: <http://www.w3.org/ns/dqv#>
-      SELECT DISTINCT ?this
-        WHERE {
-        ?this a dqv:QualityMeasurement .
-        {
-          ?this schema:name "example additional property" .
-          FILTER NOT EXISTS { ?s ?p ?this . }
-        }
-        Union
-        {
-          ?s schema:additionalProperty ?this .
-        }
-      }"""
-	] ;  
-	
-	
+	# A SPARQL target also stood here until 2026-12-02, selecting QualityMeasurements
+	# that are additionalProperty values or named "example additional property". Every
+	# node it returned is typed dqv:QualityMeasurement, so sh:targetClass already
+	# selected it; deleting it changes no selection (review SH-1.4-qmTarget).
+
 	sh:property 	
 		[sh:path dqv:isMeasurementOf ;
 			sh:or ( [sh:nodeKind sh:IRI] 

@@ -11,7 +11,11 @@
 
 cdifd:CDIFCatalogRecordShape
     a sh:NodeShape ;
-    # only apply to dataset nodes that are 'about' a dataset node 
+    # A catalog record is selected by its marker, schema:additionalType dcat:CatalogRecord,
+    # alone. Until 2026-12-02 the target also required schema:about, so a record that
+    # omitted it was judged as a Dataset and told to supply a licence, a distribution
+    # and the rest, instead of being told it lacked schema:about
+    # (cdifd:metadataSubjectProperty below; review SH-1.2-catrec).
 	sh:target [
 	  a sh:SPARQLTarget ;
         sh:select  """
@@ -20,7 +24,6 @@ cdifd:CDIFCatalogRecordShape
             SELECT ?this
             WHERE {
             ?this a schema:Dataset ;
-             schema:about ?parent ;
              schema:additionalType dcat:CatalogRecord .
             }
         """;

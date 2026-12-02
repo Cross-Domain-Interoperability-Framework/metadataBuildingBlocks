@@ -125,40 +125,13 @@ cdifd:CDIFxasInstanceVariableShape
 	  # passed (through the IRI branch), and a blank-node concept drew a Warning the
 	  # JSON Schema did not raise (review SH-2.4-pdtConcept).
 	  [sh:class skos:Concept ]
-	  [sh:class schema:DefinedTerm ;
- 	    sh:property [
-     	sh:path schema:identifier;
-     	sh:minCount 1 ;
-     	sh:or ( 
-     	 [sh:datatype xsd:string;  
-               sh:minLength 5 ]
-     	 [
-    	     sh:and (
-    	      [sh:class schema:PropertyValue ]
-        	  [sh:or (
-                    [sh:property [
-                        sh:path schema:value ;
-                       sh:minCount 1 ;
-                       sh:datatype xsd:string ;
-                       sh:message "a value for the identifier should be provided; can provide either full URI or identifier token part of URI if a url is provided."
-                   ] ]
-                   [sh:property [
-                       sh:path schema:url ;
-                       sh:minCount 1 ;
-                       sh:datatype xsd:string ;
-                       # sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$";
-                       sh:pattern "^https?:\\/\\/[^\\s]+$" ;
-                       sh:message "value must be a resolvable URL, but we aren't testing to see if the URL resolves..... Can't get xsd:anyURI to work with JSON Schema validation..."]
-                       ] 
-                   );
-           ]
-   	  )]);
-   	  sh:message "a defined term should have an identifier that is a resolvable URI" ; 
-		];
-	]
+	  # Any schema:DefinedTerm (review SH-1.7-pdt). Until 2026-12-02 this branch
+	  # also demanded a schema:identifier, while cdifConceptOrTermOrString accepts a
+	  # DefinedTerm identified by a name, an identifier or a termCode.
+	  [sh:class schema:DefinedTerm ]
    );
    sh:severity sh:Warning ;
-   sh:message "a cdif:physicalDataType must be an IRI, a non-empty string, a skos:Concept, or a schema:DefinedTerm carrying an identifier." ;
+   sh:message "a cdif:physicalDataType must be an IRI, a non-empty string, a skos:Concept, or a schema:DefinedTerm." ;
 ] ;
   # Presence and value are separate property shapes so the two failures no
   # longer share one message: until 2026-11-06 a single shape carried
