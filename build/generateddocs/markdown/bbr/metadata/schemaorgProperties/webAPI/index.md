@@ -452,16 +452,16 @@ ex:exampleAction_37467 a schema1:Action ;
             schema1:description "plain text list of instruments available" ;
             schema1:encodingFormat "text/plain" ] ;
     schema1:target [ a schema1:EntryPoint ;
-            schema1:contentType "text/plain" ;
-            schema1:description "endpoint URL to invoke the action; content type spcifies the supported content type(s) for an EntryPoint response" ;
-            schema1:httpMethod "GET" ;
-            schema1:urlTemplate "http://portal.chordsrt.com/api/v1/data/instruments" ],
-        [ a schema1:EntryPoint ;
             schema1:contentType "application/json",
                 "text/csv" ;
             schema1:description "endpoint URL to invoke the action; content type spcifies the supported content type(s) for an EntryPoint response" ;
             schema1:httpMethod "GET" ;
-            schema1:urlTemplate "http://portal.chordsrt.com/api/v1/data.{encoding}?instruments={instruments}&start={start}&end={end}" ] .
+            schema1:urlTemplate "http://portal.chordsrt.com/api/v1/data.{encoding}?instruments={instruments}&start={start}&end={end}" ],
+        [ a schema1:EntryPoint ;
+            schema1:contentType "text/plain" ;
+            schema1:description "endpoint URL to invoke the action; content type spcifies the supported content type(s) for an EntryPoint response" ;
+            schema1:httpMethod "GET" ;
+            schema1:urlTemplate "http://portal.chordsrt.com/api/v1/data/instruments" ] .
 
 ex:input_encoding a schema1:PropertyValueSpecification ;
     schema1:description "format of requested result" ;
@@ -810,6 +810,8 @@ properties:
     anyOf:
     - type: string
       default: not specified
+    - description: a reference to a terms-of-service document
+      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     - $ref: '#/$defs/Reference'
     x-jsonld-id: http://schema.org/termsOfService
   schema:documentation:
@@ -847,7 +849,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.webAPI
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-30'
+  dateOfLastChange: '2026-12-02'
 
 ```
 
