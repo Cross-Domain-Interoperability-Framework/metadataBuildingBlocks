@@ -20,7 +20,7 @@ Profile for the schema.org implementation of the [Cross Domain Interoperability 
 - **Data description extensions**:
   - `schema:variableMeasured` items at this level require `cdi:InstanceVariable` typing; `cdif:physicalDataType` is optional but recommended
   - `schema:distribution` items may include `cdi:characterSet`, `schema:contentSize` (file size, a string such as `"1.2 MB"`) and `spdx:checksum`
-  - `cdif:hasPrimaryKey` points at a `cdif:Key` node (via the `cdifKey` building block)
+  - `cdif:has_PrimaryKey` points at a `cdif:Key` node (via the `cdifKey` building block)
   - `cdif:statistics` carries one or more `cdi:Statistics` bundles or a `cdi:StatisticsCollection` (via the `cdifStatistics` building block)
 
 ### Conformance
@@ -2298,19 +2298,6 @@ ex:YOPx a schema1:Dataset ;
     schema1:datePublished "2021-09-05" ;
     schema1:description "Auto generated from JSON schema, values are gobbledegoop. For testing" ;
     schema1:distribution [ a cdi:PhysicalDataSet,
-                schema1:DataDownload ;
-            dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;
-            schema1:contentUrl "http://example.com/resource?foo=bar#fragment" ;
-            schema1:encodingFormat "kpZDvhyVo",
-                "sMUGwSqxWzJOYEb",
-                "tNdpXaJgDeWbFkNM" ;
-            schema1:name "MVMpmnCGAggEnsoEgJXH" ;
-            schema1:provider ex:kNKPZsCSWMc,
-                ex:sr68lgy ;
-            spdx:checksum [ a spdx:Checksum ;
-                    spdx:algorithm "j" ;
-                    spdx:checksumValue "h" ] ],
-        [ a cdi:PhysicalDataSet,
                 cdi:TabularTextDataSet,
                 schema1:DataDownload ;
             cdi:characterSet "UTF-8" ;
@@ -2324,13 +2311,13 @@ ex:YOPx a schema1:Dataset ;
             cdi:skipRows 0 ;
             dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
-                    schema1:name "countRows" ;
-                    schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
-                    schema1:value 461 ],
-                [ a schema1:PropertyValue ;
                     schema1:name "countColumns" ;
                     schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
-                    schema1:value 2 ] ;
+                    schema1:value 2 ],
+                [ a schema1:PropertyValue ;
+                    schema1:name "countRows" ;
+                    schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
+                    schema1:value 461 ] ;
             schema1:contentSize "4.6 MB" ;
             schema1:contentUrl "http://example.com/data/geochem-results.csv" ;
             schema1:encodingFormat "text/csv" ;
@@ -2352,6 +2339,19 @@ ex:YOPx a schema1:Dataset ;
                     cdif:formats_InstanceVariable ex:KJTFKurNFu ;
                     cdif:index 0 ;
                     cdif:physicalDataType "float64" ] ],
+        [ a cdi:PhysicalDataSet,
+                schema1:DataDownload ;
+            dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;
+            schema1:contentUrl "http://example.com/resource?foo=bar#fragment" ;
+            schema1:encodingFormat "kpZDvhyVo",
+                "sMUGwSqxWzJOYEb",
+                "tNdpXaJgDeWbFkNM" ;
+            schema1:name "MVMpmnCGAggEnsoEgJXH" ;
+            schema1:provider ex:kNKPZsCSWMc,
+                ex:sr68lgy ;
+            spdx:checksum [ a spdx:Checksum ;
+                    spdx:algorithm "j" ;
+                    spdx:checksumValue "h" ] ],
         [ a cdi:PhysicalDataSet,
                 schema1:DataDownload ;
             dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;
@@ -2395,13 +2395,13 @@ ex:YOPx a schema1:Dataset ;
                     schema1:object [ a schema1:DataFeed ;
                             schema1:description "Geochemistry observations collection" ] ;
                     schema1:query-input [ a schema1:PropertyValueSpecification ;
+                            schema1:description "Maximum number of features to return (default 100)" ;
+                            schema1:valueName "limit" ;
+                            schema1:valueRequired false ],
+                        [ a schema1:PropertyValueSpecification ;
                             schema1:description "Response format: csv or geojson" ;
                             schema1:valueName "format" ;
                             schema1:valuePattern "csv|geojson" ;
-                            schema1:valueRequired false ],
-                        [ a schema1:PropertyValueSpecification ;
-                            schema1:description "Maximum number of features to return (default 100)" ;
-                            schema1:valueName "limit" ;
                             schema1:valueRequired false ],
                         [ a schema1:PropertyValueSpecification ;
                             schema1:description "Starting index for pagination" ;
@@ -2420,15 +2420,15 @@ ex:YOPx a schema1:Dataset ;
                             schema1:contentUrl "http://example.com/api/v1/collections/geochem/items?f=csv" ;
                             schema1:encodingFormat "text/csv" ;
                             schema1:name "Geochemistry query results" ;
-                            cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                                    cdif:format "decimal" ;
-                                    cdif:formats_InstanceVariable ex:KJTFKurNFu ;
-                                    cdif:index 0 ;
-                                    cdif:physicalDataType "float64" ],
-                                [ cdi:isRequired false ;
+                            cdif:hasPhysicalMapping [ cdi:isRequired false ;
                                     cdif:format "decimal" ;
                                     cdif:formats_InstanceVariable ex:OjHgIDO ;
                                     cdif:index 1 ;
+                                    cdif:physicalDataType "float64" ],
+                                [ cdi:isRequired true ;
+                                    cdif:format "decimal" ;
+                                    cdif:formats_InstanceVariable ex:KJTFKurNFu ;
+                                    cdif:index 0 ;
                                     cdif:physicalDataType "float64" ] ] ;
                     schema1:target [ a schema1:EntryPoint ;
                             schema1:contentType "application/geo+json",
@@ -2452,37 +2452,37 @@ ex:YOPx a schema1:Dataset ;
                     schema1:value "lieopgXuumP" ] ;
             schema1:name "fhhbzh" ],
         [ a schema1:MonetaryGrant ;
-            schema1:funder <https://ror.org/fnjrj68> ;
-            schema1:identifier [ a schema1:PropertyValue ;
-                    schema1:propertyID "grant-id" ;
-                    schema1:value "fMuiBjneudpV" ] ;
-            schema1:name "MWoPQAqRYHobey" ],
-        [ a schema1:MonetaryGrant ;
             schema1:funder <https://ror.org/sejer4w6u8> ;
             schema1:identifier [ a schema1:PropertyValue ;
                     schema1:propertyID "grant-id" ;
                     schema1:value "LZpo" ] ;
-            schema1:name "ekckpBtI" ] ;
+            schema1:name "ekckpBtI" ],
+        [ a schema1:MonetaryGrant ;
+            schema1:funder <https://ror.org/fnjrj68> ;
+            schema1:identifier [ a schema1:PropertyValue ;
+                    schema1:propertyID "grant-id" ;
+                    schema1:value "fMuiBjneudpV" ] ;
+            schema1:name "MWoPQAqRYHobey" ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID "uSNzhqeEQPKhCj" ;
             schema1:url "http://identifiers.org/sandbox/uSNzhqeEQPKhCj" ] ;
     schema1:inLanguage "bYiJT" ;
     schema1:keywords [ a schema1:DefinedTerm ;
             schema1:identifier [ a schema1:PropertyValue ;
-                    schema1:propertyID <https://resource.org/identifier> ;
-                    schema1:url "http://example.com/resource/tdUMYBItIwdJe" ;
-                    schema1:value "tdUMYBItIwdJe" ] ;
-            schema1:inDefinedTermSet "sqH" ;
-            schema1:name "TiMuawt" ;
-            schema1:termCode "RUUxHY" ],
-        [ a schema1:DefinedTerm ;
-            schema1:identifier [ a schema1:PropertyValue ;
                     schema1:propertyID ex:rIPXjaCPQX ;
                     schema1:url "http://example.com/resource/PVSajGtBPsLzeCTLvt" ;
                     schema1:value "PVSajGtBPsLzeCTLv" ] ;
             schema1:inDefinedTermSet "EfagQEQtAkwMBDvfKznc" ;
             schema1:name "MiSqvcp" ;
-            schema1:termCode "bzOl" ] ;
+            schema1:termCode "bzOl" ],
+        [ a schema1:DefinedTerm ;
+            schema1:identifier [ a schema1:PropertyValue ;
+                    schema1:propertyID <https://resource.org/identifier> ;
+                    schema1:url "http://example.com/resource/tdUMYBItIwdJe" ;
+                    schema1:value "tdUMYBItIwdJe" ] ;
+            schema1:inDefinedTermSet "sqH" ;
+            schema1:name "TiMuawt" ;
+            schema1:termCode "RUUxHY" ] ;
     schema1:license "Kmp",
         "dXhuFoqL" ;
     schema1:measurementTechnique [ a schema1:DefinedTerm ;
@@ -2544,9 +2544,6 @@ ex:YOPx a schema1:Dataset ;
         ex:OjHgIDO ;
     schema1:version "OVVAYgJhmFkXyVyedlVo" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf "completeness" ;
-            dqv:value "0.987" ],
-        [ a dqv:QualityMeasurement ;
             dqv:isMeasurementOf <https://example.org/quality/temperatureAccuracy> ;
             dqv:value [ a schema1:DefinedTerm ;
                     schema1:identifier "https://example.org/quality/levels/high" ;
@@ -2556,7 +2553,10 @@ ex:YOPx a schema1:Dataset ;
             dqv:isMeasurementOf [ a schema1:DefinedTerm ;
                     schema1:identifier "https://example.org/quality/qartod-pass-rate" ;
                     schema1:name "QARTOD primary level pass rate" ] ;
-            dqv:value "0.96" ] .
+            dqv:value "0.96" ],
+        [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf "completeness" ;
+            dqv:value "0.987" ] .
 
 ex:corzCgjNrGcH a schema1:Organization ;
     schema1:additionalType schema1:NGO ;
@@ -3369,6 +3369,16 @@ ex:gom-temp-cube-2025 a schema1:Dataset ;
                     cdif:formats_InstanceVariable ex:var-temperature ;
                     cdif:physicalDataType "float32" ],
                 [ cdi:isRequired true ;
+                    cdi:locator "/lon" ;
+                    cdif:format "decimal" ;
+                    cdif:formats_InstanceVariable ex:var-lon ;
+                    cdif:physicalDataType "float32" ],
+                [ cdi:isRequired true ;
+                    cdi:locator "/time" ;
+                    cdif:format "days since 2024-01-01" ;
+                    cdif:formats_InstanceVariable ex:var-time ;
+                    cdif:physicalDataType "int32" ],
+                [ cdi:isRequired true ;
                     cdi:locator "/lat" ;
                     cdif:format "decimal" ;
                     cdif:formats_InstanceVariable ex:var-lat ;
@@ -3377,16 +3387,6 @@ ex:gom-temp-cube-2025 a schema1:Dataset ;
                     cdi:locator "/depth" ;
                     cdif:format "decimal" ;
                     cdif:formats_InstanceVariable ex:var-depth ;
-                    cdif:physicalDataType "float32" ],
-                [ cdi:isRequired true ;
-                    cdi:locator "/time" ;
-                    cdif:format "days since 2024-01-01" ;
-                    cdif:formats_InstanceVariable ex:var-time ;
-                    cdif:physicalDataType "int32" ],
-                [ cdi:isRequired true ;
-                    cdi:locator "/lon" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-lon ;
                     cdif:physicalDataType "float32" ] ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID <https://doi.org> ;
@@ -3502,7 +3502,7 @@ Monthly water-quality observations in wide form: one row per (station,
 sample_date) and one column per measured parameter. Distribution is typed as
 cdi:TabularTextDataSet. InstanceVariable roles are UnitIdentifier (station),
 Attribute (date), and Measure (pH, temperature, salinity, dissolved oxygen).
-cdif:hasPrimaryKey wires the (station, sample_date) composite key.
+cdif:has_PrimaryKey wires the (station, sample_date) composite key.
 #### json
 ```json
 {
@@ -3810,7 +3810,7 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
       "cdif:simpleUnitOfMeasure": "mg/L"
     }
   ],
-  "cdif:hasPrimaryKey": {
+  "cdif:has_PrimaryKey": {
     "@type": [
       "cdif:Key"
     ],
@@ -4208,7 +4208,7 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
       "cdif:simpleUnitOfMeasure": "mg/L"
     }
   ],
-  "cdif:hasPrimaryKey": {
+  "cdif:has_PrimaryKey": {
     "@type": [
       "cdif:Key"
     ],
@@ -4327,22 +4327,23 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "SHA256" ;
                     spdx:checksumValue "2c8e4f1a6d7b9c0e3f5a1b2c4d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e" ] ;
-            cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                    cdif:format "string" ;
-                    cdif:formats_InstanceVariable ex:var-station ;
-                    cdif:index 0 ;
-                    cdif:physicalDataType "string" ],
+            cdif:hasPhysicalMapping [ cdi:decimalPositions 2 ;
+                    cdi:nullSequence "NA" ;
+                    cdif:format "decimal" ;
+                    cdif:formats_InstanceVariable ex:var-oxygen ;
+                    cdif:index 5 ;
+                    cdif:physicalDataType "float64" ],
+                [ cdi:decimalPositions 2 ;
+                    cdi:nullSequence "NA" ;
+                    cdif:format "decimal" ;
+                    cdif:formats_InstanceVariable ex:var-temperature ;
+                    cdif:index 3 ;
+                    cdif:physicalDataType "float64" ],
                 [ cdi:decimalPositions 2 ;
                     cdi:nullSequence "NA" ;
                     cdif:format "decimal" ;
                     cdif:formats_InstanceVariable ex:var-ph ;
                     cdif:index 2 ;
-                    cdif:physicalDataType "float64" ],
-                [ cdi:decimalPositions 2 ;
-                    cdi:nullSequence "NA" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-oxygen ;
-                    cdif:index 5 ;
                     cdif:physicalDataType "float64" ],
                 [ cdi:isRequired true ;
                     cdif:format "YYYY-MM-DD" ;
@@ -4355,12 +4356,11 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
                     cdif:formats_InstanceVariable ex:var-salinity ;
                     cdif:index 4 ;
                     cdif:physicalDataType "float64" ],
-                [ cdi:decimalPositions 2 ;
-                    cdi:nullSequence "NA" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-temperature ;
-                    cdif:index 3 ;
-                    cdif:physicalDataType "float64" ] ] ;
+                [ cdi:isRequired true ;
+                    cdif:format "string" ;
+                    cdif:formats_InstanceVariable ex:var-station ;
+                    cdif:index 0 ;
+                    cdif:physicalDataType "string" ] ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID <https://doi.org> ;
             schema1:url "https://doi.org/10.5281/zenodo.5151515" ;
@@ -4388,7 +4388,7 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
         ex:var-station,
         ex:var-temperature ;
     schema1:version "2025.10" ;
-    cdif:hasPrimaryKey <https://example.org/gom-water-quality-wide-2025/pk> .
+    cdif:has_PrimaryKey <https://example.org/gom-water-quality-wide-2025/pk> .
 
 <https://example.org/gom-water-quality-wide-2025/catalog-record> a schema1:Dataset ;
     dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
@@ -4797,7 +4797,7 @@ both validate.
       "cdif:simpleUnitOfMeasure": "mg/L"
     }
   ],
-  "cdif:hasPrimaryKey": {
+  "cdif:has_PrimaryKey": {
     "@type": [
       "cdif:Key"
     ],
@@ -5184,7 +5184,7 @@ both validate.
       "cdif:simpleUnitOfMeasure": "mg/L"
     }
   ],
-  "cdif:hasPrimaryKey": {
+  "cdif:has_PrimaryKey": {
     "@type": [
       "cdif:Key"
     ],
@@ -5288,13 +5288,13 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
             cdi:quoteCharacter "\"" ;
             cdi:skipBlankRows true ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
-                    schema1:name "countRows" ;
-                    schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
-                    schema1:value 144 ],
-                [ a schema1:PropertyValue ;
                     schema1:name "countColumns" ;
                     schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
-                    schema1:value 6 ] ;
+                    schema1:value 6 ],
+                [ a schema1:PropertyValue ;
+                    schema1:name "countRows" ;
+                    schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
+                    schema1:value 144 ] ;
             schema1:contentSize "312 KB" ;
             schema1:contentUrl "https://example.org/data/gom-water-quality-wide-2025.csv" ;
             schema1:encodingFormat "text/csv" ;
@@ -5305,23 +5305,6 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
             cdif:hasPhysicalMapping [ cdi:decimalPositions 2 ;
                     cdi:nullSequence "NA" ;
                     cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-oxygen ;
-                    cdif:index 5 ;
-                    cdif:physicalDataType "float64" ],
-                [ cdi:decimalPositions 3 ;
-                    cdi:nullSequence "NA" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-salinity ;
-                    cdif:index 4 ;
-                    cdif:physicalDataType "float64" ],
-                [ cdi:isRequired true ;
-                    cdif:format "YYYY-MM-DD" ;
-                    cdif:formats_InstanceVariable ex:var-sample-date ;
-                    cdif:index 1 ;
-                    cdif:physicalDataType "date" ],
-                [ cdi:decimalPositions 2 ;
-                    cdi:nullSequence "NA" ;
-                    cdif:format "decimal" ;
                     cdif:formats_InstanceVariable ex:var-ph ;
                     cdif:index 2 ;
                     cdif:physicalDataType "float64" ],
@@ -5330,11 +5313,28 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
                     cdif:formats_InstanceVariable ex:var-station ;
                     cdif:index 0 ;
                     cdif:physicalDataType "string" ],
+                [ cdi:isRequired true ;
+                    cdif:format "YYYY-MM-DD" ;
+                    cdif:formats_InstanceVariable ex:var-sample-date ;
+                    cdif:index 1 ;
+                    cdif:physicalDataType "date" ],
+                [ cdi:decimalPositions 3 ;
+                    cdi:nullSequence "NA" ;
+                    cdif:format "decimal" ;
+                    cdif:formats_InstanceVariable ex:var-salinity ;
+                    cdif:index 4 ;
+                    cdif:physicalDataType "float64" ],
                 [ cdi:decimalPositions 2 ;
                     cdi:nullSequence "NA" ;
                     cdif:format "decimal" ;
                     cdif:formats_InstanceVariable ex:var-temperature ;
                     cdif:index 3 ;
+                    cdif:physicalDataType "float64" ],
+                [ cdi:decimalPositions 2 ;
+                    cdi:nullSequence "NA" ;
+                    cdif:format "decimal" ;
+                    cdif:formats_InstanceVariable ex:var-oxygen ;
+                    cdif:index 5 ;
                     cdif:physicalDataType "float64" ] ] ;
     schema1:identifier "https://doi.org/10.5281/zenodo.5151515" ;
     schema1:keywords "Gulf of Maine",
@@ -5359,7 +5359,7 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
         ex:var-sample-date,
         ex:var-station,
         ex:var-temperature ;
-    cdif:hasPrimaryKey <https://example.org/gom-water-quality-wide-2025/pk> .
+    cdif:has_PrimaryKey <https://example.org/gom-water-quality-wide-2025/pk> .
 
 <https://example.org/gom-water-quality-wide-2025/catalog-record> a schema1:Dataset ;
     dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
@@ -5811,18 +5811,18 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
                 schema1:DataDownload ;
             schema1:contentUrl "https://example.org/data/gom-water-quality-wide-2025.csv" ;
             schema1:encodingFormat "text/csv" ;
-            cdif:hasPhysicalMapping [ cdif:formats_InstanceVariable ex:var-temperature ;
-                    cdif:index 3 ],
-                [ cdif:formats_InstanceVariable ex:var-station ;
-                    cdif:index 0 ],
+            cdif:hasPhysicalMapping [ cdif:formats_InstanceVariable ex:var-ph ;
+                    cdif:index 2 ],
                 [ cdif:formats_InstanceVariable ex:var-salinity ;
                     cdif:index 4 ],
+                [ cdif:formats_InstanceVariable ex:var-station ;
+                    cdif:index 0 ],
                 [ cdif:formats_InstanceVariable ex:var-sample-date ;
                     cdif:index 1 ],
                 [ cdif:formats_InstanceVariable ex:var-oxygen ;
                     cdif:index 5 ],
-                [ cdif:formats_InstanceVariable ex:var-ph ;
-                    cdif:index 2 ] ] ;
+                [ cdif:formats_InstanceVariable ex:var-temperature ;
+                    cdif:index 3 ] ] ;
     schema1:identifier "https://doi.org/10.5281/zenodo.5151515" ;
     schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
     schema1:name "Gulf of Maine water-quality monitoring stations, 2025 (wide form)" ;
@@ -6710,13 +6710,13 @@ ex:gom-water-quality-long-2025 a schema1:Dataset ;
             cdi:quoteCharacter "\"" ;
             cdi:skipBlankRows true ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
-                    schema1:name "countColumns" ;
-                    schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
-                    schema1:value 5 ],
-                [ a schema1:PropertyValue ;
                     schema1:name "countRows" ;
                     schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
-                    schema1:value 576 ] ;
+                    schema1:value 576 ],
+                [ a schema1:PropertyValue ;
+                    schema1:name "countColumns" ;
+                    schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
+                    schema1:value 5 ] ;
             schema1:contentSize "712 KB" ;
             schema1:contentUrl "https://example.org/data/gom-water-quality-long-2025.csv" ;
             schema1:encodingFormat "text/csv" ;
@@ -7089,7 +7089,7 @@ Daily air temperature for Flagstaff, Arizona. Exercises the optional half of
 the profile that the other examples leave out: agents (creator, contributor,
 publisher, provider, funding), spatial and temporal coverage, quality
 measurements, provenance (prov:wasGeneratedBy, prov:wasDerivedFrom),
-cdif:hasPrimaryKey and cdif:statistics, and two distributions -- a delimited
+cdif:has_PrimaryKey and cdif:statistics, and two distributions -- a delimited
 cdi:TabularTextDataSet with checksum and a cdi:StructuredDataSet -- each with
 its own cdif:hasPhysicalMapping.
 #### json
@@ -7563,7 +7563,7 @@ its own cdif:hasPhysicalMapping.
       "schema:description": "Source archive for the hourly inputs to this dataset."
     }
   ],
-  "cdif:hasPrimaryKey": {
+  "cdif:has_PrimaryKey": {
     "@id": "ex:key/airtemp-flg-2024",
     "@type": [
       "cdif:Key"
@@ -8486,7 +8486,7 @@ its own cdif:hasPhysicalMapping.
       "schema:description": "Source archive for the hourly inputs to this dataset."
     }
   ],
-  "cdif:hasPrimaryKey": {
+  "cdif:has_PrimaryKey": {
     "@id": "ex:key/airtemp-flg-2024",
     "@type": [
       "cdif:Key"
@@ -8988,20 +8988,20 @@ its own cdif:hasPhysicalMapping.
     schema1:inLanguage "en" ;
     schema1:keywords [ a schema1:DefinedTerm ;
             schema1:identifier [ a schema1:PropertyValue ;
-                    schema1:propertyID <https://vocab.nerc.ac.uk/collection/L05/current/> ;
-                    schema1:url "https://vocab.nerc.ac.uk/collection/L05/current/CLIMOBS/" ;
-                    schema1:value "CLIMOBS" ] ;
-            schema1:inDefinedTermSet "https://vocab.nerc.ac.uk/collection/L05/current/" ;
-            schema1:name "Climate observation" ;
-            schema1:termCode "CLIMOBS" ],
-        [ a schema1:DefinedTerm ;
-            schema1:identifier [ a schema1:PropertyValue ;
                     schema1:propertyID <https://vocab.nerc.ac.uk/collection/P02/current/> ;
                     schema1:url "https://vocab.nerc.ac.uk/collection/P02/current/CTMP/" ;
                     schema1:value "AirTemp" ] ;
             schema1:inDefinedTermSet "https://vocab.nerc.ac.uk/collection/P02/current/" ;
             schema1:name "Air temperature" ;
             schema1:termCode "AirTemp" ],
+        [ a schema1:DefinedTerm ;
+            schema1:identifier [ a schema1:PropertyValue ;
+                    schema1:propertyID <https://vocab.nerc.ac.uk/collection/L05/current/> ;
+                    schema1:url "https://vocab.nerc.ac.uk/collection/L05/current/CLIMOBS/" ;
+                    schema1:value "CLIMOBS" ] ;
+            schema1:inDefinedTermSet "https://vocab.nerc.ac.uk/collection/L05/current/" ;
+            schema1:name "Climate observation" ;
+            schema1:termCode "CLIMOBS" ],
         "Flagstaff",
         "weather" ;
     schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
@@ -9052,7 +9052,7 @@ its own cdif:hasPhysicalMapping.
             schema1:name "NOAA Integrated Surface Database, hourly observations 2024" ;
             schema1:url "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database" ] ;
     prov:wasGeneratedBy <https://example.org/act/aggregation-2024> ;
-    cdif:hasPrimaryKey <https://example.org/key/airtemp-flg-2024> ;
+    cdif:has_PrimaryKey <https://example.org/key/airtemp-flg-2024> ;
     cdif:statistics <https://example.org/stats/dataset-rowcount> .
 
 <https://example.org/dataset/airTemperatureFlagstaff-2024/metadata> a schema1:Dataset ;
@@ -9091,6 +9091,18 @@ its own cdif:hasPhysicalMapping.
             cdif:formats_InstanceVariable <https://example.org/var/dailyMaxTemperature> ;
             cdif:index 3 ;
             cdif:physicalDataType "float64" ],
+        [ cdi:nullSequence "NA" ;
+            cdif:format "decimal" ;
+            cdif:formats_InstanceVariable <https://example.org/var/dailyMinTemperature> ;
+            cdif:index 2 ;
+            cdif:physicalDataType "float64" ],
+        [ cdi:isRequired true ;
+            cdi:length 10 ;
+            cdif:displayLabel "Observation date" ;
+            cdif:format "YYYY-MM-DD" ;
+            cdif:formats_InstanceVariable <https://example.org/var/observationDate> ;
+            cdif:index 0 ;
+            cdif:physicalDataType "date" ],
         [ cdi:decimalPositions 1 ;
             cdi:defaultDecimalSeparator "." ;
             cdi:defaultDigitGroupSeparator "," ;
@@ -9106,19 +9118,7 @@ its own cdif:hasPhysicalMapping.
             cdif:format "decimal" ;
             cdif:formats_InstanceVariable <https://example.org/var/dailyMeanTemperature> ;
             cdif:index 1 ;
-            cdif:physicalDataType "float64" ],
-        [ cdi:nullSequence "NA" ;
-            cdif:format "decimal" ;
-            cdif:formats_InstanceVariable <https://example.org/var/dailyMinTemperature> ;
-            cdif:index 2 ;
-            cdif:physicalDataType "float64" ],
-        [ cdi:isRequired true ;
-            cdi:length 10 ;
-            cdif:displayLabel "Observation date" ;
-            cdif:format "YYYY-MM-DD" ;
-            cdif:formats_InstanceVariable <https://example.org/var/observationDate> ;
-            cdif:index 0 ;
-            cdif:physicalDataType "date" ] .
+            cdif:physicalDataType "float64" ] .
 
 <https://example.org/dist/airtemp-flg-2024.nc> a cdi:PhysicalDataSet,
         cdi:StructuredDataSet,
@@ -9128,15 +9128,15 @@ its own cdif:hasPhysicalMapping.
     schema1:description "Same observations packaged as a NetCDF-4 (HDF5) structured dataset; variables addressed by group/array path." ;
     schema1:encodingFormat "application/x-netcdf" ;
     schema1:name "airtemp-flg-2024.nc" ;
-    cdif:hasPhysicalMapping [ cdi:locator "/time" ;
-            cdif:formats_InstanceVariable <https://example.org/var/observationDate> ;
-            cdif:physicalDataType "int64" ],
-        [ cdi:locator "/measurements/tmax" ;
+    cdif:hasPhysicalMapping [ cdi:locator "/measurements/tmax" ;
             cdif:formats_InstanceVariable <https://example.org/var/dailyMaxTemperature> ;
             cdif:physicalDataType "float64" ],
         [ cdi:locator "/measurements/tmin" ;
             cdif:formats_InstanceVariable <https://example.org/var/dailyMinTemperature> ;
             cdif:physicalDataType "float64" ],
+        [ cdi:locator "/time" ;
+            cdif:formats_InstanceVariable <https://example.org/var/observationDate> ;
+            cdif:physicalDataType "int64" ],
         [ cdi:locator "/measurements/tavg" ;
             cdif:formats_InstanceVariable <https://example.org/var/dailyMeanTemperature> ;
             cdif:physicalDataType "float64" ] .
