@@ -4,13 +4,20 @@
 @prefix xsd:         <http://www.w3.org/2001/XMLSchema#> .
 @prefix schema:      <http://schema.org/>.
 @prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix spdx: <http://spdx.org/rdf/terms#>.
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
 @base <https://www.ogc.org/rules/template/> .
 
 
-# Archive distribution building block: datasets declaring manifest/1.0
-# conformance must have at least one schema:distribution.
-# Component-level validation (hasPart items) is handled by cdifArchive/rules.shacl.
+# A dataset whose catalog record declares CDIF manifest conformance should have at
+# least one schema:distribution. Selected by that declaration (review SH-3.3-scope,
+# SH-2.3-distWarn), the way dataDescriptionDatasetShape is: until 2026-12-02 the
+# target was every schema:Dataset that is not a catalog record, so the rule claimed
+# every dataset in any bundle carrying this file, whatever profile it declared. The
+# record is reached either way round, as the dataset's schema:subjectOf or as a node
+# whose schema:about is the dataset. Still a Warning: cdifCore already requires a
+# url or a distribution at Violation. Bundle parts are checked by dataDownload
+# (CDIFCollectionDownloadHasPartShape).
 
 cdifd:CDIFManifestShape
 	a sh:NodeShape ;
@@ -18,14 +25,13 @@ cdifd:CDIFManifestShape
 	  a sh:SPARQLTarget ;
     sh:select """
        PREFIX schema: <http://schema.org/>
-            SELECT ?this
+       PREFIX dcterms: <http://purl.org/dc/terms/>
+            SELECT DISTINCT ?this
             WHERE {
               ?this a schema:Dataset .
-              MINUS {
-                ?this schema:about ?x .
-                ?this schema:additionalType ?at .
-                FILTER( ?at = <http://www.w3.org/ns/dcat#CatalogRecord> )
-              }
+              { ?this schema:subjectOf ?rec } UNION { ?rec schema:about ?this }
+              ?rec dcterms:conformsTo ?p .
+              FILTER( STRSTARTS(STR(?p), "https://w3id.org/cdif/manifest/") )
             }
           """ ;
 	] ;
@@ -64,3 +70,31 @@ cdifd:CDIFManifestConformsToShape a sh:NodeShape ;
         sh:message "Metadata record must declare conformance to the CDIF manifest profile (https://w3id.org/cdif/manifest/2.0)" ;
     sh:severity sh:Warning ;
     ] .
+
+# An spdx:checksum (review SH-2.3-csvw). The schema requires @type spdx:Checksum,
+# spdx:algorithm and spdx:checksumValue, all strings, so all are Violations.
+# Declared BYTE-IDENTICALLY in schemaorgProperties/dataDownload/rules.shacl and
+# profiles/cdifProfile/cdifManifest/rules.shacl, the two blocks whose schemas define
+# spdx:checksum and whose rules reach different bundles (cdifManifest's standalone
+# bundle does not reach dataDownload's). Named shapes only, no blank nodes, so a
+# bundle carrying both copies merges them into one. Edit both together.
+cdifd:checksumNode
+    a sh:NodeShape ;
+    sh:targetObjectsOf spdx:checksum ;
+    sh:class spdx:Checksum ;
+    sh:message "an spdx:checksum value must be typed spdx:Checksum." ;
+    sh:property cdifd:checksumAlgorithmProperty , cdifd:checksumValueProperty .
+
+cdifd:checksumAlgorithmProperty
+    a sh:PropertyShape ;
+    sh:path spdx:algorithm ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:message "an spdx:Checksum must give its spdx:algorithm as a string, e.g. SHA256." .
+
+cdifd:checksumValueProperty
+    a sh:PropertyShape ;
+    sh:path spdx:checksumValue ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:message "an spdx:Checksum must give its spdx:checksumValue as a string." .

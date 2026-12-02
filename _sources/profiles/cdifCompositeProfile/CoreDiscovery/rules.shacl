@@ -5,7 +5,6 @@
 @prefix schema:      <http://schema.org/>.
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
 @prefix dcterms: <http://purl.org/dc/terms/>.
-@prefix spdx: <http://spdx.org/rdf/terms#>.
 @base <https://www.ogc.org/rules/template/> .
 
 # rules are inherited from schemas cited in 'allOf'
@@ -251,22 +250,8 @@ cdifd:CDIFDataDownloadDetailShape
 			sh:or (  [  sh:class  schema:Person ]
              [sh:class  schema:Organization ] )  ;
 		sh:message "Providers must be specified with either a schema:Person or schema:Organization. If more than one data download option is offered, they can be associated with different providers"
-		];
-	sh:property
-		[
-		sh:path spdx:checksum;
-			sh:class spdx:Checksum;
-				sh:property [
-					sh:path spdx:algorithm;
-					sh:datatype xsd:string;
-					];
-				sh:property [
-					sh:path spdx:checksumValue;
-					sh:datatype xsd:string;
-					sh:minCount 1;
-					sh:message "a checksumValue string must be provided in a valid spdx:Checksum instance.";
-					];
-		sh:message "use the spdx:Checksum class to specify a checksum for a distribution file; at a minimum the checksumValue (string) must be specified";
 		]
 .
+# The spdx:checksum check that stood here reached only this composite's own bundle.
+# It is cdifd:checksumNode in dataDownload and cdifManifest now (review SH-2.3-csvw).
 

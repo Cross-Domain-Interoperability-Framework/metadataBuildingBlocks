@@ -4,6 +4,7 @@
 @prefix xsd:         <http://www.w3.org/2001/XMLSchema#> .
 @prefix schema:      <http://schema.org/>.
 @prefix dcterms:     <http://purl.org/dc/terms/>.
+@prefix spdx: <http://spdx.org/rdf/terms#>.
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
 @base <https://www.ogc.org/rules/template/> .
 
@@ -105,3 +106,31 @@ cdifd:CDIFCollectionDownloadHasPartShape
         sh:severity sh:Info ;
         sh:message "Recommended: include dcterms:conformsTo to identify the standard or specification this distribution conforms to." ;
     ] .
+
+# An spdx:checksum (review SH-2.3-csvw). The schema requires @type spdx:Checksum,
+# spdx:algorithm and spdx:checksumValue, all strings, so all are Violations.
+# Declared BYTE-IDENTICALLY in schemaorgProperties/dataDownload/rules.shacl and
+# profiles/cdifProfile/cdifManifest/rules.shacl, the two blocks whose schemas define
+# spdx:checksum and whose rules reach different bundles (cdifManifest's standalone
+# bundle does not reach dataDownload's). Named shapes only, no blank nodes, so a
+# bundle carrying both copies merges them into one. Edit both together.
+cdifd:checksumNode
+    a sh:NodeShape ;
+    sh:targetObjectsOf spdx:checksum ;
+    sh:class spdx:Checksum ;
+    sh:message "an spdx:checksum value must be typed spdx:Checksum." ;
+    sh:property cdifd:checksumAlgorithmProperty , cdifd:checksumValueProperty .
+
+cdifd:checksumAlgorithmProperty
+    a sh:PropertyShape ;
+    sh:path spdx:algorithm ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:message "an spdx:Checksum must give its spdx:algorithm as a string, e.g. SHA256." .
+
+cdifd:checksumValueProperty
+    a sh:PropertyShape ;
+    sh:path spdx:checksumValue ;
+    sh:minCount 1 ;
+    sh:datatype xsd:string ;
+    sh:message "an spdx:Checksum must give its spdx:checksumValue as a string." .
