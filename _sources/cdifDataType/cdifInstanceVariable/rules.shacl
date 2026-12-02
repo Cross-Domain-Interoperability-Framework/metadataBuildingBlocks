@@ -10,142 +10,16 @@
 @prefix xas:        <https://w3id.org/cdif/xas/>.
 @base <https://www.ogc.org/rules/template/> .
 
-cdifd:CDIFInstanceVariableShape
-    a sh:NodeShape;
-    sh:target [
-	  a sh:SPARQLTarget ;
-	  sh:prefixes (
-         [ sh:prefix "schema" ; sh:namespace "http://schema.org/" ]
-         [ sh:prefix "cdi" ; sh:namespace "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/" ]
-         [ sh:prefix "ex" ; sh:namespace "https://example.org/" ]
-       );
-      sh:select  """
-      PREFIX schema: <http://schema.org/>
-      PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
-      SELECT DISTINCT ?this
-        WHERE {
-          ?this a schema:PropertyValue .
-          # Exclude PropertyValue nodes used as identifiers / sameAs / propertyID
-          # values - these carry value/url/propertyID, not a measured-variable name.
-          FILTER NOT EXISTS { ?ip schema:identifier ?this . }
-          FILTER NOT EXISTS { ?ip schema:sameAs ?this . }
-          FILTER NOT EXISTS { ?ip schema:propertyID ?this . }
-          FILTER (
-            # Target if the node is a value of schema:variableMeasured, OR is
-            # explicitly typed cdi:InstanceVariable (the DataDescription marker),
-            # OR is a top-level standalone PropertyValue with no incoming refs.
-            EXISTS { ?s schema:variableMeasured ?this . }
-            ||
-            EXISTS { ?this a cdi:InstanceVariable . }
-            ||
-            NOT EXISTS { ?s ?p ?this . }
-          )
-        }""";
-	] ;
-	# Presence and value are separate shapes so a missing propertyID does not
-	# report as a malformed one. Until 2026-11-06 one sh:message covered both
-	# sh:minCount and the sh:or below, so a variable carrying no propertyID was
-	# told its value had the wrong form.
-	sh:property [
-        sh:path schema:propertyID;
-        sh:minCount 1 ;
-        sh:severity sh:Warning ;
-        sh:message "a variable should carry a schema:propertyID identifying the concept it measures." ;
-	] ;
-	sh:property [
-        sh:path schema:propertyID;
-        sh:severity sh:Warning ;
-        sh:or (
-            [sh:nodeKind sh:IRI]
-            [sh:datatype xsd:string ;
-               sh:minLength 5 ]
-            [sh:class schema:DefinedTerm ;
-              sh:property [
-             	sh:path schema:identifier;
-             	sh:minCount 1 ;
-             	sh:or (
-             	    [sh:nodeKind sh:IRI]
-                     [sh:datatype xsd:string ;
-                             sh:minLength 5 ]
-             	    [ sh:and (
-             	      [sh:class schema:PropertyValue ]
-                 	  [sh:or (
-                             [sh:property [
-                                 sh:path schema:value ;
-                                 sh:minCount 1 ;
-                                 sh:datatype xsd:string ;
-                                 sh:message "a value for the identifier should be provided; can provide either full URI or identifier token part of URI if a url is provided."
-                             ] ]
-                             [sh:property [
-                                 sh:path schema:url ;
-                                 sh:minCount 1 ;
-                                 sh:datatype xsd:string ;
-                                 # sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$";
-                                 sh:pattern "^https?:\\/\\/[^\\s]+$" ;
-                                 sh:message "value must be a resolvable URL, but we aren't testing to see if the URL resolves..... Can't get xsd:anyURI to work with JSON Schema validation..."]
-                                 ]
-                             );
-                            ]  # or
-             	        )  # and
-             	        ]);
-             	    sh:message "a defined term should have an identifier that is a resolvable URI" ;
-             	    ];
-                  ] # end defined term rule
-        );
-        sh:message "a propertID must be a uri reference, a name string, or a schema:DefinedTerm";
-     ]; # end propertyID rule
-        	
-    sh:property cdifd:name2RequiredProperty;
-    sh:property cdifd:name2Property;
-    # Two shapes, because one message cannot serve both: the advisory (present,
-    # and long enough to explain something) stays Info, while the value check
-    # is Warning, since the JSON Schema rejects a non-string description outright.
-    # Declared identically in variableMeasured/rules.shacl; change both.
-    sh:property [
-       sh:path schema:description;
-        sh:minLength 10;
-        sh:severity sh:Info;
-        sh:minCount 1;
-        sh:message "a variableMeasured should have a text description explaining the variable"
-    ];
-    sh:property [
-       sh:path schema:description;
-       sh:datatype xsd:string ;
-       sh:severity sh:Warning;
-       sh:message "schema:description of a variableMeasured, if given, must be a string."
-    ]
-  .
-  
-cdifd:name2RequiredProperty
-# Violation if schema:name is missing or an empty string.
-    a sh:PropertyShape ;
-    sh:path schema:name;
-	sh:minCount 1 ;
-    sh:datatype xsd:string ;
-	sh:minLength 1 ;
-    sh:message "cdi:InstanceVariable must have a non-empty schema:name."
-    .
-
-cdifd:name2Property
-# Warning (not Violation) if the variable name is fewer than 3 characters.
-# Short scientific channel names like 'I', 'I0', 'It' are legitimate; this is a soft hint.
-    a sh:PropertyShape ;
-    sh:path schema:name;
-    sh:datatype xsd:string ;
-	sh:minLength 3 ;
-	sh:severity sh:Warning ;
-    sh:message "variable name is <3 characters, is this name useful?"
-    .
+# The propertyID, name and description checks on a variable live in
+# variableMeasured/rules.shacl (cdifd:CDIFVariableMeasuredShape), whose target also
+# selects cdi:InstanceVariable nodes. This block $refs variableMeasured, so its bundle
+# always carries that shape. Until 2026-12-01 a CDIFInstanceVariableShape here
+# repeated them, so every finding was reported twice (review SH-3.4).
 
 cdifd:QualifiesRequiredForAttributeShape
     a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
-        sh:prefixes (
-            [ sh:prefix "cdi" ; sh:namespace "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/" ]
-            [ sh:prefix "cdif" ; sh:namespace "https://w3id.org/cdif/" ]
-            [ sh:prefix "schema" ; sh:namespace "http://schema.org/" ]
-        ) ;
         sh:select """
             PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
             PREFIX cdif: <https://w3id.org/cdif/>
@@ -182,11 +56,6 @@ cdifd:QualifiesCoherenceShape
     sh:severity sh:Warning ;
     sh:target [
         a sh:SPARQLTarget ;
-        sh:prefixes (
-            [ sh:prefix "cdi" ; sh:namespace "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/" ]
-            [ sh:prefix "cdif" ; sh:namespace "https://w3id.org/cdif/" ]
-            [ sh:prefix "schema" ; sh:namespace "http://schema.org/" ]
-        ) ;
         sh:select """
             PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
             PREFIX cdif: <https://w3id.org/cdif/>
@@ -199,11 +68,6 @@ cdifd:QualifiesCoherenceShape
     ] ;
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:prefixes (
-            [ sh:prefix "cdi" ; sh:namespace "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/" ]
-            [ sh:prefix "cdif" ; sh:namespace "https://w3id.org/cdif/" ]
-            [ sh:prefix "schema" ; sh:namespace "http://schema.org/" ]
-        ) ;
         sh:select """
             PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
             PREFIX cdif: <https://w3id.org/cdif/>
@@ -224,11 +88,6 @@ cdifd:QualifiesNotAllowedWithoutAttributeShape
     a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
-        sh:prefixes (
-            [ sh:prefix "cdi" ; sh:namespace "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/" ]
-            [ sh:prefix "cdif" ; sh:namespace "https://w3id.org/cdif/" ]
-            [ sh:prefix "schema" ; sh:namespace "http://schema.org/" ]
-        ) ;
         sh:select """
             PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
             PREFIX cdif: <https://w3id.org/cdif/>
@@ -322,13 +181,8 @@ cdifd:CDIFxasInstanceVariableShape
 # identifier, simpleUnitOfMeasure) remain allowed on the InstanceVariable.
 cdifd:InstanceVariableRepresentedVariableExclusivityShape
     a sh:NodeShape ;
-    sh:severity sh:Violation ;
     sh:target [
         a sh:SPARQLTarget ;
-        sh:prefixes (
-            [ sh:prefix "cdi" ; sh:namespace "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/" ]
-            [ sh:prefix "cdif" ; sh:namespace "https://w3id.org/cdif/" ]
-        ) ;
         sh:select """
             PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
             PREFIX cdif: <https://w3id.org/cdif/>
