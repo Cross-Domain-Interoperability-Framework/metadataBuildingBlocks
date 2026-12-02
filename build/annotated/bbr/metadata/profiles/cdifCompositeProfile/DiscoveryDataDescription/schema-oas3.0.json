@@ -3960,7 +3960,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifStatistics",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-01"
+        "dateOfLastChange": "2026-12-02"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifStatistics/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -4093,6 +4093,25 @@
         },
         {
           "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.variableMeasured"
+        },
+        {
+          "if": {
+            "required": [
+              "cdif:role"
+            ],
+            "properties": {
+              "cdif:role": {
+                "enum": [
+                  "Attribute"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cdif:qualifies"
+            ]
+          }
         },
         {
           "if": {
@@ -4917,6 +4936,40 @@
       },
       "required": [
         "cdif:hasPhysicalMapping"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "cdi:isDelimited": {
+              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDelimited",
+              "enum": [
+                true
+              ]
+            },
+            "cdi:isFixedWidth": {
+              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isFixedWidth"
+            }
+          },
+          "required": [
+            "cdi:isDelimited"
+          ]
+        },
+        {
+          "properties": {
+            "cdi:isDelimited": {
+              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDelimited"
+            },
+            "cdi:isFixedWidth": {
+              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isFixedWidth",
+              "enum": [
+                true
+              ]
+            }
+          },
+          "required": [
+            "cdi:isFixedWidth"
+          ]
+        }
       ],
       "x-jsonld-prefixes": {
         "schema": "http://schema.org/",

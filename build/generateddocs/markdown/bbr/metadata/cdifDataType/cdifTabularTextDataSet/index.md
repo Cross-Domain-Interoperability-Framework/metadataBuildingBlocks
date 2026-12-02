@@ -151,6 +151,25 @@ properties:
     x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/trim
 required:
 - cdif:hasPhysicalMapping
+oneOf:
+- properties:
+    cdi:isDelimited:
+      const: true
+      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDelimited
+    cdi:isFixedWidth:
+      const: false
+      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isFixedWidth
+  required:
+  - cdi:isDelimited
+- properties:
+    cdi:isDelimited:
+      const: false
+      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDelimited
+    cdi:isFixedWidth:
+      const: true
+      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isFixedWidth
+  required:
+  - cdi:isFixedWidth
 x-jsonld-prefixes:
   schema: http://schema.org/
   cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/

@@ -138,7 +138,7 @@
     "cdif.bbr.metadata.cdifDataType.cdifTabularData": {
       "type": "object",
       "title": "Tabular Data Type",
-      "description": "Tabular data type aligned with CDIF 2026 schema using DDI-CDI and CSVW properties. Typed as cdi:TabularTextDataSet. The layout properties (delimiter, header, quoting, skips, directions, trim, ...) are cdifTabularTextDataSet's, composed by allOf; this block adds the @type, the per-field mappings, the row/column counts and the delimited-xor-fixed-width rule.",
+      "description": "Tabular data type aligned with CDIF 2026 schema using DDI-CDI and CSVW properties. Typed as cdi:TabularTextDataSet. The layout properties (delimiter, header, quoting, skips, directions, trim, ...) are cdifTabularTextDataSet's, composed by allOf; this block adds the @type, the per-field mappings and the row/column counts. The delimited-xor-fixed-width rule is cdifTabularTextDataSet's too.",
       "allOf": [
         {
           "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifManifest/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifTabularTextDataSet"
@@ -216,40 +216,6 @@
           "x-jsonld-id": "http://schema.org/additionalProperty"
         }
       },
-      "oneOf": [
-        {
-          "properties": {
-            "cdi:isDelimited": {
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDelimited",
-              "enum": [
-                true
-              ]
-            },
-            "cdi:isFixedWidth": {
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isFixedWidth"
-            }
-          },
-          "required": [
-            "cdi:isDelimited"
-          ]
-        },
-        {
-          "properties": {
-            "cdi:isDelimited": {
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDelimited"
-            },
-            "cdi:isFixedWidth": {
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isFixedWidth",
-              "enum": [
-                true
-              ]
-            }
-          },
-          "required": [
-            "cdi:isFixedWidth"
-          ]
-        }
-      ],
       "required": [
         "@type",
         "cdif:hasPhysicalMapping"
@@ -696,6 +662,40 @@
       },
       "required": [
         "cdif:hasPhysicalMapping"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "cdi:isDelimited": {
+              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDelimited",
+              "enum": [
+                true
+              ]
+            },
+            "cdi:isFixedWidth": {
+              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isFixedWidth"
+            }
+          },
+          "required": [
+            "cdi:isDelimited"
+          ]
+        },
+        {
+          "properties": {
+            "cdi:isDelimited": {
+              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDelimited"
+            },
+            "cdi:isFixedWidth": {
+              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isFixedWidth",
+              "enum": [
+                true
+              ]
+            }
+          },
+          "required": [
+            "cdi:isFixedWidth"
+          ]
+        }
       ],
       "x-jsonld-prefixes": {
         "schema": "http://schema.org/",

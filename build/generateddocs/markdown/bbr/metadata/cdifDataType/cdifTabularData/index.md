@@ -172,13 +172,13 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdi:isDelimited
     cdi:skipBlankRows false ;
     cdi:skipInitialSpace true ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "countColumns" ;
-            schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
-            schema1:value 5 ],
-        [ a schema1:PropertyValue ;
             schema1:name "countRows" ;
             schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
-            schema1:value 1500 ] ;
+            schema1:value 1500 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "countColumns" ;
+            schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
+            schema1:value 5 ] ;
     cdif:hasPhysicalMapping [ cdif:format "float64" ;
             cdif:formats_InstanceVariable ex:var-temperature ;
             cdif:index 1 ;
@@ -420,23 +420,23 @@ and three physical-mapping entries.
     cdi:treatConsecutiveDelimitersAsOne false ;
     cdi:trim "Both" ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "countRows" ;
-            schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
-            schema1:value 1500 ],
-        [ a schema1:PropertyValue ;
             schema1:name "countColumns" ;
             schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
-            schema1:value 3 ] ;
-    cdif:hasPhysicalMapping [ cdi:nullSequence "NA" ;
-            cdif:format "YYYY-MM-DD" ;
-            cdif:formats_InstanceVariable ex:var-date ;
-            cdif:index 1 ;
-            cdif:physicalDataType "Date" ],
-        [ cdi:isRequired true ;
+            schema1:value 3 ],
+        [ a schema1:PropertyValue ;
+            schema1:name "countRows" ;
+            schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
+            schema1:value 1500 ] ;
+    cdif:hasPhysicalMapping [ cdi:isRequired true ;
             cdi:length 16 ;
             cdif:formats_InstanceVariable ex:var-station-id ;
             cdif:index 0 ;
             cdif:physicalDataType "String" ],
+        [ cdi:nullSequence "NA" ;
+            cdif:format "YYYY-MM-DD" ;
+            cdif:formats_InstanceVariable ex:var-date ;
+            cdif:index 1 ;
+            cdif:physicalDataType "Date" ],
         [ cdi:decimalPositions 2 ;
             cdi:length 12 ;
             cdi:scale 1 ;
@@ -457,8 +457,8 @@ title: Tabular Data Type
 description: Tabular data type aligned with CDIF 2026 schema using DDI-CDI and CSVW
   properties. Typed as cdi:TabularTextDataSet. The layout properties (delimiter, header,
   quoting, skips, directions, trim, ...) are cdifTabularTextDataSet's, composed by
-  allOf; this block adds the @type, the per-field mappings, the row/column counts
-  and the delimited-xor-fixed-width rule.
+  allOf; this block adds the @type, the per-field mappings and the row/column counts.
+  The delimited-xor-fixed-width rule is cdifTabularTextDataSet's too.
 allOf:
 - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularTextDataSet/schema.yaml
 properties:
@@ -508,25 +508,6 @@ properties:
     items:
       $ref: '#/$defs/AdditionalProperty'
     x-jsonld-id: http://schema.org/additionalProperty
-oneOf:
-- properties:
-    cdi:isDelimited:
-      const: true
-      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDelimited
-    cdi:isFixedWidth:
-      const: false
-      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isFixedWidth
-  required:
-  - cdi:isDelimited
-- properties:
-    cdi:isDelimited:
-      const: false
-      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDelimited
-    cdi:isFixedWidth:
-      const: true
-      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isFixedWidth
-  required:
-  - cdi:isFixedWidth
 required:
 - '@type'
 - cdif:hasPhysicalMapping
