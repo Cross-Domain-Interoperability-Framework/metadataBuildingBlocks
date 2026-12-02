@@ -3424,11 +3424,7 @@
         }
       },
       "required": [
-        "schema:about",
-        "dcterms:conformsTo",
-        "schema:additionalType",
-        "@type",
-        "@id"
+        "dcterms:conformsTo"
       ]
     },
     "schema:measurementTechnique": {
@@ -3960,6 +3956,11 @@
           "schema:url"
         ]
       }
+    },
+    {
+      "required": [
+        "schema:subjectOf"
+      ]
     },
     {
       "required": [
@@ -5800,63 +5801,7 @@
                   "anyOf": [
                     {
                       "type": "object",
-                      "title": "CDIF Codelist",
-                      "description": "A controlled-vocabulary codelist implemented as a skos:ConceptScheme constrained for CDIF use. The scheme must have a resolvable @id and identify its top concepts via skos:hasTopConcept; scheme and concepts are typed skos:ConceptScheme and skos:Concept. Each concept (CdifCodelistConcept) must have a resolvable @id, skos:inScheme, skos:prefLabel, and skos:notation. Hierarchical concepts must declare both skos:narrower (for JSON tree traversal) and skos:broader (for upward navigation) where hierarchy exists. CDIF metadata properties (schema:identifier, schema:dateModified, schema:license or schema:conditionsOfAccess) take precedence over the equivalent dcterms properties from the base skos:ConceptScheme.",
                       "properties": {
-                        "@context": {
-                          "description": "JSON-LD context (an object) declaring the skos namespace prefix and any additional prefixes used in concept URIs.",
-                          "type": "object",
-                          "properties": {
-                            "schema": {
-                              "const": "http://schema.org/"
-                            },
-                            "dcterms": {
-                              "const": "http://purl.org/dc/terms/"
-                            },
-                            "dcat": {
-                              "const": "http://www.w3.org/ns/dcat#"
-                            },
-                            "prov": {
-                              "const": "http://www.w3.org/ns/prov#"
-                            },
-                            "spdx": {
-                              "const": "http://spdx.org/rdf/terms#"
-                            },
-                            "skos": {
-                              "const": "http://www.w3.org/2004/02/skos/core#"
-                            },
-                            "time": {
-                              "const": "http://www.w3.org/2006/time#"
-                            },
-                            "xsd": {
-                              "const": "http://www.w3.org/2001/XMLSchema#"
-                            },
-                            "rdf": {
-                              "const": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-                            },
-                            "odrl": {
-                              "const": "http://www.w3.org/ns/odrl/2/"
-                            },
-                            "dqv": {
-                              "const": "http://www.w3.org/ns/dqv#"
-                            },
-                            "geosparql": {
-                              "const": "http://www.opengis.net/ont/geosparql#"
-                            },
-                            "cdi": {
-                              "const": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
-                            },
-                            "cdif": {
-                              "const": "https://w3id.org/cdif/"
-                            },
-                            "wd": {
-                              "const": "https://www.wikidata.org/entity/"
-                            }
-                          },
-                          "required": [
-                            "skos"
-                          ]
-                        },
                         "@id": {
                           "type": "string",
                           "description": "URI identifier for this concept scheme."
@@ -5948,13 +5893,13 @@
                               "type": "string"
                             },
                             {
-                              "$ref": "#/$defs/LanguageTaggedValue"
+                              "$ref": "#/$defs/CdifCodelist_LanguageTaggedValue"
                             },
                             {
                               "type": "array",
                               "minItems": 1,
                               "items": {
-                                "$ref": "#/$defs/LanguageTaggedValue"
+                                "$ref": "#/$defs/CdifCodelist_LanguageTaggedValue"
                               }
                             }
                           ]
@@ -6335,63 +6280,7 @@
                   "anyOf": [
                     {
                       "type": "object",
-                      "title": "CDIF Codelist",
-                      "description": "A controlled-vocabulary codelist implemented as a skos:ConceptScheme constrained for CDIF use. The scheme must have a resolvable @id and identify its top concepts via skos:hasTopConcept; scheme and concepts are typed skos:ConceptScheme and skos:Concept. Each concept (CdifCodelistConcept) must have a resolvable @id, skos:inScheme, skos:prefLabel, and skos:notation. Hierarchical concepts must declare both skos:narrower (for JSON tree traversal) and skos:broader (for upward navigation) where hierarchy exists. CDIF metadata properties (schema:identifier, schema:dateModified, schema:license or schema:conditionsOfAccess) take precedence over the equivalent dcterms properties from the base skos:ConceptScheme.",
                       "properties": {
-                        "@context": {
-                          "description": "JSON-LD context (an object) declaring the skos namespace prefix and any additional prefixes used in concept URIs.",
-                          "type": "object",
-                          "properties": {
-                            "schema": {
-                              "const": "http://schema.org/"
-                            },
-                            "dcterms": {
-                              "const": "http://purl.org/dc/terms/"
-                            },
-                            "dcat": {
-                              "const": "http://www.w3.org/ns/dcat#"
-                            },
-                            "prov": {
-                              "const": "http://www.w3.org/ns/prov#"
-                            },
-                            "spdx": {
-                              "const": "http://spdx.org/rdf/terms#"
-                            },
-                            "skos": {
-                              "const": "http://www.w3.org/2004/02/skos/core#"
-                            },
-                            "time": {
-                              "const": "http://www.w3.org/2006/time#"
-                            },
-                            "xsd": {
-                              "const": "http://www.w3.org/2001/XMLSchema#"
-                            },
-                            "rdf": {
-                              "const": "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-                            },
-                            "odrl": {
-                              "const": "http://www.w3.org/ns/odrl/2/"
-                            },
-                            "dqv": {
-                              "const": "http://www.w3.org/ns/dqv#"
-                            },
-                            "geosparql": {
-                              "const": "http://www.opengis.net/ont/geosparql#"
-                            },
-                            "cdi": {
-                              "const": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
-                            },
-                            "cdif": {
-                              "const": "https://w3id.org/cdif/"
-                            },
-                            "wd": {
-                              "const": "https://www.wikidata.org/entity/"
-                            }
-                          },
-                          "required": [
-                            "skos"
-                          ]
-                        },
                         "@id": {
                           "type": "string",
                           "description": "URI identifier for this concept scheme."
@@ -6483,13 +6372,13 @@
                               "type": "string"
                             },
                             {
-                              "$ref": "#/$defs/LanguageTaggedValue"
+                              "$ref": "#/$defs/CdifCodelist_LanguageTaggedValue"
                             },
                             {
                               "type": "array",
                               "minItems": 1,
                               "items": {
-                                "$ref": "#/$defs/LanguageTaggedValue"
+                                "$ref": "#/$defs/CdifCodelist_LanguageTaggedValue"
                               }
                             }
                           ]
@@ -7401,12 +7290,12 @@
               "type": "string"
             },
             {
-              "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+              "$ref": "#/$defs/LanguageTaggedValue"
             },
             {
               "type": "array",
               "items": {
-                "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+                "$ref": "#/$defs/LanguageTaggedValue"
               }
             }
           ]
@@ -7418,7 +7307,7 @@
               "type": "string"
             },
             {
-              "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+              "$ref": "#/$defs/LanguageTaggedValue"
             },
             {
               "type": "array",
@@ -7428,7 +7317,7 @@
                     "type": "string"
                   },
                   {
-                    "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+                    "$ref": "#/$defs/LanguageTaggedValue"
                   }
                 ]
               }
@@ -7442,7 +7331,7 @@
               "type": "string"
             },
             {
-              "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+              "$ref": "#/$defs/LanguageTaggedValue"
             },
             {
               "type": "array",
@@ -7452,7 +7341,7 @@
                     "type": "string"
                   },
                   {
-                    "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+                    "$ref": "#/$defs/LanguageTaggedValue"
                   }
                 ]
               }
@@ -7470,7 +7359,7 @@
               "type": "string"
             },
             {
-              "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+              "$ref": "#/$defs/LanguageTaggedValue"
             },
             {
               "type": "array",
@@ -7480,7 +7369,7 @@
                     "type": "string"
                   },
                   {
-                    "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+                    "$ref": "#/$defs/LanguageTaggedValue"
                   }
                 ]
               }
@@ -7494,7 +7383,7 @@
               "type": "string"
             },
             {
-              "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+              "$ref": "#/$defs/LanguageTaggedValue"
             },
             {
               "type": "array",
@@ -7504,7 +7393,7 @@
                     "type": "string"
                   },
                   {
-                    "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+                    "$ref": "#/$defs/LanguageTaggedValue"
                   }
                 ]
               }
@@ -7518,7 +7407,7 @@
               "type": "string"
             },
             {
-              "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+              "$ref": "#/$defs/LanguageTaggedValue"
             },
             {
               "type": "array",
@@ -7528,7 +7417,7 @@
                     "type": "string"
                   },
                   {
-                    "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+                    "$ref": "#/$defs/LanguageTaggedValue"
                   }
                 ]
               }
@@ -7542,7 +7431,7 @@
               "type": "string"
             },
             {
-              "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+              "$ref": "#/$defs/LanguageTaggedValue"
             },
             {
               "type": "array",
@@ -7552,7 +7441,7 @@
                     "type": "string"
                   },
                   {
-                    "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+                    "$ref": "#/$defs/LanguageTaggedValue"
                   }
                 ]
               }
@@ -7566,7 +7455,7 @@
               "type": "string"
             },
             {
-              "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+              "$ref": "#/$defs/LanguageTaggedValue"
             },
             {
               "type": "array",
@@ -7576,7 +7465,7 @@
                     "type": "string"
                   },
                   {
-                    "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+                    "$ref": "#/$defs/LanguageTaggedValue"
                   }
                 ]
               }
@@ -7590,7 +7479,7 @@
               "type": "string"
             },
             {
-              "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+              "$ref": "#/$defs/LanguageTaggedValue"
             },
             {
               "type": "array",
@@ -7600,7 +7489,7 @@
                     "type": "string"
                   },
                   {
-                    "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+                    "$ref": "#/$defs/LanguageTaggedValue"
                   }
                 ]
               }
@@ -7614,7 +7503,7 @@
               "type": "string"
             },
             {
-              "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+              "$ref": "#/$defs/LanguageTaggedValue"
             },
             {
               "type": "array",
@@ -7624,7 +7513,7 @@
                     "type": "string"
                   },
                   {
-                    "$ref": "#/$defs/SkosConcept_LanguageTaggedValue"
+                    "$ref": "#/$defs/LanguageTaggedValue"
                   }
                 ]
               }
@@ -8164,117 +8053,6 @@
       "required": [
         "@type",
         "cdif:has_Statistics"
-      ]
-    },
-    "LanguageTaggedValue": {
-      "type": "object",
-      "description": "An RDF literal value with a language tag, serialized as a JSON-LD value object.",
-      "properties": {
-        "@value": {
-          "type": "string",
-          "description": "The text content."
-        },
-        "@language": {
-          "type": "string",
-          "description": "BCP 47 language tag (e.g. en, en-GB, zh-Hant-TW).",
-          "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
-        }
-      },
-      "required": [
-        "@value",
-        "@language"
-      ],
-      "additionalProperties": false
-    },
-    "CdifCodelistConcept": {
-      "description": "A SKOS Concept constrained for CDIF codelist use. Must be typed skos:Concept and have a resolvable @id, skos:inScheme, skos:notation, and skos:prefLabel. Because JSON-LD is an open-world implementation, any other skos properties may be included.",
-      "type": "object",
-      "properties": {
-        "@id": {
-          "type": "string",
-          "description": "Globally unique, resolvable URI for this concept."
-        },
-        "@type": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "contains": {
-            "const": "skos:Concept"
-          },
-          "minItems": 1,
-          "description": "Must include skos:Concept. Required (review G2, 2026-12-01), as the scheme's skos:ConceptScheme is; until then an untyped concept validated."
-        },
-        "skos:inScheme": {
-          "description": "The concept scheme this concept belongs to. Required for CDIF codelist concepts.",
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ObjectReference"
-          }
-        },
-        "skos:prefLabel": {
-          "description": "Preferred lexical label for this concept. A single string,\na single language-tagged value, or an array of language-tagged values.\nEach language should appear at most once.\n\n**Uniqueness rule.** Each language should appear at most once in the\nset of prefLabel values. Two prefLabel values with duplicate `@language`\ntags are non-conformant. Consumers may reject or arbitrarily pick one.\n\n**Relationship to skos:altLabel.** Alternate labels (acronyms,\nspelling variants, obsolete names) go on `skos:altLabel`, NOT on\n`prefLabel`. A concept has exactly one preferred label per language.\n",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/LanguageTaggedValue"
-            },
-            {
-              "type": "array",
-              "minItems": 1,
-              "items": {
-                "$ref": "#/$defs/LanguageTaggedValue"
-              }
-            }
-          ]
-        },
-        "skos:notation": {
-          "description": "Classification code for this concept within a scheme.",
-          "type": "string"
-        },
-        "skos:definition": {
-          "description": "Formal definition of this concept. Optional for CDIF codelist concepts. A plain string.",
-          "type": "string"
-        },
-        "skos:narrower": {
-          "description": "Narrower (child) concepts. If present, each inline concept must also declare skos:broader pointing back to the parent concept. Both skos:narrower and skos:broader must be explicit in CDIF codelists.",
-          "type": "array",
-          "items": {
-            "anyOf": [
-              {
-                "$ref": "#/$defs/ObjectReference"
-              },
-              {
-                "allOf": [
-                  {
-                    "$ref": "#/$defs/CdifCodelistConcept"
-                  },
-                  {
-                    "required": [
-                      "skos:broader"
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        "skos:broader": {
-          "description": "Broader (parent) concepts. Required on any concept that appears as a skos:narrower value of another concept. CDIF requires both directions to be explicit for hierarchy traversal.",
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/ObjectReference"
-          }
-        }
-      },
-      "required": [
-        "@id",
-        "@type",
-        "skos:inScheme",
-        "skos:prefLabel",
-        "skos:notation"
       ]
     },
     "IdentifierComponent": {
@@ -9662,7 +9440,7 @@
         "cdif:references_PrimaryKey"
       ]
     },
-    "SkosConcept_LanguageTaggedValue": {
+    "LanguageTaggedValue": {
       "type": "object",
       "description": "An RDF literal value with a language tag, serialized as a JSON-LD value object.",
       "properties": {
@@ -9681,6 +9459,117 @@
         "@language"
       ],
       "additionalProperties": false
+    },
+    "CdifCodelist_LanguageTaggedValue": {
+      "type": "object",
+      "description": "An RDF literal value with a language tag, serialized as a JSON-LD value object.",
+      "properties": {
+        "@value": {
+          "type": "string",
+          "description": "The text content."
+        },
+        "@language": {
+          "type": "string",
+          "description": "BCP 47 language tag (e.g. en, en-GB, zh-Hant-TW).",
+          "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
+        }
+      },
+      "required": [
+        "@value",
+        "@language"
+      ],
+      "additionalProperties": false
+    },
+    "CdifCodelistConcept": {
+      "description": "A SKOS Concept constrained for CDIF codelist use. Must be typed skos:Concept and have a resolvable @id, skos:inScheme, skos:notation, and skos:prefLabel. Because JSON-LD is an open-world implementation, any other skos properties may be included.",
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "description": "Globally unique, resolvable URI for this concept."
+        },
+        "@type": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "contains": {
+            "const": "skos:Concept"
+          },
+          "minItems": 1,
+          "description": "Must include skos:Concept. Required (review G2, 2026-12-01), as the scheme's skos:ConceptScheme is; until then an untyped concept validated."
+        },
+        "skos:inScheme": {
+          "description": "The concept scheme this concept belongs to. Required for CDIF codelist concepts.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObjectReference"
+          }
+        },
+        "skos:prefLabel": {
+          "description": "Preferred lexical label for this concept. A single string,\na single language-tagged value, or an array of language-tagged values.\nEach language should appear at most once.\n\n**Uniqueness rule.** Each language should appear at most once in the\nset of prefLabel values. Two prefLabel values with duplicate `@language`\ntags are non-conformant. Consumers may reject or arbitrarily pick one.\n\n**Relationship to skos:altLabel.** Alternate labels (acronyms,\nspelling variants, obsolete names) go on `skos:altLabel`, NOT on\n`prefLabel`. A concept has exactly one preferred label per language.\n",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/CdifCodelist_LanguageTaggedValue"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/CdifCodelist_LanguageTaggedValue"
+              }
+            }
+          ]
+        },
+        "skos:notation": {
+          "description": "Classification code for this concept within a scheme.",
+          "type": "string"
+        },
+        "skos:definition": {
+          "description": "Formal definition of this concept. Optional for CDIF codelist concepts. A plain string.",
+          "type": "string"
+        },
+        "skos:narrower": {
+          "description": "Narrower (child) concepts. If present, each inline concept must also declare skos:broader pointing back to the parent concept. Both skos:narrower and skos:broader must be explicit in CDIF codelists.",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ObjectReference"
+              },
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/CdifCodelistConcept"
+                  },
+                  {
+                    "required": [
+                      "skos:broader"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "skos:broader": {
+          "description": "Broader (parent) concepts. Required on any concept that appears as a skos:narrower value of another concept. CDIF requires both directions to be explicit for hierarchy traversal.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ObjectReference"
+          }
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "skos:inScheme",
+        "skos:prefLabel",
+        "skos:notation"
+      ]
     },
     "DataStructureComponent": {
       "type": "object",

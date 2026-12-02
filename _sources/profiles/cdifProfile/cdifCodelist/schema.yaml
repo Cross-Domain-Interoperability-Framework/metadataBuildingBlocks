@@ -12,6 +12,13 @@ description: >-
   properties (schema:identifier, schema:dateModified, schema:license or
   schema:conditionsOfAccess) take precedence over the equivalent dcterms
   properties from the base skos:ConceptScheme.
+# The codelist itself is $defs/Codelist, so cdifEnumerationDomain can embed it in a
+# variable's value domain. The root adds what only a standalone codelist document
+# needs: a catalog record (schema:subjectOf) declaring codelist/2.0 (review K5).
+allOf:
+- $ref: '#/$defs/Codelist'
+# @context belongs to the document, so it is declared here rather than in $defs/Codelist:
+# an embedded codelist carries none.
 properties:
   '@context':
     description: JSON-LD context (an object) declaring the skos namespace prefix
@@ -51,164 +58,169 @@ properties:
         const: "https://www.wikidata.org/entity/"
     required:
     - skos
-  '@id':
-    type: string
-    description: URI identifier for this concept scheme.
-  '@type':
-    type: array
-    items:
-      type: string
-    contains:
-      const: skos:ConceptScheme
-    minItems: 1
-  'schema:identifier':
-    description: Primary identifier for the codelist. May be a string URI or
-      a structured PropertyValue.
-    anyOf:
-    - type: string
-    - type: object
-      properties:
-        '@type':
-          type: array
-          items:
-            type: string
-          contains:
-            const: 'schema:PropertyValue'
-        'schema:propertyID':
-          anyOf:
-          - type: string
-          - $ref: ../../../cdifDataType/objectReference/schema.yaml
-        'schema:value':
-          type: string
-        'schema:url':
-          type: string
-  'schema:dateModified':
-    type: string
-    description: ISO 8601 date when the codelist was last modified; YYYY, YYYY-MM, YYYY-MM-DD, or a date-time such as 2024-05-17T13:45:00Z.
-    pattern: '^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$'
-  'schema:url':
-    type: string
-    format: uri
-    description: Web location of a page describing the codelist. Where there is none, use the
-      OGC nil URI http://www.opengis.net/def/nil/OGC/0/missing, the default.
-    default: 'http://www.opengis.net/def/nil/OGC/0/missing'
-  'schema:license':
-    description: License for the codelist.
-    type: array
-    items:
-      anyOf:
-      - type: string
-      - $ref: ../../../cdifDataType/objectReference/schema.yaml
-  'schema:conditionsOfAccess':
-    description: Text statement of access conditions for the codelist.
-    type: array
-    items:
-      type: string
-  'skos:prefLabel':
-    description: |
-      Preferred lexical label for the concept scheme. Required. A single
-      string, a single language-tagged value, or an array of language-tagged
-      values.
-
-      **Uniqueness rule.** Each language should appear at most once in the
-      set of prefLabel values. Two prefLabel values with duplicate `@language`
-      tags are non-conformant. Consumers may reject or arbitrarily pick one.
-
-      **Multilinguality.** For codelists intended for multilingual use,
-      supply an array of language-tagged values — one per supported locale.
-      When a bare string is supplied (no `@language` tag), consumers treat
-      it as untagged and MAY infer the language from the enclosing document's
-      `@context` or from `schema:inLanguage` on the codelist itself.
-
-      **Relationship to skos:altLabel.** Alternate labels (acronyms,
-      spelling variants, obsolete names) go on `skos:altLabel`, NOT on
-      `prefLabel`. A concept scheme has exactly one preferred label per
-      language.
-    anyOf:
-    - type: string
-    - $ref: '#/$defs/LanguageTaggedValue'
-    - type: array
-      minItems: 1
-      items:
-        $ref: '#/$defs/LanguageTaggedValue'
-  'skos:definition':
-    description: Formal explanation of the meaning or purpose of this concept scheme.
-    type: string
-  'skos:note':
-    description: General note about the concept scheme.
-    type: string
-  'skos:hasTopConcept':
-    description: Top-level concepts that have no skos:broader in this scheme.
-      Required for hierarchical codelists.
-    type: array
-    minItems: 1
-    items:
-      $ref: '#/$defs/CdifCodelistConcept'
-  'schema:subjectOf':
-    description: >-
-      Catalog record describing this codelist as CDIF-conformant metadata.
-      Must declare conformance to the cdifCodelist profile via
-      dcterms:conformsTo and be typed as schema:Dataset with
-      schema:additionalType including dcat:CatalogRecord.
+required:
+- 'schema:subjectOf'
+$defs:
+  Codelist:
     type: object
     properties:
+      '@id':
+        type: string
+        description: URI identifier for this concept scheme.
       '@type':
         type: array
         items:
           type: string
         contains:
-          const: 'schema:Dataset'
-        not:
-          contains:
-            enum: ['dcat:CatalogRecord', 'http://www.w3.org/ns/dcat#CatalogRecord']
+          const: skos:ConceptScheme
         minItems: 1
-      'schema:additionalType':
-        type: array
-        items:
-          $ref: '#/$defs/cdifConceptOrTermOrString'
-        contains:
-          type: object
-          additionalProperties: false
-          required:
-          - '@id'
+      'schema:identifier':
+        description: Primary identifier for the codelist. May be a string URI or
+          a structured PropertyValue.
+        anyOf:
+        - type: string
+        - type: object
           properties:
-            '@id':
-              const: 'dcat:CatalogRecord'
-        minItems: 1
-      'dcterms:conformsTo':
-        type: array
-        items:
-          $ref: ../../../cdifDataType/objectReference/schema.yaml
-        contains:
-          type: object
-          required: ['@id']
-          additionalProperties: false
-          properties:
-            '@id':
-              const: 'https://w3id.org/cdif/codelist/2.0'
-        minItems: 1
-      '@id':
+            '@type':
+              type: array
+              items:
+                type: string
+              contains:
+                const: 'schema:PropertyValue'
+            'schema:propertyID':
+              anyOf:
+              - type: string
+              - $ref: ../../../cdifDataType/objectReference/schema.yaml
+            'schema:value':
+              type: string
+            'schema:url':
+              type: string
+      'schema:dateModified':
         type: string
-        description: Identifier for the catalog record.
-      'schema:about':
-        $ref: ../../../cdifDataType/objectReference/schema.yaml
+        description: ISO 8601 date when the codelist was last modified; YYYY, YYYY-MM, YYYY-MM-DD, or a date-time such as 2024-05-17T13:45:00Z.
+        pattern: '^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$'
+      'schema:url':
+        type: string
+        format: uri
+        description: Web location of a page describing the codelist. Where there is none, use the
+          OGC nil URI http://www.opengis.net/def/nil/OGC/0/missing, the default.
+        default: 'http://www.opengis.net/def/nil/OGC/0/missing'
+      'schema:license':
+        description: License for the codelist.
+        type: array
+        items:
+          anyOf:
+          - type: string
+          - $ref: ../../../cdifDataType/objectReference/schema.yaml
+      'schema:conditionsOfAccess':
+        description: Text statement of access conditions for the codelist.
+        type: array
+        items:
+          type: string
+      'skos:prefLabel':
+        description: |
+          Preferred lexical label for the concept scheme. Required. A single
+          string, a single language-tagged value, or an array of language-tagged
+          values.
+
+          **Uniqueness rule.** Each language should appear at most once in the
+          set of prefLabel values. Two prefLabel values with duplicate `@language`
+          tags are non-conformant. Consumers may reject or arbitrarily pick one.
+
+          **Multilinguality.** For codelists intended for multilingual use,
+          supply an array of language-tagged values — one per supported locale.
+          When a bare string is supplied (no `@language` tag), consumers treat
+          it as untagged and MAY infer the language from the enclosing document's
+          `@context` or from `schema:inLanguage` on the codelist itself.
+
+          **Relationship to skos:altLabel.** Alternate labels (acronyms,
+          spelling variants, obsolete names) go on `skos:altLabel`, NOT on
+          `prefLabel`. A concept scheme has exactly one preferred label per
+          language.
+        anyOf:
+        - type: string
+        - $ref: '#/$defs/LanguageTaggedValue'
+        - type: array
+          minItems: 1
+          items:
+            $ref: '#/$defs/LanguageTaggedValue'
+      'skos:definition':
+        description: Formal explanation of the meaning or purpose of this concept scheme.
+        type: string
+      'skos:note':
+        description: General note about the concept scheme.
+        type: string
+      'skos:hasTopConcept':
+        description: Top-level concepts that have no skos:broader in this scheme.
+          Required for hierarchical codelists.
+        type: array
+        minItems: 1
+        items:
+          $ref: '#/$defs/CdifCodelistConcept'
+      'schema:subjectOf':
+        description: >-
+          Catalog record describing this codelist as CDIF-conformant metadata.
+          Must declare conformance to the cdifCodelist profile via
+          dcterms:conformsTo and be typed as schema:Dataset with
+          schema:additionalType including dcat:CatalogRecord.
+        type: object
+        properties:
+          '@type':
+            type: array
+            items:
+              type: string
+            contains:
+              const: 'schema:Dataset'
+            not:
+              contains:
+                enum: ['dcat:CatalogRecord', 'http://www.w3.org/ns/dcat#CatalogRecord']
+            minItems: 1
+          'schema:additionalType':
+            type: array
+            items:
+              $ref: '#/$defs/cdifConceptOrTermOrString'
+            contains:
+              type: object
+              additionalProperties: false
+              required:
+              - '@id'
+              properties:
+                '@id':
+                  const: 'dcat:CatalogRecord'
+            minItems: 1
+          'dcterms:conformsTo':
+            type: array
+            items:
+              $ref: ../../../cdifDataType/objectReference/schema.yaml
+            contains:
+              type: object
+              required: ['@id']
+              additionalProperties: false
+              properties:
+                '@id':
+                  const: 'https://w3id.org/cdif/codelist/2.0'
+            minItems: 1
+          '@id':
+            type: string
+            description: Identifier for the catalog record.
+          'schema:about':
+            $ref: ../../../cdifDataType/objectReference/schema.yaml
+        required:
+        - '@type'
+        - 'schema:additionalType'
+        - 'dcterms:conformsTo'
+    anyOf:
+    - required:
+      - 'schema:license'
+    - required:
+      - 'schema:conditionsOfAccess'
     required:
+    - '@id'
     - '@type'
-    - 'schema:additionalType'
-    - 'dcterms:conformsTo'
-anyOf:
-- required:
-  - 'schema:license'
-- required:
-  - 'schema:conditionsOfAccess'
-required:
-- '@id'
-- '@type'
-- 'skos:prefLabel'
-- 'schema:identifier'
-- 'schema:dateModified'
-- 'skos:hasTopConcept'
-$defs:
+    - 'skos:prefLabel'
+    - 'schema:identifier'
+    - 'schema:dateModified'
+    - 'skos:hasTopConcept'
   cdifConceptOrTermOrString:
     $ref: ../../../cdifDataType/cdifConceptOrTermOrString/schema.yaml
   CdifCodelistConcept:
