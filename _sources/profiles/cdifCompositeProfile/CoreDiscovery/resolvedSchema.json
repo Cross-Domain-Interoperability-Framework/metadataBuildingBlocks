@@ -1460,14 +1460,23 @@
                 "type": "object",
                 "properties": {
                   "@type": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "contains": {
-                      "const": "geosparql:wktLiteral"
-                    },
-                    "minItems": 1
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "const": "geosparql:wktLiteral"
+                      },
+                      {
+                        "type": "array",
+                        "description": "deprecated, invalid JSON-LD; use the string form",
+                        "items": {
+                          "type": "string"
+                        },
+                        "contains": {
+                          "const": "geosparql:wktLiteral"
+                        },
+                        "minItems": 1
+                      }
+                    ]
                   },
                   "@value": {
                     "type": "string",
