@@ -1431,16 +1431,27 @@
               "type": "object",
               "properties": {
                 "@type": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "contains": {
-                    "enum": [
-                      "geosparql:wktLiteral"
-                    ]
-                  },
-                  "minItems": 1
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "geosparql:wktLiteral"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "description": "deprecated, invalid JSON-LD; use the string form",
+                      "items": {
+                        "type": "string"
+                      },
+                      "contains": {
+                        "enum": [
+                          "geosparql:wktLiteral"
+                        ]
+                      },
+                      "minItems": 1
+                    }
+                  ]
                 },
                 "@value": {
                   "type": "string",
@@ -1502,7 +1513,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.spatialExtent",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-01"
+        "dateOfLastChange": "2026-12-02"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/spatialExtent/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -3358,7 +3369,7 @@
     "itemIdentifier": "cdif.bbr.metadata.provProperties.provActivity",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-11-29"
+    "dateOfLastChange": "2026-12-02"
   },
   "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
 }

@@ -257,15 +257,15 @@ ex:SpatialExtentPlaceName_45hwe6 a schema1:Place ;
     schema1:alternateName [ a schema1:DefinedTerm ;
             schema1:identifier [ a schema1:PropertyValue ;
                     schema1:propertyID "http uri" ;
-                    schema1:url "https://edits.nationalmap.gov/apps/gaz-domestic/public/gaz-record/11520" ] ;
-            schema1:inDefinedTermSet "https://www.usgs.gov/us-board-on-geographic-names/domestic-names" ;
-            schema1:name "Socorro Peak" ],
+                    schema1:url "https://www.mindat.org/loc-33505.html" ] ;
+            schema1:inDefinedTermSet "https://www.mindat.org/" ;
+            schema1:name "Hidden Treasure Mine" ],
         [ a schema1:DefinedTerm ;
             schema1:identifier [ a schema1:PropertyValue ;
                     schema1:propertyID "http uri" ;
-                    schema1:url "https://www.mindat.org/loc-33505.html" ] ;
-            schema1:inDefinedTermSet "https://www.mindat.org/" ;
-            schema1:name "Hidden Treasure Mine" ] ;
+                    schema1:url "https://edits.nationalmap.gov/apps/gaz-domestic/public/gaz-record/11520" ] ;
+            schema1:inDefinedTermSet "https://www.usgs.gov/us-board-on-geographic-names/domestic-names" ;
+            schema1:name "Socorro Peak" ] ;
     schema1:name [ a schema1:DefinedTerm ;
             schema1:identifier [ a schema1:PropertyValue ;
                     schema1:propertyID "http uri" ;
@@ -466,9 +466,7 @@ and geosparql:hasGeometry with WKT polygon and CRS.
       "sf:Polygon"
     ],
     "geosparql:asWKT": {
-      "@type": [
-        "geosparql:wktLiteral"
-      ],
+      "@type": "geosparql:wktLiteral",
       "@value": "POLYGON((-122.5 36.5, -121.8 36.5, -121.8 37.0, -122.5 37.0, -122.5 36.5))"
     },
     "geosparql:crs": {
@@ -538,9 +536,7 @@ and geosparql:hasGeometry with WKT polygon and CRS.
       "sf:Polygon"
     ],
     "geosparql:asWKT": {
-      "@type": [
-        "geosparql:wktLiteral"
-      ],
+      "@type": "geosparql:wktLiteral",
       "@value": "POLYGON((-122.5 36.5, -121.8 36.5, -121.8 37.0, -122.5 37.0, -122.5 36.5))"
     },
     "geosparql:crs": {
@@ -572,7 +568,7 @@ ex:SpatialExtentComplete_001 a schema1:Place ;
             schema1:inDefinedTermSet "https://www.geonames.org" ;
             schema1:name "Monterey Bay National Marine Sanctuary" ] ;
     geosparql:hasGeometry [ a sf:Polygon ;
-            geosparql:asWKT "POLYGON((-122.5 36.5, -121.8 36.5, -121.8 37.0, -122.5 37.0, -122.5 36.5))"^^<['geosparql:wktLiteral']> ;
+            geosparql:asWKT "POLYGON((-122.5 36.5, -121.8 36.5, -121.8 37.0, -122.5 37.0, -122.5 36.5))"^^geosparql:wktLiteral ;
             geosparql:crs <http://www.opengis.net/def/crs/OGC/1.3/CRS84> ] .
 
 
@@ -730,12 +726,16 @@ properties:
         type: object
         properties:
           '@type':
-            type: array
-            items:
-              type: string
-            contains:
+            anyOf:
+            - type: string
               const: geosparql:wktLiteral
-            minItems: 1
+            - type: array
+              description: deprecated, invalid JSON-LD; use the string form
+              items:
+                type: string
+              contains:
+                const: geosparql:wktLiteral
+              minItems: 1
           '@value':
             type: string
             description: a WKT geometry description string, e.g. 'POINT(-76 -18)'
@@ -766,7 +766,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.spatialExtent
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-01'
+  dateOfLastChange: '2026-12-02'
 
 ```
 

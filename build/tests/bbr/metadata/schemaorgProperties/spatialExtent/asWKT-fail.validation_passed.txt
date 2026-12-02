@@ -1,0 +1,156 @@
+Validation report for cdif.bbr.metadata.schemaorgProperties.spatialExtent - Spatial Extent
+Generated 2026-12-02T20:12:16.434375+00:00
+=== General ===
+Test was expected to fail and it did.
+=== End General ===
+
+=== Files ===
+Using asWKT-fail.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD asWKT-fail.jsonld created
+Output Turtle asWKT-fail.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: 'geosparql:asWKT' is a required property
+
+Failed validating 'required' in schema['properties']['geosparql:hasGeometry']:
+    {'type': 'object',
+     'description': 'Optional geographic extent using wkt geometry, see '
+                    'Ocean InfoHub '
+                    '(https://book.oceaninfohub.org/thematics/spatial/README.html#simple-geosparql-wkt). '
+                    'Other geometry schemes might be specified in a '
+                    'specific domain profile, e.g. for atmospheric, '
+                    'subsurface data, or local coordinate systems. NOTE '
+                    'that the location specified here should be the same '
+                    'as the schema.org point or contained within the '
+                    'specified bounding box.',
+     'properties': {'@type': {'type': 'array',
+                              'items': {'type': 'string'},
+                              'minItems': 1,
+                              'description': 'MUST be sf: '
+                                             '(<http://www.opengis.net/ont/sf#>) '
+                                             'SimpleFeature geometry type. '
+                                             'See '
+                                             'https://opengeospatial.github.io/ogc-geosparql/geosparql11/sf_geometries.ttl'},
+                    'geosparql:asWKT': {'type': 'object',
+                                        'properties': {'@type': {'anyOf': [{'type': 'string',
+                                                                            'const': 'geosparql:wktLiteral'},
+                                                                           {'type': 'array',
+                                                                            'description': 'deprecated, '
+                                                                                           'invalid '
+                                                                                           'JSON-LD; '
+                                                                                           'use '
+                                                                                           'the '
+                                                                                           'string '
+                                                                                           'form',
+                                                                            'items': {'type': 'string'},
+                                                                            'contains': {'const': 'geosparql:wktLiteral'},
+                                                                            'minItems': 1}]},
+                                                       '@value': {'type': 'string',
+                                                                  'description': 'a '
+                                                                                 'WKT '
+                                                                                 'geometry '
+                                                                                 'description '
+                                                                                 'string, '
+                                                                                 'e.g. '
+                                                                                 "'POINT(-76 "
+                                                                                 "-18)'"}}},
+                    'geosparql:crs': {'description': 'identifier string '
+                                                     'for coordinate '
+                                                     'reference system, '
+                                                     "e.g., 'CRS84'",
+                                      '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}},
+     'required': ['geosparql:asWKT']}
+
+On instance['geosparql:hasGeometry']:
+    {'@type': ['sf:Polygon'],
+     'geosparql:crs': {'@id': 'http://www.opengis.net/def/crs/OGC/1.3/CRS84'}}
+=== End JSON Schema ===
+
+=== SHACL ===
+Validation result for _sources/schemaorgProperties/spatialExtent/rules.shacl: 1 violation
+
+** Validation error **
+Violation (sh:MinCountConstraintComponent):
+  Source shape: cdifd:geometryWktShape/sh:property (path geosparql:asWKT)
+  Focus node: _:N871524f90cae40d2a3348a2c75b6e3e8
+  Result path: geosparql:asWKT
+  Message: A geosparql:hasGeometry geometry must carry a geosparql:asWKT value.
+Focus nodes for _sources/schemaorgProperties/spatialExtent/rules.shacl:
+ - Shape cdifd:geoShapeNode: *none*
+ - Shape cdifd:geoCoordinatesNode/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:spatialExtentDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:definedTermValueShape: *none*
+ - Shape cdifd:spatialExtentDefinedTermShape/sh:or/rdf:first: *none*
+ - Shape _:n6dfe14424ba740d99cad2fcb36c3af04b13: *none*
+ - Shape cdifd:spatialExtentProperty/sh:or/rdf:first: *none*
+ - Shape cdifd:spatialExtentProperty/sh:or/rdf:rest/rdf:first: *none*
+ - Shape _:n6dfe14424ba740d99cad2fcb36c3af04b10: *none*
+ - Shape _:n6dfe14424ba740d99cad2fcb36c3af04b49: *none*
+ - Shape _:n6dfe14424ba740d99cad2fcb36c3af04b16: *none*
+ - Shape cdifd:geoCoordinatesNode: *none*
+ - Shape _:n6dfe14424ba740d99cad2fcb36c3af04b4: *none*
+ - Shape _:n6dfe14424ba740d99cad2fcb36c3af04b63: *none*
+ - Shape _:n6dfe14424ba740d99cad2fcb36c3af04b3: *none*
+ - Shape _:n6dfe14424ba740d99cad2fcb36c3af04b34: *none*
+ - Shape _:n6dfe14424ba740d99cad2fcb36c3af04b46: *none*
+ - Shape cdifd:geoCoordinatesNode/sh:property/sh:or/rdf:first: *none*
+ - Shape _:n6dfe14424ba740d99cad2fcb36c3af04b19: *none*
+ - Shape cdifd:geometryWktShape: ex:SpatialExtentComplete_001/geosparql:hasGeometry
+ - Shape _:n6dfe14424ba740d99cad2fcb36c3af04b43: *none*
+ - Shape cdifd:spatialExtentDefinedTermShape: *none*
+ - Shape cdifd:definedTermValueShape/sh:property/sh:or/rdf:first: *none*
+ - Shape _:n6dfe14424ba740d99cad2fcb36c3af04b15: *none*
+ - Shape cdifd:spatialExtentProperty: ex:SpatialExtentComplete_001
+ - Shape _:n6dfe14424ba740d99cad2fcb36c3af04b45: *none*
+ - Shape _:n6dfe14424ba740d99cad2fcb36c3af04b29: *none*
+ - Shape _:n6dfe14424ba740d99cad2fcb36c3af04b44: *none*
+ - Shape _:n6dfe14424ba740d99cad2fcb36c3af04b47: *none*
+ - Shape _:n6dfe14424ba740d99cad2fcb36c3af04b9: *none*
+
+Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:
+ - Shape _:n4bab1b4627144dad9f2c1d4fa8d0a633b8: *none*
+ - Shape _:n4bab1b4627144dad9f2c1d4fa8d0a633b10: *none*
+ - Shape _:n4bab1b4627144dad9f2c1d4fa8d0a633b33: *none*
+ - Shape _:n4bab1b4627144dad9f2c1d4fa8d0a633b6: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape _:n4bab1b4627144dad9f2c1d4fa8d0a633b4: *none*
+ - Shape cdifd:CDIFDefinedTermShape: *none*
+ - Shape _:n4bab1b4627144dad9f2c1d4fa8d0a633b5: *none*
+ - Shape _:n4bab1b4627144dad9f2c1d4fa8d0a633b19: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape _:n4bab1b4627144dad9f2c1d4fa8d0a633b7: *none*
+ - Shape _:n4bab1b4627144dad9f2c1d4fa8d0a633b26: *none*
+
+Validation result for _sources/schemaorgProperties/identifier/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:
+ - Shape _:nd6a3654cd3674c92bd30c878e8a93bdbb22: *none*
+ - Shape _:nd6a3654cd3674c92bd30c878e8a93bdbb25: *none*
+ - Shape _:nd6a3654cd3674c92bd30c878e8a93bdbb12: *none*
+ - Shape cdifd:CDIFIdentifierTypeTermShape: *none*
+ - Shape _:nd6a3654cd3674c92bd30c878e8a93bdbb21: *none*
+ - Shape _:nd6a3654cd3674c92bd30c878e8a93bdbb20: *none*
+ - Shape cdifd:CDIFIdentifierShape: *none*
+ - Shape _:nd6a3654cd3674c92bd30c878e8a93bdbb23: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*
+ - Shape _:nd6a3654cd3674c92bd30c878e8a93bdbb13: *none*
+ - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*
+
+Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results
+Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:
+ - Shape skosv:ConceptShape/sh:property/sh:or/rdf:first: *none*
+ - Shape skosv:ConceptShape: *none*
+ - Shape skosv:prefLabelUniqueLangShape: *none*
+ - Shape _:n851a06fee6454d28939ccaa02a440f98b3: *none*
+ - Shape skosv:conceptBroaderNotSelfShape: *none*
+
+=== End SHACL ===
+
