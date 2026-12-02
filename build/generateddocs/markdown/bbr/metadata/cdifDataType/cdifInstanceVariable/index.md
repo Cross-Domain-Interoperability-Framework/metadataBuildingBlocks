@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.cdifDataType.cdifInstanceVariable` *v0.2*
 
-Profile of cdi:InstanceVariable / schema:PropertyValue used as a member of a schema:variableMeasured array. Adds DDI-CDI properties (cdif:physicalDataType, cdif:role, cdif:simpleUnitOfMeasure, cdif:uses, cdif:qualifies) on top of schemaorgProperties/variableMeasured and ddiProperties/ddicdiInstanceVariable. Accepts a single node, an unwrapped @graph array of nodes (OGC pipeline), or a JSON-LD document with @context and @graph.
+Profile of cdi:InstanceVariable / schema:PropertyValue used as a member of a schema:variableMeasured array. Adds DDI-CDI properties (cdif:physicalDataType, cdif:role, cdif:simpleUnitOfMeasure, cdif:uses_Concept, cdif:qualifies) on top of schemaorgProperties/variableMeasured and ddiProperties/ddicdiInstanceVariable. Accepts a single node, an unwrapped @graph array of nodes (OGC pipeline), or a JSON-LD document with @context and @graph.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -43,12 +43,12 @@ The schema carries **all `InstanceVariable`-own and `RepresentedVariable`-own pr
 
 **CDIF extensions:**
 
-- **cdif:uses** — concepts (or, under the Data Structure profile, the `RepresentedVariable`) that this variable represents
+- **cdif:uses_Concept** — the concept(s) this variable measures or represents (was `cdif:uses` until 2026-12-01)
 - **cdif:qualifies** — `@id` reference to another instance variable; used when `cdif:role` is `Attribute`
 
 ### Data Structure profile constraint
 
-When a dataset's distribution carries `cdi:isStructuredBy` (CDIF **Data Structure** profile), the `RepresentedVariable`-own properties above live on the referenced `RepresentedVariable` and are reached from the InstanceVariable via `cdif:uses` — they must **not** be duplicated on the InstanceVariable. The Data Structure profile disallows them on `schema:variableMeasured` items for that reason. In the plain **Data Description** profile (no `cdi:isStructuredBy`), they may be carried directly on the InstanceVariable.
+When a dataset's distribution carries `cdi:isStructuredBy` (CDIF **Data Structure** profile), the `RepresentedVariable`-own properties above live on the referenced `RepresentedVariable` and are reached from the InstanceVariable via `cdif:isDefinedBy_RepresentedVariable` — they must **not** be duplicated on the InstanceVariable. The Data Structure profile disallows them on `schema:variableMeasured` items for that reason. In the plain **Data Description** profile (no `cdi:isStructuredBy`), they may be carried directly on the InstanceVariable.
 
 ### Dependencies
 
@@ -208,7 +208,7 @@ them via schema:variableMeasured.
     "@id": "ex:value-domain/decimal-eV"
   },
   "cdif:simpleUnitOfMeasure": "eV",
-  "cdif:uses": [
+  "cdif:uses_Concept": [
     {"@id": "xas:monochromatorEnergyConcept"}
   ],
   "cdif:role": "Attribute",
@@ -274,7 +274,7 @@ them via schema:variableMeasured.
     "@id": "ex:value-domain/decimal-eV"
   },
   "cdif:simpleUnitOfMeasure": "eV",
-  "cdif:uses": [
+  "cdif:uses_Concept": [
     {
       "@id": "xas:monochromatorEnergyConcept"
     }
@@ -311,7 +311,7 @@ xas:monochromatorEnergy a cdi:InstanceVariable,
     cdif:qualifies ex:temperatureVariable ;
     cdif:role "Attribute" ;
     cdif:simpleUnitOfMeasure "eV" ;
-    cdif:uses xas:monochromatorEnergyConcept .
+    cdif:uses_Concept xas:monochromatorEnergyConcept .
 
 
 ```
@@ -836,14 +836,14 @@ referencing the code-list concept).
     cdif:indexedBy <https://example.org/mics/mwi2019/var/HH14> .
 
 <https://example.org/mics/mwi2019/var/HH14/statistics/count> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "Total" ;
+    cdi:statistic [ cdi:computationBase "ValidOnly" ;
+            cdi:content 25419 ;
+            cdi:typeOfNumericValue "decimal" ],
+        [ cdi:computationBase "Total" ;
             cdi:content 26882 ;
             cdi:typeOfNumericValue "decimal" ],
         [ cdi:computationBase "MissingOnly" ;
             cdi:content 1463 ;
-            cdi:typeOfNumericValue "decimal" ],
-        [ cdi:computationBase "ValidOnly" ;
-            cdi:content 25419 ;
             cdi:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "count" .
 
@@ -852,21 +852,9 @@ referencing the code-list concept).
             cdi:content 26882 ;
             cdi:typeOfNumericValue "decimal" ] ;
     cdif:has_CategoryStatistics [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/4> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 75 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
-            cdif:typeOfStatistic "frequency" ],
-        [ a cdi:CategoryStatistics ;
             cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/2> ;
             cdi:statistic [ cdi:computationBase "ValidOnly" ;
                     cdi:content 21497 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
-            cdif:typeOfStatistic "frequency" ],
-        [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/3> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 3739 ;
                     cdi:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
@@ -879,6 +867,18 @@ referencing the code-list concept).
             cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/1> ;
             cdi:statistic [ cdi:computationBase "ValidOnly" ;
                     cdi:content 108 ;
+                    cdi:typeOfNumericValue "decimal" ] ;
+            cdif:typeOfStatistic "frequency" ],
+        [ a cdi:CategoryStatistics ;
+            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/3> ;
+            cdi:statistic [ cdi:computationBase "ValidOnly" ;
+                    cdi:content 3739 ;
+                    cdi:typeOfNumericValue "decimal" ] ;
+            cdif:typeOfStatistic "frequency" ],
+        [ a cdi:CategoryStatistics ;
+            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/4> ;
+            cdi:statistic [ cdi:computationBase "ValidOnly" ;
+                    cdi:content 75 ;
                     cdi:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ] ;
     cdif:typeOfStatistic "frequency" .
@@ -1371,38 +1371,17 @@ properties:
       (review F3).
     type: string
     x-jsonld-id: https://w3id.org/cdif/simpleUnitOfMeasure
-  cdif:uses:
+  cdif:uses_Concept:
     type: array
     items:
       $ref: '#/$defs/cdifConceptOrTermOrString'
-    description: 'Essentially the same as schema:propertyID. References the concept(s)
-      this variable measures or represents -- and nothing else. A RepresentedVariable
-      is NOT a legal value: that link is cdif:isDefinedBy_RepresentedVariable, which
-      is reference-only and carries the no-duplication rule. The RepresentedVariable
-      branch was removed 2026-09-25. It never widened what could be *written*, because
-      cdifConceptOrTerm''s first branch is already a sealed {@id} reference, so it
-      only ever admitted an inline RepresentedVariable node -- which framing produced
-      and nothing authored. Keeping it cost the property its single value type, made
-      it a partial exception to the CDIF convention of disambiguating polymorphic
-      DDI-CDI role names by target, and left it not type-compatible with canonical
-      cdi:uses, which is valued by a Concept. The RepresentedVariable branch is not
-      new behaviour: it is what the rest of CDIF already documents and enforces. description.md
-      calls cdif:uses "concepts (or, under the Data Structure profile, the RepresentedVariable)";
-      agents.md describes the InstanceVariable as "a pointer (via cdif:uses) into
-      a richer RepresentedVariable"; the six NoDuplicate*Shape rules in cdifDataStructure
-      traverse cdif:uses to reach that RepresentedVariable; and RepresentedVariableMustBeInstantiatedShape
-      requires the link to exist. Only this schema said Concepts-only, and it was
-      the outlier -- documents conforming to those rules could not be expressed here.
-      A bare {@id} always matched via cdifConceptOrTerm; the branch is needed for
-      the embedded form, because framing inlines a node whose @id is defined in the
-      same document. cdif:isDefinedBy_RepresentedVariable remains the way to say that
-      this InstanceVariable DEFERS its represented-variable-level properties to that
-      RepresentedVariable; it is reference-only and carries the exclusivity rule.
-      The cost is that cdif:uses no longer has a single value type, so it is a partial
-      exception to the CDIF convention of disambiguating polymorphic DDI-CDI role
-      names by target, and no longer strictly type-compatible with canonical cdi:uses,
-      which is valued by a Concept.'
-    x-jsonld-id: https://w3id.org/cdif/uses
+    description: 'The concept(s) this variable measures or represents -- a string,
+      an @id reference, a schema:DefinedTerm or an inline skos:Concept. Narrower than
+      schema:propertyID, which names the property a PropertyValue states; no RDF subproperty
+      axiom is declared. Not a link to a RepresentedVariable: that is cdif:isDefinedBy_RepresentedVariable.
+      The same property as a RepresentedVariable''s and a UnitType''s cdif:uses_Concept;
+      this was cdif:uses until 2026-12-01 (review F4).'
+    x-jsonld-id: https://w3id.org/cdif/uses_Concept
   cdif:isDefinedBy_RepresentedVariable:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     description: 'The RepresentedVariable this InstanceVariable instantiates. A reference

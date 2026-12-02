@@ -97,7 +97,7 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
       "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "xsd:decimal",
       "cdif:simpleUnitOfMeasure": "eV",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {"@id": "xas:monochromatorenergy"}
       ],
       "cdif:name": "energy",
@@ -122,7 +122,7 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
       "schema:unitText": "counts",
       "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {"@id": "xas:incidentintensity"}
       ],
       "cdif:name": "i0",
@@ -202,7 +202,7 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
       "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "xsd:decimal",
       "cdif:simpleUnitOfMeasure": "eV",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:monochromatorenergy"
         }
@@ -229,7 +229,7 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
       "schema:unitText": "counts",
       "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:uses": [
+      "cdif:uses_Concept": [
         {
           "@id": "xas:incidentintensity"
         }
@@ -285,7 +285,7 @@ xas:incidentintensity a cdi:InstanceVariable,
     cdif:displayLabel "monitor intensity" ;
     cdif:name "i0" ;
     cdif:physicalDataType "xsd:decimal" ;
-    cdif:uses xas:incidentintensity .
+    cdif:uses_Concept xas:incidentintensity .
 
 xas:monochromatorenergy a cdi:InstanceVariable,
         schema1:PropertyValue ;
@@ -299,7 +299,7 @@ xas:monochromatorenergy a cdi:InstanceVariable,
     cdif:name "energy" ;
     cdif:physicalDataType "xsd:decimal" ;
     cdif:simpleUnitOfMeasure "eV" ;
-    cdif:uses xas:monochromatorenergy .
+    cdif:uses_Concept xas:monochromatorenergy .
 
 
 ```

@@ -150,16 +150,6 @@
             cdif:formats_InstanceVariable <https://example.org/var/observationDate> ;
             cdif:index 0 ;
             cdif:physicalDataType "date" ],
-        [ cdi:nullSequence "NA" ;
-            cdif:format "decimal" ;
-            cdif:formats_InstanceVariable <https://example.org/var/dailyMaxTemperature> ;
-            cdif:index 3 ;
-            cdif:physicalDataType "float64" ],
-        [ cdi:nullSequence "NA" ;
-            cdif:format "decimal" ;
-            cdif:formats_InstanceVariable <https://example.org/var/dailyMinTemperature> ;
-            cdif:index 2 ;
-            cdif:physicalDataType "float64" ],
         [ cdi:decimalPositions 1 ;
             cdi:defaultDecimalSeparator "." ;
             cdi:defaultDigitGroupSeparator "," ;
@@ -180,7 +170,17 @@
             cdif:format "string" ;
             cdif:formats_InstanceVariable <https://example.org/var/qcFlag> ;
             cdif:index 4 ;
-            cdif:physicalDataType "string" ] .
+            cdif:physicalDataType "string" ],
+        [ cdi:nullSequence "NA" ;
+            cdif:format "decimal" ;
+            cdif:formats_InstanceVariable <https://example.org/var/dailyMaxTemperature> ;
+            cdif:index 3 ;
+            cdif:physicalDataType "float64" ],
+        [ cdi:nullSequence "NA" ;
+            cdif:format "decimal" ;
+            cdif:formats_InstanceVariable <https://example.org/var/dailyMinTemperature> ;
+            cdif:index 2 ;
+            cdif:physicalDataType "float64" ] .
 
 <https://example.org/dist/airtemp-flg-2024.nc> a cdi:PhysicalDataSet,
         cdi:StructuredDataSet,
@@ -190,14 +190,14 @@
     schema1:description "Same observations packaged as a NetCDF-4 (HDF5) structured dataset; variables addressed by group/array path." ;
     schema1:encodingFormat "application/x-netcdf" ;
     schema1:name "airtemp-flg-2024.nc" ;
-    cdif:hasPhysicalMapping [ cdi:locator "/measurements/tmin" ;
-            cdif:formats_InstanceVariable <https://example.org/var/dailyMinTemperature> ;
-            cdif:physicalDataType "float64" ],
-        [ cdi:locator "/time" ;
+    cdif:hasPhysicalMapping [ cdi:locator "/time" ;
             cdif:formats_InstanceVariable <https://example.org/var/observationDate> ;
             cdif:physicalDataType "int64" ],
         [ cdi:locator "/measurements/tmax" ;
             cdif:formats_InstanceVariable <https://example.org/var/dailyMaxTemperature> ;
+            cdif:physicalDataType "float64" ],
+        [ cdi:locator "/measurements/tmin" ;
+            cdif:formats_InstanceVariable <https://example.org/var/dailyMinTemperature> ;
             cdif:physicalDataType "float64" ],
         [ cdi:locator "/measurements/tavg" ;
             cdif:formats_InstanceVariable <https://example.org/var/dailyMeanTemperature> ;
@@ -400,7 +400,7 @@
     cdif:hasIntendedDataType "xsd:date" ;
     cdif:physicalDataType "date" ;
     cdif:role "UnitIdentifier" ;
-    cdif:uses [ a schema1:DefinedTerm ;
+    cdif:uses_Concept [ a schema1:DefinedTerm ;
             schema1:inDefinedTermSet "http://purl.obolibrary.org/obo/" ;
             schema1:name "Date" ;
             schema1:termCode "NCIT_C25164" ] .
@@ -430,7 +430,7 @@
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "degree Celsius" ;
     cdif:source "Aggregated from NOAA ISD hourly air temperature." ;
-    cdif:uses [ a schema1:DefinedTerm ;
+    cdif:uses_Concept [ a schema1:DefinedTerm ;
             schema1:inDefinedTermSet "https://qudt.org/vocab/quantitykind/" ;
             schema1:name "Air temperature" ;
             schema1:termCode "Temperature" ] .
