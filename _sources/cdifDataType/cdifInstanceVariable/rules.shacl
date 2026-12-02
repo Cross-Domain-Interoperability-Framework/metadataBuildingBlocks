@@ -3,6 +3,7 @@
 @prefix sh:          <http://www.w3.org/ns/shacl#> .
 @prefix xsd:         <http://www.w3.org/2001/XMLSchema#> .
 @prefix schema:      <http://schema.org/>.
+@prefix skos:        <http://www.w3.org/2004/02/skos/core#> .
 @prefix owl:        <http://www.w3.org/2002/07/owl#> .
 @prefix cdifd:      <https://cdif.org/validation/0.1/shacl#> .
 @prefix cdi:        <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>.
@@ -119,6 +120,11 @@ cdifd:CDIFxasInstanceVariableShape
 	  [sh:nodeKind sh:IRI ] 
 	  [sh:datatype xsd:string;  
          sh:minLength 1 ]
+	  # An inline skos:Concept, which cdifConceptOrTermOrString permits; the skosConcept
+	  # shapes check the concept itself. Until 2026-12-02 only one identified by an @id
+	  # passed (through the IRI branch), and a blank-node concept drew a Warning the
+	  # JSON Schema did not raise (review SH-2.4-pdtConcept).
+	  [sh:class skos:Concept ]
 	  [sh:class schema:DefinedTerm ;
  	    sh:property [
      	sh:path schema:identifier;
@@ -152,7 +158,7 @@ cdifd:CDIFxasInstanceVariableShape
 	]
    );
    sh:severity sh:Warning ;
-   sh:message "a cdif:physicalDataType must be an IRI, a non-empty string, or a schema:DefinedTerm carrying an identifier." ;
+   sh:message "a cdif:physicalDataType must be an IRI, a non-empty string, a skos:Concept, or a schema:DefinedTerm carrying an identifier." ;
 ] ;
   # Presence and value are separate property shapes so the two failures no
   # longer share one message: until 2026-11-06 a single shape carried
