@@ -396,6 +396,8 @@ properties:
       cdifa1:
         const: https://w3id.org/cdif/access/profile1/
   schema:subjectOf:
+    required:
+    - dcterms:conformsTo
     properties:
       dcterms:conformsTo:
         description: A conforming record declares https://w3id.org/cdif/access/1.0.
@@ -449,6 +451,8 @@ anyOf:
         type: object
         required:
         - '@id'
+required:
+- schema:subjectOf
 $defs:
   odrlOffer:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/odrlProperties/odrlOffer/schema.yaml
@@ -456,7 +460,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifAccess
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-30'
+  dateOfLastChange: '2026-12-02'
 
 ```
 

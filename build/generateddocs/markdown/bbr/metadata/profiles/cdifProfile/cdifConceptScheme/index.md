@@ -199,6 +199,7 @@ required:
 - skos:prefLabel
 - skos:definition
 - skos:hasTopConcept
+- schema:subjectOf
 $defs:
   cdifConceptOrTermOrString:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml

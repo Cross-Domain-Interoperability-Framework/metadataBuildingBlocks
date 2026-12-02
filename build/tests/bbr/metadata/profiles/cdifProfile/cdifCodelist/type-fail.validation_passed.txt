@@ -1,5 +1,5 @@
 Validation report for cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist - CDIF Codelist
-Generated 2026-12-02T14:11:46.824301+00:00
+Generated 2026-12-02T14:16:18.460581+00:00
 === General ===
 Test was expected to fail and it did.
 === End General ===
@@ -16,48 +16,9 @@ Output Turtle type-fail.ttl created
 ** Validation error **
 ValidationError: '@type' is a required property
 
-Failed validating 'required' in schema:
-    {'$schema': 'https://json-schema.org/draft/2020-12/schema',
-     'type': 'object',
-     'title': 'CDIF Codelist',
-     'description': 'A controlled-vocabulary codelist implemented as a '
-                    'skos:ConceptScheme constrained for CDIF use. The '
-                    'scheme must have a resolvable @id and identify its '
-                    'top concepts via skos:hasTopConcept; scheme and '
-                    'concepts are typed skos:ConceptScheme and '
-                    'skos:Concept. Each concept (CdifCodelistConcept) must '
-                    'have a resolvable @id, skos:inScheme, skos:prefLabel, '
-                    'and skos:notation. Hierarchical concepts must declare '
-                    'both skos:narrower (for JSON tree traversal) and '
-                    'skos:broader (for upward navigation) where hierarchy '
-                    'exists. CDIF metadata properties (schema:identifier, '
-                    'schema:dateModified, schema:license or '
-                    'schema:conditionsOfAccess) take precedence over the '
-                    'equivalent dcterms properties from the base '
-                    'skos:ConceptScheme.',
-     'properties': {'@context': {'description': 'JSON-LD context (an '
-                                                'object) declaring the '
-                                                'skos namespace prefix and '
-                                                'any additional prefixes '
-                                                'used in concept URIs.',
-                                 'type': 'object',
-                                 'properties': {'schema': {'const': 'http://schema.org/'},
-                                                'dcterms': {'const': 'http://purl.org/dc/terms/'},
-                                                'dcat': {'const': 'http://www.w3.org/ns/dcat#'},
-                                                'prov': {'const': 'http://www.w3.org/ns/prov#'},
-                                                'spdx': {'const': 'http://spdx.org/rdf/terms#'},
-                                                'skos': {'const': 'http://www.w3.org/2004/02/skos/core#'},
-                                                'time': {'const': 'http://www.w3.org/2006/time#'},
-                                                'xsd': {'const': 'http://www.w3.org/2001/XMLSchema#'},
-                                                'rdf': {'const': 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'},
-                                                'odrl': {'const': 'http://www.w3.org/ns/odrl/2/'},
-                                                'dqv': {'const': 'http://www.w3.org/ns/dqv#'},
-                                                'geosparql': {'const': 'http://www.opengis.net/ont/geosparql#'},
-                                                'cdi': {'const': 'http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/'},
-                                                'cdif': {'const': 'https://w3id.org/cdif/'},
-                                                'wd': {'const': 'https://www.wikidata.org/entity/'}},
-                                 'required': ['skos']},
-                    '@id': {'type': 'string',
+Failed validating 'required' in schema['allOf'][0]:
+    {'type': 'object',
+     'properties': {'@id': {'type': 'string',
                             'description': 'URI identifier for this '
                                            'concept scheme.'},
                     '@type': {'type': 'array',
@@ -272,282 +233,7 @@ Failed validating 'required' in schema:
                   'skos:prefLabel',
                   'schema:identifier',
                   'schema:dateModified',
-                  'skos:hasTopConcept'],
-     '$defs': {'cdifConceptOrTermOrString': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml'},
-               'CdifCodelistConcept': {'description': 'A SKOS Concept '
-                                                      'constrained for '
-                                                      'CDIF codelist use. '
-                                                      'Must be typed '
-                                                      'skos:Concept and '
-                                                      'have a resolvable '
-                                                      '@id, skos:inScheme, '
-                                                      'skos:notation, and '
-                                                      'skos:prefLabel. '
-                                                      'Because JSON-LD is '
-                                                      'an open-world '
-                                                      'implementation, any '
-                                                      'other skos '
-                                                      'properties may be '
-                                                      'included.',
-                                       'type': 'object',
-                                       'properties': {'@id': {'type': 'string',
-                                                              'description': 'Globally '
-                                                                             'unique, '
-                                                                             'resolvable '
-                                                                             'URI '
-                                                                             'for '
-                                                                             'this '
-                                                                             'concept.'},
-                                                      '@type': {'type': 'array',
-                                                                'items': {'type': 'string'},
-                                                                'contains': {'const': 'skos:Concept'},
-                                                                'minItems': 1,
-                                                                'description': 'Must '
-                                                                               'include '
-                                                                               'skos:Concept. '
-                                                                               'Required '
-                                                                               '(review '
-                                                                               'G2, '
-                                                                               '2026-12-01), '
-                                                                               'as '
-                                                                               'the '
-                                                                               "scheme's "
-                                                                               'skos:ConceptScheme '
-                                                                               'is; '
-                                                                               'until '
-                                                                               'then '
-                                                                               'an '
-                                                                               'untyped '
-                                                                               'concept '
-                                                                               'validated.'},
-                                                      'skos:inScheme': {'description': 'The '
-                                                                                       'concept '
-                                                                                       'scheme '
-                                                                                       'this '
-                                                                                       'concept '
-                                                                                       'belongs '
-                                                                                       'to. '
-                                                                                       'Required '
-                                                                                       'for '
-                                                                                       'CDIF '
-                                                                                       'codelist '
-                                                                                       'concepts.',
-                                                                        'type': 'array',
-                                                                        'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
-                                                                        'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#inScheme'},
-                                                      'skos:prefLabel': {'description': 'Preferred '
-                                                                                        'lexical '
-                                                                                        'label '
-                                                                                        'for '
-                                                                                        'this '
-                                                                                        'concept. '
-                                                                                        'A '
-                                                                                        'single '
-                                                                                        'string,\n'
-                                                                                        'a '
-                                                                                        'single '
-                                                                                        'language-tagged '
-                                                                                        'value, '
-                                                                                        'or '
-                                                                                        'an '
-                                                                                        'array '
-                                                                                        'of '
-                                                                                        'language-tagged '
-                                                                                        'values.\n'
-                                                                                        'Each '
-                                                                                        'language '
-                                                                                        'should '
-                                                                                        'appear '
-                                                                                        'at '
-                                                                                        'most '
-                                                                                        'once.\n'
-                                                                                        '\n'
-                                                                                        '**Uniqueness '
-                                                                                        'rule.** '
-                                                                                        'Each '
-                                                                                        'language '
-                                                                                        'should '
-                                                                                        'appear '
-                                                                                        'at '
-                                                                                        'most '
-                                                                                        'once '
-                                                                                        'in '
-                                                                                        'the\n'
-                                                                                        'set '
-                                                                                        'of '
-                                                                                        'prefLabel '
-                                                                                        'values. '
-                                                                                        'Two '
-                                                                                        'prefLabel '
-                                                                                        'values '
-                                                                                        'with '
-                                                                                        'duplicate '
-                                                                                        '`@language`\n'
-                                                                                        'tags '
-                                                                                        'are '
-                                                                                        'non-conformant. '
-                                                                                        'Consumers '
-                                                                                        'may '
-                                                                                        'reject '
-                                                                                        'or '
-                                                                                        'arbitrarily '
-                                                                                        'pick '
-                                                                                        'one.\n'
-                                                                                        '\n'
-                                                                                        '**Relationship '
-                                                                                        'to '
-                                                                                        'skos:altLabel.** '
-                                                                                        'Alternate '
-                                                                                        'labels '
-                                                                                        '(acronyms,\n'
-                                                                                        'spelling '
-                                                                                        'variants, '
-                                                                                        'obsolete '
-                                                                                        'names) '
-                                                                                        'go '
-                                                                                        'on '
-                                                                                        '`skos:altLabel`, '
-                                                                                        'NOT '
-                                                                                        'on\n'
-                                                                                        '`prefLabel`. '
-                                                                                        'A '
-                                                                                        'concept '
-                                                                                        'has '
-                                                                                        'exactly '
-                                                                                        'one '
-                                                                                        'preferred '
-                                                                                        'label '
-                                                                                        'per '
-                                                                                        'language.\n',
-                                                                         'anyOf': [{'type': 'string'},
-                                                                                   {'$ref': '#/$defs/LanguageTaggedValue'},
-                                                                                   {'type': 'array',
-                                                                                    'minItems': 1,
-                                                                                    'items': {'$ref': '#/$defs/LanguageTaggedValue'}}],
-                                                                         'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#prefLabel'},
-                                                      'skos:notation': {'description': 'Classification '
-                                                                                       'code '
-                                                                                       'for '
-                                                                                       'this '
-                                                                                       'concept '
-                                                                                       'within '
-                                                                                       'a '
-                                                                                       'scheme.',
-                                                                        'type': 'string',
-                                                                        'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#notation'},
-                                                      'skos:definition': {'description': 'Formal '
-                                                                                         'definition '
-                                                                                         'of '
-                                                                                         'this '
-                                                                                         'concept. '
-                                                                                         'Optional '
-                                                                                         'for '
-                                                                                         'CDIF '
-                                                                                         'codelist '
-                                                                                         'concepts. '
-                                                                                         'A '
-                                                                                         'plain '
-                                                                                         'string.',
-                                                                          'type': 'string',
-                                                                          'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#definition'},
-                                                      'skos:narrower': {'description': 'Narrower '
-                                                                                       '(child) '
-                                                                                       'concepts. '
-                                                                                       'If '
-                                                                                       'present, '
-                                                                                       'each '
-                                                                                       'inline '
-                                                                                       'concept '
-                                                                                       'must '
-                                                                                       'also '
-                                                                                       'declare '
-                                                                                       'skos:broader '
-                                                                                       'pointing '
-                                                                                       'back '
-                                                                                       'to '
-                                                                                       'the '
-                                                                                       'parent '
-                                                                                       'concept. '
-                                                                                       'Both '
-                                                                                       'skos:narrower '
-                                                                                       'and '
-                                                                                       'skos:broader '
-                                                                                       'must '
-                                                                                       'be '
-                                                                                       'explicit '
-                                                                                       'in '
-                                                                                       'CDIF '
-                                                                                       'codelists.',
-                                                                        'type': 'array',
-                                                                        'items': {'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
-                                                                                            {'allOf': [{'$ref': '#/$defs/CdifCodelistConcept'},
-                                                                                                       {'required': ['skos:broader']}]}]},
-                                                                        'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#narrower'},
-                                                      'skos:broader': {'description': 'Broader '
-                                                                                      '(parent) '
-                                                                                      'concepts. '
-                                                                                      'Required '
-                                                                                      'on '
-                                                                                      'any '
-                                                                                      'concept '
-                                                                                      'that '
-                                                                                      'appears '
-                                                                                      'as '
-                                                                                      'a '
-                                                                                      'skos:narrower '
-                                                                                      'value '
-                                                                                      'of '
-                                                                                      'another '
-                                                                                      'concept. '
-                                                                                      'CDIF '
-                                                                                      'requires '
-                                                                                      'both '
-                                                                                      'directions '
-                                                                                      'to '
-                                                                                      'be '
-                                                                                      'explicit '
-                                                                                      'for '
-                                                                                      'hierarchy '
-                                                                                      'traversal.',
-                                                                       'type': 'array',
-                                                                       'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
-                                                                       'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#broader'}},
-                                       'required': ['@id',
-                                                    '@type',
-                                                    'skos:inScheme',
-                                                    'skos:prefLabel',
-                                                    'skos:notation']},
-               'LanguageTaggedValue': {'type': 'object',
-                                       'description': 'An RDF literal '
-                                                      'value with a '
-                                                      'language tag, '
-                                                      'serialized as a '
-                                                      'JSON-LD value '
-                                                      'object.',
-                                       'properties': {'@value': {'type': 'string',
-                                                                 'description': 'The '
-                                                                                'text '
-                                                                                'content.'},
-                                                      '@language': {'type': 'string',
-                                                                    'description': 'BCP '
-                                                                                   '47 '
-                                                                                   'language '
-                                                                                   'tag '
-                                                                                   '(e.g. '
-                                                                                   'en, '
-                                                                                   'en-GB, '
-                                                                                   'zh-Hant-TW).',
-                                                                    'pattern': '^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$'}},
-                                       'required': ['@value', '@language'],
-                                       'additionalProperties': False}},
-     'x-jsonld-prefixes': {'skos': 'http://www.w3.org/2004/02/skos/core#',
-                           'dcterms': 'http://purl.org/dc/terms/',
-                           'schema': 'http://schema.org/'},
-     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist',
-                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',
-                            'version': '0.1',
-                            'dateOfLastChange': '2026-12-02'},
-     '$id': 'file:///github/workspace/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCodelist/schema.yaml'}
+                  'skos:hasTopConcept']}
 
 On instance:
     {'@context': {'skos': 'http://www.w3.org/2004/02/skos/core#',
@@ -641,52 +327,52 @@ Violation (sh:ClassConstraintComponent):
   Message: Every concept must declare skos:inScheme referencing its ConceptScheme.
 Focus nodes for _sources/profiles/cdifProfile/cdifCodelist/rules.shacl:
  - Shape cdifd:CDIFCodelistShape: *none*
- - Shape cdifd:CDIFCodelistConceptPrefLabelShape/sh:or/rdf:first: *none*
  - Shape cdifd:catalogRecordNotAClassShape: *none*
+ - Shape cdifd:CDIFCodelistConceptShape: mat:earthmaterial,mat:material,mat:organicmaterial
  - Shape cdifd:catalogRecordNotAClassShape/sh:not: *none*
- - Shape cdifd:CDIFCodelistConceptPrefLabelShape: mat:organicmaterial,mat:earthmaterial,mat:material
- - Shape cdifd:CDIFCodelistConceptShape: mat:organicmaterial,mat:earthmaterial,mat:material
+ - Shape cdifd:CDIFCodelistConceptPrefLabelShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFCodelistConceptPrefLabelShape: mat:earthmaterial,mat:material,mat:organicmaterial
 
 Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:
- - Shape _:na145aed2608241c69a0cef390474afacb33: *none*
- - Shape _:na145aed2608241c69a0cef390474afacb6: *none*
+ - Shape _:nb950a6a528e243ec850f046081c871d6b8: *none*
  - Shape cdifd:CDIFDefinedTermShape: *none*
+ - Shape _:nb950a6a528e243ec850f046081c871d6b4: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape _:nb950a6a528e243ec850f046081c871d6b5: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape _:nb950a6a528e243ec850f046081c871d6b26: *none*
+ - Shape _:nb950a6a528e243ec850f046081c871d6b10: *none*
  - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*
- - Shape _:na145aed2608241c69a0cef390474afacb26: *none*
- - Shape _:na145aed2608241c69a0cef390474afacb19: *none*
- - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
- - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape _:nb950a6a528e243ec850f046081c871d6b33: *none*
+ - Shape _:nb950a6a528e243ec850f046081c871d6b6: *none*
+ - Shape _:nb950a6a528e243ec850f046081c871d6b19: *none*
+ - Shape _:nb950a6a528e243ec850f046081c871d6b7: *none*
  - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*
- - Shape _:na145aed2608241c69a0cef390474afacb10: *none*
- - Shape _:na145aed2608241c69a0cef390474afacb8: *none*
- - Shape _:na145aed2608241c69a0cef390474afacb5: *none*
- - Shape _:na145aed2608241c69a0cef390474afacb7: *none*
- - Shape _:na145aed2608241c69a0cef390474afacb4: *none*
 
 Validation result for _sources/schemaorgProperties/identifier/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:
- - Shape _:ne0d7a241adf44f2289e6e6b3358d5eadb13: *none*
- - Shape _:ne0d7a241adf44f2289e6e6b3358d5eadb22: *none*
- - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*
- - Shape _:ne0d7a241adf44f2289e6e6b3358d5eadb20: *none*
- - Shape _:ne0d7a241adf44f2289e6e6b3358d5eadb25: *none*
- - Shape cdifd:CDIFIdentifierTypeTermShape: *none*
+ - Shape _:n12aa4f296edc4ce4bb09ea7384d52cd7b23: *none*
  - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*
- - Shape cdifd:CDIFIdentifierShape: *none*
- - Shape _:ne0d7a241adf44f2289e6e6b3358d5eadb12: *none*
- - Shape _:ne0d7a241adf44f2289e6e6b3358d5eadb21: *none*
- - Shape _:ne0d7a241adf44f2289e6e6b3358d5eadb23: *none*
+ - Shape _:n12aa4f296edc4ce4bb09ea7384d52cd7b13: *none*
+ - Shape cdifd:CDIFIdentifierTypeTermShape: *none*
+ - Shape _:n12aa4f296edc4ce4bb09ea7384d52cd7b21: *none*
+ - Shape _:n12aa4f296edc4ce4bb09ea7384d52cd7b25: *none*
+ - Shape _:n12aa4f296edc4ce4bb09ea7384d52cd7b22: *none*
+ - Shape _:n12aa4f296edc4ce4bb09ea7384d52cd7b12: *none*
+ - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*
  - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape _:n12aa4f296edc4ce4bb09ea7384d52cd7b20: *none*
+ - Shape cdifd:CDIFIdentifierShape: *none*
  - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*
 
 Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results
 Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:
- - Shape skosv:conceptBroaderNotSelfShape: mat:organicmaterial,mat:earthmaterial,mat:material
- - Shape skosv:ConceptShape: mat:organicmaterial,mat:earthmaterial,mat:material
- - Shape _:n8c096d9d27a34bea852c7717b27db7a1b3: *none*
- - Shape skosv:prefLabelUniqueLangShape: mat:organicmaterial,mat:earthmaterial,mat:material
+ - Shape skosv:prefLabelUniqueLangShape: mat:earthmaterial,mat:material,mat:organicmaterial
+ - Shape skosv:conceptBroaderNotSelfShape: mat:earthmaterial,mat:material,mat:organicmaterial
  - Shape skosv:ConceptShape/sh:property/sh:or/rdf:first: *none*
+ - Shape skosv:ConceptShape: mat:earthmaterial,mat:material,mat:organicmaterial
+ - Shape _:naa827c812bfa46bca7875fd07769f1e3b3: *none*
 
 === End SHACL ===
 

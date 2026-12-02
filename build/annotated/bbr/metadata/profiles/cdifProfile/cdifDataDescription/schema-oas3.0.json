@@ -3156,7 +3156,7 @@
           "description": "CDIF codelist (skos:ConceptScheme) whose concepts define the allowed values of this enumeration domain.",
           "anyOf": [
             {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist"
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/Codelist"
             },
             {
               "description": "object reference via URI or URI fragment referencing an @id in the same document",
@@ -3440,6 +3440,11 @@
       "type": "object",
       "title": "CDIF Codelist",
       "description": "A controlled-vocabulary codelist implemented as a skos:ConceptScheme constrained for CDIF use. The scheme must have a resolvable @id and identify its top concepts via skos:hasTopConcept; scheme and concepts are typed skos:ConceptScheme and skos:Concept. Each concept (CdifCodelistConcept) must have a resolvable @id, skos:inScheme, skos:prefLabel, and skos:notation. Hierarchical concepts must declare both skos:narrower (for JSON tree traversal) and skos:broader (for upward navigation) where hierarchy exists. CDIF metadata properties (schema:identifier, schema:dateModified, schema:license or schema:conditionsOfAccess) take precedence over the equivalent dcterms properties from the base skos:ConceptScheme.",
+      "allOf": [
+        {
+          "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/Codelist"
+        }
+      ],
       "properties": {
         "@context": {
           "description": "JSON-LD context (an object) declaring the skos namespace prefix and any additional prefixes used in concept URIs.",
@@ -3524,30 +3529,151 @@
           "required": [
             "skos"
           ]
-        },
-        "@id": {
-          "type": "string",
-          "description": "URI identifier for this concept scheme."
-        },
-        "@type": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "contains": {
-            "enum": [
-              "skos:ConceptScheme"
-            ]
-          },
-          "minItems": 1
-        },
-        "schema:identifier": {
-          "description": "Primary identifier for the codelist. May be a string URI or a structured PropertyValue.",
-          "anyOf": [
-            {
-              "type": "string"
+        }
+      },
+      "required": [
+        "schema:subjectOf"
+      ],
+      "$defs": {
+        "Codelist": {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "description": "URI identifier for this concept scheme."
             },
-            {
+            "@type": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "contains": {
+                "enum": [
+                  "skos:ConceptScheme"
+                ]
+              },
+              "minItems": 1
+            },
+            "schema:identifier": {
+              "description": "Primary identifier for the codelist. May be a string URI or a structured PropertyValue.",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "@type": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "contains": {
+                        "enum": [
+                          "schema:PropertyValue"
+                        ]
+                      }
+                    },
+                    "schema:propertyID": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference_1"
+                        }
+                      ],
+                      "x-jsonld-id": "http://schema.org/propertyID"
+                    },
+                    "schema:value": {
+                      "type": "string",
+                      "x-jsonld-id": "http://schema.org/value"
+                    },
+                    "schema:url": {
+                      "type": "string",
+                      "x-jsonld-id": "http://schema.org/url"
+                    }
+                  }
+                }
+              ],
+              "x-jsonld-id": "http://schema.org/identifier"
+            },
+            "schema:dateModified": {
+              "type": "string",
+              "description": "ISO 8601 date when the codelist was last modified; YYYY, YYYY-MM, YYYY-MM-DD, or a date-time such as 2024-05-17T13:45:00Z.",
+              "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$",
+              "x-jsonld-id": "http://schema.org/dateModified"
+            },
+            "schema:url": {
+              "type": "string",
+              "format": "uri",
+              "description": "Web location of a page describing the codelist. Where there is none, use the OGC nil URI http://www.opengis.net/def/nil/OGC/0/missing, the default.",
+              "default": "http://www.opengis.net/def/nil/OGC/0/missing",
+              "x-jsonld-id": "http://schema.org/url"
+            },
+            "schema:license": {
+              "description": "License for the codelist.",
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference_1"
+                  }
+                ]
+              },
+              "x-jsonld-id": "http://schema.org/license"
+            },
+            "schema:conditionsOfAccess": {
+              "description": "Text statement of access conditions for the codelist.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "x-jsonld-id": "http://schema.org/conditionsOfAccess"
+            },
+            "skos:prefLabel": {
+              "description": "Preferred lexical label for the concept scheme. Required. A single\nstring, a single language-tagged value, or an array of language-tagged\nvalues.\n\n**Uniqueness rule.** Each language should appear at most once in the\nset of prefLabel values. Two prefLabel values with duplicate `@language`\ntags are non-conformant. Consumers may reject or arbitrarily pick one.\n\n**Multilinguality.** For codelists intended for multilingual use,\nsupply an array of language-tagged values \u2014 one per supported locale.\nWhen a bare string is supplied (no `@language` tag), consumers treat\nit as untagged and MAY infer the language from the enclosing document's\n`@context` or from `schema:inLanguage` on the codelist itself.\n\n**Relationship to skos:altLabel.** Alternate labels (acronyms,\nspelling variants, obsolete names) go on `skos:altLabel`, NOT on\n`prefLabel`. A concept scheme has exactly one preferred label per\nlanguage.\n",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/LanguageTaggedValue"
+                },
+                {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/LanguageTaggedValue"
+                  }
+                }
+              ],
+              "x-jsonld-id": "http://www.w3.org/2004/02/skos/core#prefLabel"
+            },
+            "skos:definition": {
+              "description": "Formal explanation of the meaning or purpose of this concept scheme.",
+              "type": "string",
+              "x-jsonld-id": "http://www.w3.org/2004/02/skos/core#definition"
+            },
+            "skos:note": {
+              "description": "General note about the concept scheme.",
+              "type": "string",
+              "x-jsonld-id": "http://www.w3.org/2004/02/skos/core#note"
+            },
+            "skos:hasTopConcept": {
+              "description": "Top-level concepts that have no skos:broader in this scheme. Required for hierarchical codelists.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/CdifCodelistConcept"
+              },
+              "x-jsonld-id": "http://www.w3.org/2004/02/skos/core#hasTopConcept"
+            },
+            "schema:subjectOf": {
+              "description": "Catalog record describing this codelist as CDIF-conformant metadata. Must declare conformance to the cdifCodelist profile via dcterms:conformsTo and be typed as schema:Dataset with schema:additionalType including dcat:CatalogRecord.",
               "type": "object",
               "properties": {
                 "@type": {
@@ -3557,218 +3683,105 @@
                   },
                   "contains": {
                     "enum": [
-                      "schema:PropertyValue"
+                      "schema:Dataset"
                     ]
-                  }
+                  },
+                  "not": {
+                    "contains": {
+                      "enum": [
+                        "dcat:CatalogRecord",
+                        "http://www.w3.org/ns/dcat#CatalogRecord"
+                      ]
+                    }
+                  },
+                  "minItems": 1
                 },
-                "schema:propertyID": {
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
+                "schema:additionalType": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/cdifConceptOrTermOrString"
+                  },
+                  "contains": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "@id"
+                    ],
+                    "properties": {
+                      "@id": {
+                        "enum": [
+                          "dcat:CatalogRecord"
+                        ]
+                      }
+                    }
+                  },
+                  "minItems": 1,
+                  "x-jsonld-id": "http://schema.org/additionalType"
+                },
+                "dcterms:conformsTo": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference_1"
+                  },
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "@id"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "@id": {
+                        "enum": [
+                          "https://w3id.org/cdif/codelist/2.0"
+                        ]
+                      }
+                    }
+                  },
+                  "minItems": 1,
+                  "x-jsonld-id": "http://purl.org/dc/terms/conformsTo"
+                },
+                "@id": {
+                  "type": "string",
+                  "description": "Identifier for the catalog record."
+                },
+                "schema:about": {
+                  "x-jsonld-id": "http://schema.org/about",
+                  "allOf": [
                     {
                       "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference_1"
                     }
-                  ],
-                  "x-jsonld-id": "http://schema.org/propertyID"
-                },
-                "schema:value": {
-                  "type": "string",
-                  "x-jsonld-id": "http://schema.org/value"
-                },
-                "schema:url": {
-                  "type": "string",
-                  "x-jsonld-id": "http://schema.org/url"
-                }
-              }
-            }
-          ],
-          "x-jsonld-id": "http://schema.org/identifier"
-        },
-        "schema:dateModified": {
-          "type": "string",
-          "description": "ISO 8601 date when the codelist was last modified; YYYY, YYYY-MM, YYYY-MM-DD, or a date-time such as 2024-05-17T13:45:00Z.",
-          "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$",
-          "x-jsonld-id": "http://schema.org/dateModified"
-        },
-        "schema:url": {
-          "type": "string",
-          "format": "uri",
-          "description": "Web location of a page describing the codelist. Where there is none, use the OGC nil URI http://www.opengis.net/def/nil/OGC/0/missing, the default.",
-          "default": "http://www.opengis.net/def/nil/OGC/0/missing",
-          "x-jsonld-id": "http://schema.org/url"
-        },
-        "schema:license": {
-          "description": "License for the codelist.",
-          "type": "array",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference_1"
-              }
-            ]
-          },
-          "x-jsonld-id": "http://schema.org/license"
-        },
-        "schema:conditionsOfAccess": {
-          "description": "Text statement of access conditions for the codelist.",
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "x-jsonld-id": "http://schema.org/conditionsOfAccess"
-        },
-        "skos:prefLabel": {
-          "description": "Preferred lexical label for the concept scheme. Required. A single\nstring, a single language-tagged value, or an array of language-tagged\nvalues.\n\n**Uniqueness rule.** Each language should appear at most once in the\nset of prefLabel values. Two prefLabel values with duplicate `@language`\ntags are non-conformant. Consumers may reject or arbitrarily pick one.\n\n**Multilinguality.** For codelists intended for multilingual use,\nsupply an array of language-tagged values \u2014 one per supported locale.\nWhen a bare string is supplied (no `@language` tag), consumers treat\nit as untagged and MAY infer the language from the enclosing document's\n`@context` or from `schema:inLanguage` on the codelist itself.\n\n**Relationship to skos:altLabel.** Alternate labels (acronyms,\nspelling variants, obsolete names) go on `skos:altLabel`, NOT on\n`prefLabel`. A concept scheme has exactly one preferred label per\nlanguage.\n",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/LanguageTaggedValue"
-            },
-            {
-              "type": "array",
-              "minItems": 1,
-              "items": {
-                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/LanguageTaggedValue"
-              }
-            }
-          ],
-          "x-jsonld-id": "http://www.w3.org/2004/02/skos/core#prefLabel"
-        },
-        "skos:definition": {
-          "description": "Formal explanation of the meaning or purpose of this concept scheme.",
-          "type": "string",
-          "x-jsonld-id": "http://www.w3.org/2004/02/skos/core#definition"
-        },
-        "skos:note": {
-          "description": "General note about the concept scheme.",
-          "type": "string",
-          "x-jsonld-id": "http://www.w3.org/2004/02/skos/core#note"
-        },
-        "skos:hasTopConcept": {
-          "description": "Top-level concepts that have no skos:broader in this scheme. Required for hierarchical codelists.",
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/CdifCodelistConcept"
-          },
-          "x-jsonld-id": "http://www.w3.org/2004/02/skos/core#hasTopConcept"
-        },
-        "schema:subjectOf": {
-          "description": "Catalog record describing this codelist as CDIF-conformant metadata. Must declare conformance to the cdifCodelist profile via dcterms:conformsTo and be typed as schema:Dataset with schema:additionalType including dcat:CatalogRecord.",
-          "type": "object",
-          "properties": {
-            "@type": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "contains": {
-                "enum": [
-                  "schema:Dataset"
-                ]
-              },
-              "not": {
-                "contains": {
-                  "enum": [
-                    "dcat:CatalogRecord",
-                    "http://www.w3.org/ns/dcat#CatalogRecord"
                   ]
                 }
               },
-              "minItems": 1
-            },
-            "schema:additionalType": {
-              "type": "array",
-              "items": {
-                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/cdifConceptOrTermOrString"
-              },
-              "contains": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "@id"
-                ],
-                "properties": {
-                  "@id": {
-                    "enum": [
-                      "dcat:CatalogRecord"
-                    ]
-                  }
-                }
-              },
-              "minItems": 1,
-              "x-jsonld-id": "http://schema.org/additionalType"
-            },
-            "dcterms:conformsTo": {
-              "type": "array",
-              "items": {
-                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference_1"
-              },
-              "contains": {
-                "type": "object",
-                "required": [
-                  "@id"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "@id": {
-                    "enum": [
-                      "https://w3id.org/cdif/codelist/2.0"
-                    ]
-                  }
-                }
-              },
-              "minItems": 1,
-              "x-jsonld-id": "http://purl.org/dc/terms/conformsTo"
-            },
-            "@id": {
-              "type": "string",
-              "description": "Identifier for the catalog record."
-            },
-            "schema:about": {
-              "x-jsonld-id": "http://schema.org/about",
-              "allOf": [
-                {
-                  "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference_1"
-                }
-              ]
+              "required": [
+                "@type",
+                "schema:additionalType",
+                "dcterms:conformsTo"
+              ],
+              "x-jsonld-id": "http://schema.org/subjectOf"
             }
           },
-          "required": [
-            "@type",
-            "schema:additionalType",
-            "dcterms:conformsTo"
+          "anyOf": [
+            {
+              "required": [
+                "schema:license"
+              ]
+            },
+            {
+              "required": [
+                "schema:conditionsOfAccess"
+              ]
+            }
           ],
-          "x-jsonld-id": "http://schema.org/subjectOf"
-        }
-      },
-      "anyOf": [
-        {
           "required": [
-            "schema:license"
+            "@id",
+            "@type",
+            "skos:prefLabel",
+            "schema:identifier",
+            "schema:dateModified",
+            "skos:hasTopConcept"
           ]
         },
-        {
-          "required": [
-            "schema:conditionsOfAccess"
-          ]
-        }
-      ],
-      "required": [
-        "@id",
-        "@type",
-        "skos:prefLabel",
-        "schema:identifier",
-        "schema:dateModified",
-        "skos:hasTopConcept"
-      ],
-      "$defs": {
         "cdifConceptOrTermOrString": {
           "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString"
         },
