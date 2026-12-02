@@ -13,7 +13,7 @@ Schema defining properties for documenting a quality measuremenet associated wit
 
 Defines a set of properties for use describing a data quality measurement for the schema.org implementation of the [Cross Domain Interoperability Framework](https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/schemaorgimplementation.html#implementation-of-metadata-content-items) (CDIF) discovery profile.
 
-A quality measurement pairs the measure that was applied (`dqv:isMeasurementOf`) with the result it produced (`dqv:value`). The measure may be named as a string, referenced by IRI, or given as a `schema:DefinedTerm` from a quality-measure vocabulary such as ISO 19157. The result may be a string, a number, or a `schema:DefinedTerm` — a number carries a quantity such as a distance or a percentage, a Defined Term a categorical outcome such as pass or fail.
+A quality measurement pairs the measure that was applied (`dqv:isMeasurementOf`) with the result it produced (`dqv:value`). The measure may be named as a string, referenced by IRI, or given as a `schema:DefinedTerm` from a quality-measure vocabulary such as ISO 19157. The result is a string or a number: a number carries a quantity such as a distance or a percentage, a string a categorical outcome such as pass or fail. A Defined Term belongs on the measure, not the result; a categorical outcome taken from a controlled vocabulary is a quality annotation (`oa:hasBody`).
 
 ## Examples
 
@@ -34,24 +34,7 @@ Example quality measure
     "schema:inDefinedTermSet": "https://standards.iso.org/iso/19157",
     "schema:termCode": "DQ_AbsoluteExternalPositionalAccuracy"
   },
-  "dqv:value": {
-    "@type": [
-      "schema:DefinedTerm"
-    ],
-    "schema:name": "Pass",
-    "schema:identifier": {
-      "@type": [
-        "schema:PropertyValue"
-      ],
-      "schema:propertyID": {
-        "@id": "https://standards.iso.org/iso/19157/qualityResult"
-      },
-      "schema:value": "conformant",
-      "schema:url": "http://example.com/resource?foo=bar#fragment"
-    },
-    "schema:inDefinedTermSet": "https://standards.iso.org/iso/19157/conformanceResult",
-    "schema:termCode": "pass"
-  }
+  "dqv:value": "Pass"
 }
 
 ```
@@ -77,24 +60,7 @@ Example quality measure
     "schema:inDefinedTermSet": "https://standards.iso.org/iso/19157",
     "schema:termCode": "DQ_AbsoluteExternalPositionalAccuracy"
   },
-  "dqv:value": {
-    "@type": [
-      "schema:DefinedTerm"
-    ],
-    "schema:name": "Pass",
-    "schema:identifier": {
-      "@type": [
-        "schema:PropertyValue"
-      ],
-      "schema:propertyID": {
-        "@id": "https://standards.iso.org/iso/19157/qualityResult"
-      },
-      "schema:value": "conformant",
-      "schema:url": "http://example.com/resource?foo=bar#fragment"
-    },
-    "schema:inDefinedTermSet": "https://standards.iso.org/iso/19157/conformanceResult",
-    "schema:termCode": "pass"
-  }
+  "dqv:value": "Pass"
 }
 ```
 
@@ -109,14 +75,7 @@ Example quality measure
             schema1:inDefinedTermSet "https://standards.iso.org/iso/19157" ;
             schema1:name "Positional Accuracy" ;
             schema1:termCode "DQ_AbsoluteExternalPositionalAccuracy" ] ;
-    ns1:value [ a schema1:DefinedTerm ;
-            schema1:identifier [ a schema1:PropertyValue ;
-                    schema1:propertyID <https://standards.iso.org/iso/19157/qualityResult> ;
-                    schema1:url "http://example.com/resource?foo=bar#fragment" ;
-                    schema1:value "conformant" ] ;
-            schema1:inDefinedTermSet "https://standards.iso.org/iso/19157/conformanceResult" ;
-            schema1:name "Pass" ;
-            schema1:termCode "pass" ] .
+    ns1:value "Pass" .
 
 
 ```
@@ -210,12 +169,12 @@ properties:
       $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     - $ref: '#/$defs/DefinedTerm'
   dqv:value:
-    description: the reported result of the quality measure, as a string, a number,
-      or a defined term from a vocabulary
+    description: The reported result of the quality measure, as a string or a number.
+      A vocabulary term identifies the measure, in dqv:isMeasurementOf, not the result;
+      until 2026-12-01 this also accepted a schema:DefinedTerm (review G7).
     anyOf:
     - type: string
     - type: number
-    - $ref: '#/$defs/DefinedTerm'
 required:
 - dqv:isMeasurementOf
 - dqv:value
@@ -228,7 +187,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.qualityProperties.qualityMeasure
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-25'
+  dateOfLastChange: '2026-12-02'
 
 ```
 
