@@ -5,7 +5,8 @@ title: Tabular Data Type
 description: Tabular data type aligned with CDIF 2026 schema using DDI-CDI and CSVW properties. Typed
   as cdi:TabularTextDataSet. The layout properties (delimiter, header, quoting, skips, directions,
   trim, ...) are cdifTabularTextDataSet's, composed by allOf; this block adds the @type, the
-  per-field mappings, the row/column counts and the delimited-xor-fixed-width rule.
+  per-field mappings and the row/column counts. The delimited-xor-fixed-width rule is
+  cdifTabularTextDataSet's too.
 # Until 2026-12-01 this block restated every cdifTabularTextDataSet property inline, and the
 # copies had drifted: this one lacked cdi:nullSequence and the arrayBase / isDelimited /
 # isFixedWidth defaults, and the two paths disagreed on cdif:hasPhysicalMapping until
@@ -55,23 +56,9 @@ properties:
     type: array
     items:
       $ref: '#/$defs/AdditionalProperty'
-# Exactly one of cdi:isDelimited / cdi:isFixedWidth is true: one must be present with a true
-# value; the other may be present or omitted, but if present must be false.
-oneOf:
-- properties:
-    cdi:isDelimited:
-      const: true
-    cdi:isFixedWidth:
-      const: false
-  required:
-  - cdi:isDelimited
-- properties:
-    cdi:isDelimited:
-      const: false
-    cdi:isFixedWidth:
-      const: true
-  required:
-  - cdi:isFixedWidth
+# The delimited-xor-fixed-width rule moved to cdifTabularTextDataSet on 2026-12-02
+# (review SH-2.4), which this block composes, so it now binds on the data
+# description path too. It arrives here through the allOf above.
 required:
 - '@type'
 - 'cdif:hasPhysicalMapping'

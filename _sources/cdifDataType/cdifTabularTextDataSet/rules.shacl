@@ -8,17 +8,21 @@
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
 @base <https://www.ogc.org/rules/template/> .
 
-# Validates tabular data nodes typed as cdi:TabularTextDataSet.
-# JSON schema requires @type containing cdi:TabularTextDataSet, and
-# oneOf: exactly one of isDelimited=true or isFixedWidth=true.
+# Validates tabular data nodes typed as cdi:TabularTextDataSet: exactly one of
+# isDelimited=true or isFixedWidth=true, the twin of this block's JSON Schema oneOf.
+#
+# Moved here from cdifTabularData on 2026-12-02 (review SH-2.4). cdifTabularData
+# composes this block (since 2026-12-01, review K1), so the manifest path still
+# reaches the shape, and cdifDataDescription, which refs this block directly, now
+# reaches it too. Until the move it never entered a data-description bundle. One
+# copy, not two: cdifComplete composes both paths, and a second copy would report
+# each failure twice (its sh:xone list is blank nodes, so the copies do not merge).
 cdifd:tabularDataShape
     a sh:NodeShape ;
     sh:targetClass cdi:TabularTextDataSet ;
     # The cdif:hasPhysicalMapping minCount moved to
-    # cdifPhysicalMapping/rules.shacl on 2026-11-06, which is the only
-    # rules.shacl that both this block's consumer (cdifManifest) and
-    # cdifDataDescription reach. Kept here, the rule never entered a
-    # data-description bundle. See that file for the measurement.
+    # cdifPhysicalMapping/rules.shacl on 2026-11-06, when that was the only
+    # rules.shacl both the manifest and data-description paths reached.
     sh:xone (
         [sh:property [
             sh:path cdi:isDelimited ;

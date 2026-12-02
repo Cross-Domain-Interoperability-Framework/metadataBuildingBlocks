@@ -123,67 +123,10 @@ required:
     # prose mention and no example at all. Delegating removes the duplicate;
     # it also tightens this slot, since labeledLink requires schema:url.
     $ref: ../../schemaorgProperties/labeledLink/schema.yaml
-  ConceptSystem:
-    type: object
-    description: Set of concepts structured by the relations among them [GSIM 1.1].
-    properties:
-      '@type':
-        type: array
-        items:
-          type: string
-        contains:
-          const: 'cdi:ConceptSystem'
-        minItems: 1
-      '@id':
-        type: string
-        description: Identifier for this ConceptSystem node
-      'cdi:allowsDuplicates':
-        type: boolean
-        description: >-
-          If value is False, the members are unique within the collection - if True, there
-          may be duplicates. (Note that a mathematical “bag” permits duplicates and is unordered
-          - a “set” does not have duplicates and may be ordered.)
-      'cdif:externalDefinition':
-        '$ref': '#/$defs/Reference'
-        description: >-
-          A reference to an external definition of a concept (that is, a concept which is
-          described outside the content of the DDI-CDI metadata description). An example is
-          a SKOS concept. The definition property is assumed to duplicate the external one
-          referenced if externalDefinition is used. Other corresponding properties are assumed
-          to be included unchanged if used.
-      'schema:identifier':
-        '$ref': '../../schemaorgProperties/identifier/schema.yaml'
-        description: >-
-          Identifier for objects requiring short- or long-lasting referencing and management.
-      'cdif:name':
-        anyOf:
-        - type: string
-        - type: array
-          items:
-            type: string
-          minItems: 1
-        description: >-
-          Human understandable name (linguistic signifier, word, phrase, or mnemonic). May
-          follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage.
-      'cdif:isDefinedBy_Concept':
-        type: array
-        items:
-          anyOf:
-          - '$ref': ../../skosProperties/skosConcept/schema.yaml
-          - '$ref': '../objectReference/schema.yaml'
-        minItems: 1
-      'cdif:has_Concept':
-        type: array
-        items:
-          anyOf:
-          - '$ref': ../../skosProperties/skosConcept/schema.yaml
-          - '$ref': '../objectReference/schema.yaml'
-        minItems: 1
-      'cdif:purpose':
-        type: string
-        description: Intent or reason for the object/the description of the object.
-    required:
-    - '@type'
+  # $defs/ConceptSystem (cdi:ConceptSystem with cdif:has_Concept and
+  # cdif:isDefinedBy_Concept) stood here until 2026-12-02. No property referred to
+  # it, so it validated nothing, and its SHACL twin was deleted in #155. Removed
+  # (review SH-2.4-vocab); a concept scheme is skosConceptScheme / cdifConceptScheme.
   UnitType:
     type: object
     description: Unit type is a type or class of objects of interest (units).

@@ -115,6 +115,19 @@ allOf:
 - required:
   - '@type'
 - $ref: ../../schemaorgProperties/variableMeasured/schema.yaml
+# A variable whose cdif:role is Attribute must say what it qualifies. The SHACL twin is
+# cdifd:QualifiesRequiredForAttributeShape (Violation); until 2026-12-02 the rule existed
+# only there (review SH-2.4-qualifies). The converse -- cdif:qualifies without the
+# Attribute role -- stays a SHACL Warning.
+- if:
+    required:
+    - 'cdif:role'
+    properties:
+      'cdif:role':
+        const: Attribute
+  then:
+    required:
+    - 'cdif:qualifies'
 # DDI-CDI models InstanceVariable as a subclass of RepresentedVariable, so an
 # InstanceVariable MAY carry RepresentedVariable-level properties (value domain,
 # intended data type, unit of measure, concept, external definition) inline.
