@@ -210,10 +210,14 @@
       ]
     },
     "spdx:license": {
-      "description": "SPDX license identifier expression for the API itself, per OpenAPI License Object. Use schema:license at the resource (parent) level for licensing of the data. If only a URL identifier is available rather than an SPDX id, encode as a labeled link (#/$defs/Reference).",
+      "description": "SPDX license identifier expression for the API itself, per OpenAPI License Object. Use schema:license at the resource (parent) level for licensing of the data. If only a URL identifier is available rather than an SPDX id, encode as a labeled link (#/$defs/Reference), or as an {@id} reference when no label is needed.",
       "anyOf": [
         {
           "type": "string"
+        },
+        {
+          "$ref": "#/$defs/ObjectReference",
+          "description": "a reference to a license definition"
         },
         {
           "$ref": "#/$defs/Reference"

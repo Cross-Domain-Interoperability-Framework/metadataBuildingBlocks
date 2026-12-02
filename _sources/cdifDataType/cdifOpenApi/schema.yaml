@@ -52,9 +52,14 @@ properties:
     description: SPDX license identifier expression for the API itself, per OpenAPI License
       Object. Use schema:license at the resource (parent) level for licensing of the data.
       If only a URL identifier is available rather than an SPDX id, encode as a labeled
-      link (#/$defs/Reference).
+      link (#/$defs/Reference), or as an {@id} reference when no label is needed.
+    # {@id} branch as on schema:termsOfService and schema:documentation above, and on
+    # cdifCore's schema:license. No SHACL shape constrains spdx:license, so a bare
+    # reference passed SHACL and, until 2026-12-02, failed only here.
     anyOf:
     - type: string
+    - description: a reference to a license definition
+      $ref: ../objectReference/schema.yaml
     - $ref: '#/$defs/Reference'
   'schema:potentialAction':
     type: array
