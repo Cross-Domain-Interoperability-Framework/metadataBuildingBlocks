@@ -4,6 +4,7 @@
 @prefix xsd:         <http://www.w3.org/2001/XMLSchema#> .
 @prefix schema:      <http://schema.org/>.
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
+@prefix geosparql:   <http://www.opengis.net/ont/geosparql#> .
 @base <https://www.ogc.org/rules/template/> .
 
 
@@ -42,11 +43,47 @@ cdifd:spatialExtentProperty
                 sh:minCount 1 ;
             ]
         ]
+        # The fourth way the JSON Schema's anyOf identifies a Place. Until 2026-12-02
+        # a Place located only by a WKT geometry was warned here while the schema
+        # accepted it (review SH-2.2-place). The geometry's own content is checked by
+        # cdifd:geometryWktShape below.
+        [
+            sh:property [
+                sh:path geosparql:hasGeometry ;
+                sh:minCount 1 ;
+            ]
+        ]
     );
-    sh:message "Recommended: provide a spatial coverage description if applicable using schema:Place, identified by a place name, an identifier, point location(s) (GeoCoordinates), or GeoShape (bounding box, line profile location, or polygon)." ;
+    sh:message "Recommended: provide a spatial coverage description if applicable using schema:Place, identified by a place name, an identifier, point location(s) (GeoCoordinates), GeoShape (bounding box, line profile location, or polygon), or a geosparql:hasGeometry WKT geometry." ;
     sh:severity sh:Warning ;
     .
     
+# A geosparql geometry (review SH-2.2-geosparql). Selected as the object of
+# geosparql:hasGeometry, which does not read the properties under test. The schema
+# requires geosparql:asWKT of a geometry, so presence is a Violation.
+#
+# The datatype check is a Warning on purpose. A JSON-LD value object's @type must
+# be ONE string, "@type": "geosparql:wktLiteral". Until 2026-12-02 the schema
+# required an array, ["geosparql:wktLiteral"], which is invalid JSON-LD: pyld
+# happens to take the first member, but rdflib (and so the OGC postprocessor)
+# mints the datatype IRI <['geosparql:wktLiteral']>, a literal no GeoSPARQL
+# consumer can read. The schema now accepts both forms; this warning is what
+# tells a record still using the array that its geometry is unusable as RDF.
+cdifd:geometryWktShape
+    a sh:NodeShape ;
+    sh:targetObjectsOf geosparql:hasGeometry ;
+    sh:property [
+        sh:path geosparql:asWKT ;
+        sh:minCount 1 ;
+        sh:message "A geosparql:hasGeometry geometry must carry a geosparql:asWKT value." ;
+    ] ;
+    sh:property [
+        sh:path geosparql:asWKT ;
+        sh:datatype geosparql:wktLiteral ;
+        sh:severity sh:Warning ;
+        sh:message "geosparql:asWKT should be a geosparql:wktLiteral: write it as {\"@type\": \"geosparql:wktLiteral\", \"@value\": \"...\"}, with @type a single string. An array @type does not produce a wktLiteral in RDF." ;
+    ] .
+
 cdifd:geoCoordinatesNode
 	a sh:NodeShape ;
     sh:targetClass schema:GeoCoordinates ;

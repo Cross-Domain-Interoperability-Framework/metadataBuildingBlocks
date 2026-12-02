@@ -138,13 +138,23 @@ properties:
       'geosparql:asWKT':
         type: object
         properties:
+          # A JSON-LD value object: @type must be ONE string. Until 2026-12-02 only
+          # an array was accepted, which is invalid JSON-LD -- rdflib, and so the OGC
+          # postprocessor, turns ["geosparql:wktLiteral"] into the datatype IRI
+          # <['geosparql:wktLiteral']>. The string is the correct form; the array is
+          # still accepted so existing records validate, and SHACL warns on it
+          # (cdifd:geometryWktShape; review SH-2.2-geosparql).
           '@type':
-            type: array
-            items:
-              type: string
-            contains:
+            anyOf:
+            - type: string
               const: geosparql:wktLiteral
-            minItems: 1
+            - type: array
+              description: deprecated, invalid JSON-LD; use the string form
+              items:
+                type: string
+              contains:
+                const: geosparql:wktLiteral
+              minItems: 1
           '@value':
             type: string
             description: a WKT geometry description string, e.g. 'POINT(-76 -18)'
