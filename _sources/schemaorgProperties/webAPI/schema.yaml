@@ -28,9 +28,14 @@ properties:
     description: Description of access privileges required to use the API, e.g. registration, licensing,
       payments. Note that access constraints applying to all distributions of the resource should be specified
       in the access constraints for the resource description as a whole.
+    # The {@id} branch matches the SHACL (cdifd:webAPINode accepts sh:nodeKind sh:IRI) and
+    # cdifCore's schema:license. Until 2026-12-02 a bare reference to a terms document
+    # passed SHACL and failed here (review SH-2.1-tos).
     anyOf:
     - type: string
       default: not specified
+    - description: a reference to a terms-of-service document
+      $ref: ../../cdifDataType/objectReference/schema.yaml
     - $ref: '#/$defs/Reference'
   'schema:documentation':
     description: a document that provides a machine-actionable description of a service instance. Examples
