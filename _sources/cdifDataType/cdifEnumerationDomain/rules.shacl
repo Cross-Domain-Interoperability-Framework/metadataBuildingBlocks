@@ -41,19 +41,9 @@ cdifd:cdifEnumerationDomainShape
 		sh:message "A cdif:EnumerationDomain should carry cdif:references (a skos:ConceptScheme or @id-reference to the codification); if it does not, schema:description must say what values the domain admits" ;
 	] ;
 
-	# -- INFORMATIONAL (Info) --
-
-	sh:property [
-		sh:path schema:identifier ;
-		sh:severity sh:Info ;
-		sh:message "A cdif:EnumerationDomain may include a schema:identifier (a PropertyValue)" ;
-	] ;
-
-	sh:property [
-		sh:path cdif:purpose ;
-		sh:severity sh:Info ;
-		sh:message "A cdif:EnumerationDomain may include a cdif:purpose describing intent or use" ;
-	] ;
+	# Two Info property shapes on schema:identifier and cdif:purpose stood here until
+	# 2026-12-02. They carried no constraint component, so they could never produce a
+	# result, and both properties are optional (review SH-1.2-infoNoConstraint).
 	.
 
 # The JSON Schema twin of this is `if: not: required: [cdif:references], then:

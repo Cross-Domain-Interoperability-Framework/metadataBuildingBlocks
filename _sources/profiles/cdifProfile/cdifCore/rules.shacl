@@ -42,7 +42,7 @@ cdifd:CDIFSubjectOfPlacementShape a sh:NodeShape ;
     .
 
 cdifd:CDIFDatasetMandatoryShape a sh:NodeShape ;
-# applies to every dataset description; catalog-record nodes (schema:about + additionalType dcat:CatalogRecord) are excluded by the SPARQL target
+# applies to every dataset description; catalog-record nodes (additionalType dcat:CatalogRecord) are excluded by the SPARQL target
 	sh:target [
 	  a sh:SPARQLTarget ;
     sh:select """
@@ -56,7 +56,6 @@ cdifd:CDIFDatasetMandatoryShape a sh:NodeShape ;
               ?this a schema:Dataset .
               # Exclude catalog-record nodes (they describe a record, not a dataset).
               MINUS {
-                ?this schema:about ?x .
                 ?this schema:additionalType dcat:CatalogRecord .
               }
               # Exclude datasets that are only *referenced* as provenance / source /
@@ -252,7 +251,11 @@ cdifd:keywordsProperty
 
 cdifd:CDIFCatalogRecordShape
     a sh:NodeShape ;
-    # only apply to dataset nodes that are 'about' a dataset node 
+    # A catalog record is selected by its marker, schema:additionalType dcat:CatalogRecord,
+    # alone. Until 2026-12-02 the target also required schema:about, so a record that
+    # omitted it was judged as a Dataset and told to supply a licence, a distribution
+    # and the rest, instead of being told it lacked schema:about
+    # (cdifd:metadataSubjectProperty below; review SH-1.2-catrec).
 	sh:target [
 	  a sh:SPARQLTarget ;
         sh:select  """
@@ -261,7 +264,6 @@ cdifd:CDIFCatalogRecordShape
             SELECT ?this
             WHERE {
             ?this a schema:Dataset ;
-             schema:about ?parent ;
              schema:additionalType dcat:CatalogRecord .
             }
         """;

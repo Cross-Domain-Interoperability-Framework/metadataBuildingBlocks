@@ -770,8 +770,9 @@ their refs are resolved over the network at their build time, not ours.
   schema types this property as `cdifConceptOrTermOrString`, whose string branch carries no length
   constraint, so 5 was a SHACL-only invention; the floor is 1 since 2026-11-06, and presence and
   value are separate property shapes. A vocabulary constraint belongs in an `sh:in`. The second
-  `sh:minLength 5`, inside the `DefinedTerm` branch on `schema:identifier`, is a different claim
-  and is deliberately left alone.
+  `sh:minLength 5`, inside the `DefinedTerm` branch on `schema:identifier`, was a different claim
+  and was left alone; that whole branch went on 2026-12-02 (review SH-1.7-pdt), and the `sh:or`
+  now accepts any `schema:DefinedTerm`, as `cdifConceptOrTermOrString` does.
   **The same shape of defect turned up again the same day in `schema:propertyID`**, which carried
   `sh:minCount 1` and an `sh:or` under one message describing the value's FORMAT -- so a variable
   with no `propertyID` at all was told *"a propertID must be a uri reference, a name string, or a
