@@ -37,27 +37,11 @@ cdifd:CDIFManifestShape
 	] ;
 	.
 
-# Validate that archive distributions have hasPart component files.
-cdifd:CDIFArchiveHasPartShape
-	a sh:NodeShape ;
-	sh:target [
-	  a sh:SPARQLTarget ;
-	  sh:select """
-	  PREFIX schema: <http://schema.org/>
-	  SELECT DISTINCT ?this
-	    WHERE {
-	      ?dataset a schema:Dataset .
-	      ?dataset schema:distribution ?this .
-	      ?this a schema:DataDownload .
-	      ?this schema:hasPart ?part .
-	    }""" ;
-	] ;
-	sh:property [
-		sh:path schema:hasPart ;
-		sh:minCount 1 ;
-		sh:message "An archive distribution must have at least one component file (schema:hasPart)." ;
-	] ;
-	.
+# A bundle distribution's schema:hasPart is required by
+# schemaorgProperties/dataDownload/rules.shacl (CDIFCollectionDownloadHasPartShape),
+# beside the JSON Schema rule. The CDIFArchiveHasPartShape that stood here until
+# 2026-12-02 selected only distributions that already had a hasPart, so it could
+# not fail (review SH-1.2-archive).
 
 cdifd:CDIFManifestConformsToShape a sh:NodeShape ;
     sh:target [

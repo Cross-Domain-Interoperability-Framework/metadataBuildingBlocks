@@ -68,6 +68,33 @@ cdifd:CDIFDataDownloadContentUrlValueShape
         sh:message "a DataDownload's schema:contentUrl must be a URI string" ;
     ] .
 
+# The other half of schema.yaml's if/then/else: a DataDownload also typed
+# schema:Collection must enumerate its members in schema:hasPart (it may lack a
+# contentUrl, above). Selected by the two types, not by hasPart, so it can fail.
+# Until 2026-12-02 the only hasPart rule was cdifManifest's CDIFArchiveHasPartShape,
+# whose target required ?this schema:hasPart ?part and so could never select a
+# node lacking one (review SH-1.2-archive). It lives here, beside the JSON Schema
+# rule, so every bundle that reaches dataDownload enforces it; the cdifManifest copy
+# is deleted so composites do not report it twice. Action results stay out, as in
+# the shapes above.
+cdifd:CDIFCollectionDownloadHasPartShape
+    a sh:NodeShape ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT ?this WHERE {
+                ?this a schema:DataDownload , schema:Collection .
+                FILTER NOT EXISTS { ?action schema:result ?this }
+            }
+        """ ;
+    ] ;
+    sh:property [
+        sh:path schema:hasPart ;
+        sh:minCount 1 ;
+        sh:message "a DataDownload typed schema:Collection (an archive or bundle) must list its component files in schema:hasPart" ;
+    ] .
+
 # Info-level check for dcterms:conformsTo
 <#ConformsToInfo>
     a sh:NodeShape ;
