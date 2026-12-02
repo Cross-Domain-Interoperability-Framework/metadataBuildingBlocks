@@ -72,6 +72,8 @@ properties:
     items:
       $ref: '#/$defs/QualityMeasure'
   'schema:subjectOf':
+    required:
+    - 'dcterms:conformsTo'
     properties:
       'dcterms:conformsTo':
         contains:
@@ -81,6 +83,11 @@ properties:
           properties:
             '@id':
               const: 'https://w3id.org/cdif/discovery/2.0'
+# A record using this profile must carry a catalog record (schema:subjectOf) that
+# declares the profile's conformance URI (review K5). Until 2026-12-01 the URI was
+# pinned only when a subjectOf with a dcterms:conformsTo happened to be present.
+required:
+- 'schema:subjectOf'
 $defs:
   cdifConceptOrTermOrString:
     $ref: ../../../cdifDataType/cdifConceptOrTermOrString/schema.yaml

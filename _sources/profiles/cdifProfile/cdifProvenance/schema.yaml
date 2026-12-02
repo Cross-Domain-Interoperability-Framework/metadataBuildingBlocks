@@ -45,6 +45,8 @@ properties:
       wd:
         const: "https://www.wikidata.org/entity/"
   'schema:subjectOf':
+    required:
+    - 'dcterms:conformsTo'
     properties:
       'dcterms:conformsTo':
         type: array
@@ -65,3 +67,8 @@ properties:
     type: array
     items:
       $ref: ../../../cdifDataType/cdifProvActivity/schema.yaml
+# A record using this profile must carry a catalog record (schema:subjectOf) that
+# declares the profile's conformance URI (review K5). Until 2026-12-01 the URI was
+# pinned only when a subjectOf with a dcterms:conformsTo happened to be present.
+required:
+- 'schema:subjectOf'

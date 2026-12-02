@@ -61,6 +61,8 @@ properties:
       cdifa1:
         const: "https://w3id.org/cdif/access/profile1/"
   'schema:subjectOf':
+    required:
+    - 'dcterms:conformsTo'
     properties:
       'dcterms:conformsTo':
         description: >-
@@ -116,6 +118,11 @@ anyOf:
         type: object
         required:
         - '@id'
+# A record using this profile must carry a catalog record (schema:subjectOf) that
+# declares the profile's conformance URI (review K5). Until 2026-12-01 the URI was
+# pinned only when a subjectOf with a dcterms:conformsTo happened to be present.
+required:
+- 'schema:subjectOf'
 $defs:
   odrlOffer:
     $ref: ../../../odrlProperties/odrlOffer/schema.yaml
