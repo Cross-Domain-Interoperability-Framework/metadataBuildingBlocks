@@ -31,6 +31,20 @@ cdifd:CDIFPersonShape
 		sh:message "schema:name of a Person, if given, must be a string."
 	];
 
+	# A contact point that IS given must say how to make contact, as the schema
+	# requires (review SH-2.1-email): an IRI (e.g. mailto:), or a node with an
+	# e-mail address or a contact web page. No minCount -- presence stays the Info
+	# advisory in contactPointProperty. CDIFContactPointShape stays Info because it
+	# also reaches Organization contact points, which the schema does not constrain.
+	sh:property [
+		sh:path schema:contactPoint ;
+		sh:or (
+			[sh:nodeKind sh:IRI ]
+			[sh:property [ sh:path schema:email ; sh:minCount 1 ] ]
+			[sh:property [ sh:path schema:url ; sh:minCount 1 ] ]
+		) ;
+		sh:message "A Person's schema:contactPoint must be an IRI (e.g. mailto:) or give a schema:email or a schema:url."
+	];
 	sh:property cdifd:contactPointProperty ;
 	sh:property cdifd:affiliationProperty ;
 	sh:message "A person must have a non-empty schema:name or an identifier; a name that is present but empty does not satisfy this. Affiliation to an organization is recommended." 

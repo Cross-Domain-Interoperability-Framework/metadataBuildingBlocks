@@ -6,8 +6,10 @@
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
 @base <https://www.ogc.org/rules/template/> .
 
-# JSON schema requires anyOf: [funder, identifier, name, description].
-# A MonetaryGrant is valid if it has at least one of these four properties.
+# JSON schema requires anyOf: [funder, identifier, name].
+# A MonetaryGrant is valid if it has at least one of these three properties. A
+# description alone identifies nothing, and until 2026-12-02 it was a fourth
+# branch here that the schema never had (review SH-2.1-grant).
 cdifd:fundingShape
     a sh:NodeShape ;
     sh:targetClass schema:MonetaryGrant;
@@ -50,14 +52,8 @@ cdifd:fundingShape
             ];
         ]
         [sh:property cdifd:grantNameProperty ;]
-        [sh:property [
-            sh:path schema:description;
-            sh:minCount 1 ;
-            sh:datatype xsd:string ;
-            ];
-        ]
     );
-    sh:message "Funding for creation or maintenance of the resource can be acknowledged using schema:MonetaryGrant with at least one of: a funder, an identifier, a name, or a description.";
+    sh:message "Funding for creation or maintenance of the resource can be acknowledged using schema:MonetaryGrant with at least one of: a funder, an identifier, or a name. A description alone is not enough.";
     # Value checks OUTSIDE the sh:or above: inside it, a datatype ran only on the
     # branch that decided the or, so a grant with a funder passed with
     # `schema:name: 42`. No minCount -- presence is the or's business.

@@ -65,6 +65,18 @@ cdifd:CDIFWebServiceActionShape
         sh:path schema:target ;
         sh:minCount 1 ;
         sh:message "An action offered as a schema:potentialAction must carry a schema:target giving the endpoint to invoke it."
+    ] ;
+    # The schema requires schema:name (review SH-2.1-actionName). Selected by
+    # position, like target above: a potentialAction is not co-typed
+    # prov:Activity, so this does not duplicate provActivity's name rule (the
+    # reason actionNameProperty was dropped from CDIFActionTargetShape below).
+    sh:property [
+        a sh:PropertyShape ;
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "An action offered as a schema:potentialAction must have a non-empty schema:name string."
     ] .
 
 

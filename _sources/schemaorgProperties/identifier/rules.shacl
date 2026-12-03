@@ -42,9 +42,11 @@ cdifd:CDIFIdentifierShape
             sh:path schema:url ;
             sh:minCount 1 ;
             sh:datatype xsd:string ;
-            # sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$";
-            sh:pattern "^https?:\\/\\/[^\\s]+$" ;
-            sh:message "identifier rules. schema:url is expected to be a resolvable HTTP URI, but we aren't testing to see if the URL resolves..."]
+            # Any URI scheme, matching the schema's format: uri (review SH-2.1-idUrl).
+            # Until 2026-12-02 this demanded http(s), so a doi: url was a Violation
+            # the schema accepts; the http(s) preference is a Warning below.
+            sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$" ;
+            sh:message "identifier rules. schema:url must be a URI with no spaces; we aren't testing to see if it resolves..."]
             ]
     );
     # Value checks OUTSIDE the sh:or above: inside it, each datatype ran only on
@@ -60,9 +62,25 @@ cdifd:CDIFIdentifierShape
             sh:datatype xsd:string ;
             sh:message "identifier rules. schema:url of an identifier, if given, must be a string."
         ];
+    # The http(s) preference, kept as advice now that the url patterns accept any
+    # URI scheme. Also reaches the PropertyValue under a DefinedTerm propertyID,
+    # which is an object of schema:identifier and so selected by this shape.
+    sh:property [
+            sh:path schema:url ;
+            sh:pattern "^https?://[^\\s]+$" ;
+            sh:severity sh:Warning ;
+            sh:message "identifier rules. schema:url should be a resolvable http(s) URL, e.g. https://doi.org/10.5066/F7VX0DMQ."
+        ];
+    # Presence and value are separate shapes (review SH-2.1-propertyID): under one
+    # message, a propertyID that was present but malformed was told it was missing.
     sh:property [
             sh:path schema:propertyID ;
             sh:minCount 1 ;
+            sh:severity sh:Warning ;
+            sh:message "identifier rules. for an identifier, the property ID is expected to specify an identifier scheme. Get values from https://registry.identifiers.org/registry/ for interoperability"
+        ] ;
+    sh:property [
+            sh:path schema:propertyID ;
             sh:severity sh:Warning ;
             sh:or (
         	[sh:nodeKind sh:IRI]
@@ -72,10 +90,7 @@ cdifd:CDIFIdentifierShape
                sh:minLength 1 ]
         	[sh:class schema:DefinedTerm ]
         ) ;
-            # Until 2026-12-01 a ")];" closed this property shape before the message, so the
-            # message attached to the node shape: a missing propertyID got pyshacl's default text,
-            # and a node-level failure (no value or url) was reported with this message.
-            sh:message "identifier rules. for an identifier, the property ID is expected to specify an identifier scheme. Get values from https://registry.identifiers.org/registry/ for interoperability"
+            sh:message "identifier rules. schema:propertyID, if given, must be an IRI, a non-empty string, or a schema:DefinedTerm naming the identifier scheme."
         ] ;
     sh:message "identifier rules. the context of an identifier, the PropertyValue provides the identifier value string-- either as a schema:value or a url. The value can be either a full URI or identifier token part of URI if a url is provided. url value must be a resolvable URI that identifies the resource."
      .
@@ -113,9 +128,9 @@ cdifd:CDIFIdentifierTypeTermShape
                         sh:path schema:url ;
                         sh:minCount 1 ;
                         sh:datatype xsd:string ;
-                        # sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$";
-                        sh:pattern "^https?:\\/\\/[^\\s]+$" ;
-                        sh:message "identifier rules. value must be a resolvable URL, but we aren't testing to see if the URL resolves..... Can't get xsd:anyURI to work with JSON Schema validation..."]
+                        # Any URI scheme, as in CDIFIdentifierShape (review SH-2.1-idUrl).
+                        sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$" ;
+                        sh:message "identifier rules. schema:url must be a URI with no spaces; we aren't testing to see if it resolves..."]
                         ] 
                     );
             ]
