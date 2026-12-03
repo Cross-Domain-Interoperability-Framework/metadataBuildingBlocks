@@ -1028,7 +1028,9 @@ their refs are resolved over the network at their build time, not ours.
   The fix is two rules beside the existing `contains` and `items` cases. **Plain object schemas
   merge instead of choosing** (`_is_plain_object_schema`: `type: object` with `properties` and no
   `oneOf`/`anyOf`/`allOf`/`$ref`/`not`/`if`/`then`/`else`), with `required` as the **union** --
-  the generic merge would not do that, because a list is replaced wholesale. And **a `contains`
+  the generic merge did not do that until 2026-12-03, when `required` became a union in every
+  merge -- a partial `subjectOf` patch in `cdifDiscovery` had been erasing `cdifCore`'s catalog-record
+  `required` from all five composites that compose both. And **a `contains`
   survives a replacement** (`_contains_entries`), because it is a separate constraint rather than
   part of the shape. A property that really is a choice between shapes still replaces, which is
   what keeps the `distribution` case working.
