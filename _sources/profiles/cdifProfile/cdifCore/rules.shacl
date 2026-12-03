@@ -12,9 +12,12 @@
 cdifd:CDIFSubjectOfPlacementShape a sh:NodeShape ;
 # schema:subjectOf attaches a catalog record to the resource being DOCUMENTED.
 # It may therefore only appear on a node that IS such a resource: typed with one
-# of the classes the cdifCore @type enum allows, and not itself a catalog
-# record. schema.yaml in this directory is the source of truth for that enum --
-# keep the list below in step with it.
+# of the twelve classes below, and not itself a catalog record. The list was the
+# cdifCore @type enum until PR #124 replaced that enum with a contains on
+# schema:Dataset; it is kept as is (maintainer decision 2026-12-02, review
+# SH-2.1-placement) because other blocks, e.g. instrument (schema:Product),
+# also carry subjectOf. That the documented resource of a cdifCore record is a
+# schema:Dataset is cdifd:CDIFRecordSubjectTypeShape below.
     sh:target [
       a sh:SPARQLTarget ;
       sh:select """
@@ -39,6 +42,24 @@ cdifd:CDIFSubjectOfPlacementShape a sh:NodeShape ;
         sh:not [ sh:in ( dcat:CatalogRecord ) ] ;
         sh:message "schema:subjectOf must not be attached to a catalog record: the catalog record is what subjectOf points AT, not a resource that has one."
     ]
+    .
+
+cdifd:CDIFRecordSubjectTypeShape a sh:NodeShape ;
+# The resource a catalog record documents must be a schema:Dataset, mirroring the
+# schema's contains on @type (PR #124; review SH-2.1-type). Selected by the
+# record it carries, so it does not read the property under test.
+    sh:target [
+      a sh:SPARQLTarget ;
+      sh:select """
+        PREFIX schema: <http://schema.org/>
+        PREFIX dcat: <http://www.w3.org/ns/dcat#>
+        SELECT DISTINCT ?this
+        WHERE { ?this schema:subjectOf ?record .
+                ?record schema:additionalType dcat:CatalogRecord . }
+      """ ;
+    ] ;
+    sh:class schema:Dataset ;
+    sh:message "The resource a CDIF catalog record documents (the node whose schema:subjectOf is the record) must be typed schema:Dataset; further types may be added beside it."
     .
 
 cdifd:CDIFDatasetMandatoryShape a sh:NodeShape ;
@@ -108,8 +129,20 @@ cdifd:CDIFDatasetMandatoryShape a sh:NodeShape ;
 		cdifd:creatorProperty,
 		cdifd:creatorValueProperty,
 		cdifd:creatorListMemberProperty,
-		cdifd:keywordsProperty
+		cdifd:keywordsProperty,
+		cdifd:datasetSubjectOfProperty
 .
+
+cdifd:datasetSubjectOfProperty
+# The schema requires schema:subjectOf at the root (review SH-2.1-subjectOf).
+# Warning, not Violation, because CDIFDatasetMandatoryShape also selects member
+# datasets of a collection, which the schema's root-level rule does not reach.
+    a sh:PropertyShape ;
+    sh:path schema:subjectOf ;
+    sh:minCount 1 ;
+    sh:severity sh:Warning ;
+    sh:message "A documented Dataset should carry schema:subjectOf, the catalog record (schema:additionalType dcat:CatalogRecord) describing its metadata; the CDIF core schema requires it of the record's root."
+    .
 
 cdifd:resourceIdentifierProperty
 # identifier for the resource described by the graph node

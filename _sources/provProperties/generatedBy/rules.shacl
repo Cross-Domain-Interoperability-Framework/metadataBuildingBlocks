@@ -34,7 +34,10 @@ cdifd:generatedByNode
 			sh:or ( [sh:nodeKind sh:IRI]
 				[sh:datatype xsd:string;
 				  sh:minLength 1 ;] ) ;
-			sh:severity sh:Warning ;
-			sh:message "A prov:used value should be an IRI (an @id reference) or a non-empty string";
+			# Violation, not Warning (review SH-2.1-provUsed): the schema rejects any
+			# other value, e.g. a blank-node entity with no @id, and provActivity's own
+			# prov:used value shape is already a Violation. No minCount -- presence
+			# stays optional here.
+			sh:message "A prov:used value must be an IRI (an @id reference) or a non-empty string";
 		];
 	.

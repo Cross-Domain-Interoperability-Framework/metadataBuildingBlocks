@@ -523,15 +523,18 @@ delete a true claim to silence a real defect.
 
 `cdifd:CDIFSubjectOfPlacementShape` (in `cdifCore/rules.shacl`) targets any node
 carrying `schema:subjectOf` and requires that it be a documented resource: its
-`rdf:type` includes one of the classes the `cdifCore` `@type` enum allows, and it is
+`rdf:type` includes one of twelve schema.org classes, and it is
 **not** itself a `dcat:CatalogRecord` — the catalog record is what `subjectOf` points
 *at*, not a resource that has one. Without this, a bare `cdi:WideDataStructure`
 fragment could carry a catalog record and assert that a structure fragment is a
 documented resource.
 
-The shape restates the `@type` enum because SHACL cannot read `schema.yaml`.
-`audit_building_blocks.py -c type-enum` fails if the two drift apart, in either
-direction.
+The twelve were the `cdifCore` `@type` enum until PR #124 replaced it with a `contains`
+on `schema:Dataset`. The list was kept on purpose (2026-12-02, review SH-2.1-placement):
+other blocks carry `subjectOf` too, e.g. `instrument` on a `schema:Product`, so narrowing
+it to `schema:Dataset` would flag their examples. What #124's `contains` claims is
+`cdifd:CDIFRecordSubjectTypeShape`: a node whose `subjectOf` is a catalog record must be
+a `schema:Dataset`.
 
 **`cdifDataDescription` pins conditionally (2026-09-02).** Its `contains` on
 `schema:subjectOf` → `dcterms:conformsTo` fires only when the record has a **non-empty**
@@ -849,7 +852,7 @@ type that happens to carry it, and split presence from content when they have di
 
 | Shape | Target | Claims |
 |---|---|---|
-| `cdifd:CDIFWebServiceActionShape` | `sh:targetObjectsOf schema:potentialAction` | an operation a resource offers must say where to invoke it |
+| `cdifd:CDIFWebServiceActionShape` | `sh:targetObjectsOf schema:potentialAction` | an operation a resource offers must say where to invoke it, and have a `schema:name` |
 | `cdifd:CDIFActionTargetShape` | SPARQL: Action-typed **and** carries `schema:target` | that target must be an `EntryPoint` with a `urlTemplate` |
 | `cdifd:CDIFActionQueryInputShape` | `sh:targetSubjectsOf schema:query-input` | declared parameters must be described |
 
