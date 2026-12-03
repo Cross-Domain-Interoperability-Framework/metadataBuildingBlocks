@@ -176,6 +176,7 @@ properties:
     - type: string
     - type: number
 required:
+- '@type'
 - dqv:isMeasurementOf
 - dqv:value
 $defs:

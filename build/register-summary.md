@@ -56,12 +56,6 @@ A schema:Place from the NIAID Data Discovery Portal's spatial coverage, with NIA
 
 Type library of references to W3C ODRL 2.2 vocabulary terms: Action, LeftOperand, Operator, RightOperand and ConflictTerm, generated from ODRL22.ttl excluding deprecated terms. Actions and operands are open IRIs (ODRL profiles extend them), with the core terms listed as examples; conflict terms are closed.
 
-### `cdif.bbr.metadata.schemaorgProperties.temporalExtent` — Temporal Extent properites
-
-**Type:** schema
-
-Schema defining metadata elements to document the temporal extent applicable to the described resource. Defines properties: @type, schema:description, time:intervalStartedBy, time:intervalFinishedBy, @context, time:hasBeginning, time:hasEnd.
-
 ### `cdif.bbr.metadata.niaidProperties.niaidCreativeWork` — NIAID creative work
 
 **Type:** schema
@@ -91,6 +85,12 @@ Schema defining the result of a schema:Action on a schema:WebAPI distribution - 
 **Type:** schema
 
 schema.org properties for an identifier implemented as schema.org/PropertyValue. Defines properties: @type, schema:propertyID, schema:value, schema:url.
+
+### `cdif.bbr.metadata.schemaorgProperties.temporalExtent` — Temporal Extent properites
+
+**Type:** schema
+
+Schema defining metadata elements to document the temporal extent applicable to the described resource. Defines properties: @type, schema:description, time:intervalStartedBy, time:intervalFinishedBy, @context, time:hasBeginning, time:hasEnd.
 
 ### `cdif.bbr.metadata.skosProperties.skosConcept` — SKOS Concept
 
@@ -356,12 +356,6 @@ Schema defining properties of a DataDownload. Used as value to describe a distri
 
 properties for acknowledging funding, CDIF profile of schema.org/MonetaryGrant. Defines properties: @type, schema:identifier, schema:description, schema:name, schema:funder. Uses building blocks: person (schemaorgProperties), organization (schemaorgProperties), identifier (schemaorgProperties).
 
-### `cdif.bbr.metadata.profiles.cdifProfile.cdifManifest` — CDIF Manifest
-
-**Type:** schema
-
-Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Declares schema:hasPart in the two places a package needs it -- on the schema:Dataset, for parts that are independently accessible at their own addresses (resourcePartArray / resourcePartItem), and on a schema:distribution item, for component files inside a bundle that have no address of their own (archivePartArray / archivePartItem). Note that schema:hasPart carries a different meaning on schema:instrument (sub-components of an instrument system) and on a bioschemas ComputationalWorkflow; the object it sits on is what disambiguates them. Both part shapes here carry schema:about, so a part that describes another -- a codebook, a data dictionary, a metadata sidecar -- can say which one. Requires that the metadata record declare conformance to https://w3id.org/cdif/manifest/2.0, and requires schema:hasPart on any distribution positively typed with schema:Collection in @type (alongside schema:DataDownload). (Merged from the previous cdifArchive building block, which only published the archive $defs.)
-
 ### `cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable` — DDI-CDI Represented Variable
 
 **Type:** schema
@@ -391,6 +385,12 @@ W3C ODRL 2.2 Rule: Permission (with duties), Prohibition (with remedies) or Duty
 **Type:** schema
 
 Schema for describing laboratory instruments and instrument systems. Supports ownership (schema:contributor with roles), manufacturer, model, commissioning dates, instrument type classification, hierarchical sub-components via schema:hasPart, domain-specific properties, and related links. Uses building blocks: identifier, organization, person, definedTerm, agentInRole, additionalProperty (schemaorgProperties), labeledLink (schemaorgProperties).
+
+### `cdif.bbr.metadata.profiles.cdifProfile.cdifManifest` — CDIF Manifest
+
+**Type:** schema
+
+Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Declares schema:hasPart in the two places a package needs it -- on the schema:Dataset, for parts that are independently accessible at their own addresses (resourcePartArray / resourcePartItem), and on a schema:distribution item, for component files inside a bundle that have no address of their own (archivePartArray / archivePartItem). Note that schema:hasPart carries a different meaning on schema:instrument (sub-components of an instrument system) and on a bioschemas ComputationalWorkflow; the object it sits on is what disambiguates them. Both part shapes here carry schema:about, so a part that describes another -- a codebook, a data dictionary, a metadata sidecar -- can say which one. Requires that the metadata record declare conformance to https://w3id.org/cdif/manifest/2.0, and requires schema:hasPart on any distribution positively typed with schema:Collection in @type (alongside schema:DataDownload). (Merged from the previous cdifArchive building block, which only published the archive $defs.)
 
 ### `cdif.bbr.metadata.niaidProperties.niaidMonetaryGrant` — NIAID monetary grant
 

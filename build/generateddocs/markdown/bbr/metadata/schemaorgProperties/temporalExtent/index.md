@@ -492,9 +492,14 @@ $defs:
           const: time:TimePosition
         minItems: 1
       time:hasTRS:
-        type: string
-        description: identifier for a temporal reference system; default is million
-          years before present as a decimal number
+        description: 'identifier for a temporal reference system, as a URI string
+          or an object reference ({"@id": ...}), matching the SHACL rule and the guide
+          (review IG-1.2-hasTRS); default is million years before present as a decimal
+          number'
+        anyOf:
+        - type: string
+          format: uri
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         default: http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime
         x-jsonld-id: http://www.w3.org/2006/time#hasTRS
       time:numericPosition:

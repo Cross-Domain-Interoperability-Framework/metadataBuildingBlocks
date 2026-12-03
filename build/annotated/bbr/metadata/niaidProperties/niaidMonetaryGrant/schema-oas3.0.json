@@ -24,13 +24,16 @@
           "minItems": 1
         },
         "schema:identifier": {
-          "description": "identifier for a particular grant",
-          "x-jsonld-id": "http://schema.org/identifier",
-          "allOf": [
+          "description": "identifier for a particular grant: a PropertyValue, or a plain string (a URI or a grant number), as on Dataset, Person and Organization (review IG-1.1-grantIdentifier).",
+          "anyOf": [
             {
               "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/niaidProperties/niaidMonetaryGrant/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.monetaryGrant/$defs/Identifier"
+            },
+            {
+              "type": "string"
             }
-          ]
+          ],
+          "x-jsonld-id": "http://schema.org/identifier"
         },
         "schema:description": {
           "type": "string",
@@ -1212,7 +1215,7 @@
     "itemIdentifier": "cdif.bbr.metadata.niaidProperties.niaidMonetaryGrant",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "1.0",
-    "dateOfLastChange": "2026-11-29"
+    "dateOfLastChange": "2026-12-03"
   },
   "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
 }

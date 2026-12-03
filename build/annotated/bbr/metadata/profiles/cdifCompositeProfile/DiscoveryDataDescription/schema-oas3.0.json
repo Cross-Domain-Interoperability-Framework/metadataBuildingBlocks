@@ -620,7 +620,7 @@
     },
     "cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery": {
       "title": "CDIF Discovery",
-      "description": "Profile module that adds discovery properties to a CDIF record: measurement technique, variables measured, spatial and temporal coverage, quality measurements, and the catalog record's discovery conformance. It does not include cdifCore, so on its own it requires nothing (an empty object validates). A complete discovery record is validated against the CoreDiscovery composite (cdifCore + cdifDiscovery), published as doc-corediscovery.",
+      "description": "Profile module that adds discovery properties to a CDIF record: measurement technique, variables measured, spatial and temporal coverage, quality measurements, and the catalog record's discovery conformance. It does not include cdifCore, so on its own it requires only schema:subjectOf declaring the discovery/2.0 conformance URI (review K5); the other mandatory properties come from cdifCore. A complete discovery record is validated against the CoreDiscovery composite (cdifCore + cdifDiscovery), published as doc-corediscovery.",
       "type": "object",
       "properties": {
         "@context": {
@@ -2362,13 +2362,16 @@
           "minItems": 1
         },
         "schema:identifier": {
-          "description": "identifier for a particular grant",
-          "x-jsonld-id": "http://schema.org/identifier",
-          "allOf": [
+          "description": "identifier for a particular grant: a PropertyValue, or a plain string (a URI or a grant number), as on Dataset, Person and Organization (review IG-1.1-grantIdentifier).",
+          "anyOf": [
             {
               "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.monetaryGrant/$defs/Identifier"
+            },
+            {
+              "type": "string"
             }
-          ]
+          ],
+          "x-jsonld-id": "http://schema.org/identifier"
         },
         "schema:description": {
           "type": "string",
@@ -2581,6 +2584,11 @@
         "@id": {
           "type": "string",
           "description": "identifier for the metadata record"
+        },
+        "schema:description": {
+          "type": "string",
+          "description": "Free-text description of the metadata record -- what it is and where it came from, not the resource it describes. Declared so the property the implementation guide documents is type-checked (review IG-1.1-crDescription).",
+          "x-jsonld-id": "http://schema.org/description"
         },
         "schema:about": {
           "description": "this must be the @id value of the node containing the resource description metadata",
@@ -3027,7 +3035,7 @@
                 "type": "string"
               },
               "minItems": 1,
-              "description": "MUST be sf: (<http://www.opengis.net/ont/sf#>) SimpleFeature geometry type. See https://opengeospatial.github.io/ogc-geosparql/geosparql11/sf_geometries.ttl"
+              "description": "Optional; should be an sf: (<http://www.opengis.net/ont/sf#>) SimpleFeature geometry type -- nothing checks it (review IG-1.2-simpleFeature). See https://opengeospatial.github.io/ogc-geosparql/geosparql11/sf_geometries.ttl"
             },
             "geosparql:asWKT": {
               "type": "object",
@@ -3415,8 +3423,16 @@
               "minItems": 1
             },
             "time:hasTRS": {
-              "type": "string",
-              "description": "identifier for a temporal reference system; default is million years before present as a decimal number",
+              "description": "identifier for a temporal reference system, as a URI string or an object reference ({\"@id\": ...}), matching the SHACL rule and the guide (review IG-1.2-hasTRS); default is million years before present as a decimal number",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uri"
+                },
+                {
+                  "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
+                }
+              ],
               "default": "http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime",
               "x-jsonld-id": "http://www.w3.org/2006/time#hasTRS"
             },
@@ -3493,6 +3509,7 @@
         }
       },
       "required": [
+        "@type",
         "dqv:isMeasurementOf",
         "dqv:value"
       ],

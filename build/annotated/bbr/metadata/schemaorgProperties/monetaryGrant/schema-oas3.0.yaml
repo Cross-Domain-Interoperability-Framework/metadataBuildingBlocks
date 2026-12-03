@@ -667,10 +667,12 @@ properties:
       - schema:MonetaryGrant
     minItems: 1
   schema:identifier:
-    description: identifier for a particular grant
-    x-jsonld-id: http://schema.org/identifier
-    allOf:
+    description: 'identifier for a particular grant: a PropertyValue, or a plain string
+      (a URI or a grant number), as on Dataset, Person and Organization (review IG-1.1-grantIdentifier).'
+    anyOf:
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/monetaryGrant/schema-oas3.0.yaml#/$defs/Identifier
+    - type: string
+    x-jsonld-id: http://schema.org/identifier
   schema:description:
     type: string
     description: description of the funding or grant
