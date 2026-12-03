@@ -439,8 +439,11 @@ def self_test() -> bool:
     # refersTo), cdi:identifier using the schema.org block, and the per-class
     # variations in cdi:indexes, cdi:qualifies, cdi:source, cdi:isStructuredBy
     # and cdi:has_DataStructureComponent. Tracked in issue #40.
+    # 7 since 2026-12-02: cdi:hasWeight was narrowed to an @id reference
+    # (review IG-1.4-hasWeight), the same reference-only narrowing as
+    # cdi:indexes, which keeps the cdi: prefix.
     _check(results, "real repo: cdi: properties whose range diverges",
-           diverging, 6)
+           diverging, 7)
 
     # The reverse direction needs its own anchor: the $defs-alias fix only shows
     # up here, because cdif:externalDefinition is a cdif: property and the count
