@@ -7,15 +7,19 @@
 @prefix dcat:    <http://www.w3.org/ns/dcat#>.
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
 @prefix soso: <http://science-on-schema.org/1.2.3/validation/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 cdifd:CDIFSubjectOfPlacementShape a sh:NodeShape ;
 # schema:subjectOf attaches a catalog record to the resource being DOCUMENTED.
 # It may therefore only appear on a node that IS such a resource: typed with one
-# of the twelve classes below, and not itself a catalog record. The list was the
+# of the classes below, and not itself a catalog record. Twelve of them were the
 # cdifCore @type enum until PR #124 replaced that enum with a contains on
-# schema:Dataset; it is kept as is (maintainer decision 2026-12-02, review
+# schema:Dataset; they are kept (maintainer decision 2026-12-02, review
 # SH-2.1-placement) because other blocks, e.g. instrument (schema:Product),
-# also carry subjectOf. That the documented resource of a cdifCore record is a
+# also carry subjectOf. skos:ConceptScheme was added on 2026-12-03 (the review's
+# Recommendation 3): a codelist or concept scheme may carry its own catalog
+# record, standalone or embedded through cdifEnumerationDomain, and the schema
+# accepts that. That the documented resource of a cdifCore record is a
 # schema:Dataset is cdifd:CDIFRecordSubjectTypeShape below.
     sh:target [
       a sh:SPARQLTarget ;
@@ -32,9 +36,9 @@ cdifd:CDIFSubjectOfPlacementShape a sh:NodeShape ;
                     schema:SoftwareSourceCode schema:Product schema:WebAPI
                     schema:Dataset schema:DigitalDocument schema:Collection
                     schema:ImageObject schema:DataCatalog schema:DefinedTermSet
-                    schema:MediaObject ) ] ;
+                    schema:MediaObject skos:ConceptScheme ) ] ;
         sh:qualifiedMinCount 1 ;
-        sh:message "schema:subjectOf may only be attached to the resource being documented: a node typed with one of the classes the CDIF core @type enum allows (schema:Dataset, schema:CreativeWork, schema:SoftwareApplication, schema:SoftwareSourceCode, schema:Product, schema:WebAPI, schema:DigitalDocument, schema:Collection, schema:ImageObject, schema:DataCatalog, schema:DefinedTermSet, schema:MediaObject). A structure fragment or other non-resource node must not carry one."
+        sh:message "schema:subjectOf may only be attached to the resource being documented: a node typed with one of schema:Dataset, schema:CreativeWork, schema:SoftwareApplication, schema:SoftwareSourceCode, schema:Product, schema:WebAPI, schema:DigitalDocument, schema:Collection, schema:ImageObject, schema:DataCatalog, schema:DefinedTermSet, schema:MediaObject or skos:ConceptScheme. A structure fragment or other non-resource node must not carry one."
     ] ;
     sh:property [
         sh:path schema:additionalType ;
@@ -46,15 +50,20 @@ cdifd:CDIFSubjectOfPlacementShape a sh:NodeShape ;
 cdifd:CDIFRecordSubjectTypeShape a sh:NodeShape ;
 # The resource a catalog record documents must be a schema:Dataset, mirroring the
 # schema's contains on @type (PR #124; review SH-2.1-type). Selected by the
-# record it carries, so it does not read the property under test.
+# record it carries, so it does not read the property under test. A
+# skos:ConceptScheme is left out of the target: a codelist or concept scheme
+# documented by its own catalog record is not a dataset, and cdifCodelist and
+# cdifConceptScheme check that record (review SH-2.1-placement, 2026-12-03).
     sh:target [
       a sh:SPARQLTarget ;
       sh:select """
         PREFIX schema: <http://schema.org/>
         PREFIX dcat: <http://www.w3.org/ns/dcat#>
+        PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
         SELECT DISTINCT ?this
         WHERE { ?this schema:subjectOf ?record .
-                ?record schema:additionalType dcat:CatalogRecord . }
+                ?record schema:additionalType dcat:CatalogRecord .
+                FILTER NOT EXISTS { ?this a skos:ConceptScheme } }
       """ ;
     ] ;
     sh:class schema:Dataset ;

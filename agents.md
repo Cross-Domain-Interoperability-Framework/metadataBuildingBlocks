@@ -536,7 +536,7 @@ delete a true claim to silence a real defect.
 
 `cdifd:CDIFSubjectOfPlacementShape` (in `cdifCore/rules.shacl`) targets any node
 carrying `schema:subjectOf` and requires that it be a documented resource: its
-`rdf:type` includes one of twelve schema.org classes, and it is
+`rdf:type` includes one of twelve schema.org classes or `skos:ConceptScheme`, and it is
 **not** itself a `dcat:CatalogRecord` — the catalog record is what `subjectOf` points
 *at*, not a resource that has one. Without this, a bare `cdi:WideDataStructure`
 fragment could carry a catalog record and assert that a structure fragment is a
@@ -548,6 +548,12 @@ other blocks carry `subjectOf` too, e.g. `instrument` on a `schema:Product`, so 
 it to `schema:Dataset` would flag their examples. What #124's `contains` claims is
 `cdifd:CDIFRecordSubjectTypeShape`: a node whose `subjectOf` is a catalog record must be
 a `schema:Dataset`.
+
+`skos:ConceptScheme` was added to the list on 2026-12-03 (review SH-2.1-placement,
+Recommendation 3), and `CDIFRecordSubjectTypeShape` leaves concept schemes out of its
+target. A codelist may carry its own catalog record, standalone or embedded through
+`cdifEnumerationDomain`. The schema accepts that, but in any bundle that includes
+`cdifCore` both shapes raised a Violation on it.
 
 **`cdifDataDescription` pins conditionally (2026-09-02).** Its `contains` on
 `schema:subjectOf` → `dcterms:conformsTo` fires only when the record has a **non-empty**
