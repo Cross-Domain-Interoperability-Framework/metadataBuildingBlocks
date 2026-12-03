@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "CDIF Discovery",
-  "description": "Profile module that adds discovery properties to a CDIF record: measurement technique, variables measured, spatial and temporal coverage, quality measurements, and the catalog record's discovery conformance. It does not include cdifCore, so on its own it requires nothing (an empty object validates). A complete discovery record is validated against the CoreDiscovery composite (cdifCore + cdifDiscovery), published as doc-corediscovery.",
+  "description": "Profile module that adds discovery properties to a CDIF record: measurement technique, variables measured, spatial and temporal coverage, quality measurements, and the catalog record's discovery conformance. It does not include cdifCore, so on its own it requires only schema:subjectOf declaring the discovery/2.0 conformance URI (review K5); the other mandatory properties come from cdifCore. A complete discovery record is validated against the CoreDiscovery composite (cdifCore + cdifDiscovery), published as doc-corediscovery.",
   "type": "object",
   "properties": {
     "@context": {
@@ -493,7 +493,7 @@
                   "type": "string"
                 },
                 "minItems": 1,
-                "description": "MUST be sf: (<http://www.opengis.net/ont/sf#>) SimpleFeature geometry type. See https://opengeospatial.github.io/ogc-geosparql/geosparql11/sf_geometries.ttl"
+                "description": "Optional; should be an sf: (<http://www.opengis.net/ont/sf#>) SimpleFeature geometry type -- nothing checks it (review IG-1.2-simpleFeature). See https://opengeospatial.github.io/ogc-geosparql/geosparql11/sf_geometries.ttl"
               },
               "geosparql:asWKT": {
                 "type": "object",
@@ -784,6 +784,7 @@
           }
         },
         "required": [
+          "@type",
           "dqv:isMeasurementOf",
           "dqv:value"
         ]
@@ -1434,8 +1435,16 @@
               "minItems": 1
             },
             "time:hasTRS": {
-              "type": "string",
-              "description": "identifier for a temporal reference system; default is million years before present as a decimal number",
+              "description": "identifier for a temporal reference system, as a URI string or an object reference ({\"@id\": ...}), matching the SHACL rule and the guide (review IG-1.2-hasTRS); default is million years before present as a decimal number",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uri"
+                },
+                {
+                  "$ref": "#/$defs/ObjectReference"
+                }
+              ],
               "default": "http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime"
             },
             "time:numericPosition": {
