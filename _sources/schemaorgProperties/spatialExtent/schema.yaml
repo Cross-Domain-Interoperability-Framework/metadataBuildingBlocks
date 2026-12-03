@@ -167,6 +167,13 @@ properties:
     # once a geometry is present.
     required:
     - 'geosparql:asWKT'
+# @type is required so that the contains schema:Place above always applies (Wackerow's
+# schema review A5, 2026-12-03): until then an untyped schema:spatialCoverage Place
+# passed, because contains is checked only when @type is present. All ~5000
+# spatialCoverage and location objects in mBB, the release repositories, XAS-CDIF,
+# geochem, converters and validation carry @type.
+required:
+- '@type'
 anyOf:
 - required:
   - 'schema:name'
