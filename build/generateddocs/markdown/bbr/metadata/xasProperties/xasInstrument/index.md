@@ -634,23 +634,23 @@ xas:487y54 a schema1:Product,
     schema1:hasPart [ a schema1:Product,
                 schema1:Thing ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
-                    schema1:alternateName "transmitted flux measurement method" ;
-                    schema1:name "detector mode it" ;
-                    schema1:propertyID xas:detectorit ;
-                    schema1:value "10cm  N2" ],
-                [ a schema1:PropertyValue ;
-                    schema1:name "monitor preset" ;
-                    schema1:propertyID <https://manual.nexusformat.org/classes/Field/NXmonitor/preset> ;
-                    schema1:value "N.A." ],
+                    schema1:name "monitor mode" ;
+                    schema1:propertyID <https://manual.nexusformat.org/classes/Field/NXmonitor/mode> ;
+                    schema1:value "monitor" ],
                 [ a schema1:PropertyValue ;
                     schema1:alternateName "incident flux measurement method" ;
                     schema1:name "detector mode i0" ;
                     schema1:propertyID xas:detectori0 ;
                     schema1:value "10cm  N2" ],
                 [ a schema1:PropertyValue ;
-                    schema1:name "monitor mode" ;
-                    schema1:propertyID <https://manual.nexusformat.org/classes/Field/NXmonitor/mode> ;
-                    schema1:value "monitor" ] ;
+                    schema1:name "monitor preset" ;
+                    schema1:propertyID <https://manual.nexusformat.org/classes/Field/NXmonitor/preset> ;
+                    schema1:value "N.A." ],
+                [ a schema1:PropertyValue ;
+                    schema1:alternateName "transmitted flux measurement method" ;
+                    schema1:name "detector mode it" ;
+                    schema1:propertyID xas:detectorit ;
+                    schema1:value "10cm  N2" ] ;
             schema1:additionalType <https://manual.nexusformat.org/classes/BaseClass/NXmonitor> ;
             schema1:name "Beam monitor and detectors" ],
         [ a schema1:Product,
@@ -674,14 +674,6 @@ xas:487y54 a schema1:Product,
         [ a schema1:Product,
                 schema1:Thing ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
-                    schema1:name "crystal type" ;
-                    schema1:propertyID <https://manual.nexusformat.org/classes/Field/NXcrystal/type> ;
-                    schema1:value "channel-cut" ],
-                [ a schema1:PropertyValue ;
-                    schema1:name "chemical formula" ;
-                    schema1:propertyID <https://manual.nexusformat.org/classes/Field/NXcrystal/chemical_formula> ;
-                    schema1:value "Si" ],
-                [ a schema1:PropertyValue ;
                     schema1:name "d-spacing" ;
                     schema1:propertyID <https://manual.nexusformat.org/classes/Field/NXcrystal/d_spacing> ;
                     schema1:unitText "Angstrom" ;
@@ -689,7 +681,15 @@ xas:487y54 a schema1:Product,
                 [ a schema1:PropertyValue ;
                     schema1:name "reflection plane (hkl)" ;
                     schema1:propertyID <https://manual.nexusformat.org/classes/Field/NXcrystal/reflection> ;
-                    schema1:value "1,1,1" ] ;
+                    schema1:value "1,1,1" ],
+                [ a schema1:PropertyValue ;
+                    schema1:name "chemical formula" ;
+                    schema1:propertyID <https://manual.nexusformat.org/classes/Field/NXcrystal/chemical_formula> ;
+                    schema1:value "Si" ],
+                [ a schema1:PropertyValue ;
+                    schema1:name "crystal type" ;
+                    schema1:propertyID <https://manual.nexusformat.org/classes/Field/NXcrystal/type> ;
+                    schema1:value "channel-cut" ] ;
             schema1:additionalType <https://manual.nexusformat.org/classes/BaseClass/NXmonochromator>,
                 wd:Q3099911 ;
             schema1:name "Si 111" ],
