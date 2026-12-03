@@ -13,7 +13,9 @@ properties:
       const: cdi:StructuredDataSet
   cdif:hasPhysicalMapping:
     type: array
+    minItems: 1
     description: Links variables to their physical representation in this dataset.
+      Required, with at least one mapping (review A2, 2026-12-03).
     items:
       allOf:
       - $ref: ../../cdifDataType/cdifPhysicalMapping/schema.yaml
@@ -41,3 +43,12 @@ properties:
                 const: 'cdif:LocatorMapping'
         then:
           $ref: ../../cdifDataType/cdifLocatorMapping/schema.yaml
+# Without mappings a data cube says nothing about its contents, so an archive part
+# typed cdi:StructuredDataSet passed cdifManifest with only a name and a format
+# (Wackerow's schema review A2). @type is required for the same reason as A5: the
+# contains above is checked only when @type is present. All 23 StructuredDataSet
+# nodes found across mBB, the release repositories, XAS-CDIF and geochem carry
+# @type; 21 carry mappings (2026-12-03).
+required:
+- '@type'
+- 'cdif:hasPhysicalMapping'
