@@ -1,0 +1,24 @@
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema1: <http://schema.org/> .
+
+<https://example.org/dataset/minimal-archived> a schema1:Dataset ;
+    schema1:distribution [ a schema1:Collection,
+                schema1:DataDownload ;
+            schema1:contentUrl "https://example.org/data/bundle.zip" ;
+            schema1:encodingFormat "application/zip" ;
+            schema1:hasPart <file:///github/workspace/#part-1>,
+                <file:///github/workspace/#part-cube> ;
+            schema1:name "Bundle" ] ;
+    schema1:name "Minimal archived dataset" ;
+    schema1:subjectOf [ dcterms:conformsTo <https://w3id.org/cdif/manifest/2.0> ] .
+
+<file:///github/workspace/#part-1> a schema1:MediaObject ;
+    schema1:encodingFormat "text/csv" ;
+    schema1:name "data.csv" .
+
+<file:///github/workspace/#part-cube> a cdi:StructuredDataSet,
+        schema1:MediaObject ;
+    schema1:encodingFormat "application/x-netcdf" ;
+    schema1:name "cube.nc" .
+

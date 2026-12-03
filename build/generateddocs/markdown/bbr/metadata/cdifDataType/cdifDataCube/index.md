@@ -16,15 +16,23 @@ Describes structured data files-- hierarchical datastructures like JSON, and mul
 ## Examples
 
 ### Minimal Data Cube
-Bare cdi:StructuredDataSet — schema only constrains @type to contain
-that const.
+A cdi:StructuredDataSet with the one thing the schema requires besides
+its type: a physical mapping, here locating one variable by path.
 #### json
 ```json
 {
   "@context": {
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdif": "https://w3id.org/cdif/",
+    "ex": "https://example.org/"
   },
-  "@type": ["cdi:StructuredDataSet"]
+  "@type": ["cdi:StructuredDataSet"],
+  "cdif:hasPhysicalMapping": [
+    {
+      "cdif:formats_InstanceVariable": { "@id": "ex:var-temperature" },
+      "cdi:locator": "/temperature"
+    }
+  ]
 }
 
 ```
@@ -34,15 +42,26 @@ that const.
 {
   "@context": [
     {
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdif": "https://w3id.org/cdif/"
     },
     "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataCube/context.jsonld",
     {
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdif": "https://w3id.org/cdif/",
+      "ex": "https://example.org/"
     }
   ],
   "@type": [
     "cdi:StructuredDataSet"
+  ],
+  "cdif:hasPhysicalMapping": [
+    {
+      "cdif:formats_InstanceVariable": {
+        "@id": "ex:var-temperature"
+      },
+      "cdi:locator": "/temperature"
+    }
   ]
 }
 ```
@@ -50,8 +69,12 @@ that const.
 #### ttl
 ```ttl
 @prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdif: <https://w3id.org/cdif/> .
+@prefix ex: <https://example.org/> .
 
-[] a cdi:StructuredDataSet .
+[] a cdi:StructuredDataSet ;
+    cdif:hasPhysicalMapping [ cdi:locator "/temperature" ;
+            cdif:formats_InstanceVariable ex:var-temperature ] .
 
 
 ```
@@ -175,7 +198,9 @@ properties:
       const: cdi:StructuredDataSet
   cdif:hasPhysicalMapping:
     type: array
+    minItems: 1
     description: Links variables to their physical representation in this dataset.
+      Required, with at least one mapping (review A2, 2026-12-03).
     items:
       allOf:
       - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifPhysicalMapping/schema.yaml
@@ -205,6 +230,9 @@ properties:
         then:
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifLocatorMapping/schema.yaml
     x-jsonld-id: https://w3id.org/cdif/hasPhysicalMapping
+required:
+- '@type'
+- cdif:hasPhysicalMapping
 x-jsonld-prefixes:
   cdif: https://w3id.org/cdif/
   schema: http://schema.org/

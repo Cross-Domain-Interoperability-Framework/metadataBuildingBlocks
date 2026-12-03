@@ -704,6 +704,7 @@ properties:
       target.
     x-jsonld-id: http://schema.org/query-input
 required:
+- '@type'
 - schema:name
 - schema:target
 x-jsonld-prefixes:

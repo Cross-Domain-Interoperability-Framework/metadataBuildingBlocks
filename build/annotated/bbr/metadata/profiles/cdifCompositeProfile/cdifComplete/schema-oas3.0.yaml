@@ -3284,6 +3284,8 @@ x-defs:
             - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
         required:
         - geosparql:asWKT
+    required:
+    - '@type'
     anyOf:
     - required:
       - schema:name
@@ -5064,7 +5066,9 @@ x-defs:
           - cdi:StructuredDataSet
       cdif:hasPhysicalMapping:
         type: array
+        minItems: 1
         description: Links variables to their physical representation in this dataset.
+          Required, with at least one mapping (review A2, 2026-12-03).
         items:
           allOf:
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifPhysicalMapping
@@ -5096,6 +5100,9 @@ x-defs:
             then:
               $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifLocatorMapping
         x-jsonld-id: https://w3id.org/cdif/hasPhysicalMapping
+    required:
+    - '@type'
+    - cdif:hasPhysicalMapping
     x-jsonld-prefixes:
       cdif: https://w3id.org/cdif/
       schema: http://schema.org/
@@ -6259,6 +6266,7 @@ x-defs:
           the target.
         x-jsonld-id: http://schema.org/query-input
     required:
+    - '@type'
     - schema:name
     - schema:target
     x-jsonld-prefixes:

@@ -12,7 +12,9 @@ properties:
       const: cdi:StructuredDataSet
   cdif:hasPhysicalMapping:
     type: array
+    minItems: 1
     description: Links variables to their physical representation in this dataset.
+      Required, with at least one mapping (review A2, 2026-12-03).
     items:
       allOf:
       - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifPhysicalMapping/schema.yaml
@@ -42,6 +44,9 @@ properties:
         then:
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifLocatorMapping/schema.yaml
     x-jsonld-id: https://w3id.org/cdif/hasPhysicalMapping
+required:
+- '@type'
+- cdif:hasPhysicalMapping
 x-jsonld-prefixes:
   cdif: https://w3id.org/cdif/
   schema: http://schema.org/
