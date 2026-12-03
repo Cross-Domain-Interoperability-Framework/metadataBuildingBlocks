@@ -14,8 +14,12 @@ properties:
       const: schema:MonetaryGrant
     minItems: 1
   schema:identifier:
-    $ref: '#/$defs/Identifier'
-    description: identifier for a particular grant
+    description: >-
+      identifier for a particular grant: a PropertyValue, or a plain string (a URI or a
+      grant number), as on Dataset, Person and Organization (review IG-1.1-grantIdentifier).
+    anyOf:
+    - $ref: '#/$defs/Identifier'
+    - type: string
   schema:description:
     type: string
     description: description of the funding or grant
