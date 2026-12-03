@@ -5,10 +5,8 @@
 @prefix schema:      <http://schema.org/> .
 @prefix dcterms:     <http://purl.org/dc/terms/> .
 @prefix cdifd:       <https://cdif.org/validation/0.1/shacl#> .
-@prefix cdifds:      <https://cdif.org/validation/0.1/data-structure/shacl#> .
 @prefix cdi:         <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
 @prefix cdif:        <https://w3id.org/cdif/> .
-@base <https://www.ogc.org/rules/template/> .
 
 # The core/discovery/data_description/... profile pins a record must declare are
 # NOT restated here. Each composed module carries its own
@@ -41,7 +39,7 @@
 # These are SHACL-only (no JSON Schema equivalent): they are cross-reference
 # coverage/identity constraints that JSON Schema cannot express.
 
-cdifds:NoDuplicateHasIntendedDataTypeShape
+cdifd:NoDuplicateHasIntendedDataTypeShape
     a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
@@ -64,7 +62,7 @@ cdifds:NoDuplicateHasIntendedDataTypeShape
     ]
     .
 
-cdifds:NoDuplicateDescribedUnitOfMeasureShape
+cdifd:NoDuplicateDescribedUnitOfMeasureShape
     a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
@@ -87,7 +85,7 @@ cdifds:NoDuplicateDescribedUnitOfMeasureShape
     ]
     .
 
-cdifds:NoDuplicateSimpleUnitOfMeasureShape
+cdifd:NoDuplicateSimpleUnitOfMeasureShape
 # Note: on InstanceVariable the property is cdif:simpleUnitOfMeasure (cdif: namespace);
 # on RepresentedVariable it is cdi:simpleUnitOfMeasure (cdi: namespace). The rule
 # fires when EITHER form is present on the RepresentedVariable, treating them as the
@@ -114,7 +112,7 @@ cdifds:NoDuplicateSimpleUnitOfMeasureShape
     ]
     .
 
-cdifds:NoDuplicateTakesSentinelValuesFromShape
+cdifd:NoDuplicateTakesSentinelValuesFromShape
     a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
@@ -137,7 +135,7 @@ cdifds:NoDuplicateTakesSentinelValuesFromShape
     ]
     .
 
-cdifds:NoDuplicateTakesSubstantiveValuesFromShape
+cdifd:NoDuplicateTakesSubstantiveValuesFromShape
     a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
@@ -160,7 +158,7 @@ cdifds:NoDuplicateTakesSubstantiveValuesFromShape
     ]
     .
 
-# cdifds:NoDuplicateQualifiesShape stood here until 2026-12-02 and forbade
+# cdifd:NoDuplicateQualifiesShape stood here until 2026-12-02 and forbade
 # cdif:qualifies on an InstanceVariable whose RepresentedVariable is wrapped by an
 # AttributeComponent that carries its own cdif:qualifies. cdifInstanceVariable
 # requires cdif:qualifies on every variable with cdif:role "Attribute"
@@ -175,7 +173,7 @@ cdifds:NoDuplicateTakesSubstantiveValuesFromShape
 # cannot be the target of an InstanceVariable's cdif:isDefinedBy_RepresentedVariable, which the next rule
 # requires. Targets the objects of cdif:isDefinedBy_Variable directly,
 # so it applies whether the RepresentedVariable is inlined or referenced by @id.
-cdifds:RepresentedVariableMustHaveStableIdShape
+cdifd:RepresentedVariableMustHaveStableIdShape
     a sh:NodeShape ;
     sh:targetObjectsOf cdif:isDefinedBy_Variable ;
     sh:nodeKind sh:IRI ;
@@ -193,7 +191,7 @@ cdifds:RepresentedVariableMustHaveStableIdShape
 # further InstanceVariable to cdif:isDefinedBy_RepresentedVariable it would demand a variable that instantiates
 # an instance. Without this branch the rule would fail every component that takes the
 # new direct route.
-cdifds:RepresentedVariableMustBeInstantiatedShape
+cdifd:RepresentedVariableMustBeInstantiatedShape
     a sh:NodeShape ;
     sh:targetObjectsOf cdif:isDefinedBy_Variable ;
     sh:or (
@@ -219,7 +217,7 @@ cdifds:RepresentedVariableMustBeInstantiatedShape
 # needing sh:prefixes. Until 2026-12-01 the query followed cdif:uses, which stopped carrying a
 # RepresentedVariable on 2026-09-25, so the rule matched nothing (found by the F4 rename sweep).
 # ------------------------------------------------------------
-cdifds:ReferencedStructureImpliesReferencedRVShape
+cdifd:ReferencedStructureImpliesReferencedRVShape
     a sh:NodeShape ;
     sh:targetClass schema:Dataset ;
     sh:sparql [

@@ -6,7 +6,6 @@
 @prefix dcterms:     <http://purl.org/dc/terms/>.
 @prefix spdx: <http://spdx.org/rdf/terms#>.
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
-@base <https://www.ogc.org/rules/template/> .
 
 
 # A schema:DataDownload must say where to get it -- EXCEPT an action result or a
@@ -96,14 +95,18 @@ cdifd:CDIFCollectionDownloadHasPartShape
         sh:message "a DataDownload typed schema:Collection (an archive or bundle) must list its component files in schema:hasPart" ;
     ] .
 
-# Info-level check for dcterms:conformsTo
-<#ConformsToInfo>
+# dcterms:conformsTo on a distribution. Warning, not Info: the implementation
+# guides call it recommended ("Recommended to enable machine-actionable data
+# access"), and a guide's "recommended" is a Warning (review SH-3.5-severity).
+# Until 2026-12-02 this was <#ConformsToInfo>, a relative IRI resolved against
+# the OGC template @base (review SH-1.5-namespaces).
+cdifd:dataDownloadConformsToRecommended
     a sh:NodeShape ;
     sh:targetClass schema:DataDownload ;
     sh:property [
         sh:path dcterms:conformsTo ;
         sh:minCount 1 ;
-        sh:severity sh:Info ;
+        sh:severity sh:Warning ;
         sh:message "Recommended: include dcterms:conformsTo to identify the standard or specification this distribution conforms to." ;
     ] .
 

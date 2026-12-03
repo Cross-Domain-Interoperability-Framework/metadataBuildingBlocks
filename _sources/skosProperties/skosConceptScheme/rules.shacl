@@ -3,25 +3,24 @@
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
-@prefix skosv:  <https://cdif.org/validation/0.1/skos#> .
-@base <https://www.ogc.org/rules/template/> .
+@prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
 
-skosv:ConceptSchemeShape a sh:NodeShape ;
+cdifd:ConceptSchemeShape a sh:NodeShape ;
     sh:targetClass skos:ConceptScheme ;
     sh:nodeKind sh:IRI ;
-    sh:property skosv:schemePrefLabelProperty ;
-    sh:property skosv:schemeHasTopConceptProperty ;
+    sh:property cdifd:schemePrefLabelProperty ;
+    sh:property cdifd:schemeHasTopConceptProperty ;
     sh:message "A SKOS ConceptScheme should have an IRI identifier, a prefLabel, and at least one hasTopConcept."
     .
 
-skosv:schemePrefLabelProperty
+cdifd:schemePrefLabelProperty
     a sh:PropertyShape ;
     sh:path skos:prefLabel ;
     sh:minCount 1 ;
     sh:message "Every skos:ConceptScheme must have at least one skos:prefLabel."
     .
 
-skosv:schemeHasTopConceptProperty
+cdifd:schemeHasTopConceptProperty
     a sh:PropertyShape ;
     sh:path skos:hasTopConcept ;
     sh:minCount 1 ;
@@ -29,7 +28,7 @@ skosv:schemeHasTopConceptProperty
     sh:message "A skos:ConceptScheme should declare at least one skos:hasTopConcept to define the vocabulary entry points."
     .
 
-skosv:schemePrefLabelUniqueLangShape a sh:NodeShape ;
+cdifd:schemePrefLabelUniqueLangShape a sh:NodeShape ;
     sh:targetClass skos:ConceptScheme ;
     sh:property [
         sh:path skos:prefLabel ;

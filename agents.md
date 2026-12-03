@@ -915,6 +915,30 @@ defines none of them.** `cdif:Key`, `cdif:has_PrimaryKey`, `cdif:TextMapping` an
 retrofit workflow for exactly this; it is a real gap, not yet scheduled work, and it interacts with
 the `cdi:`/`cdif:` namespace rule above.
 
+### SHACL shape IRIs and severity
+
+Settled 2026-12-02 (maintainer; review SH-1.5-namespaces, SH-3.5-targeting, SH-3.5-severity).
+
+- **Shape IRIs are `cdifd:`** (`https://cdif.org/validation/0.1/shacl#`). The former
+  `cdifds:` (`.../0.1/data-structure/shacl#`) and `skosv:` (`.../0.1/skos#`) shapes were folded
+  into it; `soso:` stays on the shapes taken from science-on-schema.org, to credit them. No
+  `rules.shacl` declares `@base` any more (64 did, all the OGC template base) and none uses a
+  relative IRI: the one that did, `<#ConformsToInfo>` in `dataDownload`, is now
+  `cdifd:dataDownloadConformsToRecommended`. A versioned w3id namespace for shapes is left for the
+  unscheduled CDIF ontology work: it changes every result's `sh:sourceShape`, so it would be one
+  sweep at a release.
+- **Targeting styles stay mixed on purpose** — `sh:targetClass`, `sh:targetObjectsOf` and SPARQL
+  each fit their case (see *Shape targets* above), and the `schema:name "example ..."` branches in
+  the item-level SPARQL targets stay (CLAUDE.md: without them the standalone block examples select
+  nothing).
+- **Severity:** Violation for what the JSON Schema requires; **Warning for anything an
+  implementation guide calls recommended**; Info only for "may" hints and for checks of a value
+  form a guide offers as one option among several. Profile-conformance advisories are Warning (see
+  *Building Block Conformance URIs*). Applying this rule raised only the distribution
+  `dcterms:conformsTo` shape: every other Info shape checks something the guides call optional
+  (Person `contactPoint`, variable `description`) or a form they merely suggest
+  (`publishingPrinciples` as a LabeledLink, where a string is also allowed).
+
 `bblock.json` allowed values: `status` ∈ {under-development, experimental, stable, superseded, retired, invalid, reserved, submitted}; `itemClass` ∈ {schema, datatype, path, parameter, header, cookie, response, api, model} (we use `schema`). `itemIdentifier` is auto-generated from the `_sources` path — never set it manually.
 
 ## Vocabulary Namespaces
