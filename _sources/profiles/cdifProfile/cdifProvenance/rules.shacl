@@ -41,11 +41,12 @@ cdifd:CDIFProvenanceConformsToShape a sh:NodeShape ;
       a sh:SPARQLTarget ;
         sh:select  """
             PREFIX schema: <http://schema.org/>
-            SELECT ?this
-            WHERE {
-            ?this a schema:Dataset ;
-             schema:additionalType ?at .
-             FILTER( ?at = <http://www.w3.org/ns/dcat#CatalogRecord> )
+            PREFIX dcat: <http://www.w3.org/ns/dcat#>
+            SELECT DISTINCT ?this WHERE {
+                ?this a schema:Dataset ;
+                      schema:additionalType dcat:CatalogRecord .
+                { ?this schema:about ?resource } UNION { ?resource schema:subjectOf ?this }
+                ?resource a schema:Dataset .
             }
         """;
     ] ;

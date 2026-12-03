@@ -21,10 +21,11 @@ cdifd:XasCoreConformsToShape a sh:NodeShape ;
         sh:select  """
             PREFIX schema: <http://schema.org/>
             PREFIX dcat: <http://www.w3.org/ns/dcat#>
-            SELECT ?this
-            WHERE {
-            ?this a schema:Dataset ;
-             schema:additionalType dcat:CatalogRecord .
+            SELECT DISTINCT ?this WHERE {
+                ?this a schema:Dataset ;
+                      schema:additionalType dcat:CatalogRecord .
+                { ?this schema:about ?resource } UNION { ?resource schema:subjectOf ?this }
+                ?resource a schema:Dataset .
             }
         """;
     ] ;
@@ -32,5 +33,9 @@ cdifd:XasCoreConformsToShape a sh:NodeShape ;
         a sh:PropertyShape ;
         sh:path dcterms:conformsTo ;
         sh:hasValue <https://w3id.org/cdif/xasCore/1.2> ;
+        # Warning, as for every other profile (review SH-3.2-template): SHACL cannot
+        # tell whether a record meets a profile. Until 2026-12-02 this had no
+        # severity and so reported as a Violation.
+        sh:severity sh:Warning ;
         sh:message "Metadata record must declare conformance to the CDIF XAS core profile (https://w3id.org/cdif/xasCore/1.2)" ;
     ] .

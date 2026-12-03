@@ -10,12 +10,16 @@
 # advisory, which has nowhere else to live: before it existed, the released
 # discoveryRules.shacl contained no dcterms:conformsTo rule at all.
 #
-# The target deliberately selects the catalog record through schema:subjectOf
-# rather than by matching schema:additionalType "dcat:CatalogRecord" as a
-# string. Records serialize that marker as {"@id": "dcat:CatalogRecord"}, which
-# expands to an IRI, so a literal match selects nothing and the rule silently
-# never fires. cdifManifest, cdifProvenance and cdifDataDescription were in
-# exactly that state until 2026-09-11; they now use the same tolerant filter.
+# One target for every profile's conformance advisory (review SH-3.2-template):
+# a catalog record -- typed schema:Dataset, with schema:additionalType
+# dcat:CatalogRecord matched as the IRI that {"@id": "dcat:CatalogRecord"}
+# expands to (a string-literal match selects nothing) -- of a resource of the
+# profile's type, reached through schema:about OR schema:subjectOf. Either link
+# will do, so a record linked only one way is still advised (until 2026-12-02
+# this one required subjectOf). The resource type is what keeps an embedded
+# codelist's own catalog record, whose resource is a skos:ConceptScheme, from
+# being told to declare a dataset profile; the codelist and concept-scheme
+# advisories use the same query with skos:ConceptScheme.
 cdifd:CDIFDiscoveryConformsToShape a sh:NodeShape ;
     sh:property [ a sh:PropertyShape ;
             sh:path dcterms:conformsTo ;
@@ -27,11 +31,10 @@ cdifd:CDIFDiscoveryConformsToShape a sh:NodeShape ;
     	sh:select """
     		PREFIX schema: <http://schema.org/>
     		PREFIX dcat: <http://www.w3.org/ns/dcat#>
-    		PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-    		SELECT ?this WHERE {
-    			?subject schema:subjectOf ?this .
-    			?subject a schema:Dataset .
-    			?this schema:additionalType ?at .
-    			FILTER( ?at = dcat:CatalogRecord )
+    		SELECT DISTINCT ?this WHERE {
+    		    ?this a schema:Dataset ;
+    		          schema:additionalType dcat:CatalogRecord .
+    		    { ?this schema:about ?resource } UNION { ?resource schema:subjectOf ?this }
+    		    ?resource a schema:Dataset .
     		}
     	""" ] .

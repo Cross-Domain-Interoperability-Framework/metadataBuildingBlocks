@@ -3,7 +3,6 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix schema: <http://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 # Profile-conformance advisory. Kept out of rules.shacl deliberately: this file
 # is collected only when THIS block is the validation target, while rules.shacl
@@ -23,12 +22,12 @@ cdifd:CDIFConceptSchemeConformsToShape a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
                 PREFIX schema: <http://schema.org/>
-                PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
                 PREFIX dcat: <http://www.w3.org/ns/dcat#>
-                SELECT ?this WHERE {
-                    ?scheme schema:subjectOf ?this .
-                    ?scheme a skos:ConceptScheme .
-                    ?this schema:additionalType ?at .
-                    FILTER( ?at = dcat:CatalogRecord )
+                PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+                SELECT DISTINCT ?this WHERE {
+                    ?this a schema:Dataset ;
+                          schema:additionalType dcat:CatalogRecord .
+                    { ?this schema:about ?resource } UNION { ?resource schema:subjectOf ?this }
+                    ?resource a skos:ConceptScheme .
                 }
             """ ] .

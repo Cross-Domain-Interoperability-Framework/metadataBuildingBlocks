@@ -19,8 +19,11 @@ cdifd:CDIFAccessConformsToShape a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ;
             sh:select """
                 PREFIX schema: <http://schema.org/>
-                SELECT ?this WHERE {
-                    ?dataset schema:subjectOf ?this .
-                    ?dataset a schema:Dataset .
+                PREFIX dcat: <http://www.w3.org/ns/dcat#>
+                SELECT DISTINCT ?this WHERE {
+                    ?this a schema:Dataset ;
+                          schema:additionalType dcat:CatalogRecord .
+                    { ?this schema:about ?resource } UNION { ?resource schema:subjectOf ?this }
+                    ?resource a schema:Dataset .
                 }
             """ ] .

@@ -458,14 +458,27 @@ The JSON Schema `contains` remains a hard failure. JSON Schema has no advisory s
 | Building Block | Conformance URI | SHACL Shape |
 |---|---|---|
 | `cdifCore` | `https://w3id.org/cdif/core/2.0` | `sh:hasValue` on existing `metadataProfileProperty` |
-| `CDIFDiscoveryProfile` | `https://w3id.org/cdif/discovery/2.0` | `CDIFDiscoveryProfileConformsToShape` |
-| `cdifDataDescription` | `https://w3id.org/cdif/data_description/2.0` (**conditional** — non-empty `schema:variableMeasured`; see below) | `CDIFDataDescriptionProfileConformsToShape` |
-| `cdifManifest` | `https://w3id.org/cdif/manifest/2.0` | *(no rules.shacl — JSON Schema only)* |
-| `cdifProvenance` | `https://w3id.org/cdif/provenance/2.0` | *(no rules.shacl — JSON Schema only)* |
+| `cdifDiscovery` | `https://w3id.org/cdif/discovery/2.0` | `CDIFDiscoveryConformsToShape` |
+| `cdifDataDescription` | `https://w3id.org/cdif/data_description/2.0` (**conditional** — non-empty `schema:variableMeasured`; see below) | `CDIFDataDescriptionConformsToShape` |
+| `cdifDataStructure` | `https://w3id.org/cdif/data_structure/2.0` | `CDIFDataStructureConformsToShape` |
+| `cdifManifest` | `https://w3id.org/cdif/manifest/2.0` | `CDIFManifestConformsToShape` |
+| `cdifProvenance` | `https://w3id.org/cdif/provenance/2.0` | `CDIFProvenanceConformsToShape` |
 | `cdifAccess` | `https://w3id.org/cdif/access/1.0` (draft) | `CDIFAccessConformsToShape` (in `conformance.shacl`) |
+| `cdifCodelist` | `https://w3id.org/cdif/codelist/2.0` | `CDIFCodelistConformsToShape` (in `conformance.shacl`) |
+| `cdifConceptScheme` | `https://w3id.org/cdif/conceptscheme/2.0` | `CDIFConceptSchemeConformsToShape` (in `conformance.shacl`) |
 | `xasCore` | `https://w3id.org/cdif/xasCore/1.2` | `XasCoreConformsToShape` (XAS mandatory tier) |
 | `xasOptional` | *(none — no conformance claim; see below)* | *(none)* |
-| `cdifNIAID` | `https://w3id.org/cdif/niaid/1.0` (draft, not minted) | *(none; `conformance.json` presence marks it)* |
+| `niaidDataset` (`cdifNIAID`) | `https://w3id.org/cdif/niaid/1.0` (draft, not minted) | `CDIFNIAIDConformsToShape` |
+
+**Every `ConformsToShape` above uses one target** (2026-12-02, review SH-3.2-template): a
+catalog record — typed `schema:Dataset`, `schema:additionalType` `dcat:CatalogRecord` as an IRI —
+of a resource of the profile's type, reached through `schema:about` **or** `schema:subjectOf`.
+The resource type is `schema:Dataset`, or `skos:ConceptScheme` for the codelist and concept-scheme
+shapes; it is what keeps an embedded codelist's own catalog record from being told to declare a
+dataset profile. Copy the query from `cdifDiscovery/rules.shacl` for a new profile. Until that
+date there were four variants: some required the `subjectOf` link, so a record linked only by
+`about` was never advised; two selected any `subjectOf` object with no marker check; and
+`xasCore`'s had no `sh:severity`, so it reported as a Violation.
 
 **URI convention:** Conformance URIs must NOT have a trailing `/` character.
 

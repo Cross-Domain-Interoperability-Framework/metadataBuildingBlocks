@@ -183,9 +183,9 @@ cdifd:cdifDataStructure_inlineStructureShape
 # Conformance advisory. Until now this profile's released SHACL carried only
 # CDIFCodelistConformsToShape, inherited via cdifEnumerationDomain -- so a
 # data-structure record was advised about the codelist profile and never about
-# its own. Targeted through schema:subjectOf rather than by matching
-# schema:additionalType "dcat:CatalogRecord" as a string literal, which no
-# longer matches anything (records serialize that marker as an @id/IRI).
+# its own. Uses the one target every profile's conformance advisory shares
+# (review SH-3.2-template; explained in cdifDiscovery/rules.shacl): the catalog
+# record of a schema:Dataset, reached through schema:about or schema:subjectOf.
 cdifd:CDIFDataStructureConformsToShape a sh:NodeShape ;
 	sh:property [ a sh:PropertyShape ;
 		sh:path dcterms:conformsTo ;
@@ -198,11 +198,11 @@ cdifd:CDIFDataStructureConformsToShape a sh:NodeShape ;
 		sh:select """
 			PREFIX schema: <http://schema.org/>
 			PREFIX dcat: <http://www.w3.org/ns/dcat#>
-			SELECT ?this WHERE {
-				?subject schema:subjectOf ?this .
-				?subject a schema:Dataset .
-				?this schema:additionalType ?at .
-				FILTER( ?at = dcat:CatalogRecord )
+			SELECT DISTINCT ?this WHERE {
+			    ?this a schema:Dataset ;
+			          schema:additionalType dcat:CatalogRecord .
+			    { ?this schema:about ?resource } UNION { ?resource schema:subjectOf ?this }
+			    ?resource a schema:Dataset .
 			}
 		""" ;
 	] .
