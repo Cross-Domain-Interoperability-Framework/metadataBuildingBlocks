@@ -376,7 +376,7 @@
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
     },
     "cdif.bbr.metadata.schemaorgProperties.identifier": {
-      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. The JSON Schema implementation permits the property value\nto be EITHER a plain string (interpreted as the bare identifier value) OR a\nfull schema:PropertyValue object (with explicit @type, propertyID, value).\nConsumers should accept either form.\n",
+      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
       "type": "object",
       "properties": {
         "@type": {
@@ -952,7 +952,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-29"
+        "dateOfLastChange": "2026-12-03"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -979,7 +979,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifConceptOrTerm",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-29"
+        "dateOfLastChange": "2026-12-03"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTerm/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -1263,7 +1263,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifConceptOrTerm",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-29"
+        "dateOfLastChange": "2026-12-03"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTerm/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -1872,13 +1872,13 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-11-29"
+        "dateOfLastChange": "2026-12-03"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
     },
     "cdif.bbr.metadata.schemaorgProperties.identifier_1": {
-      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. The JSON Schema implementation permits the property value\nto be EITHER a plain string (interpreted as the bare identifier value) OR a\nfull schema:PropertyValue object (with explicit @type, propertyID, value).\nConsumers should accept either form.\n",
+      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
       "type": "object",
       "properties": {
         "@type": {
@@ -2532,7 +2532,7 @@
     },
     "cdif:definition": {
       "type": "string",
-      "description": "Natural language statement conveying the meaning of a concept, differentiating it from other concepts. Supports the use of multiple languages and structured text. 'externalDefinition' can't be used if 'definition' is used.",
+      "description": "Natural language statement conveying the meaning of a concept, differentiating it from other concepts. Supports the use of multiple languages and structured text. May be given together with cdif:externalDefinition (review IG-1.5-rvDefExclusive).",
       "x-jsonld-id": "https://w3id.org/cdif/definition"
     },
     "cdif:displayLabel": {
@@ -2634,7 +2634,7 @@
         },
         "cdif:definition": {
           "type": "string",
-          "description": "Natural language statement conveying the meaning of a concept, differentiating it from other concepts. Supports the use of multiple languages and structured text. 'externalDefinition' can't be used if 'definition' is used.",
+          "description": "Natural language statement conveying the meaning of a concept, differentiating it from other concepts. Supports the use of multiple languages and structured text. May be given together with cdif:externalDefinition.",
           "x-jsonld-id": "https://w3id.org/cdif/definition"
         },
         "cdif:displayLabel": {

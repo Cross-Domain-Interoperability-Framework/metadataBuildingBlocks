@@ -249,70 +249,6 @@ x-defs:
       dateOfLastChange: '2026-12-03'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
-  cdif.bbr.metadata.schemaorgProperties.identifier:
-    description: 'Properties for a schema.org identifier (schema:PropertyValue pattern).
-
-      **Union-type policy:** In CDIF profile UML models an attribute typed as
-
-      schema:Identifier / schema:PropertyValue is represented by a single attribute
-
-      of that class type. The JSON Schema implementation permits the property value
-
-      to be EITHER a plain string (interpreted as the bare identifier value) OR a
-
-      full schema:PropertyValue object (with explicit @type, propertyID, value).
-
-      Consumers should accept either form.
-
-      '
-    type: object
-    properties:
-      '@type':
-        type: array
-        items:
-          type: string
-        contains:
-          enum:
-          - schema:PropertyValue
-        minItems: 1
-      schema:propertyID:
-        anyOf:
-        - type: string
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
-        description: In this context for the schema:PropertyValue, this field is an
-          identifier for the identifier schema, e.g. DOI, ARK.  Get values from https://registry.identifiers.org/registry/
-          for interoperability. URI-shape values MUST be serialized as JSON-LD IRI
-          references ({"@id":"..."}) so they participate in RDF entailment; free-label
-          strings remain valid as strings.
-        x-jsonld-id: http://schema.org/propertyID
-      schema:value:
-        type: string
-        description: the identifier string. E.g. 10.5066/F7VX0DMQ
-        x-jsonld-id: http://schema.org/value
-      schema:url:
-        type: string
-        format: uri
-        description: 'web-resolveable string for the identifier; host name part is
-          location of a resolver that will return some representation for the given
-          identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ '
-        x-jsonld-id: http://schema.org/url
-    allOf:
-    - required:
-      - '@type'
-    - anyOf:
-      - required:
-        - schema:value
-      - required:
-        - schema:url
-    x-jsonld-prefixes:
-      schema: http://schema.org/
-    x-bblocks-metadata:
-      itemIdentifier: cdif.bbr.metadata.schemaorgProperties.identifier
-      register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
-      version: '0.1'
-      dateOfLastChange: '2026-12-03'
-    x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
-    x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifKey:
     title: CDIF Key
     description: 'Profile of ddi-cdi Key/PrimaryKey: a CDIF Key is the role of an
@@ -412,7 +348,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-11-29'
+      dateOfLastChange: '2026-12-03'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifConceptOrTerm:
@@ -429,8 +365,72 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifConceptOrTerm
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-11-29'
+      dateOfLastChange: '2026-12-03'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTerm/schema.yaml
+    x-schema-version: https://json-schema.org/draft/2020-12/schema
+  cdif.bbr.metadata.schemaorgProperties.identifier:
+    description: 'Properties for a schema.org identifier (schema:PropertyValue pattern).
+
+      **Union-type policy:** In CDIF profile UML models an attribute typed as
+
+      schema:Identifier / schema:PropertyValue is represented by a single attribute
+
+      of that class type. This block is the schema:PropertyValue object: @type and
+
+      schema:value or schema:url are required. A plain string is accepted only where
+
+      the using schema adds its own string branch, as cdifCore does for the
+
+      Dataset''s schema:identifier (review IG-1.5-schemaIdentifier).
+
+      '
+    type: object
+    properties:
+      '@type':
+        type: array
+        items:
+          type: string
+        contains:
+          enum:
+          - schema:PropertyValue
+        minItems: 1
+      schema:propertyID:
+        anyOf:
+        - type: string
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+        description: In this context for the schema:PropertyValue, this field is an
+          identifier for the identifier schema, e.g. DOI, ARK.  Get values from https://registry.identifiers.org/registry/
+          for interoperability. URI-shape values MUST be serialized as JSON-LD IRI
+          references ({"@id":"..."}) so they participate in RDF entailment; free-label
+          strings remain valid as strings.
+        x-jsonld-id: http://schema.org/propertyID
+      schema:value:
+        type: string
+        description: the identifier string. E.g. 10.5066/F7VX0DMQ
+        x-jsonld-id: http://schema.org/value
+      schema:url:
+        type: string
+        format: uri
+        description: 'web-resolveable string for the identifier; host name part is
+          location of a resolver that will return some representation for the given
+          identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ '
+        x-jsonld-id: http://schema.org/url
+    allOf:
+    - required:
+      - '@type'
+    - anyOf:
+      - required:
+        - schema:value
+      - required:
+        - schema:url
+    x-jsonld-prefixes:
+      schema: http://schema.org/
+    x-bblocks-metadata:
+      itemIdentifier: cdif.bbr.metadata.schemaorgProperties.identifier
+      register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
+      version: '0.1'
+      dateOfLastChange: '2026-12-03'
+    x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable:
     title: DDI-CDI Represented Variable
@@ -512,8 +512,8 @@ x-defs:
         type: string
         description: Natural language statement conveying the meaning of a concept,
           differentiating it from other concepts. Supports the use of multiple languages
-          and structured text. 'externalDefinition' can't be used if 'definition'
-          is used.
+          and structured text. May be given together with cdif:externalDefinition
+          (review IG-1.5-rvDefExclusive).
         x-jsonld-id: https://w3id.org/cdif/definition
       cdif:displayLabel:
         type: array
@@ -592,8 +592,7 @@ x-defs:
             type: string
             description: Natural language statement conveying the meaning of a concept,
               differentiating it from other concepts. Supports the use of multiple
-              languages and structured text. 'externalDefinition' can't be used if
-              'definition' is used.
+              languages and structured text. May be given together with cdif:externalDefinition.
             x-jsonld-id: https://w3id.org/cdif/definition
           cdif:displayLabel:
             type: array
@@ -1838,12 +1837,11 @@ x-defs:
             x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/statistic
           cdi:hasWeight:
             description: The InstanceVariable whose values were used as weights when
-              computing the Statistic entries (inline cdifInstanceVariable node or
-              an @id-reference).
-            anyOf:
-            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifInstanceVariable
-            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+              computing the Statistic entries, as an @id reference to a variable declared
+              in schema:variableMeasured (review IG-1.4-hasWeight).
             x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/hasWeight
+            allOf:
+            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
           cdif:appliesTo:
             type: array
             description: "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s)
@@ -1856,9 +1854,7 @@ x-defs:
               (the direct JSON mapping of the DDI-CDI `InstanceVariable.isDescribedBy`
               association)."
             items:
-              anyOf:
-              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifInstanceVariable
-              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+              $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
             minItems: 1
             x-jsonld-id: https://w3id.org/cdif/appliesTo
           cdif:has_CategoryStatistics:
@@ -1909,12 +1905,11 @@ x-defs:
             minItems: 1
             x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/statistic
           cdi:hasWeight:
-            description: The InstanceVariable whose values were used as weights (inline
-              cdifInstanceVariable node or an @id-reference).
-            anyOf:
-            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifInstanceVariable
-            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+            description: The InstanceVariable whose values were used as weights, as
+              an @id reference to a variable declared in schema:variableMeasured.
             x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/hasWeight
+            allOf:
+            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
         required:
         - '@type'
         - cdi:for
@@ -1938,12 +1933,11 @@ x-defs:
               - cdi:StatisticsCollection
             minItems: 1
           cdi:hasWeight:
-            description: The InstanceVariable whose values were used as weights (inline
-              cdifInstanceVariable node or an @id-reference).
-            anyOf:
-            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifInstanceVariable
-            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+            description: The InstanceVariable whose values were used as weights, as
+              an @id reference to a variable declared in schema:variableMeasured.
             x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/hasWeight
+            allOf:
+            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
           cdif:has_Statistics:
             type: array
             description: 'Statistics nodes carried by this collection (inline or @id-ref).
@@ -1964,9 +1958,7 @@ x-defs:
               on one of the indexed variables, NOT at Dataset level via `cdif:statistics`
               (which is reserved for genuinely dataset-scope aggregates like row count)."
             items:
-              anyOf:
-              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifInstanceVariable
-              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+              $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
             minItems: 1
             x-jsonld-id: https://w3id.org/cdif/indexedBy
         required:
@@ -2829,7 +2821,6 @@ $defs:
         type: array
         items:
           anyOf:
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent/$defs/IdentifierComponent
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent/$defs/MeasureComponent
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent/$defs/AttributeComponent
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent/$defs/DimensionComponent
@@ -2849,10 +2840,13 @@ $defs:
         minItems: 1
         x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
       cdif:has_PrimaryKey:
-        description: Variables in the structure that uniquely identify a record.
-        x-jsonld-id: https://w3id.org/cdif/has_PrimaryKey
-        allOf:
+        description: 'Variables in the structure that uniquely identify a record:
+          an inline cdif:Key or an @id reference to one, so a dataset-level and a
+          structure-level key can be one node (review IG-1.5-pkRef).'
+        anyOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/$defs/PrimaryKey
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+        x-jsonld-id: https://w3id.org/cdif/has_PrimaryKey
       cdif:has_ForeignKey:
         description: Variables whose values identify records in a different dataset.
         type: array
@@ -2917,10 +2911,13 @@ $defs:
         minItems: 3
         x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
       cdif:has_PrimaryKey:
-        description: Variables in the structure that uniquely identify a record.
-        x-jsonld-id: https://w3id.org/cdif/has_PrimaryKey
-        allOf:
+        description: 'Variables in the structure that uniquely identify a record:
+          an inline cdif:Key or an @id reference to one, so a dataset-level and a
+          structure-level key can be one node (review IG-1.5-pkRef).'
+        anyOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/$defs/PrimaryKey
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+        x-jsonld-id: https://w3id.org/cdif/has_PrimaryKey
       cdif:has_ForeignKey:
         description: Variables whose values identify records in a different dataset.
         type: array
@@ -2964,10 +2961,13 @@ $defs:
         minItems: 1
         x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
       cdif:has_PrimaryKey:
-        description: Variables in the structure that uniquely identify a record.
-        x-jsonld-id: https://w3id.org/cdif/has_PrimaryKey
-        allOf:
+        description: 'Variables in the structure that uniquely identify a record:
+          an inline cdif:Key or an @id reference to one, so a dataset-level and a
+          structure-level key can be one node (review IG-1.5-pkRef).'
+        anyOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/$defs/PrimaryKey
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+        x-jsonld-id: https://w3id.org/cdif/has_PrimaryKey
       cdif:has_ForeignKey:
         description: Variables whose values identify records in a different dataset.
         type: array
@@ -2980,65 +2980,6 @@ $defs:
     required:
     - '@type'
     - cdi:has_DataStructureComponent
-  DimensionGroup:
-    type: object
-    description: Collection of dimensions that can be reused across multiple dimensional
-      structures.
-    properties:
-      '@type':
-        type: array
-        items:
-          type: string
-        contains:
-          enum:
-          - cdi:DimensionGroup
-        minItems: 1
-      '@id':
-        type: string
-        description: Identifier for this DimensionGroup node
-      schema:identifier:
-        description: Identifier for objects requiring short- or long-lasting referencing
-          and management.
-        allOf:
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.identifier
-      cdif:name:
-        anyOf:
-        - type: string
-        - type: array
-          items:
-            type: string
-          minItems: 1
-        description: Human understandable name (linguistic signifier, word, phrase,
-          or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context
-          provided to specify usage.
-        x-jsonld-id: https://w3id.org/cdif/name
-      cdi:has_DimensionComponent:
-        description: 'The dimension components this group groups. Named and typed
-          to match the canonical association DimensionGroup_has_DimensionComponent,
-          whose target is cdi:DimensionComponent and not the cdi:DataStructureComponent
-          supertype.
-
-          Was ''cdif:has_DataStructureComponent'' accepting any component, which was
-          wrong twice over: it widened the range to the supertype, and it reused a
-          local name that the four DataStructure classes in this same file spell ''cdi:has_DataStructureComponent''
-          for a different canonical association (DataStructure_has_DataStructureComponent).
-          One local name under two prefixes for two associations. No record used the
-          cdif: spelling -- 0 examples, against 12 for the cdi: one -- so nothing
-          had to be migrated.
-
-          cdi:, not cdif:, because with the item narrowed the value range agrees with
-          the canonical model. Note ddiProperties does not transcribe DimensionGroup,
-          so audit_cdif_vs_ddi.py reports this as CDIF-ONLY: the canonical XMI carries
-          the association, the ddi building block is what is missing.'
-        type: array
-        items:
-          anyOf:
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent/$defs/DimensionComponent
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
-        minItems: 1
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DimensionComponent
-    required:
-    - '@type'
   ForeignKey:
     type: object
     description: 'A set of variables whose values reference a primary key elsewhere.

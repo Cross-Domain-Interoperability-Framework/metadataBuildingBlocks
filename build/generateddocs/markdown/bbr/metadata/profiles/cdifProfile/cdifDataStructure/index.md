@@ -462,11 +462,11 @@ ComponentPosition wrapper.
             cdi:indexes <https://example.org/var/patientId> ;
             cdi:value 1 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/measureName> ;
-            cdi:value 2 ],
-        [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/observedAt> ;
-            cdi:value 3 ] .
+            cdi:value 3 ],
+        [ a cdi:ComponentPosition ;
+            cdi:indexes <https://example.org/var/measureName> ;
+            cdi:value 2 ] .
 
 <https://example.org/struct/vitalsLong/rv/measureValue> a cdi:RepresentedVariable ;
     cdif:hasIntendedDataType "xsd:decimal" ;
@@ -852,11 +852,11 @@ each cell in the cube.
             cdi:indexes <https://example.org/var/productCategory> ;
             cdi:value 3 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/quarter> ;
-            cdi:value 2 ],
-        [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/country> ;
-            cdi:value 1 ] .
+            cdi:value 1 ],
+        [ a cdi:ComponentPosition ;
+            cdi:indexes <https://example.org/var/quarter> ;
+            cdi:value 2 ] .
 
 <https://example.org/struct/salesCube/rv/country> a cdi:RepresentedVariable ;
     cdif:hasIntendedDataType "xsd:string" ;
@@ -1631,7 +1631,6 @@ $defs:
         type: array
         items:
           anyOf:
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/IdentifierComponent
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/MeasureComponent
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/AttributeComponent
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/DimensionComponent
@@ -1650,8 +1649,12 @@ $defs:
         minItems: 1
         x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
       cdif:has_PrimaryKey:
-        description: Variables in the structure that uniquely identify a record.
-        $ref: '#/$defs/PrimaryKey'
+        description: 'Variables in the structure that uniquely identify a record:
+          an inline cdif:Key or an @id reference to one, so a dataset-level and a
+          structure-level key can be one node (review IG-1.5-pkRef).'
+        anyOf:
+        - $ref: '#/$defs/PrimaryKey'
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         x-jsonld-id: https://w3id.org/cdif/has_PrimaryKey
       cdif:has_ForeignKey:
         description: Variables whose values identify records in a different dataset.
@@ -1715,8 +1718,12 @@ $defs:
         minItems: 3
         x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
       cdif:has_PrimaryKey:
-        description: Variables in the structure that uniquely identify a record.
-        $ref: '#/$defs/PrimaryKey'
+        description: 'Variables in the structure that uniquely identify a record:
+          an inline cdif:Key or an @id reference to one, so a dataset-level and a
+          structure-level key can be one node (review IG-1.5-pkRef).'
+        anyOf:
+        - $ref: '#/$defs/PrimaryKey'
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         x-jsonld-id: https://w3id.org/cdif/has_PrimaryKey
       cdif:has_ForeignKey:
         description: Variables whose values identify records in a different dataset.
@@ -1759,8 +1766,12 @@ $defs:
         minItems: 1
         x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
       cdif:has_PrimaryKey:
-        description: Variables in the structure that uniquely identify a record.
-        $ref: '#/$defs/PrimaryKey'
+        description: 'Variables in the structure that uniquely identify a record:
+          an inline cdif:Key or an @id reference to one, so a dataset-level and a
+          structure-level key can be one node (review IG-1.5-pkRef).'
+        anyOf:
+        - $ref: '#/$defs/PrimaryKey'
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         x-jsonld-id: https://w3id.org/cdif/has_PrimaryKey
       cdif:has_ForeignKey:
         description: Variables whose values identify records in a different dataset.
@@ -1774,63 +1785,6 @@ $defs:
     required:
     - '@type'
     - cdi:has_DataStructureComponent
-  DimensionGroup:
-    type: object
-    description: Collection of dimensions that can be reused across multiple dimensional
-      structures.
-    properties:
-      '@type':
-        type: array
-        items:
-          type: string
-        contains:
-          const: cdi:DimensionGroup
-        minItems: 1
-      '@id':
-        type: string
-        description: Identifier for this DimensionGroup node
-      schema:identifier:
-        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
-        description: Identifier for objects requiring short- or long-lasting referencing
-          and management.
-      cdif:name:
-        anyOf:
-        - type: string
-        - type: array
-          items:
-            type: string
-          minItems: 1
-        description: Human understandable name (linguistic signifier, word, phrase,
-          or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context
-          provided to specify usage.
-        x-jsonld-id: https://w3id.org/cdif/name
-      cdi:has_DimensionComponent:
-        description: 'The dimension components this group groups. Named and typed
-          to match the canonical association DimensionGroup_has_DimensionComponent,
-          whose target is cdi:DimensionComponent and not the cdi:DataStructureComponent
-          supertype.
-
-          Was ''cdif:has_DataStructureComponent'' accepting any component, which was
-          wrong twice over: it widened the range to the supertype, and it reused a
-          local name that the four DataStructure classes in this same file spell ''cdi:has_DataStructureComponent''
-          for a different canonical association (DataStructure_has_DataStructureComponent).
-          One local name under two prefixes for two associations. No record used the
-          cdif: spelling -- 0 examples, against 12 for the cdi: one -- so nothing
-          had to be migrated.
-
-          cdi:, not cdif:, because with the item narrowed the value range agrees with
-          the canonical model. Note ddiProperties does not transcribe DimensionGroup,
-          so audit_cdif_vs_ddi.py reports this as CDIF-ONLY: the canonical XMI carries
-          the association, the ddi building block is what is missing.'
-        type: array
-        items:
-          anyOf:
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/DimensionComponent
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        minItems: 1
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DimensionComponent
-    required:
-    - '@type'
   ForeignKey:
     type: object
     description: 'A set of variables whose values reference a primary key elsewhere.
