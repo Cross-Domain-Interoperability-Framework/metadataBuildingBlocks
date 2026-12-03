@@ -1154,10 +1154,6 @@ ex:epma_olivine_001_metadata-record a schema1:Dataset ;
     schema1:actionProcess <https://registry.onegeochemistry.org/methods/jeol-8530f-olivine-v1> ;
     schema1:actionStatus "schema:CompletedActionStatus" ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "Accelerating Voltage" ;
-            schema1:unitText "kV" ;
-            schema1:value 15 ],
-        [ a schema1:PropertyValue ;
             schema1:name "Matrix Correction Model" ;
             schema1:value "ZAF (LINEMU MACs)" ],
         [ a schema1:PropertyValue ;
@@ -1167,6 +1163,10 @@ ex:epma_olivine_001_metadata-record a schema1:Dataset ;
         [ a schema1:PropertyValue ;
             schema1:name "Beam Diameter" ;
             schema1:value "focused (~1 um)" ],
+        [ a schema1:PropertyValue ;
+            schema1:name "Accelerating Voltage" ;
+            schema1:unitText "kV" ;
+            schema1:value 15 ],
         [ a schema1:PropertyValue ;
             schema1:name "Number of Analyses" ;
             schema1:value 142 ] ;
@@ -1204,13 +1204,13 @@ ex:epma_olivine_001_metadata-record a schema1:Dataset ;
                     schema1:name "Grain mounting" ;
                     schema1:position 1 ],
                 [ a schema1:HowToStep ;
-                    schema1:description "Polished mounts coated with ~20 nm amorphous carbon using a Denton DV-502A vacuum evaporator for electrical conductivity." ;
-                    schema1:name "Carbon coating" ;
-                    schema1:position 3 ],
-                [ a schema1:HowToStep ;
                     schema1:description "Mounts ground with SiC paper (240–1200 grit) then polished with diamond suspension (6 um, 3 um, 1 um) to achieve flat, scratch-free surface." ;
                     schema1:name "Grinding and polishing" ;
-                    schema1:position 2 ] ] ;
+                    schema1:position 2 ],
+                [ a schema1:HowToStep ;
+                    schema1:description "Polished mounts coated with ~20 nm amorphous carbon using a Denton DV-502A vacuum evaporator for electrical conductivity." ;
+                    schema1:name "Carbon coating" ;
+                    schema1:position 3 ] ] ;
     schema1:actionStatus "schema:CompletedActionStatus" ;
     schema1:additionalType schema1:CreateAction,
         bios:LabProcess ;
