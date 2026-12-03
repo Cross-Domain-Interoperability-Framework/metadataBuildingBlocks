@@ -3,13 +3,12 @@
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
 @prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
-@prefix skosv:  <https://cdif.org/validation/0.1/skos#> .
-@base <https://www.ogc.org/rules/template/> .
+@prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
 
-skosv:ConceptShape a sh:NodeShape ;
+cdifd:ConceptShape a sh:NodeShape ;
     sh:targetClass skos:Concept ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property skosv:conceptPrefLabelProperty ;
+    sh:property cdifd:conceptPrefLabelProperty ;
     # What a prefLabel IS, kept apart from whether one is present: the presence
     # shape's message ("must have at least one") would misdescribe a label that
     # is there but is a number. The schema allows a string or a language-tagged
@@ -22,14 +21,14 @@ skosv:ConceptShape a sh:NodeShape ;
     sh:message "A SKOS Concept must have at least a prefLabel."
     .
 
-skosv:conceptPrefLabelProperty
+cdifd:conceptPrefLabelProperty
     a sh:PropertyShape ;
     sh:path skos:prefLabel ;
     sh:minCount 1 ;
     sh:message "Every skos:Concept must have at least one skos:prefLabel."
     .
 
-skosv:prefLabelUniqueLangShape a sh:NodeShape ;
+cdifd:prefLabelUniqueLangShape a sh:NodeShape ;
     sh:targetClass skos:Concept ;
     sh:property [
         sh:path skos:prefLabel ;
@@ -37,7 +36,7 @@ skosv:prefLabelUniqueLangShape a sh:NodeShape ;
         sh:message "A Concept should have at most one skos:prefLabel per language tag (SKOS integrity condition S14)."
     ] .
 
-skosv:conceptBroaderNotSelfShape a sh:NodeShape ;
+cdifd:conceptBroaderNotSelfShape a sh:NodeShape ;
     sh:targetClass skos:Concept ;
     sh:sparql [
         sh:message "A Concept must not declare itself as skos:broader (reflexive hierarchy)." ;
