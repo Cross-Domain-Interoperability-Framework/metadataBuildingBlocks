@@ -61,7 +61,38 @@ cdifd:CDIFCodelistConceptShape a sh:NodeShape ;
             sh:datatype xsd:string ;
             sh:minCount 1 ;
             sh:message "skos:notation is required on every concept." ;
-            sh:path skos:notation ] .
+            sh:path skos:notation ] ,
+        # A broader concept should be a skos:Concept (review SH-3.1-clskos). Warning:
+        # the schema types skos:broader as a bare @id reference, so it does not
+        # require this; every concept in a codelist is typed (G2, #151), so the
+        # parent of a narrower concept always satisfies it.
+        [ a sh:PropertyShape ;
+            sh:class skos:Concept ;
+            sh:severity sh:Warning ;
+            sh:message "skos:broader should reference a skos:Concept." ;
+            sh:path skos:broader ] .
+
+# narrower => broader (review SH-3.1-clskos). The schema requires skos:broader on
+# every concept given inline as a skos:narrower value. In RDF an inline concept
+# and a bare reference look alike, so carrying skos:inScheme (which the schema
+# requires of every inline codelist concept, and which a reference lacks) stands
+# in for "inline". The broader must point back at the parent, as the schema's
+# description says; 157 of 157 such concepts in the corpus already do.
+cdifd:CDIFCodelistNarrowerBroaderShape a sh:NodeShape ;
+    sh:targetObjectsOf skos:narrower ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A concept given as a skos:narrower value must declare skos:broader pointing back to its parent ({?parent})." ;
+        sh:select """
+            PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+            SELECT $this ?parent
+            WHERE {
+                ?parent skos:narrower $this .
+                $this skos:inScheme ?scheme .
+                FILTER NOT EXISTS { $this skos:broader ?parent }
+            }
+        """ ;
+    ] .
 
 # prefLabel on a codelist concept, checked here only when the concept is NOT typed
 # skos:Concept. A typed concept is already held to prefLabel by
