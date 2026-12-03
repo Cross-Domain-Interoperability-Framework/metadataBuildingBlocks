@@ -749,6 +749,15 @@ def _deep_merge_inner(base: dict, overlay: dict, in_properties: bool) -> dict:
                 existing_allof.append({"contains": copy.deepcopy(v)})
             else:
                 result[k] = copy.deepcopy(v)
+        elif k == "required" and isinstance(v, list) \
+                and isinstance(result.get(k), list):
+            # Every merge here is a conjunction (allOf flattening, $ref plus
+            # siblings), so both lists' demands hold. Replacing the list let
+            # cdifDiscovery's partial subjectOf patch, required:
+            # [dcterms:conformsTo], erase cdifCore's five, so no composite
+            # required the catalog record's @id, @type, schema:about or
+            # schema:additionalType.
+            result[k] = result[k] + [r for r in v if r not in result[k]]
         else:
             result[k] = copy.deepcopy(v)
     return result
