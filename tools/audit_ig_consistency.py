@@ -313,7 +313,15 @@ def index_schema(schema, base_dir=None):
             if got is not None:
                 target, name, new_dir, new_root = got
                 type_names.add(name)
-                key = (str(new_dir), name)
+                # The fragment is part of the target's identity. `name` comes from
+                # the FILE for an external ref, so without it every
+                # `cdifDataStructureComponent/schema.yaml#/$defs/<X>` shared one key:
+                # after MeasureComponent was indexed, VariableDescriptorComponent
+                # (referenced from the same scope) counted as done and was never
+                # walked, taking cdifDescriptorVariable with it -- five properties
+                # reported "undeclared" and two cardinalities "never required"
+                # (release-guide review V22, 2026-12-04).
+                key = (str(new_dir), name, node["$ref"].partition("#")[2])
                 seen_key = key + (scope, unconditional)
                 # `stack` stops recursive types looping; `done` stops the
                 # exponential re-walk of diamond $ref patterns -- indexing the
@@ -1141,7 +1149,39 @@ def _graph_self_test():
         sch = resolve_schema.load_schema_file(prof / "schema.yaml")
         decl, req_sc, prop_sc, _rep, req_any, groups, unions, _tn = index_schema(sch, prof)
 
+        # Two $defs of ONE external file, referenced from the same scope. The
+        # walker's visited key once ignored the fragment, so the second was
+        # taken for the first and never walked (V22: cdifDataStructureComponent's
+        # VariableDescriptorComponent after MeasureComponent).
+        (root / "components").mkdir()
+        (root / "components" / "schema.yaml").write_text(textwrap.dedent("""            $defs:
+              First:
+                type: object
+                properties:
+                  'ex:inFirst': {type: string}
+              Second:
+                type: object
+                properties:
+                  'ex:inSecond': {type: string}
+                required: ['ex:inSecond']
+            """), encoding="utf-8")
+        frag = root / "fragProfile"
+        frag.mkdir()
+        (frag / "schema.yaml").write_text(textwrap.dedent("""            type: object
+            properties:
+              'ex:part':
+                anyOf:
+                - $ref: '../components/schema.yaml#/$defs/First'
+                - $ref: '../components/schema.yaml#/$defs/Second'
+            """), encoding="utf-8")
+        fsch = resolve_schema.load_schema_file(frag / "schema.yaml")
+        fdecl, _rs, _ps, _r, freq_any, *_ = index_schema(fsch, frag)
+
         checks = [
+            ("every $defs fragment of one file is walked",
+             "ex:inFirst" in fdecl and "ex:inSecond" in fdecl),
+            ("a fragment's own required list is seen",
+             "ex:inSecond" in freq_any),
             ("branch identity survives the chained ref",
              unions.get("schema:serviceType") == {"WebAPI"}),
             ("the other branch is named too",
