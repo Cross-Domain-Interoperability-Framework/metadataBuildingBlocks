@@ -1,6 +1,7 @@
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix schema: <http://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -20,10 +21,25 @@ cdifd:CDIFConceptSchemeShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:message "skos:definition is required on a CDIF concept scheme." ;
             sh:path skos:definition ] ,
+        # SKOS integrity condition S14, as for concepts (prefLabelUniqueLangShape).
         [ a sh:PropertyShape ;
-            sh:class skos:Concept ;
+            sh:uniqueLang true ;
+            sh:message "A concept scheme should have at most one skos:prefLabel per language tag (SKOS integrity condition S14)." ;
+            sh:path skos:prefLabel ] ,
+        # Presence and value are separate shapes, so each message describes its own
+        # failure. The schema allows a top concept inline or as a sealed {"@id"}
+        # reference to a concept defined elsewhere; such a reference is an IRI with no
+        # rdf:type in the graph, so sh:class alone rejected it (release-guide review,
+        # 2026-12-03). A node that is typed must be a skos:Concept.
+        [ a sh:PropertyShape ;
             sh:minCount 1 ;
             sh:message "A concept scheme must declare at least one skos:hasTopConcept." ;
+            sh:path skos:hasTopConcept ] ,
+        [ a sh:PropertyShape ;
+            sh:or ( [ sh:class skos:Concept ]
+                    [ sh:nodeKind sh:IRI ;
+                      sh:property [ sh:path rdf:type ; sh:maxCount 0 ] ] ) ;
+            sh:message "Each skos:hasTopConcept must be a skos:Concept, or an IRI reference to a concept defined elsewhere." ;
             sh:path skos:hasTopConcept ] .
 
 # Concept inside a CDIF concept scheme ($defs/cdifConcept).
