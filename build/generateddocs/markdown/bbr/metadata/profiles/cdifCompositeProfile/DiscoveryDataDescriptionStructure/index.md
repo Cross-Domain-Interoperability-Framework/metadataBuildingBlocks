@@ -439,7 +439,7 @@ optional Attribute) and its own cdif:PrimaryKey.
     "https://creativecommons.org/licenses/by/4.0/"
   ],
   "schema:additionalType": [
-    "https://www.wikidata.org/wiki/Q47652734"
+    {"@id": "https://www.wikidata.org/wiki/Q47652734"}
   ],
   "schema:sameAs": [
     {
@@ -1207,7 +1207,9 @@ optional Attribute) and its own cdif:PrimaryKey.
     "https://creativecommons.org/licenses/by/4.0/"
   ],
   "schema:additionalType": [
-    "https://www.wikidata.org/wiki/Q47652734"
+    {
+      "@id": "https://www.wikidata.org/wiki/Q47652734"
+    }
   ],
   "schema:sameAs": [
     {
@@ -1953,7 +1955,7 @@ optional Attribute) and its own cdif:PrimaryKey.
     prov:used <https://example.org/tool/vitals-aggregator> .
 
 <https://example.org/dataset/vitalsLong> a schema1:Dataset ;
-    schema1:additionalType "https://www.wikidata.org/wiki/Q47652734" ;
+    schema1:additionalType <https://www.wikidata.org/wiki/Q47652734> ;
     schema1:conditionsOfAccess "Open access; no registration required." ;
     schema1:contributor [ a schema1:Role ;
             schema1:contributor <https://orcid.org/0000-0001-8898-3457> ;

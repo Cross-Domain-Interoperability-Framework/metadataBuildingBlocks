@@ -7099,7 +7099,7 @@ its own cdif:hasPhysicalMapping.
   "schema:name": "Daily air temperature observations, Flagstaff Arizona, 2024",
   "schema:description": "Daily mean, min, and max air temperature measured at the Flagstaff Pulliam Airport weather station for the 2024 calendar year. Quality-controlled hourly observations are aggregated to daily summaries. This 'Complete' example is intended to exercise every Data Description profile property at least once.",
   "schema:additionalType": [
-    "https://www.wikidata.org/wiki/Q47652734"
+    {"@id": "https://www.wikidata.org/wiki/Q47652734"}
   ],
   "schema:identifier": {
     "@type": [
@@ -8022,7 +8022,9 @@ its own cdif:hasPhysicalMapping.
   "schema:name": "Daily air temperature observations, Flagstaff Arizona, 2024",
   "schema:description": "Daily mean, min, and max air temperature measured at the Flagstaff Pulliam Airport weather station for the 2024 calendar year. Quality-controlled hourly observations are aggregated to daily summaries. This 'Complete' example is intended to exercise every Data Description profile property at least once.",
   "schema:additionalType": [
-    "https://www.wikidata.org/wiki/Q47652734"
+    {
+      "@id": "https://www.wikidata.org/wiki/Q47652734"
+    }
   ],
   "schema:identifier": {
     "@type": [
@@ -8948,7 +8950,7 @@ its own cdif:hasPhysicalMapping.
             schema1:termCode "mean" ] .
 
 <https://example.org/dataset/airTemperatureFlagstaff-2024> a schema1:Dataset ;
-    schema1:additionalType "https://www.wikidata.org/wiki/Q47652734" ;
+    schema1:additionalType <https://www.wikidata.org/wiki/Q47652734> ;
     schema1:conditionsOfAccess "Open access; no registration required." ;
     schema1:contributor [ a schema1:Role ;
             schema1:contributor <https://orcid.org/0000-0001-8898-3457> ;

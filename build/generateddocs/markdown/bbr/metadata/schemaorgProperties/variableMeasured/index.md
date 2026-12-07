@@ -169,7 +169,7 @@ unitText, unitCode (DefinedTerm), minValue, maxValue, and url (cdif:Reference).
       "schema:name": "Temperature of the water body",
       "schema:identifier": {
         "@type": ["schema:PropertyValue"],
-        "schema:propertyID": "https://vocab.nerc.ac.uk/collection/P01/current/",
+        "schema:propertyID": {"@id": "https://vocab.nerc.ac.uk/collection/P01/current/"},
         "schema:value": "TEMPPR01",
         "schema:url": "https://vocab.nerc.ac.uk/collection/P01/current/TEMPPR01/"
       },
@@ -238,7 +238,9 @@ unitText, unitCode (DefinedTerm), minValue, maxValue, and url (cdif:Reference).
         "@type": [
           "schema:PropertyValue"
         ],
-        "schema:propertyID": "https://vocab.nerc.ac.uk/collection/P01/current/",
+        "schema:propertyID": {
+          "@id": "https://vocab.nerc.ac.uk/collection/P01/current/"
+        },
         "schema:value": "TEMPPR01",
         "schema:url": "https://vocab.nerc.ac.uk/collection/P01/current/TEMPPR01/"
       },
@@ -289,7 +291,7 @@ ex:variableMeasuredComplete_001 a schema1:PropertyValue ;
     schema1:name "sea_water_temperature" ;
     schema1:propertyID [ a schema1:DefinedTerm ;
             schema1:identifier [ a schema1:PropertyValue ;
-                    schema1:propertyID "https://vocab.nerc.ac.uk/collection/P01/current/" ;
+                    schema1:propertyID <https://vocab.nerc.ac.uk/collection/P01/current/> ;
                     schema1:url "https://vocab.nerc.ac.uk/collection/P01/current/TEMPPR01/" ;
                     schema1:value "TEMPPR01" ] ;
             schema1:inDefinedTermSet "https://vocab.nerc.ac.uk/collection/P01/current/" ;
@@ -405,7 +407,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.variableMeasured
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 
