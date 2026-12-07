@@ -12,6 +12,23 @@ It declares `schema:hasPart` in the two places a package needs it:
 Both part shapes carry `schema:about`, so a part that describes another — a codebook, a data
 dictionary, a metadata sidecar — can say which one it describes.
 
+### Dataset-level parts
+
+A dataset with direct `schema:hasPart` is a collection: its `@type` includes `schema:Collection`
+as well as `schema:Dataset`. A part with parts of its own is typed `schema:Collection` too.
+
+Each part is either an `@id` reference or an inline description with an `@type` that is a
+schema.org `CreativeWork` or one of its subclasses. Every inline part must be reachable:
+
+| part | required |
+|---|---|
+| `schema:Dataset` | `@id`, `@type`, `schema:name`, `schema:identifier`, `schema:license` or `schema:conditionsOfAccess`, and `schema:distribution` or `schema:url` |
+| anything else | `@type`, and `schema:url` or `schema:distribution`; `schema:contentUrl` serves on a part typed `schema:DataDownload` |
+
+A `WebAPI` distribution needs `schema:serviceType`, `schema:termsOfService` and a
+`schema:potentialAction` with a name and a target. A member dataset needs no catalog record and no
+`schema:dateModified`; SHACL recommends a description, creator and keywords for it.
+
 ### What it does *not* add
 
 This module **adds no new `schema:distribution` branch.** The base
