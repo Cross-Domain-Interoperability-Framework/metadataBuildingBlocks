@@ -23,6 +23,23 @@ It declares `schema:hasPart` in the two places a package needs it:
 Both part shapes carry `schema:about`, so a part that describes another — a codebook, a data
 dictionary, a metadata sidecar — can say which one it describes.
 
+### Dataset-level parts
+
+A dataset with direct `schema:hasPart` is a collection: its `@type` includes `schema:Collection`
+as well as `schema:Dataset`. A part with parts of its own is typed `schema:Collection` too.
+
+Each part is either an `@id` reference or an inline description with an `@type` that is a
+schema.org `CreativeWork` or one of its subclasses. Every inline part must be reachable:
+
+| part | required |
+|---|---|
+| `schema:Dataset` | `@id`, `@type`, `schema:name`, `schema:identifier`, `schema:license` or `schema:conditionsOfAccess`, and `schema:distribution` or `schema:url` |
+| anything else | `@type`, and `schema:url` or `schema:distribution`; `schema:contentUrl` serves on a part typed `schema:DataDownload` |
+
+A `WebAPI` distribution needs `schema:serviceType`, `schema:termsOfService` and a
+`schema:potentialAction` with a name and a target. A member dataset needs no catalog record and no
+`schema:dateModified`; SHACL recommends a description, creator and keywords for it.
+
 ### What it does *not* add
 
 This module **adds no new `schema:distribution` branch.** The base
@@ -415,6 +432,269 @@ ex:metadata_archive_001 a schema1:Dataset ;
 
 ```
 
+
+### Collection with independently accessible parts
+A dataset typed schema:Collection with direct schema:hasPart members: Dataset
+members (by URL and by web API), a codebook, a download, a nested collection
+and an @id reference.
+#### json
+```json
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "ex": "https://example.org/"
+  },
+  "@type": ["schema:Dataset", "schema:Collection"],
+  "@id": "ex:collection/river-survey",
+  "schema:name": "River survey collection",
+  "schema:subjectOf": {
+    "dcterms:conformsTo": [
+      { "@id": "https://w3id.org/cdif/manifest/2.0" }
+    ]
+  },
+  "schema:hasPart": [
+    {
+      "@id": "ex:dataset/water-chemistry",
+      "@type": ["schema:Dataset"],
+      "schema:name": "Water chemistry measurements",
+      "schema:identifier": "https://example.org/id/water-chemistry",
+      "schema:license": ["https://creativecommons.org/licenses/by/4.0/"],
+      "schema:url": "https://example.org/datasets/water-chemistry"
+    },
+    {
+      "@id": "ex:dataset/discharge",
+      "@type": ["schema:Dataset"],
+      "schema:name": "River discharge time series",
+      "schema:identifier": "https://example.org/id/discharge",
+      "schema:conditionsOfAccess": ["Registration is required."],
+      "schema:distribution": [
+        {
+          "@type": ["schema:WebAPI"],
+          "schema:serviceType": "OGC API - Features",
+          "schema:termsOfService": "Registration is required.",
+          "schema:potentialAction": [
+            {
+              "@type": ["schema:Action"],
+              "schema:name": "Get discharge records",
+              "schema:target": {
+                "@type": ["schema:EntryPoint"],
+                "schema:urlTemplate": "https://example.org/api/discharge/items"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "ex:doc/codebook",
+      "@type": ["schema:CreativeWork"],
+      "schema:name": "Codebook",
+      "schema:url": "https://example.org/docs/codebook.pdf",
+      "schema:about": [{ "@id": "ex:dataset/water-chemistry" }]
+    },
+    {
+      "@id": "ex:file/site-map",
+      "@type": ["schema:DataDownload"],
+      "schema:name": "Site map",
+      "schema:contentUrl": "https://example.org/files/site-map.png"
+    },
+    {
+      "@id": "ex:collection/field-photos",
+      "@type": ["schema:Collection"],
+      "schema:name": "Field photographs",
+      "schema:url": "https://example.org/photos",
+      "schema:hasPart": [
+        {
+          "@id": "ex:image/station-1",
+          "@type": ["schema:ImageObject"],
+          "schema:name": "Station 1",
+          "schema:url": "https://example.org/photos/station-1.jpg"
+        }
+      ]
+    },
+    { "@id": "https://example.org/datasets/rainfall" }
+  ]
+}
+
+```
+
+#### jsonld
+```jsonld
+{
+  "@context": [
+    {
+      "schema": "http://schema.org/",
+      "dcterms": "http://purl.org/dc/terms/"
+    },
+    "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifManifest/context.jsonld",
+    {
+      "schema": "http://schema.org/",
+      "dcterms": "http://purl.org/dc/terms/",
+      "ex": "https://example.org/"
+    }
+  ],
+  "@type": [
+    "schema:Dataset",
+    "schema:Collection"
+  ],
+  "@id": "ex:collection/river-survey",
+  "schema:name": "River survey collection",
+  "schema:subjectOf": {
+    "dcterms:conformsTo": [
+      {
+        "@id": "https://w3id.org/cdif/manifest/2.0"
+      }
+    ]
+  },
+  "schema:hasPart": [
+    {
+      "@id": "ex:dataset/water-chemistry",
+      "@type": [
+        "schema:Dataset"
+      ],
+      "schema:name": "Water chemistry measurements",
+      "schema:identifier": "https://example.org/id/water-chemistry",
+      "schema:license": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "schema:url": "https://example.org/datasets/water-chemistry"
+    },
+    {
+      "@id": "ex:dataset/discharge",
+      "@type": [
+        "schema:Dataset"
+      ],
+      "schema:name": "River discharge time series",
+      "schema:identifier": "https://example.org/id/discharge",
+      "schema:conditionsOfAccess": [
+        "Registration is required."
+      ],
+      "schema:distribution": [
+        {
+          "@type": [
+            "schema:WebAPI"
+          ],
+          "schema:serviceType": "OGC API - Features",
+          "schema:termsOfService": "Registration is required.",
+          "schema:potentialAction": [
+            {
+              "@type": [
+                "schema:Action"
+              ],
+              "schema:name": "Get discharge records",
+              "schema:target": {
+                "@type": [
+                  "schema:EntryPoint"
+                ],
+                "schema:urlTemplate": "https://example.org/api/discharge/items"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@id": "ex:doc/codebook",
+      "@type": [
+        "schema:CreativeWork"
+      ],
+      "schema:name": "Codebook",
+      "schema:url": "https://example.org/docs/codebook.pdf",
+      "schema:about": [
+        {
+          "@id": "ex:dataset/water-chemistry"
+        }
+      ]
+    },
+    {
+      "@id": "ex:file/site-map",
+      "@type": [
+        "schema:DataDownload"
+      ],
+      "schema:name": "Site map",
+      "schema:contentUrl": "https://example.org/files/site-map.png"
+    },
+    {
+      "@id": "ex:collection/field-photos",
+      "@type": [
+        "schema:Collection"
+      ],
+      "schema:name": "Field photographs",
+      "schema:url": "https://example.org/photos",
+      "schema:hasPart": [
+        {
+          "@id": "ex:image/station-1",
+          "@type": [
+            "schema:ImageObject"
+          ],
+          "schema:name": "Station 1",
+          "schema:url": "https://example.org/photos/station-1.jpg"
+        }
+      ]
+    },
+    {
+      "@id": "https://example.org/datasets/rainfall"
+    }
+  ]
+}
+```
+
+#### ttl
+```ttl
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema1: <http://schema.org/> .
+
+<https://example.org/collection/river-survey> a schema1:Collection,
+        schema1:Dataset ;
+    schema1:hasPart <https://example.org/collection/field-photos>,
+        <https://example.org/dataset/discharge>,
+        <https://example.org/dataset/water-chemistry>,
+        <https://example.org/datasets/rainfall>,
+        <https://example.org/doc/codebook>,
+        <https://example.org/file/site-map> ;
+    schema1:name "River survey collection" ;
+    schema1:subjectOf [ dcterms:conformsTo <https://w3id.org/cdif/manifest/2.0> ] .
+
+<https://example.org/collection/field-photos> a schema1:Collection ;
+    schema1:hasPart <https://example.org/image/station-1> ;
+    schema1:name "Field photographs" ;
+    schema1:url "https://example.org/photos" .
+
+<https://example.org/dataset/discharge> a schema1:Dataset ;
+    schema1:conditionsOfAccess "Registration is required." ;
+    schema1:distribution [ a schema1:WebAPI ;
+            schema1:potentialAction [ a schema1:Action ;
+                    schema1:name "Get discharge records" ;
+                    schema1:target [ a schema1:EntryPoint ;
+                            schema1:urlTemplate "https://example.org/api/discharge/items" ] ] ;
+            schema1:serviceType "OGC API - Features" ;
+            schema1:termsOfService "Registration is required." ] ;
+    schema1:identifier "https://example.org/id/discharge" ;
+    schema1:name "River discharge time series" .
+
+<https://example.org/doc/codebook> a schema1:CreativeWork ;
+    schema1:about <https://example.org/dataset/water-chemistry> ;
+    schema1:name "Codebook" ;
+    schema1:url "https://example.org/docs/codebook.pdf" .
+
+<https://example.org/file/site-map> a schema1:DataDownload ;
+    schema1:contentUrl "https://example.org/files/site-map.png" ;
+    schema1:name "Site map" .
+
+<https://example.org/image/station-1> a schema1:ImageObject ;
+    schema1:name "Station 1" ;
+    schema1:url "https://example.org/photos/station-1.jpg" .
+
+<https://example.org/dataset/water-chemistry> a schema1:Dataset ;
+    schema1:identifier "https://example.org/id/water-chemistry" ;
+    schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
+    schema1:name "Water chemistry measurements" ;
+    schema1:url "https://example.org/datasets/water-chemistry" .
+
+
+```
+
 ## Schema
 
 ```yaml
@@ -518,11 +798,24 @@ properties:
           - schema:hasPart
 required:
 - schema:subjectOf
+if:
+  required:
+  - schema:hasPart
+then:
+  required:
+  - '@type'
+  properties:
+    '@type':
+      type: array
+      contains:
+        const: schema:Collection
 $defs:
   Person:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml
   Organization:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml
+  Identifier:
+    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
   Reference:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/labeledLink/schema.yaml
   DataDownload:
@@ -535,14 +828,24 @@ $defs:
       retrievable, so unlike an archive part it may carry its own schema:distribution
       and may be typed schema:DataDownload.
     items:
-      $ref: '#/$defs/resourcePartItem'
+      anyOf:
+      - description: a reference to a part described elsewhere
+        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+      - $ref: '#/$defs/resourcePartItem'
   resourcePartItem:
     type: object
-    description: 'One independently accessible member of a package. Type it for what
-      it is: schema:Dataset for data, schema:CreativeWork for a codebook, methods
-      document or quality report, schema:MediaObject for a browse image. Parts under
-      separate stewardship should carry their own schema:provider, schema:conditionsOfAccess
-      and schema:dateModified, since those are what differ.'
+    description: 'One independently accessible member of a collection, described inline.
+      Type it for what it is: schema:Dataset for data, schema:CreativeWork for a codebook,
+      methods document or quality report, schema:MediaObject for a browse image. Every
+      part must be reachable. A Dataset part also needs @id, schema:name, schema:identifier,
+      schema:license or schema:conditionsOfAccess, and schema:distribution or schema:url;
+      it needs no catalog record. Any other part needs schema:url or schema:distribution,
+      or schema:contentUrl where it is itself a schema:DataDownload. A part with parts
+      of its own is also typed schema:Collection. Parts under separate stewardship
+      should carry their own schema:provider, schema:conditionsOfAccess and schema:dateModified,
+      since those are what differ.'
+    required:
+    - '@type'
     properties:
       '@id':
         type: string
@@ -561,7 +864,7 @@ $defs:
         minItems: 1
         contains:
           type: string
-          pattern: ^(schema:|http://schema\.org/)(CreativeWork|Dataset|DataDownload|DataCatalog|MediaObject|ImageObject|VideoObject|AudioObject|3DModel|DigitalDocument|TextDigitalDocument|SpreadsheetDigitalDocument|PresentationDigitalDocument|NoteDigitalDocument|SoftwareApplication|WebApplication|SoftwareSourceCode|Article|ScholarlyArticle|TechArticle|Report|Book|Chapter|Thesis|Manuscript|Map|WebPage|WebSite|Collection|Course|HowTo|Guide|Legislation|Photograph|Painting|Drawing|Poster|Atlas|Periodical|PublicationIssue|PublicationVolume|CreativeWorkSeries|Review|Comment)$
+          pattern: ^(schema:|http://schema\.org/)(CreativeWork|3DModel|APIReference|AboutPage|AdvertiserContentArticle|AmpStory|AnalysisNewsArticle|Answer|ArchiveComponent|Article|AskPublicNewsArticle|Atlas|AudioObject|AudioObjectSnapshot|Audiobook|BackgroundNewsArticle|Barcode|Blog|BlogPosting|Book|BookSeries|CategoryCodeSet|Certification|Chapter|CheckoutPage|Claim|ClaimReview|Clip|Code|Collection|CollectionPage|ComicCoverArt|ComicIssue|ComicSeries|ComicStory|Comment|CompleteDataFeed|ContactPage|Conversation|CorrectionComment|Course|CoverArt|CreativeWorkSeason|CreativeWorkSeries|Credential|CriticReview|DataCatalog|DataDownload|DataFeed|Dataset|DeclarationOfConformity|DefinedTermSet|Diet|DigitalDocument|DigitalProductPassport|DiscussionForumPosting|Drawing|EducationalOccupationalCredential|EmailMessage|EmployerReview|EnvironmentalProductDeclaration|Episode|ExercisePlan|FAQPage|Game|Guide|HealthTopicContent|HowTo|HowToDirection|HowToSection|HowToStep|HowToTip|HyperToc|HyperTocEntry|ImageGallery|ImageObject|ImageObjectSnapshot|ItemPage|LearningResource|Legislation|LegislationObject|LiveBlogPosting|Manuscript|Map|MathSolver|MediaGallery|MediaObject|MediaReview|MediaReviewItem|MedicalScholarlyArticle|MedicalWebPage|Menu|MenuSection|Message|MobileApplication|Movie|MovieClip|MovieSeries|MusicAlbum|MusicComposition|MusicPlaylist|MusicRecording|MusicRelease|MusicVideoObject|NewsArticle|Newspaper|NoteDigitalDocument|OperatingSystem|OpinionNewsArticle|Painting|Periodical|Photograph|Play|PodcastEpisode|PodcastSeason|PodcastSeries|Poster|PresentationDigitalDocument|ProductCollection|ProfilePage|PublicationIssue|PublicationVolume|QAPage|Question|Quiz|Quotation|RadioClip|RadioEpisode|RadioSeason|RadioSeries|RealEstateListing|Recipe|Recommendation|Report|ReportageNewsArticle|Review|ReviewNewsArticle|RuntimePlatform|SatiricalArticle|ScholarlyArticle|Sculpture|SearchResultsPage|Season|SequentialArt|SheetMusic|ShortStory|SiteNavigationElement|SocialMediaPosting|SoftwareApplication|SoftwareSourceCode|SpecialAnnouncement|SpreadsheetDigitalDocument|Statement|Syllabus|TVClip|TVEpisode|TVSeason|TVSeries|Table|TechArticle|TextDigitalDocument|TextObject|Thesis|UserReview|VideoGallery|VideoGame|VideoGameClip|VideoGameSeries|VideoObject|VideoObjectSnapshot|VisualArtwork|WPAdBlock|WPFooter|WPHeader|WPSideBar|WebApplication|WebContent|WebPage|WebPageElement|WebSite)$
       schema:name:
         type: string
       schema:description:
@@ -572,6 +875,23 @@ $defs:
           type: string
       schema:url:
         type: string
+      schema:contentUrl:
+        type: string
+        description: Download address, on a part that is itself a schema:DataDownload.
+      schema:identifier:
+        description: The identifier for this part, as for the dataset.
+        anyOf:
+        - $ref: '#/$defs/Identifier'
+        - type: string
+      schema:license:
+        type: array
+        description: Licence for this part, as for the dataset.
+        items:
+          anyOf:
+          - type: string
+          - description: a reference to a license definition
+            $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+          - $ref: '#/$defs/Reference'
       schema:about:
         type: array
         description: The part this one is about. Use it on a part that describes another
@@ -612,10 +932,77 @@ $defs:
         type: array
         description: How to retrieve this part -- a download or a web API, as on the
           Dataset.
+        minItems: 1
         items:
           anyOf:
           - $ref: '#/$defs/DataDownload'
           - $ref: '#/$defs/WebAPI'
+    allOf:
+    - if:
+        required:
+        - '@type'
+        properties:
+          '@type':
+            type: array
+            contains:
+              enum:
+              - schema:Dataset
+              - http://schema.org/Dataset
+      then:
+        required:
+        - '@id'
+        - schema:name
+        - schema:identifier
+        allOf:
+        - anyOf:
+          - required:
+            - schema:license
+          - required:
+            - schema:conditionsOfAccess
+        - anyOf:
+          - required:
+            - schema:distribution
+          - required:
+            - schema:url
+      else:
+        anyOf:
+        - required:
+          - schema:url
+        - required:
+          - schema:distribution
+        - required:
+          - schema:contentUrl
+          properties:
+            '@type':
+              type: array
+              contains:
+                enum:
+                - schema:DataDownload
+                - http://schema.org/DataDownload
+    - if:
+        required:
+        - schema:hasPart
+      then:
+        properties:
+          '@type':
+            type: array
+            contains:
+              const: schema:Collection
+    - if:
+        required:
+        - '@type'
+        properties:
+          '@type':
+            type: array
+            not:
+              contains:
+                enum:
+                - schema:DataDownload
+                - http://schema.org/DataDownload
+      then:
+        properties:
+          schema:hasPart:
+            $ref: '#/$defs/resourcePartArray'
   archivePartArray:
     type: array
     description: Array describing the files contained in the archive. Each item represents

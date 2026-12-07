@@ -2165,12 +2165,35 @@
       "required": [
         "schema:subjectOf"
       ],
+      "if": {
+        "required": [
+          "schema:hasPart"
+        ]
+      },
+      "then": {
+        "required": [
+          "@type"
+        ],
+        "properties": {
+          "@type": {
+            "type": "array",
+            "contains": {
+              "enum": [
+                "schema:Collection"
+              ]
+            }
+          }
+        }
+      },
       "$defs": {
         "Person": {
           "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.person"
         },
         "Organization": {
           "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.organization"
+        },
+        "Identifier": {
+          "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.identifier"
         },
         "Reference": {
           "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.labeledLink"
@@ -2185,12 +2208,27 @@
           "type": "array",
           "description": "Array of the resources that make up a package. Each part is independently retrievable, so unlike an archive part it may carry its own schema:distribution and may be typed schema:DataDownload.",
           "items": {
-            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifManifest/$defs/resourcePartItem"
+            "anyOf": [
+              {
+                "description": "a reference to a part described elsewhere",
+                "allOf": [
+                  {
+                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
+                  }
+                ]
+              },
+              {
+                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifManifest/$defs/resourcePartItem"
+              }
+            ]
           }
         },
         "resourcePartItem": {
           "type": "object",
-          "description": "One independently accessible member of a package. Type it for what it is: schema:Dataset for data, schema:CreativeWork for a codebook, methods document or quality report, schema:MediaObject for a browse image. Parts under separate stewardship should carry their own schema:provider, schema:conditionsOfAccess and schema:dateModified, since those are what differ.",
+          "description": "One independently accessible member of a collection, described inline. Type it for what it is: schema:Dataset for data, schema:CreativeWork for a codebook, methods document or quality report, schema:MediaObject for a browse image. Every part must be reachable. A Dataset part also needs @id, schema:name, schema:identifier, schema:license or schema:conditionsOfAccess, and schema:distribution or schema:url; it needs no catalog record. Any other part needs schema:url or schema:distribution, or schema:contentUrl where it is itself a schema:DataDownload. A part with parts of its own is also typed schema:Collection. Parts under separate stewardship should carry their own schema:provider, schema:conditionsOfAccess and schema:dateModified, since those are what differ.",
+          "required": [
+            "@type"
+          ],
           "properties": {
             "@id": {
               "type": "string",
@@ -2205,7 +2243,7 @@
               "minItems": 1,
               "contains": {
                 "type": "string",
-                "pattern": "^(schema:|http://schema\\.org/)(CreativeWork|Dataset|DataDownload|DataCatalog|MediaObject|ImageObject|VideoObject|AudioObject|3DModel|DigitalDocument|TextDigitalDocument|SpreadsheetDigitalDocument|PresentationDigitalDocument|NoteDigitalDocument|SoftwareApplication|WebApplication|SoftwareSourceCode|Article|ScholarlyArticle|TechArticle|Report|Book|Chapter|Thesis|Manuscript|Map|WebPage|WebSite|Collection|Course|HowTo|Guide|Legislation|Photograph|Painting|Drawing|Poster|Atlas|Periodical|PublicationIssue|PublicationVolume|CreativeWorkSeries|Review|Comment)$"
+                "pattern": "^(schema:|http://schema\\.org/)(CreativeWork|3DModel|APIReference|AboutPage|AdvertiserContentArticle|AmpStory|AnalysisNewsArticle|Answer|ArchiveComponent|Article|AskPublicNewsArticle|Atlas|AudioObject|AudioObjectSnapshot|Audiobook|BackgroundNewsArticle|Barcode|Blog|BlogPosting|Book|BookSeries|CategoryCodeSet|Certification|Chapter|CheckoutPage|Claim|ClaimReview|Clip|Code|Collection|CollectionPage|ComicCoverArt|ComicIssue|ComicSeries|ComicStory|Comment|CompleteDataFeed|ContactPage|Conversation|CorrectionComment|Course|CoverArt|CreativeWorkSeason|CreativeWorkSeries|Credential|CriticReview|DataCatalog|DataDownload|DataFeed|Dataset|DeclarationOfConformity|DefinedTermSet|Diet|DigitalDocument|DigitalProductPassport|DiscussionForumPosting|Drawing|EducationalOccupationalCredential|EmailMessage|EmployerReview|EnvironmentalProductDeclaration|Episode|ExercisePlan|FAQPage|Game|Guide|HealthTopicContent|HowTo|HowToDirection|HowToSection|HowToStep|HowToTip|HyperToc|HyperTocEntry|ImageGallery|ImageObject|ImageObjectSnapshot|ItemPage|LearningResource|Legislation|LegislationObject|LiveBlogPosting|Manuscript|Map|MathSolver|MediaGallery|MediaObject|MediaReview|MediaReviewItem|MedicalScholarlyArticle|MedicalWebPage|Menu|MenuSection|Message|MobileApplication|Movie|MovieClip|MovieSeries|MusicAlbum|MusicComposition|MusicPlaylist|MusicRecording|MusicRelease|MusicVideoObject|NewsArticle|Newspaper|NoteDigitalDocument|OperatingSystem|OpinionNewsArticle|Painting|Periodical|Photograph|Play|PodcastEpisode|PodcastSeason|PodcastSeries|Poster|PresentationDigitalDocument|ProductCollection|ProfilePage|PublicationIssue|PublicationVolume|QAPage|Question|Quiz|Quotation|RadioClip|RadioEpisode|RadioSeason|RadioSeries|RealEstateListing|Recipe|Recommendation|Report|ReportageNewsArticle|Review|ReviewNewsArticle|RuntimePlatform|SatiricalArticle|ScholarlyArticle|Sculpture|SearchResultsPage|Season|SequentialArt|SheetMusic|ShortStory|SiteNavigationElement|SocialMediaPosting|SoftwareApplication|SoftwareSourceCode|SpecialAnnouncement|SpreadsheetDigitalDocument|Statement|Syllabus|TVClip|TVEpisode|TVSeason|TVSeries|Table|TechArticle|TextDigitalDocument|TextObject|Thesis|UserReview|VideoGallery|VideoGame|VideoGameClip|VideoGameSeries|VideoObject|VideoObjectSnapshot|VisualArtwork|WPAdBlock|WPFooter|WPHeader|WPSideBar|WebApplication|WebContent|WebPage|WebPageElement|WebSite)$"
               }
             },
             "schema:name": {
@@ -2222,6 +2260,43 @@
             },
             "schema:url": {
               "type": "string"
+            },
+            "schema:contentUrl": {
+              "type": "string",
+              "description": "Download address, on a part that is itself a schema:DataDownload."
+            },
+            "schema:identifier": {
+              "description": "The identifier for this part, as for the dataset.",
+              "anyOf": [
+                {
+                  "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifManifest/$defs/Identifier"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "schema:license": {
+              "type": "array",
+              "description": "Licence for this part, as for the dataset.",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "description": "a reference to a license definition",
+                    "allOf": [
+                      {
+                        "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
+                      }
+                    ]
+                  },
+                  {
+                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifManifest/$defs/Reference"
+                  }
+                ]
+              }
             },
             "schema:about": {
               "type": "array",
@@ -2287,6 +2362,7 @@
             "schema:distribution": {
               "type": "array",
               "description": "How to retrieve this part -- a download or a web API, as on the Dataset.",
+              "minItems": 1,
               "items": {
                 "anyOf": [
                   {
@@ -2298,7 +2374,140 @@
                 ]
               }
             }
-          }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "@type"
+                ],
+                "properties": {
+                  "@type": {
+                    "type": "array",
+                    "contains": {
+                      "enum": [
+                        "schema:Dataset",
+                        "http://schema.org/Dataset"
+                      ]
+                    }
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "@id",
+                  "schema:name",
+                  "schema:identifier"
+                ],
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "schema:license"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "schema:conditionsOfAccess"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "schema:distribution"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "schema:url"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "else": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "schema:url"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "schema:distribution"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "schema:contentUrl"
+                    ],
+                    "properties": {
+                      "@type": {
+                        "type": "array",
+                        "contains": {
+                          "enum": [
+                            "schema:DataDownload",
+                            "http://schema.org/DataDownload"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "schema:hasPart"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "@type": {
+                    "type": "array",
+                    "contains": {
+                      "enum": [
+                        "schema:Collection"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "@type"
+                ],
+                "properties": {
+                  "@type": {
+                    "type": "array",
+                    "not": {
+                      "contains": {
+                        "enum": [
+                          "schema:DataDownload",
+                          "http://schema.org/DataDownload"
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "schema:hasPart": {
+                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifManifest/$defs/resourcePartArray"
+                  }
+                }
+              }
+            }
+          ]
         },
         "archivePartArray": {
           "type": "array",

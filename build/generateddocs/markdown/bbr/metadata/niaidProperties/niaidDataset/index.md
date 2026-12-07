@@ -6817,7 +6817,8 @@ Record dryad_p79tm37 from Dryad Digital Repository (Dryad), as the NIAID Data Di
     "cdifniaid": "https://w3id.org/cdif/niaid/terms/"
   },
   "@type": [
-    "schema:Dataset"
+    "schema:Dataset",
+    "schema:Collection"
   ],
   "@id": "https://data.niaid.nih.gov/resources?id=dryad_p79tm37",
   "schema:subjectOf": {
@@ -7083,7 +7084,8 @@ Record dryad_p79tm37 from Dryad Digital Repository (Dryad), as the NIAID Data Di
     }
   ],
   "@type": [
-    "schema:Dataset"
+    "schema:Dataset",
+    "schema:Collection"
   ],
   "@id": "https://data.niaid.nih.gov/resources?id=dryad_p79tm37",
   "schema:subjectOf": {
@@ -7334,7 +7336,8 @@ Record dryad_p79tm37 from Dryad Digital Repository (Dryad), as the NIAID Data Di
 @prefix schema1: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://data.niaid.nih.gov/resources?id=dryad_p79tm37> a schema1:Dataset ;
+<https://data.niaid.nih.gov/resources?id=dryad_p79tm37> a schema1:Collection,
+        schema1:Dataset ;
     schema1:citation [ a schema1:CreativeWork ;
             schema1:url "http://doi.org/10.1086/707720" ] ;
     schema1:conditionsOfAccess "Open" ;
