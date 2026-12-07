@@ -913,7 +913,7 @@ regression with the shape of a conformance improvement — and `resolve_schema.p
 paths off the filesystem, so a `bblocks://` ref does not resolve here at all.
 
 One thing the collection is right about that this repo has not done: **CDIF mints `cdif:` terms and
-defines none of them.** `cdif:Key`, `cdif:has_PrimaryKey`, `cdif:TextMapping` and the rest bind to
+defines none of them.** `cdif:PrimaryKey`, `cdif:has_PrimaryKey`, `cdif:TextMapping` and the rest bind to
 `https://w3id.org/cdif/` in every context and are published in schemas, but the register holds 92
 `itemClass: schema` + 1 `datatype` and no `model` block, and no `ontology.ttl`. Measured
 2026-09-28: `https://w3id.org/cdif/` returns 200 while `https://w3id.org/cdif/Key` and

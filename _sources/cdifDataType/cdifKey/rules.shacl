@@ -7,7 +7,7 @@
 @prefix cdifd:  <https://cdif.org/validation/0.1/shacl#> .
 
 # ------------------------------------------------------------
-# cdif:Key — ordered set of cdi:InstanceVariables that uniquely
+# cdif:PrimaryKey — ordered set of cdi:InstanceVariables that uniquely
 # identify a data instance. cdif:isComposedOf is an array of
 # cdi:ComponentPosition wrappers, each carrying cdi:indexes (an
 # @id-reference to the variable) and cdi:value (its position in the
@@ -17,13 +17,13 @@
 
 cdifd:cdifKeyShape
 	a sh:NodeShape ;
-	sh:targetClass cdif:Key ;
+	sh:targetClass cdif:PrimaryKey ;
 
 	sh:property [
 		sh:path cdif:isComposedOf ;
 		sh:minCount 1 ;
 		sh:severity sh:Violation ;
-		sh:message "A cdif:Key must have at least one cdif:isComposedOf entry (an @id-reference to a cdi:InstanceVariable)." ;
+		sh:message "A cdif:PrimaryKey must have at least one cdif:isComposedOf entry (an @id-reference to a cdi:InstanceVariable)." ;
 	] ;
 	.
 
@@ -32,7 +32,7 @@ cdifd:cdifKeyShape
 # Schema requires all three, at every site; until 2026-12-02 SHACL checked only that
 # a key had an entry, so an empty wrapper produced no result (review SH-2.4-key).
 # Selected by the property rather than by class, so a position with no @type is still
-# checked. cdif:isComposedOf is used only by cdif:Key and cdif:ForeignKey;
+# checked. cdif:isComposedOf is used only by cdif:PrimaryKey and cdif:ForeignKey;
 # cdifDataStructure, which defines ForeignKey, $refs this block for its PrimaryKey, so
 # every bundle that reaches a ForeignKey carries this shape.
 cdifd:componentPositionShape

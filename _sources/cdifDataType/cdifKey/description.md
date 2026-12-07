@@ -6,7 +6,7 @@ This is a CDIF profile of DDI-CDI's `Key` / `PrimaryKey` concept. Where the cano
 
 ## Structure
 
-- `@type` must contain `"cdif:Key"`.
+- `@type` must contain `"cdif:PrimaryKey"`.
 - `cdif:isComposedOf` is an ordered array of one or more `cdi:ComponentPosition` entries.
 - Each `cdi:ComponentPosition` carries:
   - `cdi:indexes` — an `@id`-only reference to the `cdi:InstanceVariable`, which is declared elsewhere in the document (normally in `schema:variableMeasured`);

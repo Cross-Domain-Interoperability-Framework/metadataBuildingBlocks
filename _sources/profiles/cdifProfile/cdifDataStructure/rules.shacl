@@ -39,7 +39,7 @@ cdifd:cdifDataStructure_abstractStructureShape
 # is stated here where it is checkable.
 #
 # Mirrors the JSON Schema: a foreign key that references nothing is not a
-# foreign key, which is what distinguishes cdif:ForeignKey from cdif:Key.
+# foreign key, which is what distinguishes cdif:ForeignKey from cdif:PrimaryKey.
 cdifd:cdifDataStructure_ForeignKeyShape
 	a sh:NodeShape ;
 	sh:targetClass cdif:ForeignKey ;
@@ -173,11 +173,8 @@ cdifd:cdifDataStructure_inlineStructureShape
 	] ;
 	.
 
-# The cdif:PrimaryKey shape is gone: $defs/PrimaryKey is now a $ref to cdifKey,
-# so these nodes are typed cdif:Key and cdifd:cdifKeyShape -- identical path,
-# minCount and severity -- applies instead, travelling in with that $ref. A shape
-# targeting a class no document carries reports zero violations and is
-# indistinguishable from one that passes, so it is removed rather than left.
+# No primary-key shape here: $defs/PrimaryKey is a $ref to cdifKey, so
+# cdifd:cdifKeyShape, which targets cdif:PrimaryKey, travels in with that $ref.
 
 # Conformance advisory. Until now this profile's released SHACL carried only
 # CDIFCodelistConformsToShape, inherited via cdifEnumerationDomain -- so a
