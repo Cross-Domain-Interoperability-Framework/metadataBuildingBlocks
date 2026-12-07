@@ -20,7 +20,7 @@ Profile for the schema.org implementation of the [Cross Domain Interoperability 
 - **Data description extensions**:
   - `schema:variableMeasured` items at this level require `cdi:InstanceVariable` typing; `cdif:physicalDataType` is optional but recommended
   - `schema:distribution` items may include `cdi:characterSet`, `schema:contentSize` (file size, a string such as `"1.2 MB"`) and `spdx:checksum`
-  - `cdif:has_PrimaryKey` points at a `cdif:Key` node (via the `cdifKey` building block)
+  - `cdif:has_PrimaryKey` points at a `cdif:PrimaryKey` node (via the `cdifKey` building block)
   - `cdif:statistics` carries one or more `cdi:Statistics` bundles or a `cdi:StatisticsCollection` (via the `cdifStatistics` building block)
 
 ### Conformance
@@ -3791,7 +3791,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
   ],
   "cdif:has_PrimaryKey": {
     "@type": [
-      "cdif:Key"
+      "cdif:PrimaryKey"
     ],
     "@id": "ex:gom-water-quality-wide-2025/pk",
     "cdif:isComposedOf": [
@@ -4189,7 +4189,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
   ],
   "cdif:has_PrimaryKey": {
     "@type": [
-      "cdif:Key"
+      "cdif:PrimaryKey"
     ],
     "@id": "ex:gom-water-quality-wide-2025/pk",
     "cdif:isComposedOf": [
@@ -4377,7 +4377,7 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
     schema1:additionalType dcat:CatalogRecord ;
     schema1:sdDatePublished "2025-10-20" .
 
-<https://example.org/gom-water-quality-wide-2025/pk> a cdif:Key ;
+<https://example.org/gom-water-quality-wide-2025/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
             cdi:indexes ex:var-sample-date ;
             cdi:value 2 ],
@@ -4778,7 +4778,7 @@ both validate.
   ],
   "cdif:has_PrimaryKey": {
     "@type": [
-      "cdif:Key"
+      "cdif:PrimaryKey"
     ],
     "@id": "ex:gom-water-quality-wide-2025/pk",
     "cdif:isComposedOf": [
@@ -5165,7 +5165,7 @@ both validate.
   ],
   "cdif:has_PrimaryKey": {
     "@type": [
-      "cdif:Key"
+      "cdif:PrimaryKey"
     ],
     "@id": "ex:gom-water-quality-wide-2025/pk",
     "cdif:isComposedOf": [
@@ -5348,7 +5348,7 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
     schema1:additionalType dcat:CatalogRecord ;
     schema1:sdDatePublished "2025-10-20" .
 
-<https://example.org/gom-water-quality-wide-2025/pk> a cdif:Key ;
+<https://example.org/gom-water-quality-wide-2025/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
             cdi:indexes ex:var-sample-date ;
             cdi:value 2 ],
@@ -7548,7 +7548,7 @@ its own cdif:hasPhysicalMapping.
   "cdif:has_PrimaryKey": {
     "@id": "ex:key/airtemp-flg-2024",
     "@type": [
-      "cdif:Key"
+      "cdif:PrimaryKey"
     ],
     "cdif:isComposedOf": [
       {
@@ -8471,7 +8471,7 @@ its own cdif:hasPhysicalMapping.
   "cdif:has_PrimaryKey": {
     "@id": "ex:key/airtemp-flg-2024",
     "@type": [
-      "cdif:Key"
+      "cdif:PrimaryKey"
     ],
     "cdif:isComposedOf": [
       {
@@ -9149,7 +9149,7 @@ its own cdif:hasPhysicalMapping.
             schema1:value "EAR-1234567" ] ;
     schema1:name "NSF Award EAR-1234567" .
 
-<https://example.org/key/airtemp-flg-2024> a cdif:Key ;
+<https://example.org/key/airtemp-flg-2024> a cdif:PrimaryKey ;
     cdif:isComposedOf <https://example.org/keycomp/observationDate> .
 
 <https://example.org/keycomp/observationDate> a cdi:ComponentPosition ;
@@ -9384,7 +9384,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.DiscoveryDataDescription
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

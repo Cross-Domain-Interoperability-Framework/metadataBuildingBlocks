@@ -431,7 +431,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifCore
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-07'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCore/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery:
@@ -619,11 +619,11 @@ x-defs:
       cdif:has_PrimaryKey:
         anyOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifKey
-        - description: object reference via URI or URI fragment to a cdif:Key defined
-            elsewhere in the same document
+        - description: object reference via URI or URI fragment to a cdif:PrimaryKey
+            defined elsewhere in the same document
           allOf:
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
-        description: 'Primary key of the dataset: a cdif:Key whose cdif:isComposedOf
+        description: 'Primary key of the dataset: a cdif:PrimaryKey whose cdif:isComposedOf
           is an ordered list of cdi:InstanceVariables (from schema:variableMeasured)
           that uniquely identify each data instance. Named cdif:hasPrimaryKey until
           2026-12-01; renamed to match cdif:has_ForeignKey and the structure-level
@@ -845,7 +845,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-07'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure:
@@ -1116,8 +1116,8 @@ x-defs:
             x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
           cdif:has_PrimaryKey:
             description: 'Variables in the structure that uniquely identify a record:
-              an inline cdif:Key or an @id reference to one, so a dataset-level and
-              a structure-level key can be one node (review IG-1.5-pkRef).'
+              an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level
+              and a structure-level key can be one node (review IG-1.5-pkRef).'
             anyOf:
             - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure/$defs/PrimaryKey
             - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
@@ -1187,8 +1187,8 @@ x-defs:
             x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
           cdif:has_PrimaryKey:
             description: 'Variables in the structure that uniquely identify a record:
-              an inline cdif:Key or an @id reference to one, so a dataset-level and
-              a structure-level key can be one node (review IG-1.5-pkRef).'
+              an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level
+              and a structure-level key can be one node (review IG-1.5-pkRef).'
             anyOf:
             - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure/$defs/PrimaryKey
             - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
@@ -1237,8 +1237,8 @@ x-defs:
             x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
           cdif:has_PrimaryKey:
             description: 'Variables in the structure that uniquely identify a record:
-              an inline cdif:Key or an @id reference to one, so a dataset-level and
-              a structure-level key can be one node (review IG-1.5-pkRef).'
+              an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level
+              and a structure-level key can be one node (review IG-1.5-pkRef).'
             anyOf:
             - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure/$defs/PrimaryKey
             - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
@@ -1262,9 +1262,9 @@ x-defs:
           shape. DDI-CDI composes a foreign key from cdi:ForeignKeyComponent nodes,
           each with cdi:correspondsTo and cdi:references; this form composes the variables
           directly, each carrying cdif:position. The prefix is what makes that divergence
-          visible, and it matches the sibling cdif:Key. Until 2026-09-05 the definition
-          required ''cdif:isComposedOf'' while declaring ''cdi:isComposedOf'', so
-          it could only be satisfied by an undeclared and therefore unconstrained
+          visible, and it matches the sibling cdif:PrimaryKey. Until 2026-09-05 the
+          definition required ''cdif:isComposedOf'' while declaring ''cdi:isComposedOf'',
+          so it could only be satisfied by an undeclared and therefore unconstrained
           property.'
         properties:
           '@type':
@@ -1282,12 +1282,13 @@ x-defs:
             type: array
             minItems: 1
             description: 'Ordered list of cdi:ComponentPosition wrappers, one per
-              key component, matching the sibling cdif:Key. The position sits on the
-              wrapper rather than on the variable, and that is load-bearing: an earlier
-              form required cdif:position on the item itself, which made the objectReference
-              branch unsatisfiable, because objectReference is sealed with additionalProperties
-              false. A key could then only be written by inlining whole variables,
-              duplicating what schema:variableMeasured already holds.'
+              key component, matching the sibling cdif:PrimaryKey. The position sits
+              on the wrapper rather than on the variable, and that is load-bearing:
+              an earlier form required cdif:position on the item itself, which made
+              the objectReference branch unsatisfiable, because objectReference is
+              sealed with additionalProperties false. A key could then only be written
+              by inlining whole variables, duplicating what schema:variableMeasured
+              already holds.'
             items:
               type: object
               description: cdi:ComponentPosition wrapper indexing one variable's position
@@ -1337,8 +1338,8 @@ x-defs:
         - cdif:references_PrimaryKey
       PrimaryKey:
         description: Set of variables that uniquely identify a data instance. The
-          same cdif:Key as cdif:has_PrimaryKey takes at dataset level, so a structure-level
-          key and a dataset-level key can be one node referenced twice.
+          same cdif:PrimaryKey as cdif:has_PrimaryKey takes at dataset level, so a
+          structure-level key and a dataset-level key can be one node referenced twice.
         allOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifKey
     x-jsonld-prefixes:
@@ -1348,7 +1349,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-07'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.profiles.cdifProfile.cdifManifest:
@@ -1743,7 +1744,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifManifest
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-07'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifManifest/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.profiles.cdifProfile.cdifProvenance:
@@ -2390,7 +2391,7 @@ x-defs:
     title: Direct data access to a resource via web service
     description: use schema.org Action to document url or url template and parameters
       to request data through a web accessible location. At this point, schema is
-      set up for one action-- an HTTP Get that requests data. The url template parameters
+      set up for one action- an HTTP Get that requests data. The url template parameters
       (in curly brackets '{}') specify query paramters to filter the source data,
       request particular output formats or other aspects of data.
     type: object
@@ -2468,7 +2469,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.webAPI
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-07'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/webAPI/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.person:
@@ -3592,17 +3593,17 @@ x-defs:
           type: string
         contains:
           enum:
-          - cdif:Key
+          - cdif:PrimaryKey
         minItems: 1
       '@id':
         type: string
         description: Identifier for this Key node.
       cdif:isComposedOf:
         type: array
-        description: Ordered list of cdi:ComponentPosition wrappers. Each wrapper
-          carries cdi:indexes (an @id-reference to a cdi:InstanceVariable declared
-          elsewhere in the dataset) and cdi:value (the 1-based integer position in
-          the key).
+        description: Ordered list of 'cdi:ComponentPosition' wrappers. Each wrapper
+          carries 'cdi:indexes' (an @id-reference to a 'cdi:InstanceVariable' declared
+          elsewhere in the dataset) and 'cdi:value' (the 1-based integer position
+          in the key).
         items:
           type: object
           description: ComponentPosition wrapper indexing one variable's position
@@ -3620,14 +3621,14 @@ x-defs:
               type: string
               description: Identifier for this ComponentPosition node.
             cdi:indexes:
-              description: 'The variable this position indexes -- an @id-reference
+              description: The variable this position indexes -- an @id-reference
                 to one declared elsewhere in the document. At dataset level (cdif:has_PrimaryKey)
-                that is a cdi:InstanceVariable in schema:variableMeasured; at data-structure
-                level (cdif:has_PrimaryKey, cdif:has_ForeignKey) it is a cdi:RepresentedVariable
-                in the structure. The value is a bare objectReference either way:
-                a key names variables that are defined once and referenced from the
-                key, so an inline variable here would be a second copy of a node that
-                already exists.'
+                that is a 'cdi:InstanceVariable' in 'schema:variableMeasured'; at
+                data-structure level (cdif:has_PrimaryKey, cdif:has_ForeignKey) it
+                is a cdi:RepresentedVariable in the structure. The value is a bare
+                objectReference either way- a key names variables that are defined
+                once and referenced from the key, so an inline variable here would
+                be a second copy of a node that already exists.
               x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/indexes
               allOf:
               - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
@@ -3659,7 +3660,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifKey
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-07'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifKey/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifStatistics:
@@ -7622,5 +7623,5 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.cdifComplete
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-04'
+  dateOfLastChange: '2026-12-07'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

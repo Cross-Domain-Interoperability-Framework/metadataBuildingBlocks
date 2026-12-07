@@ -16,7 +16,7 @@ The **CDIF Data Structure profile** extends the [Data Description profile](../Di
 ## What it adds beyond Data Description
 
 - **Component subclasses.** [cdifDataStructureComponent](../../../cdifDataType/cdifDataStructureComponent/) defines `cdi:IdentifierComponent`, `cdi:MeasureComponent`, `cdi:AttributeComponent`, `cdi:DimensionComponent`, `cdi:VariableValueComponent`, and `cdi:VariableDescriptorComponent` as Node classes — the structural counterparts to the role values carried directly on InstanceVariables in the Data Description profile.
-- **Polymorphic DataStructure root.** [cdifDataStructure](../../cdifProfile/cdifDataStructure/) carries `cdi:DataStructure`, `cdi:DimensionalDataStructure`, `cdi:LongDataStructure`, and `cdi:WideDataStructure`, plus shared structural types (`cdif:ForeignKey`, `cdi:ForeignKeyComponent`, `cdif:Key`). A primary key is a `cdif:Key` node referenced from `cdif:has_PrimaryKey`; the separate `cdif:PrimaryKey` class was retired.
+- **Polymorphic DataStructure root.** [cdifDataStructure](../../cdifProfile/cdifDataStructure/) carries `cdi:DataStructure`, `cdi:DimensionalDataStructure`, `cdi:LongDataStructure`, and `cdi:WideDataStructure`, plus shared structural types (`cdif:ForeignKey`, `cdi:ForeignKeyComponent`, `cdif:PrimaryKey`). A primary key is a `cdif:PrimaryKey` node referenced from `cdif:has_PrimaryKey`; the separate `cdif:PrimaryKey` class was retired.
 - **Represented variables and value domains.** [cdifRepresentedVariable](../../../cdifDataType/cdifRepresentedVariable/) and [cdifValueDomain](../../../cdifDataType/cdifValueDomain/) provide the conceptual variable definitions and substantive/sentinel value domains referenced from components.
 - **Descriptor variable.** [cdifDescriptorVariable](../../../cdifDataType/cdifDescriptorVariable/) defines the `cdi:DescriptorVariable` + `cdi:DescriptorValueDomain` pattern that maps descriptor-column codes to the RepresentedVariables they name (long-format datasets).
 - **Distribution is structured.** Every `schema:distribution` item must carry `cdi:isStructuredBy` pointing at a Data Structure node (Data Description allows it but does not require it).
@@ -413,7 +413,7 @@ physical layout properties, and inlines a full cdi:LongDataStructure
 via cdi:isStructuredBy — the structure carries all four components
 (matching the LongDataStructure cardinality constraint of exactly one
 each UnitIdentifier / VariableDescriptor / VariableValue plus the
-optional Attribute) and its own cdif:Key.
+optional Attribute) and its own cdif:PrimaryKey.
 #### json
 ```json
 {
@@ -699,7 +699,7 @@ optional Attribute) and its own cdif:Key.
   ],
   "cdif:has_PrimaryKey": {
     "@type": [
-      "cdif:Key"
+      "cdif:PrimaryKey"
     ],
     "@id": "ex:dataset/vitalsLong/pk",
     "cdif:isComposedOf": [
@@ -931,7 +931,7 @@ optional Attribute) and its own cdif:Key.
         ],
         "cdif:has_PrimaryKey": {
           "@type": [
-            "cdif:Key"
+            "cdif:PrimaryKey"
           ],
           "@id": "ex:struct/vitalsLong/pk",
           "cdif:isComposedOf": [
@@ -1467,7 +1467,7 @@ optional Attribute) and its own cdif:Key.
   ],
   "cdif:has_PrimaryKey": {
     "@type": [
-      "cdif:Key"
+      "cdif:PrimaryKey"
     ],
     "@id": "ex:dataset/vitalsLong/pk",
     "cdif:isComposedOf": [
@@ -1699,7 +1699,7 @@ optional Attribute) and its own cdif:Key.
         ],
         "cdif:has_PrimaryKey": {
           "@type": [
-            "cdif:Key"
+            "cdif:PrimaryKey"
           ],
           "@id": "ex:struct/vitalsLong/pk",
           "cdif:isComposedOf": [
@@ -2121,7 +2121,7 @@ optional Attribute) and its own cdif:Key.
     schema1:about <https://example.org/dataset/vitalsLong> ;
     schema1:additionalType dcat:CatalogRecord .
 
-<https://example.org/dataset/vitalsLong/pk> a cdif:Key ;
+<https://example.org/dataset/vitalsLong/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/observedAt> ;
             cdi:value 3 ],
@@ -2155,7 +2155,7 @@ optional Attribute) and its own cdif:Key.
     cdif:hasValuesFrom <https://example.org/struct/vitalsLong/vd/measureName> ;
     cdif:name "measure_name" .
 
-<https://example.org/struct/vitalsLong/pk> a cdif:Key ;
+<https://example.org/struct/vitalsLong/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/observedAt> ;
             cdi:value 3 ],
@@ -2301,7 +2301,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.DiscoveryDataDescriptionStructure
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

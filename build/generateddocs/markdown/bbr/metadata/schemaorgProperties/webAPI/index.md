@@ -778,8 +778,8 @@ $schema: https://json-schema.org/draft/2020-12/schema
 title: Direct data access to a resource via web service
 description: use schema.org Action to document url or url template and parameters
   to request data through a web accessible location. At this point, schema is set
-  up for one action-- an HTTP Get that requests data. The url template parameters
-  (in curly brackets '{}') specify query paramters to filter the source data, request
+  up for one action- an HTTP Get that requests data. The url template parameters (in
+  curly brackets '{}') specify query paramters to filter the source data, request
   particular output formats or other aspects of data.
 type: object
 properties:
@@ -851,7 +851,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.webAPI
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

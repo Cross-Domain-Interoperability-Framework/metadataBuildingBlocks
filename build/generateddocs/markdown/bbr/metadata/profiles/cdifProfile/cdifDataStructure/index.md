@@ -151,7 +151,7 @@ exactly one IdentifierComponent (patient id), exactly one
 VariableDescriptorComponent (the column naming which vital sign is in each
 row), exactly one VariableValueComponent (the value column), plus one
 optional AttributeComponent (observation timestamp) that cdif:qualifies the
-value column. The cdif:Key is given as a flat ordered array of three
+value column. The cdif:PrimaryKey is given as a flat ordered array of three
 @id-references to InstanceVariables — array order is position; no
 ComponentPosition wrapper.
 #### json
@@ -263,7 +263,7 @@ ComponentPosition wrapper.
   ],
   "cdif:has_PrimaryKey": {
     "@type": [
-      "cdif:Key"
+      "cdif:PrimaryKey"
     ],
     "@id": "ex:struct/vitalsLong/pk",
     "cdif:isComposedOf": [
@@ -393,7 +393,7 @@ ComponentPosition wrapper.
   ],
   "cdif:has_PrimaryKey": {
     "@type": [
-      "cdif:Key"
+      "cdif:PrimaryKey"
     ],
     "@id": "ex:struct/vitalsLong/pk",
     "cdif:isComposedOf": [
@@ -457,7 +457,7 @@ ComponentPosition wrapper.
     cdif:hasValuesFrom <https://example.org/struct/vitalsLong/vd/measureName> ;
     cdif:name "measure_name" .
 
-<https://example.org/struct/vitalsLong/pk> a cdif:Key ;
+<https://example.org/struct/vitalsLong/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/observedAt> ;
             cdi:value 3 ],
@@ -497,7 +497,7 @@ ComponentPosition wrapper.
 A cdi:DimensionalDataStructure describing a sales cube. Three
 DimensionComponents form the addressing axes (country, quarter, product
 category), one MeasureComponent holds the sales amount, and one
-AttributeComponent (currency) qualifies the measure. The cdif:Key
+AttributeComponent (currency) qualifies the measure. The cdif:PrimaryKey
 composes the three dimension variables — together they uniquely address
 each cell in the cube.
 #### json
@@ -619,7 +619,7 @@ each cell in the cube.
   ],
   "cdif:has_PrimaryKey": {
     "@type": [
-      "cdif:Key"
+      "cdif:PrimaryKey"
     ],
     "@id": "ex:struct/salesCube/pk",
     "cdif:isComposedOf": [
@@ -783,7 +783,7 @@ each cell in the cube.
   ],
   "cdif:has_PrimaryKey": {
     "@type": [
-      "cdif:Key"
+      "cdif:PrimaryKey"
     ],
     "@id": "ex:struct/salesCube/pk",
     "cdif:isComposedOf": [
@@ -847,7 +847,7 @@ each cell in the cube.
 <https://example.org/struct/salesCube/comp/quarter> a cdi:DimensionComponent ;
     cdif:isDefinedBy_Variable <https://example.org/struct/salesCube/rv/quarter> .
 
-<https://example.org/struct/salesCube/pk> a cdif:Key ;
+<https://example.org/struct/salesCube/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/productCategory> ;
             cdi:value 3 ],
@@ -898,7 +898,7 @@ A cdi:WideDataStructure for a patient-vitals wide table: one
 IdentifierComponent (patientId) identifies the row, three
 MeasureComponents hold systolic BP, diastolic BP, and heart rate as
 separate columns, and one AttributeComponent (observedAt) attaches the
-measurement time to the row. The cdif:Key is a single-element
+measurement time to the row. The cdif:PrimaryKey is a single-element
 array — wide-format rows are uniquely identified by patientId alone.
 #### json
 ```json
@@ -1001,7 +1001,7 @@ array — wide-format rows are uniquely identified by patientId alone.
   ],
   "cdif:has_PrimaryKey": {
     "@type": [
-      "cdif:Key"
+      "cdif:PrimaryKey"
     ],
     "@id": "ex:struct/vitalsWide/pk",
     "cdif:isComposedOf": [
@@ -1129,7 +1129,7 @@ array — wide-format rows are uniquely identified by patientId alone.
   ],
   "cdif:has_PrimaryKey": {
     "@type": [
-      "cdif:Key"
+      "cdif:PrimaryKey"
     ],
     "@id": "ex:struct/vitalsWide/pk",
     "cdif:isComposedOf": [
@@ -1176,7 +1176,7 @@ array — wide-format rows are uniquely identified by patientId alone.
 <https://example.org/struct/vitalsWide/comp/systolicBP> a cdi:MeasureComponent ;
     cdif:isDefinedBy_Variable <https://example.org/struct/vitalsWide/rv/systolicBP> .
 
-<https://example.org/struct/vitalsWide/pk> a cdif:Key ;
+<https://example.org/struct/vitalsWide/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/patientId> ;
             cdi:value 1 ] .
@@ -1213,7 +1213,7 @@ A cdi:WideDataStructure whose siteId is a foreign key into a separate
 sites dataset. The cdif:ForeignKey composes that variable through a
 cdi:ComponentPosition wrapper and names its target with
 cdif:references_PrimaryKey — the property that distinguishes a foreign key from a
-cdif:Key, and which a foreign key cannot omit.
+cdif:PrimaryKey, and which a foreign key cannot omit.
 
 This is the first cdif:ForeignKey instance in the register. Its
 required cdif:references_PrimaryKey had no example and no negative test, so the
@@ -1650,8 +1650,8 @@ $defs:
         x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
       cdif:has_PrimaryKey:
         description: 'Variables in the structure that uniquely identify a record:
-          an inline cdif:Key or an @id reference to one, so a dataset-level and a
-          structure-level key can be one node (review IG-1.5-pkRef).'
+          an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level
+          and a structure-level key can be one node (review IG-1.5-pkRef).'
         anyOf:
         - $ref: '#/$defs/PrimaryKey'
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
@@ -1719,8 +1719,8 @@ $defs:
         x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
       cdif:has_PrimaryKey:
         description: 'Variables in the structure that uniquely identify a record:
-          an inline cdif:Key or an @id reference to one, so a dataset-level and a
-          structure-level key can be one node (review IG-1.5-pkRef).'
+          an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level
+          and a structure-level key can be one node (review IG-1.5-pkRef).'
         anyOf:
         - $ref: '#/$defs/PrimaryKey'
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
@@ -1767,8 +1767,8 @@ $defs:
         x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
       cdif:has_PrimaryKey:
         description: 'Variables in the structure that uniquely identify a record:
-          an inline cdif:Key or an @id reference to one, so a dataset-level and a
-          structure-level key can be one node (review IG-1.5-pkRef).'
+          an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level
+          and a structure-level key can be one node (review IG-1.5-pkRef).'
         anyOf:
         - $ref: '#/$defs/PrimaryKey'
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
@@ -1792,7 +1792,7 @@ $defs:
       shape. DDI-CDI composes a foreign key from cdi:ForeignKeyComponent nodes, each
       with cdi:correspondsTo and cdi:references; this form composes the variables
       directly, each carrying cdif:position. The prefix is what makes that divergence
-      visible, and it matches the sibling cdif:Key. Until 2026-09-05 the definition
+      visible, and it matches the sibling cdif:PrimaryKey. Until 2026-09-05 the definition
       required ''cdif:isComposedOf'' while declaring ''cdi:isComposedOf'', so it could
       only be satisfied by an undeclared and therefore unconstrained property.'
     properties:
@@ -1810,10 +1810,10 @@ $defs:
         type: array
         minItems: 1
         description: 'Ordered list of cdi:ComponentPosition wrappers, one per key
-          component, matching the sibling cdif:Key. The position sits on the wrapper
-          rather than on the variable, and that is load-bearing: an earlier form required
-          cdif:position on the item itself, which made the objectReference branch
-          unsatisfiable, because objectReference is sealed with additionalProperties
+          component, matching the sibling cdif:PrimaryKey. The position sits on the
+          wrapper rather than on the variable, and that is load-bearing: an earlier
+          form required cdif:position on the item itself, which made the objectReference
+          branch unsatisfiable, because objectReference is sealed with additionalProperties
           false. A key could then only be written by inlining whole variables, duplicating
           what schema:variableMeasured already holds.'
         items:
@@ -1861,7 +1861,7 @@ $defs:
     - cdif:references_PrimaryKey
   PrimaryKey:
     description: Set of variables that uniquely identify a data instance. The same
-      cdif:Key as cdif:has_PrimaryKey takes at dataset level, so a structure-level
+      cdif:PrimaryKey as cdif:has_PrimaryKey takes at dataset level, so a structure-level
       key and a dataset-level key can be one node referenced twice.
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifKey/schema.yaml
 x-jsonld-prefixes:
@@ -1871,7 +1871,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

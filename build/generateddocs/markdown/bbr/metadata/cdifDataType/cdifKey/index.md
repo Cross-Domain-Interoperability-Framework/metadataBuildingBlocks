@@ -17,7 +17,7 @@ This is a CDIF profile of DDI-CDI's `Key` / `PrimaryKey` concept. Where the cano
 
 ## Structure
 
-- `@type` must contain `"cdif:Key"`.
+- `@type` must contain `"cdif:PrimaryKey"`.
 - `cdif:isComposedOf` is an ordered array of one or more `cdi:ComponentPosition` entries.
 - Each `cdi:ComponentPosition` carries:
   - `cdi:indexes` — an `@id`-only reference to the `cdi:InstanceVariable`, which is declared elsewhere in the document (normally in `schema:variableMeasured`);
@@ -29,7 +29,7 @@ The `cdi:value` ordering matters for composite (multi-column) keys: it determine
 
 ### Minimal CDIF Key
 Single-component key referencing one cdi:InstanceVariable by @id only.
-This is the smallest valid cdif:Key — schema requires @type=cdif:Key,
+This is the smallest valid cdif:PrimaryKey — schema requires @type=cdif:PrimaryKey,
 a non-empty cdif:isComposedOf array, and each entry carrying
 @type=cdif:ComponentPosition + cdif:indexes + cdif:value.
 #### json
@@ -40,7 +40,7 @@ a non-empty cdif:isComposedOf array, and each entry carrying
     "cdif": "https://w3id.org/cdif/",
     "ex": "https://example.org/"
   },
-  "@type": ["cdif:Key"],
+  "@type": ["cdif:PrimaryKey"],
   "cdif:isComposedOf": [
     {
       "@type": ["cdi:ComponentPosition"],
@@ -68,7 +68,7 @@ a non-empty cdif:isComposedOf array, and each entry carrying
     }
   ],
   "@type": [
-    "cdif:Key"
+    "cdif:PrimaryKey"
   ],
   "cdif:isComposedOf": [
     {
@@ -90,7 +90,7 @@ a non-empty cdif:isComposedOf array, and each entry carrying
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-[] a cdif:Key ;
+[] a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
             cdi:indexes <https://example.org/var/sampleId> ;
             cdi:value 1 ] .
@@ -115,7 +115,7 @@ every property the schema permits including @id on the Key itself.
     "ex": "https://example.org/"
   },
   "@type": [
-    "cdif:Key"
+    "cdif:PrimaryKey"
   ],
   "@id": "ex:dataset/observations/key/primary",
   "cdif:isComposedOf": [
@@ -163,7 +163,7 @@ every property the schema permits including @id on the Key itself.
     }
   ],
   "@type": [
-    "cdif:Key"
+    "cdif:PrimaryKey"
   ],
   "@id": "ex:dataset/observations/key/primary",
   "cdif:isComposedOf": [
@@ -197,7 +197,7 @@ every property the schema permits including @id on the Key itself.
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://example.org/dataset/observations/key/primary> a cdif:Key ;
+<https://example.org/dataset/observations/key/primary> a cdif:PrimaryKey ;
     cdif:isComposedOf <https://example.org/dataset/observations/key/primary/pos/1>,
         <https://example.org/dataset/observations/key/primary/pos/2> .
 
@@ -230,16 +230,16 @@ properties:
     items:
       type: string
     contains:
-      const: cdif:Key
+      const: cdif:PrimaryKey
     minItems: 1
   '@id':
     type: string
     description: Identifier for this Key node.
   cdif:isComposedOf:
     type: array
-    description: Ordered list of cdi:ComponentPosition wrappers. Each wrapper carries
-      cdi:indexes (an @id-reference to a cdi:InstanceVariable declared elsewhere in
-      the dataset) and cdi:value (the 1-based integer position in the key).
+    description: Ordered list of 'cdi:ComponentPosition' wrappers. Each wrapper carries
+      'cdi:indexes' (an @id-reference to a 'cdi:InstanceVariable' declared elsewhere
+      in the dataset) and 'cdi:value' (the 1-based integer position in the key).
     items:
       type: object
       description: ComponentPosition wrapper indexing one variable's position in the
@@ -256,14 +256,14 @@ properties:
           type: string
           description: Identifier for this ComponentPosition node.
         cdi:indexes:
-          description: 'The variable this position indexes -- an @id-reference to
-            one declared elsewhere in the document. At dataset level (cdif:has_PrimaryKey)
-            that is a cdi:InstanceVariable in schema:variableMeasured; at data-structure
+          description: The variable this position indexes -- an @id-reference to one
+            declared elsewhere in the document. At dataset level (cdif:has_PrimaryKey)
+            that is a 'cdi:InstanceVariable' in 'schema:variableMeasured'; at data-structure
             level (cdif:has_PrimaryKey, cdif:has_ForeignKey) it is a cdi:RepresentedVariable
-            in the structure. The value is a bare objectReference either way: a key
+            in the structure. The value is a bare objectReference either way- a key
             names variables that are defined once and referenced from the key, so
             an inline variable here would be a second copy of a node that already
-            exists.'
+            exists.
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
           x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/indexes
         cdi:value:
@@ -293,7 +293,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifKey
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 
