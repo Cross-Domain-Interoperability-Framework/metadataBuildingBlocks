@@ -12,7 +12,7 @@
 # cdifDataStructure — DataStructure (and its Dimensional / Long /
 # Wide variants) plus the shared key structures. Rules mirror the
 # JSON Schema `required` lists: every DataStructure variant must
-# carry cdi:has_DataStructureComponent.
+# carry cdif:hasDataStructureComponent.
 # ------------------------------------------------------------
 
 cdifd:cdifDataStructure_abstractStructureShape
@@ -30,9 +30,9 @@ cdifd:cdifDataStructure_abstractStructureShape
 	.
 
 # cdif:ForeignKey had no shape at all, and its JSON Schema `required`
-# list (@type, cdif:isComposedOf, cdif:references_PrimaryKey) could not be asserted by a
-# negative example: cdif:has_ForeignKey items are anyOf [ForeignKey,
-# objectReference], so a record missing cdif:references_PrimaryKey fails BOTH branches and
+# list (@type, cdif:isComposedOf, cdif:references) could not be asserted by a
+# negative example: cdif:hasForeignKey items are anyOf [ForeignKey,
+# objectReference], so a record missing cdif:references fails BOTH branches and
 # jsonschema reports the union, echoing an instance that no longer contains the
 # word. tools/test_fail_cases.py rates such a case MISDIRECTED, correctly --
 # it asserts nothing. SHACL can target the class directly, so the requirement
@@ -44,10 +44,10 @@ cdifd:cdifDataStructure_ForeignKeyShape
 	a sh:NodeShape ;
 	sh:targetClass cdif:ForeignKey ;
 	sh:property [
-		sh:path cdif:references_PrimaryKey ;
+		sh:path cdif:references ;
 		sh:minCount 1 ;
 		sh:severity sh:Violation ;
-		sh:message "A cdif:ForeignKey must carry cdif:references_PrimaryKey (an @id-reference to the key it points at); a foreign key that references nothing is not a foreign key." ;
+		sh:message "A cdif:ForeignKey must carry cdif:references (an @id-reference to the key it points at); a foreign key that references nothing is not a foreign key." ;
 	] ;
 	sh:property [
 		sh:path cdif:isComposedOf ;
@@ -61,20 +61,20 @@ cdifd:cdifDataStructure_DimensionalDataStructureShape
 	a sh:NodeShape ;
 	sh:targetClass cdi:DimensionalDataStructure ;
 	sh:property [
-		sh:path cdi:has_DataStructureComponent ;
+		sh:path cdif:hasDataStructureComponent ;
 		sh:minCount 1 ;
 		sh:severity sh:Violation ;
-		sh:message "A cdi:DimensionalDataStructure must carry at least one cdi:has_DataStructureComponent." ;
+		sh:message "A cdi:DimensionalDataStructure must carry at least one cdif:hasDataStructureComponent." ;
 	] ;
 	sh:property [
-		sh:path cdi:has_DataStructureComponent ;
+		sh:path cdif:hasDataStructureComponent ;
 		sh:not [ sh:or ( [ sh:class cdi:IdentifierComponent ] [ sh:class cdi:VariableDescriptorComponent ] [ sh:class cdi:VariableValueComponent ] ) ] ;
 		sh:severity sh:Violation ;
 		sh:message "A cdi:DimensionalDataStructure may not have Identifier, VariableDescriptor or VariableValue components." ;
 	] ;
 	# a dimension, or a reference the graph does not describe
 	sh:property [
-		sh:path cdi:has_DataStructureComponent ;
+		sh:path cdif:hasDataStructureComponent ;
 		sh:qualifiedValueShape [ sh:or (
 			[ sh:class cdi:DimensionComponent ]
 			[ sh:not [ sh:property [ sh:path rdf:type ; sh:minCount 1 ] ] ]
@@ -89,19 +89,19 @@ cdifd:cdifDataStructure_LongDataStructureShape
 	a sh:NodeShape ;
 	sh:targetClass cdi:LongDataStructure ;
 	sh:property [
-		sh:path cdi:has_DataStructureComponent ;
+		sh:path cdif:hasDataStructureComponent ;
 		sh:minCount 1 ;
 		sh:severity sh:Violation ;
-		sh:message "A cdi:LongDataStructure must carry at least one cdi:has_DataStructureComponent." ;
+		sh:message "A cdi:LongDataStructure must carry at least one cdif:hasDataStructureComponent." ;
 	] ;
 	sh:property [
-		sh:path cdi:has_DataStructureComponent ;
+		sh:path cdif:hasDataStructureComponent ;
 		sh:not [ sh:or ( [ sh:class cdi:MeasureComponent ] [ sh:class cdi:DimensionComponent ] ) ] ;
 		sh:severity sh:Violation ;
 		sh:message "A cdi:LongDataStructure may not have Measure or Dimension components." ;
 	] ;
 	sh:property [
-		sh:path cdi:has_DataStructureComponent ;
+		sh:path cdif:hasDataStructureComponent ;
 		sh:qualifiedValueShape [ sh:class cdi:IdentifierComponent ] ;
 		sh:qualifiedMinCount 1 ;
 		sh:qualifiedMaxCount 1 ;
@@ -109,7 +109,7 @@ cdifd:cdifDataStructure_LongDataStructureShape
 		sh:message "A cdi:LongDataStructure must have exactly one IdentifierComponent." ;
 	] ;
 	sh:property [
-		sh:path cdi:has_DataStructureComponent ;
+		sh:path cdif:hasDataStructureComponent ;
 		sh:qualifiedValueShape [ sh:class cdi:VariableDescriptorComponent ] ;
 		sh:qualifiedMinCount 1 ;
 		sh:qualifiedMaxCount 1 ;
@@ -117,7 +117,7 @@ cdifd:cdifDataStructure_LongDataStructureShape
 		sh:message "A cdi:LongDataStructure must have exactly one VariableDescriptorComponent." ;
 	] ;
 	sh:property [
-		sh:path cdi:has_DataStructureComponent ;
+		sh:path cdif:hasDataStructureComponent ;
 		sh:qualifiedValueShape [ sh:class cdi:VariableValueComponent ] ;
 		sh:qualifiedMinCount 1 ;
 		sh:qualifiedMaxCount 1 ;
@@ -130,13 +130,13 @@ cdifd:cdifDataStructure_WideDataStructureShape
 	a sh:NodeShape ;
 	sh:targetClass cdi:WideDataStructure ;
 	sh:property [
-		sh:path cdi:has_DataStructureComponent ;
+		sh:path cdif:hasDataStructureComponent ;
 		sh:minCount 1 ;
 		sh:severity sh:Violation ;
-		sh:message "A cdi:WideDataStructure must carry at least one cdi:has_DataStructureComponent." ;
+		sh:message "A cdi:WideDataStructure must carry at least one cdif:hasDataStructureComponent." ;
 	] ;
 	sh:property [
-		sh:path cdi:has_DataStructureComponent ;
+		sh:path cdif:hasDataStructureComponent ;
 		sh:not [ sh:or ( [ sh:class cdi:DimensionComponent ] [ sh:class cdi:VariableDescriptorComponent ] [ sh:class cdi:VariableValueComponent ] ) ] ;
 		sh:severity sh:Violation ;
 		sh:message "A cdi:WideDataStructure may not have Dimension or VariableDescriptor or VariableValue components." ;
@@ -146,7 +146,7 @@ cdifd:cdifDataStructure_WideDataStructureShape
 # ------------------------------------------------------------
 # Inline-only structure (standalone / self-contained description).
 #
-# The JSON Schema permits a distribution's cdi:isStructuredBy to be EITHER an
+# The JSON Schema permits a distribution's cdif:isStructuredBy to be EITHER an
 # inline DataStructure OR an @id reference to one, everywhere. This advisory
 # reports a reference to a structure the document never defines, so a reader
 # knows the structure lives elsewhere. It is a Warning because the schema accepts
@@ -162,12 +162,12 @@ cdifd:cdifDataStructure_inlineStructureShape
 	sh:targetClass schema:Dataset ;
 	sh:severity sh:Warning ;
 	sh:sparql [
-		sh:message "A distribution's cdi:isStructuredBy names a structure that is not defined in this document (no cdi:has_DataStructureComponent on it here). That is allowed when the structure is published elsewhere; otherwise define its components inline or on a node with that @id in this document." ;
+		sh:message "A distribution's cdif:isStructuredBy names a structure that is not defined in this document (no cdif:hasDataStructureComponent on it here). That is allowed when the structure is published elsewhere; otherwise define its components inline or on a node with that @id in this document." ;
 		sh:select """
 			SELECT $this WHERE {
 				$this <http://schema.org/distribution> ?dist .
-				?dist <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isStructuredBy> ?s .
-				FILTER NOT EXISTS { ?s <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent> ?c }
+				?dist <https://w3id.org/cdif/isStructuredBy> ?s .
+				FILTER NOT EXISTS { ?s <https://w3id.org/cdif/hasDataStructureComponent> ?c }
 			}
 		""" ;
 	] ;

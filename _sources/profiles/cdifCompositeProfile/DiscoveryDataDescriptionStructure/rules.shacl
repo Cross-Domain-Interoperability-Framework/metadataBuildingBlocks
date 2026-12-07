@@ -22,7 +22,7 @@
 # cdifDataStructureComponent, cdifRepresentedVariable, cdifValueDomain). This file
 # adds the profile-level cross-cutting rule:
 #
-#   When an InstanceVariable's cdif:isDefinedBy_RepresentedVariable points at a RepresentedVariable, any
+#   When an InstanceVariable's cdif:isDefinedByRepresentedVariable points at a RepresentedVariable, any
 #   represented-variable-level property already specified on the RepresentedVariable
 #   must NOT also be duplicated on the InstanceVariable.
 #
@@ -31,11 +31,11 @@
 # subset check, so we use the simplification: any overlap is forbidden.
 #
 # It also adds two structural-integrity rules for RepresentedVariables that are
-# referenced by a DataStructureComponent (cdif:isDefinedBy_Variable):
+# referenced by a DataStructureComponent (cdif:isDefinedByRepresentedVariable):
 #   - each such RepresentedVariable must have a stable @id (be an IRI node, not an
 #     inline blank node), so that it can be referenced; and
 #   - each such RepresentedVariable must be instantiated by at least one
-#     InstanceVariable via cdif:isDefinedBy_RepresentedVariable.
+#     InstanceVariable via cdif:isDefinedByRepresentedVariable.
 # These are SHACL-only (no JSON Schema equivalent): they are cross-reference
 # coverage/identity constraints that JSON Schema cannot express.
 
@@ -49,7 +49,7 @@ cdifd:NoDuplicateHasIntendedDataTypeShape
             SELECT DISTINCT ?this
             WHERE {
                 ?this a cdi:InstanceVariable .
-                ?this cdif:isDefinedBy_RepresentedVariable ?rv .
+                ?this cdif:isDefinedByRepresentedVariable ?rv .
                 ?rv a cdi:RepresentedVariable .
                 ?rv cdif:hasIntendedDataType ?val .
             }""" ;
@@ -58,7 +58,7 @@ cdifd:NoDuplicateHasIntendedDataTypeShape
         sh:path cdif:hasIntendedDataType ;
         sh:maxCount 0 ;
         sh:severity sh:Violation ;
-        sh:message "cdif:hasIntendedDataType is already defined on the RepresentedVariable that this InstanceVariable cdif:isDefinedBy_RepresentedVariable; remove the duplicate from the InstanceVariable." ;
+        sh:message "cdif:hasIntendedDataType is already defined on the RepresentedVariable that this InstanceVariable cdif:isDefinedByRepresentedVariable; remove the duplicate from the InstanceVariable." ;
     ]
     .
 
@@ -72,7 +72,7 @@ cdifd:NoDuplicateDescribedUnitOfMeasureShape
             SELECT DISTINCT ?this
             WHERE {
                 ?this a cdi:InstanceVariable .
-                ?this cdif:isDefinedBy_RepresentedVariable ?rv .
+                ?this cdif:isDefinedByRepresentedVariable ?rv .
                 ?rv a cdi:RepresentedVariable .
                 ?rv cdif:describedUnitOfMeasure ?val .
             }""" ;
@@ -81,15 +81,11 @@ cdifd:NoDuplicateDescribedUnitOfMeasureShape
         sh:path cdif:describedUnitOfMeasure ;
         sh:maxCount 0 ;
         sh:severity sh:Violation ;
-        sh:message "cdif:describedUnitOfMeasure is already defined on the RepresentedVariable that this InstanceVariable cdif:isDefinedBy_RepresentedVariable; remove the duplicate from the InstanceVariable." ;
+        sh:message "cdif:describedUnitOfMeasure is already defined on the RepresentedVariable that this InstanceVariable cdif:isDefinedByRepresentedVariable; remove the duplicate from the InstanceVariable." ;
     ]
     .
 
 cdifd:NoDuplicateSimpleUnitOfMeasureShape
-# Note: on InstanceVariable the property is cdif:simpleUnitOfMeasure (cdif: namespace);
-# on RepresentedVariable it is cdi:simpleUnitOfMeasure (cdi: namespace). The rule
-# fires when EITHER form is present on the RepresentedVariable, treating them as the
-# same conceptual property.
     a sh:NodeShape ;
     sh:target [
         a sh:SPARQLTarget ;
@@ -99,16 +95,16 @@ cdifd:NoDuplicateSimpleUnitOfMeasureShape
             SELECT DISTINCT ?this
             WHERE {
                 ?this a cdi:InstanceVariable .
-                ?this cdif:isDefinedBy_RepresentedVariable ?rv .
+                ?this cdif:isDefinedByRepresentedVariable ?rv .
                 ?rv a cdi:RepresentedVariable .
-                { ?rv cdi:simpleUnitOfMeasure ?val } UNION { ?rv cdif:simpleUnitOfMeasure ?val }
+                ?rv cdif:simpleUnitOfMeasure ?val .
             }""" ;
     ] ;
     sh:property [
         sh:path cdif:simpleUnitOfMeasure ;
         sh:maxCount 0 ;
         sh:severity sh:Violation ;
-        sh:message "A simple unit of measure is already defined on the RepresentedVariable that this InstanceVariable cdif:isDefinedBy_RepresentedVariable; remove the duplicate cdif:simpleUnitOfMeasure from the InstanceVariable." ;
+        sh:message "A simple unit of measure is already defined on the RepresentedVariable that this InstanceVariable cdif:isDefinedByRepresentedVariable; remove the duplicate cdif:simpleUnitOfMeasure from the InstanceVariable." ;
     ]
     .
 
@@ -122,16 +118,16 @@ cdifd:NoDuplicateTakesSentinelValuesFromShape
             SELECT DISTINCT ?this
             WHERE {
                 ?this a cdi:InstanceVariable .
-                ?this cdif:isDefinedBy_RepresentedVariable ?rv .
+                ?this cdif:isDefinedByRepresentedVariable ?rv .
                 ?rv a cdi:RepresentedVariable .
-                ?rv cdi:takesSentinelValuesFrom ?val .
+                ?rv cdif:takesSentinelValuesFrom ?val .
             }""" ;
     ] ;
     sh:property [
-        sh:path cdi:takesSentinelValuesFrom ;
+        sh:path cdif:takesSentinelValuesFrom ;
         sh:maxCount 0 ;
         sh:severity sh:Violation ;
-        sh:message "cdi:takesSentinelValuesFrom is already defined on the RepresentedVariable that this InstanceVariable cdif:isDefinedBy_RepresentedVariable; remove the duplicate from the InstanceVariable." ;
+        sh:message "cdif:takesSentinelValuesFrom is already defined on the RepresentedVariable that this InstanceVariable cdif:isDefinedByRepresentedVariable; remove the duplicate from the InstanceVariable." ;
     ]
     .
 
@@ -145,16 +141,16 @@ cdifd:NoDuplicateTakesSubstantiveValuesFromShape
             SELECT DISTINCT ?this
             WHERE {
                 ?this a cdi:InstanceVariable .
-                ?this cdif:isDefinedBy_RepresentedVariable ?rv .
+                ?this cdif:isDefinedByRepresentedVariable ?rv .
                 ?rv a cdi:RepresentedVariable .
-                ?rv cdi:takesSubstantiveValuesFrom ?val .
+                ?rv cdif:takesSubstantiveValuesFrom ?val .
             }""" ;
     ] ;
     sh:property [
-        sh:path cdi:takesSubstantiveValuesFrom ;
+        sh:path cdif:takesSubstantiveValuesFrom ;
         sh:maxCount 0 ;
         sh:severity sh:Violation ;
-        sh:message "cdi:takesSubstantiveValuesFrom is already defined on the RepresentedVariable that this InstanceVariable cdif:isDefinedBy_RepresentedVariable; remove the duplicate from the InstanceVariable." ;
+        sh:message "cdif:takesSubstantiveValuesFrom is already defined on the RepresentedVariable that this InstanceVariable cdif:isDefinedByRepresentedVariable; remove the duplicate from the InstanceVariable." ;
     ]
     .
 
@@ -170,50 +166,70 @@ cdifd:NoDuplicateTakesSubstantiveValuesFromShape
 
 # A RepresentedVariable referenced by a DataStructureComponent must be identified
 # by a stable @id (an IRI node), not an inline blank node. Without an @id it
-# cannot be the target of an InstanceVariable's cdif:isDefinedBy_RepresentedVariable, which the next rule
-# requires. Targets the objects of cdif:isDefinedBy_Variable directly,
+# cannot be the target of an InstanceVariable's cdif:isDefinedByRepresentedVariable, which the next rule
+# requires. Targets the objects of cdif:isDefinedByRepresentedVariable directly,
 # so it applies whether the RepresentedVariable is inlined or referenced by @id.
 cdifd:RepresentedVariableMustHaveStableIdShape
     a sh:NodeShape ;
-    sh:targetObjectsOf cdif:isDefinedBy_Variable ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
+            PREFIX cdif: <https://w3id.org/cdif/>
+            SELECT DISTINCT ?this
+            WHERE {
+                ?component cdif:isDefinedByRepresentedVariable ?this .
+                FILTER NOT EXISTS { ?component a cdi:InstanceVariable }
+            }""" ;
+    ] ;
     sh:nodeKind sh:IRI ;
     sh:severity sh:Violation ;
-    sh:message "A RepresentedVariable referenced by a DataStructureComponent (cdif:isDefinedBy_Variable) must be identified by a stable @id (IRI), not an inline blank node, so that an InstanceVariable can reference it via cdif:isDefinedBy_RepresentedVariable." ;
+    sh:message "A RepresentedVariable referenced by a DataStructureComponent (cdif:isDefinedByRepresentedVariable) must be identified by a stable @id (IRI), not an inline blank node, so that an InstanceVariable can reference it via cdif:isDefinedByRepresentedVariable." ;
     .
 
 # Every RepresentedVariable referenced by a DataStructureComponent must also be
-# instantiated: at least one InstanceVariable must reference it via cdif:isDefinedBy_RepresentedVariable.
-# Uses the inverse of cdif:isDefinedBy_RepresentedVariable from the RepresentedVariable (the target object)
+# instantiated: at least one InstanceVariable must reference it via cdif:isDefinedByRepresentedVariable.
+# Uses the inverse of cdif:isDefinedByRepresentedVariable from the RepresentedVariable (the target object)
 # and requires at least one such subject typed cdi:InstanceVariable.
 #
-# The sh:or exists because cdif:isDefinedBy_Variable now also accepts an
+# The sh:or exists because cdif:isDefinedByRepresentedVariable now also accepts an
 # InstanceVariable directly. Such a target is already an instance, so requiring a
-# further InstanceVariable to cdif:isDefinedBy_RepresentedVariable it would demand a variable that instantiates
+# further InstanceVariable to cdif:isDefinedByRepresentedVariable it would demand a variable that instantiates
 # an instance. Without this branch the rule would fail every component that takes the
 # new direct route.
 cdifd:RepresentedVariableMustBeInstantiatedShape
     a sh:NodeShape ;
-    sh:targetObjectsOf cdif:isDefinedBy_Variable ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
+            PREFIX cdif: <https://w3id.org/cdif/>
+            SELECT DISTINCT ?this
+            WHERE {
+                ?component cdif:isDefinedByRepresentedVariable ?this .
+                FILTER NOT EXISTS { ?component a cdi:InstanceVariable }
+            }""" ;
+    ] ;
     sh:or (
         [ sh:class cdi:InstanceVariable ]
         [ sh:property [
-            sh:path [ sh:inversePath cdif:isDefinedBy_RepresentedVariable ] ;
+            sh:path [ sh:inversePath cdif:isDefinedByRepresentedVariable ] ;
             sh:qualifiedValueShape [ sh:class cdi:InstanceVariable ] ;
             sh:qualifiedMinCount 1 ;
         ] ]
     ) ;
     sh:severity sh:Violation ;
-    sh:message "This RepresentedVariable is referenced by a DataStructureComponent (cdif:isDefinedBy_Variable) but no InstanceVariable references it via cdif:isDefinedBy_RepresentedVariable. Add an InstanceVariable in schema:variableMeasured whose cdif:isDefinedBy_RepresentedVariable points at this RepresentedVariable, or point the component straight at the InstanceVariable." ;
+    sh:message "This RepresentedVariable is referenced by a DataStructureComponent (cdif:isDefinedByRepresentedVariable) but no InstanceVariable references it via cdif:isDefinedByRepresentedVariable. Add an InstanceVariable in schema:variableMeasured whose cdif:isDefinedByRepresentedVariable points at this RepresentedVariable, or point the component straight at the InstanceVariable." ;
     .
 
 # ------------------------------------------------------------
 # RepresentedVariable reference cascade.
 #
-# If a distribution references an external data structure (cdi:isStructuredBy is
-# a bare @id reference, i.e. it carries no cdi:has_DataStructureComponent here),
+# If a distribution references an external data structure (cdif:isStructuredBy is
+# a bare @id reference, i.e. it carries no cdif:hasDataStructureComponent here),
 # then the structure's RepresentedVariables live in that external structure. So
 # the dataset's InstanceVariables must reference them by @id, NOT inline a
-# cdi:RepresentedVariable object via cdif:isDefinedBy_RepresentedVariable. SPARQL uses full IRIs to avoid
+# cdi:RepresentedVariable object via cdif:isDefinedByRepresentedVariable. SPARQL uses full IRIs to avoid
 # needing sh:prefixes. Until 2026-12-01 the query followed cdif:uses, which stopped carrying a
 # RepresentedVariable on 2026-09-25, so the rule matched nothing (found by the F4 rename sweep).
 # ------------------------------------------------------------
@@ -222,14 +238,14 @@ cdifd:ReferencedStructureImpliesReferencedRVShape
     sh:targetClass schema:Dataset ;
     sh:sparql [
         sh:severity sh:Violation ;
-        sh:message "This dataset references an external data structure (cdi:isStructuredBy is a bare @id reference), so its RepresentedVariables belong to that external structure: an InstanceVariable's cdif:isDefinedBy_RepresentedVariable must be an @id reference, not an inline cdi:RepresentedVariable." ;
+        sh:message "This dataset references an external data structure (cdif:isStructuredBy is a bare @id reference), so its RepresentedVariables belong to that external structure: an InstanceVariable's cdif:isDefinedByRepresentedVariable must be an @id reference, not an inline cdi:RepresentedVariable." ;
         sh:select """
             SELECT $this WHERE {
                 $this <http://schema.org/distribution> ?dist .
-                ?dist <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isStructuredBy> ?s .
-                FILTER NOT EXISTS { ?s <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent> ?c }
+                ?dist <https://w3id.org/cdif/isStructuredBy> ?s .
+                FILTER NOT EXISTS { ?s <https://w3id.org/cdif/hasDataStructureComponent> ?c }
                 $this <http://schema.org/variableMeasured> ?iv .
-                ?iv <https://w3id.org/cdif/isDefinedBy_RepresentedVariable> ?u .
+                ?iv <https://w3id.org/cdif/isDefinedByRepresentedVariable> ?u .
                 ?u a <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/RepresentedVariable> .
             }
         """ ;

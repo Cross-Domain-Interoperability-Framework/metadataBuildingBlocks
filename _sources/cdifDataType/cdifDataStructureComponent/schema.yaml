@@ -11,16 +11,15 @@ anyOf:
 - '$ref': '#/$defs/DimensionComponent'
 - '$ref': '#/$defs/VariableValueComponent'
 - '$ref': '#/$defs/VariableDescriptorComponent'
-# cdif:isDefinedBy_Variable (on every component below) was renamed from
-# cdif:isDefinedBy_RepresentedVariable, whose name implied only the superclass was
-# allowed. In DDI-CDI an InstanceVariable IS a RepresentedVariable (subclass), so an
-# InstanceVariable satisfies the property -- but JSON Schema has no inheritance and
-# cannot infer it, so both branches are listed explicitly in each anyOf.
+# cdif:isDefinedByRepresentedVariable (on every component below) was
+# cdif:isDefinedBy_Variable until the 2.0 rename (D03). In DDI-CDI an
+# InstanceVariable IS a RepresentedVariable (subclass), so an InstanceVariable
+# satisfies the property -- but JSON Schema has no inheritance and cannot infer it,
+# so both branches are listed explicitly in each anyOf.
 #
-# The same-named property on cdifInstanceVariable is NOT renamed: there it means
-# something narrower -- the RepresentedVariable that an InstanceVariable instantiates --
-# and that link is reference-only, with a conditional rule suppressing duplicated
-# represented-variable-level properties. The two are now distinguishable by name.
+# The same property on cdifInstanceVariable (the RepresentedVariable that an
+# InstanceVariable instantiates) is narrower: reference-only, with a conditional
+# rule suppressing duplicated represented-variable-level properties.
 #
 # ---------------------------------------------------------------------------
 # GENERALIZATION, expressed as allOf.
@@ -44,7 +43,7 @@ anyOf:
 #     specializations is satisfied by any node they accept, so a `required` on
 #     a specialization is met through the base branch instead and the
 #     constraint silently stops firing. Measured in this repo on 2026-09-26:
-#     a cdif:LocatorMapping carrying no cdi:locator validated against the
+#     a cdif:LocatorMapping carrying no cdif:locator validated against the
 #     profile for exactly this reason (see cdifPhysicalMapping/schema.yaml).
 #     Consumers that want the family reference the six components; nothing
 #     references the base.
@@ -73,7 +72,7 @@ anyOf:
         '$ref': '../../schemaorgProperties/identifier/schema.yaml'
         description: >-
           Identifier for objects requiring short- or long-lasting referencing and management.
-      'cdif:isDefinedBy_Variable':
+      'cdif:isDefinedByRepresentedVariable':
         description: >-
           The variable this component is a role of -- a RepresentedVariable or an
           InstanceVariable, inline or by @id reference. See the note above $defs.
@@ -106,7 +105,7 @@ anyOf:
           minItems: 1
       required:
       - '@type'
-      - 'cdif:isDefinedBy_Variable'
+      - 'cdif:isDefinedByRepresentedVariable'
   MeasureComponent:
     description: >-
       Role given to a represented variable in the context of a data structure to hold the
@@ -209,7 +208,7 @@ anyOf:
             categories: five-year age categories can be collapsed into 10-year age categories.
       required:
       - '@type'
-      - 'cdif:isDefinedBy_Variable'
+      - 'cdif:isDefinedByRepresentedVariable'
   VariableValueComponent:
     description: >-
       Role given to a represented variable in the context of a data structure to record values
@@ -242,7 +241,7 @@ anyOf:
           contains:
             const: 'cdi:VariableDescriptorComponent'
           minItems: 1
-        'cdif:isDefinedBy_DescriptorVariable':
+        'cdif:isDefinedByDescriptorVariable':
           description: >-
             Variable that provides codes for variable identification in the context of
             a data structure. Descriptor Variables hold values which reference the
@@ -256,7 +255,7 @@ anyOf:
             below rather than left available.
           '$ref': ../../cdifDataType/cdifDescriptorVariable/schema.yaml
         # Disallowed, not merely unused -- and it has to be said explicitly, because
-        # allOf is additive. The base contributes cdif:isDefinedBy_Variable to every
+        # allOf is additive. The base contributes cdif:isDefinedByRepresentedVariable to every
         # component, so without this line a VariableDescriptorComponent could carry
         # its required DescriptorVariable AND a second isDefinedBy naming any other
         # variable: two different answers to "what variable is this a role of", with
@@ -276,9 +275,9 @@ anyOf:
         # That costs twice here: this schema's root is a union, so any failure arrives
         # as an anyOf whose message restates the whole instance, and test_fail_cases.py
         # discounts that message and judges a case on the error PATH. Under `false`
-        # the path was empty, and tests/isDefinedBy_Variable-fail.json was correctly
+        # the path was empty, and tests/isDefinedByRepresentedVariable-fail.json was correctly
         # reported as asserting nothing about the constraint its name claims.
-        'cdif:isDefinedBy_Variable':
+        'cdif:isDefinedByRepresentedVariable':
           not: {}
         # The model gives refersTo 1..1 at both ends (EA connector 344, to
         # VariableValueComponent). CDIF deliberately relaxes it to optional: a data
@@ -286,8 +285,8 @@ anyOf:
         # is unambiguous when omitted. rules.shacl records that decision and enforces
         # what JSON Schema cannot -- that the reference resolves to a
         # cdi:VariableValueComponent.
-        'cdi:refersTo':
+        'cdif:refersTo':
           '$ref': '../objectReference/schema.yaml'
       required:
       - '@type'
-      - 'cdif:isDefinedBy_DescriptorVariable'
+      - 'cdif:isDefinedByDescriptorVariable'

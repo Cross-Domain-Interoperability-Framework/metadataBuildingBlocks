@@ -12,6 +12,6 @@ Properties: `@type` (contains `schema:DataDownload`), `schema:name`, `schema:des
 `schema:encodingFormat`, `dcterms:conformsTo`.
 
 Profiles may extend the result. The CDIF Data Description profile, for example, adds the
-per-field physical mappings (`cdif:hasPhysicalMapping`) and `cdi:characterSet` so that an
+per-field physical mappings (`cdif:hasPhysicalMapping`) and `cdif:characterSet` so that an
 API response can be described as a physical realization of the dataset's variables, the same
 way a `schema:DataDownload` distribution is.

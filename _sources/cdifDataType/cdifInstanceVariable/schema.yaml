@@ -43,7 +43,7 @@ properties:
       and this property may also appear, since the model is open-world; a cdi:InstanceVariable
       that is not also a schema:PropertyValue uses this property (review F3).
     type: string
-  'cdif:uses_Concept':
+  'cdif:usesConcept':
     type: array
     items:
       $ref: '#/$defs/cdifConceptOrTermOrString'
@@ -52,16 +52,16 @@ properties:
       a schema:DefinedTerm or an inline skos:Concept. Narrower than schema:propertyID,
       which names the property a PropertyValue states; no RDF subproperty axiom is
       declared. Not a link to a RepresentedVariable: that is
-      cdif:isDefinedBy_RepresentedVariable. The same property as a RepresentedVariable's
-      and a UnitType's cdif:uses_Concept; this was cdif:uses until 2026-12-01 (review F4).
-  'cdif:isDefinedBy_RepresentedVariable':
+      cdif:isDefinedByRepresentedVariable. The same property as a RepresentedVariable's
+      and a UnitType's cdif:usesConcept; this was cdif:uses until 2026-12-01 (review F4).
+  'cdif:isDefinedByRepresentedVariable':
     $ref: '../objectReference/schema.yaml'
     description: >-
       The RepresentedVariable this InstanceVariable instantiates. A reference only
       (@id, nothing else): the point of the link is that the represented-variable-level
       properties are defined once on the RepresentedVariable and NOT duplicated here, so
       an inline copy would defeat it. The equivalent link within a data structure is
-      cdif:isDefinedBy_Variable on cdifDataStructureComponent -- a different name because
+      cdif:isDefinedByRepresentedVariable on cdifDataStructureComponent -- a different name because
       it means something wider: it accepts an InstanceVariable as well (in DDI-CDI an
       InstanceVariable IS a RepresentedVariable), and accepts one inline, because a
       structure may define a variable that exists nowhere else. This property stays
@@ -86,7 +86,7 @@ properties:
     description: >-
       Reference capturing provenance information for this InstanceVariable
       (InstanceVariable.source).
-  'cdif:isDescribedBy_StatisticsCollection':
+  'cdif:isDescribedByStatisticsCollection':
     description: >-
       The StatisticsCollection holding summary / category statistics for this
       InstanceVariable (direct JSON mapping of the DDI-CDI
@@ -132,27 +132,27 @@ allOf:
 # InstanceVariable MAY carry RepresentedVariable-level properties (value domain,
 # intended data type, unit of measure, concept, external definition) inline.
 # But when it defers to a RepresentedVariable via
-# cdif:isDefinedBy_RepresentedVariable, those properties are defined once on the
+# cdif:isDefinedByRepresentedVariable, those properties are defined once on the
 # RepresentedVariable and MUST NOT be duplicated here, so a copy cannot diverge.
 # Only the represented-variable-level *semantic* properties are forbidden;
 # instance-level identity/labels (cdif:name, cdif:displayLabel,
 # cdif:descriptiveText, schema:identifier, cdif:simpleUnitOfMeasure) remain allowed.
 - if:
     required:
-    - 'cdif:isDefinedBy_RepresentedVariable'
+    - 'cdif:isDefinedByRepresentedVariable'
   then:
     properties:
-      'cdi:takesSubstantiveValuesFrom': false
-      'cdi:takesSentinelValuesFrom': false
+      'cdif:takesSubstantiveValuesFrom': false
+      'cdif:takesSentinelValuesFrom': false
       'cdif:hasIntendedDataType': false
       'cdif:describedUnitOfMeasure': false
       'cdif:unitOfMeasureKind': false
-      'cdi:measures': false
+      'cdif:measures': false
       'cdif:externalDefinition': false
-      'cdif:uses_Concept': false
+      'cdif:usesConcept': false
       'cdif:definition': false
     description: >-
-      When cdif:isDefinedBy_RepresentedVariable is present, the
+      When cdif:isDefinedByRepresentedVariable is present, the
       represented-variable-level properties live on that RepresentedVariable and
       may not be declared inline on the InstanceVariable.
 $defs:

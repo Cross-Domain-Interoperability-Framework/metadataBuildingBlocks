@@ -28,10 +28,10 @@ $defs:
     description: >-
       DDI-CDI Statistic dataType — a single computed value (mean, count, median,
       etc.). A value object with no identity; appears inline inside a
-      cdi:statistic array.
+      cdif:statistic array.
     type: object
     properties:
-      'cdi:computationBase':
+      'cdif:computationBase':
         type: string
         enum:
         - MissingOnly
@@ -41,17 +41,17 @@ $defs:
           The cases included in determining the statistic — Total (all cases,
           valid and missing), ValidOnly (valid values only), MissingOnly
           (invalid cases only).
-      'cdi:content':
+      'cdif:content':
         type: number
         description: The value of the statistic expressed as a real number.
-      'cdi:isWeighted':
+      'cdif:isWeighted':
         type: boolean
         default: false
         description: True if the statistic was computed using a weighting variable.
-      'cdi:typeOfNumericValue':
+      'cdif:typeOfNumericValue':
         type: string
         description: >-
-          The type of numeric value carried in cdi:content — decimal, float, or
+          The type of numeric value carried in cdif:content — decimal, float, or
           double.
   Statistics:
     title: Statistics
@@ -75,7 +75,7 @@ $defs:
           Controlled-vocabulary entry naming the kind of statistic — e.g. mean,
           median, count, sum, stdDev.
         $ref: '#/$defs/cdifConceptOrTermOrString'
-      'cdi:statistic':
+      'cdif:statistic':
         type: array
         description: >-
           Ordered list of Statistic value objects carried by this bundle. Order
@@ -83,7 +83,7 @@ $defs:
         items:
           $ref: '#/$defs/Statistic'
         minItems: 1
-      'cdi:hasWeight':
+      'cdif:hasWeight':
         description: >-
           The InstanceVariable whose values were used as weights when computing
           the Statistic entries, as an @id reference to a variable declared in
@@ -99,13 +99,13 @@ $defs:
           disambiguate which variable each bundle describes. It MUST NOT
           appear on a Statistics bundle attached at Dataset level via
           `cdif:statistics`; per-variable stats belong under
-          `schema:variableMeasured[i].cdif:isDescribedBy_StatisticsCollection`
+          `schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection`
           (the direct JSON mapping of the DDI-CDI
           `InstanceVariable.isDescribedBy` association).
         items:
           $ref: ../objectReference/schema.yaml
         minItems: 1
-      'cdif:has_CategoryStatistics':
+      'cdif:hasCategoryStatistics':
         type: array
         description: >-
           CategoryStatistics entries breaking this Statistics bundle down by
@@ -115,7 +115,7 @@ $defs:
           $ref: '#/$defs/CategoryStatistics'
     required:
     - '@type'
-    - 'cdi:statistic'
+    - 'cdif:statistic'
   CategoryStatistics:
     title: CategoryStatistics
     description: >-
@@ -133,7 +133,7 @@ $defs:
         contains:
           const: 'cdi:CategoryStatistics'
         minItems: 1
-      'cdi:for':
+      'cdif:for':
         description: >-
           The Category this CategoryStatistics is for (inline Category node or
           an @id-reference).
@@ -144,21 +144,21 @@ $defs:
         description: >-
           Controlled-vocabulary entry naming the kind of statistic.
         $ref: '#/$defs/cdifConceptOrTermOrString'
-      'cdi:statistic':
+      'cdif:statistic':
         type: array
         description: Per-category Statistic value objects.
         items:
           $ref: '#/$defs/Statistic'
         minItems: 1
-      'cdi:hasWeight':
+      'cdif:hasWeight':
         description: >-
           The InstanceVariable whose values were used as weights, as an @id
           reference to a variable declared in schema:variableMeasured.
         $ref: ../objectReference/schema.yaml
     required:
     - '@type'
-    - 'cdi:for'
-    - 'cdi:statistic'
+    - 'cdif:for'
+    - 'cdif:statistic'
   StatisticsCollection:
     title: StatisticsCollection
     description: >-
@@ -177,12 +177,12 @@ $defs:
         contains:
           const: 'cdi:StatisticsCollection'
         minItems: 1
-      'cdi:hasWeight':
+      'cdif:hasWeight':
         description: >-
           The InstanceVariable whose values were used as weights, as an @id
           reference to a variable declared in schema:variableMeasured.
         $ref: ../objectReference/schema.yaml
-      'cdif:has_Statistics':
+      'cdif:hasStatistics':
         type: array
         description: >-
           Statistics nodes carried by this collection (inline or @id-ref).
@@ -200,7 +200,7 @@ $defs:
           contained Statistics index — the collection-level coordinate space.
           Marks the collection as per-variable-scoped: a StatisticsCollection
           carrying `cdif:indexedBy` MUST be attached via
-          `schema:variableMeasured[i].cdif:isDescribedBy_StatisticsCollection`
+          `schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection`
           on one of the indexed variables, NOT at Dataset level via
           `cdif:statistics` (which is reserved for genuinely dataset-scope
           aggregates like row count).
@@ -209,7 +209,7 @@ $defs:
         minItems: 1
     required:
     - '@type'
-    - 'cdif:has_Statistics'
+    - 'cdif:hasStatistics'
   Category:
     title: Category
     description: >-

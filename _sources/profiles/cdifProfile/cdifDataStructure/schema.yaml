@@ -3,7 +3,7 @@ title: DDI-CDI Data Structure
 description: >-
   Adds data-structure description to a CDIF metadata record. Defines the three data-structure layouts
   ($defs DimensionalDataStructure / LongDataStructure / WideDataStructure, plus the supporting
-  Component / Key / RepresentedVariable types). A distribution attaches a structure via cdi:isStructuredBy
+  Component / Key / RepresentedVariable types). A distribution attaches a structure via cdif:isStructuredBy
   on its schema:DataDownload item; the structure value is one of the three layouts. cdi:DataStructure is
   abstract and never appears in a record. Metadata records must declare conformance to
   cdif/data_structure/2.0.
@@ -54,7 +54,7 @@ properties:
 #     data-structure object (the inline definition is the document).
 #   - otherwise (a schema:Dataset)               -> validate a DATASET that
 #     declares data_structure conformance and carries the structure on a
-#     distribution via cdi:isStructuredBy (inline OR an @id reference).
+#     distribution via cdif:isStructuredBy (inline OR an @id reference).
 # (When this block is composed into a dataset profile via allOf, the cdifCore /
 # cdifDiscovery branches force a schema:Dataset root, so only the dataset case
 # is reachable there.)
@@ -129,7 +129,7 @@ else:
       items:
         type: object
         properties:
-          'cdi:isStructuredBy':
+          'cdif:isStructuredBy':
             '$ref': '#/$defs/IsStructuredByProperty'
             # A bundle distribution holds several datasets that need not share a
             # layout, so the structure is asserted on each part rather than on the
@@ -142,7 +142,7 @@ else:
             items:
               type: object
               properties:
-                'cdi:isStructuredBy':
+                'cdif:isStructuredBy':
                   '$ref': '#/$defs/IsStructuredByProperty'
           'schema:potentialAction':
             type: array
@@ -152,7 +152,7 @@ else:
                 'schema:result':
                   type: object
                   properties:
-                    'cdi:isStructuredBy':
+                    'cdif:isStructuredBy':
                       '$ref': '#/$defs/IsStructuredByProperty'
   allOf:
   - if:
@@ -181,7 +181,7 @@ else:
                     const: 'https://w3id.org/cdif/manifest/2.0'
 '$defs':
   # Factored out so the same value schema applies to a distribution's own
-  # cdi:isStructuredBy and to the one on a WebAPI action's result.
+  # cdif:isStructuredBy and to the one on a WebAPI action's result.
   # The property as written on a node: one structure, or several. A single file
   # may hold more than one dataset without being a bundle of parts -- a NeXus
   # file carrying both a dimensional view and the raw wide table is one download
@@ -212,7 +212,7 @@ else:
     type: object
     required:
     - '@type'
-    - 'cdi:isStructuredBy'
+    - 'cdif:isStructuredBy'
     properties:
       '@type':
         type: array
@@ -232,7 +232,7 @@ else:
         contains:
           type: object
           required:
-          - 'cdi:isStructuredBy'
+          - 'cdif:isStructuredBy'
           # The same, reached through a service: the API's action returns a download
           # that declares its structure.
   WebAPIWithStructuredResult:
@@ -269,7 +269,7 @@ else:
       '@id':
         type: string
         description: Identifier for this DimensionalDataStructure node
-      'cdi:has_DataStructureComponent':
+      'cdif:hasDataStructureComponent':
         type: array
         items:
           anyOf:
@@ -283,7 +283,7 @@ else:
           # A component may be named by @id instead of inlined, as on
           # WideDataStructure. Nothing about a dimensional layout bears on whether
           # a component may be referenced. Components are declared once and
-          # referenced -- the same reasoning that makes cdi:indexes
+          # referenced -- the same reasoning that makes cdif:indexes
           # reference-only -- so forbidding it here pushed authors to write a
           # second copy of a node that already exists.
           - '$ref': '../../../cdifDataType/objectReference/schema.yaml'
@@ -300,7 +300,7 @@ else:
                   const: 'cdi:DimensionComponent'
           - '$ref': '../../../cdifDataType/objectReference/schema.yaml'
         minItems: 1
-      'cdif:has_PrimaryKey':
+      'cdif:hasPrimaryKey':
         description: >-
           Variables in the structure that uniquely identify a record: an inline
           cdif:PrimaryKey or an @id reference to one, so a dataset-level and a
@@ -308,7 +308,7 @@ else:
         anyOf:
         - '$ref': '#/$defs/PrimaryKey'
         - '$ref': '../../../cdifDataType/objectReference/schema.yaml'
-      'cdif:has_ForeignKey':
+      'cdif:hasForeignKey':
         description: >-
           Variables whose values identify records in a different dataset.
         type: array
@@ -319,7 +319,7 @@ else:
         minItems: 1
     required:
     - '@type'
-    - 'cdi:has_DataStructureComponent'
+    - 'cdif:hasDataStructureComponent'
   LongDataStructure:
     type: object
     description: >-
@@ -340,7 +340,7 @@ else:
       '@id':
         type: string
         description: Identifier for this LongDataStructure node
-      'cdi:has_DataStructureComponent':
+      'cdif:hasDataStructureComponent':
         type: array
         description: >-
           A LongDataStructure must include exactly one IdentifierComponent, exactly one VariableDescriptorComponent,
@@ -382,7 +382,7 @@ else:
           minContains: 1
           maxContains: 1
         minItems: 3
-      'cdif:has_PrimaryKey':
+      'cdif:hasPrimaryKey':
         description: >-
           Variables in the structure that uniquely identify a record: an inline
           cdif:PrimaryKey or an @id reference to one, so a dataset-level and a
@@ -393,7 +393,7 @@ else:
       # As on the Dimensional and Wide layouts. Until 2026-11-29 the Long layout
       # declared no foreign key, so one was accepted unchecked (the layout is open)
       # while the guide said Long inherits it.
-      'cdif:has_ForeignKey':
+      'cdif:hasForeignKey':
         description: >-
           Variables whose values identify records in a different dataset.
         type: array
@@ -404,7 +404,7 @@ else:
         minItems: 1
     required:
     - '@type'
-    - 'cdi:has_DataStructureComponent'
+    - 'cdif:hasDataStructureComponent'
   WideDataStructure:
     type: object
     description: >-
@@ -425,7 +425,7 @@ else:
       '@id':
         type: string
         description: Identifier for this WideDataStructure node
-      'cdi:has_DataStructureComponent':
+      'cdif:hasDataStructureComponent':
         type: array
         items:
           anyOf:
@@ -434,7 +434,7 @@ else:
           - '$ref': '../../../cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/AttributeComponent'
           - '$ref': '../../../cdifDataType/objectReference/schema.yaml'
         minItems: 1
-      'cdif:has_PrimaryKey':
+      'cdif:hasPrimaryKey':
         description: >-
           Variables in the structure that uniquely identify a record: an inline
           cdif:PrimaryKey or an @id reference to one, so a dataset-level and a
@@ -442,7 +442,7 @@ else:
         anyOf:
         - '$ref': '#/$defs/PrimaryKey'
         - '$ref': '../../../cdifDataType/objectReference/schema.yaml'
-      'cdif:has_ForeignKey':
+      'cdif:hasForeignKey':
         description: >-
           Variables whose values identify records in a different dataset.
         type: array
@@ -453,7 +453,7 @@ else:
         minItems: 1
     required:
     - '@type'
-    - 'cdi:has_DataStructureComponent'
+    - 'cdif:hasDataStructureComponent'
   # DimensionGroup was retired 2026-12-02 (review IG-1.5-dimensionGroup): no
   # property reached it once cdi:has_DimensionGroup was removed, so it
   # constrained nothing and documented a class no record could carry.
@@ -502,15 +502,15 @@ else:
             '@id':
               type: string
               description: Identifier for this ComponentPosition node.
-            'cdi:indexes':
+            'cdif:indexes':
               description: >-
                 The variable this position indexes -- an @id-reference to one declared elsewhere in the
-                document, matching cdi:indexes on PrimaryKey. A key names variables that are defined
+                document, matching cdif:indexes on PrimaryKey. A key names variables that are defined
                 once and referenced from the key, so an inline variable here would be a second copy of
                 a node that already exists; framing inlines the target and the embedded copy then had
                 to be told apart from authored content.
               $ref: '../../../cdifDataType/objectReference/schema.yaml'
-            'cdi:value':
+            'cdif:value':
               type: integer
               minimum: 1
               default: 1
@@ -520,17 +520,17 @@ else:
           # the sibling PrimaryKey rejected it.
           required:
           - '@type'
-          - 'cdi:indexes'
-          - 'cdi:value'
-      'cdif:references_PrimaryKey':
+          - 'cdif:indexes'
+          - 'cdif:value'
+      'cdif:references':
         description: references a primary key in a different dataset
         '$ref': '../../../cdifDataType/objectReference/schema.yaml'
-    # A foreign key that references nothing is not a foreign key; cdif:references_PrimaryKey
+    # A foreign key that references nothing is not a foreign key; cdif:references
     # is what distinguishes this from a cdif:PrimaryKey and so is required.
     required:
     - '@type'
     - 'cdif:isComposedOf'
-    - 'cdif:references_PrimaryKey'
+    - 'cdif:references'
   PrimaryKey:
     # One class for both levels: a document with a dataset-level and a structure-level
     # key can use one node for both. The definition lives in cdifKey because
@@ -538,7 +538,7 @@ else:
     # pull this module's SHACL into the data description profile.
     description: >-
       Set of variables that uniquely identify a data instance. The same cdif:PrimaryKey as
-      cdif:has_PrimaryKey takes at dataset level, so a structure-level key and a
+      cdif:hasPrimaryKey takes at dataset level, so a structure-level key and a
       dataset-level key can be one node referenced twice.
     '$ref': '../../../cdifDataType/cdifKey/schema.yaml'
     

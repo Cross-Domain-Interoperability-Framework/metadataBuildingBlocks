@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "DDI-CDI Data Structure",
-    "description": "Adds data-structure description to a CDIF metadata record. Defines the three data-structure layouts ($defs DimensionalDataStructure / LongDataStructure / WideDataStructure, plus the supporting Component / Key / RepresentedVariable types). A distribution attaches a structure via cdi:isStructuredBy on its schema:DataDownload item; the structure value is one of the three layouts. cdi:DataStructure is abstract and never appears in a record. Metadata records must declare conformance to cdif/data_structure/2.0.",
+    "description": "Adds data-structure description to a CDIF metadata record. Defines the three data-structure layouts ($defs DimensionalDataStructure / LongDataStructure / WideDataStructure, plus the supporting Component / Key / RepresentedVariable types). A distribution attaches a structure via cdif:isStructuredBy on its schema:DataDownload item; the structure value is one of the three layouts. cdi:DataStructure is abstract and never appears in a record. Metadata records must declare conformance to cdif/data_structure/2.0.",
     "type": "object",
     "properties": {
         "@context": {
@@ -145,7 +145,7 @@
                 "items": {
                     "type": "object",
                     "properties": {
-                        "cdi:isStructuredBy": {
+                        "cdif:isStructuredBy": {
                             "$ref": "#/$defs/IsStructuredByProperty"
                         },
                         "schema:hasPart": {
@@ -153,7 +153,7 @@
                             "items": {
                                 "type": "object",
                                 "properties": {
-                                    "cdi:isStructuredBy": {
+                                    "cdif:isStructuredBy": {
                                         "$ref": "#/$defs/IsStructuredByProperty"
                                     }
                                 }
@@ -167,7 +167,7 @@
                                     "schema:result": {
                                         "type": "object",
                                         "properties": {
-                                            "cdi:isStructuredBy": {
+                                            "cdif:isStructuredBy": {
                                                 "$ref": "#/$defs/IsStructuredByProperty"
                                             }
                                         }
@@ -261,7 +261,7 @@
             "type": "object",
             "required": [
                 "@type",
-                "cdi:isStructuredBy"
+                "cdif:isStructuredBy"
             ],
             "properties": {
                 "@type": {
@@ -283,7 +283,7 @@
                     "contains": {
                         "type": "object",
                         "required": [
-                            "cdi:isStructuredBy"
+                            "cdif:isStructuredBy"
                         ]
                     }
                 }
@@ -334,7 +334,7 @@
                     "type": "string",
                     "description": "Identifier for this DimensionalDataStructure node"
                 },
-                "cdi:has_DataStructureComponent": {
+                "cdif:hasDataStructureComponent": {
                     "type": "array",
                     "items": {
                         "anyOf": [
@@ -375,7 +375,7 @@
                     },
                     "minItems": 1
                 },
-                "cdif:has_PrimaryKey": {
+                "cdif:hasPrimaryKey": {
                     "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                     "anyOf": [
                         {
@@ -386,7 +386,7 @@
                         }
                     ]
                 },
-                "cdif:has_ForeignKey": {
+                "cdif:hasForeignKey": {
                     "description": "Variables whose values identify records in a different dataset.",
                     "type": "array",
                     "items": {
@@ -404,7 +404,7 @@
             },
             "required": [
                 "@type",
-                "cdi:has_DataStructureComponent"
+                "cdif:hasDataStructureComponent"
             ]
         },
         "LongDataStructure": {
@@ -430,7 +430,7 @@
                     "type": "string",
                     "description": "Identifier for this LongDataStructure node"
                 },
-                "cdi:has_DataStructureComponent": {
+                "cdif:hasDataStructureComponent": {
                     "type": "array",
                     "description": "A LongDataStructure must include exactly one IdentifierComponent, exactly one VariableDescriptorComponent, exactly one VariableValueComponent, plus zero or more AttributeComponents. Those three required components must be given inline: the schema recognises a component by its @type, which an @id reference does not carry, so a reference cannot count as one of them. AttributeComponents may be given inline or as @id references.",
                     "items": {
@@ -477,7 +477,7 @@
                     ],
                     "minItems": 3
                 },
-                "cdif:has_PrimaryKey": {
+                "cdif:hasPrimaryKey": {
                     "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                     "anyOf": [
                         {
@@ -488,7 +488,7 @@
                         }
                     ]
                 },
-                "cdif:has_ForeignKey": {
+                "cdif:hasForeignKey": {
                     "description": "Variables whose values identify records in a different dataset.",
                     "type": "array",
                     "items": {
@@ -506,7 +506,7 @@
             },
             "required": [
                 "@type",
-                "cdi:has_DataStructureComponent"
+                "cdif:hasDataStructureComponent"
             ]
         },
         "WideDataStructure": {
@@ -532,7 +532,7 @@
                     "type": "string",
                     "description": "Identifier for this WideDataStructure node"
                 },
-                "cdi:has_DataStructureComponent": {
+                "cdif:hasDataStructureComponent": {
                     "type": "array",
                     "items": {
                         "anyOf": [
@@ -552,7 +552,7 @@
                     },
                     "minItems": 1
                 },
-                "cdif:has_PrimaryKey": {
+                "cdif:hasPrimaryKey": {
                     "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                     "anyOf": [
                         {
@@ -563,7 +563,7 @@
                         }
                     ]
                 },
-                "cdif:has_ForeignKey": {
+                "cdif:hasForeignKey": {
                     "description": "Variables whose values identify records in a different dataset.",
                     "type": "array",
                     "items": {
@@ -581,7 +581,7 @@
             },
             "required": [
                 "@type",
-                "cdi:has_DataStructureComponent"
+                "cdif:hasDataStructureComponent"
             ]
         },
         "ForeignKey": {
@@ -624,11 +624,11 @@
                                 "type": "string",
                                 "description": "Identifier for this ComponentPosition node."
                             },
-                            "cdi:indexes": {
-                                "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document, matching cdi:indexes on PrimaryKey. A key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists; framing inlines the target and the embedded copy then had to be told apart from authored content.",
+                            "cdif:indexes": {
+                                "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document, matching cdif:indexes on PrimaryKey. A key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists; framing inlines the target and the embedded copy then had to be told apart from authored content.",
                                 "$ref": "../../../cdifDataType/objectReference/objectReferenceSchema.json"
                             },
-                            "cdi:value": {
+                            "cdif:value": {
                                 "type": "integer",
                                 "minimum": 1,
                                 "default": 1,
@@ -637,12 +637,12 @@
                         },
                         "required": [
                             "@type",
-                            "cdi:indexes",
-                            "cdi:value"
+                            "cdif:indexes",
+                            "cdif:value"
                         ]
                     }
                 },
-                "cdif:references_PrimaryKey": {
+                "cdif:references": {
                     "description": "references a primary key in a different dataset",
                     "$ref": "../../../cdifDataType/objectReference/objectReferenceSchema.json"
                 }
@@ -650,11 +650,11 @@
             "required": [
                 "@type",
                 "cdif:isComposedOf",
-                "cdif:references_PrimaryKey"
+                "cdif:references"
             ]
         },
         "PrimaryKey": {
-            "description": "Set of variables that uniquely identify a data instance. The same cdif:PrimaryKey as cdif:has_PrimaryKey takes at dataset level, so a structure-level key and a dataset-level key can be one node referenced twice.",
+            "description": "Set of variables that uniquely identify a data instance. The same cdif:PrimaryKey as cdif:hasPrimaryKey takes at dataset level, so a structure-level key and a dataset-level key can be one node referenced twice.",
             "$ref": "../../../cdifDataType/cdifKey/cdifKeySchema.json"
         }
     }

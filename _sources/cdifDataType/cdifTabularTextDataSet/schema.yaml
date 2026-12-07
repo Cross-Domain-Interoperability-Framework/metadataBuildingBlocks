@@ -9,64 +9,64 @@ description: Dataset-level physical layout properties of a delimited or fixed-wi
   cdif:hasPhysicalMapping).
 type: object
 properties:
-  cdi:arrayBase:
+  cdif:arrayBase:
     type: integer
     default: 1
     description: Index of the first element/column (TabularTextDataSet.arrayBase).
-  cdi:commentPrefix:
+  cdif:commentPrefix:
     type: string
     description: Character(s) that mark a line as a comment.
-  cdi:delimiter:
+  cdif:delimiter:
     type: string
     description: Field delimiter (e.g., "," or tab).
-  cdi:escapeCharacter:
+  cdif:escapeCharacter:
     type: string
     description: The character used to escape special characters in the data. From DDI-CDI
       PhysicalSegmentLayout.escapeCharacter.
-  cdi:hasHeader:
+  cdif:hasHeader:
     type: boolean
     default: true
-  cdi:headerIsCaseSensitive:
+  cdif:headerIsCaseSensitive:
     type: boolean
     default: false
     description: Whether column header names are case-sensitive. From DDI-CDI
       PhysicalSegmentLayout.headerIsCaseSensitive.
-  cdi:headerRowCount:
+  cdif:headerRowCount:
     type: integer
     default: 1
-  cdi:isDelimited:
+  cdif:isDelimited:
     type: boolean
     default: true
-  cdi:isFixedWidth:
+  cdif:isFixedWidth:
     type: boolean
     default: false
-  cdi:lineTerminator:
+  cdif:lineTerminator:
     type: array
     items:
       type: string
     description: Allowed line terminators, in order. No default -- the [CRLF, LF] this
       description named until 2026-12-01 came from CSVW and DDI-CDI defines none (review G6).
-  cdi:nullSequence:
+  cdif:nullSequence:
     type: string
     description: Value interpreted as null at the dataset level.
-  cdi:quoteCharacter:
+  cdif:quoteCharacter:
     type: string
     default: '"'
-  cdi:skipBlankRows:
+  cdif:skipBlankRows:
     type: boolean
     default: false
-  cdi:skipDataColumns:
+  cdif:skipDataColumns:
     type: integer
     default: 0
-  cdi:skipInitialSpace:
+  cdif:skipInitialSpace:
     type: boolean
     description: Whether whitespace at the start of a value is ignored. No default -- DDI-CDI
       defines none and quotes two sources that disagree (CSVW false, Frictionless CSV Dialect
       true); the default of true this carried until 2026-12-01 picked one silently (review G6).
-  cdi:skipRows:
+  cdif:skipRows:
     type: integer
     default: 0
-  cdi:tableDirection:
+  cdif:tableDirection:
     type: string
     enum:
     - Auto
@@ -75,7 +75,7 @@ properties:
     description: Direction in which columns are arranged in each row (DDI-CDI
       TabularTextDataSet.tableDirection, TableDirectionValues enumeration). No default;
       the Auto this carried until 2026-12-01 is not defined by DDI-CDI (review G6).
-  cdi:textDirection:
+  cdif:textDirection:
     type: string
     enum:
     - Auto
@@ -84,12 +84,12 @@ properties:
     - Rtl
     description: Reading order of text within cells (DDI-CDI TabularTextDataSet.textDirection,
       TextDirectionValues enumeration).
-  cdi:treatConsecutiveDelimitersAsOne:
+  cdif:treatConsecutiveDelimitersAsOne:
     type: boolean
     default: false
     description: Whether consecutive delimiters should be treated as a single delimiter. From DDI-CDI
       PhysicalSegmentLayout.treatConsecutiveDelimitersAsOne.
-  cdi:trim:
+  cdif:trim:
     type: string
     enum:
     - Both
@@ -128,25 +128,25 @@ properties:
 # measured here.
 required:
 - 'cdif:hasPhysicalMapping'
-# Exactly one of cdi:isDelimited / cdi:isFixedWidth is true: one must be present with a true
+# Exactly one of cdif:isDelimited / cdif:isFixedWidth is true: one must be present with a true
 # value; the other may be present or omitted, but if present must be false. Moved here from
 # cdifTabularData on 2026-12-02 (review SH-2.4): until then it held on the manifest path only,
-# and a data-description distribution could set neither or both. The cdi:isDelimited default
+# and a data-description distribution could set neither or both. The cdif:isDelimited default
 # of true does not satisfy it -- a JSON Schema default is an annotation, not a value -- so a
-# delimited file states cdi:isDelimited: true. cdifd:tabularDataShape in this block's
+# delimited file states cdif:isDelimited: true. cdifd:tabularDataShape in this block's
 # rules.shacl is the SHACL twin; both paths reach it.
 oneOf:
 - properties:
-    cdi:isDelimited:
+    cdif:isDelimited:
       const: true
-    cdi:isFixedWidth:
+    cdif:isFixedWidth:
       const: false
   required:
-  - cdi:isDelimited
+  - cdif:isDelimited
 - properties:
-    cdi:isDelimited:
+    cdif:isDelimited:
       const: false
-    cdi:isFixedWidth:
+    cdif:isFixedWidth:
       const: true
   required:
-  - cdi:isFixedWidth
+  - cdif:isFixedWidth

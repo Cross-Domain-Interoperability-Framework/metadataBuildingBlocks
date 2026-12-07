@@ -4,7 +4,7 @@ description: >-
   Profile of ddi-cdi Key/PrimaryKey: a CDIF Key is the role of an ordered set of
   cdi:InstanceVariables (referenced via cdifInstanceVariable) that uniquely identify
   a data instance. Each variable's position in the key is recorded with an explicit
-  cdi:ComponentPosition wrapper carrying cdi:indexes (the variable) and cdi:value
+  cdi:ComponentPosition wrapper carrying cdif:indexes (the variable) and cdif:value
   (the integer position), matching the canonical DDI-CDI PrimaryKey structure in
   ddicdiDataStructure.
 type: object
@@ -22,9 +22,9 @@ properties:
   'cdif:isComposedOf':
     type: array
     description: >-
-      Ordered list of 'cdi:ComponentPosition' wrappers. Each wrapper carries 'cdi:indexes'
+      Ordered list of 'cdi:ComponentPosition' wrappers. Each wrapper carries 'cdif:indexes'
       (an @id-reference to a 'cdi:InstanceVariable' declared elsewhere in the dataset)
-      and 'cdi:value' (the 1-based integer position in the key).
+      and 'cdif:value' (the 1-based integer position in the key).
     items:
       type: object
       description: >-
@@ -40,18 +40,18 @@ properties:
         '@id':
           type: string
           description: Identifier for this ComponentPosition node.
-        'cdi:indexes':
+        'cdif:indexes':
           description: >-
             The variable this position indexes -- an @id-reference to one declared
-            elsewhere in the document. At dataset level (cdif:has_PrimaryKey) that is
+            elsewhere in the document. At dataset level (cdif:hasPrimaryKey) that is
             a 'cdi:InstanceVariable' in 'schema:variableMeasured'; at data-structure
-            level (cdif:has_PrimaryKey, cdif:has_ForeignKey) it is a
+            level (cdif:hasPrimaryKey, cdif:hasForeignKey) it is a
             cdi:RepresentedVariable in the structure. The value is a bare
             objectReference either way- a key names variables that are defined once
             and referenced from the key, so an inline variable here would be a
             second copy of a node that already exists.
           '$ref': '../../cdifDataType/objectReference/schema.yaml'
-        'cdi:value':
+        'cdif:value':
           type: integer
           minimum: 1
           default: 1
@@ -64,8 +64,8 @@ properties:
             anywhere.
       required:
       - '@type'
-      - 'cdi:indexes'
-      - 'cdi:value'
+      - 'cdif:indexes'
+      - 'cdif:value'
     minItems: 1
 required:
 - '@type'

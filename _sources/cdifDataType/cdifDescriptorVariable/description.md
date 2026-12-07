@@ -20,7 +20,7 @@ A `cdi:DescriptorVariable` carries:
 | `@type` | required | Must include `cdi:DescriptorVariable`. |
 | `@id` | recommended | Identifier for the variable node. |
 | `cdif:hasValuesFrom` | **required** | A `cdi:DescriptorValueDomain` enumerating the descriptor codes (see below). |
-| `cdif:name` | **required** | Array of plain strings. CDIF flattens DDI-CDI's `dt-ObjectName` wrapper, which is why the property is `cdif:` and not `cdi:`. |
+| `cdif:name` | **required** | Array of plain strings. CDIF flattens DDI-CDI's `dt-ObjectName` wrapper. |
 
 The **`cdi:DescriptorValueDomain`** has a required `cdif:takesValuesFrom` array of descriptor entries. Each entry pairs:
 
@@ -31,7 +31,7 @@ This is the controlled-vocabulary descriptor pattern: strings in the descriptor 
 
 ## Use in DataStructure
 
-A `cdi:VariableDescriptorComponent` (in [cdifDataStructureComponent](../cdifDataStructureComponent/)) holds a `cdif:isDefinedBy_DescriptorVariable` pointer to a `cdifDescriptorVariable` instance, plus a `cdi:refersTo` pointer to the `cdi:VariableValueComponent` whose value-column contents the descriptor identifies.
+A `cdi:VariableDescriptorComponent` (in [cdifDataStructureComponent](../cdifDataStructureComponent/)) holds a `cdif:isDefinedByDescriptorVariable` pointer to a `cdifDescriptorVariable` instance, plus a `cdif:refersTo` pointer to the `cdi:VariableValueComponent` whose value-column contents the descriptor identifies.
 
 ## Dependencies
 

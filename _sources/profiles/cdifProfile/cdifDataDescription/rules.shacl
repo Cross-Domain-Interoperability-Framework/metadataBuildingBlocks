@@ -83,7 +83,7 @@ cdifd:CDIFDataDescriptionConformsToShape a sh:NodeShape ;
 
 # Statistics entries attached at Dataset level via cdif:statistics are reserved
 # for genuinely dataset-scope aggregates (row count, dataset-wide totals, etc.).
-# Per-variable statistics belong under variableMeasured[i].cdif:isDescribedBy_StatisticsCollection
+# Per-variable statistics belong under variableMeasured[i].cdif:isDescribedByStatisticsCollection
 # — the direct JSON mapping of the DDI-CDI InstanceVariable.isDescribedBy
 # association. cdif:appliesTo (on Statistics) and cdif:indexedBy (on
 # StatisticsCollection) are the markers of per-variable scope, so they MUST
@@ -104,18 +104,18 @@ cdifd:datasetScopeStatisticsShape
         sh:path cdif:appliesTo ;
         sh:maxCount 0 ;
         sh:severity sh:Violation ;
-        sh:message "Statistics attached at Dataset level via cdif:statistics are reserved for dataset-scope aggregates and MUST NOT carry cdif:appliesTo. Per-variable statistics belong under variableMeasured[i].cdif:isDescribedBy_StatisticsCollection." ;
+        sh:message "Statistics attached at Dataset level via cdif:statistics are reserved for dataset-scope aggregates and MUST NOT carry cdif:appliesTo. Per-variable statistics belong under variableMeasured[i].cdif:isDescribedByStatisticsCollection." ;
     ] ;
     sh:property [
         sh:path cdif:indexedBy ;
         sh:maxCount 0 ;
         sh:severity sh:Violation ;
-        sh:message "StatisticsCollection attached at Dataset level via cdif:statistics is reserved for dataset-scope aggregates and MUST NOT carry cdif:indexedBy. Per-variable StatisticsCollections belong under variableMeasured[i].cdif:isDescribedBy_StatisticsCollection." ;
+        sh:message "StatisticsCollection attached at Dataset level via cdif:statistics is reserved for dataset-scope aggregates and MUST NOT carry cdif:indexedBy. Per-variable StatisticsCollections belong under variableMeasured[i].cdif:isDescribedByStatisticsCollection." ;
     ] .
 
 # A schema:distribution typed cdi:StructuredDataSet locates each variable in the
 # structured document with a LocatorMapping: every cdif:hasPhysicalMapping entry
-# must carry cdi:locator (i.e., be a cdifLocatorMapping, not a column-index/text
+# must carry cdif:locator (i.e., be a cdifLocatorMapping, not a column-index/text
 # mapping). The JSON Schema keeps cdif:hasPhysicalMapping permissive (any mapping
 # kind); this rule enforces the structured-data semantics.
 cdifd:structuredDataSetLocatorMappingShape
@@ -126,10 +126,10 @@ cdifd:structuredDataSetLocatorMappingShape
         sh:node [
             a sh:NodeShape ;
             sh:property [
-                sh:path cdi:locator ;
+                sh:path cdif:locator ;
                 sh:minCount 1 ;
             ] ;
         ] ;
         sh:severity sh:Violation ;
-        sh:message "A cdi:StructuredDataSet distribution's cdif:hasPhysicalMapping entries must be LocatorMappings (carry cdi:locator), not column-index/text mappings." ;
+        sh:message "A cdi:StructuredDataSet distribution's cdif:hasPhysicalMapping entries must be LocatorMappings (carry cdif:locator), not column-index/text mappings." ;
     ] .

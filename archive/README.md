@@ -279,3 +279,11 @@ DataDownload branch in `cdifDataDescription` is not sealed, so a record still ca
 `cdi:fingerprint` keeps validating -- the property is simply no longer declared.
 Domain repos that resolved it did so through a pinned snapshot tag
 (`geochemBuildingBlocks` `vendor/remote/.../snapshot-2026-11-24`), which still serves it.
+
+## audit_cdif_vs_ddi.py, audit_cdi_property_types.py
+
+Archived 2026-12-07. Both checked that a `cdi:`-prefixed property took the value types of
+the DDI-CDI model. With the 2.0 property rename (decisions D29 and D41) no CDIF property
+carries `cdi:`, so there is nothing for either to check. The correspondence to DDI-CDI is
+now a mapping generated from the model by the workbook toolkit in `cdif-umlmodel`.
+

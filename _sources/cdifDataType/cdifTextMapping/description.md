@@ -4,9 +4,9 @@ Physical mapping for a variable in a delimited or fixed-width **text** dataset. 
 [`cdifPhysicalMapping`](../cdifPhysicalMapping/) (via `allOf`) with the text-format
 properties from DDI-CDI `TextMapping`:
 
-- `cdi:length` — column width for fixed-width text
-- `cdi:defaultDecimalSeparator`
-- `cdi:defaultDigitGroupSeparator`
+- `cdif:length` — column width for fixed-width text
+- `cdif:defaultDecimalSeparator`
+- `cdif:defaultDigitGroupSeparator`
 - `cdif:displayLabel` (cdif: — LabelForDisplay simplified to a plain string)
 
 Used as the item type for `cdif:hasPhysicalMapping` on a distribution typed

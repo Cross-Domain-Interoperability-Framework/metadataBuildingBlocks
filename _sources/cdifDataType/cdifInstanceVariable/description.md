@@ -20,28 +20,28 @@ The schema carries **all `InstanceVariable`-own and `RepresentedVariable`-own pr
 - **cdif:function** — immutable characteristic (geographic designator, weight, temporal designation, …)
 - **cdif:platformType** — application / technical system context the variable was realized in
 - **cdif:source** — provenance reference
-- **cdif:isDescribedBy_StatisticsCollection** — the `StatisticsCollection` of summary / category statistics for this variable (target-suffixed: `isDescribedBy` is polymorphic in DDI-CDI)
+- **cdif:isDescribedByStatisticsCollection** — the `StatisticsCollection` of summary / category statistics for this variable (target-suffixed: `isDescribedBy` is polymorphic in DDI-CDI)
 
 **RepresentedVariable-own:**
 
 - **cdif:hasIntendedDataType** — intended data type, independent of physical representation
 - **cdif:describedUnitOfMeasure** — unit of measure as a controlled-vocabulary entry
 - **cdif:simpleUnitOfMeasure** — unit of measure as a plain string / URI / DefinedTerm
-- **cdi:takesSentinelValuesFrom** — sentinel (missing / not-applicable) value domain(s) — `cdifValueDomain`
-- **cdi:takesSubstantiveValuesFrom** — substantive value domain — `cdifValueDomain`
+- **cdif:takesSentinelValuesFrom** — sentinel (missing / not-applicable) value domain(s) — `cdifValueDomain`
+- **cdif:takesSubstantiveValuesFrom** — substantive value domain — `cdifValueDomain`
 
 **CDIF extensions:**
 
-- **cdif:uses_Concept** — the concept(s) this variable measures or represents (was `cdif:uses` until 2026-12-01)
+- **cdif:usesConcept** — the concept(s) this variable measures or represents (was `cdif:uses` until 2026-12-01)
 - **cdif:qualifies** — `@id` reference to another instance variable; used when `cdif:role` is `Attribute`
 
 ### Data Structure profile constraint
 
-When a dataset's distribution carries `cdi:isStructuredBy` (CDIF **Data Structure** profile), the `RepresentedVariable`-own properties above live on the referenced `RepresentedVariable` and are reached from the InstanceVariable via `cdif:isDefinedBy_RepresentedVariable` — they must **not** be duplicated on the InstanceVariable. The Data Structure profile disallows them on `schema:variableMeasured` items for that reason. In the plain **Data Description** profile (no `cdi:isStructuredBy`), they may be carried directly on the InstanceVariable.
+When a dataset's distribution carries `cdif:isStructuredBy` (CDIF **Data Structure** profile), the `RepresentedVariable`-own properties above live on the referenced `RepresentedVariable` and are reached from the InstanceVariable via `cdif:isDefinedByRepresentedVariable` — they must **not** be duplicated on the InstanceVariable. The Data Structure profile disallows them on `schema:variableMeasured` items for that reason. In the plain **Data Description** profile (no `cdif:isStructuredBy`), they may be carried directly on the InstanceVariable.
 
 ### Dependencies
 
 - [variableMeasured](../../schemaorgProperties/variableMeasured/) — base variable measured properties
 - [cdifValueDomain](../cdifValueDomain/) — substantive / sentinel value domains
-- [cdifStatistics](../cdifStatistics/) — `StatisticsCollection` target of `cdif:isDescribedBy_StatisticsCollection`
+- [cdifStatistics](../cdifStatistics/) — `StatisticsCollection` target of `cdif:isDescribedByStatisticsCollection`
 - [definedTerm](../../schemaorgProperties/definedTerm/) — controlled vocabulary term

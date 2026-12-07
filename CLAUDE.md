@@ -186,9 +186,11 @@ than trusting the sentence.
 - Item-level BBs (a provenance activity, an archive distribution item) need a **wrapper BB** to
   supply the root property — otherwise their constraints land on the root object.
 
-**`cdi:` vs `cdif:`** — `cdi:` is reserved for properties whose value types match the canonical
-DDI-CDI XMI. Any CDIF simplification or divergence is renamed to `cdif:` so it is namespace-visible.
-Check with `tools/audit_cdif_vs_ddi.py`.
+**`cdi:` is for classes, `cdif:` for properties** — every CDIF property is `cdif:` and camelCase,
+including those taken from DDI-CDI (D29, D41); class names such as `cdi:InstanceVariable` are
+unchanged. `tools/rename_cdif_properties.py` converts old records. **Entries below that were
+written before the rename use the old spellings** (`cdi:isStructuredBy`, `cdif:has_PrimaryKey`,
+`cdif:isDefinedBy_Variable`); the table in that tool gives the current ones.
 
 **`schema` binds to `http://schema.org/`, not https** — `https://schema.org/Dataset` is a different
 IRI that denotes nothing here.
