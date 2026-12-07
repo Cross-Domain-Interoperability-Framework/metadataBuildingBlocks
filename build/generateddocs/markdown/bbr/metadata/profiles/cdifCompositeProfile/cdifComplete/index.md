@@ -316,9 +316,6 @@ quality measurements.
         "geosparql:asWKT": {
           "@type": "geosparql:wktLiteral",
           "@value": "POLYGON((-120.0 36.0, -114.0 36.0, -114.0 42.0, -120.0 42.0, -120.0 36.0))"
-        },
-        "geosparql:crs": {
-          "@id": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
         }
       }
     }
@@ -1536,9 +1533,6 @@ quality measurements.
         "geosparql:asWKT": {
           "@type": "geosparql:wktLiteral",
           "@value": "POLYGON((-120.0 36.0, -114.0 36.0, -114.0 42.0, -120.0 42.0, -120.0 36.0))"
-        },
-        "geosparql:crs": {
-          "@id": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
         }
       }
     }
@@ -2911,8 +2905,7 @@ ex:complete-dataset-001 a schema1:Dataset ;
                     schema1:name "Great Basin physiographic province" ;
                     schema1:termCode "5509151" ] ;
             geosparql:hasGeometry [ a sf:Polygon ;
-                    geosparql:asWKT "POLYGON((-120.0 36.0, -114.0 36.0, -114.0 42.0, -120.0 42.0, -120.0 36.0))"^^geosparql:wktLiteral ;
-                    geosparql:crs <http://www.opengis.net/def/crs/OGC/1.3/CRS84> ] ] ;
+                    geosparql:asWKT "POLYGON((-120.0 36.0, -114.0 36.0, -114.0 42.0, -120.0 42.0, -120.0 36.0))"^^geosparql:wktLiteral ] ] ;
     schema1:subjectOf ex:metadata-record-001 ;
     schema1:temporalCoverage [ a time:ProperInterval ;
             schema1:description "Field sampling and laboratory analysis period" ;

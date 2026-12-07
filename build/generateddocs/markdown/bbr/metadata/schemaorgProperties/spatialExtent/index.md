@@ -468,9 +468,6 @@ and geosparql:hasGeometry with WKT polygon and CRS.
     "geosparql:asWKT": {
       "@type": "geosparql:wktLiteral",
       "@value": "POLYGON((-122.5 36.5, -121.8 36.5, -121.8 37.0, -122.5 37.0, -122.5 36.5))"
-    },
-    "geosparql:crs": {
-      "@id": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
     }
   }
 }
@@ -538,9 +535,6 @@ and geosparql:hasGeometry with WKT polygon and CRS.
     "geosparql:asWKT": {
       "@type": "geosparql:wktLiteral",
       "@value": "POLYGON((-122.5 36.5, -121.8 36.5, -121.8 37.0, -122.5 37.0, -122.5 36.5))"
-    },
-    "geosparql:crs": {
-      "@id": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
     }
   }
 }
@@ -568,8 +562,7 @@ ex:SpatialExtentComplete_001 a schema1:Place ;
             schema1:inDefinedTermSet "https://www.geonames.org" ;
             schema1:name "Monterey Bay National Marine Sanctuary" ] ;
     geosparql:hasGeometry [ a sf:Polygon ;
-            geosparql:asWKT "POLYGON((-122.5 36.5, -121.8 36.5, -121.8 37.0, -122.5 37.0, -122.5 36.5))"^^geosparql:wktLiteral ;
-            geosparql:crs <http://www.opengis.net/def/crs/OGC/1.3/CRS84> ] .
+            geosparql:asWKT "POLYGON((-122.5 36.5, -121.8 36.5, -121.8 37.0, -122.5 37.0, -122.5 36.5))"^^geosparql:wktLiteral ] .
 
 
 ```
@@ -720,9 +713,9 @@ properties:
         items:
           type: string
         minItems: 1
-        description: 'Optional; should be an sf: (<http://www.opengis.net/ont/sf#>)
-          SimpleFeature geometry type -- nothing checks it (review IG-1.2-simpleFeature).
-          See https://opengeospatial.github.io/ogc-geosparql/geosparql11/sf_geometries.ttl'
+        description: 'Optional in this schema. SHACL warns unless it is one of sf:Point,
+          sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon
+          or sf:GeometryCollection (sf: <http://www.opengis.net/ont/sf#>).'
       geosparql:asWKT:
         type: object
         properties:
@@ -739,10 +732,10 @@ properties:
               minItems: 1
           '@value':
             type: string
-            description: a WKT geometry description string, e.g. 'POINT(-76 -18)'
-      geosparql:crs:
-        description: identifier string for coordinate reference system, e.g., 'CRS84'
-        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+            description: a WKT geometry description string, e.g. 'POINT(-76 -18)'.
+              The coordinate reference system is CRS84 (longitude then latitude) unless
+              the string starts with another CRS IRI in angle brackets, e.g. '<http://www.opengis.net/def/crs/EPSG/0/4326>
+              POINT(-18 -76)'.
     required:
     - geosparql:asWKT
 required:
@@ -769,7 +762,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.spatialExtent
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

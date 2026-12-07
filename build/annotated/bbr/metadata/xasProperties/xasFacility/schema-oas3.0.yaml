@@ -147,9 +147,9 @@ x-defs:
             items:
               type: string
             minItems: 1
-            description: 'Optional; should be an sf: (<http://www.opengis.net/ont/sf#>)
-              SimpleFeature geometry type -- nothing checks it (review IG-1.2-simpleFeature).
-              See https://opengeospatial.github.io/ogc-geosparql/geosparql11/sf_geometries.ttl'
+            description: 'Optional in this schema. SHACL warns unless it is one of
+              sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString,
+              sf:MultiPolygon or sf:GeometryCollection (sf: <http://www.opengis.net/ont/sf#>).'
           geosparql:asWKT:
             type: object
             properties:
@@ -168,12 +168,10 @@ x-defs:
                   minItems: 1
               '@value':
                 type: string
-                description: a WKT geometry description string, e.g. 'POINT(-76 -18)'
-          geosparql:crs:
-            description: identifier string for coordinate reference system, e.g.,
-              'CRS84'
-            allOf:
-            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasFacility/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+                description: a WKT geometry description string, e.g. 'POINT(-76 -18)'.
+                  The coordinate reference system is CRS84 (longitude then latitude)
+                  unless the string starts with another CRS IRI in angle brackets,
+                  e.g. '<http://www.opengis.net/def/crs/EPSG/0/4326> POINT(-18 -76)'.
         required:
         - geosparql:asWKT
     required:
@@ -200,7 +198,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.spatialExtent
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-07'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/spatialExtent/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.additionalProperty:
@@ -264,24 +262,6 @@ x-defs:
       version: '0.1'
       dateOfLastChange: '2026-12-07'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/additionalProperty/schema.yaml
-    x-schema-version: https://json-schema.org/draft/2020-12/schema
-  cdif.bbr.metadata.cdifDataType.objectReference:
-    title: Object Reference
-    description: A reference to a node defined elsewhere, by its @id.
-    type: object
-    properties:
-      '@id':
-        type: string
-        description: resolvable @id of the referenced node
-    required:
-    - '@id'
-    additionalProperties: false
-    x-bblocks-metadata:
-      itemIdentifier: cdif.bbr.metadata.cdifDataType.objectReference
-      register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
-      version: '0.1'
-      dateOfLastChange: '2026-11-30'
-    x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString:
     title: CDIF Concept-or-Term-or-String
@@ -440,6 +420,24 @@ x-defs:
       version: '0.1'
       dateOfLastChange: '2026-12-07'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
+    x-schema-version: https://json-schema.org/draft/2020-12/schema
+  cdif.bbr.metadata.cdifDataType.objectReference:
+    title: Object Reference
+    description: A reference to a node defined elsewhere, by its @id.
+    type: object
+    properties:
+      '@id':
+        type: string
+        description: resolvable @id of the referenced node
+    required:
+    - '@id'
+    additionalProperties: false
+    x-bblocks-metadata:
+      itemIdentifier: cdif.bbr.metadata.cdifDataType.objectReference
+      register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
+      version: '0.1'
+      dateOfLastChange: '2026-11-30'
+    x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifConceptOrTerm:
     description: A SKOS concept identified by URI, a schema:DefinedTerm, or an inline
@@ -798,5 +796,5 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.xasProperties.xasFacility
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.0'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

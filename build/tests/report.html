@@ -72,7 +72,7 @@
     <body>
         <div class="container">
             <h1 class="title">Building blocks validation report</h1>
-            <small class="datetime">Generated at 2026-12-07T19:59:20.544531+00:00</small>
+            <small class="datetime">Generated at 2026-12-07T20:12:35.699828+00:00</small>
                 <p class="summary fw-semibold text-danger">
                     Number of passing building blocks: 84 / 85 (98.82%)
                 </p>
@@ -21569,12 +21569,14 @@ Failed validating &#x27;required&#x27; in schema[&#x27;properties&#x27;][&#x27;g
      &#x27;properties&#x27;: {&#x27;@type&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;,
                               &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;},
                               &#x27;minItems&#x27;: 1,
-                              &#x27;description&#x27;: &#x27;Optional; should be an sf: &#x27;
-                                             &#x27;(&lt;http://www.opengis.net/ont/sf#&gt;) &#x27;
-                                             &#x27;SimpleFeature geometry type &#x27;
-                                             &#x27;-- nothing checks it (review &#x27;
-                                             &#x27;IG-1.2-simpleFeature). See &#x27;
-                                             &#x27;https://opengeospatial.github.io/ogc-geosparql/geosparql11/sf_geometries.ttl&#x27;},
+                              &#x27;description&#x27;: &#x27;Optional in this schema. &#x27;
+                                             &#x27;SHACL warns unless it is one &#x27;
+                                             &#x27;of sf:Point, sf:LineString, &#x27;
+                                             &#x27;sf:Polygon, sf:MultiPoint, &#x27;
+                                             &#x27;sf:MultiLineString, &#x27;
+                                             &#x27;sf:MultiPolygon or &#x27;
+                                             &#x27;sf:GeometryCollection (sf: &#x27;
+                                             &#x27;&lt;http://www.opengis.net/ont/sf#&gt;).&#x27;},
                     &#x27;geosparql:asWKT&#x27;: {&#x27;type&#x27;: &#x27;object&#x27;,
                                         &#x27;properties&#x27;: {&#x27;@type&#x27;: {&#x27;anyOf&#x27;: [{&#x27;type&#x27;: &#x27;string&#x27;,
                                                                             &#x27;const&#x27;: &#x27;geosparql:wktLiteral&#x27;},
@@ -21597,17 +21599,35 @@ Failed validating &#x27;required&#x27; in schema[&#x27;properties&#x27;][&#x27;g
                                                                                  &#x27;string, &#x27;
                                                                                  &#x27;e.g. &#x27;
                                                                                  &quot;&#x27;POINT(-76 &quot;
-                                                                                 &quot;-18)&#x27;&quot;}}},
-                    &#x27;geosparql:crs&#x27;: {&#x27;description&#x27;: &#x27;identifier string &#x27;
-                                                     &#x27;for coordinate &#x27;
-                                                     &#x27;reference system, &#x27;
-                                                     &quot;e.g., &#x27;CRS84&#x27;&quot;,
-                                      &#x27;$ref&#x27;: &#x27;https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml&#x27;}},
+                                                                                 &quot;-18)&#x27;. &quot;
+                                                                                 &#x27;The &#x27;
+                                                                                 &#x27;coordinate &#x27;
+                                                                                 &#x27;reference &#x27;
+                                                                                 &#x27;system &#x27;
+                                                                                 &#x27;is &#x27;
+                                                                                 &#x27;CRS84 &#x27;
+                                                                                 &#x27;(longitude &#x27;
+                                                                                 &#x27;then &#x27;
+                                                                                 &#x27;latitude) &#x27;
+                                                                                 &#x27;unless &#x27;
+                                                                                 &#x27;the &#x27;
+                                                                                 &#x27;string &#x27;
+                                                                                 &#x27;starts &#x27;
+                                                                                 &#x27;with &#x27;
+                                                                                 &#x27;another &#x27;
+                                                                                 &#x27;CRS &#x27;
+                                                                                 &#x27;IRI &#x27;
+                                                                                 &#x27;in &#x27;
+                                                                                 &#x27;angle &#x27;
+                                                                                 &#x27;brackets, &#x27;
+                                                                                 &#x27;e.g. &#x27;
+                                                                                 &quot;&#x27;&lt;http://www.opengis.net/def/crs/EPSG/0/4326&gt; &quot;
+                                                                                 &#x27;POINT(-18 &#x27;
+                                                                                 &quot;-76)&#x27;.&quot;}}}},
      &#x27;required&#x27;: [&#x27;geosparql:asWKT&#x27;]}
 
 On instance[&#x27;geosparql:hasGeometry&#x27;]:
-    {&#x27;@type&#x27;: [&#x27;sf:Polygon&#x27;],
-     &#x27;geosparql:crs&#x27;: {&#x27;@id&#x27;: &#x27;http://www.opengis.net/def/crs/OGC/1.3/CRS84&#x27;}}</div>
+    {&#x27;@type&#x27;: [&#x27;sf:Polygon&#x27;]}</div>
                                                                     <div class="font-monospace subsection-title mt-2">SHACL</div>
                                                                 
                                                                     
@@ -22390,23 +22410,27 @@ Failed validating &#x27;required&#x27; in schema:
                                               &#x27;properties&#x27;: {&#x27;@type&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;,
                                                                        &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;},
                                                                        &#x27;minItems&#x27;: 1,
-                                                                       &#x27;description&#x27;: &#x27;Optional; &#x27;
-                                                                                      &#x27;should &#x27;
-                                                                                      &#x27;be &#x27;
-                                                                                      &#x27;an &#x27;
-                                                                                      &#x27;sf: &#x27;
-                                                                                      &#x27;(&lt;http://www.opengis.net/ont/sf#&gt;) &#x27;
-                                                                                      &#x27;SimpleFeature &#x27;
-                                                                                      &#x27;geometry &#x27;
-                                                                                      &#x27;type &#x27;
-                                                                                      &#x27;-- &#x27;
-                                                                                      &#x27;nothing &#x27;
-                                                                                      &#x27;checks &#x27;
+                                                                       &#x27;description&#x27;: &#x27;Optional &#x27;
+                                                                                      &#x27;in &#x27;
+                                                                                      &#x27;this &#x27;
+                                                                                      &#x27;schema. &#x27;
+                                                                                      &#x27;SHACL &#x27;
+                                                                                      &#x27;warns &#x27;
+                                                                                      &#x27;unless &#x27;
                                                                                       &#x27;it &#x27;
-                                                                                      &#x27;(review &#x27;
-                                                                                      &#x27;IG-1.2-simpleFeature). &#x27;
-                                                                                      &#x27;See &#x27;
-                                                                                      &#x27;https://opengeospatial.github.io/ogc-geosparql/geosparql11/sf_geometries.ttl&#x27;},
+                                                                                      &#x27;is &#x27;
+                                                                                      &#x27;one &#x27;
+                                                                                      &#x27;of &#x27;
+                                                                                      &#x27;sf:Point, &#x27;
+                                                                                      &#x27;sf:LineString, &#x27;
+                                                                                      &#x27;sf:Polygon, &#x27;
+                                                                                      &#x27;sf:MultiPoint, &#x27;
+                                                                                      &#x27;sf:MultiLineString, &#x27;
+                                                                                      &#x27;sf:MultiPolygon &#x27;
+                                                                                      &#x27;or &#x27;
+                                                                                      &#x27;sf:GeometryCollection &#x27;
+                                                                                      &#x27;(sf: &#x27;
+                                                                                      &#x27;&lt;http://www.opengis.net/ont/sf#&gt;).&#x27;},
                                                              &#x27;geosparql:asWKT&#x27;: {&#x27;type&#x27;: &#x27;object&#x27;,
                                                                                  &#x27;properties&#x27;: {&#x27;@type&#x27;: {&#x27;anyOf&#x27;: [{&#x27;type&#x27;: &#x27;string&#x27;,
                                                                                                                      &#x27;const&#x27;: &#x27;geosparql:wktLiteral&#x27;},
@@ -22429,16 +22453,31 @@ Failed validating &#x27;required&#x27; in schema:
                                                                                                                           &#x27;string, &#x27;
                                                                                                                           &#x27;e.g. &#x27;
                                                                                                                           &quot;&#x27;POINT(-76 &quot;
-                                                                                                                          &quot;-18)&#x27;&quot;}}},
-                                                             &#x27;geosparql:crs&#x27;: {&#x27;description&#x27;: &#x27;identifier &#x27;
-                                                                                              &#x27;string &#x27;
-                                                                                              &#x27;for &#x27;
-                                                                                              &#x27;coordinate &#x27;
-                                                                                              &#x27;reference &#x27;
-                                                                                              &#x27;system, &#x27;
-                                                                                              &#x27;e.g., &#x27;
-                                                                                              &quot;&#x27;CRS84&#x27;&quot;,
-                                                                               &#x27;$ref&#x27;: &#x27;https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml&#x27;}},
+                                                                                                                          &quot;-18)&#x27;. &quot;
+                                                                                                                          &#x27;The &#x27;
+                                                                                                                          &#x27;coordinate &#x27;
+                                                                                                                          &#x27;reference &#x27;
+                                                                                                                          &#x27;system &#x27;
+                                                                                                                          &#x27;is &#x27;
+                                                                                                                          &#x27;CRS84 &#x27;
+                                                                                                                          &#x27;(longitude &#x27;
+                                                                                                                          &#x27;then &#x27;
+                                                                                                                          &#x27;latitude) &#x27;
+                                                                                                                          &#x27;unless &#x27;
+                                                                                                                          &#x27;the &#x27;
+                                                                                                                          &#x27;string &#x27;
+                                                                                                                          &#x27;starts &#x27;
+                                                                                                                          &#x27;with &#x27;
+                                                                                                                          &#x27;another &#x27;
+                                                                                                                          &#x27;CRS &#x27;
+                                                                                                                          &#x27;IRI &#x27;
+                                                                                                                          &#x27;in &#x27;
+                                                                                                                          &#x27;angle &#x27;
+                                                                                                                          &#x27;brackets, &#x27;
+                                                                                                                          &#x27;e.g. &#x27;
+                                                                                                                          &quot;&#x27;&lt;http://www.opengis.net/def/crs/EPSG/0/4326&gt; &quot;
+                                                                                                                          &#x27;POINT(-18 &#x27;
+                                                                                                                          &quot;-76)&#x27;.&quot;}}}},
                                               &#x27;required&#x27;: [&#x27;geosparql:asWKT&#x27;]}},
      &#x27;required&#x27;: [&#x27;@type&#x27;],
      &#x27;anyOf&#x27;: [{&#x27;required&#x27;: [&#x27;schema:name&#x27;]},
@@ -22452,7 +22491,7 @@ Failed validating &#x27;required&#x27; in schema:
      &#x27;x-bblocks-metadata&#x27;: {&#x27;itemIdentifier&#x27;: &#x27;cdif.bbr.metadata.schemaorgProperties.spatialExtent&#x27;,
                             &#x27;register&#x27;: &#x27;https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json&#x27;,
                             &#x27;version&#x27;: &#x27;0.1&#x27;,
-                            &#x27;dateOfLastChange&#x27;: &#x27;2026-12-03&#x27;},
+                            &#x27;dateOfLastChange&#x27;: &#x27;2026-12-07&#x27;},
      &#x27;$id&#x27;: &#x27;file:///github/workspace/build/annotated/bbr/metadata/schemaorgProperties/spatialExtent/schema.yaml&#x27;}
 
 On instance:
@@ -36878,14 +36917,14 @@ On instance:
   Message: a catalog record must declare at least one dcterms:conformsTo IRI identifying the conventions its serialization follows</div>
                                                                     
                                                                     
-                                                                    <div class="font-monospace entry-message section-shacl text-warning-emphasis">Warning (sh:MinCountConstraintComponent):
+                                                                    <div class="font-monospace entry-message section-shacl text-warning-emphasis">Warning (sh:HasValueConstraintComponent):
   Source shape: cdifd:metadataProfileProperty
   Focus node: ex:URIforMetadata3575
   Result path: dcterms:conformsTo
   Message: a catalog record must declare conformance to https://w3id.org/cdif/core/2.0, and should list any further specifications it follows, to guide machine agents processing the metadata record</div>
                                                                     
                                                                     
-                                                                    <div class="font-monospace entry-message section-shacl text-warning-emphasis">Warning (sh:HasValueConstraintComponent):
+                                                                    <div class="font-monospace entry-message section-shacl text-warning-emphasis">Warning (sh:MinCountConstraintComponent):
   Source shape: cdifd:metadataProfileProperty
   Focus node: ex:URIforMetadata3575
   Result path: dcterms:conformsTo
@@ -41444,7 +41483,7 @@ On instance[&#x27;schema:distribution&#x27;]:
  - Shape cdifd:CDIFIdentifierTypeTermShape: *none*
  - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*
  - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*
- - Shape cdifd:PropertyIDUriShouldBeIRIShape: &lt;http://vocab.nerc.ac.uk/collection/P01/current/TEMPST01/&gt;,&lt;https://example.org/dataset/oceanTemp2025/var/measurementDepth&gt;/schema1:propertyID,&lt;https://example.org/dataset/oceanTemp2025/var/qcFlag&gt;/schema1:propertyID,&lt;https://example.org/dataset/oceanTemp2025/var/seaWaterTemp&gt;/schema1:alternateName,&lt;https://example.org/dataset/oceanTemp2025/var/seaWaterTemp&gt;/schema1:propertyID,&lt;https://example.org/dataset/oceanTemp2025/var/sourceCruise&gt;/schema1:name,&lt;https://example.org/dataset/oceanTemp2025/var/stationId&gt;/schema1:propertyID
+ - Shape cdifd:PropertyIDUriShouldBeIRIShape: &lt;http://vocab.nerc.ac.uk/collection/P01/current/TEMPST01/&gt;,&lt;https://example.org/dataset/oceanTemp2025/var/measurementDepth&gt;/schema1:propertyID,&lt;https://example.org/dataset/oceanTemp2025/var/qcFlag&gt;/schema1:name,&lt;https://example.org/dataset/oceanTemp2025/var/seaWaterTemp&gt;/schema1:alternateName,&lt;https://example.org/dataset/oceanTemp2025/var/seaWaterTemp&gt;/schema1:propertyID,&lt;https://example.org/dataset/oceanTemp2025/var/sourceCruise&gt;/schema1:propertyID,&lt;https://example.org/dataset/oceanTemp2025/var/stationId&gt;/schema1:name
 </div>
                                                                     
                                                                     
@@ -42806,7 +42845,7 @@ On instance:
  - Shape cdifd:CDIFIdentifierTypeTermShape: *none*
  - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*
  - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*
- - Shape cdifd:PropertyIDUriShouldBeIRIShape: &lt;http://vocab.nerc.ac.uk/collection/P01/current/TEMPST01/&gt;,&lt;https://example.org/dataset/oceanTemp2025/var/measurementDepth&gt;/schema1:propertyID,&lt;https://example.org/dataset/oceanTemp2025/var/qcFlag&gt;/cdif:name,&lt;https://example.org/dataset/oceanTemp2025/var/seaWaterTemp&gt;/schema1:alternateName,&lt;https://example.org/dataset/oceanTemp2025/var/seaWaterTemp&gt;/schema1:propertyID,&lt;https://example.org/dataset/oceanTemp2025/var/sourceCruise&gt;/schema1:name,&lt;https://example.org/dataset/oceanTemp2025/var/stationId&gt;/schema1:propertyID
+ - Shape cdifd:PropertyIDUriShouldBeIRIShape: &lt;http://vocab.nerc.ac.uk/collection/P01/current/TEMPST01/&gt;,&lt;https://example.org/dataset/oceanTemp2025/var/measurementDepth&gt;/schema1:propertyID,&lt;https://example.org/dataset/oceanTemp2025/var/qcFlag&gt;/cdif:name,&lt;https://example.org/dataset/oceanTemp2025/var/seaWaterTemp&gt;/schema1:alternateName,&lt;https://example.org/dataset/oceanTemp2025/var/seaWaterTemp&gt;/schema1:propertyID,&lt;https://example.org/dataset/oceanTemp2025/var/sourceCruise&gt;/schema1:propertyID,&lt;https://example.org/dataset/oceanTemp2025/var/stationId&gt;/schema1:name
 </div>
                                                                     
                                                                     
@@ -44560,7 +44599,7 @@ On instance[&#x27;schema:additionalType&#x27;]:
  - Shape cdifd:CDIFIdentifierTypeTermShape: *none*
  - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*
  - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*
- - Shape cdifd:PropertyIDUriShouldBeIRIShape: &lt;https://doi.org&gt;,&lt;https://orcid.org&gt;,&lt;https://ror.org&gt;,&lt;https://vocab.nerc.ac.uk/collection/L05/current/&gt;,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:identifier/schema1:propertyID,ex:component-pyrolysis-oven/schema1:additionalProperty/schema1:propertyID,ex:component-pyrolysis-oven/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:identifier/schema1:propertyID
+ - Shape cdifd:PropertyIDUriShouldBeIRIShape: &lt;https://doi.org&gt;,&lt;https://orcid.org&gt;,&lt;https://ror.org&gt;,&lt;https://vocab.nerc.ac.uk/collection/L05/current/&gt;,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-pyrolysis-oven/schema1:additionalProperty/schema1:propertyID,ex:component-pyrolysis-oven/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:identifier/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:model/schema1:identifier/schema1:propertyID
 </div>
                                                                     
                                                                     
@@ -44807,7 +44846,7 @@ On instance[&#x27;schema:description&#x27;]:
  - Shape cdifd:CDIFIdentifierTypeTermShape: *none*
  - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*
  - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*
- - Shape cdifd:PropertyIDUriShouldBeIRIShape: &lt;https://doi.org&gt;,&lt;https://orcid.org&gt;,&lt;https://ror.org&gt;,&lt;https://vocab.nerc.ac.uk/collection/L05/current/&gt;,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:identifier/schema1:propertyID,ex:component-pyrolysis-oven/schema1:additionalProperty/schema1:propertyID,ex:component-pyrolysis-oven/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:identifier/schema1:propertyID
+ - Shape cdifd:PropertyIDUriShouldBeIRIShape: &lt;https://doi.org&gt;,&lt;https://orcid.org&gt;,&lt;https://ror.org&gt;,&lt;https://vocab.nerc.ac.uk/collection/L05/current/&gt;,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-pyrolysis-oven/schema1:additionalProperty/schema1:propertyID,ex:component-pyrolysis-oven/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:identifier/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:model/schema1:identifier/schema1:propertyID
 </div>
                                                                     
                                                                     
@@ -45039,7 +45078,7 @@ On instance[&#x27;schema:description&#x27;]:
  - Shape cdifd:CDIFIdentifierTypeTermShape: *none*
  - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*
  - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*
- - Shape cdifd:PropertyIDUriShouldBeIRIShape: &lt;https://doi.org&gt;,&lt;https://orcid.org&gt;,&lt;https://ror.org&gt;,&lt;https://vocab.nerc.ac.uk/collection/L05/current/&gt;,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:identifier/schema1:propertyID,ex:component-pyrolysis-oven/schema1:additionalProperty/schema1:propertyID,ex:component-pyrolysis-oven/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:identifier/schema1:propertyID
+ - Shape cdifd:PropertyIDUriShouldBeIRIShape: &lt;https://doi.org&gt;,&lt;https://orcid.org&gt;,&lt;https://ror.org&gt;,&lt;https://vocab.nerc.ac.uk/collection/L05/current/&gt;,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-gas-chromatograph/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-mass-spectrometer/schema1:additionalProperty/schema1:propertyID,ex:component-pyrolysis-oven/schema1:additionalProperty/schema1:propertyID,ex:component-pyrolysis-oven/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:additionalProperty/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:identifier/schema1:propertyID,ex:instrument-pygcmsms-gsfc-001/schema1:model/schema1:identifier/schema1:propertyID
 </div>
                                                                     
                                                                     
@@ -78799,7 +78838,7 @@ On instance[&#x27;prov:wasGeneratedBy&#x27;]:
   Source shape: cdifd:generatedByNode/sh:property (path prov:used)
   Focus node: _:cb18f571f796b1c3df08cfc69241945d3a1771af12dade83ab32832cf607b226917
   Result path: prov:used
-  Value: _:cbf6873164a4030bf876a38951a1928556e79e6f1b6b31b1f1de328ebd687084f
+  Value: _:cb7d5c36e20bb278173905745f9fff4ff4f3082956018ed3a4843fdaf5a5d38e54
   Message: A prov:used value must be an IRI (an @id reference) or a non-empty string</div>
                                                                     
                                                                     
@@ -78807,7 +78846,7 @@ On instance[&#x27;prov:wasGeneratedBy&#x27;]:
   Source shape: cdifd:generatedByNode/sh:property (path prov:used)
   Focus node: _:cb18f571f796b1c3df08cfc69241945d3a1771af12dade83ab32832cf607b226917
   Result path: prov:used
-  Value: _:cb7d5c36e20bb278173905745f9fff4ff4f3082956018ed3a4843fdaf5a5d38e54
+  Value: _:cbf6873164a4030bf876a38951a1928556e79e6f1b6b31b1f1de328ebd687084f
   Message: A prov:used value must be an IRI (an @id reference) or a non-empty string</div>
                                                                     
                                                                     
@@ -80067,7 +80106,7 @@ Failed validating &#x27;required&#x27; in schema:
      &#x27;x-bblocks-metadata&#x27;: {&#x27;itemIdentifier&#x27;: &#x27;cdif.bbr.metadata.xasProperties.xasCore&#x27;,
                             &#x27;register&#x27;: &#x27;https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json&#x27;,
                             &#x27;version&#x27;: &#x27;1.2&#x27;,
-                            &#x27;dateOfLastChange&#x27;: &#x27;2026-12-03&#x27;},
+                            &#x27;dateOfLastChange&#x27;: &#x27;2026-12-07&#x27;},
      &#x27;$id&#x27;: &#x27;file:///github/workspace/build/annotated/bbr/metadata/xasProperties/xasCore/schema.yaml&#x27;}
 
 On instance:
@@ -81136,7 +81175,7 @@ Failed validating &#x27;required&#x27; in schema:
      &#x27;x-bblocks-metadata&#x27;: {&#x27;itemIdentifier&#x27;: &#x27;cdif.bbr.metadata.xasProperties.xasCore&#x27;,
                             &#x27;register&#x27;: &#x27;https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json&#x27;,
                             &#x27;version&#x27;: &#x27;1.2&#x27;,
-                            &#x27;dateOfLastChange&#x27;: &#x27;2026-12-03&#x27;},
+                            &#x27;dateOfLastChange&#x27;: &#x27;2026-12-07&#x27;},
      &#x27;$id&#x27;: &#x27;file:///github/workspace/build/annotated/bbr/metadata/xasProperties/xasCore/schema.yaml&#x27;}
 
 On instance:
@@ -88370,6 +88409,14 @@ On instance[&#x27;schema:description&#x27;]:
   Source shape: cdifd:generatedByNode/sh:property (path prov:used)
   Focus node: xas:provevent
   Result path: prov:used
+  Value: _:cb11ebf3c5acfcf0b6f1da9e2e6c690c79df5d0f3266a760332f41bbf199404fbef
+  Message: A prov:used value must be an IRI (an @id reference) or a non-empty string</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:OrConstraintComponent):
+  Source shape: cdifd:generatedByNode/sh:property (path prov:used)
+  Focus node: xas:provevent
+  Result path: prov:used
   Value: _:cb19bf21dba48b2b324d9d407f5f8315578ff728b44b124763bcc69af893bf1b724
   Message: A prov:used value must be an IRI (an @id reference) or a non-empty string</div>
                                                                     
@@ -88387,14 +88434,6 @@ On instance[&#x27;schema:description&#x27;]:
   Focus node: xas:provevent
   Result path: prov:used
   Value: _:cbdc285f2b27fe8cffe7a400f1f3f5ce14e988e091bca0c62746177bfa85b01390
-  Message: A prov:used value must be an IRI (an @id reference) or a non-empty string</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:OrConstraintComponent):
-  Source shape: cdifd:generatedByNode/sh:property (path prov:used)
-  Focus node: xas:provevent
-  Result path: prov:used
-  Value: _:cb11ebf3c5acfcf0b6f1da9e2e6c690c79df5d0f3266a760332f41bbf199404fbef
   Message: A prov:used value must be an IRI (an @id reference) or a non-empty string</div>
                                                                     
                                                                     
@@ -89247,6 +89286,14 @@ On instance[&#x27;schema:name&#x27;]:
   Source shape: cdifd:generatedByNode/sh:property (path prov:used)
   Focus node: xas:provevent
   Result path: prov:used
+  Value: _:cb11ebf3c5acfcf0b6f1da9e2e6c690c79df5d0f3266a760332f41bbf199404fbef
+  Message: A prov:used value must be an IRI (an @id reference) or a non-empty string</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:OrConstraintComponent):
+  Source shape: cdifd:generatedByNode/sh:property (path prov:used)
+  Focus node: xas:provevent
+  Result path: prov:used
   Value: _:cb19bf21dba48b2b324d9d407f5f8315578ff728b44b124763bcc69af893bf1b724
   Message: A prov:used value must be an IRI (an @id reference) or a non-empty string</div>
                                                                     
@@ -89264,14 +89311,6 @@ On instance[&#x27;schema:name&#x27;]:
   Focus node: xas:provevent
   Result path: prov:used
   Value: _:cbdc285f2b27fe8cffe7a400f1f3f5ce14e988e091bca0c62746177bfa85b01390
-  Message: A prov:used value must be an IRI (an @id reference) or a non-empty string</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:OrConstraintComponent):
-  Source shape: cdifd:generatedByNode/sh:property (path prov:used)
-  Focus node: xas:provevent
-  Result path: prov:used
-  Value: _:cb11ebf3c5acfcf0b6f1da9e2e6c690c79df5d0f3266a760332f41bbf199404fbef
   Message: A prov:used value must be an IRI (an @id reference) or a non-empty string</div>
                                                                     
                                                                     

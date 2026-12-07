@@ -2321,9 +2321,6 @@ complete CatalogRecord metadata.
         "geosparql:asWKT": {
           "@type": "geosparql:wktLiteral",
           "@value": "POLYGON((-60 53, -45 53, -45 65, -60 65, -60 53))"
-        },
-        "geosparql:crs": {
-          "@id": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
         }
       }
     },
@@ -2936,9 +2933,6 @@ complete CatalogRecord metadata.
         "geosparql:asWKT": {
           "@type": "geosparql:wktLiteral",
           "@value": "POLYGON((-60 53, -45 53, -45 65, -60 65, -60 53))"
-        },
-        "geosparql:crs": {
-          "@id": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
         }
       }
     },
@@ -3222,8 +3216,7 @@ ex:completeDiscoveryDataset42 a schema1:Dataset ;
                     schema1:name "Labrador Sea" ;
                     schema1:termCode "mrgid:4287" ] ;
             geosparql:hasGeometry [ a sf:Polygon ;
-                    geosparql:asWKT "POLYGON((-60 53, -45 53, -45 65, -60 65, -60 53))"^^geosparql:wktLiteral ;
-                    geosparql:crs <http://www.opengis.net/def/crs/OGC/1.3/CRS84> ] ] ;
+                    geosparql:asWKT "POLYGON((-60 53, -45 53, -45 65, -60 65, -60 53))"^^geosparql:wktLiteral ] ] ;
     schema1:subjectOf ex:metadataRecord42 ;
     schema1:temporalCoverage [ a time:ProperInterval ;
             schema1:description "Observation period spanning 10 winter convection seasons" ;

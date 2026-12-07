@@ -927,9 +927,6 @@ physical mappings.
         "geosparql:asWKT": {
           "@type": "geosparql:wktLiteral",
           "@value": "POLYGON((-71 41,-65 41,-65 45,-71 45,-71 41))"
-        },
-        "geosparql:crs": {
-          "@id": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
         }
       }
     },
@@ -2020,9 +2017,6 @@ physical mappings.
         "geosparql:asWKT": {
           "@type": "geosparql:wktLiteral",
           "@value": "POLYGON((-71 41,-65 41,-65 45,-71 45,-71 41))"
-        },
-        "geosparql:crs": {
-          "@id": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
         }
       }
     },
@@ -2507,8 +2501,7 @@ ex:YOPx a schema1:Dataset ;
             schema1:identifier "https://www.geonames.org/4965561" ;
             schema1:name "Gulf of Maine" ;
             geosparql:hasGeometry [ a sf:Polygon ;
-                    geosparql:asWKT "POLYGON((-71 41,-65 41,-65 45,-71 45,-71 41))"^^geosparql:wktLiteral ;
-                    geosparql:crs <http://www.opengis.net/def/crs/OGC/1.3/CRS84> ] ] ;
+                    geosparql:asWKT "POLYGON((-71 41,-65 41,-65 45,-71 45,-71 41))"^^geosparql:wktLiteral ] ] ;
     schema1:subjectOf ex:BAaR ;
     schema1:temporalCoverage [ a time:ProperInterval ;
             schema1:description "Monitoring window for ocean temperature 2024-2025 release" ;
