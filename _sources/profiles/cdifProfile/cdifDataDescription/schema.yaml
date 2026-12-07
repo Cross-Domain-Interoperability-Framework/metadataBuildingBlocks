@@ -3,7 +3,7 @@ $schema: https://json-schema.org/draft/2020-12/schema
 title: CDIF Data Description properties
 description: Additional constraints for CDIF data description level. Recommends
   (but does not require) cdif:physicalDataType on variableMeasured items, and adds
-  distribution-level properties for file characterization (cdi:characterSet). File
+  distribution-level properties for file characterization (cdif:characterSet). File
   size is schema:contentSize and the checksum is spdx:checksum, both defined on every
   distribution.
 type: object
@@ -46,7 +46,7 @@ properties:
         const: "https://w3id.org/cdif/"
       wd:
         const: "https://www.wikidata.org/entity/"
-  'cdif:has_PrimaryKey':
+  'cdif:hasPrimaryKey':
     anyOf:
     - '$ref': '../../../cdifDataType/cdifKey/schema.yaml'
     - description: "object reference via URI or URI fragment to a cdif:PrimaryKey defined elsewhere in the same document"
@@ -54,8 +54,7 @@ properties:
     description: >-
       Primary key of the dataset: a cdif:PrimaryKey whose cdif:isComposedOf is an ordered
       list of cdi:InstanceVariables (from schema:variableMeasured) that uniquely
-      identify each data instance. Named cdif:hasPrimaryKey until 2026-12-01;
-      renamed to match cdif:has_ForeignKey and the structure-level cdif:has_PrimaryKey.
+      identify each data instance.
   'cdif:statistics':
     type: array
     description: >-
@@ -69,7 +68,7 @@ properties:
       genuinely dataset-scope aggregates.
 
       Per-variable statistics MUST NOT appear here — they belong under
-      `schema:variableMeasured[i].cdif:isDescribedBy_StatisticsCollection`,
+      `schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection`,
       which is the direct JSON mapping of the DDI-CDI
       `InstanceVariable → isDescribedBy → StatisticsCollection` association.
       As a consequence, entries under `cdif:statistics` MUST NOT carry
@@ -100,7 +99,7 @@ properties:
           '@id':
             type: string
             description: URI identifier for this variable, used as the target of
-              cdif:formats_InstanceVariable references in physical mappings.
+              cdif:formatsInstanceVariable references in physical mappings.
         required:
         - '@id'
       - $ref: ../../../schemaorgProperties/variableMeasured/schema.yaml
@@ -112,7 +111,7 @@ properties:
           a RepresentedVariable - e.g., CDIFDataStructureProfile - these properties
           live on the RepresentedVariable instead and are disallowed here).
         properties:
-          'cdi:takesSentinelValuesFrom':
+          'cdif:takesSentinelValuesFrom':
             type: array
             items:
               anyOf:
@@ -121,7 +120,7 @@ properties:
             description: >-
               Sentinel (missing / not-applicable) value domain(s) for this variable
               (RepresentedVariable.takesSentinelValuesFrom).
-          'cdi:takesSubstantiveValuesFrom':
+          'cdif:takesSubstantiveValuesFrom':
             anyOf:
             - $ref: '../../../cdifDataType/cdifValueDomain/schema.yaml#/$defs/SubstantiveValueDomain'
             - $ref: ../../../cdifDataType/objectReference/schema.yaml
@@ -176,10 +175,10 @@ properties:
                           const: 'cdif:LocatorMapping'
                   then:
                     '$ref': '../../../cdifDataType/cdifLocatorMapping/schema.yaml'
-            'cdi:characterSet':
+            'cdif:characterSet':
               type: string
               description: The character set used in the distribution (e.g., UTF-8, ASCII).
-            # No cdi:fingerprint (DDI-CDI DataFingerprint): a distribution's checksum is
+            # No cdif:fingerprint (DDI-CDI DataFingerprint): a distribution's checksum is
             # spdx:checksum, defined on every DataDownload by dataDownload (review F2,
             # 2026-11-30). The cdifDataFingerprint block is in archive/.
       # A schema:DataDownload also typed cdi:TabularTextDataSet carries the
@@ -243,7 +242,7 @@ properties:
                                     const: 'cdif:LocatorMapping'
                             then:
                               '$ref': '../../../cdifDataType/cdifLocatorMapping/schema.yaml'
-                      'cdi:characterSet':
+                      'cdif:characterSet':
                         type: string
                         description: The character set used in the API response (e.g., UTF-8).
 required:

@@ -275,7 +275,7 @@
                                 {
                                   "type": "object",
                                   "properties": {
-                                    "cdi:locator": {
+                                    "cdif:locator": {
                                       "type": "string",
                                       "description": "String that can be used by software to locate values of the variable in this physical dataset (DDI-CDI LocatorMapping.locator)."
                                     }
@@ -315,15 +315,15 @@
                                             "minItems": 1,
                                             "description": "A cdifTextMapping instance must be typed cdif:TextMapping (not the base cdif:PhysicalMapping). It composes cdifPhysicalMapping via allOf for its properties; the base @type accepts the physical-mapping family."
                                           },
-                                          "cdi:length": {
+                                          "cdif:length": {
                                             "type": "integer",
                                             "description": "The column width if the tabular text is fixed width (TextMapping.length)."
                                           },
-                                          "cdi:defaultDecimalSeparator": {
+                                          "cdif:defaultDecimalSeparator": {
                                             "type": "string",
                                             "description": "Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator)."
                                           },
-                                          "cdi:defaultDigitGroupSeparator": {
+                                          "cdif:defaultDigitGroupSeparator": {
                                             "type": "string",
                                             "description": "Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator)."
                                           },
@@ -373,13 +373,13 @@
                                             "minItems": 1,
                                             "description": "A cdifLocatorMapping instance must be typed cdif:LocatorMapping (not cdif:PhysicalMapping)."
                                           },
-                                          "cdi:locator": {
+                                          "cdif:locator": {
                                             "type": "string",
                                             "description": "Expression locating the variable's value(s) in the structured document (XPath, JSONPath, pointer, etc.). LocatorMapping.locator."
                                           }
                                         },
                                         "required": [
-                                          "cdi:locator"
+                                          "cdif:locator"
                                         ]
                                       }
                                     ]
@@ -419,76 +419,76 @@
                             "description": "Dataset-level physical layout properties of a delimited or fixed-width text dataset (CSV, TSV, fixed-width). A subclass of cdi:PhysicalDataSet, carried on a schema:DataDownload distribution dual-typed cdi:TabularTextDataSet. DDI-CDI TabularTextDataSet. This is an attribute mixin (no @type of its own); the @type token is carried by the distribution. Per-field mappings are cdifTextMapping (on cdif:hasPhysicalMapping).",
                             "type": "object",
                             "properties": {
-                              "cdi:arrayBase": {
+                              "cdif:arrayBase": {
                                 "type": "integer",
                                 "default": 1,
                                 "description": "Index of the first element/column (TabularTextDataSet.arrayBase)."
                               },
-                              "cdi:commentPrefix": {
+                              "cdif:commentPrefix": {
                                 "type": "string",
                                 "description": "Character(s) that mark a line as a comment."
                               },
-                              "cdi:delimiter": {
+                              "cdif:delimiter": {
                                 "type": "string",
                                 "description": "Field delimiter (e.g., \",\" or tab)."
                               },
-                              "cdi:escapeCharacter": {
+                              "cdif:escapeCharacter": {
                                 "type": "string",
                                 "description": "The character used to escape special characters in the data. From DDI-CDI PhysicalSegmentLayout.escapeCharacter."
                               },
-                              "cdi:hasHeader": {
+                              "cdif:hasHeader": {
                                 "type": "boolean",
                                 "default": true
                               },
-                              "cdi:headerIsCaseSensitive": {
+                              "cdif:headerIsCaseSensitive": {
                                 "type": "boolean",
                                 "default": false,
                                 "description": "Whether column header names are case-sensitive. From DDI-CDI PhysicalSegmentLayout.headerIsCaseSensitive."
                               },
-                              "cdi:headerRowCount": {
+                              "cdif:headerRowCount": {
                                 "type": "integer",
                                 "default": 1
                               },
-                              "cdi:isDelimited": {
+                              "cdif:isDelimited": {
                                 "type": "boolean",
                                 "default": true
                               },
-                              "cdi:isFixedWidth": {
+                              "cdif:isFixedWidth": {
                                 "type": "boolean",
                                 "default": false
                               },
-                              "cdi:lineTerminator": {
+                              "cdif:lineTerminator": {
                                 "type": "array",
                                 "items": {
                                   "type": "string"
                                 },
                                 "description": "Allowed line terminators, in order. No default -- the [CRLF, LF] this description named until 2026-12-01 came from CSVW and DDI-CDI defines none (review G6)."
                               },
-                              "cdi:nullSequence": {
+                              "cdif:nullSequence": {
                                 "type": "string",
                                 "description": "Value interpreted as null at the dataset level."
                               },
-                              "cdi:quoteCharacter": {
+                              "cdif:quoteCharacter": {
                                 "type": "string",
                                 "default": "\""
                               },
-                              "cdi:skipBlankRows": {
+                              "cdif:skipBlankRows": {
                                 "type": "boolean",
                                 "default": false
                               },
-                              "cdi:skipDataColumns": {
+                              "cdif:skipDataColumns": {
                                 "type": "integer",
                                 "default": 0
                               },
-                              "cdi:skipInitialSpace": {
+                              "cdif:skipInitialSpace": {
                                 "type": "boolean",
                                 "description": "Whether whitespace at the start of a value is ignored. No default -- DDI-CDI defines none and quotes two sources that disagree (CSVW false, Frictionless CSV Dialect true); the default of true this carried until 2026-12-01 picked one silently (review G6)."
                               },
-                              "cdi:skipRows": {
+                              "cdif:skipRows": {
                                 "type": "integer",
                                 "default": 0
                               },
-                              "cdi:tableDirection": {
+                              "cdif:tableDirection": {
                                 "type": "string",
                                 "enum": [
                                   "Auto",
@@ -497,7 +497,7 @@
                                 ],
                                 "description": "Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection, TableDirectionValues enumeration). No default; the Auto this carried until 2026-12-01 is not defined by DDI-CDI (review G6)."
                               },
-                              "cdi:textDirection": {
+                              "cdif:textDirection": {
                                 "type": "string",
                                 "enum": [
                                   "Auto",
@@ -507,12 +507,12 @@
                                 ],
                                 "description": "Reading order of text within cells (DDI-CDI TabularTextDataSet.textDirection, TextDirectionValues enumeration)."
                               },
-                              "cdi:treatConsecutiveDelimitersAsOne": {
+                              "cdif:treatConsecutiveDelimitersAsOne": {
                                 "type": "boolean",
                                 "default": false,
                                 "description": "Whether consecutive delimiters should be treated as a single delimiter. From DDI-CDI PhysicalSegmentLayout.treatConsecutiveDelimitersAsOne."
                               },
-                              "cdi:trim": {
+                              "cdif:trim": {
                                 "type": "string",
                                 "enum": [
                                   "Both",
@@ -529,28 +529,28 @@
                             "oneOf": [
                               {
                                 "properties": {
-                                  "cdi:isDelimited": {
+                                  "cdif:isDelimited": {
                                     "const": true
                                   },
-                                  "cdi:isFixedWidth": {
+                                  "cdif:isFixedWidth": {
                                     "const": false
                                   }
                                 },
                                 "required": [
-                                  "cdi:isDelimited"
+                                  "cdif:isDelimited"
                                 ]
                               },
                               {
                                 "properties": {
-                                  "cdi:isDelimited": {
+                                  "cdif:isDelimited": {
                                     "const": false
                                   },
-                                  "cdi:isFixedWidth": {
+                                  "cdif:isFixedWidth": {
                                     "const": true
                                   }
                                 },
                                 "required": [
-                                  "cdi:isFixedWidth"
+                                  "cdif:isFixedWidth"
                                 ]
                               }
                             ]
@@ -609,15 +609,15 @@
                                             "minItems": 1,
                                             "description": "A cdifTextMapping instance must be typed cdif:TextMapping (not the base cdif:PhysicalMapping). It composes cdifPhysicalMapping via allOf for its properties; the base @type accepts the physical-mapping family."
                                           },
-                                          "cdi:length": {
+                                          "cdif:length": {
                                             "type": "integer",
                                             "description": "The column width if the tabular text is fixed width (TextMapping.length)."
                                           },
-                                          "cdi:defaultDecimalSeparator": {
+                                          "cdif:defaultDecimalSeparator": {
                                             "type": "string",
                                             "description": "Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator)."
                                           },
-                                          "cdi:defaultDigitGroupSeparator": {
+                                          "cdif:defaultDigitGroupSeparator": {
                                             "type": "string",
                                             "description": "Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator)."
                                           },
@@ -667,13 +667,13 @@
                                             "minItems": 1,
                                             "description": "A cdifLocatorMapping instance must be typed cdif:LocatorMapping (not cdif:PhysicalMapping)."
                                           },
-                                          "cdi:locator": {
+                                          "cdif:locator": {
                                             "type": "string",
                                             "description": "Expression locating the variable's value(s) in the structured document (XPath, JSONPath, pointer, etc.). LocatorMapping.locator."
                                           }
                                         },
                                         "required": [
-                                          "cdi:locator"
+                                          "cdif:locator"
                                         ]
                                       }
                                     ]
@@ -1256,35 +1256,35 @@
             }
           ]
         },
-        "cdi:numberPattern": {
+        "cdif:numberPattern": {
           "type": "string",
           "description": "Number format pattern for the field (PhysicalMapping.numberPattern). Text-format properties (column width, decimal/digit-group separators, display label) live on cdifTextMapping."
         },
-        "cdi:nullSequence": {
+        "cdif:nullSequence": {
           "type": "string",
           "description": "The value of this property becomes the null annotation for the described column."
         },
-        "cdi:defaultValue": {
+        "cdif:defaultValue": {
           "type": "string",
           "description": "A default string indicating the value to substitute for an empty string."
         },
-        "cdi:scale": {
+        "cdif:scale": {
           "type": "integer"
         },
-        "cdi:decimalPositions": {
+        "cdif:decimalPositions": {
           "type": "integer"
         },
-        "cdi:minimumLength": {
+        "cdif:minimumLength": {
           "type": "integer"
         },
-        "cdi:maximumLength": {
+        "cdif:maximumLength": {
           "type": "integer"
         },
-        "cdi:isRequired": {
+        "cdif:isRequired": {
           "type": "boolean",
           "default": false
         },
-        "cdif:formats_InstanceVariable": {
+        "cdif:formatsInstanceVariable": {
           "$ref": "#/$defs/ObjectReference",
           "description": "Reference to a variable defined in schema:variableMeasured."
         }
@@ -1324,7 +1324,7 @@
           },
           "then": {
             "required": [
-              "cdi:locator"
+              "cdif:locator"
             ]
           }
         }

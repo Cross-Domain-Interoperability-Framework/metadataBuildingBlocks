@@ -9,8 +9,8 @@ This building block is an **attribute mixin** (no `@type` of its own) — the
 profile merges these attributes onto a distribution via an `if @type contains
 cdi:TabularTextDataSet then …` branch.
 
-Defines the DDI-CDI `TabularTextDataSet` attributes (`cdi:delimiter`, `cdi:hasHeader`,
-`cdi:headerRowCount`, `cdi:quoteCharacter`, `cdi:lineTerminator`, `cdi:isDelimited`,
-`cdi:isFixedWidth`, `cdi:skipRows`, `cdi:trim`, etc.). Per-field physical mappings for a
+Defines the DDI-CDI `TabularTextDataSet` attributes (`cdif:delimiter`, `cdif:hasHeader`,
+`cdif:headerRowCount`, `cdif:quoteCharacter`, `cdif:lineTerminator`, `cdif:isDelimited`,
+`cdif:isFixedWidth`, `cdif:skipRows`, `cdif:trim`, etc.). Per-field physical mappings for a
 tabular text dataset are [`cdifTextMapping`](../cdifTextMapping/) values of
 `cdif:hasPhysicalMapping`.

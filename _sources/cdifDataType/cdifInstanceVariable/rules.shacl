@@ -152,7 +152,7 @@ cdifd:CDIFxasInstanceVariableShape
 
 # InstanceVariable is a DDI-CDI RepresentedVariable subclass and MAY carry
 # RepresentedVariable-level properties inline -- UNLESS it defers to a separate
-# RepresentedVariable via cdif:isDefinedBy_RepresentedVariable, in which case
+# RepresentedVariable via cdif:isDefinedByRepresentedVariable, in which case
 # those properties are defined once there and must not be duplicated (a copy
 # could diverge). Only represented-variable-level *semantic* properties are
 # forbidden; instance-level identity/labels (name, displayLabel, descriptiveText,
@@ -167,27 +167,27 @@ cdifd:InstanceVariableRepresentedVariableExclusivityShape
             SELECT DISTINCT ?this
             WHERE {
                 ?this a cdi:InstanceVariable .
-                ?this cdif:isDefinedBy_RepresentedVariable ?rv .
+                ?this cdif:isDefinedByRepresentedVariable ?rv .
                 FILTER ( isIRI(?rv) || isBlank(?rv) )
             }""" ;
     ] ;
-    sh:property [ sh:path cdi:takesSubstantiveValuesFrom ; sh:maxCount 0 ;
-        sh:message "cdi:takesSubstantiveValuesFrom is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must be declared on the RepresentedVariable, not duplicated on the InstanceVariable." ] ;
-    sh:property [ sh:path cdi:takesSentinelValuesFrom ; sh:maxCount 0 ;
-        sh:message "cdi:takesSentinelValuesFrom is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must be declared on the RepresentedVariable, not duplicated on the InstanceVariable." ] ;
+    sh:property [ sh:path cdif:takesSubstantiveValuesFrom ; sh:maxCount 0 ;
+        sh:message "cdif:takesSubstantiveValuesFrom is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must be declared on the RepresentedVariable, not duplicated on the InstanceVariable." ] ;
+    sh:property [ sh:path cdif:takesSentinelValuesFrom ; sh:maxCount 0 ;
+        sh:message "cdif:takesSentinelValuesFrom is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must be declared on the RepresentedVariable, not duplicated on the InstanceVariable." ] ;
     sh:property [ sh:path cdif:hasIntendedDataType ; sh:maxCount 0 ;
-        sh:message "cdif:hasIntendedDataType is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must not be duplicated on the InstanceVariable." ] ;
+        sh:message "cdif:hasIntendedDataType is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must not be duplicated on the InstanceVariable." ] ;
     sh:property [ sh:path cdif:describedUnitOfMeasure ; sh:maxCount 0 ;
-        sh:message "cdif:describedUnitOfMeasure is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must not be duplicated on the InstanceVariable." ] ;
+        sh:message "cdif:describedUnitOfMeasure is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must not be duplicated on the InstanceVariable." ] ;
     sh:property [ sh:path cdif:unitOfMeasureKind ; sh:maxCount 0 ;
-        sh:message "cdif:unitOfMeasureKind is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must not be duplicated on the InstanceVariable." ] ;
-    sh:property [ sh:path cdi:measures ; sh:maxCount 0 ;
-        sh:message "cdi:measures is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must not be duplicated on the InstanceVariable." ] ;
+        sh:message "cdif:unitOfMeasureKind is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must not be duplicated on the InstanceVariable." ] ;
+    sh:property [ sh:path cdif:measures ; sh:maxCount 0 ;
+        sh:message "cdif:measures is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must not be duplicated on the InstanceVariable." ] ;
     sh:property [ sh:path cdif:externalDefinition ; sh:maxCount 0 ;
-        sh:message "cdif:externalDefinition is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must not be duplicated on the InstanceVariable." ] ;
-    sh:property [ sh:path cdif:uses_Concept ; sh:maxCount 0 ;
-        sh:message "cdif:uses_Concept is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must not be duplicated on the InstanceVariable." ] ;
+        sh:message "cdif:externalDefinition is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must not be duplicated on the InstanceVariable." ] ;
+    sh:property [ sh:path cdif:usesConcept ; sh:maxCount 0 ;
+        sh:message "cdif:usesConcept is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must not be duplicated on the InstanceVariable." ] ;
     sh:property [ sh:path cdif:definition ; sh:maxCount 0 ;
-        sh:message "cdif:definition is a RepresentedVariable property; when cdif:isDefinedBy_RepresentedVariable is set it must not be duplicated on the InstanceVariable." ]
+        sh:message "cdif:definition is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must not be duplicated on the InstanceVariable." ]
     .
 

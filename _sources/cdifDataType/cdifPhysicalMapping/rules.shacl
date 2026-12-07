@@ -8,7 +8,7 @@
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
 
 # Validates physical mapping nodes (values of cdif:hasPhysicalMapping).
-# JSON schema defines cdif:formats_InstanceVariable, cdif:index, cdif:format, etc.
+# JSON schema defines cdif:formatsInstanceVariable, cdif:index, cdif:format, etc.
 cdifd:physicalMappingShape
     a sh:NodeShape ;
     sh:target [
@@ -23,10 +23,10 @@ cdifd:physicalMappingShape
         """ ;
     ] ;
     sh:property [
-        sh:path cdif:formats_InstanceVariable ;
+        sh:path cdif:formatsInstanceVariable ;
         sh:minCount 1 ;
         sh:severity sh:Warning ;
-        sh:message "A physical mapping should reference the variable it formats (cdif:formats_InstanceVariable)." ;
+        sh:message "A physical mapping should reference the variable it formats (cdif:formatsInstanceVariable)." ;
     ] ;
     sh:message "Physical mapping nodes should link to their corresponding variable definition." ;
     .
@@ -53,7 +53,7 @@ cdifd:physicalMappingShape
 # action/rules.shacl.
 #
 # Only the presence constraint moved. tabularDataShape keeps its sh:or on
-# cdi:isDelimited / cdi:isFixedWidth, because that mirrors cdifTabularData's
+# cdif:isDelimited / cdif:isFixedWidth, because that mirrors cdifTabularData's
 # own `oneOf`, which cdifTabularTextDataSet does not have -- moving it would
 # impose on the data-description path a rule its schema never states.
 #

@@ -37,7 +37,7 @@ metadataBuildingBlocks/
 │   │   ├── cdifProvActivity/         # CDIF provenance activity (extends generatedBy)
 │   │   ├── cdifTabularData/         # CDIF tabular data description
 │   │   ├── cdifDataCube/            # CDIF data cube description
-│   │   ├── cdifInstanceVariable/    # CDIF Instance Variable: profile of cdi:InstanceVariable / schema:PropertyValue for schema:variableMeasured items (with cdi:role / cdi:qualifies). Renamed 2026-05 from cdifVariableMeasured.
+│   │   ├── cdifInstanceVariable/    # CDIF Instance Variable: profile of cdi:InstanceVariable / schema:PropertyValue for schema:variableMeasured items (with cdi:role / cdif:qualifies). Renamed 2026-05 from cdifVariableMeasured.
 │   │   ├── cdifPhysicalMapping/     # CDIF physical mapping — per-field physical representation of a variable in a distribution
 │   │   ├── cdifTextMapping/         # CDIF TextMapping — per-field text-format mapping (specialization of PhysicalMapping)
 │   │   ├── cdifLocatorMapping/      # CDIF LocatorMapping — per-field locator for structured data
@@ -108,8 +108,8 @@ metadataBuildingBlocks/
 │       ├── cdifProfile/             # Profile MODULE BBs (tight; each adds one slice; NO composes of cdifCore)
 │       │   ├── cdifCore/            # Foundational schema:Dataset shape (identifiers, distribution, agents, license, subjectOf → CatalogRecord, etc.)
 │       │   ├── cdifDiscovery/       # Discovery extensions: measurementTechnique, variableMeasured, spatialCoverage, temporalCoverage, hasQualityMeasurement
-│       │   ├── cdifDataDescription/ # Per-variable physicalDataType, primaryKey, statistics, distribution-level cdif:hasPhysicalMapping (PhysicalMapping / TextMapping / LocatorMapping), cdi:characterSet
-│       │   ├── cdifDataStructure/   # cdi:isStructuredBy on each distribution → DataStructure / Dimensional / Long / Wide variants; six component subtypes; PrimaryKey + ForeignKey over RepresentedVariables (each membership wrapped with required cdif:position integer)
+│       │   ├── cdifDataDescription/ # Per-variable physicalDataType, primaryKey, statistics, distribution-level cdif:hasPhysicalMapping (PhysicalMapping / TextMapping / LocatorMapping), cdif:characterSet
+│       │   ├── cdifDataStructure/   # cdif:isStructuredBy on each distribution → DataStructure / Dimensional / Long / Wide variants; six component subtypes; PrimaryKey + ForeignKey over RepresentedVariables (each membership wrapped with required cdif:position integer)
 │       │   ├── cdifManifest/  # schema:hasPart on a DataDownload (ZIP etc.); required when encodingFormat contains application/zip; conformsTo cdif/manifest/2.0. Merged from the previous cdifArchive BB; archivePart $defs are local. Also dataset-level schema:hasPart: the dataset (and any part with parts) is typed schema:Collection; a part is an @id reference or a reachable CreativeWork; member datasets get cdifCore's lighter CDIFCollectionMemberShape (see the block's description.md)
 │       │   ├── cdifProvenance/      # prov:wasGeneratedBy → cdifProvActivity[] (instruments, agents, methodology, temporal bounds, action chaining)
 │       │   ├── cdifCodelist/        # CDIF Codelist — skos:ConceptScheme constrained for CDIF use
@@ -134,15 +134,14 @@ metadataBuildingBlocks/
 │   ├── cdif_viewer_app.py          # Pick-and-render app for the above; opens a file, a URL or a sample (stdlib http.server)
 │   ├── augment_register.py          # Adds resolvedSchema URLs to register.json
 │   ├── regenerate_schema_json.py    # Regenerates *Schema.json files from schema.yaml sources
+│   ├── rename_cdif_properties.py    # Converts records and sources to the 2.0 property names (D29, D41)
 │   ├── affected_blocks.py           # Reverse-$ref closure of a change set; narrows the PR drift check (see below)
 │   ├── test_redirects.py            # Tests w3id.org redirect rules for building block URIs
 │   ├── audit_cdif_vocabulary.py     # Inventories every cdif: term for ontology authoring (see below)
 │   ├── audit_building_blocks.py     # Comprehensive BB repo audit (pluggable to any repo)
 │   ├── audit_bb_descriptions.py     # description.md prose vs the current schema
 │   ├── audit_shacl_coverage.py      # Compares schema.yaml properties vs rules.shacl shapes
-│   ├── audit_cdi_property_types.py  # Audits cdi:* properties in cdifProperties vs canonical DDI-CDI XMI
 │   ├── audit_ddi_xmi_consistency.py # Audits ddiProperties BBs vs a DDI-CDI EA XMI export (missing/renamed classes, attr/assoc drift; --dump-class)
-│   ├── audit_cdif_vs_ddi.py         # Audits cdi:* property value-types in cdifProperties vs ddiProperties BB definitions
 │   ├── generate_custom_report.py    # Custom validation report with SHACL severity breakdown
 │   ├── generate_property_tree2.py   # Generates propertyTree_2 + notes worksheets from resolved schemas
 │   ├── generate_pv_comparison.py    # Generates Word doc comparing PropertyValue implementations across BBs
@@ -291,7 +290,7 @@ Building blocks that add properties to `schema:distribution` items must use part
 'schema:distribution':
     items:
       properties:
-        'cdi:characterSet':
+        'cdif:characterSet':
           type: string
 ```
 
@@ -306,71 +305,65 @@ Building blocks that add properties to `schema:distribution` items must use part
         - anyOf: [...]
 ```
 
-## Namespace Conventions: `cdi:` vs `cdif:`
+## Namespace Conventions: `cdi:` and `cdif:`
 
-The `cdi:` prefix (`http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/`) is reserved for properties and classes defined in the canonical DDI-CDI 1.0 XMI model. The `cdif:` prefix (`https://cdif.org/0.1/`) is used for CDIF inventions, simplifications, or properties whose CDIF semantics diverge from the canonical XMI definition.
+**Every CDIF property is `cdif:` and camelCase, including those taken from DDI-CDI** (decisions D29 and D41, 2.0 release). `cdi:` (`http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/`) is used for **class names only** (`cdi:InstanceVariable`, `cdi:LongDataStructure`, ...), which did not change. No property name has an underscore: write `cdif:hasDataStructureComponent`, not `cdif:has_DataStructureComponent`. How a CDIF property corresponds to a DDI-CDI one is a mapping, generated from the model by the workbook toolkit in `cdif-umlmodel`, not something the prefix says.
 
-Audit rule: if a property in a `cdifProperties/` BB carries the `cdi:` prefix, the values it accepts must be type-compatible with the corresponding `ddiProperties/` definition. If CDIF needs to allow a value shape the XMI doesn't sanction (e.g. literal vs node, or a different target class), rename the property to `cdif:` so the divergence is namespace-visible. Run `tools/audit_cdif_vs_ddi.py` to check. Recent renames driven by this audit (May 2026):
-- `cdi:fileSize` → `cdif:fileSize`, `cdi:fileSizeUofM` → `cdif:fileSizeUofM` (file metadata; not in XMI) — **later removed entirely** (May 2026): file size on a file distribution is `schema:contentSize` (now in the `dataDownload` BB); an action result has no fixed size.
-- `cdi:role` → `cdif:role` (role-on-InstanceVariable; CDIF-only simplification)
-- `cdi:content` retained inside `cdi:LanguageString` / `cdi:LabelForDisplay` (canonical use); migrated to `cdif:content` only outside those structured-string contexts
-- `cdi:statistics` → `cdif:statistics`, `cdi:appliesTo` → `cdif:appliesTo`, `cdi:indexedBy` → `cdif:indexedBy` (CDIF additions, not in the canonical model)
+**Converting existing records.** `python tools/rename_cdif_properties.py <files or folders>` rewrites 1.1 and pre-rename names in place (`--check` only reports). The table in that script is the whole mapping. Two names are more than a spelling change: a data structure component's `cdif:isDefinedBy_Variable` is now `cdif:isDefinedByRepresentedVariable`, the same property an InstanceVariable uses (D03), and a foreign key's `cdif:references_PrimaryKey` is now `cdif:references` (D04). Because of the first, a SHACL rule that means "what a component points at" must select by the subject, not by `sh:targetObjectsOf`.
 
-Three further `cdif:` conventions established in the 2026-03-model reconciliation:
-- **InternationalString / LabelForDisplay / ObjectName simplification.** Where a canonical DDI-CDI property is valued by one of those structured-string datatypes, the CDIF profile simplifies it to a plain `string` and renames the property to `cdif:`. Applied **repo-wide (2026-05): `cdi:name`/`cdi:displayLabel`/`cdi:definition`/`cdi:descriptiveText` → `cdif:*`** across cdifProperties + profiles (not just `cdi:Category` in `cdifStatistics`); examples were also flattened (structured `{@type:[cdi:ObjectName],cdi:name}` / LabelForDisplay / InternationalString objects → plain strings under the `cdif:*` keys). `cdi:regularExpression` on `ValueAndConceptDescription` was likewise simplified to a plain `string` (the `TypedString` $def was dropped from CDIF). The `TypedString → String` rule also lives in the DataStructure UML `datatypeSubstitutions`.
-- **Polymorphic role-name disambiguation.** The DDI-CDI association role names `has`, `uses`, `isDefinedBy`, `isDescribedBy` are polymorphic (their valid target depends on the owning class). In `cdifProperties` they are split into target-suffixed `cdif:` keys — `cdif:has_DataStructureComponent`, `cdif:has_Concept`, `cdif:uses_Concept`, `cdif:isDefinedBy_RepresentedVariable`, `cdif:isDefinedBy_DescriptorVariable`, `cdif:isDefinedBy_Concept`, `cdif:isDescribedBy_StatisticsCollection`, etc. — so each JSON key has a single, unambiguous value type.
-  Two deliberate exceptions (2026-09-08). A **DataStructureComponent**'s link to its variable is `cdif:isDefinedBy_Variable`, not `_RepresentedVariable`: in DDI-CDI an InstanceVariable IS a RepresentedVariable (subclass), so one satisfies the other, but JSON Schema has no inheritance and cannot infer it — the `anyOf` lists RepresentedVariable, InstanceVariable and objectReference explicitly, and the old name wrongly implied only the superclass was allowed. `cdif:isDefinedBy_RepresentedVariable` still exists on **cdifInstanceVariable**, where it means something narrower (the RepresentedVariable an InstanceVariable instantiates, by reference, with an exclusivity rule); the two no longer share a name. (`cdif:uses` also accepted a RepresentedVariable from 2026-09-08 to 2026-09-25; it is now `cdif:uses_Concept`, concepts only — see below.)
-- **ControlledVocabularyEntry → skos:Concept normalization (union-type policy).** Canonical DDI-CDI `cdi:ControlledVocabularyEntry` and `cdi:PairedControlledVocabularyEntry` values are implemented as `skos:Concept` from the skosProperties building block. Concept-typed slots — including `cdi:typeOfStatistic` (in `cdifStatistics`) and `cdi:semantic` (on Data Structure components) — accept an `@id`-only reference into a known scheme, a structured `schema:DefinedTerm`, or a full inline `skos:Concept` node. Plain strings are **not** permitted, because vocabulary identity cannot be recovered from an unscoped string label. Where CDIF instead chooses a plain-string shortcut for a ControlledVocabularyEntry attribute (e.g. `cdif:encoding` on `cdifStructuredDataSet` = a bare charset string), that is a divergence and is therefore `cdif:`, not `cdi:`.
-- **Enumerations stay `cdi:` with an `enum:` constraint.** A DDI-CDI enumeration (e.g. `TableDirectionValues`, `TextDirectionValues`, `TrimValues` on TabularTextDataSet) is type-faithful as a JSON `string` with an `enum:` listing the literal values, so it remains `cdi:` (matching the canonical `ddiProperties/ddicdiPhysicalDataSet`) — it is *not* a simplification. Verify `cdi:*` value types against the **1.1 canonical XMI** with `tools/audit_cdi_property_types.py` (note: that tool's hardcoded `XMI =` path is stale — repoint it at the current 1.1 XMI), cross-checking the generated `ddiProperties/ddicdi*` tree as the reference encoding.
+Value shapes that are unchanged by the rename:
+- **InternationalString / LabelForDisplay / ObjectName simplification.** Where the DDI-CDI property is valued by one of those structured-string datatypes, CDIF uses a plain string (`cdif:name`, `cdif:displayLabel`, `cdif:definition`, `cdif:descriptiveText`).
+- **Target-suffixed names.** The DDI-CDI role names `has`, `uses`, `isDefinedBy`, `isDescribedBy` are polymorphic, so CDIF names the target (`cdif:hasStatistics`, `cdif:usesConcept`, `cdif:isDefinedByDescriptorVariable`, `cdif:isDescribedByStatisticsCollection`).
+- **ControlledVocabularyEntry as skos:Concept.** Concept-typed slots such as `cdif:typeOfStatistic` and `cdif:semantic` accept an `@id` reference, a `schema:DefinedTerm` or an inline `skos:Concept`.
 
 ## Data Description vs Data Structure profiles
 
 CDIF carries two parallel ways to describe a dataset's variables:
 
-- **CDIFDataDescriptionProfile** — flat: each `schema:variableMeasured` item is a `cdi:InstanceVariable` with `cdif:role` (UnitIdentifier / Measure / Attribute / Dimension / Descriptor / ReferenceVariable) and, for Attribute, `cdi:qualifies` pointing at the qualified InstanceVariable. Value-domain links (`cdi:takesSentinelValuesFrom` → `cdif:SentinelValueDomain`, `cdi:takesSubstantiveValuesFrom` → `cdif:SubstantiveValueDomain`) live **at the profile level** (added via `cdifDataDescription/schema.yaml`'s `allOf` on `schema:variableMeasured.items`), not on the base `cdifInstanceVariable` BB — this is the mechanism by which Discovery's plain `PropertyValue` and the Data-Description-level extended InstanceVariable diverge from the same base. Per-variable statistics: `cdif:isDescribedBy_StatisticsCollection`. Dataset-level: `cdif:has_PrimaryKey`, `cdif:statistics`. No component classes, no DataStructure node required.
-- **CDIFDataStructureProfile** — full DDI-CDI: `schema:variableMeasured` items still carry InstanceVariables (for physical-column identity), but `cdif:role` is forbidden at this level (redundant — the component subclass on `cdi:isStructuredBy` encodes role). The structural commitments live on `cdi:isStructuredBy → cdi:DataStructure / cdi:DimensionalDataStructure / cdi:LongDataStructure / cdi:WideDataStructure`, which carries `cdi:has_DataStructureComponent` items (IdentifierComponent, MeasureComponent, AttributeComponent, DimensionComponent, VariableValueComponent, VariableDescriptorComponent), `cdif:has_PrimaryKey`, foreign keys, and dimension groups. RepresentedVariables and value domains hang off `cdi:isDefinedBy` on each component. The profile's `cdi:isStructuredBy` slots (distribution-level and `potentialAction.result`) reference the concrete variant `$defs` — `cdifDataStructure/schema.yaml#/$defs/{Dimensional,Wide,Long}DataStructure` — plus the abstract `#/$defs/DataStructure` (kept because the bare-`cdi:PhysicalDataSet` rule requires the abstract); the `cdifDataStructure` BB itself is unchanged.
+- **CDIFDataDescriptionProfile** — flat: each `schema:variableMeasured` item is a `cdi:InstanceVariable` with `cdif:role` (UnitIdentifier / Measure / Attribute / Dimension / Descriptor / ReferenceVariable) and, for Attribute, `cdif:qualifies` pointing at the qualified InstanceVariable. Value-domain links (`cdif:takesSentinelValuesFrom` → `cdif:SentinelValueDomain`, `cdif:takesSubstantiveValuesFrom` → `cdif:SubstantiveValueDomain`) live **at the profile level** (added via `cdifDataDescription/schema.yaml`'s `allOf` on `schema:variableMeasured.items`), not on the base `cdifInstanceVariable` BB — this is the mechanism by which Discovery's plain `PropertyValue` and the Data-Description-level extended InstanceVariable diverge from the same base. Per-variable statistics: `cdif:isDescribedByStatisticsCollection`. Dataset-level: `cdif:hasPrimaryKey`, `cdif:statistics`. No component classes, no DataStructure node required.
+- **CDIFDataStructureProfile** — full DDI-CDI: `schema:variableMeasured` items still carry InstanceVariables (for physical-column identity), but `cdif:role` is forbidden at this level (redundant — the component subclass on `cdif:isStructuredBy` encodes role). The structural commitments live on `cdif:isStructuredBy → cdi:DataStructure / cdi:DimensionalDataStructure / cdi:LongDataStructure / cdi:WideDataStructure`, which carries `cdif:hasDataStructureComponent` items (IdentifierComponent, MeasureComponent, AttributeComponent, DimensionComponent, VariableValueComponent, VariableDescriptorComponent), `cdif:hasPrimaryKey`, foreign keys, and dimension groups. RepresentedVariables and value domains hang off `cdi:isDefinedBy` on each component. The profile's `cdif:isStructuredBy` slots (distribution-level and `potentialAction.result`) reference the concrete variant `$defs` — `cdifDataStructure/schema.yaml#/$defs/{Dimensional,Wide,Long}DataStructure` — plus the abstract `#/$defs/DataStructure` (kept because the bare-`cdi:PhysicalDataSet` rule requires the abstract); the `cdifDataStructure` BB itself is unchanged.
 
 ### Physical dataset layout: PhysicalDataSet subclasses & mappings (Data Description)
 
 A `cdi:PhysicalDataSet` is implemented as a `schema:DataDownload` distribution, optionally dual-typed as a DDI-CDI subclass. `cdifDataDescription` adds, via `if @type contains … then`:
 
-- **`cdi:TabularTextDataSet`** → mixes in `cdifTabularTextDataSet` (delimited/fixed-width layout: `cdi:delimiter`, `cdi:hasHeader`, `cdi:headerRowCount`, `cdi:quoteCharacter`, `cdi:lineTerminator`, `cdi:tableDirection` / `cdi:textDirection` / `cdi:trim` as `string`+`enum`, …). Per-field mappings are `cdifTextMapping`.
-- **`cdi:StructuredDataSet`** → mixes in `cdifStructuredDataSet` (XML/JSON; `cdif:encoding`). Fields are located with `cdifLocatorMapping` (`cdi:locator` = XPath/JSONPath) rather than a column index — enforced by the `cdifd:structuredDataSetLocatorMappingShape` SHACL rule (Violation) in `cdifDataDescription/rules.shacl`, because the JSON Schema keeps `cdif:hasPhysicalMapping` permissive.
-- Every `schema:DataDownload` may carry `cdi:characterSet`. Its checksum is `spdx:checksum` (from `dataDownload`); `cdi:fingerprint` and the `cdifDataFingerprint` block were retired to `archive/` on 2026-11-30 (review F2).
+- **`cdi:TabularTextDataSet`** → mixes in `cdifTabularTextDataSet` (delimited/fixed-width layout: `cdif:delimiter`, `cdif:hasHeader`, `cdif:headerRowCount`, `cdif:quoteCharacter`, `cdif:lineTerminator`, `cdif:tableDirection` / `cdif:textDirection` / `cdif:trim` as `string`+`enum`, …). Per-field mappings are `cdifTextMapping`.
+- **`cdi:StructuredDataSet`** → mixes in `cdifStructuredDataSet` (XML/JSON; `cdif:encoding`). Fields are located with `cdifLocatorMapping` (`cdif:locator` = XPath/JSONPath) rather than a column index — enforced by the `cdifd:structuredDataSetLocatorMappingShape` SHACL rule (Violation) in `cdifDataDescription/rules.shacl`, because the JSON Schema keeps `cdif:hasPhysicalMapping` permissive.
+- Every `schema:DataDownload` may carry `cdif:characterSet`. Its checksum is `spdx:checksum` (from `dataDownload`); `cdif:fingerprint` and the `cdifDataFingerprint` block were retired to `archive/` on 2026-11-30 (review F2).
 
-`cdif:hasPhysicalMapping` items are `allOf[cdifPhysicalMapping, if @type contains cdif:TextMapping then cdifTextMapping, if cdif:LocatorMapping then cdifLocatorMapping]`, in `cdifDataDescription` (both sites), `cdifTabularData` and `cdifDataCube`. Not `anyOf`: the base is open and accepts the whole mapping family, so a TextMapping matched it and its own properties (`cdi:length: "ten"`) were never checked (review K2, 2026-12-01). **Mapping class split:** `cdifPhysicalMapping` is the serialization-agnostic base (`cdif:index`, `cdif:format`, `cdif:physicalDataType`, `cdi:numberPattern`, `cdi:scale`, null sequence, …); `cdifTextMapping` extends it with text specifics (`cdi:length`, decimal/digit separators, `cdif:displayLabel`); `cdifLocatorMapping` adds `cdi:locator` for structured documents. `cdifTabularTextDataSet` / `cdifStructuredDataSet` are typeless attribute mixins flagged `isTypeLibrary: true` (no examples — the `@type` token lives on the distribution). `cdifDataCube` (also a `cdi:StructuredDataSet`) uses the same `cdi:locator`.
+`cdif:hasPhysicalMapping` items are `allOf[cdifPhysicalMapping, if @type contains cdif:TextMapping then cdifTextMapping, if cdif:LocatorMapping then cdifLocatorMapping]`, in `cdifDataDescription` (both sites), `cdifTabularData` and `cdifDataCube`. Not `anyOf`: the base is open and accepts the whole mapping family, so a TextMapping matched it and its own properties (`cdif:length: "ten"`) were never checked (review K2, 2026-12-01). **Mapping class split:** `cdifPhysicalMapping` is the serialization-agnostic base (`cdif:index`, `cdif:format`, `cdif:physicalDataType`, `cdif:numberPattern`, `cdif:scale`, null sequence, …); `cdifTextMapping` extends it with text specifics (`cdif:length`, decimal/digit separators, `cdif:displayLabel`); `cdifLocatorMapping` adds `cdif:locator` for structured documents. `cdifTabularTextDataSet` / `cdifStructuredDataSet` are typeless attribute mixins flagged `isTypeLibrary: true` (no examples — the `@type` token lives on the distribution). `cdifDataCube` (also a `cdi:StructuredDataSet`) uses the same `cdif:locator`.
 
 ### RepresentedVariable / InstanceVariable disambiguation (Data Structure profile)
 
-In the Data Structure profile, the InstanceVariable in `schema:variableMeasured` is conceptually a pointer (via `cdif:isDefinedBy_RepresentedVariable`) into a richer RepresentedVariable that lives inside `cdi:isStructuredBy.cdi:has_DataStructureComponent.cdif:isDefinedBy_Variable`. The RepresentedVariable carries the conceptual/represented-level properties; the InstanceVariable carries the physical-column identity.
+In the Data Structure profile, the InstanceVariable in `schema:variableMeasured` is conceptually a pointer (via `cdif:isDefinedByRepresentedVariable`) into a richer RepresentedVariable that lives inside `cdif:isStructuredBy.cdif:hasDataStructureComponent.cdif:isDefinedByRepresentedVariable`. The RepresentedVariable carries the conceptual/represented-level properties; the InstanceVariable carries the physical-column identity.
 
 To prevent the same property being declared in both places at this profile level, the Data Structure profile applies a **conditional SHACL rule per property** in `CDIFDataStructureProfile/rules.shacl` (five shapes: `NoDuplicateHasIntendedDataTypeShape`, `NoDuplicateDescribedUnitOfMeasureShape`, `NoDuplicateSimpleUnitOfMeasureShape`, `NoDuplicateTakesSentinelValuesFromShape`, `NoDuplicateTakesSubstantiveValuesFromShape`):
 
-> If the RepresentedVariable referenced by the InstanceVariable's `cdif:isDefinedBy_RepresentedVariable` already specifies property *P*, then *P* MUST NOT also be set on the InstanceVariable.
+> If the RepresentedVariable referenced by the InstanceVariable's `cdif:isDefinedByRepresentedVariable` already specifies property *P*, then *P* MUST NOT also be set on the InstanceVariable.
 
 `cdif:qualifies` is not one of them. A sixth shape, `NoDuplicateQualifiesShape`, forbade it on the InstanceVariable when the wrapping AttributeComponent carried it, while `cdifInstanceVariable` requires it of every variable whose `cdif:role` is `Attribute`. Together they left such a variable no way to conform. The shape was deleted on 2026-12-02 (review SH-2.4-qualifies), and the requirement is now in the JSON Schema too. Within a structure the component's `cdif:qualifies` governs and the variable's should agree with it (review G5).
 
-**The pointer is `cdif:isDefinedBy_RepresentedVariable`, and `cdif:uses` is gone.** From 2026-09-08 to 2026-09-25 `cdif:uses` was widened to carry this link as well as concepts; the RepresentedVariable branch was removed on 2026-09-25, leaving `cdif:uses` concept-valued, and on 2026-12-01 it was renamed `cdif:uses_Concept` (review F4), the name a RepresentedVariable and a UnitType already used. It carries concepts only, and is narrower than `schema:propertyID`; no RDF subproperty axiom is declared. cdifnexmetadata still emits `cdif:uses`, because it targets CDIF 1.1.
+**The pointer is `cdif:isDefinedByRepresentedVariable`, and `cdif:uses` is gone.** From 2026-09-08 to 2026-09-25 `cdif:uses` was widened to carry this link as well as concepts; the RepresentedVariable branch was removed on 2026-09-25, leaving `cdif:uses` concept-valued, and on 2026-12-01 it was renamed `cdif:usesConcept` (review F4), the name a RepresentedVariable and a UnitType already used. It carries concepts only, and is narrower than `schema:propertyID`; no RDF subproperty axiom is declared. cdifnexmetadata still emits `cdif:uses`, because it targets CDIF 1.1.
 
 Simplification: JSON Schema and SHACL can't easily express "the InstanceVariable's value domain is a subset of the RepresentedVariable's" — so any duplication is forbidden rather than verifying subsetness. The JSON schema does NOT blanket-disallow these properties on the InstanceVariable; only the SHACL rules fire (and only when there is actually a RepresentedVariable to consult).
 
-`CDIFDataStructureProfile/rules.shacl` also carries two **cross-reference integrity** shapes for RepresentedVariables referenced by a component (`cdif:isDefinedBy_Variable`), both `sh:Violation` and both using `sh:targetObjectsOf cdif:isDefinedBy_Variable`:
+`CDIFDataStructureProfile/rules.shacl` also carries two **cross-reference integrity** shapes for RepresentedVariables referenced by a component (`cdif:isDefinedByRepresentedVariable`), both `sh:Violation` and both selecting the objects of that property on a node that is not an InstanceVariable:
 
 - `RepresentedVariableMustHaveStableIdShape` — the RV must be an IRI node (`sh:nodeKind sh:IRI`), i.e. have a stable `@id`, not an inline blank node.
-- `RepresentedVariableMustBeInstantiatedShape` — the RV must be referenced by at least one `cdi:InstanceVariable` via `cdif:isDefinedBy_RepresentedVariable` (inverse-path qualified count), **unless the component points straight at an InstanceVariable**, which is already an instance: an `sh:or` covers that branch, because without it the rule would demand a variable that instantiates an instance and would fail every component taking the widened route.
+- `RepresentedVariableMustBeInstantiatedShape` — the RV must be referenced by at least one `cdi:InstanceVariable` via `cdif:isDefinedByRepresentedVariable` (inverse-path qualified count), **unless the component points straight at an InstanceVariable**, which is already an instance: an `sh:or` covers that branch, because without it the rule would demand a variable that instantiates an instance and would fail every component taking the widened route.
 
 Both shapes are named `RepresentedVariable*` and read like InstanceVariable rules, but they target the **component**'s property. When that property was renamed they had to be renamed with it: `sh:targetObjectsOf` on a property nobody uses matches nothing, and a rule matching nothing reports zero violations — indistinguishable from passing.
 
-These are coverage/identity constraints JSON Schema cannot express (they correlate sets of `@id`s across `schema:variableMeasured` and `cdi:isStructuredBy`), so they only run under SHACL — in CI, or locally via `tools/validate_shacl.py`, not in the JSON-Schema-only `validate_examples.py`.
+These are coverage/identity constraints JSON Schema cannot express (they correlate sets of `@id`s across `schema:variableMeasured` and `cdif:isStructuredBy`), so they only run under SHACL — in CI, or locally via `tools/validate_shacl.py`, not in the JSON-Schema-only `validate_examples.py`.
 
 ### Value domains & descriptor components (2026-05)
-A `cdifValueDomain` node (`cdif:SubstantiveValueDomain` | `cdif:SentinelValueDomain`) carries `cdif:takesValuesFrom` (→ `cdifEnumerationDomain`), `cdif:displayLabel`, `cdif:recommendedDataType`, and **`cdi:isDescribedBy` → `ValueAndConceptDescription`** (ranges, patterns, classification level, expressions; the `ValueAndConceptDescription` `$def` lives in `cdifValueDomain`). CDIF does **not** model the DDI-CDI conceptual side: there is no `cdi:takesConceptsFrom`, no `Substantive/SentinelConceptualDomain`, no `cdi:ConceptSystem` (and DDI-CDI `ReferenceVariable` collapses to a plain `cdifRepresentedVariable`). `cdifDescriptorVariable` (long-format descriptor) is minimal: `@id` + `cdif:name` + `cdif:hasValuesFrom` → `DescriptorValueDomain`. **`cdi:refersTo` on a `VariableDescriptorComponent` must point at a `cdi:VariableValueComponent`** — enforced by `cdifDataStructureComponent/rules.shacl` (`cdifVariableDescriptorComponentShape`, `sh:class cdi:VariableValueComponent`), since JSON Schema types it only as an `@id` reference.
+A `cdifValueDomain` node (`cdif:SubstantiveValueDomain` | `cdif:SentinelValueDomain`) carries `cdif:takesValuesFrom` (→ `cdifEnumerationDomain`), `cdif:displayLabel`, `cdif:recommendedDataType`, and **`cdif:isDescribedBy` → `ValueAndConceptDescription`** (ranges, patterns, classification level, expressions; the `ValueAndConceptDescription` `$def` lives in `cdifValueDomain`). CDIF does **not** model the DDI-CDI conceptual side: there is no `cdi:takesConceptsFrom`, no `Substantive/SentinelConceptualDomain`, no `cdi:ConceptSystem` (and DDI-CDI `ReferenceVariable` collapses to a plain `cdifRepresentedVariable`). `cdifDescriptorVariable` (long-format descriptor) is minimal: `@id` + `cdif:name` + `cdif:hasValuesFrom` → `DescriptorValueDomain`. **`cdif:refersTo` on a `VariableDescriptorComponent` must point at a `cdi:VariableValueComponent`** — enforced by `cdifDataStructureComponent/rules.shacl` (`cdifVariableDescriptorComponentShape`, `sh:class cdi:VariableValueComponent`), since JSON Schema types it only as an `@id` reference.
 
 ### Conditional distribution typing rules (Data Structure profile)
 
 Profile-level `if/then` constraints on `schema:distribution.items` (inline in the profile's `schema.yaml`, not via BB composition, because the resolver's `deep_merge` would drop them otherwise):
 
-| `@type` includes... | `cdif:hasPhysicalMapping` | `cdi:isStructuredBy` |
+| `@type` includes... | `cdif:hasPhysicalMapping` | `cdif:isStructuredBy` |
 |---|---|---|
 | `cdi:TabularTextDataSet` or `cdi:StructuredDataSet` | **required** | a Dimensional, Long or Wide structure |
 | `cdi:PhysicalDataSet` (no subclass) | not required at this level | if present, a Dimensional, Long or Wide structure, or an `@id` reference |
@@ -400,7 +393,7 @@ WebAPI distribution itself.
   `if @type contains schema:WebAPI` branch in `cdifDataDescription`'s
   `schema:distribution.items.allOf` (a sibling `if @type contains
   schema:DataDownload` branch adds the same props at the DataDownload top level):
-  `cdi:characterSet`, `cdif:hasPhysicalMapping` (whose `cdif:formats_InstanceVariable`
+  `cdif:characterSet`, `cdif:hasPhysicalMapping` (whose `cdif:formatsInstanceVariable`
   references the **parent dataset's** `schema:variableMeasured` `@id`s — the API
   response is another physical realization of the same conceptual variables; do not
   redeclare InstanceVariables on the result). These props are scoped to the Data
@@ -408,8 +401,8 @@ WebAPI distribution itself.
   `items.allOf` `if/then` survives composition — verified in the BB's resolvedSchema
   — because the profile composes it as a separate `allOf` member; contrast the Data
   Structure profile, which inlines its distribution `if/then` in the profile schema.)
-- **Data Structure** result: `cdi:isStructuredBy`. MAY differ from sibling
-  DataDownload distributions' `cdi:isStructuredBy` (e.g., the API may serve a
+- **Data Structure** result: `cdif:isStructuredBy`. MAY differ from sibling
+  DataDownload distributions' `cdif:isStructuredBy` (e.g., the API may serve a
   long-format variant of a wide-format file download).
 
 The same SHACL rules that target `cdi:TabularTextDataSet` / `cdi:StructuredDataSet` / `cdif:hasPhysicalMapping` apply unchanged because their targets are class-based or path-agnostic.
@@ -913,7 +906,7 @@ regression with the shape of a conformance improvement — and `resolve_schema.p
 paths off the filesystem, so a `bblocks://` ref does not resolve here at all.
 
 One thing the collection is right about that this repo has not done: **CDIF mints `cdif:` terms and
-defines none of them.** `cdif:PrimaryKey`, `cdif:has_PrimaryKey`, `cdif:TextMapping` and the rest bind to
+defines none of them.** `cdif:PrimaryKey`, `cdif:hasPrimaryKey`, `cdif:TextMapping` and the rest bind to
 `https://w3id.org/cdif/` in every context and are published in schemas, but the register holds 92
 `itemClass: schema` + 1 `datatype` and no `model` block, and no `ontology.ttl`. Measured
 2026-09-28: `https://w3id.org/cdif/` returns 200 while `https://w3id.org/cdif/Key` and
@@ -1128,7 +1121,7 @@ it means "the codelist whose notation values define the allowed values" on `cdif
 and "object reference to the target of the foreign key" on `cdif:ForeignKey`. One property name, two
 unrelated relations — an ontology must either give it a union range or split it.
 
-**Guides define properties, never classes.** Every heading is a property (`### cdif:has_PrimaryKey`),
+**Guides define properties, never classes.** Every heading is a property (`### cdif:hasPrimaryKey`),
 so all 8 classes remain undefined and are unavoidably authoring work.
 
 Findings on the first run, worth knowing before the editorial pass:
@@ -1603,7 +1596,7 @@ those levels are not sealed, so the badge catches a class of error validation do
 
 **Known limits:** a record with no recognised `conformsTo` falls back to the Core profile, so a
 building-block *fragment* renders as Core + Additional rather than failing. `cdifDataStructure`
-declares no root properties — a structure attaches via `cdi:isStructuredBy` on a distribution, so
+declares no root properties — a structure attaches via `cdif:isStructuredBy` on a distribution, so
 its tab explains that and the structure itself renders under the tab owning `schema:distribution`.
 
 ## cdif_viewer_app.py
@@ -1756,26 +1749,6 @@ python tools/audit_shacl_coverage.py --verbose
 Always manually verify MISSING_REQUIRED findings before acting on them.
 
 **Requirements:** `pyyaml`
-
-## audit_cdi_property_types.py
-
-Audits every `cdi:X` property used in `_sources/cdifProperties/*/schema.yaml` against the canonical DDI-CDI XMI. For each property, prints the XMI-declared owning class, target class, and multiplicity alongside the JSON Schema value shape allowed in each cdifProperties BB. Flags obvious mismatches (e.g. plain `type=string` where XMI says the target is a class).
-
-Enforces the project's namespace hygiene rule: `cdi:` is reserved for properties defined in the canonical DDI-CDI XMI and used with value types compatible with the XMI definition. Anything CDIF invents, simplifies, or diverges from must use `cdif:` instead. Re-run after:
-- adding a new cdifProperties BB that introduces `cdi:` keys
-- updating the canonical DDI-CDI XMI
-- broader schema refactors that change value shapes
-
-**Usage:**
-```bash
-python tools/audit_cdi_property_types.py
-```
-
-**Output:** plain-text report on stdout, grouped by `cdi:X` property — XMI definitions on top, cdifProperties usages below, with `!! flag` lines on detected mismatches. Review manually; the mismatch heuristic is conservative (primitives vs objects, plain strings where classes are expected) and won't catch every divergence.
-
-**Config:** the XMI path is hardcoded at the top of the script (`XMI = Path(r'C:/.../to-canonical-xmi/ddi-cdi_canonical-unique-names.xmi')`). Update if you keep the canonical XMI in a different location.
-
-**Requirements:** Python 3.6+ with `pyyaml` (uses stdlib `xml.etree.ElementTree`).
 
 ## generate_property_tree2.py
 
@@ -1995,7 +1968,7 @@ a fix without a finding has either been implemented or gone stale. `ig_audit.jso
 
 Direction is not inferable. A mismatch says the guide and the schema disagree, not which is
 wrong: of the cardinality findings settled in that pass, `DimensionComponent`'s
-`cdif:isDefinedBy_Variable` and `cdifEnumerationDomain`'s `cdif:references` were both fixed on
+`cdif:isDefinedByRepresentedVariable` and `cdifEnumerationDomain`'s `cdif:references` were both fixed on
 the **schema** side, and `cdif:name` on `cdifDescriptorVariable` gained a `required` entry
 because `minItems: 1` had been mistaken for requiredness — it constrains an array's length if
 present, not its presence.

@@ -58,7 +58,7 @@ contributor, spatial / temporal coverage, keywords, etc.).
 **`cdifDataDescription` (required)** — `schema:variableMeasured` items
 describing what was measured (energy, i0, itrans, etc.).
 
-**`cdifDataStructure` (required)** — `cdi:isStructuredBy` DataStructure
+**`cdifDataStructure` (required)** — `cdif:isStructuredBy` DataStructure
 plus `cdif:hasPhysicalMapping` on the distribution: columns ↔ variables
 and the byte-level layout needed to parse the payload deterministically.
 

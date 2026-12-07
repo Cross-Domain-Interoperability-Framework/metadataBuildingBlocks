@@ -551,10 +551,10 @@ def self_test() -> int:
     archived_tok = archive_only[len(archive_only) // 2]
 
     def drop_a_table_row(text: str) -> str:
-        """Delete the row documenting cdi:isDescribedBy -- the exact defect that prompted this
+        """Delete the row documenting cdif:isDescribedBy -- the exact defect that prompted this
         tool. table-omission cannot be seeded by appending; it needs something taken away."""
         kept = [ln for ln in text.splitlines()
-                if not (ln.strip().startswith("|") and "cdi:isDescribedBy" in ln)]
+                if not (ln.strip().startswith("|") and "cdif:isDescribedBy" in ln)]
         return "\n".join(kept) + "\n"
 
     cases = [

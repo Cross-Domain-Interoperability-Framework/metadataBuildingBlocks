@@ -100,6 +100,7 @@ LABEL_PREFERENCE = [
 # {property: title}. A cdif:PhysicalMapping is exactly this: what distinguishes
 # one from another is the instance variable it formats.
 REFERENCE_LABELS = {
+    'cdif:formatsInstanceVariable': 'Formats instanceVariable',
     'cdif:formats_InstanceVariable': 'Formats instanceVariable',
     'cdi:formats_InstanceVariable': 'Formats instanceVariable',
 }
@@ -550,7 +551,7 @@ def render_value(value, prefixes, depth=0, type_index=None):
     if isinstance(value, (str, int, float, bool)):
         internal = anchor_href(value) if isinstance(value, str) else None
         if internal:
-            # e.g. cdif:formats_InstanceVariable: "#time"
+            # e.g. cdif:formatsInstanceVariable: "#time"
             return '<a class="ref" href="%s">%s</a>' % (esc(internal), esc(value))
         return render_scalar(normalize_text(value), prefixes)
     if isinstance(value, list):
@@ -1567,11 +1568,11 @@ def build_tabs(record, modules, prefixes, type_index=None, layouts=None,
                            for n in names)
         elif module.name == 'cdifDataStructure':
             # This module adds no root properties; a structure is attached to a
-            # distribution via cdi:isStructuredBy, so it shows under whichever
+            # distribution via cdif:isStructuredBy, so it shows under whichever
             # tab owns schema:distribution.
             body = ('<p class="note">This profile declares no properties on the record '
                     'root. Data structures attach to a distribution via '
-                    '<code>cdi:isStructuredBy</code> and are rendered with the '
+                    '<code>cdif:isStructuredBy</code> and are rendered with the '
                     'distribution that carries them.</p>')
         else:
             body = ('<p class="note">No properties from this profile are present '

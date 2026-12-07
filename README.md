@@ -181,7 +181,6 @@ See `cdif-umlmodel/cdifjsonxmi/uml_to_schema.md` for full CLI options and conven
 ### DDI-CDI Consistency Audits
 
 - **`audit_ddi_xmi_consistency.py`** — checks the `archive/ddiProperties` BBs against a DDI-CDI EA XMI export: flags classes a BB references that are no longer in the model, attributes/associations added or dropped, and (with `--dump-class`) prints a class's full member set. `python tools/audit_ddi_xmi_consistency.py --xmi <xmi> [--bb NAME] [--dump-class A,B]`
-- **`audit_cdif_vs_ddi.py`** — checks that every `cdi:`-prefixed property in `_sources/cdifDataType` (and `_sources/profiles/cdifProfile/`) has a value-type shape consistent with the corresponding `_sources/ddiProperties` definition; classifies MATCH / SOFT / STRUCTURAL / CDIF-ONLY.
 
 ### Validate Examples (`validate_examples.py`)
 
@@ -305,8 +304,8 @@ Profile content is split across two trees (2026-05 reorg):
 |---|---|
 | `cdifCore` | Foundational schema:Dataset shape — identifiers, name/description, distribution, license, agents, dateModified, subjectOf → CatalogRecord |
 | `cdifDiscovery` | `schema:measurementTechnique`, `schema:variableMeasured` (PropertyValue), `schema:spatialCoverage`, `schema:temporalCoverage`, `dqv:hasQualityMeasurement` |
-| `cdifDataDescription` | `cdif:has_PrimaryKey`, `cdif:statistics`, InstanceVariable with `cdif:physicalDataType`, `cdif:hasPhysicalMapping` (PhysicalMapping / TextMapping / LocatorMapping), `cdi:characterSet`, DataDownload co-typing as `cdi:TabularTextDataSet` / `cdi:StructuredDataSet` |
-| `cdifDataStructure` | Distribution-level `cdi:isStructuredBy` → DataStructure / Dimensional / Long / Wide; six component subtypes; `cdif:has_PrimaryKey` + `cdif:has_ForeignKey` over RepresentedVariables (membership wrapped in a `cdi:ComponentPosition` carrying `cdi:indexes` (an `@id` reference only) and a required 1-based `cdi:value`). Both take a `cdif:PrimaryKey`; there is no separate `cdif:PrimaryKey` class |
+| `cdifDataDescription` | `cdif:hasPrimaryKey`, `cdif:statistics`, InstanceVariable with `cdif:physicalDataType`, `cdif:hasPhysicalMapping` (PhysicalMapping / TextMapping / LocatorMapping), `cdif:characterSet`, DataDownload co-typing as `cdi:TabularTextDataSet` / `cdi:StructuredDataSet` |
+| `cdifDataStructure` | Distribution-level `cdif:isStructuredBy` → DataStructure / Dimensional / Long / Wide; six component subtypes; `cdif:hasPrimaryKey` + `cdif:hasForeignKey` over RepresentedVariables (membership wrapped in a `cdi:ComponentPosition` carrying `cdif:indexes` (an `@id` reference only) and a required 1-based `cdif:value`). Both take a `cdif:PrimaryKey`; there is no separate `cdif:PrimaryKey` class |
 | `cdifManifest` | `schema:hasPart` on a DataDownload listing schema:MediaObject component files. Conditional: when `schema:encodingFormat` contains `application/zip`, `schema:hasPart` is required. Requires `cdif:manifest/1.0` conformsTo. (Merged from the previous `cdifArchive` BB.) |
 | `cdifProvenance` | `prov:wasGeneratedBy` → ProvActivity array (instruments, agents, temporal bounds, methodology, action chaining) |
 | `cdifCodelist` | `skos:ConceptScheme` shape constrained for CDIF codelist use |
@@ -351,8 +350,7 @@ For example, `cdifProvActivity` defines the schema for a single provenance Activ
 
 Moved to `archive/ddiProperties/`: the transcriptions are reference material and are `$ref`d by
 no active CDIF schema (verified: zero inbound refs here, zero across 16,452 external schema
-files). They remain the canonical comparison source for `audit_cdif_vs_ddi.py`, which was
-repointed in the same commit. See `archive/README.md`.
+files). See `archive/README.md`.
 
 DDI-CDI vocabulary building blocks for communities using the DDI Cross-Domain Integration standard natively. Most are **generated from a DDI-CDI XMI export** of the Enterprise Architect UML model via `../cdif-umlmodel/cdifjsonxmi/uml_to_schema.py`, which auto-detects the canonical XMI 2.5.1 and the EA-native XMI 1.1 formats (see `agents.md` for details). The set was reconciled against the 2026-03 DDI-CDI model: `ddicdiDataStore` was retired in favour of `ddicdiLogicalRecordRepository`, `ddicdiPhysicalSegmentLayout` in favour of `ddicdiPhysicalMapping`, and `ddicdiStatistics` / `ddicdiKeyValueStructure` / `ddicdiCollections` were added. The table below is representative, not exhaustive.
 
