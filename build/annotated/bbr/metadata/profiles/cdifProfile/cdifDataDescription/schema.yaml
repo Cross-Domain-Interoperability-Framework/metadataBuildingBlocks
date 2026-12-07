@@ -2,7 +2,7 @@ $schema: https://json-schema.org/draft/2020-12/schema
 title: CDIF Data Description properties
 description: Additional constraints for CDIF data description level. Recommends (but
   does not require) cdif:physicalDataType on variableMeasured items, and adds distribution-level
-  properties for file characterization (cdi:characterSet). File size is schema:contentSize
+  properties for file characterization (cdif:characterSet). File size is schema:contentSize
   and the checksum is spdx:checksum, both defined on every distribution.
 type: object
 properties:
@@ -42,7 +42,7 @@ properties:
         const: https://w3id.org/cdif/
       wd:
         const: https://www.wikidata.org/entity/
-  cdif:has_PrimaryKey:
+  cdif:hasPrimaryKey:
     anyOf:
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifKey/schema.yaml
     - description: object reference via URI or URI fragment to a cdif:PrimaryKey defined
@@ -50,8 +50,7 @@ properties:
       $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     description: 'Primary key of the dataset: a cdif:PrimaryKey whose cdif:isComposedOf
       is an ordered list of cdi:InstanceVariables (from schema:variableMeasured) that
-      uniquely identify each data instance. Named cdif:hasPrimaryKey until 2026-12-01;
-      renamed to match cdif:has_ForeignKey and the structure-level cdif:has_PrimaryKey.'
+      uniquely identify each data instance.'
   cdif:statistics:
     type: array
     description: "**Dataset-scope** summary statistics \u2014 statistics that describe
@@ -61,7 +60,7 @@ properties:
       to one declared elsewhere. cdif: namespaced \u2014 DDI-CDI has no `statistics`
       association from a dataset; this is a CDIF attachment property reserved for
       genuinely dataset-scope aggregates.\nPer-variable statistics MUST NOT appear
-      here \u2014 they belong under `schema:variableMeasured[i].cdif:isDescribedBy_StatisticsCollection`,
+      here \u2014 they belong under `schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection`,
       which is the direct JSON mapping of the DDI-CDI `InstanceVariable \u2192 isDescribedBy
       \u2192 StatisticsCollection` association. As a consequence, entries under `cdif:statistics`
       MUST NOT carry `cdif:appliesTo` (Statistics) or `cdif:indexedBy` (StatisticsCollection);
@@ -90,7 +89,7 @@ properties:
         properties:
           '@id':
             type: string
-            description: URI identifier for this variable, used as the target of cdif:formats_InstanceVariable
+            description: URI identifier for this variable, used as the target of cdif:formatsInstanceVariable
               references in physical mappings.
         required:
         - '@id'
@@ -103,7 +102,7 @@ properties:
           these properties live on the RepresentedVariable instead and are disallowed
           here).
         properties:
-          cdi:takesSentinelValuesFrom:
+          cdif:takesSentinelValuesFrom:
             type: array
             items:
               anyOf:
@@ -111,7 +110,7 @@ properties:
               - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
             description: Sentinel (missing / not-applicable) value domain(s) for this
               variable (RepresentedVariable.takesSentinelValuesFrom).
-          cdi:takesSubstantiveValuesFrom:
+          cdif:takesSubstantiveValuesFrom:
             anyOf:
             - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifValueDomain/schema.yaml#/$defs/SubstantiveValueDomain
             - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
@@ -166,7 +165,7 @@ properties:
                           const: cdif:LocatorMapping
                   then:
                     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifLocatorMapping/schema.yaml
-            cdi:characterSet:
+            cdif:characterSet:
               type: string
               description: The character set used in the distribution (e.g., UTF-8,
                 ASCII).
@@ -223,7 +222,7 @@ properties:
                                     const: cdif:LocatorMapping
                             then:
                               $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifLocatorMapping/schema.yaml
-                      cdi:characterSet:
+                      cdif:characterSet:
                         type: string
                         description: The character set used in the API response (e.g.,
                           UTF-8).

@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.cdifDataType.cdifTabularTextDataSet` *v0.1*
 
-Dataset-level physical layout of a delimited or fixed-width text dataset (CSV, TSV, fixed-width). A subclass of cdi:PhysicalDataSet carried on a schema:DataDownload distribution dual-typed cdi:TabularTextDataSet. Defines cdi:delimiter, cdi:hasHeader, cdi:headerRowCount, cdi:quoteCharacter, cdi:lineTerminator, cdi:isDelimited, cdi:isFixedWidth, cdi:skipRows, cdi:trim, cdi:tableDirection, cdi:textDirection (enumerations modeled as string+enum, matching the canonical ddicdiPhysicalDataSet), and the other DDI-CDI TabularTextDataSet attributes. Per-field mappings are cdifTextMapping.
+Dataset-level physical layout of a delimited or fixed-width text dataset (CSV, TSV, fixed-width). A subclass of cdi:PhysicalDataSet carried on a schema:DataDownload distribution dual-typed cdi:TabularTextDataSet. Defines cdif:delimiter, cdif:hasHeader, cdif:headerRowCount, cdif:quoteCharacter, cdif:lineTerminator, cdif:isDelimited, cdif:isFixedWidth, cdif:skipRows, cdif:trim, cdif:tableDirection, cdif:textDirection (enumerations modeled as string+enum, matching the canonical ddicdiPhysicalDataSet), and the other DDI-CDI TabularTextDataSet attributes. Per-field mappings are cdifTextMapping.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -20,9 +20,9 @@ This building block is an **attribute mixin** (no `@type` of its own) — the
 profile merges these attributes onto a distribution via an `if @type contains
 cdi:TabularTextDataSet then …` branch.
 
-Defines the DDI-CDI `TabularTextDataSet` attributes (`cdi:delimiter`, `cdi:hasHeader`,
-`cdi:headerRowCount`, `cdi:quoteCharacter`, `cdi:lineTerminator`, `cdi:isDelimited`,
-`cdi:isFixedWidth`, `cdi:skipRows`, `cdi:trim`, etc.). Per-field physical mappings for a
+Defines the DDI-CDI `TabularTextDataSet` attributes (`cdif:delimiter`, `cdif:hasHeader`,
+`cdif:headerRowCount`, `cdif:quoteCharacter`, `cdif:lineTerminator`, `cdif:isDelimited`,
+`cdif:isFixedWidth`, `cdif:skipRows`, `cdif:trim`, etc.). Per-field physical mappings for a
 tabular text dataset are [`cdifTextMapping`](../cdifTextMapping/) values of
 `cdif:hasPhysicalMapping`.
 
@@ -39,81 +39,81 @@ description: Dataset-level physical layout properties of a delimited or fixed-wi
   cdif:hasPhysicalMapping).
 type: object
 properties:
-  cdi:arrayBase:
+  cdif:arrayBase:
     type: integer
     default: 1
     description: Index of the first element/column (TabularTextDataSet.arrayBase).
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/arrayBase
-  cdi:commentPrefix:
+    x-jsonld-id: https://w3id.org/cdif/arrayBase
+  cdif:commentPrefix:
     type: string
     description: Character(s) that mark a line as a comment.
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/commentPrefix
-  cdi:delimiter:
+    x-jsonld-id: https://w3id.org/cdif/commentPrefix
+  cdif:delimiter:
     type: string
     description: Field delimiter (e.g., "," or tab).
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/delimiter
-  cdi:escapeCharacter:
+    x-jsonld-id: https://w3id.org/cdif/delimiter
+  cdif:escapeCharacter:
     type: string
     description: The character used to escape special characters in the data. From
       DDI-CDI PhysicalSegmentLayout.escapeCharacter.
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/escapeCharacter
-  cdi:hasHeader:
+    x-jsonld-id: https://w3id.org/cdif/escapeCharacter
+  cdif:hasHeader:
     type: boolean
     default: true
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/hasHeader
-  cdi:headerIsCaseSensitive:
+    x-jsonld-id: https://w3id.org/cdif/hasHeader
+  cdif:headerIsCaseSensitive:
     type: boolean
     default: false
     description: Whether column header names are case-sensitive. From DDI-CDI PhysicalSegmentLayout.headerIsCaseSensitive.
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/headerIsCaseSensitive
-  cdi:headerRowCount:
+    x-jsonld-id: https://w3id.org/cdif/headerIsCaseSensitive
+  cdif:headerRowCount:
     type: integer
     default: 1
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/headerRowCount
-  cdi:isDelimited:
+    x-jsonld-id: https://w3id.org/cdif/headerRowCount
+  cdif:isDelimited:
     type: boolean
     default: true
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDelimited
-  cdi:isFixedWidth:
+    x-jsonld-id: https://w3id.org/cdif/isDelimited
+  cdif:isFixedWidth:
     type: boolean
     default: false
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isFixedWidth
-  cdi:lineTerminator:
+    x-jsonld-id: https://w3id.org/cdif/isFixedWidth
+  cdif:lineTerminator:
     type: array
     items:
       type: string
     description: Allowed line terminators, in order. No default -- the [CRLF, LF]
       this description named until 2026-12-01 came from CSVW and DDI-CDI defines none
       (review G6).
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/lineTerminator
-  cdi:nullSequence:
+    x-jsonld-id: https://w3id.org/cdif/lineTerminator
+  cdif:nullSequence:
     type: string
     description: Value interpreted as null at the dataset level.
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/nullSequence
-  cdi:quoteCharacter:
+    x-jsonld-id: https://w3id.org/cdif/nullSequence
+  cdif:quoteCharacter:
     type: string
     default: '"'
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/quoteCharacter
-  cdi:skipBlankRows:
+    x-jsonld-id: https://w3id.org/cdif/quoteCharacter
+  cdif:skipBlankRows:
     type: boolean
     default: false
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/skipBlankRows
-  cdi:skipDataColumns:
+    x-jsonld-id: https://w3id.org/cdif/skipBlankRows
+  cdif:skipDataColumns:
     type: integer
     default: 0
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/skipDataColumns
-  cdi:skipInitialSpace:
+    x-jsonld-id: https://w3id.org/cdif/skipDataColumns
+  cdif:skipInitialSpace:
     type: boolean
     description: Whether whitespace at the start of a value is ignored. No default
       -- DDI-CDI defines none and quotes two sources that disagree (CSVW false, Frictionless
       CSV Dialect true); the default of true this carried until 2026-12-01 picked
       one silently (review G6).
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/skipInitialSpace
-  cdi:skipRows:
+    x-jsonld-id: https://w3id.org/cdif/skipInitialSpace
+  cdif:skipRows:
     type: integer
     default: 0
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/skipRows
-  cdi:tableDirection:
+    x-jsonld-id: https://w3id.org/cdif/skipRows
+  cdif:tableDirection:
     type: string
     enum:
     - Auto
@@ -122,8 +122,8 @@ properties:
     description: Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection,
       TableDirectionValues enumeration). No default; the Auto this carried until 2026-12-01
       is not defined by DDI-CDI (review G6).
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/tableDirection
-  cdi:textDirection:
+    x-jsonld-id: https://w3id.org/cdif/tableDirection
+  cdif:textDirection:
     type: string
     enum:
     - Auto
@@ -132,14 +132,14 @@ properties:
     - Rtl
     description: Reading order of text within cells (DDI-CDI TabularTextDataSet.textDirection,
       TextDirectionValues enumeration).
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/textDirection
-  cdi:treatConsecutiveDelimitersAsOne:
+    x-jsonld-id: https://w3id.org/cdif/textDirection
+  cdif:treatConsecutiveDelimitersAsOne:
     type: boolean
     default: false
     description: Whether consecutive delimiters should be treated as a single delimiter.
       From DDI-CDI PhysicalSegmentLayout.treatConsecutiveDelimitersAsOne.
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/treatConsecutiveDelimitersAsOne
-  cdi:trim:
+    x-jsonld-id: https://w3id.org/cdif/treatConsecutiveDelimitersAsOne
+  cdif:trim:
     type: string
     enum:
     - Both
@@ -148,28 +148,28 @@ properties:
     - Start
     description: Which spaces to remove from a data value (DDI-CDI TabularTextDataSet.trim,
       TrimValues enumeration).
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/trim
+    x-jsonld-id: https://w3id.org/cdif/trim
 required:
 - cdif:hasPhysicalMapping
 oneOf:
 - properties:
-    cdi:isDelimited:
+    cdif:isDelimited:
       const: true
-      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDelimited
-    cdi:isFixedWidth:
+      x-jsonld-id: https://w3id.org/cdif/isDelimited
+    cdif:isFixedWidth:
       const: false
-      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isFixedWidth
+      x-jsonld-id: https://w3id.org/cdif/isFixedWidth
   required:
-  - cdi:isDelimited
+  - cdif:isDelimited
 - properties:
-    cdi:isDelimited:
+    cdif:isDelimited:
       const: false
-      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDelimited
-    cdi:isFixedWidth:
+      x-jsonld-id: https://w3id.org/cdif/isDelimited
+    cdif:isFixedWidth:
       const: true
-      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isFixedWidth
+      x-jsonld-id: https://w3id.org/cdif/isFixedWidth
   required:
-  - cdi:isFixedWidth
+  - cdif:isFixedWidth
 x-jsonld-prefixes:
   schema: http://schema.org/
   cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
@@ -178,7 +178,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifTabularTextDataSet
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

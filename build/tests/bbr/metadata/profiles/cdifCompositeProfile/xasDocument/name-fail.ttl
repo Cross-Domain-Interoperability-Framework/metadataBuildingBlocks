@@ -26,42 +26,42 @@
     schema1:distribution [ a cdi:PhysicalDataSet,
                 cdi:TabularTextDataSet,
                 schema1:DataDownload ;
-            cdi:arrayBase 1 ;
-            cdi:commentPrefix "#" ;
-            cdi:hasHeader true ;
-            cdi:isDelimited false ;
-            cdi:isFixedWidth true ;
-            cdi:isStructuredBy <https://example.org/struct/DV/BYSPHH> ;
-            cdi:skipInitialSpace true ;
             dcterms:conformsTo <https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md> ;
             schema1:contentSize "29783" ;
             schema1:contentUrl "http://localhost:8080/api/access/datafile/29" ;
             schema1:description "Se_Na2SeO4_rt_01.xdi" ;
             schema1:encodingFormat "application/octet-stream" ;
-            cdif:hasPhysicalMapping [ cdi:maximumLength 15 ;
-                    cdi:minimumLength 15 ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable <https://example.org/DV/BYSPHH/iv/Column_1> ;
+            cdif:arrayBase 1 ;
+            cdif:commentPrefix "#" ;
+            cdif:hasHeader true ;
+            cdif:hasPhysicalMapping [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_1> ;
                     cdif:index 1 ;
+                    cdif:maximumLength 15 ;
+                    cdif:minimumLength 15 ;
                     cdif:physicalDataType "decimal" ],
-                [ cdi:maximumLength 15 ;
-                    cdi:minimumLength 15 ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable <https://example.org/DV/BYSPHH/iv/Column_4> ;
-                    cdif:index 4 ;
-                    cdif:physicalDataType "decimal" ],
-                [ cdi:maximumLength 15 ;
-                    cdi:minimumLength 15 ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable <https://example.org/DV/BYSPHH/iv/Column_2> ;
-                    cdif:index 2 ;
-                    cdif:physicalDataType "decimal" ],
-                [ cdi:maximumLength 15 ;
-                    cdi:minimumLength 15 ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable <https://example.org/DV/BYSPHH/iv/Column_3> ;
+                [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_3> ;
                     cdif:index 3 ;
-                    cdif:physicalDataType "decimal" ] ] ;
+                    cdif:maximumLength 15 ;
+                    cdif:minimumLength 15 ;
+                    cdif:physicalDataType "decimal" ],
+                [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_2> ;
+                    cdif:index 2 ;
+                    cdif:maximumLength 15 ;
+                    cdif:minimumLength 15 ;
+                    cdif:physicalDataType "decimal" ],
+                [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_4> ;
+                    cdif:index 4 ;
+                    cdif:maximumLength 15 ;
+                    cdif:minimumLength 15 ;
+                    cdif:physicalDataType "decimal" ] ;
+            cdif:isDelimited false ;
+            cdif:isFixedWidth true ;
+            cdif:isStructuredBy <https://example.org/struct/DV/BYSPHH> ;
+            cdif:skipInitialSpace true ] ;
     schema1:identifier "http://localhost:8080/citation?persistentId=perma:DV/BYSPHH" ;
     schema1:keywords [ a schema1:DefinedTerm ;
             schema1:inDefinedTermSet "https://data.crossref.org/reports/schemes.html" ;
@@ -107,22 +107,22 @@
     schema1:additionalType dcat:CatalogRecord .
 
 <https://example.org/struct/DV/BYSPHH> a cdi:WideDataStructure ;
-    cdi:has_DataStructureComponent <https://example.org/struct/DV/BYSPHH/comp/Column_1>,
+    cdif:hasDataStructureComponent <https://example.org/struct/DV/BYSPHH/comp/Column_1>,
         <https://example.org/struct/DV/BYSPHH/comp/Column_2>,
         <https://example.org/struct/DV/BYSPHH/comp/Column_3>,
         <https://example.org/struct/DV/BYSPHH/comp/Column_4> .
 
 <https://example.org/struct/DV/BYSPHH/comp/Column_1> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/DV/BYSPHH/rv/Column_1> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/DV/BYSPHH/rv/Column_1> .
 
 <https://example.org/struct/DV/BYSPHH/comp/Column_2> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/DV/BYSPHH/rv/Column_2> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/DV/BYSPHH/rv/Column_2> .
 
 <https://example.org/struct/DV/BYSPHH/comp/Column_3> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/DV/BYSPHH/rv/Column_3> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/DV/BYSPHH/rv/Column_3> .
 
 <https://example.org/struct/DV/BYSPHH/comp/Column_4> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/DV/BYSPHH/rv/Column_4> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/DV/BYSPHH/rv/Column_4> .
 
 <https://example.org/struct/DV/BYSPHH/rv/Column_1> a cdi:RepresentedVariable ;
     cdif:name "energy" .
@@ -222,7 +222,7 @@ xas:provevent a schema1:Action,
     schema1:name "energy" ;
     schema1:propertyID xas:monochromatorenergy ;
     schema1:unitText "eV" ;
-    cdif:uses_Concept "https://example.org/struct/DV/BYSPHH/rv/Column_1" .
+    cdif:usesConcept "https://example.org/struct/DV/BYSPHH/rv/Column_1" .
 
 <https://example.org/DV/BYSPHH/iv/Column_2> a cdi:InstanceVariable,
         schema1:PropertyValue ;
@@ -231,7 +231,7 @@ xas:provevent a schema1:Action,
     schema1:name "time" ;
     schema1:propertyID xas:time ;
     schema1:unitText "" ;
-    cdif:uses_Concept "https://example.org/struct/DV/BYSPHH/rv/Column_2" .
+    cdif:usesConcept "https://example.org/struct/DV/BYSPHH/rv/Column_2" .
 
 <https://example.org/DV/BYSPHH/iv/Column_3> a cdi:InstanceVariable,
         schema1:PropertyValue ;
@@ -240,7 +240,7 @@ xas:provevent a schema1:Action,
     schema1:name "i0" ;
     schema1:propertyID xas:incidentintensity ;
     schema1:unitText "" ;
-    cdif:uses_Concept "https://example.org/struct/DV/BYSPHH/rv/Column_3" .
+    cdif:usesConcept "https://example.org/struct/DV/BYSPHH/rv/Column_3" .
 
 <https://example.org/DV/BYSPHH/iv/Column_4> a cdi:InstanceVariable,
         schema1:PropertyValue ;
@@ -249,5 +249,5 @@ xas:provevent a schema1:Action,
     schema1:name "itrans" ;
     schema1:propertyID xas:transmittedintensity ;
     schema1:unitText "" ;
-    cdif:uses_Concept "https://example.org/struct/DV/BYSPHH/rv/Column_4" .
+    cdif:usesConcept "https://example.org/struct/DV/BYSPHH/rv/Column_4" .
 

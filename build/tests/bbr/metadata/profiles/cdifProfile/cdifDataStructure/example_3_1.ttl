@@ -4,36 +4,36 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/struct/salesCube> a cdi:DimensionalDataStructure ;
-    cdi:has_DataStructureComponent <https://example.org/struct/salesCube/comp/country>,
+    cdif:hasDataStructureComponent <https://example.org/struct/salesCube/comp/country>,
         <https://example.org/struct/salesCube/comp/currency>,
         <https://example.org/struct/salesCube/comp/productCategory>,
         <https://example.org/struct/salesCube/comp/quarter>,
         <https://example.org/struct/salesCube/comp/salesAmount> ;
-    cdif:has_PrimaryKey <https://example.org/struct/salesCube/pk> .
+    cdif:hasPrimaryKey <https://example.org/struct/salesCube/pk> .
 
 <https://example.org/struct/salesCube/comp/country> a cdi:DimensionComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/salesCube/rv/country> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/country> .
 
 <https://example.org/struct/salesCube/comp/currency> a cdi:AttributeComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/salesCube/rv/currency> ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/currency> ;
     cdif:qualifies <https://example.org/struct/salesCube/comp/salesAmount> .
 
 <https://example.org/struct/salesCube/comp/productCategory> a cdi:DimensionComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/salesCube/rv/productCategory> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/productCategory> .
 
 <https://example.org/struct/salesCube/comp/quarter> a cdi:DimensionComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/salesCube/rv/quarter> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/quarter> .
 
 <https://example.org/struct/salesCube/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/productCategory> ;
-            cdi:value 3 ],
+            cdif:indexes <https://example.org/var/productCategory> ;
+            cdif:value 3 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/quarter> ;
-            cdi:value 2 ],
+            cdif:indexes <https://example.org/var/quarter> ;
+            cdif:value 2 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/country> ;
-            cdi:value 1 ] .
+            cdif:indexes <https://example.org/var/country> ;
+            cdif:value 1 ] .
 
 <https://example.org/struct/salesCube/rv/country> a cdi:RepresentedVariable ;
     cdif:hasIntendedDataType "xsd:string" ;
@@ -52,9 +52,9 @@
     cdif:name "quarter" .
 
 <https://example.org/struct/salesCube/rv/salesAmount> a cdi:RepresentedVariable ;
-    cdi:simpleUnitOfMeasure "USD" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "sales_amount" .
+    cdif:name "sales_amount" ;
+    cdif:simpleUnitOfMeasure "USD" .
 
 <https://example.org/vocab/measure/monetary-total> a skos:Concept ;
     skos:definition "Total monetary value of sales." ;
@@ -63,6 +63,6 @@
     skos:prefLabel "Monetary Total" .
 
 <https://example.org/struct/salesCube/comp/salesAmount> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/salesCube/rv/salesAmount> ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/salesAmount> ;
     cdif:semantic <https://example.org/vocab/measure/monetary-total> .
 

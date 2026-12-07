@@ -22,7 +22,7 @@ Failed validating 'required' in schema:
                     'level. Recommends (but does not require) '
                     'cdif:physicalDataType on variableMeasured items, and '
                     'adds distribution-level properties for file '
-                    'characterization (cdi:characterSet). File size is '
+                    'characterization (cdif:characterSet). File size is '
                     'schema:contentSize and the checksum is spdx:checksum, '
                     'both defined on every distribution.',
      'type': 'object',
@@ -51,47 +51,36 @@ Failed validating 'required' in schema:
                                                 'cdi': {'const': 'http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/'},
                                                 'cdif': {'const': 'https://w3id.org/cdif/'},
                                                 'wd': {'const': 'https://www.wikidata.org/entity/'}}},
-                    'cdif:has_PrimaryKey': {'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifKey/schema.yaml'},
-                                                      {'description': 'object '
-                                                                      'reference '
-                                                                      'via '
-                                                                      'URI '
-                                                                      'or '
-                                                                      'URI '
-                                                                      'fragment '
-                                                                      'to '
-                                                                      'a '
-                                                                      'cdif:PrimaryKey '
-                                                                      'defined '
-                                                                      'elsewhere '
-                                                                      'in '
-                                                                      'the '
-                                                                      'same '
-                                                                      'document',
-                                                       '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}],
-                                            'description': 'Primary key of '
-                                                           'the dataset: a '
-                                                           'cdif:PrimaryKey '
-                                                           'whose '
-                                                           'cdif:isComposedOf '
-                                                           'is an ordered '
-                                                           'list of '
-                                                           'cdi:InstanceVariables '
-                                                           '(from '
-                                                           'schema:variableMeasured) '
-                                                           'that uniquely '
-                                                           'identify each '
-                                                           'data instance. '
-                                                           'Named '
-                                                           'cdif:hasPrimaryKey '
-                                                           'until '
-                                                           '2026-12-01; '
-                                                           'renamed to '
-                                                           'match '
-                                                           'cdif:has_ForeignKey '
-                                                           'and the '
-                                                           'structure-level '
-                                                           'cdif:has_PrimaryKey.'},
+                    'cdif:hasPrimaryKey': {'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifKey/schema.yaml'},
+                                                     {'description': 'object '
+                                                                     'reference '
+                                                                     'via '
+                                                                     'URI '
+                                                                     'or '
+                                                                     'URI '
+                                                                     'fragment '
+                                                                     'to a '
+                                                                     'cdif:PrimaryKey '
+                                                                     'defined '
+                                                                     'elsewhere '
+                                                                     'in '
+                                                                     'the '
+                                                                     'same '
+                                                                     'document',
+                                                      '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}],
+                                           'description': 'Primary key of '
+                                                          'the dataset: a '
+                                                          'cdif:PrimaryKey '
+                                                          'whose '
+                                                          'cdif:isComposedOf '
+                                                          'is an ordered '
+                                                          'list of '
+                                                          'cdi:InstanceVariables '
+                                                          '(from '
+                                                          'schema:variableMeasured) '
+                                                          'that uniquely '
+                                                          'identify each '
+                                                          'data instance.'},
                     'cdif:statistics': {'type': 'array',
                                         'description': '**Dataset-scope** '
                                                        'summary statistics '
@@ -130,7 +119,7 @@ Failed validating 'required' in schema:
                                                        'statistics MUST '
                                                        'NOT appear here — '
                                                        'they belong under '
-                                                       '`schema:variableMeasured[i].cdif:isDescribedBy_StatisticsCollection`, '
+                                                       '`schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection`, '
                                                        'which is the '
                                                        'direct JSON '
                                                        'mapping of the '
@@ -203,7 +192,7 @@ Failed validating 'required' in schema:
                                                                                                            'the '
                                                                                                            'target '
                                                                                                            'of '
-                                                                                                           'cdif:formats_InstanceVariable '
+                                                                                                           'cdif:formatsInstanceVariable '
                                                                                                            'references '
                                                                                                            'in '
                                                                                                            'physical '
@@ -249,36 +238,36 @@ Failed validating 'required' in schema:
                                                                                     'are '
                                                                                     'disallowed '
                                                                                     'here).',
-                                                                     'properties': {'cdi:takesSentinelValuesFrom': {'type': 'array',
-                                                                                                                    'items': {'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifValueDomain/schema.yaml#/$defs/SentinelValueDomain'},
-                                                                                                                                        {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}]},
-                                                                                                                    'description': 'Sentinel '
-                                                                                                                                   '(missing '
-                                                                                                                                   '/ '
-                                                                                                                                   'not-applicable) '
-                                                                                                                                   'value '
-                                                                                                                                   'domain(s) '
-                                                                                                                                   'for '
-                                                                                                                                   'this '
-                                                                                                                                   'variable '
-                                                                                                                                   '(RepresentedVariable.takesSentinelValuesFrom).'},
-                                                                                    'cdi:takesSubstantiveValuesFrom': {'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifValueDomain/schema.yaml#/$defs/SubstantiveValueDomain'},
-                                                                                                                                 {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}],
-                                                                                                                       'description': 'The '
-                                                                                                                                      'substantive '
-                                                                                                                                      'value '
-                                                                                                                                      'domain '
-                                                                                                                                      'for '
-                                                                                                                                      'this '
-                                                                                                                                      'variable '
-                                                                                                                                      '- '
-                                                                                                                                      'the '
-                                                                                                                                      'set '
-                                                                                                                                      'of '
-                                                                                                                                      'valid, '
-                                                                                                                                      'meaningful '
-                                                                                                                                      'values '
-                                                                                                                                      '(RepresentedVariable.takesSubstantiveValuesFrom).'}}}]}},
+                                                                     'properties': {'cdif:takesSentinelValuesFrom': {'type': 'array',
+                                                                                                                     'items': {'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifValueDomain/schema.yaml#/$defs/SentinelValueDomain'},
+                                                                                                                                         {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}]},
+                                                                                                                     'description': 'Sentinel '
+                                                                                                                                    '(missing '
+                                                                                                                                    '/ '
+                                                                                                                                    'not-applicable) '
+                                                                                                                                    'value '
+                                                                                                                                    'domain(s) '
+                                                                                                                                    'for '
+                                                                                                                                    'this '
+                                                                                                                                    'variable '
+                                                                                                                                    '(RepresentedVariable.takesSentinelValuesFrom).'},
+                                                                                    'cdif:takesSubstantiveValuesFrom': {'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifValueDomain/schema.yaml#/$defs/SubstantiveValueDomain'},
+                                                                                                                                  {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}],
+                                                                                                                        'description': 'The '
+                                                                                                                                       'substantive '
+                                                                                                                                       'value '
+                                                                                                                                       'domain '
+                                                                                                                                       'for '
+                                                                                                                                       'this '
+                                                                                                                                       'variable '
+                                                                                                                                       '- '
+                                                                                                                                       'the '
+                                                                                                                                       'set '
+                                                                                                                                       'of '
+                                                                                                                                       'valid, '
+                                                                                                                                       'meaningful '
+                                                                                                                                       'values '
+                                                                                                                                       '(RepresentedVariable.takesSubstantiveValuesFrom).'}}}]}},
                     'schema:distribution': {'description': 'Each '
                                                            'schema:DataDownload '
                                                            'distribution '
@@ -399,17 +388,17 @@ Failed validating 'required' in schema:
                                                                                                                                          {'if': {'required': ['@type'],
                                                                                                                                                  'properties': {'@type': {'contains': {'const': 'cdif:LocatorMapping'}}}},
                                                                                                                                           'then': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifLocatorMapping/schema.yaml'}}]}},
-                                                                                         'cdi:characterSet': {'type': 'string',
-                                                                                                              'description': 'The '
-                                                                                                                             'character '
-                                                                                                                             'set '
-                                                                                                                             'used '
-                                                                                                                             'in '
-                                                                                                                             'the '
-                                                                                                                             'distribution '
-                                                                                                                             '(e.g., '
-                                                                                                                             'UTF-8, '
-                                                                                                                             'ASCII).'}}}},
+                                                                                         'cdif:characterSet': {'type': 'string',
+                                                                                                               'description': 'The '
+                                                                                                                              'character '
+                                                                                                                              'set '
+                                                                                                                              'used '
+                                                                                                                              'in '
+                                                                                                                              'the '
+                                                                                                                              'distribution '
+                                                                                                                              '(e.g., '
+                                                                                                                              'UTF-8, '
+                                                                                                                              'ASCII).'}}}},
                                                                 {'if': {'properties': {'@type': {'contains': {'const': 'cdi:TabularTextDataSet'}}}},
                                                                  'then': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularTextDataSet/schema.yaml'}},
                                                                 {'if': {'properties': {'@type': {'contains': {'const': 'cdi:StructuredDataSet'}}}},
@@ -455,17 +444,17 @@ Failed validating 'required' in schema:
                                                                                                                                                                                                                               {'if': {'required': ['@type'],
                                                                                                                                                                                                                                       'properties': {'@type': {'contains': {'const': 'cdif:LocatorMapping'}}}},
                                                                                                                                                                                                                                'then': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifLocatorMapping/schema.yaml'}}]}},
-                                                                                                                                                                              'cdi:characterSet': {'type': 'string',
-                                                                                                                                                                                                   'description': 'The '
-                                                                                                                                                                                                                  'character '
-                                                                                                                                                                                                                  'set '
-                                                                                                                                                                                                                  'used '
-                                                                                                                                                                                                                  'in '
-                                                                                                                                                                                                                  'the '
-                                                                                                                                                                                                                  'API '
-                                                                                                                                                                                                                  'response '
-                                                                                                                                                                                                                  '(e.g., '
-                                                                                                                                                                                                                  'UTF-8).'}}}}}}}}}]}}},
+                                                                                                                                                                              'cdif:characterSet': {'type': 'string',
+                                                                                                                                                                                                    'description': 'The '
+                                                                                                                                                                                                                   'character '
+                                                                                                                                                                                                                   'set '
+                                                                                                                                                                                                                   'used '
+                                                                                                                                                                                                                   'in '
+                                                                                                                                                                                                                   'the '
+                                                                                                                                                                                                                   'API '
+                                                                                                                                                                                                                   'response '
+                                                                                                                                                                                                                   '(e.g., '
+                                                                                                                                                                                                                   'UTF-8).'}}}}}}}}}]}}},
      'required': ['schema:variableMeasured'],
      'if': {'required': ['schema:variableMeasured'],
             'properties': {'schema:variableMeasured': {'type': 'array',
@@ -507,49 +496,49 @@ On instance:
                               'schema:name': 'Ocean temperature CSV',
                               'schema:contentUrl': 'https://example.org/downloads/ocean-temp-2025.csv',
                               'schema:encodingFormat': ['text/csv'],
-                              'cdi:characterSet': 'UTF-8',
+                              'cdif:characterSet': 'UTF-8',
                               'schema:contentSize': '1.2 MB',
-                              'cdi:isDelimited': True,
-                              'cdi:delimiter': ',',
-                              'cdi:hasHeader': True,
-                              'cdi:headerRowCount': 1,
-                              'cdi:skipRows': 0,
-                              'cdi:skipBlankRows': True,
-                              'cdi:commentPrefix': '#',
-                              'cdi:quoteCharacter': '"',
-                              'cdi:trim': 'Both',
+                              'cdif:isDelimited': True,
+                              'cdif:delimiter': ',',
+                              'cdif:hasHeader': True,
+                              'cdif:headerRowCount': 1,
+                              'cdif:skipRows': 0,
+                              'cdif:skipBlankRows': True,
+                              'cdif:commentPrefix': '#',
+                              'cdif:quoteCharacter': '"',
+                              'cdif:trim': 'Both',
                               'cdif:hasPhysicalMapping': [{'cdif:index': 0,
                                                            'cdif:physicalDataType': 'String',
-                                                           'cdi:length': 20,
-                                                           'cdi:isRequired': True,
-                                                           'cdif:formats_InstanceVariable': {'@id': 'ex:dataset/oceanTemp2025/var/stationId'}},
+                                                           'cdif:length': 20,
+                                                           'cdif:isRequired': True,
+                                                           'cdif:formatsInstanceVariable': {'@id': 'ex:dataset/oceanTemp2025/var/stationId'}},
                                                           {'cdif:index': 1,
                                                            'cdif:physicalDataType': 'Numeric',
                                                            'cdif:format': '0.0',
-                                                           'cdi:scale': 1,
-                                                           'cdi:decimalPositions': 1,
-                                                           'cdi:nullSequence': '-999.9',
-                                                           'cdi:isRequired': True,
-                                                           'cdif:formats_InstanceVariable': {'@id': 'ex:dataset/oceanTemp2025/var/measurementDepth'}},
+                                                           'cdif:scale': 1,
+                                                           'cdif:decimalPositions': 1,
+                                                           'cdif:nullSequence': '-999.9',
+                                                           'cdif:isRequired': True,
+                                                           'cdif:formatsInstanceVariable': {'@id': 'ex:dataset/oceanTemp2025/var/measurementDepth'}},
                                                           {'cdif:index': 2,
                                                            'cdif:physicalDataType': 'Numeric',
                                                            'cdif:format': '0.00',
-                                                           'cdi:scale': 2,
-                                                           'cdi:decimalPositions': 2,
-                                                           'cdi:nullSequence': '-999.99',
-                                                           'cdi:defaultValue': 'NaN',
-                                                           'cdi:minimumLength': 1,
-                                                           'cdi:maximumLength': 10,
-                                                           'cdi:isRequired': False,
-                                                           'cdif:formats_InstanceVariable': {'@id': 'ex:dataset/oceanTemp2025/var/seaWaterTemp'}},
+                                                           'cdif:scale': 2,
+                                                           'cdif:decimalPositions': 2,
+                                                           'cdif:nullSequence': '-999.99',
+                                                           'cdif:defaultValue': 'NaN',
+                                                           'cdif:minimumLength': 1,
+                                                           'cdif:maximumLength': 10,
+                                                           'cdif:isRequired': False,
+                                                           'cdif:formatsInstanceVariable': {'@id': 'ex:dataset/oceanTemp2025/var/seaWaterTemp'}},
                                                           {'cdif:index': 3,
                                                            'cdif:physicalDataType': 'Integer',
-                                                           'cdi:isRequired': False,
-                                                           'cdif:formats_InstanceVariable': {'@id': 'ex:dataset/oceanTemp2025/var/qcFlag'}},
+                                                           'cdif:isRequired': False,
+                                                           'cdif:formatsInstanceVariable': {'@id': 'ex:dataset/oceanTemp2025/var/qcFlag'}},
                                                           {'cdif:index': 4,
                                                            'cdif:physicalDataType': 'String',
-                                                           'cdi:isRequired': False,
-                                                           'cdif:formats_InstanceVariable': {'@id': 'ex:dataset/oceanTemp2025/var/sourceCruise'}}]},
+                                                           'cdif:isRequired': False,
+                                                           'cdif:formatsInstanceVariable': {'@id': 'ex:dataset/oceanTemp2025/var/sourceCruise'}}]},
                              {'@type': ['schema:DataDownload',
                                         'cdi:StructuredDataSet',
                                         'cdi:PhysicalDataSet'],
@@ -557,17 +546,17 @@ On instance:
                                              'cube',
                               'schema:contentUrl': 'https://example.org/downloads/ocean-temp-2025.nc',
                               'schema:encodingFormat': ['application/x-netcdf'],
-                              'cdi:characterSet': 'UTF-8',
+                              'cdif:characterSet': 'UTF-8',
                               'schema:contentSize': '240.0 MB',
                               'cdif:hasPhysicalMapping': [{'cdif:physicalDataType': 'float32',
-                                                           'cdi:locator': '/measurements/seaWaterTemperature',
-                                                           'cdi:nullSequence': 'NaN',
-                                                           'cdi:isRequired': True,
-                                                           'cdif:formats_InstanceVariable': {'@id': 'ex:dataset/oceanTemp2025/var/seaWaterTemp'}},
+                                                           'cdif:locator': '/measurements/seaWaterTemperature',
+                                                           'cdif:nullSequence': 'NaN',
+                                                           'cdif:isRequired': True,
+                                                           'cdif:formatsInstanceVariable': {'@id': 'ex:dataset/oceanTemp2025/var/seaWaterTemp'}},
                                                           {'cdif:physicalDataType': 'float32',
-                                                           'cdi:locator': '/coordinates/depth',
-                                                           'cdi:isRequired': True,
-                                                           'cdif:formats_InstanceVariable': {'@id': 'ex:dataset/oceanTemp2025/var/measurementDepth'}}]}]}
+                                                           'cdif:locator': '/coordinates/depth',
+                                                           'cdif:isRequired': True,
+                                                           'cdif:formatsInstanceVariable': {'@id': 'ex:dataset/oceanTemp2025/var/measurementDepth'}}]}]}
 === End JSON Schema ===
 
 === SHACL ===

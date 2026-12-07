@@ -36,7 +36,7 @@ Dataset-level marker for a structured (hierarchical) dataset such as XML or JSON
 
 **Type:** schema
 
-Dataset-level physical layout of a delimited or fixed-width text dataset (CSV, TSV, fixed-width). A subclass of cdi:PhysicalDataSet carried on a schema:DataDownload distribution dual-typed cdi:TabularTextDataSet. Defines cdi:delimiter, cdi:hasHeader, cdi:headerRowCount, cdi:quoteCharacter, cdi:lineTerminator, cdi:isDelimited, cdi:isFixedWidth, cdi:skipRows, cdi:trim, cdi:tableDirection, cdi:textDirection (enumerations modeled as string+enum, matching the canonical ddicdiPhysicalDataSet), and the other DDI-CDI TabularTextDataSet attributes. Per-field mappings are cdifTextMapping.
+Dataset-level physical layout of a delimited or fixed-width text dataset (CSV, TSV, fixed-width). A subclass of cdi:PhysicalDataSet carried on a schema:DataDownload distribution dual-typed cdi:TabularTextDataSet. Defines cdif:delimiter, cdif:hasHeader, cdif:headerRowCount, cdif:quoteCharacter, cdif:lineTerminator, cdif:isDelimited, cdif:isFixedWidth, cdif:skipRows, cdif:trim, cdif:tableDirection, cdif:textDirection (enumerations modeled as string+enum, matching the canonical ddicdiPhysicalDataSet), and the other DDI-CDI TabularTextDataSet attributes. Per-field mappings are cdifTextMapping.
 
 ### `cdif.bbr.metadata.niaidProperties.niaidDataCatalog` — NIAID data catalog
 
@@ -186,7 +186,7 @@ Bioschemas classes and properties for describing laboratory workflow provenance 
 
 **Type:** schema
 
-Base physical mapping: metadata to document the physical serialization of a variable in a data structure. Defines properties: cdif:index, cdif:format, cdif:physicalDataType, cdi:numberPattern, cdi:nullSequence, cdi:defaultValue, cdi:scale, cdi:decimalPositions, cdi:minimumLength, cdi:maximumLength, cdi:isRequired, cdif:formats_InstanceVariable. Text-format specifics (cdi:length and number separators) are in cdifTextMapping; structured-document location is in cdifLocatorMapping.
+Base physical mapping: metadata to document the physical serialization of a variable in a data structure. Defines properties: cdif:index, cdif:format, cdif:physicalDataType, cdif:numberPattern, cdif:nullSequence, cdif:defaultValue, cdif:scale, cdif:decimalPositions, cdif:minimumLength, cdif:maximumLength, cdif:isRequired, cdif:formatsInstanceVariable. Text-format specifics (cdif:length and number separators) are in cdifTextMapping; structured-document location is in cdifLocatorMapping.
 
 ### `cdif.bbr.metadata.cdifDataType.cdifStatistics` — CDIF Statistics
 
@@ -246,13 +246,13 @@ Schema defining properties for documenting a material sample that is the schema:
 
 **Type:** schema
 
-Locates a variable's value(s) within a structured (hierarchical) dataset such as XML or JSON using a locator expression (XPath, JSONPath). Defines cdi:locator and cdif:formats_InstanceVariable. DDI-CDI LocatorMapping; used instead of column-index/text mappings for cdi:StructuredDataSet distributions.
+Locates a variable's value(s) within a structured (hierarchical) dataset such as XML or JSON using a locator expression (XPath, JSONPath). Defines cdif:locator and cdif:formatsInstanceVariable. DDI-CDI LocatorMapping; used instead of column-index/text mappings for cdi:StructuredDataSet distributions.
 
 ### `cdif.bbr.metadata.cdifDataType.cdifTextMapping` — CDIF TextMapping building block
 
 **Type:** schema
 
-Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with cdi:length, cdi:defaultDecimalSeparator, cdi:defaultDigitGroupSeparator, and cdif:displayLabel (cdif: because LabelForDisplay is simplified to a plain string). DDI-CDI TextMapping (a specialization of PhysicalMapping).
+Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with cdif:length, cdif:defaultDecimalSeparator, cdif:defaultDigitGroupSeparator, and cdif:displayLabel (cdif: because LabelForDisplay is simplified to a plain string). DDI-CDI TextMapping (a specialization of PhysicalMapping).
 
 ### `cdif.bbr.metadata.cdifDataType.cdifEnumerationDomain` — CDIF Enumeration Domain
 
@@ -306,7 +306,7 @@ metadata to document physical data structure for data cube or hierarchical data.
 
 **Type:** schema
 
-metadata to document physical data structure, mapping DDI/CDI instance variable to implementation  in a particualr serializtion. This extension plugs into the description of a particular file in a distribution, e.g. schema:DataDownload. Defines properties: @type, cdi:arrayBase, cdi:commentPrefix, cdi:delimiter, cdi:hasHeader, cdi:headerRowCount, cdi:isDelimited, cdi:isFixedWidth, cdi:lineTerminator, cdi:quoteCharacter, cdi:skipBlankRows, cdi:skipDataColumns, cdi:skipInitialSpace, cdi:skipRows, cdi:escapeCharacter, cdi:headerIsCaseSensitive, cdi:treatConsecutiveDelimitersAsOne, cdi:tableDirection, cdi:textDirection, cdi:trim, cdif:hasPhysicalMapping, countRows, countColumns. Uses building blocks: cdifTabularTextDataSet (layout properties, by allOf), cdifPhysicalMapping (cdifDataType).
+metadata to document physical data structure, mapping DDI/CDI instance variable to implementation  in a particualr serializtion. This extension plugs into the description of a particular file in a distribution, e.g. schema:DataDownload. Defines properties: @type, cdif:arrayBase, cdif:commentPrefix, cdif:delimiter, cdif:hasHeader, cdif:headerRowCount, cdif:isDelimited, cdif:isFixedWidth, cdif:lineTerminator, cdif:quoteCharacter, cdif:skipBlankRows, cdif:skipDataColumns, cdif:skipInitialSpace, cdif:skipRows, cdif:escapeCharacter, cdif:headerIsCaseSensitive, cdif:treatConsecutiveDelimitersAsOne, cdif:tableDirection, cdif:textDirection, cdif:trim, cdif:hasPhysicalMapping, countRows, countColumns. Uses building blocks: cdifTabularTextDataSet (layout properties, by allOf), cdifPhysicalMapping (cdifDataType).
 
 ### `cdif.bbr.metadata.cdifDataType.cdifValueDomain` — CDIF Value Domain
 
@@ -318,7 +318,7 @@ CDIF profile of the DDI-CDI ValueDomain. A single node is either a cdif:Substant
 
 **Type:** schema
 
-Profile of cdi:InstanceVariable / schema:PropertyValue used as a member of a schema:variableMeasured array. Adds DDI-CDI properties (cdif:physicalDataType, cdif:role, cdif:simpleUnitOfMeasure, cdif:uses_Concept, cdif:qualifies) on top of schemaorgProperties/variableMeasured and ddiProperties/ddicdiInstanceVariable. Accepts a single node, an unwrapped @graph array of nodes (OGC pipeline), or a JSON-LD document with @context and @graph.
+Profile of cdi:InstanceVariable / schema:PropertyValue used as a member of a schema:variableMeasured array. Adds DDI-CDI properties (cdif:physicalDataType, cdif:role, cdif:simpleUnitOfMeasure, cdif:usesConcept, cdif:qualifies) on top of schemaorgProperties/variableMeasured and ddiProperties/ddicdiInstanceVariable. Accepts a single node, an unwrapped @graph array of nodes (OGC pipeline), or a JSON-LD document with @context and @graph.
 
 ### `cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery` — CDIF Discovery
 
@@ -366,7 +366,7 @@ Conceptual variable with a substantive value domain specified.
 
 **Type:** schema
 
-Additional constraints for CDIF data description level. Recommends (but does not require) cdif:physicalDataType on variableMeasured items, and adds distribution-level properties for file characterization (cdi:characterSet). File size is schema:contentSize and the checksum is spdx:checksum, both defined on every distribution. Used by CDIFDataDescriptionProfile and CDIFcompleteProfile profiles.
+Additional constraints for CDIF data description level. Recommends (but does not require) cdif:physicalDataType on variableMeasured items, and adds distribution-level properties for file characterization (cdif:characterSet). File size is schema:contentSize and the checksum is spdx:checksum, both defined on every distribution. Used by CDIFDataDescriptionProfile and CDIFcompleteProfile profiles.
 
 ### `cdif.bbr.metadata.xasProperties.xasOptional` — Optional Fields for XAS data
 
@@ -504,7 +504,7 @@ Required XAS metadata constraints layered on cdifCore (composed once by the xasD
 
 **Type:** schema
 
-Extends the CDIF Data Description profile with full DDI-CDI structural complexity: data structures (DataStructure / Dimensional / Long / Wide), component subclasses (Identifier / Measure / Attribute / Dimension / VariableValue / VariableDescriptor), represented variables, and value domains. Distribution items are expected to carry cdi:isStructuredBy pointing at a Data Structure node.
+Extends the CDIF Data Description profile with full DDI-CDI structural complexity: data structures (DataStructure / Dimensional / Long / Wide), component subclasses (Identifier / Measure / Attribute / Dimension / VariableValue / VariableDescriptor), represented variables, and value domains. Distribution items are expected to carry cdif:isStructuredBy pointing at a Data Structure node.
 
 ### `cdif.bbr.metadata.profiles.cdifCompositeProfile.cdifComplete` — CDIF complete metadata
 

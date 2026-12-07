@@ -58,6 +58,7 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
 ```json
 {
   "@context": {
+    "cdif": "https://w3id.org/cdif/",
     "schema": "http://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
     "geosparql": "http://www.opengis.net/ont/geosparql#",
@@ -97,7 +98,7 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
       "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "xsd:decimal",
       "cdif:simpleUnitOfMeasure": "eV",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {"@id": "xas:monochromatorenergy"}
       ],
       "cdif:name": "energy",
@@ -122,7 +123,7 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
       "schema:unitText": "counts",
       "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {"@id": "xas:incidentintensity"}
       ],
       "cdif:name": "i0",
@@ -162,6 +163,7 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
     },
     "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasOptional/context.jsonld",
     {
+      "cdif": "https://w3id.org/cdif/",
       "schema": "http://schema.org/",
       "dcterms": "http://purl.org/dc/terms/",
       "geosparql": "http://www.opengis.net/ont/geosparql#",
@@ -202,7 +204,7 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
       "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "xsd:decimal",
       "cdif:simpleUnitOfMeasure": "eV",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "xas:monochromatorenergy"
         }
@@ -229,7 +231,7 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
       "schema:unitText": "counts",
       "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "xas:incidentintensity"
         }
@@ -285,7 +287,7 @@ xas:incidentintensity a cdi:InstanceVariable,
     cdif:displayLabel "monitor intensity" ;
     cdif:name "i0" ;
     cdif:physicalDataType "xsd:decimal" ;
-    cdif:uses_Concept xas:incidentintensity .
+    cdif:usesConcept xas:incidentintensity .
 
 xas:monochromatorenergy a cdi:InstanceVariable,
         schema1:PropertyValue ;
@@ -299,7 +301,7 @@ xas:monochromatorenergy a cdi:InstanceVariable,
     cdif:name "energy" ;
     cdif:physicalDataType "xsd:decimal" ;
     cdif:simpleUnitOfMeasure "eV" ;
-    cdif:uses_Concept xas:monochromatorenergy .
+    cdif:usesConcept xas:monochromatorenergy .
 
 
 ```
@@ -482,7 +484,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.xasProperties.xasOptional
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.2'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

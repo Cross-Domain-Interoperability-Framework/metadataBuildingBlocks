@@ -14,15 +14,15 @@
     prov:used <https://example.org/tool/noaa-aggregator> .
 
 <https://example.org/catstat/tavg-byMonth-jan> a cdi:CategoryStatistics ;
-    cdi:for [ a cdi:Category ;
+    cdif:for [ a cdi:Category ;
             cdif:definition "Observations in calendar month January." ;
             cdif:descriptiveText "Month 01 of the observation year." ;
             cdif:displayLabel "Jan" ;
             cdif:name "January" ] ;
-    cdi:statistic [ cdi:computationBase "ValidOnly" ;
-            cdi:content -3.2e+00 ;
-            cdi:isWeighted false ;
-            cdi:typeOfNumericValue "decimal" ] ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content -3.2e+00 ;
+            cdif:isWeighted false ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic [ a schema1:DefinedTerm ;
             schema1:name "Mean" ;
             schema1:termCode "mean" ] .
@@ -114,7 +114,7 @@
             schema1:name "NOAA Integrated Surface Database, hourly observations 2024" ;
             schema1:url "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database" ] ;
     prov:wasGeneratedBy <https://example.org/act/aggregation-2024> ;
-    cdif:has_PrimaryKey <https://example.org/key/airtemp-flg-2024> ;
+    cdif:hasPrimaryKey <https://example.org/key/airtemp-flg-2024> ;
     cdif:statistics <https://example.org/stats/dataset-rowcount> .
 
 <https://example.org/dataset/airTemperatureFlagstaff-2024/metadata> a schema1:Dataset ;
@@ -130,10 +130,6 @@
 <https://example.org/dist/airtemp-flg-2024.csv> a cdi:PhysicalDataSet,
         cdi:TabularTextDataSet,
         schema1:DataDownload ;
-    cdi:delimiter "," ;
-    cdi:hasHeader true ;
-    cdi:headerRowCount 1 ;
-    cdi:isDelimited true ;
     dcterms:conformsTo <https://example.org/schemas/airtemp.csvw.json> ;
     schema1:contentSize "421888" ;
     schema1:contentUrl "https://example.org/downloads/airtemp-flg-2024.csv" ;
@@ -143,44 +139,48 @@
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm "spdx:checksumAlgorithm_sha256" ;
             spdx:checksumValue "9a4ee2f7ba1b3c1d5a6f7b0e2f3a4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d" ] ;
-    cdif:hasPhysicalMapping [ cdi:nullSequence "" ;
-            cdif:format "string" ;
-            cdif:formats_InstanceVariable <https://example.org/var/qcFlag> ;
+    cdif:delimiter "," ;
+    cdif:hasHeader true ;
+    cdif:hasPhysicalMapping [ cdif:format "string" ;
+            cdif:formatsInstanceVariable <https://example.org/var/qcFlag> ;
             cdif:index 4 ;
+            cdif:nullSequence "" ;
             cdif:physicalDataType "string" ],
-        [ cdi:nullSequence "NA" ;
-            cdif:format "decimal" ;
-            cdif:formats_InstanceVariable <https://example.org/var/dailyMinTemperature> ;
-            cdif:index 2 ;
-            cdif:physicalDataType "float64" ],
-        [ cdi:nullSequence "NA" ;
-            cdif:format "decimal" ;
-            cdif:formats_InstanceVariable <https://example.org/var/dailyMaxTemperature> ;
+        [ cdif:format "decimal" ;
+            cdif:formatsInstanceVariable <https://example.org/var/dailyMaxTemperature> ;
             cdif:index 3 ;
+            cdif:nullSequence "NA" ;
             cdif:physicalDataType "float64" ],
-        [ cdi:isRequired true ;
-            cdi:length 10 ;
-            cdif:displayLabel "Observation date" ;
+        [ cdif:format "decimal" ;
+            cdif:formatsInstanceVariable <https://example.org/var/dailyMinTemperature> ;
+            cdif:index 2 ;
+            cdif:nullSequence "NA" ;
+            cdif:physicalDataType "float64" ],
+        [ cdif:displayLabel "Observation date" ;
             cdif:format "YYYY-MM-DD" ;
-            cdif:formats_InstanceVariable <https://example.org/var/observationDate> ;
+            cdif:formatsInstanceVariable <https://example.org/var/observationDate> ;
             cdif:index 0 ;
+            cdif:isRequired true ;
+            cdif:length 10 ;
             cdif:physicalDataType "date" ],
-        [ cdi:decimalPositions 1 ;
-            cdi:defaultDecimalSeparator "." ;
-            cdi:defaultDigitGroupSeparator "," ;
-            cdi:defaultValue "" ;
-            cdi:isRequired true ;
-            cdi:length 7 ;
-            cdi:maximumLength 7 ;
-            cdi:minimumLength 1 ;
-            cdi:nullSequence "NA" ;
-            cdi:numberPattern "#,##0.0" ;
-            cdi:scale 1 ;
+        [ cdif:decimalPositions 1 ;
+            cdif:defaultDecimalSeparator "." ;
+            cdif:defaultDigitGroupSeparator "," ;
+            cdif:defaultValue "" ;
             cdif:displayLabel "Daily mean temperature (degC)" ;
             cdif:format "decimal" ;
-            cdif:formats_InstanceVariable <https://example.org/var/dailyMeanTemperature> ;
+            cdif:formatsInstanceVariable <https://example.org/var/dailyMeanTemperature> ;
             cdif:index 1 ;
-            cdif:physicalDataType "float64" ] .
+            cdif:isRequired true ;
+            cdif:length 7 ;
+            cdif:maximumLength 7 ;
+            cdif:minimumLength 1 ;
+            cdif:nullSequence "NA" ;
+            cdif:numberPattern "#,##0.0" ;
+            cdif:physicalDataType "float64" ;
+            cdif:scale 1 ] ;
+    cdif:headerRowCount 1 ;
+    cdif:isDelimited true .
 
 <https://example.org/dist/airtemp-flg-2024.nc> a cdi:PhysicalDataSet,
         cdi:StructuredDataSet,
@@ -190,17 +190,17 @@
     schema1:description "Same observations packaged as a NetCDF-4 (HDF5) structured dataset; variables addressed by group/array path." ;
     schema1:encodingFormat "application/x-netcdf" ;
     schema1:name "airtemp-flg-2024.nc" ;
-    cdif:hasPhysicalMapping [ cdi:locator "/measurements/tavg" ;
-            cdif:formats_InstanceVariable <https://example.org/var/dailyMeanTemperature> ;
+    cdif:hasPhysicalMapping [ cdif:formatsInstanceVariable <https://example.org/var/dailyMaxTemperature> ;
+            cdif:locator "/measurements/tmax" ;
             cdif:physicalDataType "float64" ],
-        [ cdi:locator "/measurements/tmax" ;
-            cdif:formats_InstanceVariable <https://example.org/var/dailyMaxTemperature> ;
-            cdif:physicalDataType "float64" ],
-        [ cdi:locator "/time" ;
-            cdif:formats_InstanceVariable <https://example.org/var/observationDate> ;
+        [ cdif:formatsInstanceVariable <https://example.org/var/observationDate> ;
+            cdif:locator "/time" ;
             cdif:physicalDataType "int64" ],
-        [ cdi:locator "/measurements/tmin" ;
-            cdif:formats_InstanceVariable <https://example.org/var/dailyMinTemperature> ;
+        [ cdif:formatsInstanceVariable <https://example.org/var/dailyMeanTemperature> ;
+            cdif:locator "/measurements/tavg" ;
+            cdif:physicalDataType "float64" ],
+        [ cdif:formatsInstanceVariable <https://example.org/var/dailyMinTemperature> ;
+            cdif:locator "/measurements/tmin" ;
             cdif:physicalDataType "float64" ] .
 
 <https://example.org/enum/missingCodes> a cdif:EnumerationDomain ;
@@ -233,8 +233,8 @@
     cdif:isComposedOf <https://example.org/keycomp/observationDate> .
 
 <https://example.org/keycomp/observationDate> a cdi:ComponentPosition ;
-    cdi:indexes <https://example.org/var/observationDate> ;
-    cdi:value 1 .
+    cdif:indexes <https://example.org/var/observationDate> ;
+    cdif:value 1 .
 
 <https://example.org/qm/completeness-2024> a dqv:QualityMeasurement ;
     schema1:description "Fraction of expected daily observations present in 2024." ;
@@ -242,56 +242,56 @@
     dqv:value "0.998" .
 
 <https://example.org/statcoll/tavg> a cdi:StatisticsCollection ;
-    cdi:hasWeight <https://example.org/var/dailyMeanTemperature> ;
-    cdif:has_Statistics <https://example.org/stats/tavg-count>,
-        <https://example.org/stats/tavg-meanstddev> .
+    cdif:hasStatistics <https://example.org/stats/tavg-count>,
+        <https://example.org/stats/tavg-meanstddev> ;
+    cdif:hasWeight <https://example.org/var/dailyMeanTemperature> .
 
 <https://example.org/stats/dataset-rowcount> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "Total" ;
-            cdi:content 366 ;
-            cdi:isWeighted false ;
-            cdi:typeOfNumericValue "decimal" ] ;
+    cdif:statistic [ cdif:computationBase "Total" ;
+            cdif:content 366 ;
+            cdif:isWeighted false ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic [ a schema1:DefinedTerm ;
             schema1:inDefinedTermSet "https://ddialliance.org/vocab/statistic-types" ;
             schema1:name "Row count" ;
             schema1:termCode "count" ] .
 
 <https://example.org/stats/tavg-count> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "ValidOnly" ;
-            cdi:content 366 ;
-            cdi:isWeighted false ;
-            cdi:typeOfNumericValue "decimal" ] ;
-    cdif:has_CategoryStatistics <https://example.org/catstat/tavg-byMonth-jan> ;
+    cdif:hasCategoryStatistics <https://example.org/catstat/tavg-byMonth-jan> ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content 366 ;
+            cdif:isWeighted false ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic [ a schema1:DefinedTerm ;
             schema1:inDefinedTermSet "https://ddialliance.org/vocab/statistic-types" ;
             schema1:name "Valid observations" ;
             schema1:termCode "count" ] .
 
 <https://example.org/stats/tavg-meanstddev> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "ValidOnly" ;
-            cdi:content 9.84e+00 ;
-            cdi:isWeighted false ;
-            cdi:typeOfNumericValue "decimal" ] ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content 9.84e+00 ;
+            cdif:isWeighted false ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic [ a schema1:DefinedTerm ;
             schema1:name "Standard deviation" ;
             schema1:termCode "stdDev" ] .
 
 <https://example.org/vacd/temperature> a cdi:ValueAndConceptDescription ;
-    cdi:classificationLevel "Interval" ;
-    cdi:description "Real-valued air temperature in degrees Celsius within plausible surface bounds." ;
-    cdi:maximumValueInclusive "60.0" ;
-    cdi:minimumValueInclusive "-90.0" ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID ex:vacd ;
             schema1:url "https://example.org/vacd/temperature-degC" ;
             schema1:value "temperature-degC" ] ;
+    cdif:classificationLevel "Interval" ;
+    cdif:description "Real-valued air temperature in degrees Celsius within plausible surface bounds." ;
     cdif:formatPattern "#,##0.0" ;
     cdif:logicalExpression "all reals x such that -90 <= x <= 60" ;
+    cdif:maximumValueInclusive "60.0" ;
+    cdif:minimumValueInclusive "-90.0" ;
     cdif:regularExpression "^-?\\d{1,2}(\\.\\d)?$" .
 
 <https://example.org/vacd/temperature-sentinel> a cdi:ValueAndConceptDescription ;
-    cdi:classificationLevel "Nominal" ;
-    cdi:description "Sentinel codes used in the source file for missing or suspect values." .
+    cdif:classificationLevel "Nominal" ;
+    cdif:description "Sentinel codes used in the source file for missing or suspect values." .
 
 <https://example.org/vd/qcFlag-substantive> a cdif:SubstantiveValueDomain ;
     cdif:displayLabel "QC flag codes" ;
@@ -299,14 +299,14 @@
     cdif:takesValuesFrom <https://example.org/enum/qcFlags> .
 
 <https://example.org/vd/temperature-sentinel> a cdif:SentinelValueDomain ;
-    cdi:isDescribedBy <https://example.org/vacd/temperature-sentinel> ;
     cdif:displayLabel "Missing-value codes for temperature" ;
+    cdif:isDescribedBy <https://example.org/vacd/temperature-sentinel> ;
     cdif:recommendedDataType "xsd:string" ;
     cdif:takesValuesFrom <https://example.org/enum/missingCodes> .
 
 <https://example.org/vd/temperature-substantive> a cdif:SubstantiveValueDomain ;
-    cdi:isDescribedBy <https://example.org/vacd/temperature> ;
     cdif:displayLabel "Air temperature in degrees Celsius" ;
+    cdif:isDescribedBy <https://example.org/vacd/temperature> ;
     cdif:recommendedDataType "xsd:decimal" .
 
 <https://orcid.org/0000-0001-8898-3457> a schema1:Person ;
@@ -325,7 +325,6 @@
 
 <https://example.org/var/qcFlag> a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:takesSubstantiveValuesFrom <https://example.org/vd/qcFlag-substantive> ;
     schema1:description "Quality-control flag qualifying the daily mean temperature value." ;
     schema1:name "qc_flag" ;
     schema1:propertyID <https://example.org/props/qcFlag> ;
@@ -333,7 +332,8 @@
     cdif:physicalDataType "string" ;
     cdif:platformType "R statistical environment, v4.3" ;
     cdif:qualifies <https://example.org/var/dailyMeanTemperature> ;
-    cdif:role "Attribute" .
+    cdif:role "Attribute" ;
+    cdif:takesSubstantiveValuesFrom <https://example.org/vd/qcFlag-substantive> .
 
 <https://orcid.org/0000-0002-7933-2154> a schema1:Person ;
     schema1:contactPoint [ a schema1:ContactPoint ;
@@ -400,15 +400,13 @@
     cdif:hasIntendedDataType "xsd:date" ;
     cdif:physicalDataType "date" ;
     cdif:role "UnitIdentifier" ;
-    cdif:uses_Concept [ a schema1:DefinedTerm ;
+    cdif:usesConcept [ a schema1:DefinedTerm ;
             schema1:inDefinedTermSet "http://purl.obolibrary.org/obo/" ;
             schema1:name "Date" ;
             schema1:termCode "NCIT_C25164" ] .
 
 <https://example.org/var/dailyMeanTemperature> a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:takesSentinelValuesFrom <https://example.org/vd/temperature-sentinel> ;
-    cdi:takesSubstantiveValuesFrom <https://example.org/vd/temperature-substantive> ;
     schema1:alternateName "mean_temp",
         "tavg" ;
     schema1:description "Daily mean air temperature, degrees Celsius." ;
@@ -424,13 +422,15 @@
             schema1:name "degree Celsius" ;
             schema1:termCode "CEL" ] ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:isDescribedBy_StatisticsCollection <https://example.org/statcoll/tavg> ;
+    cdif:isDescribedByStatisticsCollection <https://example.org/statcoll/tavg> ;
     cdif:physicalDataType "float64" ;
     cdif:platformType "R statistical environment, v4.3" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "degree Celsius" ;
     cdif:source "Aggregated from NOAA ISD hourly air temperature." ;
-    cdif:uses_Concept [ a schema1:DefinedTerm ;
+    cdif:takesSentinelValuesFrom <https://example.org/vd/temperature-sentinel> ;
+    cdif:takesSubstantiveValuesFrom <https://example.org/vd/temperature-substantive> ;
+    cdif:usesConcept [ a schema1:DefinedTerm ;
             schema1:inDefinedTermSet "https://qudt.org/vocab/quantitykind/" ;
             schema1:name "Air temperature" ;
             schema1:termCode "Temperature" ] .

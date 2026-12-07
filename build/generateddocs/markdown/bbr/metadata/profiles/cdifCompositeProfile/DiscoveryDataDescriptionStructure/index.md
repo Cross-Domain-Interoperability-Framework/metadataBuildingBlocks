@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.profiles.cdifCompositeProfile.DiscoveryDataDescriptionStructure` *v0.1*
 
-Extends the CDIF Data Description profile with full DDI-CDI structural complexity: data structures (DataStructure / Dimensional / Long / Wide), component subclasses (Identifier / Measure / Attribute / Dimension / VariableValue / VariableDescriptor), represented variables, and value domains. Distribution items are expected to carry cdi:isStructuredBy pointing at a Data Structure node.
+Extends the CDIF Data Description profile with full DDI-CDI structural complexity: data structures (DataStructure / Dimensional / Long / Wide), component subclasses (Identifier / Measure / Attribute / Dimension / VariableValue / VariableDescriptor), represented variables, and value domains. Distribution items are expected to carry cdif:isStructuredBy pointing at a Data Structure node.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -16,18 +16,18 @@ The **CDIF Data Structure profile** extends the [Data Description profile](../Di
 ## What it adds beyond Data Description
 
 - **Component subclasses.** [cdifDataStructureComponent](../../../cdifDataType/cdifDataStructureComponent/) defines `cdi:IdentifierComponent`, `cdi:MeasureComponent`, `cdi:AttributeComponent`, `cdi:DimensionComponent`, `cdi:VariableValueComponent`, and `cdi:VariableDescriptorComponent` as Node classes — the structural counterparts to the role values carried directly on InstanceVariables in the Data Description profile.
-- **Polymorphic DataStructure root.** [cdifDataStructure](../../cdifProfile/cdifDataStructure/) carries `cdi:DataStructure`, `cdi:DimensionalDataStructure`, `cdi:LongDataStructure`, and `cdi:WideDataStructure`, plus shared structural types (`cdif:ForeignKey`, `cdi:ForeignKeyComponent`, `cdif:PrimaryKey`). A primary key is a `cdif:PrimaryKey` node referenced from `cdif:has_PrimaryKey`; the separate `cdif:PrimaryKey` class was retired.
+- **Polymorphic DataStructure root.** [cdifDataStructure](../../cdifProfile/cdifDataStructure/) carries `cdi:DataStructure`, `cdi:DimensionalDataStructure`, `cdi:LongDataStructure`, and `cdi:WideDataStructure`, plus shared structural types (`cdif:ForeignKey`, `cdi:ForeignKeyComponent`, `cdif:PrimaryKey`). A primary key is a `cdif:PrimaryKey` node referenced from `cdif:hasPrimaryKey`; the separate `cdif:PrimaryKey` class was retired.
 - **Represented variables and value domains.** [cdifRepresentedVariable](../../../cdifDataType/cdifRepresentedVariable/) and [cdifValueDomain](../../../cdifDataType/cdifValueDomain/) provide the conceptual variable definitions and substantive/sentinel value domains referenced from components.
 - **Descriptor variable.** [cdifDescriptorVariable](../../../cdifDataType/cdifDescriptorVariable/) defines the `cdi:DescriptorVariable` + `cdi:DescriptorValueDomain` pattern that maps descriptor-column codes to the RepresentedVariables they name (long-format datasets).
-- **Distribution is structured.** Every `schema:distribution` item must carry `cdi:isStructuredBy` pointing at a Data Structure node (Data Description allows it but does not require it).
-- **InstanceVariable role / qualifies redundancy forbidden.** `cdif:role` and `cdif:qualifies` on items in `schema:variableMeasured` are not allowed at this profile level — the component class type on `cdi:isStructuredBy` already encodes the role, and `AttributeComponent.cdif:qualifies` encodes the qualifies relation.
+- **Distribution is structured.** Every `schema:distribution` item must carry `cdif:isStructuredBy` pointing at a Data Structure node (Data Description allows it but does not require it).
+- **InstanceVariable role / qualifies redundancy forbidden.** `cdif:role` and `cdif:qualifies` on items in `schema:variableMeasured` are not allowed at this profile level — the component class type on `cdif:isStructuredBy` already encodes the role, and `AttributeComponent.cdif:qualifies` encodes the qualifies relation.
 - **Summary statistics.** `cdif:statistics` (inherited from Data Description via [cdifStatistics](../../../cdifDataType/cdifStatistics/)) carries one or more `cdi:Statistics` bundles or a `cdi:StatisticsCollection` describing computed summary values for the dataset's variables.
 
 ## Distribution typing rules
 
 How a `schema:distribution` item is typed determines what else it must carry. The two rules below are enforced at the profile level (`schema:distribution.items.allOf` with `if/then`):
 
-| `@type` includes... | `cdif:hasPhysicalMapping` | `cdi:isStructuredBy` |
+| `@type` includes... | `cdif:hasPhysicalMapping` | `cdif:isStructuredBy` |
 |---|---|---|
 | `cdi:TabularTextDataSet` or `cdi:StructuredDataSet` | **required** | any DataStructure variant (Long / Dimensional / Wide / abstract) |
 | `cdi:PhysicalDataSet` only (no subclass) | not required | must be the abstract `cdi:DataStructure` variant (or `@id`-only reference) — Long / Dimensional / Wide subclasses are forbidden because they imply a specific physical realization |
@@ -58,7 +58,7 @@ This profile composes [cdifCore](../../cdifProfile/cdifCore/) and [cdifDataDescr
 Smallest valid Data Structure profile record: a wide-format patient
 vitals dataset with two InstanceVariables (patientId as UnitIdentifier,
 systolicBP as Measure) and a single distribution whose
-cdi:isStructuredBy points by @id at a Data Structure node declared
+cdif:isStructuredBy points by @id at a Data Structure node declared
 elsewhere. The conformsTo array carries the three required URIs
 (core/1.0, data_description/1.0, data_structure/1.0).
 #### json
@@ -91,7 +91,7 @@ elsewhere. The conformsTo array carries the three required URIs
         "cdi:InstanceVariable"
       ],
       "schema:name": "patient_id",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "ex:struct/vitalsWide/rv/patientId"
       }
     },
@@ -102,7 +102,7 @@ elsewhere. The conformsTo array carries the three required URIs
         "cdi:InstanceVariable"
       ],
       "schema:name": "systolic_bp",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "ex:struct/vitalsWide/rv/systolicBP"
       }
     }
@@ -118,18 +118,18 @@ elsewhere. The conformsTo array carries the three required URIs
       "schema:encodingFormat": [
         "text/csv"
       ],
-      "cdi:isStructuredBy": {
+      "cdif:isStructuredBy": {
         "@type": [
           "cdi:WideDataStructure"
         ],
         "@id": "ex:struct/vitalsWide",
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@type": [
               "cdi:IdentifierComponent"
             ],
             "@id": "ex:struct/vitalsWide/comp/patientId",
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -146,7 +146,7 @@ elsewhere. The conformsTo array carries the three required URIs
               "cdi:MeasureComponent"
             ],
             "@id": "ex:struct/vitalsWide/comp/systolicBP",
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -154,7 +154,7 @@ elsewhere. The conformsTo array carries the three required URIs
               "cdif:name": [
                 "systolic_blood_pressure"
               ],
-              "cdi:simpleUnitOfMeasure": "mmHg",
+              "cdif:simpleUnitOfMeasure": "mmHg",
               "cdif:hasIntendedDataType": "xsd:decimal"
             }
           }
@@ -234,7 +234,7 @@ elsewhere. The conformsTo array carries the three required URIs
         "cdi:InstanceVariable"
       ],
       "schema:name": "patient_id",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "ex:struct/vitalsWide/rv/patientId"
       }
     },
@@ -245,7 +245,7 @@ elsewhere. The conformsTo array carries the three required URIs
         "cdi:InstanceVariable"
       ],
       "schema:name": "systolic_bp",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "ex:struct/vitalsWide/rv/systolicBP"
       }
     }
@@ -261,18 +261,18 @@ elsewhere. The conformsTo array carries the three required URIs
       "schema:encodingFormat": [
         "text/csv"
       ],
-      "cdi:isStructuredBy": {
+      "cdif:isStructuredBy": {
         "@type": [
           "cdi:WideDataStructure"
         ],
         "@id": "ex:struct/vitalsWide",
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@type": [
               "cdi:IdentifierComponent"
             ],
             "@id": "ex:struct/vitalsWide/comp/patientId",
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -289,7 +289,7 @@ elsewhere. The conformsTo array carries the three required URIs
               "cdi:MeasureComponent"
             ],
             "@id": "ex:struct/vitalsWide/comp/systolicBP",
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -297,7 +297,7 @@ elsewhere. The conformsTo array carries the three required URIs
               "cdif:name": [
                 "systolic_blood_pressure"
               ],
-              "cdi:simpleUnitOfMeasure": "mmHg",
+              "cdif:simpleUnitOfMeasure": "mmHg",
               "cdif:hasIntendedDataType": "xsd:decimal"
             }
           }
@@ -348,10 +348,10 @@ elsewhere. The conformsTo array carries the three required URIs
     schema1:dateModified "2025-09-01" ;
     schema1:distribution [ a cdi:PhysicalDataSet,
                 schema1:DataDownload ;
-            cdi:isStructuredBy <https://example.org/struct/vitalsWide> ;
             schema1:contentUrl "https://example.org/downloads/vitals.csv" ;
             schema1:encodingFormat "text/csv" ;
-            schema1:name "vitals.csv" ] ;
+            schema1:name "vitals.csv" ;
+            cdif:isStructuredBy <https://example.org/struct/vitalsWide> ] ;
     schema1:identifier "https://doi.org/10.1234/vitals-wide-2025" ;
     schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
     schema1:name "Patient vitals (wide table)" ;
@@ -368,24 +368,24 @@ elsewhere. The conformsTo array carries the three required URIs
     schema1:additionalType dcat:CatalogRecord .
 
 <https://example.org/struct/vitalsWide> a cdi:WideDataStructure ;
-    cdi:has_DataStructureComponent <https://example.org/struct/vitalsWide/comp/patientId>,
+    cdif:hasDataStructureComponent <https://example.org/struct/vitalsWide/comp/patientId>,
         <https://example.org/struct/vitalsWide/comp/systolicBP> .
 
 <https://example.org/struct/vitalsWide/comp/patientId> a cdi:IdentifierComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsWide/rv/patientId> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/patientId> .
 
 <https://example.org/struct/vitalsWide/comp/systolicBP> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsWide/rv/systolicBP> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/systolicBP> .
 
 <https://example.org/var/patientId> a cdi:InstanceVariable,
         schema1:PropertyValue ;
     schema1:name "patient_id" ;
-    cdif:isDefinedBy_RepresentedVariable <https://example.org/struct/vitalsWide/rv/patientId> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/patientId> .
 
 <https://example.org/var/systolicBP> a cdi:InstanceVariable,
         schema1:PropertyValue ;
     schema1:name "systolic_bp" ;
-    cdif:isDefinedBy_RepresentedVariable <https://example.org/struct/vitalsWide/rv/systolicBP> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/systolicBP> .
 
 <https://example.org/struct/vitalsWide/rv/patientId> a cdi:RepresentedVariable ;
     cdif:definition "Pseudonymous patient identifier." ;
@@ -393,9 +393,9 @@ elsewhere. The conformsTo array carries the three required URIs
     cdif:name "patient_id" .
 
 <https://example.org/struct/vitalsWide/rv/systolicBP> a cdi:RepresentedVariable ;
-    cdi:simpleUnitOfMeasure "mmHg" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "systolic_blood_pressure" .
+    cdif:name "systolic_blood_pressure" ;
+    cdif:simpleUnitOfMeasure "mmHg" .
 
 
 ```
@@ -406,11 +406,11 @@ Fully-described long-format vital-signs dataset. Four InstanceVariables
 in schema:variableMeasured cover the four cdif:role values used by
 long-format data: UnitIdentifier (patientId), Descriptor (measureName),
 ReferenceVariable (measureValue), Attribute (observedAt, qualifying
-measureValue). The Dataset's cdif:has_PrimaryKey composes patientId +
+measureValue). The Dataset's cdif:hasPrimaryKey composes patientId +
 measureName + observedAt as an ordered array. The distribution item is
 typed as cdi:TabularTextDataSet + cdi:PhysicalDataSet, carries CSVW
 physical layout properties, and inlines a full cdi:LongDataStructure
-via cdi:isStructuredBy — the structure carries all four components
+via cdif:isStructuredBy — the structure carries all four components
 (matching the LongDataStructure cardinality constraint of exactly one
 each UnitIdentifier / VariableDescriptor / VariableValue plus the
 optional Attribute) and its own cdif:PrimaryKey.
@@ -659,7 +659,7 @@ optional Attribute) and its own cdif:PrimaryKey.
       ],
       "schema:name": "patient_id",
       "cdif:physicalDataType": "xsd:string",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "ex:struct/vitalsLong/rv/patientId"
       }
     },
@@ -680,7 +680,7 @@ optional Attribute) and its own cdif:PrimaryKey.
       ],
       "schema:name": "measure_value",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "ex:struct/vitalsLong/rv/measureValue"
       }
     },
@@ -692,12 +692,12 @@ optional Attribute) and its own cdif:PrimaryKey.
       ],
       "schema:name": "observed_at",
       "cdif:physicalDataType": "xsd:dateTime",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "ex:struct/vitalsLong/rv/observedAt"
       }
     }
   ],
-  "cdif:has_PrimaryKey": {
+  "cdif:hasPrimaryKey": {
     "@type": [
       "cdif:PrimaryKey"
     ],
@@ -707,28 +707,28 @@ optional Attribute) and its own cdif:PrimaryKey.
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/patientId"
         },
-        "cdi:value": 1
+        "cdif:value": 1
       },
       {
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/measureName"
         },
-        "cdi:value": 2
+        "cdif:value": 2
       },
       {
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/observedAt"
         },
-        "cdi:value": 3
+        "cdif:value": 3
       }
     ]
   },
@@ -744,18 +744,18 @@ optional Attribute) and its own cdif:PrimaryKey.
       "schema:encodingFormat": [
         "text/csv"
       ],
-      "cdi:characterSet": "UTF-8",
+      "cdif:characterSet": "UTF-8",
       "schema:contentSize": "2.4 MB",
-      "cdi:isDelimited": true,
-      "cdi:delimiter": ",",
-      "cdi:hasHeader": true,
-      "cdi:headerRowCount": 1,
+      "cdif:isDelimited": true,
+      "cdif:delimiter": ",",
+      "cdif:hasHeader": true,
+      "cdif:headerRowCount": 1,
       "cdif:hasPhysicalMapping": [
         {
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/patientId"
           }
         },
@@ -763,7 +763,7 @@ optional Attribute) and its own cdif:PrimaryKey.
           "cdif:index": 1,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/measureName"
           }
         },
@@ -771,7 +771,7 @@ optional Attribute) and its own cdif:PrimaryKey.
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/measureValue"
           }
         },
@@ -779,23 +779,23 @@ optional Attribute) and its own cdif:PrimaryKey.
           "cdif:index": 3,
           "cdif:format": "ISO8601",
           "cdif:physicalDataType": "dateTime",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/observedAt"
           }
         }
       ],
-      "cdi:isStructuredBy": {
+      "cdif:isStructuredBy": {
         "@type": [
           "cdi:LongDataStructure"
         ],
         "@id": "ex:struct/vitalsLong",
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@type": [
               "cdi:IdentifierComponent"
             ],
             "@id": "ex:struct/vitalsLong/comp/patientId",
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -812,7 +812,7 @@ optional Attribute) and its own cdif:PrimaryKey.
               "cdi:VariableDescriptorComponent"
             ],
             "@id": "ex:struct/vitalsLong/comp/measureName",
-            "cdif:isDefinedBy_DescriptorVariable": {
+            "cdif:isDefinedByDescriptorVariable": {
               "@type": [
                 "cdi:DescriptorVariable"
               ],
@@ -836,7 +836,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                       "cdif:name": [
                         "systolic_blood_pressure"
                       ],
-                      "cdi:simpleUnitOfMeasure": "mmHg",
+                      "cdif:simpleUnitOfMeasure": "mmHg",
                       "cdif:hasIntendedDataType": "xsd:decimal"
                     }
                   },
@@ -850,7 +850,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                       "cdif:name": [
                         "diastolic_blood_pressure"
                       ],
-                      "cdi:simpleUnitOfMeasure": "mmHg",
+                      "cdif:simpleUnitOfMeasure": "mmHg",
                       "cdif:hasIntendedDataType": "xsd:decimal"
                     }
                   },
@@ -864,7 +864,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                       "cdif:name": [
                         "heart_rate"
                       ],
-                      "cdi:simpleUnitOfMeasure": "bpm",
+                      "cdif:simpleUnitOfMeasure": "bpm",
                       "cdif:hasIntendedDataType": "xsd:decimal"
                     }
                   },
@@ -878,14 +878,14 @@ optional Attribute) and its own cdif:PrimaryKey.
                       "cdif:name": [
                         "body_temperature_celsius"
                       ],
-                      "cdi:simpleUnitOfMeasure": "Cel",
+                      "cdif:simpleUnitOfMeasure": "Cel",
                       "cdif:hasIntendedDataType": "xsd:decimal"
                     }
                   }
                 ]
               }
             },
-            "cdi:refersTo": {
+            "cdif:refersTo": {
               "@id": "ex:struct/vitalsLong/comp/measureValue"
             }
           },
@@ -894,7 +894,7 @@ optional Attribute) and its own cdif:PrimaryKey.
               "cdi:VariableValueComponent"
             ],
             "@id": "ex:struct/vitalsLong/comp/measureValue",
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -916,7 +916,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "@id": "ex:struct/vitalsLong/comp/measureValue"
               }
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -929,7 +929,7 @@ optional Attribute) and its own cdif:PrimaryKey.
             }
           }
         ],
-        "cdif:has_PrimaryKey": {
+        "cdif:hasPrimaryKey": {
           "@type": [
             "cdif:PrimaryKey"
           ],
@@ -939,28 +939,28 @@ optional Attribute) and its own cdif:PrimaryKey.
               "@type": [
                 "cdi:ComponentPosition"
               ],
-              "cdi:indexes": {
+              "cdif:indexes": {
                 "@id": "ex:var/patientId"
               },
-              "cdi:value": 1
+              "cdif:value": 1
             },
             {
               "@type": [
                 "cdi:ComponentPosition"
               ],
-              "cdi:indexes": {
+              "cdif:indexes": {
                 "@id": "ex:var/measureName"
               },
-              "cdi:value": 2
+              "cdif:value": 2
             },
             {
               "@type": [
                 "cdi:ComponentPosition"
               ],
-              "cdi:indexes": {
+              "cdif:indexes": {
                 "@id": "ex:var/observedAt"
               },
-              "cdi:value": 3
+              "cdif:value": 3
             }
           ]
         }
@@ -1018,18 +1018,18 @@ optional Attribute) and its own cdif:PrimaryKey.
             "schema:encodingFormat": [
               "text/csv"
             ],
-            "cdi:characterSet": "UTF-8",
+            "cdif:characterSet": "UTF-8",
             "schema:contentSize": "0.5 MB",
-            "cdi:isDelimited": true,
-            "cdi:delimiter": ",",
-            "cdi:hasHeader": true,
-            "cdi:headerRowCount": 1,
+            "cdif:isDelimited": true,
+            "cdif:delimiter": ",",
+            "cdif:hasHeader": true,
+            "cdif:headerRowCount": 1,
             "cdif:hasPhysicalMapping": [
               {
                 "cdif:index": 0,
                 "cdif:format": "string",
                 "cdif:physicalDataType": "string",
-                "cdif:formats_InstanceVariable": {
+                "cdif:formatsInstanceVariable": {
                   "@id": "ex:var/patientId"
                 }
               },
@@ -1037,7 +1037,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "cdif:index": 1,
                 "cdif:format": "string",
                 "cdif:physicalDataType": "string",
-                "cdif:formats_InstanceVariable": {
+                "cdif:formatsInstanceVariable": {
                   "@id": "ex:var/measureName"
                 }
               },
@@ -1045,7 +1045,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "cdif:index": 2,
                 "cdif:format": "decimal",
                 "cdif:physicalDataType": "decimal",
-                "cdif:formats_InstanceVariable": {
+                "cdif:formatsInstanceVariable": {
                   "@id": "ex:var/measureValue"
                 }
               },
@@ -1053,12 +1053,12 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "cdif:index": 3,
                 "cdif:format": "ISO8601",
                 "cdif:physicalDataType": "dateTime",
-                "cdif:formats_InstanceVariable": {
+                "cdif:formatsInstanceVariable": {
                   "@id": "ex:var/observedAt"
                 }
               }
             ],
-            "cdi:isStructuredBy": {
+            "cdif:isStructuredBy": {
               "@id": "ex:struct/vitalsLong"
             }
           },
@@ -1130,11 +1130,11 @@ optional Attribute) and its own cdif:PrimaryKey.
         "schema:termCode": "count",
         "schema:inDefinedTermSet": "https://ddialliance.org/vocab/statistic-types"
       },
-      "cdi:statistic": [
+      "cdif:statistic": [
         {
-          "cdi:computationBase": "Total",
-          "cdi:content": 12450,
-          "cdi:typeOfNumericValue": "decimal"
+          "cdif:computationBase": "Total",
+          "cdif:content": 12450,
+          "cdif:typeOfNumericValue": "decimal"
         }
       ]
     }
@@ -1429,7 +1429,7 @@ optional Attribute) and its own cdif:PrimaryKey.
       ],
       "schema:name": "patient_id",
       "cdif:physicalDataType": "xsd:string",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "ex:struct/vitalsLong/rv/patientId"
       }
     },
@@ -1450,7 +1450,7 @@ optional Attribute) and its own cdif:PrimaryKey.
       ],
       "schema:name": "measure_value",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "ex:struct/vitalsLong/rv/measureValue"
       }
     },
@@ -1462,12 +1462,12 @@ optional Attribute) and its own cdif:PrimaryKey.
       ],
       "schema:name": "observed_at",
       "cdif:physicalDataType": "xsd:dateTime",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "ex:struct/vitalsLong/rv/observedAt"
       }
     }
   ],
-  "cdif:has_PrimaryKey": {
+  "cdif:hasPrimaryKey": {
     "@type": [
       "cdif:PrimaryKey"
     ],
@@ -1477,28 +1477,28 @@ optional Attribute) and its own cdif:PrimaryKey.
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/patientId"
         },
-        "cdi:value": 1
+        "cdif:value": 1
       },
       {
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/measureName"
         },
-        "cdi:value": 2
+        "cdif:value": 2
       },
       {
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/observedAt"
         },
-        "cdi:value": 3
+        "cdif:value": 3
       }
     ]
   },
@@ -1514,18 +1514,18 @@ optional Attribute) and its own cdif:PrimaryKey.
       "schema:encodingFormat": [
         "text/csv"
       ],
-      "cdi:characterSet": "UTF-8",
+      "cdif:characterSet": "UTF-8",
       "schema:contentSize": "2.4 MB",
-      "cdi:isDelimited": true,
-      "cdi:delimiter": ",",
-      "cdi:hasHeader": true,
-      "cdi:headerRowCount": 1,
+      "cdif:isDelimited": true,
+      "cdif:delimiter": ",",
+      "cdif:hasHeader": true,
+      "cdif:headerRowCount": 1,
       "cdif:hasPhysicalMapping": [
         {
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/patientId"
           }
         },
@@ -1533,7 +1533,7 @@ optional Attribute) and its own cdif:PrimaryKey.
           "cdif:index": 1,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/measureName"
           }
         },
@@ -1541,7 +1541,7 @@ optional Attribute) and its own cdif:PrimaryKey.
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/measureValue"
           }
         },
@@ -1549,23 +1549,23 @@ optional Attribute) and its own cdif:PrimaryKey.
           "cdif:index": 3,
           "cdif:format": "ISO8601",
           "cdif:physicalDataType": "dateTime",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/observedAt"
           }
         }
       ],
-      "cdi:isStructuredBy": {
+      "cdif:isStructuredBy": {
         "@type": [
           "cdi:LongDataStructure"
         ],
         "@id": "ex:struct/vitalsLong",
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@type": [
               "cdi:IdentifierComponent"
             ],
             "@id": "ex:struct/vitalsLong/comp/patientId",
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -1582,7 +1582,7 @@ optional Attribute) and its own cdif:PrimaryKey.
               "cdi:VariableDescriptorComponent"
             ],
             "@id": "ex:struct/vitalsLong/comp/measureName",
-            "cdif:isDefinedBy_DescriptorVariable": {
+            "cdif:isDefinedByDescriptorVariable": {
               "@type": [
                 "cdi:DescriptorVariable"
               ],
@@ -1606,7 +1606,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                       "cdif:name": [
                         "systolic_blood_pressure"
                       ],
-                      "cdi:simpleUnitOfMeasure": "mmHg",
+                      "cdif:simpleUnitOfMeasure": "mmHg",
                       "cdif:hasIntendedDataType": "xsd:decimal"
                     }
                   },
@@ -1620,7 +1620,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                       "cdif:name": [
                         "diastolic_blood_pressure"
                       ],
-                      "cdi:simpleUnitOfMeasure": "mmHg",
+                      "cdif:simpleUnitOfMeasure": "mmHg",
                       "cdif:hasIntendedDataType": "xsd:decimal"
                     }
                   },
@@ -1634,7 +1634,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                       "cdif:name": [
                         "heart_rate"
                       ],
-                      "cdi:simpleUnitOfMeasure": "bpm",
+                      "cdif:simpleUnitOfMeasure": "bpm",
                       "cdif:hasIntendedDataType": "xsd:decimal"
                     }
                   },
@@ -1648,14 +1648,14 @@ optional Attribute) and its own cdif:PrimaryKey.
                       "cdif:name": [
                         "body_temperature_celsius"
                       ],
-                      "cdi:simpleUnitOfMeasure": "Cel",
+                      "cdif:simpleUnitOfMeasure": "Cel",
                       "cdif:hasIntendedDataType": "xsd:decimal"
                     }
                   }
                 ]
               }
             },
-            "cdi:refersTo": {
+            "cdif:refersTo": {
               "@id": "ex:struct/vitalsLong/comp/measureValue"
             }
           },
@@ -1664,7 +1664,7 @@ optional Attribute) and its own cdif:PrimaryKey.
               "cdi:VariableValueComponent"
             ],
             "@id": "ex:struct/vitalsLong/comp/measureValue",
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -1686,7 +1686,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "@id": "ex:struct/vitalsLong/comp/measureValue"
               }
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -1699,7 +1699,7 @@ optional Attribute) and its own cdif:PrimaryKey.
             }
           }
         ],
-        "cdif:has_PrimaryKey": {
+        "cdif:hasPrimaryKey": {
           "@type": [
             "cdif:PrimaryKey"
           ],
@@ -1709,28 +1709,28 @@ optional Attribute) and its own cdif:PrimaryKey.
               "@type": [
                 "cdi:ComponentPosition"
               ],
-              "cdi:indexes": {
+              "cdif:indexes": {
                 "@id": "ex:var/patientId"
               },
-              "cdi:value": 1
+              "cdif:value": 1
             },
             {
               "@type": [
                 "cdi:ComponentPosition"
               ],
-              "cdi:indexes": {
+              "cdif:indexes": {
                 "@id": "ex:var/measureName"
               },
-              "cdi:value": 2
+              "cdif:value": 2
             },
             {
               "@type": [
                 "cdi:ComponentPosition"
               ],
-              "cdi:indexes": {
+              "cdif:indexes": {
                 "@id": "ex:var/observedAt"
               },
-              "cdi:value": 3
+              "cdif:value": 3
             }
           ]
         }
@@ -1788,18 +1788,18 @@ optional Attribute) and its own cdif:PrimaryKey.
             "schema:encodingFormat": [
               "text/csv"
             ],
-            "cdi:characterSet": "UTF-8",
+            "cdif:characterSet": "UTF-8",
             "schema:contentSize": "0.5 MB",
-            "cdi:isDelimited": true,
-            "cdi:delimiter": ",",
-            "cdi:hasHeader": true,
-            "cdi:headerRowCount": 1,
+            "cdif:isDelimited": true,
+            "cdif:delimiter": ",",
+            "cdif:hasHeader": true,
+            "cdif:headerRowCount": 1,
             "cdif:hasPhysicalMapping": [
               {
                 "cdif:index": 0,
                 "cdif:format": "string",
                 "cdif:physicalDataType": "string",
-                "cdif:formats_InstanceVariable": {
+                "cdif:formatsInstanceVariable": {
                   "@id": "ex:var/patientId"
                 }
               },
@@ -1807,7 +1807,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "cdif:index": 1,
                 "cdif:format": "string",
                 "cdif:physicalDataType": "string",
-                "cdif:formats_InstanceVariable": {
+                "cdif:formatsInstanceVariable": {
                   "@id": "ex:var/measureName"
                 }
               },
@@ -1815,7 +1815,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "cdif:index": 2,
                 "cdif:format": "decimal",
                 "cdif:physicalDataType": "decimal",
-                "cdif:formats_InstanceVariable": {
+                "cdif:formatsInstanceVariable": {
                   "@id": "ex:var/measureValue"
                 }
               },
@@ -1823,12 +1823,12 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "cdif:index": 3,
                 "cdif:format": "ISO8601",
                 "cdif:physicalDataType": "dateTime",
-                "cdif:formats_InstanceVariable": {
+                "cdif:formatsInstanceVariable": {
                   "@id": "ex:var/observedAt"
                 }
               }
             ],
-            "cdi:isStructuredBy": {
+            "cdif:isStructuredBy": {
               "@id": "ex:struct/vitalsLong"
             }
           },
@@ -1900,11 +1900,11 @@ optional Attribute) and its own cdif:PrimaryKey.
         "schema:termCode": "count",
         "schema:inDefinedTermSet": "https://ddialliance.org/vocab/statistic-types"
       },
-      "cdi:statistic": [
+      "cdif:statistic": [
         {
-          "cdi:computationBase": "Total",
-          "cdi:content": 12450,
-          "cdi:typeOfNumericValue": "decimal"
+          "cdif:computationBase": "Total",
+          "cdif:content": 12450,
+          "cdif:typeOfNumericValue": "decimal"
         }
       ]
     }
@@ -1995,32 +1995,32 @@ optional Attribute) and its own cdif:PrimaryKey.
                     schema1:result [ a cdi:PhysicalDataSet,
                                 cdi:TabularTextDataSet,
                                 schema1:DataDownload ;
-                            cdi:characterSet "UTF-8" ;
-                            cdi:delimiter "," ;
-                            cdi:hasHeader true ;
-                            cdi:headerRowCount 1 ;
-                            cdi:isDelimited true ;
-                            cdi:isStructuredBy <https://example.org/struct/vitalsLong> ;
                             schema1:contentSize "0.5 MB" ;
                             schema1:contentUrl "https://example.org/api/v1/collections/vitals/items?f=csv" ;
                             schema1:encodingFormat "text/csv" ;
                             schema1:name "Vitals API response (long format)" ;
-                            cdif:hasPhysicalMapping [ cdif:format "decimal" ;
-                                    cdif:formats_InstanceVariable <https://example.org/var/measureValue> ;
-                                    cdif:index 2 ;
-                                    cdif:physicalDataType "decimal" ],
-                                [ cdif:format "ISO8601" ;
-                                    cdif:formats_InstanceVariable <https://example.org/var/observedAt> ;
+                            cdif:characterSet "UTF-8" ;
+                            cdif:delimiter "," ;
+                            cdif:hasHeader true ;
+                            cdif:hasPhysicalMapping [ cdif:format "ISO8601" ;
+                                    cdif:formatsInstanceVariable <https://example.org/var/observedAt> ;
                                     cdif:index 3 ;
                                     cdif:physicalDataType "dateTime" ],
+                                [ cdif:format "decimal" ;
+                                    cdif:formatsInstanceVariable <https://example.org/var/measureValue> ;
+                                    cdif:index 2 ;
+                                    cdif:physicalDataType "decimal" ],
                                 [ cdif:format "string" ;
-                                    cdif:formats_InstanceVariable <https://example.org/var/measureName> ;
+                                    cdif:formatsInstanceVariable <https://example.org/var/measureName> ;
                                     cdif:index 1 ;
                                     cdif:physicalDataType "string" ],
                                 [ cdif:format "string" ;
-                                    cdif:formats_InstanceVariable <https://example.org/var/patientId> ;
+                                    cdif:formatsInstanceVariable <https://example.org/var/patientId> ;
                                     cdif:index 0 ;
-                                    cdif:physicalDataType "string" ] ] ;
+                                    cdif:physicalDataType "string" ] ;
+                            cdif:headerRowCount 1 ;
+                            cdif:isDelimited true ;
+                            cdif:isStructuredBy <https://example.org/struct/vitalsLong> ] ;
                     schema1:target [ a schema1:EntryPoint ;
                             schema1:contentType "text/csv" ;
                             schema1:description "OGC API Features endpoint returning vitals observations as long-format CSV." ;
@@ -2034,32 +2034,32 @@ optional Attribute) and its own cdif:PrimaryKey.
         [ a cdi:PhysicalDataSet,
                 cdi:TabularTextDataSet,
                 schema1:DataDownload ;
-            cdi:characterSet "UTF-8" ;
-            cdi:delimiter "," ;
-            cdi:hasHeader true ;
-            cdi:headerRowCount 1 ;
-            cdi:isDelimited true ;
-            cdi:isStructuredBy <https://example.org/struct/vitalsLong> ;
             schema1:contentSize "2.4 MB" ;
             schema1:contentUrl "https://example.org/downloads/vitals-long.csv" ;
             schema1:encodingFormat "text/csv" ;
             schema1:name "vitals-long.csv" ;
-            cdif:hasPhysicalMapping [ cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable <https://example.org/var/measureValue> ;
-                    cdif:index 2 ;
-                    cdif:physicalDataType "decimal" ],
-                [ cdif:format "ISO8601" ;
-                    cdif:formats_InstanceVariable <https://example.org/var/observedAt> ;
+            cdif:characterSet "UTF-8" ;
+            cdif:delimiter "," ;
+            cdif:hasHeader true ;
+            cdif:hasPhysicalMapping [ cdif:format "ISO8601" ;
+                    cdif:formatsInstanceVariable <https://example.org/var/observedAt> ;
                     cdif:index 3 ;
                     cdif:physicalDataType "dateTime" ],
+                [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable <https://example.org/var/measureValue> ;
+                    cdif:index 2 ;
+                    cdif:physicalDataType "decimal" ],
                 [ cdif:format "string" ;
-                    cdif:formats_InstanceVariable <https://example.org/var/measureName> ;
+                    cdif:formatsInstanceVariable <https://example.org/var/measureName> ;
                     cdif:index 1 ;
                     cdif:physicalDataType "string" ],
                 [ cdif:format "string" ;
-                    cdif:formats_InstanceVariable <https://example.org/var/patientId> ;
+                    cdif:formatsInstanceVariable <https://example.org/var/patientId> ;
                     cdif:index 0 ;
-                    cdif:physicalDataType "string" ] ] ;
+                    cdif:physicalDataType "string" ] ;
+            cdif:headerRowCount 1 ;
+            cdif:isDelimited true ;
+            cdif:isStructuredBy <https://example.org/struct/vitalsLong> ] ;
     schema1:funding <https://example.org/grant/nih-R01-XXXX> ;
     schema1:identifier "https://doi.org/10.1234/vitals-long-2025" ;
     schema1:inLanguage "en" ;
@@ -2105,11 +2105,11 @@ optional Attribute) and its own cdif:PrimaryKey.
             schema1:name "EHR clinical encounters export, 2024-2025" ;
             schema1:url "https://example.org/sources/clinical-encounters-2024-2025" ] ;
     prov:wasGeneratedBy <https://example.org/act/vitals-aggregation> ;
-    cdif:has_PrimaryKey <https://example.org/dataset/vitalsLong/pk> ;
+    cdif:hasPrimaryKey <https://example.org/dataset/vitalsLong/pk> ;
     cdif:statistics [ a cdi:Statistics ;
-            cdi:statistic [ cdi:computationBase "Total" ;
-                    cdi:content 12450 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
+            cdif:statistic [ cdif:computationBase "Total" ;
+                    cdif:content 12450 ;
+                    cdif:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic [ a schema1:DefinedTerm ;
                     schema1:inDefinedTermSet "https://ddialliance.org/vocab/statistic-types" ;
                     schema1:name "Count" ;
@@ -2125,14 +2125,14 @@ optional Attribute) and its own cdif:PrimaryKey.
 
 <https://example.org/dataset/vitalsLong/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/observedAt> ;
-            cdi:value 3 ],
+            cdif:indexes <https://example.org/var/measureName> ;
+            cdif:value 2 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/measureName> ;
-            cdi:value 2 ],
+            cdif:indexes <https://example.org/var/observedAt> ;
+            cdif:value 3 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/patientId> ;
-            cdi:value 1 ] .
+            cdif:indexes <https://example.org/var/patientId> ;
+            cdif:value 1 ] .
 
 <https://example.org/grant/nih-R01-XXXX> a schema1:MonetaryGrant ;
     schema1:funder <https://ror.org/01cwqze88> ;
@@ -2143,15 +2143,15 @@ optional Attribute) and its own cdif:PrimaryKey.
     schema1:name "NIH Award R01-XXXX" .
 
 <https://example.org/struct/vitalsLong/comp/measureName> a cdi:VariableDescriptorComponent ;
-    cdi:refersTo <https://example.org/struct/vitalsLong/comp/measureValue> ;
-    cdif:isDefinedBy_DescriptorVariable <https://example.org/struct/vitalsLong/dv/measureName> .
+    cdif:isDefinedByDescriptorVariable <https://example.org/struct/vitalsLong/dv/measureName> ;
+    cdif:refersTo <https://example.org/struct/vitalsLong/comp/measureValue> .
 
 <https://example.org/struct/vitalsLong/comp/observedAt> a cdi:AttributeComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsLong/rv/observedAt> ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/observedAt> ;
     cdif:qualifies <https://example.org/struct/vitalsLong/comp/measureValue> .
 
 <https://example.org/struct/vitalsLong/comp/patientId> a cdi:IdentifierComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsLong/rv/patientId> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/patientId> .
 
 <https://example.org/struct/vitalsLong/dv/measureName> a cdi:DescriptorVariable ;
     cdif:hasValuesFrom <https://example.org/struct/vitalsLong/vd/measureName> ;
@@ -2159,34 +2159,34 @@ optional Attribute) and its own cdif:PrimaryKey.
 
 <https://example.org/struct/vitalsLong/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/observedAt> ;
-            cdi:value 3 ],
+            cdif:indexes <https://example.org/var/measureName> ;
+            cdif:value 2 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/measureName> ;
-            cdi:value 2 ],
+            cdif:indexes <https://example.org/var/observedAt> ;
+            cdif:value 3 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/patientId> ;
-            cdi:value 1 ] .
+            cdif:indexes <https://example.org/var/patientId> ;
+            cdif:value 1 ] .
 
 <https://example.org/struct/vitalsLong/rv/diastolicBP> a cdi:RepresentedVariable ;
-    cdi:simpleUnitOfMeasure "mmHg" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "diastolic_blood_pressure" .
+    cdif:name "diastolic_blood_pressure" ;
+    cdif:simpleUnitOfMeasure "mmHg" .
 
 <https://example.org/struct/vitalsLong/rv/heartRate> a cdi:RepresentedVariable ;
-    cdi:simpleUnitOfMeasure "bpm" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "heart_rate" .
+    cdif:name "heart_rate" ;
+    cdif:simpleUnitOfMeasure "bpm" .
 
 <https://example.org/struct/vitalsLong/rv/systolicBP> a cdi:RepresentedVariable ;
-    cdi:simpleUnitOfMeasure "mmHg" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "systolic_blood_pressure" .
+    cdif:name "systolic_blood_pressure" ;
+    cdif:simpleUnitOfMeasure "mmHg" .
 
 <https://example.org/struct/vitalsLong/rv/temperatureC> a cdi:RepresentedVariable ;
-    cdi:simpleUnitOfMeasure "Cel" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "body_temperature_celsius" .
+    cdif:name "body_temperature_celsius" ;
+    cdif:simpleUnitOfMeasure "Cel" .
 
 <https://example.org/struct/vitalsLong/vd/measureName> a cdi:DescriptorValueDomain ;
     cdif:takesValuesFrom [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/systolicBP> ;
@@ -2222,11 +2222,11 @@ optional Attribute) and its own cdif:PrimaryKey.
     schema1:name "National Institutes of Health" .
 
 <https://example.org/struct/vitalsLong> a cdi:LongDataStructure ;
-    cdi:has_DataStructureComponent <https://example.org/struct/vitalsLong/comp/measureName>,
+    cdif:hasDataStructureComponent <https://example.org/struct/vitalsLong/comp/measureName>,
         <https://example.org/struct/vitalsLong/comp/measureValue>,
         <https://example.org/struct/vitalsLong/comp/observedAt>,
         <https://example.org/struct/vitalsLong/comp/patientId> ;
-    cdif:has_PrimaryKey <https://example.org/struct/vitalsLong/pk> .
+    cdif:hasPrimaryKey <https://example.org/struct/vitalsLong/pk> .
 
 <https://example.org/struct/vitalsLong/rv/measureValue> a cdi:RepresentedVariable ;
     cdif:definition "Numeric value of the vital sign named by measure_name." ;
@@ -2255,12 +2255,12 @@ optional Attribute) and its own cdif:PrimaryKey.
     schema1:name "Demo Health Data Repository" .
 
 <https://example.org/struct/vitalsLong/comp/measureValue> a cdi:VariableValueComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsLong/rv/measureValue> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/measureValue> .
 
 <https://example.org/var/measureValue> a cdi:InstanceVariable,
         schema1:PropertyValue ;
     schema1:name "measure_value" ;
-    cdif:isDefinedBy_RepresentedVariable <https://example.org/struct/vitalsLong/rv/measureValue> ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/measureValue> ;
     cdif:physicalDataType "xsd:decimal" .
 
 <https://example.org/var/measureName> a cdi:InstanceVariable,
@@ -2271,13 +2271,13 @@ optional Attribute) and its own cdif:PrimaryKey.
 <https://example.org/var/observedAt> a cdi:InstanceVariable,
         schema1:PropertyValue ;
     schema1:name "observed_at" ;
-    cdif:isDefinedBy_RepresentedVariable <https://example.org/struct/vitalsLong/rv/observedAt> ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/observedAt> ;
     cdif:physicalDataType "xsd:dateTime" .
 
 <https://example.org/var/patientId> a cdi:InstanceVariable,
         schema1:PropertyValue ;
     schema1:name "patient_id" ;
-    cdif:isDefinedBy_RepresentedVariable <https://example.org/struct/vitalsLong/rv/patientId> ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/patientId> ;
     cdif:physicalDataType "xsd:string" .
 
 
@@ -2293,7 +2293,7 @@ description: 'CDIF Data Structure profile. Extends the Data Description profile 
   full DDI-CDI structural complexity: composing cdifDataStructure (DataStructure +
   Dimensional/Long/Wide variants), cdifDataStructureComponent (component subclasses),
   cdifRepresentedVariable, and cdifValueDomain. Distributions are expected to carry
-  cdi:isStructuredBy pointing at a Data Structure node.'
+  cdif:isStructuredBy pointing at a Data Structure node.'
 allOf:
 - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCore/schema.yaml
 - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema.yaml

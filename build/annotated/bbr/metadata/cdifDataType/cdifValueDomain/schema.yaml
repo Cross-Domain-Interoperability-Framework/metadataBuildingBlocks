@@ -48,14 +48,14 @@ $defs:
           $ref: '#/$defs/xsdDataType'
         minItems: 1
         x-jsonld-id: https://w3id.org/cdif/recommendedDataType
-      cdi:isDescribedBy:
+      cdif:isDescribedBy:
         description: A ValueAndConceptDescription giving the formal description (ranges,
           patterns, classification level, expressions) of the values this domain admits.
         anyOf:
         - $ref: '#/$defs/ValueAndConceptDescription'
         - description: JSON-LD @id reference to a node defined elsewhere in the graph
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDescribedBy
+        x-jsonld-id: https://w3id.org/cdif/isDescribedBy
     required:
     - '@type'
     anyOf:
@@ -101,14 +101,14 @@ $defs:
           $ref: '#/$defs/xsdDataType'
         minItems: 1
         x-jsonld-id: https://w3id.org/cdif/recommendedDataType
-      cdi:isDescribedBy:
+      cdif:isDescribedBy:
         description: A ValueAndConceptDescription giving the formal description (ranges,
           patterns, classification level, expressions) of the values this domain admits.
         anyOf:
         - $ref: '#/$defs/ValueAndConceptDescription'
         - description: JSON-LD @id reference to a node defined elsewhere in the graph
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDescribedBy
+        x-jsonld-id: https://w3id.org/cdif/isDescribedBy
     required:
     - '@type'
     anyOf:
@@ -130,7 +130,7 @@ $defs:
       '@id':
         type: string
         description: Identifier for this ValueAndConceptDescription node
-      cdi:classificationLevel:
+      cdif:classificationLevel:
         type: string
         enum:
         - Continuous
@@ -140,11 +140,11 @@ $defs:
         - Ratio
         description: Indicates the type of relationship, nominal, ordinal, interval,
           ratio, or continuous. Use where appropriate for the representation type.
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/classificationLevel
-      cdi:description:
+        x-jsonld-id: https://w3id.org/cdif/classificationLevel
+      cdif:description:
         type: string
         description: A formal description of the set of values in human-readable language.
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/description
+        x-jsonld-id: https://w3id.org/cdif/description
       cdif:formatPattern:
         type: string
         description: 'A pattern for a number as described in Unicode Locale Data Markup
@@ -160,7 +160,7 @@ $defs:
           true are the members of the set of valid values. For example, "(all reals
           x such that x > 0)" describes the real numbers greater than 0.
         x-jsonld-id: https://w3id.org/cdif/logicalExpression
-      cdi:maximumValueExclusive:
+      cdif:maximumValueExclusive:
         type: string
         description: 'A string denoting the maximum possible value (excluding this
           value). From the W3C Recommendation "Metadata Vocabulary for Tabular Data"
@@ -169,8 +169,8 @@ $defs:
           value (exclusive). The value of this property becomes the maximum exclusive
           annotation for the described datatype. See Value Constraints in [tabular-data-model]
           for details."'
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/maximumValueExclusive
-      cdi:maximumValueInclusive:
+        x-jsonld-id: https://w3id.org/cdif/maximumValueExclusive
+      cdif:maximumValueInclusive:
         type: string
         description: 'A string denoting the maximum possible value. From the W3C Recommendation
           "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/)
@@ -178,8 +178,8 @@ $defs:
           that is the maximum valid value (inclusive); equivalent to maxInclusive.
           The value of this property becomes the maximum annotation for the described
           datatype. See Value Constraints in [tabular-data-model] for details."'
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/maximumValueInclusive
-      cdi:minimumValueExclusive:
+        x-jsonld-id: https://w3id.org/cdif/maximumValueInclusive
+      cdif:minimumValueExclusive:
         type: string
         description: 'A string denoting the minimum possible value (excluding this
           value). From the W3C Recommendation "Metadata Vocabulary for Tabular Data"
@@ -188,8 +188,8 @@ $defs:
           value (exclusive). The value of this property becomes the minimum exclusive
           annotation for the described datatype. See Value Constraints in [tabular-data-model]
           for details."'
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/minimumValueExclusive
-      cdi:minimumValueInclusive:
+        x-jsonld-id: https://w3id.org/cdif/minimumValueExclusive
+      cdif:minimumValueInclusive:
         type: string
         description: 'A string denoting the minimum possible value. From the W3C Recommendation
           "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/)
@@ -197,7 +197,7 @@ $defs:
           that is the minimum valid value (inclusive); equivalent to minInclusive.
           The value of this property becomes the minimum annotation for the described
           datatype. See Value Constraints in [tabular-data-model] for details."'
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/minimumValueInclusive
+        x-jsonld-id: https://w3id.org/cdif/minimumValueInclusive
       cdif:regularExpression:
         type: string
         description: A regular expression where strings matching the expression belong
@@ -208,18 +208,18 @@ $defs:
     allOf:
     - if:
         required:
-        - cdi:maximumValueInclusive
+        - cdif:maximumValueInclusive
       then:
         not:
           required:
-          - cdi:maximumValueExclusive
+          - cdif:maximumValueExclusive
     - if:
         required:
-        - cdi:minimumValueInclusive
+        - cdif:minimumValueInclusive
       then:
         not:
           required:
-          - cdi:minimumValueExclusive
+          - cdif:minimumValueExclusive
   xsdDataType:
     type: string
     enum:

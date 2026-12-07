@@ -797,7 +797,7 @@
     },
     "cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription": {
       "title": "CDIF Data Description properties",
-      "description": "Additional constraints for CDIF data description level. Recommends (but does not require) cdif:physicalDataType on variableMeasured items, and adds distribution-level properties for file characterization (cdi:characterSet). File size is schema:contentSize and the checksum is spdx:checksum, both defined on every distribution.",
+      "description": "Additional constraints for CDIF data description level. Recommends (but does not require) cdif:physicalDataType on variableMeasured items, and adds distribution-level properties for file characterization (cdif:characterSet). File size is schema:contentSize and the checksum is spdx:checksum, both defined on every distribution.",
       "type": "object",
       "properties": {
         "@context": {
@@ -881,7 +881,7 @@
             }
           }
         },
-        "cdif:has_PrimaryKey": {
+        "cdif:hasPrimaryKey": {
           "anyOf": [
             {
               "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifKey"
@@ -895,11 +895,11 @@
               ]
             }
           ],
-          "description": "Primary key of the dataset: a cdif:PrimaryKey whose cdif:isComposedOf is an ordered list of cdi:InstanceVariables (from schema:variableMeasured) that uniquely identify each data instance. Named cdif:hasPrimaryKey until 2026-12-01; renamed to match cdif:has_ForeignKey and the structure-level cdif:has_PrimaryKey."
+          "description": "Primary key of the dataset: a cdif:PrimaryKey whose cdif:isComposedOf is an ordered list of cdi:InstanceVariables (from schema:variableMeasured) that uniquely identify each data instance."
         },
         "cdif:statistics": {
           "type": "array",
-          "description": "**Dataset-scope** summary statistics \u2014 statistics that describe the dataset as a whole rather than any single variable (e.g. row count, dataset-wide totals, table-level checksums). Each entry is a cdi:Statistics bundle (one or more Statistic value objects) or a cdi:StatisticsCollection; inline or @id-reference to one declared elsewhere. cdif: namespaced \u2014 DDI-CDI has no `statistics` association from a dataset; this is a CDIF attachment property reserved for genuinely dataset-scope aggregates.\nPer-variable statistics MUST NOT appear here \u2014 they belong under `schema:variableMeasured[i].cdif:isDescribedBy_StatisticsCollection`, which is the direct JSON mapping of the DDI-CDI `InstanceVariable \u2192 isDescribedBy \u2192 StatisticsCollection` association. As a consequence, entries under `cdif:statistics` MUST NOT carry `cdif:appliesTo` (Statistics) or `cdif:indexedBy` (StatisticsCollection); those properties are the marker of a per-variable stat and require the variable-anchored path.",
+          "description": "**Dataset-scope** summary statistics \u2014 statistics that describe the dataset as a whole rather than any single variable (e.g. row count, dataset-wide totals, table-level checksums). Each entry is a cdi:Statistics bundle (one or more Statistic value objects) or a cdi:StatisticsCollection; inline or @id-reference to one declared elsewhere. cdif: namespaced \u2014 DDI-CDI has no `statistics` association from a dataset; this is a CDIF attachment property reserved for genuinely dataset-scope aggregates.\nPer-variable statistics MUST NOT appear here \u2014 they belong under `schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection`, which is the direct JSON mapping of the DDI-CDI `InstanceVariable \u2192 isDescribedBy \u2192 StatisticsCollection` association. As a consequence, entries under `cdif:statistics` MUST NOT carry `cdif:appliesTo` (Statistics) or `cdif:indexedBy` (StatisticsCollection); those properties are the marker of a per-variable stat and require the variable-anchored path.",
           "items": {
             "anyOf": [
               {
@@ -937,7 +937,7 @@
                 "properties": {
                   "@id": {
                     "type": "string",
-                    "description": "URI identifier for this variable, used as the target of cdif:formats_InstanceVariable references in physical mappings."
+                    "description": "URI identifier for this variable, used as the target of cdif:formatsInstanceVariable references in physical mappings."
                   }
                 },
                 "required": [
@@ -954,7 +954,7 @@
                 "type": "object",
                 "description": "At the Data Description profile level, InstanceVariables may also carry substantive and sentinel value domains directly (in profiles that introduce a RepresentedVariable - e.g., CDIFDataStructureProfile - these properties live on the RepresentedVariable instead and are disallowed here).",
                 "properties": {
-                  "cdi:takesSentinelValuesFrom": {
+                  "cdif:takesSentinelValuesFrom": {
                     "type": "array",
                     "items": {
                       "anyOf": [
@@ -968,7 +968,7 @@
                     },
                     "description": "Sentinel (missing / not-applicable) value domain(s) for this variable (RepresentedVariable.takesSentinelValuesFrom)."
                   },
-                  "cdi:takesSubstantiveValuesFrom": {
+                  "cdif:takesSubstantiveValuesFrom": {
                     "anyOf": [
                       {
                         "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifValueDomain/$defs/SubstantiveValueDomain"
@@ -1052,7 +1052,7 @@
                         ]
                       }
                     },
-                    "cdi:characterSet": {
+                    "cdif:characterSet": {
                       "type": "string",
                       "description": "The character set used in the distribution (e.g., UTF-8, ASCII)."
                     }
@@ -1159,7 +1159,7 @@
                                   ]
                                 }
                               },
-                              "cdi:characterSet": {
+                              "cdif:characterSet": {
                                 "type": "string",
                                 "description": "The character set used in the API response (e.g., UTF-8)."
                               }
@@ -1230,7 +1230,7 @@
     },
     "cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure": {
       "title": "DDI-CDI Data Structure",
-      "description": "Adds data-structure description to a CDIF metadata record. Defines the three data-structure layouts ($defs DimensionalDataStructure / LongDataStructure / WideDataStructure, plus the supporting Component / Key / RepresentedVariable types). A distribution attaches a structure via cdi:isStructuredBy on its schema:DataDownload item; the structure value is one of the three layouts. cdi:DataStructure is abstract and never appears in a record. Metadata records must declare conformance to cdif/data_structure/2.0.",
+      "description": "Adds data-structure description to a CDIF metadata record. Defines the three data-structure layouts ($defs DimensionalDataStructure / LongDataStructure / WideDataStructure, plus the supporting Component / Key / RepresentedVariable types). A distribution attaches a structure via cdif:isStructuredBy on its schema:DataDownload item; the structure value is one of the three layouts. cdi:DataStructure is abstract and never appears in a record. Metadata records must declare conformance to cdif/data_structure/2.0.",
       "type": "object",
       "properties": {
         "@context": {
@@ -1406,8 +1406,8 @@
             "items": {
               "type": "object",
               "properties": {
-                "cdi:isStructuredBy": {
-                  "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isStructuredBy",
+                "cdif:isStructuredBy": {
+                  "x-jsonld-id": "https://w3id.org/cdif/isStructuredBy",
                   "allOf": [
                     {
                       "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure/$defs/IsStructuredByProperty"
@@ -1419,8 +1419,8 @@
                   "items": {
                     "type": "object",
                     "properties": {
-                      "cdi:isStructuredBy": {
-                        "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isStructuredBy",
+                      "cdif:isStructuredBy": {
+                        "x-jsonld-id": "https://w3id.org/cdif/isStructuredBy",
                         "allOf": [
                           {
                             "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure/$defs/IsStructuredByProperty"
@@ -1438,8 +1438,8 @@
                       "schema:result": {
                         "type": "object",
                         "properties": {
-                          "cdi:isStructuredBy": {
-                            "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isStructuredBy",
+                          "cdif:isStructuredBy": {
+                            "x-jsonld-id": "https://w3id.org/cdif/isStructuredBy",
                             "allOf": [
                               {
                                 "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure/$defs/IsStructuredByProperty"
@@ -1539,7 +1539,7 @@
           "type": "object",
           "required": [
             "@type",
-            "cdi:isStructuredBy"
+            "cdif:isStructuredBy"
           ],
           "properties": {
             "@type": {
@@ -1563,7 +1563,7 @@
               "contains": {
                 "type": "object",
                 "required": [
-                  "cdi:isStructuredBy"
+                  "cdif:isStructuredBy"
                 ]
               }
             }
@@ -1618,7 +1618,7 @@
               "type": "string",
               "description": "Identifier for this DimensionalDataStructure node"
             },
-            "cdi:has_DataStructureComponent": {
+            "cdif:hasDataStructureComponent": {
               "type": "array",
               "items": {
                 "anyOf": [
@@ -1660,9 +1660,9 @@
                 ]
               },
               "minItems": 1,
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent"
+              "x-jsonld-id": "https://w3id.org/cdif/hasDataStructureComponent"
             },
-            "cdif:has_PrimaryKey": {
+            "cdif:hasPrimaryKey": {
               "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
               "anyOf": [
                 {
@@ -1672,9 +1672,9 @@
                   "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
                 }
               ],
-              "x-jsonld-id": "https://w3id.org/cdif/has_PrimaryKey"
+              "x-jsonld-id": "https://w3id.org/cdif/hasPrimaryKey"
             },
-            "cdif:has_ForeignKey": {
+            "cdif:hasForeignKey": {
               "description": "Variables whose values identify records in a different dataset.",
               "type": "array",
               "items": {
@@ -1688,12 +1688,12 @@
                 ]
               },
               "minItems": 1,
-              "x-jsonld-id": "https://w3id.org/cdif/has_ForeignKey"
+              "x-jsonld-id": "https://w3id.org/cdif/hasForeignKey"
             }
           },
           "required": [
             "@type",
-            "cdi:has_DataStructureComponent"
+            "cdif:hasDataStructureComponent"
           ]
         },
         "LongDataStructure": {
@@ -1723,7 +1723,7 @@
               "type": "string",
               "description": "Identifier for this LongDataStructure node"
             },
-            "cdi:has_DataStructureComponent": {
+            "cdif:hasDataStructureComponent": {
               "type": "array",
               "description": "A LongDataStructure must include exactly one IdentifierComponent, exactly one VariableDescriptorComponent, exactly one VariableValueComponent, plus zero or more AttributeComponents. Those three required components must be given inline: the schema recognises a component by its @type, which an @id reference does not carry, so a reference cannot count as one of them. AttributeComponents may be given inline or as @id references.",
               "items": {
@@ -1769,9 +1769,9 @@
                 }
               ],
               "minItems": 3,
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent"
+              "x-jsonld-id": "https://w3id.org/cdif/hasDataStructureComponent"
             },
-            "cdif:has_PrimaryKey": {
+            "cdif:hasPrimaryKey": {
               "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
               "anyOf": [
                 {
@@ -1781,9 +1781,9 @@
                   "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
                 }
               ],
-              "x-jsonld-id": "https://w3id.org/cdif/has_PrimaryKey"
+              "x-jsonld-id": "https://w3id.org/cdif/hasPrimaryKey"
             },
-            "cdif:has_ForeignKey": {
+            "cdif:hasForeignKey": {
               "description": "Variables whose values identify records in a different dataset.",
               "type": "array",
               "items": {
@@ -1797,12 +1797,12 @@
                 ]
               },
               "minItems": 1,
-              "x-jsonld-id": "https://w3id.org/cdif/has_ForeignKey"
+              "x-jsonld-id": "https://w3id.org/cdif/hasForeignKey"
             }
           },
           "required": [
             "@type",
-            "cdi:has_DataStructureComponent"
+            "cdif:hasDataStructureComponent"
           ]
         },
         "WideDataStructure": {
@@ -1832,7 +1832,7 @@
               "type": "string",
               "description": "Identifier for this WideDataStructure node"
             },
-            "cdi:has_DataStructureComponent": {
+            "cdif:hasDataStructureComponent": {
               "type": "array",
               "items": {
                 "anyOf": [
@@ -1851,9 +1851,9 @@
                 ]
               },
               "minItems": 1,
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent"
+              "x-jsonld-id": "https://w3id.org/cdif/hasDataStructureComponent"
             },
-            "cdif:has_PrimaryKey": {
+            "cdif:hasPrimaryKey": {
               "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
               "anyOf": [
                 {
@@ -1863,9 +1863,9 @@
                   "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
                 }
               ],
-              "x-jsonld-id": "https://w3id.org/cdif/has_PrimaryKey"
+              "x-jsonld-id": "https://w3id.org/cdif/hasPrimaryKey"
             },
-            "cdif:has_ForeignKey": {
+            "cdif:hasForeignKey": {
               "description": "Variables whose values identify records in a different dataset.",
               "type": "array",
               "items": {
@@ -1879,12 +1879,12 @@
                 ]
               },
               "minItems": 1,
-              "x-jsonld-id": "https://w3id.org/cdif/has_ForeignKey"
+              "x-jsonld-id": "https://w3id.org/cdif/hasForeignKey"
             }
           },
           "required": [
             "@type",
-            "cdi:has_DataStructureComponent"
+            "cdif:hasDataStructureComponent"
           ]
         },
         "ForeignKey": {
@@ -1931,34 +1931,34 @@
                     "type": "string",
                     "description": "Identifier for this ComponentPosition node."
                   },
-                  "cdi:indexes": {
-                    "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document, matching cdi:indexes on PrimaryKey. A key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists; framing inlines the target and the embedded copy then had to be told apart from authored content.",
-                    "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/indexes",
+                  "cdif:indexes": {
+                    "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document, matching cdif:indexes on PrimaryKey. A key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists; framing inlines the target and the embedded copy then had to be told apart from authored content.",
+                    "x-jsonld-id": "https://w3id.org/cdif/indexes",
                     "allOf": [
                       {
                         "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
                       }
                     ]
                   },
-                  "cdi:value": {
+                  "cdif:value": {
                     "type": "integer",
                     "minimum": 1,
                     "default": 1,
                     "description": "1-based position of this variable in the ordered key.",
-                    "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/value"
+                    "x-jsonld-id": "https://w3id.org/cdif/value"
                   }
                 },
                 "required": [
                   "@type",
-                  "cdi:indexes",
-                  "cdi:value"
+                  "cdif:indexes",
+                  "cdif:value"
                 ]
               },
               "x-jsonld-id": "https://w3id.org/cdif/isComposedOf"
             },
-            "cdif:references_PrimaryKey": {
+            "cdif:references": {
               "description": "references a primary key in a different dataset",
-              "x-jsonld-id": "https://w3id.org/cdif/references_PrimaryKey",
+              "x-jsonld-id": "https://w3id.org/cdif/references",
               "allOf": [
                 {
                   "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
@@ -1969,11 +1969,11 @@
           "required": [
             "@type",
             "cdif:isComposedOf",
-            "cdif:references_PrimaryKey"
+            "cdif:references"
           ]
         },
         "PrimaryKey": {
-          "description": "Set of variables that uniquely identify a data instance. The same cdif:PrimaryKey as cdif:has_PrimaryKey takes at dataset level, so a structure-level key and a dataset-level key can be one node referenced twice.",
+          "description": "Set of variables that uniquely identify a data instance. The same cdif:PrimaryKey as cdif:hasPrimaryKey takes at dataset level, so a structure-level key and a dataset-level key can be one node referenced twice.",
           "allOf": [
             {
               "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifKey"
@@ -4306,7 +4306,7 @@
     },
     "cdif.bbr.metadata.cdifDataType.cdifKey": {
       "title": "CDIF Key",
-      "description": "Profile of ddi-cdi Key/PrimaryKey: a CDIF Key is the role of an ordered set of cdi:InstanceVariables (referenced via cdifInstanceVariable) that uniquely identify a data instance. Each variable's position in the key is recorded with an explicit cdi:ComponentPosition wrapper carrying cdi:indexes (the variable) and cdi:value (the integer position), matching the canonical DDI-CDI PrimaryKey structure in ddicdiDataStructure.",
+      "description": "Profile of ddi-cdi Key/PrimaryKey: a CDIF Key is the role of an ordered set of cdi:InstanceVariables (referenced via cdifInstanceVariable) that uniquely identify a data instance. Each variable's position in the key is recorded with an explicit cdi:ComponentPosition wrapper carrying cdif:indexes (the variable) and cdif:value (the integer position), matching the canonical DDI-CDI PrimaryKey structure in ddicdiDataStructure.",
       "type": "object",
       "properties": {
         "@type": {
@@ -4327,7 +4327,7 @@
         },
         "cdif:isComposedOf": {
           "type": "array",
-          "description": "Ordered list of 'cdi:ComponentPosition' wrappers. Each wrapper carries 'cdi:indexes' (an @id-reference to a 'cdi:InstanceVariable' declared elsewhere in the dataset) and 'cdi:value' (the 1-based integer position in the key).",
+          "description": "Ordered list of 'cdi:ComponentPosition' wrappers. Each wrapper carries 'cdif:indexes' (an @id-reference to a 'cdi:InstanceVariable' declared elsewhere in the dataset) and 'cdif:value' (the 1-based integer position in the key).",
           "items": {
             "type": "object",
             "description": "ComponentPosition wrapper indexing one variable's position in the key.",
@@ -4348,27 +4348,27 @@
                 "type": "string",
                 "description": "Identifier for this ComponentPosition node."
               },
-              "cdi:indexes": {
-                "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document. At dataset level (cdif:has_PrimaryKey) that is a 'cdi:InstanceVariable' in 'schema:variableMeasured'; at data-structure level (cdif:has_PrimaryKey, cdif:has_ForeignKey) it is a cdi:RepresentedVariable in the structure. The value is a bare objectReference either way- a key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists.",
-                "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/indexes",
+              "cdif:indexes": {
+                "description": "The variable this position indexes -- an @id-reference to one declared elsewhere in the document. At dataset level (cdif:hasPrimaryKey) that is a 'cdi:InstanceVariable' in 'schema:variableMeasured'; at data-structure level (cdif:hasPrimaryKey, cdif:hasForeignKey) it is a cdi:RepresentedVariable in the structure. The value is a bare objectReference either way- a key names variables that are defined once and referenced from the key, so an inline variable here would be a second copy of a node that already exists.",
+                "x-jsonld-id": "https://w3id.org/cdif/indexes",
                 "allOf": [
                   {
                     "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
                   }
                 ]
               },
-              "cdi:value": {
+              "cdif:value": {
                 "type": "integer",
                 "minimum": 1,
                 "default": 1,
                 "description": "1-based position of this variable in the ordered key. Pinned to a minimum of 1 because a key that might be 0- or 1-based has ambiguous ordering, which defeats the purpose of recording a position at all -- and because both structure-level key definitions already rejected 0, so the latitude this description used to advertise was never honoured anywhere.",
-                "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/value"
+                "x-jsonld-id": "https://w3id.org/cdif/value"
               }
             },
             "required": [
               "@type",
-              "cdi:indexes",
-              "cdi:value"
+              "cdif:indexes",
+              "cdif:value"
             ]
           },
           "minItems": 1,
@@ -4417,10 +4417,10 @@
         },
         "Statistic": {
           "title": "Statistic",
-          "description": "DDI-CDI Statistic dataType \u2014 a single computed value (mean, count, median, etc.). A value object with no identity; appears inline inside a cdi:statistic array.",
+          "description": "DDI-CDI Statistic dataType \u2014 a single computed value (mean, count, median, etc.). A value object with no identity; appears inline inside a cdif:statistic array.",
           "type": "object",
           "properties": {
-            "cdi:computationBase": {
+            "cdif:computationBase": {
               "type": "string",
               "enum": [
                 "MissingOnly",
@@ -4428,23 +4428,23 @@
                 "ValidOnly"
               ],
               "description": "The cases included in determining the statistic \u2014 Total (all cases, valid and missing), ValidOnly (valid values only), MissingOnly (invalid cases only).",
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/computationBase"
+              "x-jsonld-id": "https://w3id.org/cdif/computationBase"
             },
-            "cdi:content": {
+            "cdif:content": {
               "type": "number",
               "description": "The value of the statistic expressed as a real number.",
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/content"
+              "x-jsonld-id": "https://w3id.org/cdif/content"
             },
-            "cdi:isWeighted": {
+            "cdif:isWeighted": {
               "type": "boolean",
               "default": false,
               "description": "True if the statistic was computed using a weighting variable.",
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isWeighted"
+              "x-jsonld-id": "https://w3id.org/cdif/isWeighted"
             },
-            "cdi:typeOfNumericValue": {
+            "cdif:typeOfNumericValue": {
               "type": "string",
-              "description": "The type of numeric value carried in cdi:content \u2014 decimal, float, or double.",
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/typeOfNumericValue"
+              "description": "The type of numeric value carried in cdif:content \u2014 decimal, float, or double.",
+              "x-jsonld-id": "https://w3id.org/cdif/typeOfNumericValue"
             }
           }
         },
@@ -4478,18 +4478,18 @@
                 }
               ]
             },
-            "cdi:statistic": {
+            "cdif:statistic": {
               "type": "array",
               "description": "Ordered list of Statistic value objects carried by this bundle. Order is significant \u2014 consumers MAY rely on array position.",
               "items": {
                 "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifStatistics/$defs/Statistic"
               },
               "minItems": 1,
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/statistic"
+              "x-jsonld-id": "https://w3id.org/cdif/statistic"
             },
-            "cdi:hasWeight": {
+            "cdif:hasWeight": {
               "description": "The InstanceVariable whose values were used as weights when computing the Statistic entries, as an @id reference to a variable declared in schema:variableMeasured (review IG-1.4-hasWeight).",
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/hasWeight",
+              "x-jsonld-id": "https://w3id.org/cdif/hasWeight",
               "allOf": [
                 {
                   "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
@@ -4498,25 +4498,25 @@
             },
             "cdif:appliesTo": {
               "type": "array",
-              "description": "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes \u2014 the per-bundle \"what these numbers describe\" link. Used **only** when this Statistics bundle sits inside a StatisticsCollection that indexes more than one variable, to disambiguate which variable each bundle describes. It MUST NOT appear on a Statistics bundle attached at Dataset level via `cdif:statistics`; per-variable stats belong under `schema:variableMeasured[i].cdif:isDescribedBy_StatisticsCollection` (the direct JSON mapping of the DDI-CDI `InstanceVariable.isDescribedBy` association).",
+              "description": "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes \u2014 the per-bundle \"what these numbers describe\" link. Used **only** when this Statistics bundle sits inside a StatisticsCollection that indexes more than one variable, to disambiguate which variable each bundle describes. It MUST NOT appear on a Statistics bundle attached at Dataset level via `cdif:statistics`; per-variable stats belong under `schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection` (the direct JSON mapping of the DDI-CDI `InstanceVariable.isDescribedBy` association).",
               "items": {
                 "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
               },
               "minItems": 1,
               "x-jsonld-id": "https://w3id.org/cdif/appliesTo"
             },
-            "cdif:has_CategoryStatistics": {
+            "cdif:hasCategoryStatistics": {
               "type": "array",
               "description": "CategoryStatistics entries breaking this Statistics bundle down by Category. cdif: namespaced and target-suffixed because the DDI-CDI cdi:has association is polymorphic.",
               "items": {
                 "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifStatistics/$defs/CategoryStatistics"
               },
-              "x-jsonld-id": "https://w3id.org/cdif/has_CategoryStatistics"
+              "x-jsonld-id": "https://w3id.org/cdif/hasCategoryStatistics"
             }
           },
           "required": [
             "@type",
-            "cdi:statistic"
+            "cdif:statistic"
           ]
         },
         "CategoryStatistics": {
@@ -4540,7 +4540,7 @@
               },
               "minItems": 1
             },
-            "cdi:for": {
+            "cdif:for": {
               "description": "The Category this CategoryStatistics is for (inline Category node or an @id-reference).",
               "anyOf": [
                 {
@@ -4550,7 +4550,7 @@
                   "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
                 }
               ],
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/for"
+              "x-jsonld-id": "https://w3id.org/cdif/for"
             },
             "cdif:typeOfStatistic": {
               "description": "Controlled-vocabulary entry naming the kind of statistic.",
@@ -4561,18 +4561,18 @@
                 }
               ]
             },
-            "cdi:statistic": {
+            "cdif:statistic": {
               "type": "array",
               "description": "Per-category Statistic value objects.",
               "items": {
                 "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifStatistics/$defs/Statistic"
               },
               "minItems": 1,
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/statistic"
+              "x-jsonld-id": "https://w3id.org/cdif/statistic"
             },
-            "cdi:hasWeight": {
+            "cdif:hasWeight": {
               "description": "The InstanceVariable whose values were used as weights, as an @id reference to a variable declared in schema:variableMeasured.",
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/hasWeight",
+              "x-jsonld-id": "https://w3id.org/cdif/hasWeight",
               "allOf": [
                 {
                   "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
@@ -4582,8 +4582,8 @@
           },
           "required": [
             "@type",
-            "cdi:for",
-            "cdi:statistic"
+            "cdif:for",
+            "cdif:statistic"
           ]
         },
         "StatisticsCollection": {
@@ -4607,16 +4607,16 @@
               },
               "minItems": 1
             },
-            "cdi:hasWeight": {
+            "cdif:hasWeight": {
               "description": "The InstanceVariable whose values were used as weights, as an @id reference to a variable declared in schema:variableMeasured.",
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/hasWeight",
+              "x-jsonld-id": "https://w3id.org/cdif/hasWeight",
               "allOf": [
                 {
                   "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
                 }
               ]
             },
-            "cdif:has_Statistics": {
+            "cdif:hasStatistics": {
               "type": "array",
               "description": "Statistics nodes carried by this collection (inline or @id-ref). cdif: namespaced and target-suffixed because the DDI-CDI cdi:has association is polymorphic.",
               "items": {
@@ -4630,11 +4630,11 @@
                 ]
               },
               "minItems": 1,
-              "x-jsonld-id": "https://w3id.org/cdif/has_Statistics"
+              "x-jsonld-id": "https://w3id.org/cdif/hasStatistics"
             },
             "cdif:indexedBy": {
               "type": "array",
-              "description": "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) the contained Statistics index \u2014 the collection-level coordinate space. Marks the collection as per-variable-scoped: a StatisticsCollection carrying `cdif:indexedBy` MUST be attached via `schema:variableMeasured[i].cdif:isDescribedBy_StatisticsCollection` on one of the indexed variables, NOT at Dataset level via `cdif:statistics` (which is reserved for genuinely dataset-scope aggregates like row count).",
+              "description": "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) the contained Statistics index \u2014 the collection-level coordinate space. Marks the collection as per-variable-scoped: a StatisticsCollection carrying `cdif:indexedBy` MUST be attached via `schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection` on one of the indexed variables, NOT at Dataset level via `cdif:statistics` (which is reserved for genuinely dataset-scope aggregates like row count).",
               "items": {
                 "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
               },
@@ -4644,7 +4644,7 @@
           },
           "required": [
             "@type",
-            "cdif:has_Statistics"
+            "cdif:hasStatistics"
           ]
         },
         "Category": {
@@ -4728,7 +4728,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifStatistics",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-03"
+        "dateOfLastChange": "2026-12-07"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifStatistics/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -4776,17 +4776,17 @@
           "type": "string",
           "x-jsonld-id": "https://w3id.org/cdif/simpleUnitOfMeasure"
         },
-        "cdif:uses_Concept": {
+        "cdif:usesConcept": {
           "type": "array",
           "items": {
             "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifInstanceVariable/$defs/cdifConceptOrTermOrString"
           },
-          "description": "The concept(s) this variable measures or represents -- a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Narrower than schema:propertyID, which names the property a PropertyValue states; no RDF subproperty axiom is declared. Not a link to a RepresentedVariable: that is cdif:isDefinedBy_RepresentedVariable. The same property as a RepresentedVariable's and a UnitType's cdif:uses_Concept; this was cdif:uses until 2026-12-01 (review F4).",
-          "x-jsonld-id": "https://w3id.org/cdif/uses_Concept"
+          "description": "The concept(s) this variable measures or represents -- a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Narrower than schema:propertyID, which names the property a PropertyValue states; no RDF subproperty axiom is declared. Not a link to a RepresentedVariable: that is cdif:isDefinedByRepresentedVariable. The same property as a RepresentedVariable's and a UnitType's cdif:usesConcept; this was cdif:uses until 2026-12-01 (review F4).",
+          "x-jsonld-id": "https://w3id.org/cdif/usesConcept"
         },
-        "cdif:isDefinedBy_RepresentedVariable": {
-          "description": "The RepresentedVariable this InstanceVariable instantiates. A reference only (@id, nothing else): the point of the link is that the represented-variable-level properties are defined once on the RepresentedVariable and NOT duplicated here, so an inline copy would defeat it. The equivalent link within a data structure is cdif:isDefinedBy_Variable on cdifDataStructureComponent -- a different name because it means something wider: it accepts an InstanceVariable as well (in DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline, because a structure may define a variable that exists nowhere else. This property stays narrow: the RepresentedVariable an InstanceVariable instantiates, by reference.",
-          "x-jsonld-id": "https://w3id.org/cdif/isDefinedBy_RepresentedVariable",
+        "cdif:isDefinedByRepresentedVariable": {
+          "description": "The RepresentedVariable this InstanceVariable instantiates. A reference only (@id, nothing else): the point of the link is that the represented-variable-level properties are defined once on the RepresentedVariable and NOT duplicated here, so an inline copy would defeat it. The equivalent link within a data structure is cdif:isDefinedByRepresentedVariable on cdifDataStructureComponent -- a different name because it means something wider: it accepts an InstanceVariable as well (in DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline, because a structure may define a variable that exists nowhere else. This property stays narrow: the RepresentedVariable an InstanceVariable instantiates, by reference.",
+          "x-jsonld-id": "https://w3id.org/cdif/isDefinedByRepresentedVariable",
           "allOf": [
             {
               "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
@@ -4822,7 +4822,7 @@
           "description": "Reference capturing provenance information for this InstanceVariable (InstanceVariable.source).",
           "x-jsonld-id": "https://w3id.org/cdif/source"
         },
-        "cdif:isDescribedBy_StatisticsCollection": {
+        "cdif:isDescribedByStatisticsCollection": {
           "description": "The StatisticsCollection holding summary / category statistics for this InstanceVariable (direct JSON mapping of the DDI-CDI `InstanceVariable.isDescribedBy \u2192 StatisticsCollection` association). cdif: namespaced and target-suffixed because the DDI-CDI isDescribedBy association is polymorphic. This is the canonical CDIF path for **per-variable** statistics; dataset-scope aggregates (row count etc.) go under `Dataset.cdif:statistics` instead.",
           "anyOf": [
             {
@@ -4832,7 +4832,7 @@
               "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
             }
           ],
-          "x-jsonld-id": "https://w3id.org/cdif/isDescribedBy_StatisticsCollection"
+          "x-jsonld-id": "https://w3id.org/cdif/isDescribedByStatisticsCollection"
         },
         "cdif:describedUnitOfMeasure": {
           "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure). For a plain-string unit, use cdif:simpleUnitOfMeasure instead.",
@@ -4884,18 +4884,18 @@
         {
           "if": {
             "required": [
-              "cdif:isDefinedBy_RepresentedVariable"
+              "cdif:isDefinedByRepresentedVariable"
             ]
           },
           "then": {
             "properties": {
-              "cdi:takesSubstantiveValuesFrom": {
+              "cdif:takesSubstantiveValuesFrom": {
                 "not": true,
-                "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/takesSubstantiveValuesFrom"
+                "x-jsonld-id": "https://w3id.org/cdif/takesSubstantiveValuesFrom"
               },
-              "cdi:takesSentinelValuesFrom": {
+              "cdif:takesSentinelValuesFrom": {
                 "not": true,
-                "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/takesSentinelValuesFrom"
+                "x-jsonld-id": "https://w3id.org/cdif/takesSentinelValuesFrom"
               },
               "cdif:hasIntendedDataType": {
                 "not": true,
@@ -4909,24 +4909,24 @@
                 "not": true,
                 "x-jsonld-id": "https://w3id.org/cdif/unitOfMeasureKind"
               },
-              "cdi:measures": {
+              "cdif:measures": {
                 "not": true,
-                "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/measures"
+                "x-jsonld-id": "https://w3id.org/cdif/measures"
               },
               "cdif:externalDefinition": {
                 "not": true,
                 "x-jsonld-id": "https://w3id.org/cdif/externalDefinition"
               },
-              "cdif:uses_Concept": {
+              "cdif:usesConcept": {
                 "not": true,
-                "x-jsonld-id": "https://w3id.org/cdif/uses_Concept"
+                "x-jsonld-id": "https://w3id.org/cdif/usesConcept"
               },
               "cdif:definition": {
                 "not": true,
                 "x-jsonld-id": "https://w3id.org/cdif/definition"
               }
             },
-            "description": "When cdif:isDefinedBy_RepresentedVariable is present, the represented-variable-level properties live on that RepresentedVariable and may not be declared inline on the InstanceVariable."
+            "description": "When cdif:isDefinedByRepresentedVariable is present, the represented-variable-level properties live on that RepresentedVariable and may not be declared inline on the InstanceVariable."
           }
         }
       ],
@@ -4952,7 +4952,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifInstanceVariable",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.2",
-        "dateOfLastChange": "2026-12-03"
+        "dateOfLastChange": "2026-12-07"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifInstanceVariable/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -5023,7 +5023,7 @@
               "minItems": 1,
               "x-jsonld-id": "https://w3id.org/cdif/recommendedDataType"
             },
-            "cdi:isDescribedBy": {
+            "cdif:isDescribedBy": {
               "description": "A ValueAndConceptDescription giving the formal description (ranges, patterns, classification level, expressions) of the values this domain admits.",
               "anyOf": [
                 {
@@ -5038,7 +5038,7 @@
                   ]
                 }
               ],
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDescribedBy"
+              "x-jsonld-id": "https://w3id.org/cdif/isDescribedBy"
             }
           },
           "required": [
@@ -5111,7 +5111,7 @@
               "minItems": 1,
               "x-jsonld-id": "https://w3id.org/cdif/recommendedDataType"
             },
-            "cdi:isDescribedBy": {
+            "cdif:isDescribedBy": {
               "description": "A ValueAndConceptDescription giving the formal description (ranges, patterns, classification level, expressions) of the values this domain admits.",
               "anyOf": [
                 {
@@ -5126,7 +5126,7 @@
                   ]
                 }
               ],
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDescribedBy"
+              "x-jsonld-id": "https://w3id.org/cdif/isDescribedBy"
             }
           },
           "required": [
@@ -5165,7 +5165,7 @@
               "type": "string",
               "description": "Identifier for this ValueAndConceptDescription node"
             },
-            "cdi:classificationLevel": {
+            "cdif:classificationLevel": {
               "type": "string",
               "enum": [
                 "Continuous",
@@ -5175,12 +5175,12 @@
                 "Ratio"
               ],
               "description": "Indicates the type of relationship, nominal, ordinal, interval, ratio, or continuous. Use where appropriate for the representation type.",
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/classificationLevel"
+              "x-jsonld-id": "https://w3id.org/cdif/classificationLevel"
             },
-            "cdi:description": {
+            "cdif:description": {
               "type": "string",
               "description": "A formal description of the set of values in human-readable language.",
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/description"
+              "x-jsonld-id": "https://w3id.org/cdif/description"
             },
             "cdif:formatPattern": {
               "type": "string",
@@ -5192,25 +5192,25 @@
               "description": "A logical expression where the values of \"x\" making the expression true are the members of the set of valid values. For example, \"(all reals x such that x > 0)\" describes the real numbers greater than 0.",
               "x-jsonld-id": "https://w3id.org/cdif/logicalExpression"
             },
-            "cdi:maximumValueExclusive": {
+            "cdif:maximumValueExclusive": {
               "type": "string",
               "description": "A string denoting the maximum possible value (excluding this value). From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: \"maxExclusive: An atomic property that contains a single number or string that is the maximum valid value (exclusive). The value of this property becomes the maximum exclusive annotation for the described datatype. See Value Constraints in [tabular-data-model] for details.\"",
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/maximumValueExclusive"
+              "x-jsonld-id": "https://w3id.org/cdif/maximumValueExclusive"
             },
-            "cdi:maximumValueInclusive": {
+            "cdif:maximumValueInclusive": {
               "type": "string",
               "description": "A string denoting the maximum possible value. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: \"maximum: An atomic property that contains a single number or string that is the maximum valid value (inclusive); equivalent to maxInclusive. The value of this property becomes the maximum annotation for the described datatype. See Value Constraints in [tabular-data-model] for details.\"",
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/maximumValueInclusive"
+              "x-jsonld-id": "https://w3id.org/cdif/maximumValueInclusive"
             },
-            "cdi:minimumValueExclusive": {
+            "cdif:minimumValueExclusive": {
               "type": "string",
               "description": "A string denoting the minimum possible value (excluding this value). From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: \"minExclusive: An atomic property that contains a single number or string that is the minimum valid value (exclusive). The value of this property becomes the minimum exclusive annotation for the described datatype. See Value Constraints in [tabular-data-model] for details.\"",
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/minimumValueExclusive"
+              "x-jsonld-id": "https://w3id.org/cdif/minimumValueExclusive"
             },
-            "cdi:minimumValueInclusive": {
+            "cdif:minimumValueInclusive": {
               "type": "string",
               "description": "A string denoting the minimum possible value. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: \"minimum: An atomic property that contains a single number or string that is the minimum valid value (inclusive); equivalent to minInclusive. The value of this property becomes the minimum annotation for the described datatype. See Value Constraints in [tabular-data-model] for details.\"",
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/minimumValueInclusive"
+              "x-jsonld-id": "https://w3id.org/cdif/minimumValueInclusive"
             },
             "cdif:regularExpression": {
               "type": "string",
@@ -5225,13 +5225,13 @@
             {
               "if": {
                 "required": [
-                  "cdi:maximumValueInclusive"
+                  "cdif:maximumValueInclusive"
                 ]
               },
               "then": {
                 "not": {
                   "required": [
-                    "cdi:maximumValueExclusive"
+                    "cdif:maximumValueExclusive"
                   ]
                 }
               }
@@ -5239,13 +5239,13 @@
             {
               "if": {
                 "required": [
-                  "cdi:minimumValueInclusive"
+                  "cdif:minimumValueInclusive"
                 ]
               },
               "then": {
                 "not": {
                   "required": [
-                    "cdi:minimumValueExclusive"
+                    "cdif:minimumValueExclusive"
                   ]
                 }
               }
@@ -5349,45 +5349,45 @@
             }
           ]
         },
-        "cdi:numberPattern": {
+        "cdif:numberPattern": {
           "type": "string",
           "description": "Number format pattern for the field (PhysicalMapping.numberPattern). Text-format properties (column width, decimal/digit-group separators, display label) live on cdifTextMapping.",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/numberPattern"
+          "x-jsonld-id": "https://w3id.org/cdif/numberPattern"
         },
-        "cdi:nullSequence": {
+        "cdif:nullSequence": {
           "type": "string",
           "description": "The value of this property becomes the null annotation for the described column.",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/nullSequence"
+          "x-jsonld-id": "https://w3id.org/cdif/nullSequence"
         },
-        "cdi:defaultValue": {
+        "cdif:defaultValue": {
           "type": "string",
           "description": "A default string indicating the value to substitute for an empty string.",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/defaultValue"
+          "x-jsonld-id": "https://w3id.org/cdif/defaultValue"
         },
-        "cdi:scale": {
+        "cdif:scale": {
           "type": "integer",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/scale"
+          "x-jsonld-id": "https://w3id.org/cdif/scale"
         },
-        "cdi:decimalPositions": {
+        "cdif:decimalPositions": {
           "type": "integer",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/decimalPositions"
+          "x-jsonld-id": "https://w3id.org/cdif/decimalPositions"
         },
-        "cdi:minimumLength": {
+        "cdif:minimumLength": {
           "type": "integer",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/minimumLength"
+          "x-jsonld-id": "https://w3id.org/cdif/minimumLength"
         },
-        "cdi:maximumLength": {
+        "cdif:maximumLength": {
           "type": "integer",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/maximumLength"
+          "x-jsonld-id": "https://w3id.org/cdif/maximumLength"
         },
-        "cdi:isRequired": {
+        "cdif:isRequired": {
           "type": "boolean",
           "default": false,
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isRequired"
+          "x-jsonld-id": "https://w3id.org/cdif/isRequired"
         },
-        "cdif:formats_InstanceVariable": {
+        "cdif:formatsInstanceVariable": {
           "description": "Reference to a variable defined in schema:variableMeasured.",
-          "x-jsonld-id": "https://w3id.org/cdif/formats_InstanceVariable",
+          "x-jsonld-id": "https://w3id.org/cdif/formatsInstanceVariable",
           "allOf": [
             {
               "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
@@ -5434,7 +5434,7 @@
           },
           "then": {
             "required": [
-              "cdi:locator"
+              "cdif:locator"
             ]
           }
         }
@@ -5457,7 +5457,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifPhysicalMapping",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-03"
+        "dateOfLastChange": "2026-12-07"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifPhysicalMapping/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -5485,20 +5485,20 @@
               "minItems": 1,
               "description": "A cdifTextMapping instance must be typed cdif:TextMapping (not the base cdif:PhysicalMapping). It composes cdifPhysicalMapping via allOf for its properties; the base @type accepts the physical-mapping family."
             },
-            "cdi:length": {
+            "cdif:length": {
               "type": "integer",
               "description": "The column width if the tabular text is fixed width (TextMapping.length).",
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/length"
+              "x-jsonld-id": "https://w3id.org/cdif/length"
             },
-            "cdi:defaultDecimalSeparator": {
+            "cdif:defaultDecimalSeparator": {
               "type": "string",
               "description": "Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator).",
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/defaultDecimalSeparator"
+              "x-jsonld-id": "https://w3id.org/cdif/defaultDecimalSeparator"
             },
-            "cdi:defaultDigitGroupSeparator": {
+            "cdif:defaultDigitGroupSeparator": {
               "type": "string",
               "description": "Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator).",
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/defaultDigitGroupSeparator"
+              "x-jsonld-id": "https://w3id.org/cdif/defaultDigitGroupSeparator"
             },
             "cdif:displayLabel": {
               "type": "array",
@@ -5520,7 +5520,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifTextMapping",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-03"
+        "dateOfLastChange": "2026-12-07"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTextMapping/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -5548,14 +5548,14 @@
               "minItems": 1,
               "description": "A cdifLocatorMapping instance must be typed cdif:LocatorMapping (not cdif:PhysicalMapping)."
             },
-            "cdi:locator": {
+            "cdif:locator": {
               "type": "string",
               "description": "Expression locating the variable's value(s) in the structured document (XPath, JSONPath, pointer, etc.). LocatorMapping.locator.",
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/locator"
+              "x-jsonld-id": "https://w3id.org/cdif/locator"
             }
           },
           "required": [
-            "cdi:locator"
+            "cdif:locator"
           ]
         }
       ],
@@ -5568,7 +5568,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifLocatorMapping",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-03"
+        "dateOfLastChange": "2026-12-07"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifLocatorMapping/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -5578,92 +5578,92 @@
       "description": "Dataset-level physical layout properties of a delimited or fixed-width text dataset (CSV, TSV, fixed-width). A subclass of cdi:PhysicalDataSet, carried on a schema:DataDownload distribution dual-typed cdi:TabularTextDataSet. DDI-CDI TabularTextDataSet. This is an attribute mixin (no @type of its own); the @type token is carried by the distribution. Per-field mappings are cdifTextMapping (on cdif:hasPhysicalMapping).",
       "type": "object",
       "properties": {
-        "cdi:arrayBase": {
+        "cdif:arrayBase": {
           "type": "integer",
           "default": 1,
           "description": "Index of the first element/column (TabularTextDataSet.arrayBase).",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/arrayBase"
+          "x-jsonld-id": "https://w3id.org/cdif/arrayBase"
         },
-        "cdi:commentPrefix": {
+        "cdif:commentPrefix": {
           "type": "string",
           "description": "Character(s) that mark a line as a comment.",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/commentPrefix"
+          "x-jsonld-id": "https://w3id.org/cdif/commentPrefix"
         },
-        "cdi:delimiter": {
+        "cdif:delimiter": {
           "type": "string",
           "description": "Field delimiter (e.g., \",\" or tab).",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/delimiter"
+          "x-jsonld-id": "https://w3id.org/cdif/delimiter"
         },
-        "cdi:escapeCharacter": {
+        "cdif:escapeCharacter": {
           "type": "string",
           "description": "The character used to escape special characters in the data. From DDI-CDI PhysicalSegmentLayout.escapeCharacter.",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/escapeCharacter"
+          "x-jsonld-id": "https://w3id.org/cdif/escapeCharacter"
         },
-        "cdi:hasHeader": {
+        "cdif:hasHeader": {
           "type": "boolean",
           "default": true,
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/hasHeader"
+          "x-jsonld-id": "https://w3id.org/cdif/hasHeader"
         },
-        "cdi:headerIsCaseSensitive": {
+        "cdif:headerIsCaseSensitive": {
           "type": "boolean",
           "default": false,
           "description": "Whether column header names are case-sensitive. From DDI-CDI PhysicalSegmentLayout.headerIsCaseSensitive.",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/headerIsCaseSensitive"
+          "x-jsonld-id": "https://w3id.org/cdif/headerIsCaseSensitive"
         },
-        "cdi:headerRowCount": {
+        "cdif:headerRowCount": {
           "type": "integer",
           "default": 1,
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/headerRowCount"
+          "x-jsonld-id": "https://w3id.org/cdif/headerRowCount"
         },
-        "cdi:isDelimited": {
+        "cdif:isDelimited": {
           "type": "boolean",
           "default": true,
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDelimited"
+          "x-jsonld-id": "https://w3id.org/cdif/isDelimited"
         },
-        "cdi:isFixedWidth": {
+        "cdif:isFixedWidth": {
           "type": "boolean",
           "default": false,
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isFixedWidth"
+          "x-jsonld-id": "https://w3id.org/cdif/isFixedWidth"
         },
-        "cdi:lineTerminator": {
+        "cdif:lineTerminator": {
           "type": "array",
           "items": {
             "type": "string"
           },
           "description": "Allowed line terminators, in order. No default -- the [CRLF, LF] this description named until 2026-12-01 came from CSVW and DDI-CDI defines none (review G6).",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/lineTerminator"
+          "x-jsonld-id": "https://w3id.org/cdif/lineTerminator"
         },
-        "cdi:nullSequence": {
+        "cdif:nullSequence": {
           "type": "string",
           "description": "Value interpreted as null at the dataset level.",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/nullSequence"
+          "x-jsonld-id": "https://w3id.org/cdif/nullSequence"
         },
-        "cdi:quoteCharacter": {
+        "cdif:quoteCharacter": {
           "type": "string",
           "default": "\"",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/quoteCharacter"
+          "x-jsonld-id": "https://w3id.org/cdif/quoteCharacter"
         },
-        "cdi:skipBlankRows": {
+        "cdif:skipBlankRows": {
           "type": "boolean",
           "default": false,
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/skipBlankRows"
+          "x-jsonld-id": "https://w3id.org/cdif/skipBlankRows"
         },
-        "cdi:skipDataColumns": {
+        "cdif:skipDataColumns": {
           "type": "integer",
           "default": 0,
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/skipDataColumns"
+          "x-jsonld-id": "https://w3id.org/cdif/skipDataColumns"
         },
-        "cdi:skipInitialSpace": {
+        "cdif:skipInitialSpace": {
           "type": "boolean",
           "description": "Whether whitespace at the start of a value is ignored. No default -- DDI-CDI defines none and quotes two sources that disagree (CSVW false, Frictionless CSV Dialect true); the default of true this carried until 2026-12-01 picked one silently (review G6).",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/skipInitialSpace"
+          "x-jsonld-id": "https://w3id.org/cdif/skipInitialSpace"
         },
-        "cdi:skipRows": {
+        "cdif:skipRows": {
           "type": "integer",
           "default": 0,
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/skipRows"
+          "x-jsonld-id": "https://w3id.org/cdif/skipRows"
         },
-        "cdi:tableDirection": {
+        "cdif:tableDirection": {
           "type": "string",
           "enum": [
             "Auto",
@@ -5671,9 +5671,9 @@
             "Rtl"
           ],
           "description": "Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection, TableDirectionValues enumeration). No default; the Auto this carried until 2026-12-01 is not defined by DDI-CDI (review G6).",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/tableDirection"
+          "x-jsonld-id": "https://w3id.org/cdif/tableDirection"
         },
-        "cdi:textDirection": {
+        "cdif:textDirection": {
           "type": "string",
           "enum": [
             "Auto",
@@ -5682,15 +5682,15 @@
             "Rtl"
           ],
           "description": "Reading order of text within cells (DDI-CDI TabularTextDataSet.textDirection, TextDirectionValues enumeration).",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/textDirection"
+          "x-jsonld-id": "https://w3id.org/cdif/textDirection"
         },
-        "cdi:treatConsecutiveDelimitersAsOne": {
+        "cdif:treatConsecutiveDelimitersAsOne": {
           "type": "boolean",
           "default": false,
           "description": "Whether consecutive delimiters should be treated as a single delimiter. From DDI-CDI PhysicalSegmentLayout.treatConsecutiveDelimitersAsOne.",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/treatConsecutiveDelimitersAsOne"
+          "x-jsonld-id": "https://w3id.org/cdif/treatConsecutiveDelimitersAsOne"
         },
-        "cdi:trim": {
+        "cdif:trim": {
           "type": "string",
           "enum": [
             "Both",
@@ -5699,7 +5699,7 @@
             "Start"
           ],
           "description": "Which spaces to remove from a data value (DDI-CDI TabularTextDataSet.trim, TrimValues enumeration).",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/trim"
+          "x-jsonld-id": "https://w3id.org/cdif/trim"
         }
       },
       "required": [
@@ -5708,34 +5708,34 @@
       "oneOf": [
         {
           "properties": {
-            "cdi:isDelimited": {
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDelimited",
+            "cdif:isDelimited": {
+              "x-jsonld-id": "https://w3id.org/cdif/isDelimited",
               "enum": [
                 true
               ]
             },
-            "cdi:isFixedWidth": {
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isFixedWidth"
+            "cdif:isFixedWidth": {
+              "x-jsonld-id": "https://w3id.org/cdif/isFixedWidth"
             }
           },
           "required": [
-            "cdi:isDelimited"
+            "cdif:isDelimited"
           ]
         },
         {
           "properties": {
-            "cdi:isDelimited": {
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDelimited"
+            "cdif:isDelimited": {
+              "x-jsonld-id": "https://w3id.org/cdif/isDelimited"
             },
-            "cdi:isFixedWidth": {
-              "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isFixedWidth",
+            "cdif:isFixedWidth": {
+              "x-jsonld-id": "https://w3id.org/cdif/isFixedWidth",
               "enum": [
                 true
               ]
             }
           },
           "required": [
-            "cdi:isFixedWidth"
+            "cdif:isFixedWidth"
           ]
         }
       ],
@@ -5748,7 +5748,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifTabularTextDataSet",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-03"
+        "dateOfLastChange": "2026-12-07"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularTextDataSet/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -5824,7 +5824,7 @@
                 }
               ]
             },
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "description": "The variable this component is a role of -- a RepresentedVariable or an InstanceVariable, inline or by @id reference. See the note above $defs.",
               "anyOf": [
                 {
@@ -5837,7 +5837,7 @@
                   "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
                 }
               ],
-              "x-jsonld-id": "https://w3id.org/cdif/isDefinedBy_Variable"
+              "x-jsonld-id": "https://w3id.org/cdif/isDefinedByRepresentedVariable"
             },
             "cdif:semantic": {
               "type": "array",
@@ -5874,7 +5874,7 @@
               },
               "required": [
                 "@type",
-                "cdif:isDefinedBy_Variable"
+                "cdif:isDefinedByRepresentedVariable"
               ]
             }
           ]
@@ -6009,7 +6009,7 @@
               },
               "required": [
                 "@type",
-                "cdif:isDefinedBy_Variable"
+                "cdif:isDefinedByRepresentedVariable"
               ]
             }
           ]
@@ -6063,21 +6063,21 @@
                   },
                   "minItems": 1
                 },
-                "cdif:isDefinedBy_DescriptorVariable": {
+                "cdif:isDefinedByDescriptorVariable": {
                   "description": "Variable that provides codes for variable identification in the context of a data structure. Descriptor Variables hold values which reference the logical variables in the data set, indicating which one the associated value in the corresponding Reference Variable is a measure/value for. Descriptor Variables are presentational variables found only in Long Data Sets. EA models this as its own association (connector 345) rather than a formal redefinition of the inherited isDefinedBy (connector 429), but CDIF treats it as a redefinition: the variable a VariableDescriptorComponent is a role of IS its DescriptorVariable, so the inherited property is disallowed below rather than left available.",
-                  "x-jsonld-id": "https://w3id.org/cdif/isDefinedBy_DescriptorVariable",
+                  "x-jsonld-id": "https://w3id.org/cdif/isDefinedByDescriptorVariable",
                   "allOf": [
                     {
                       "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifDescriptorVariable"
                     }
                   ]
                 },
-                "cdif:isDefinedBy_Variable": {
+                "cdif:isDefinedByRepresentedVariable": {
                   "not": {},
-                  "x-jsonld-id": "https://w3id.org/cdif/isDefinedBy_Variable"
+                  "x-jsonld-id": "https://w3id.org/cdif/isDefinedByRepresentedVariable"
                 },
-                "cdi:refersTo": {
-                  "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/refersTo",
+                "cdif:refersTo": {
+                  "x-jsonld-id": "https://w3id.org/cdif/refersTo",
                   "allOf": [
                     {
                       "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
@@ -6087,7 +6087,7 @@
               },
               "required": [
                 "@type",
-                "cdif:isDefinedBy_DescriptorVariable"
+                "cdif:isDefinedByDescriptorVariable"
               ]
             }
           ]
@@ -7026,7 +7026,7 @@
             }
           ]
         },
-        "cdi:takesSentinelValuesFrom": {
+        "cdif:takesSentinelValuesFrom": {
           "type": "array",
           "items": {
             "anyOf": [
@@ -7040,9 +7040,9 @@
           },
           "minItems": 1,
           "description": "Sentinel (missing / not-applicable) value domain(s) for this RepresentedVariable (RepresentedVariable.takesSentinelValuesFrom).",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/takesSentinelValuesFrom"
+          "x-jsonld-id": "https://w3id.org/cdif/takesSentinelValuesFrom"
         },
-        "cdi:takesSubstantiveValuesFrom": {
+        "cdif:takesSubstantiveValuesFrom": {
           "anyOf": [
             {
               "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifValueDomain/$defs/SubstantiveValueDomain"
@@ -7052,19 +7052,19 @@
             }
           ],
           "description": "The substantive value domain for this RepresentedVariable - the set of valid, meaningful values (RepresentedVariable.takesSubstantiveValuesFrom).",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/takesSubstantiveValuesFrom"
+          "x-jsonld-id": "https://w3id.org/cdif/takesSubstantiveValuesFrom"
         },
-        "cdi:simpleUnitOfMeasure": {
+        "cdif:simpleUnitOfMeasure": {
           "type": "string",
           "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). This is a RepresentedVariable's unit property: schema:unitText / schema:unitCode belong to variables also typed schema:PropertyValue (review F3).",
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/simpleUnitOfMeasure"
+          "x-jsonld-id": "https://w3id.org/cdif/simpleUnitOfMeasure"
         },
         "cdif:descriptiveText": {
           "type": "string",
           "description": "A short natural language account of the characteristics of the object.",
           "x-jsonld-id": "https://w3id.org/cdif/descriptiveText"
         },
-        "cdi:measures": {
+        "cdif:measures": {
           "anyOf": [
             {
               "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable/$defs/UnitType"
@@ -7073,7 +7073,7 @@
               "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
             }
           ],
-          "x-jsonld-id": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/measures"
+          "x-jsonld-id": "https://w3id.org/cdif/measures"
         },
         "cdif:unitOfMeasureKind": {
           "description": "Kind of unit of measure, so that it may be prone to translation to equivalent UOMs. Example values include \"acceleration,\" \"temperature,\" \"salinity\", etc. This description exists at the conceptual level, indicating a limitation on the type of representations which may be used for the variable as it is made more concrete.",
@@ -7131,7 +7131,7 @@
           "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage.",
           "x-jsonld-id": "https://w3id.org/cdif/name"
         },
-        "cdif:uses_Concept": {
+        "cdif:usesConcept": {
           "description": "Specifies the concept(s) that this variable expresses or aligns with.",
           "type": "array",
           "items": {
@@ -7145,7 +7145,7 @@
             ]
           },
           "minItems": 1,
-          "x-jsonld-id": "https://w3id.org/cdif/uses_Concept"
+          "x-jsonld-id": "https://w3id.org/cdif/usesConcept"
         }
       },
       "required": [
@@ -7233,7 +7233,7 @@
               "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage.",
               "x-jsonld-id": "https://w3id.org/cdif/name"
             },
-            "cdif:uses_Concept": {
+            "cdif:usesConcept": {
               "description": "Specifies the concept(s) that this variable expresses or aligns with.",
               "type": "array",
               "items": {
@@ -7247,7 +7247,7 @@
                 ]
               },
               "minItems": 1,
-              "x-jsonld-id": "https://w3id.org/cdif/uses_Concept"
+              "x-jsonld-id": "https://w3id.org/cdif/usesConcept"
             }
           },
           "required": [
@@ -7400,7 +7400,7 @@
     },
     "cdif.bbr.metadata.schemaorgProperties.actionResult": {
       "title": "Action result",
-      "description": "The result of a schema:Action invoked on a schema:WebAPI distribution - documents the serialization/format of the data the service returns. Typed as schema:DataDownload but, unlike a file distribution, an action result has no contentUrl/contentSize because the response is generated per request (its size depends on the request). Profiles may extend this result; e.g. the CDIF Data Description profile adds cdif:hasPhysicalMapping and cdi:characterSet.",
+      "description": "The result of a schema:Action invoked on a schema:WebAPI distribution - documents the serialization/format of the data the service returns. Typed as schema:DataDownload but, unlike a file distribution, an action result has no contentUrl/contentSize because the response is generated per request (its size depends on the request). Profiles may extend this result; e.g. the CDIF Data Description profile adds cdif:hasPhysicalMapping and cdif:characterSet.",
       "type": "object",
       "properties": {
         "@type": {
@@ -7452,7 +7452,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.actionResult",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-10-09"
+        "dateOfLastChange": "2026-12-07"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/actionResult/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -7940,7 +7940,7 @@
   },
   "type": "object",
   "title": "CDIF Data Structure metadata profile",
-  "description": "CDIF Data Structure profile. Extends the Data Description profile with full DDI-CDI structural complexity: composing cdifDataStructure (DataStructure + Dimensional/Long/Wide variants), cdifDataStructureComponent (component subclasses), cdifRepresentedVariable, and cdifValueDomain. Distributions are expected to carry cdi:isStructuredBy pointing at a Data Structure node.",
+  "description": "CDIF Data Structure profile. Extends the Data Description profile with full DDI-CDI structural complexity: composing cdifDataStructure (DataStructure + Dimensional/Long/Wide variants), cdifDataStructureComponent (component subclasses), cdifRepresentedVariable, and cdifValueDomain. Distributions are expected to carry cdif:isStructuredBy pointing at a Data Structure node.",
   "allOf": [
     {
       "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCore"

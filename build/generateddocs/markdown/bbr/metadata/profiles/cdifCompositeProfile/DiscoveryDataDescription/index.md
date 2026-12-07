@@ -19,8 +19,8 @@ Profile for the schema.org implementation of the [Cross Domain Interoperability 
 - **Discovery properties** -- measurement technique, variables measured, spatial/temporal coverage, quality measurements
 - **Data description extensions**:
   - `schema:variableMeasured` items at this level require `cdi:InstanceVariable` typing; `cdif:physicalDataType` is optional but recommended
-  - `schema:distribution` items may include `cdi:characterSet`, `schema:contentSize` (file size, a string such as `"1.2 MB"`) and `spdx:checksum`
-  - `cdif:has_PrimaryKey` points at a `cdif:PrimaryKey` node (via the `cdifKey` building block)
+  - `schema:distribution` items may include `cdif:characterSet`, `schema:contentSize` (file size, a string such as `"1.2 MB"`) and `spdx:checksum`
+  - `cdif:hasPrimaryKey` points at a `cdif:PrimaryKey` node (via the `cdifKey` building block)
   - `cdif:statistics` carries one or more `cdi:Statistics` bundles or a `cdi:StatisticsCollection` (via the `cdifStatistics` building block)
 
 ### Conformance
@@ -546,16 +546,16 @@ physical mappings.
         "spdx:algorithm": "SHA256",
         "spdx:checksumValue": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2"
       },
-      "cdi:characterSet": "UTF-8",
+      "cdif:characterSet": "UTF-8",
       "schema:contentSize": "4.6 MB",
-      "cdi:isDelimited": true,
-      "cdi:delimiter": ",",
-      "cdi:hasHeader": true,
-      "cdi:headerRowCount": 1,
-      "cdi:commentPrefix": "#",
-      "cdi:skipRows": 0,
-      "cdi:skipBlankRows": true,
-      "cdi:quoteCharacter": "\"",
+      "cdif:isDelimited": true,
+      "cdif:delimiter": ",",
+      "cdif:hasHeader": true,
+      "cdif:headerRowCount": 1,
+      "cdif:commentPrefix": "#",
+      "cdif:skipRows": 0,
+      "cdif:skipBlankRows": true,
+      "cdif:quoteCharacter": "\"",
       "schema:additionalProperty": [
         {
           "@type": [
@@ -583,9 +583,9 @@ physical mappings.
           "cdif:index": 0,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:nullSequence": "NA",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:nullSequence": "NA",
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:KJTFKurNFu"
           }
         },
@@ -593,11 +593,11 @@ physical mappings.
           "cdif:index": 1,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:nullSequence": "-9999",
-          "cdi:defaultValue": "0.0",
-          "cdi:decimalPositions": 4,
-          "cdi:isRequired": false,
-          "cdif:formats_InstanceVariable": {
+          "cdif:nullSequence": "-9999",
+          "cdif:defaultValue": "0.0",
+          "cdif:decimalPositions": 4,
+          "cdif:isRequired": false,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:OjHgIDO"
           }
         }
@@ -630,21 +630,21 @@ physical mappings.
         {
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
-          "cdi:locator": "/measurements/wavelength",
-          "cdi:nullSequence": "NaN",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:locator": "/measurements/wavelength",
+          "cdif:nullSequence": "NaN",
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:KJTFKurNFu"
           }
         },
         {
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
-          "cdi:locator": "/measurements/intensity",
-          "cdi:scale": 1000,
-          "cdi:decimalPositions": 6,
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:locator": "/measurements/intensity",
+          "cdif:scale": 1000,
+          "cdif:decimalPositions": 6,
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:OjHgIDO"
           }
         }
@@ -717,19 +717,19 @@ physical mappings.
             "schema:encodingFormat": [
               "text/csv"
             ],
-            "cdi:characterSet": "UTF-8",
+            "cdif:characterSet": "UTF-8",
             "schema:contentSize": "0.8 MB",
-            "cdi:isDelimited": true,
-            "cdi:delimiter": ",",
-            "cdi:hasHeader": true,
-            "cdi:headerRowCount": 1,
+            "cdif:isDelimited": true,
+            "cdif:delimiter": ",",
+            "cdif:hasHeader": true,
+            "cdif:headerRowCount": 1,
             "cdif:hasPhysicalMapping": [
               {
                 "cdif:index": 0,
                 "cdif:format": "decimal",
                 "cdif:physicalDataType": "float64",
-                "cdi:isRequired": true,
-                "cdif:formats_InstanceVariable": {
+                "cdif:isRequired": true,
+                "cdif:formatsInstanceVariable": {
                   "@id": "ex:KJTFKurNFu"
                 }
               },
@@ -737,8 +737,8 @@ physical mappings.
                 "cdif:index": 1,
                 "cdif:format": "decimal",
                 "cdif:physicalDataType": "float64",
-                "cdi:isRequired": false,
-                "cdif:formats_InstanceVariable": {
+                "cdif:isRequired": false,
+                "cdif:formatsInstanceVariable": {
                   "@id": "ex:OjHgIDO"
                 }
               }
@@ -811,7 +811,7 @@ physical mappings.
       "schema:url": "http://example.com/resource?foo=bar#furlong",
       "schema:identifier": "ex:KJTFKurNFu",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "cdif:name": [
         "RbMivCtraTmzms"
@@ -827,8 +827,8 @@ physical mappings.
         "schema:identifier": "http://qudt.org/vocab/unit/DEG_C",
         "schema:inDefinedTermSet": "http://qudt.org/vocab/unit/"
       },
-      "cdi:simpleUnitOfMeasure": "Cel",
-      "cdif:uses_Concept": [
+      "cdif:simpleUnitOfMeasure": "Cel",
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/TEMPST01/"
         }
@@ -875,7 +875,7 @@ physical mappings.
       "schema:url": "http://example.com/resource?foo=bar#stone",
       "schema:identifier": "ex:OjHgIDO",
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "xsd:float",
+      "cdif:hasIntendedDataType": "xsd:float",
       "cdif:role": "Dimension",
       "cdif:name": [
         "jzgZCegiTFYBSmsSh"
@@ -883,7 +883,7 @@ physical mappings.
       "cdif:displayLabel": [
         "Measurement Depth"
       ],
-      "cdi:simpleUnitOfMeasure": "m",
+      "cdif:simpleUnitOfMeasure": "m",
       "cdif:qualifies": {
         "@id": "ex:KJTFKurNFu"
       }
@@ -1632,16 +1632,16 @@ physical mappings.
         "spdx:algorithm": "SHA256",
         "spdx:checksumValue": "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2"
       },
-      "cdi:characterSet": "UTF-8",
+      "cdif:characterSet": "UTF-8",
       "schema:contentSize": "4.6 MB",
-      "cdi:isDelimited": true,
-      "cdi:delimiter": ",",
-      "cdi:hasHeader": true,
-      "cdi:headerRowCount": 1,
-      "cdi:commentPrefix": "#",
-      "cdi:skipRows": 0,
-      "cdi:skipBlankRows": true,
-      "cdi:quoteCharacter": "\"",
+      "cdif:isDelimited": true,
+      "cdif:delimiter": ",",
+      "cdif:hasHeader": true,
+      "cdif:headerRowCount": 1,
+      "cdif:commentPrefix": "#",
+      "cdif:skipRows": 0,
+      "cdif:skipBlankRows": true,
+      "cdif:quoteCharacter": "\"",
       "schema:additionalProperty": [
         {
           "@type": [
@@ -1673,9 +1673,9 @@ physical mappings.
           "cdif:index": 0,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:nullSequence": "NA",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:nullSequence": "NA",
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:KJTFKurNFu"
           }
         },
@@ -1683,11 +1683,11 @@ physical mappings.
           "cdif:index": 1,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:nullSequence": "-9999",
-          "cdi:defaultValue": "0.0",
-          "cdi:decimalPositions": 4,
-          "cdi:isRequired": false,
-          "cdif:formats_InstanceVariable": {
+          "cdif:nullSequence": "-9999",
+          "cdif:defaultValue": "0.0",
+          "cdif:decimalPositions": 4,
+          "cdif:isRequired": false,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:OjHgIDO"
           }
         }
@@ -1720,21 +1720,21 @@ physical mappings.
         {
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
-          "cdi:locator": "/measurements/wavelength",
-          "cdi:nullSequence": "NaN",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:locator": "/measurements/wavelength",
+          "cdif:nullSequence": "NaN",
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:KJTFKurNFu"
           }
         },
         {
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
-          "cdi:locator": "/measurements/intensity",
-          "cdi:scale": 1000,
-          "cdi:decimalPositions": 6,
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:locator": "/measurements/intensity",
+          "cdif:scale": 1000,
+          "cdif:decimalPositions": 6,
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:OjHgIDO"
           }
         }
@@ -1807,19 +1807,19 @@ physical mappings.
             "schema:encodingFormat": [
               "text/csv"
             ],
-            "cdi:characterSet": "UTF-8",
+            "cdif:characterSet": "UTF-8",
             "schema:contentSize": "0.8 MB",
-            "cdi:isDelimited": true,
-            "cdi:delimiter": ",",
-            "cdi:hasHeader": true,
-            "cdi:headerRowCount": 1,
+            "cdif:isDelimited": true,
+            "cdif:delimiter": ",",
+            "cdif:hasHeader": true,
+            "cdif:headerRowCount": 1,
             "cdif:hasPhysicalMapping": [
               {
                 "cdif:index": 0,
                 "cdif:format": "decimal",
                 "cdif:physicalDataType": "float64",
-                "cdi:isRequired": true,
-                "cdif:formats_InstanceVariable": {
+                "cdif:isRequired": true,
+                "cdif:formatsInstanceVariable": {
                   "@id": "ex:KJTFKurNFu"
                 }
               },
@@ -1827,8 +1827,8 @@ physical mappings.
                 "cdif:index": 1,
                 "cdif:format": "decimal",
                 "cdif:physicalDataType": "float64",
-                "cdi:isRequired": false,
-                "cdif:formats_InstanceVariable": {
+                "cdif:isRequired": false,
+                "cdif:formatsInstanceVariable": {
                   "@id": "ex:OjHgIDO"
                 }
               }
@@ -1901,7 +1901,7 @@ physical mappings.
       "schema:url": "http://example.com/resource?foo=bar#furlong",
       "schema:identifier": "ex:KJTFKurNFu",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "cdif:name": [
         "RbMivCtraTmzms"
@@ -1917,8 +1917,8 @@ physical mappings.
         "schema:identifier": "http://qudt.org/vocab/unit/DEG_C",
         "schema:inDefinedTermSet": "http://qudt.org/vocab/unit/"
       },
-      "cdi:simpleUnitOfMeasure": "Cel",
-      "cdif:uses_Concept": [
+      "cdif:simpleUnitOfMeasure": "Cel",
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/TEMPST01/"
         }
@@ -1965,7 +1965,7 @@ physical mappings.
       "schema:url": "http://example.com/resource?foo=bar#stone",
       "schema:identifier": "ex:OjHgIDO",
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "xsd:float",
+      "cdif:hasIntendedDataType": "xsd:float",
       "cdif:role": "Dimension",
       "cdif:name": [
         "jzgZCegiTFYBSmsSh"
@@ -1973,7 +1973,7 @@ physical mappings.
       "cdif:displayLabel": [
         "Measurement Depth"
       ],
-      "cdi:simpleUnitOfMeasure": "m",
+      "cdif:simpleUnitOfMeasure": "m",
       "cdif:qualifies": {
         "@id": "ex:KJTFKurNFu"
       }
@@ -2293,19 +2293,19 @@ ex:YOPx a schema1:Dataset ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "SHA256" ;
                     spdx:checksumValue "f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3b2a1f6e5" ] ;
-            cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                    cdi:locator "/measurements/wavelength" ;
-                    cdi:nullSequence "NaN" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:KJTFKurNFu ;
+            cdif:hasPhysicalMapping [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable ex:KJTFKurNFu ;
+                    cdif:isRequired true ;
+                    cdif:locator "/measurements/wavelength" ;
+                    cdif:nullSequence "NaN" ;
                     cdif:physicalDataType "float32" ],
-                [ cdi:decimalPositions 6 ;
-                    cdi:isRequired true ;
-                    cdi:locator "/measurements/intensity" ;
-                    cdi:scale 1000 ;
+                [ cdif:decimalPositions 6 ;
                     cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:OjHgIDO ;
-                    cdif:physicalDataType "float32" ] ],
+                    cdif:formatsInstanceVariable ex:OjHgIDO ;
+                    cdif:isRequired true ;
+                    cdif:locator "/measurements/intensity" ;
+                    cdif:physicalDataType "float32" ;
+                    cdif:scale 1000 ] ],
         [ a cdi:PhysicalDataSet,
                 schema1:DataDownload ;
             dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;
@@ -2322,15 +2322,6 @@ ex:YOPx a schema1:Dataset ;
         [ a cdi:PhysicalDataSet,
                 cdi:TabularTextDataSet,
                 schema1:DataDownload ;
-            cdi:characterSet "UTF-8" ;
-            cdi:commentPrefix "#" ;
-            cdi:delimiter "," ;
-            cdi:hasHeader true ;
-            cdi:headerRowCount 1 ;
-            cdi:isDelimited true ;
-            cdi:quoteCharacter "\"" ;
-            cdi:skipBlankRows true ;
-            cdi:skipRows 0 ;
             dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
                     schema1:name "countColumns" ;
@@ -2347,20 +2338,29 @@ ex:YOPx a schema1:Dataset ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "SHA256" ;
                     spdx:checksumValue "a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2" ] ;
-            cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                    cdi:nullSequence "NA" ;
+            cdif:characterSet "UTF-8" ;
+            cdif:commentPrefix "#" ;
+            cdif:delimiter "," ;
+            cdif:hasHeader true ;
+            cdif:hasPhysicalMapping [ cdif:decimalPositions 4 ;
+                    cdif:defaultValue "0.0" ;
                     cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:KJTFKurNFu ;
-                    cdif:index 0 ;
-                    cdif:physicalDataType "float64" ],
-                [ cdi:decimalPositions 4 ;
-                    cdi:defaultValue "0.0" ;
-                    cdi:isRequired false ;
-                    cdi:nullSequence "-9999" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:OjHgIDO ;
+                    cdif:formatsInstanceVariable ex:OjHgIDO ;
                     cdif:index 1 ;
-                    cdif:physicalDataType "float64" ] ],
+                    cdif:isRequired false ;
+                    cdif:nullSequence "-9999" ;
+                    cdif:physicalDataType "float64" ],
+                [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable ex:KJTFKurNFu ;
+                    cdif:index 0 ;
+                    cdif:isRequired true ;
+                    cdif:nullSequence "NA" ;
+                    cdif:physicalDataType "float64" ] ;
+            cdif:headerRowCount 1 ;
+            cdif:isDelimited true ;
+            cdif:quoteCharacter "\"" ;
+            cdif:skipBlankRows true ;
+            cdif:skipRows 0 ],
         [ a schema1:WebAPI ;
             schema1:documentation [ a schema1:CreativeWork,
                         dcat:Relationship ;
@@ -2386,26 +2386,26 @@ ex:YOPx a schema1:Dataset ;
                     schema1:result [ a cdi:PhysicalDataSet,
                                 cdi:TabularTextDataSet,
                                 schema1:DataDownload ;
-                            cdi:characterSet "UTF-8" ;
-                            cdi:delimiter "," ;
-                            cdi:hasHeader true ;
-                            cdi:headerRowCount 1 ;
-                            cdi:isDelimited true ;
                             dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;
                             schema1:contentSize "0.8 MB" ;
                             schema1:contentUrl "http://example.com/api/v1/collections/geochem/items?f=csv" ;
                             schema1:encodingFormat "text/csv" ;
                             schema1:name "Geochemistry query results" ;
-                            cdif:hasPhysicalMapping [ cdi:isRequired false ;
-                                    cdif:format "decimal" ;
-                                    cdif:formats_InstanceVariable ex:OjHgIDO ;
+                            cdif:characterSet "UTF-8" ;
+                            cdif:delimiter "," ;
+                            cdif:hasHeader true ;
+                            cdif:hasPhysicalMapping [ cdif:format "decimal" ;
+                                    cdif:formatsInstanceVariable ex:OjHgIDO ;
                                     cdif:index 1 ;
+                                    cdif:isRequired false ;
                                     cdif:physicalDataType "float64" ],
-                                [ cdi:isRequired true ;
-                                    cdif:format "decimal" ;
-                                    cdif:formats_InstanceVariable ex:KJTFKurNFu ;
+                                [ cdif:format "decimal" ;
+                                    cdif:formatsInstanceVariable ex:KJTFKurNFu ;
                                     cdif:index 0 ;
-                                    cdif:physicalDataType "float64" ] ] ;
+                                    cdif:isRequired true ;
+                                    cdif:physicalDataType "float64" ] ;
+                            cdif:headerRowCount 1 ;
+                            cdif:isDelimited true ] ;
                     schema1:target [ a schema1:EntryPoint ;
                             schema1:contentType "application/geo+json",
                                 "text/csv" ;
@@ -2626,8 +2626,6 @@ ex:xblzSwEYJKBPpkK a schema1:Organization ;
 
 ex:OjHgIDO a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:float" ;
-    cdi:simpleUnitOfMeasure "m" ;
     schema1:description "RGKBMBkScTTNQ" ;
     schema1:identifier "ex:OjHgIDO" ;
     schema1:maxValue 7.4e+01 ;
@@ -2647,15 +2645,15 @@ ex:OjHgIDO a cdi:InstanceVariable,
     schema1:unitText "stone" ;
     schema1:url "http://example.com/resource?foo=bar#stone" ;
     cdif:displayLabel "Measurement Depth" ;
+    cdif:hasIntendedDataType "xsd:float" ;
     cdif:name "jzgZCegiTFYBSmsSh" ;
     cdif:physicalDataType "float32" ;
     cdif:qualifies ex:KJTFKurNFu ;
-    cdif:role "Dimension" .
+    cdif:role "Dimension" ;
+    cdif:simpleUnitOfMeasure "m" .
 
 ex:KJTFKurNFu a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
-    cdi:simpleUnitOfMeasure "Cel" ;
     schema1:description "EcbPmKQnMCgWozw" ;
     schema1:identifier "ex:KJTFKurNFu" ;
     schema1:maxValue 9.8e+01 ;
@@ -2672,10 +2670,12 @@ ex:KJTFKurNFu a cdi:InstanceVariable,
             schema1:inDefinedTermSet "http://qudt.org/vocab/unit/" ;
             schema1:name "degree Celsius" ] ;
     cdif:displayLabel "Sea Water Temperature" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:name "RbMivCtraTmzms" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
-    cdif:uses_Concept <http://vocab.nerc.ac.uk/collection/P01/current/TEMPST01/> .
+    cdif:simpleUnitOfMeasure "Cel" ;
+    cdif:usesConcept <http://vocab.nerc.ac.uk/collection/P01/current/TEMPST01/> .
 
 
 ```
@@ -2686,7 +2686,7 @@ Gridded sea-water temperature in a single NetCDF file. The distribution is
 typed as cdi:StructuredDataSet and the four dimension variables (time, depth,
 latitude, longitude) plus the temperature measure are declared as
 InstanceVariables with cdif:role of Dimension or Measure. Physical mappings
-use cdi:locator to point at the NetCDF variable paths.
+use cdif:locator to point at the NetCDF variable paths.
 #### json
 ```json
 {
@@ -2768,48 +2768,48 @@ use cdi:locator to point at the NetCDF variable paths.
       },
       "cdif:hasPhysicalMapping": [
         {
-          "cdi:locator": "/time",
+          "cdif:locator": "/time",
           "cdif:format": "days since 2024-01-01",
           "cdif:physicalDataType": "int32",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-time"
           }
         },
         {
-          "cdi:locator": "/depth",
+          "cdif:locator": "/depth",
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-depth"
           }
         },
         {
-          "cdi:locator": "/lat",
+          "cdif:locator": "/lat",
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-lat"
           }
         },
         {
-          "cdi:locator": "/lon",
+          "cdif:locator": "/lon",
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-lon"
           }
         },
         {
-          "cdi:locator": "/temperature",
+          "cdif:locator": "/temperature",
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
-          "cdi:nullSequence": "NaN",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:nullSequence": "NaN",
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-temperature"
           }
         }
@@ -2826,7 +2826,7 @@ use cdi:locator to point at the NetCDF variable paths.
       "schema:name": "time",
       "schema:description": "Mid-month timestamp of the monthly mean field.",
       "cdif:physicalDataType": "int32",
-      "cdi:intendedDataType": "xsd:date",
+      "cdif:hasIntendedDataType": "xsd:date",
       "cdif:role": "Dimension",
       "cdif:displayLabel": [
         "Time"
@@ -2849,7 +2849,7 @@ use cdi:locator to point at the NetCDF variable paths.
       "schema:name": "depth",
       "schema:description": "Standard ocean depth level below sea surface.",
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "xsd:float",
+      "cdif:hasIntendedDataType": "xsd:float",
       "cdif:role": "Dimension",
       "schema:minValue": 0.0,
       "schema:maxValue": 4000.0,
@@ -2857,7 +2857,7 @@ use cdi:locator to point at the NetCDF variable paths.
         "Depth below sea surface"
       ],
       "cdif:simpleUnitOfMeasure": "m",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/DEPHPR01/"
         }
@@ -2872,7 +2872,7 @@ use cdi:locator to point at the NetCDF variable paths.
       "schema:name": "latitude",
       "schema:description": "Cell-centre latitude (WGS84).",
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "xsd:float",
+      "cdif:hasIntendedDataType": "xsd:float",
       "cdif:role": "Dimension",
       "schema:minValue": 41.0,
       "schema:maxValue": 45.0,
@@ -2880,7 +2880,7 @@ use cdi:locator to point at the NetCDF variable paths.
         "Latitude"
       ],
       "cdif:simpleUnitOfMeasure": "deg",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P02/current/SDN_LAT/"
         }
@@ -2895,7 +2895,7 @@ use cdi:locator to point at the NetCDF variable paths.
       "schema:name": "longitude",
       "schema:description": "Cell-centre longitude (WGS84).",
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "xsd:float",
+      "cdif:hasIntendedDataType": "xsd:float",
       "cdif:role": "Dimension",
       "schema:minValue": -71.0,
       "schema:maxValue": -65.0,
@@ -2903,7 +2903,7 @@ use cdi:locator to point at the NetCDF variable paths.
         "Longitude"
       ],
       "cdif:simpleUnitOfMeasure": "deg",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P02/current/SDN_LON/"
         }
@@ -2924,7 +2924,7 @@ use cdi:locator to point at the NetCDF variable paths.
         }
       ],
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "xsd:float",
+      "cdif:hasIntendedDataType": "xsd:float",
       "cdif:role": "Measure",
       "schema:minValue": -2.0,
       "schema:maxValue": 28.0,
@@ -2939,7 +2939,7 @@ use cdi:locator to point at the NetCDF variable paths.
         "schema:identifier": "http://qudt.org/vocab/unit/DEG_C"
       },
       "cdif:simpleUnitOfMeasure": "Cel",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/TEMPST01/"
         }
@@ -3083,48 +3083,48 @@ use cdi:locator to point at the NetCDF variable paths.
       },
       "cdif:hasPhysicalMapping": [
         {
-          "cdi:locator": "/time",
+          "cdif:locator": "/time",
           "cdif:format": "days since 2024-01-01",
           "cdif:physicalDataType": "int32",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-time"
           }
         },
         {
-          "cdi:locator": "/depth",
+          "cdif:locator": "/depth",
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-depth"
           }
         },
         {
-          "cdi:locator": "/lat",
+          "cdif:locator": "/lat",
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-lat"
           }
         },
         {
-          "cdi:locator": "/lon",
+          "cdif:locator": "/lon",
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-lon"
           }
         },
         {
-          "cdi:locator": "/temperature",
+          "cdif:locator": "/temperature",
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
-          "cdi:nullSequence": "NaN",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:nullSequence": "NaN",
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-temperature"
           }
         }
@@ -3141,7 +3141,7 @@ use cdi:locator to point at the NetCDF variable paths.
       "schema:name": "time",
       "schema:description": "Mid-month timestamp of the monthly mean field.",
       "cdif:physicalDataType": "int32",
-      "cdi:intendedDataType": "xsd:date",
+      "cdif:hasIntendedDataType": "xsd:date",
       "cdif:role": "Dimension",
       "cdif:displayLabel": [
         "Time"
@@ -3164,7 +3164,7 @@ use cdi:locator to point at the NetCDF variable paths.
       "schema:name": "depth",
       "schema:description": "Standard ocean depth level below sea surface.",
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "xsd:float",
+      "cdif:hasIntendedDataType": "xsd:float",
       "cdif:role": "Dimension",
       "schema:minValue": 0.0,
       "schema:maxValue": 4000.0,
@@ -3172,7 +3172,7 @@ use cdi:locator to point at the NetCDF variable paths.
         "Depth below sea surface"
       ],
       "cdif:simpleUnitOfMeasure": "m",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/DEPHPR01/"
         }
@@ -3187,7 +3187,7 @@ use cdi:locator to point at the NetCDF variable paths.
       "schema:name": "latitude",
       "schema:description": "Cell-centre latitude (WGS84).",
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "xsd:float",
+      "cdif:hasIntendedDataType": "xsd:float",
       "cdif:role": "Dimension",
       "schema:minValue": 41.0,
       "schema:maxValue": 45.0,
@@ -3195,7 +3195,7 @@ use cdi:locator to point at the NetCDF variable paths.
         "Latitude"
       ],
       "cdif:simpleUnitOfMeasure": "deg",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P02/current/SDN_LAT/"
         }
@@ -3210,7 +3210,7 @@ use cdi:locator to point at the NetCDF variable paths.
       "schema:name": "longitude",
       "schema:description": "Cell-centre longitude (WGS84).",
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "xsd:float",
+      "cdif:hasIntendedDataType": "xsd:float",
       "cdif:role": "Dimension",
       "schema:minValue": -71.0,
       "schema:maxValue": -65.0,
@@ -3218,7 +3218,7 @@ use cdi:locator to point at the NetCDF variable paths.
         "Longitude"
       ],
       "cdif:simpleUnitOfMeasure": "deg",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P02/current/SDN_LON/"
         }
@@ -3239,7 +3239,7 @@ use cdi:locator to point at the NetCDF variable paths.
         }
       ],
       "cdif:physicalDataType": "float32",
-      "cdi:intendedDataType": "xsd:float",
+      "cdif:hasIntendedDataType": "xsd:float",
       "cdif:role": "Measure",
       "schema:minValue": -2.0,
       "schema:maxValue": 28.0,
@@ -3254,7 +3254,7 @@ use cdi:locator to point at the NetCDF variable paths.
         "schema:identifier": "http://qudt.org/vocab/unit/DEG_C"
       },
       "cdif:simpleUnitOfMeasure": "Cel",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/TEMPST01/"
         }
@@ -3334,32 +3334,32 @@ ex:gom-temp-cube-2025 a schema1:Dataset ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "SHA256" ;
                     spdx:checksumValue "9f3c1a0b4e8d2f1e7a6c5b4d3a2918f0e1d2c3b4a5968778a9b0c1d2e3f40516" ] ;
-            cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                    cdi:locator "/depth" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-depth ;
+            cdif:hasPhysicalMapping [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable ex:var-depth ;
+                    cdif:isRequired true ;
+                    cdif:locator "/depth" ;
                     cdif:physicalDataType "float32" ],
-                [ cdi:isRequired true ;
-                    cdi:locator "/time" ;
-                    cdif:format "days since 2024-01-01" ;
-                    cdif:formats_InstanceVariable ex:var-time ;
-                    cdif:physicalDataType "int32" ],
-                [ cdi:isRequired true ;
-                    cdi:locator "/lat" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-lat ;
+                [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable ex:var-lat ;
+                    cdif:isRequired true ;
+                    cdif:locator "/lat" ;
                     cdif:physicalDataType "float32" ],
-                [ cdi:isRequired true ;
-                    cdi:locator "/lon" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-lon ;
+                [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable ex:var-lon ;
+                    cdif:isRequired true ;
+                    cdif:locator "/lon" ;
                     cdif:physicalDataType "float32" ],
-                [ cdi:isRequired true ;
-                    cdi:locator "/temperature" ;
-                    cdi:nullSequence "NaN" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-temperature ;
-                    cdif:physicalDataType "float32" ] ] ;
+                [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable ex:var-temperature ;
+                    cdif:isRequired true ;
+                    cdif:locator "/temperature" ;
+                    cdif:nullSequence "NaN" ;
+                    cdif:physicalDataType "float32" ],
+                [ cdif:format "days since 2024-01-01" ;
+                    cdif:formatsInstanceVariable ex:var-time ;
+                    cdif:isRequired true ;
+                    cdif:locator "/time" ;
+                    cdif:physicalDataType "int32" ] ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID <https://doi.org> ;
             schema1:url "https://doi.org/10.5281/zenodo.4242424" ;
@@ -3394,46 +3394,45 @@ ex:gom-temp-cube-2025 a schema1:Dataset ;
 
 ex:var-depth a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:float" ;
     schema1:description "Standard ocean depth level below sea surface." ;
     schema1:maxValue 4e+03 ;
     schema1:minValue 0e+00 ;
     schema1:name "depth" ;
     cdif:displayLabel "Depth below sea surface" ;
+    cdif:hasIntendedDataType "xsd:float" ;
     cdif:physicalDataType "float32" ;
     cdif:role "Dimension" ;
     cdif:simpleUnitOfMeasure "m" ;
-    cdif:uses_Concept <http://vocab.nerc.ac.uk/collection/P01/current/DEPHPR01/> .
+    cdif:usesConcept <http://vocab.nerc.ac.uk/collection/P01/current/DEPHPR01/> .
 
 ex:var-lat a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:float" ;
     schema1:description "Cell-centre latitude (WGS84)." ;
     schema1:maxValue 4.5e+01 ;
     schema1:minValue 4.1e+01 ;
     schema1:name "latitude" ;
     cdif:displayLabel "Latitude" ;
+    cdif:hasIntendedDataType "xsd:float" ;
     cdif:physicalDataType "float32" ;
     cdif:role "Dimension" ;
     cdif:simpleUnitOfMeasure "deg" ;
-    cdif:uses_Concept <http://vocab.nerc.ac.uk/collection/P02/current/SDN_LAT/> .
+    cdif:usesConcept <http://vocab.nerc.ac.uk/collection/P02/current/SDN_LAT/> .
 
 ex:var-lon a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:float" ;
     schema1:description "Cell-centre longitude (WGS84)." ;
     schema1:maxValue -6.5e+01 ;
     schema1:minValue -7.1e+01 ;
     schema1:name "longitude" ;
     cdif:displayLabel "Longitude" ;
+    cdif:hasIntendedDataType "xsd:float" ;
     cdif:physicalDataType "float32" ;
     cdif:role "Dimension" ;
     cdif:simpleUnitOfMeasure "deg" ;
-    cdif:uses_Concept <http://vocab.nerc.ac.uk/collection/P02/current/SDN_LON/> .
+    cdif:usesConcept <http://vocab.nerc.ac.uk/collection/P02/current/SDN_LON/> .
 
 ex:var-temperature a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:float" ;
     schema1:description "Monthly mean in-situ sea-water temperature for the cell." ;
     schema1:maxValue 2.8e+01 ;
     schema1:measurementTechnique "Optimal interpolation of CTD and ARGO float observations" ;
@@ -3444,20 +3443,21 @@ ex:var-temperature a cdi:InstanceVariable,
             schema1:identifier "http://qudt.org/vocab/unit/DEG_C" ;
             schema1:name "degree Celsius" ] ;
     cdif:displayLabel "Sea-water temperature" ;
+    cdif:hasIntendedDataType "xsd:float" ;
     cdif:physicalDataType "float32" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "Cel" ;
-    cdif:uses_Concept <http://vocab.nerc.ac.uk/collection/P01/current/TEMPST01/> .
+    cdif:usesConcept <http://vocab.nerc.ac.uk/collection/P01/current/TEMPST01/> .
 
 ex:var-time a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:date" ;
     schema1:description "Mid-month timestamp of the monthly mean field." ;
     schema1:name "time" ;
     cdif:describedUnitOfMeasure [ a schema1:DefinedTerm ;
             schema1:identifier "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian" ;
             schema1:name "days since 2024-01-01" ] ;
     cdif:displayLabel "Time" ;
+    cdif:hasIntendedDataType "xsd:date" ;
     cdif:physicalDataType "int32" ;
     cdif:role "Dimension" ;
     cdif:simpleUnitOfMeasure "d" .
@@ -3474,7 +3474,7 @@ Monthly water-quality observations in wide form: one row per (station,
 sample_date) and one column per measured parameter. Distribution is typed as
 cdi:TabularTextDataSet. InstanceVariable roles are UnitIdentifier (station),
 Attribute (date), and Measure (pH, temperature, salinity, dissolved oxygen).
-cdif:has_PrimaryKey wires the (station, sample_date) composite key.
+cdif:hasPrimaryKey wires the (station, sample_date) composite key.
 #### json
 ```json
 {
@@ -3546,7 +3546,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
       "schema:encodingFormat": [
         "text/csv"
       ],
-      "cdi:characterSet": "UTF-8",
+      "cdif:characterSet": "UTF-8",
       "schema:contentSize": "312 KB",
       "spdx:checksum": {
         "@type": [
@@ -3555,12 +3555,12 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
         "spdx:algorithm": "SHA256",
         "spdx:checksumValue": "2c8e4f1a6d7b9c0e3f5a1b2c4d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e"
       },
-      "cdi:isDelimited": true,
-      "cdi:delimiter": ",",
-      "cdi:hasHeader": true,
-      "cdi:headerRowCount": 1,
-      "cdi:quoteCharacter": "\"",
-      "cdi:skipBlankRows": true,
+      "cdif:isDelimited": true,
+      "cdif:delimiter": ",",
+      "cdif:hasHeader": true,
+      "cdif:headerRowCount": 1,
+      "cdif:quoteCharacter": "\"",
+      "cdif:skipBlankRows": true,
       "schema:additionalProperty": [
         {
           "@type": [
@@ -3588,8 +3588,8 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-station"
           }
         },
@@ -3597,8 +3597,8 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
           "cdif:index": 1,
           "cdif:format": "YYYY-MM-DD",
           "cdif:physicalDataType": "date",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-sample-date"
           }
         },
@@ -3606,9 +3606,9 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:decimalPositions": 2,
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:decimalPositions": 2,
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-ph"
           }
         },
@@ -3616,9 +3616,9 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
           "cdif:index": 3,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:decimalPositions": 2,
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:decimalPositions": 2,
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-temperature"
           }
         },
@@ -3626,9 +3626,9 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
           "cdif:index": 4,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:decimalPositions": 3,
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:decimalPositions": 3,
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-salinity"
           }
         },
@@ -3636,9 +3636,9 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
           "cdif:index": 5,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:decimalPositions": 2,
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:decimalPositions": 2,
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-oxygen"
           }
         }
@@ -3655,7 +3655,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
       "schema:name": "station_id",
       "schema:description": "Monitoring station identifier; primary key component.",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "xsd:string",
+      "cdif:hasIntendedDataType": "xsd:string",
       "cdif:role": "UnitIdentifier",
       "cdif:displayLabel": [
         "Monitoring station"
@@ -3670,7 +3670,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
       "schema:name": "sample_date",
       "schema:description": "Date the water sample was collected; primary key component.",
       "cdif:physicalDataType": "date",
-      "cdi:intendedDataType": "xsd:date",
+      "cdif:hasIntendedDataType": "xsd:date",
       "cdif:role": "Dimension",
       "cdif:displayLabel": [
         "Sampling date"
@@ -3691,7 +3691,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
         }
       ],
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 14.0,
@@ -3699,7 +3699,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
         "pH"
       ],
       "cdif:simpleUnitOfMeasure": "1",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/"
         }
@@ -3715,7 +3715,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
       "schema:description": "Sea-water temperature at sample depth.",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": -2.0,
       "schema:maxValue": 30.0,
@@ -3741,7 +3741,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
       "schema:description": "Practical salinity (PSU).",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 42.0,
@@ -3749,7 +3749,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
         "Practical salinity"
       ],
       "cdif:simpleUnitOfMeasure": "1",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/PSALST01/"
         }
@@ -3765,7 +3765,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
       "schema:description": "Dissolved oxygen concentration in water.",
       "schema:measurementTechnique": "Optode sensor",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 15.0,
@@ -3782,7 +3782,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
       "cdif:simpleUnitOfMeasure": "mg/L"
     }
   ],
-  "cdif:has_PrimaryKey": {
+  "cdif:hasPrimaryKey": {
     "@type": [
       "cdif:PrimaryKey"
     ],
@@ -3792,19 +3792,19 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var-station"
         },
-        "cdi:value": 1
+        "cdif:value": 1
       },
       {
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var-sample-date"
         },
-        "cdi:value": 2
+        "cdif:value": 2
       }
     ]
   },
@@ -3940,7 +3940,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
       "schema:encodingFormat": [
         "text/csv"
       ],
-      "cdi:characterSet": "UTF-8",
+      "cdif:characterSet": "UTF-8",
       "schema:contentSize": "312 KB",
       "spdx:checksum": {
         "@type": [
@@ -3949,12 +3949,12 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
         "spdx:algorithm": "SHA256",
         "spdx:checksumValue": "2c8e4f1a6d7b9c0e3f5a1b2c4d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e"
       },
-      "cdi:isDelimited": true,
-      "cdi:delimiter": ",",
-      "cdi:hasHeader": true,
-      "cdi:headerRowCount": 1,
-      "cdi:quoteCharacter": "\"",
-      "cdi:skipBlankRows": true,
+      "cdif:isDelimited": true,
+      "cdif:delimiter": ",",
+      "cdif:hasHeader": true,
+      "cdif:headerRowCount": 1,
+      "cdif:quoteCharacter": "\"",
+      "cdif:skipBlankRows": true,
       "schema:additionalProperty": [
         {
           "@type": [
@@ -3986,8 +3986,8 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-station"
           }
         },
@@ -3995,8 +3995,8 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
           "cdif:index": 1,
           "cdif:format": "YYYY-MM-DD",
           "cdif:physicalDataType": "date",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-sample-date"
           }
         },
@@ -4004,9 +4004,9 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:decimalPositions": 2,
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:decimalPositions": 2,
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-ph"
           }
         },
@@ -4014,9 +4014,9 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
           "cdif:index": 3,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:decimalPositions": 2,
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:decimalPositions": 2,
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-temperature"
           }
         },
@@ -4024,9 +4024,9 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
           "cdif:index": 4,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:decimalPositions": 3,
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:decimalPositions": 3,
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-salinity"
           }
         },
@@ -4034,9 +4034,9 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
           "cdif:index": 5,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:decimalPositions": 2,
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:decimalPositions": 2,
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-oxygen"
           }
         }
@@ -4053,7 +4053,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
       "schema:name": "station_id",
       "schema:description": "Monitoring station identifier; primary key component.",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "xsd:string",
+      "cdif:hasIntendedDataType": "xsd:string",
       "cdif:role": "UnitIdentifier",
       "cdif:displayLabel": [
         "Monitoring station"
@@ -4068,7 +4068,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
       "schema:name": "sample_date",
       "schema:description": "Date the water sample was collected; primary key component.",
       "cdif:physicalDataType": "date",
-      "cdi:intendedDataType": "xsd:date",
+      "cdif:hasIntendedDataType": "xsd:date",
       "cdif:role": "Dimension",
       "cdif:displayLabel": [
         "Sampling date"
@@ -4089,7 +4089,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
         }
       ],
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 14.0,
@@ -4097,7 +4097,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
         "pH"
       ],
       "cdif:simpleUnitOfMeasure": "1",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/"
         }
@@ -4113,7 +4113,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
       "schema:description": "Sea-water temperature at sample depth.",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": -2.0,
       "schema:maxValue": 30.0,
@@ -4139,7 +4139,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
       "schema:description": "Practical salinity (PSU).",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 42.0,
@@ -4147,7 +4147,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
         "Practical salinity"
       ],
       "cdif:simpleUnitOfMeasure": "1",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/PSALST01/"
         }
@@ -4163,7 +4163,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
       "schema:description": "Dissolved oxygen concentration in water.",
       "schema:measurementTechnique": "Optode sensor",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 15.0,
@@ -4180,7 +4180,7 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
       "cdif:simpleUnitOfMeasure": "mg/L"
     }
   ],
-  "cdif:has_PrimaryKey": {
+  "cdif:hasPrimaryKey": {
     "@type": [
       "cdif:PrimaryKey"
     ],
@@ -4190,19 +4190,19 @@ cdif:has_PrimaryKey wires the (station, sample_date) composite key.
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var-station"
         },
-        "cdi:value": 1
+        "cdif:value": 1
       },
       {
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var-sample-date"
         },
-        "cdi:value": 2
+        "cdif:value": 2
       }
     ]
   },
@@ -4277,13 +4277,6 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
     schema1:distribution [ a cdi:PhysicalDataSet,
                 cdi:TabularTextDataSet,
                 schema1:DataDownload ;
-            cdi:characterSet "UTF-8" ;
-            cdi:delimiter "," ;
-            cdi:hasHeader true ;
-            cdi:headerRowCount 1 ;
-            cdi:isDelimited true ;
-            cdi:quoteCharacter "\"" ;
-            cdi:skipBlankRows true ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
                     schema1:name "countRows" ;
                     schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
@@ -4299,40 +4292,47 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "SHA256" ;
                     spdx:checksumValue "2c8e4f1a6d7b9c0e3f5a1b2c4d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e" ] ;
-            cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                    cdif:format "YYYY-MM-DD" ;
-                    cdif:formats_InstanceVariable ex:var-sample-date ;
+            cdif:characterSet "UTF-8" ;
+            cdif:delimiter "," ;
+            cdif:hasHeader true ;
+            cdif:hasPhysicalMapping [ cdif:format "YYYY-MM-DD" ;
+                    cdif:formatsInstanceVariable ex:var-sample-date ;
                     cdif:index 1 ;
+                    cdif:isRequired true ;
                     cdif:physicalDataType "date" ],
-                [ cdi:decimalPositions 2 ;
-                    cdi:nullSequence "NA" ;
+                [ cdif:decimalPositions 2 ;
                     cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-oxygen ;
+                    cdif:formatsInstanceVariable ex:var-oxygen ;
                     cdif:index 5 ;
+                    cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdi:decimalPositions 3 ;
-                    cdi:nullSequence "NA" ;
+                [ cdif:decimalPositions 2 ;
                     cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-salinity ;
-                    cdif:index 4 ;
-                    cdif:physicalDataType "float64" ],
-                [ cdi:decimalPositions 2 ;
-                    cdi:nullSequence "NA" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-ph ;
+                    cdif:formatsInstanceVariable ex:var-ph ;
                     cdif:index 2 ;
+                    cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdi:decimalPositions 2 ;
-                    cdi:nullSequence "NA" ;
+                [ cdif:decimalPositions 2 ;
                     cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-temperature ;
+                    cdif:formatsInstanceVariable ex:var-temperature ;
                     cdif:index 3 ;
+                    cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdi:isRequired true ;
-                    cdif:format "string" ;
-                    cdif:formats_InstanceVariable ex:var-station ;
+                [ cdif:decimalPositions 3 ;
+                    cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable ex:var-salinity ;
+                    cdif:index 4 ;
+                    cdif:nullSequence "NA" ;
+                    cdif:physicalDataType "float64" ],
+                [ cdif:format "string" ;
+                    cdif:formatsInstanceVariable ex:var-station ;
                     cdif:index 0 ;
-                    cdif:physicalDataType "string" ] ] ;
+                    cdif:isRequired true ;
+                    cdif:physicalDataType "string" ] ;
+            cdif:headerRowCount 1 ;
+            cdif:isDelimited true ;
+            cdif:quoteCharacter "\"" ;
+            cdif:skipBlankRows true ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID <https://doi.org> ;
             schema1:url "https://doi.org/10.5281/zenodo.5151515" ;
@@ -4360,7 +4360,7 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
         ex:var-station,
         ex:var-temperature ;
     schema1:version "2025.10" ;
-    cdif:has_PrimaryKey <https://example.org/gom-water-quality-wide-2025/pk> .
+    cdif:hasPrimaryKey <https://example.org/gom-water-quality-wide-2025/pk> .
 
 <https://example.org/gom-water-quality-wide-2025/catalog-record> a schema1:Dataset ;
     dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
@@ -4372,15 +4372,14 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
 
 <https://example.org/gom-water-quality-wide-2025/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes ex:var-sample-date ;
-            cdi:value 2 ],
+            cdif:indexes ex:var-sample-date ;
+            cdif:value 2 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes ex:var-station ;
-            cdi:value 1 ] .
+            cdif:indexes ex:var-station ;
+            cdif:value 1 ] .
 
 ex:var-oxygen a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Dissolved oxygen concentration in water." ;
     schema1:maxValue 1.5e+01 ;
     schema1:measurementTechnique "Optode sensor" ;
@@ -4390,13 +4389,13 @@ ex:var-oxygen a cdi:InstanceVariable,
             schema1:identifier "http://qudt.org/vocab/unit/MilliGM-PER-L" ;
             schema1:name "milligram per litre" ] ;
     cdif:displayLabel "Dissolved oxygen" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "mg/L" .
 
 ex:var-ph a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "pH of the water sample (unitless)." ;
     schema1:maxValue 1.4e+01 ;
     schema1:measurementTechnique "Glass electrode, two-point calibration" ;
@@ -4404,28 +4403,28 @@ ex:var-ph a cdi:InstanceVariable,
     schema1:name "ph" ;
     schema1:propertyID <http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/> ;
     cdif:displayLabel "pH" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "1" ;
-    cdif:uses_Concept <http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/> .
+    cdif:usesConcept <http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/> .
 
 ex:var-salinity a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Practical salinity (PSU)." ;
     schema1:maxValue 4.2e+01 ;
     schema1:measurementTechnique "CTD profiler" ;
     schema1:minValue 0e+00 ;
     schema1:name "salinity" ;
     cdif:displayLabel "Practical salinity" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "1" ;
-    cdif:uses_Concept <http://vocab.nerc.ac.uk/collection/P01/current/PSALST01/> .
+    cdif:usesConcept <http://vocab.nerc.ac.uk/collection/P01/current/PSALST01/> .
 
 ex:var-temperature a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Sea-water temperature at sample depth." ;
     schema1:maxValue 3e+01 ;
     schema1:measurementTechnique "CTD profiler" ;
@@ -4435,6 +4434,7 @@ ex:var-temperature a cdi:InstanceVariable,
             schema1:identifier "http://qudt.org/vocab/unit/DEG_C" ;
             schema1:name "degree Celsius" ] ;
     cdif:displayLabel "Sea-water temperature" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "Cel" .
@@ -4444,19 +4444,19 @@ ex:var-temperature a cdi:InstanceVariable,
 
 ex:var-sample-date a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:date" ;
     schema1:description "Date the water sample was collected; primary key component." ;
     schema1:name "sample_date" ;
     cdif:displayLabel "Sampling date" ;
+    cdif:hasIntendedDataType "xsd:date" ;
     cdif:physicalDataType "date" ;
     cdif:role "Dimension" .
 
 ex:var-station a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:string" ;
     schema1:description "Monitoring station identifier; primary key component." ;
     schema1:name "station_id" ;
     cdif:displayLabel "Monitoring station" ;
+    cdif:hasIntendedDataType "xsd:string" ;
     cdif:physicalDataType "string" ;
     cdif:role "UnitIdentifier" .
 
@@ -4533,7 +4533,7 @@ both validate.
       "schema:encodingFormat": [
         "text/csv"
       ],
-      "cdi:characterSet": "UTF-8",
+      "cdif:characterSet": "UTF-8",
       "schema:contentSize": "312 KB",
       "spdx:checksum": {
         "@type": [
@@ -4542,12 +4542,12 @@ both validate.
         "spdx:algorithm": "SHA256",
         "spdx:checksumValue": "2c8e4f1a6d7b9c0e3f5a1b2c4d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e"
       },
-      "cdi:isDelimited": true,
-      "cdi:delimiter": ",",
-      "cdi:hasHeader": true,
-      "cdi:headerRowCount": 1,
-      "cdi:quoteCharacter": "\"",
-      "cdi:skipBlankRows": true,
+      "cdif:isDelimited": true,
+      "cdif:delimiter": ",",
+      "cdif:hasHeader": true,
+      "cdif:headerRowCount": 1,
+      "cdif:quoteCharacter": "\"",
+      "cdif:skipBlankRows": true,
       "schema:additionalProperty": [
         {
           "@type": [
@@ -4575,8 +4575,8 @@ both validate.
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-station"
           }
         },
@@ -4584,8 +4584,8 @@ both validate.
           "cdif:index": 1,
           "cdif:format": "YYYY-MM-DD",
           "cdif:physicalDataType": "date",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-sample-date"
           }
         },
@@ -4593,9 +4593,9 @@ both validate.
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:decimalPositions": 2,
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:decimalPositions": 2,
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-ph"
           }
         },
@@ -4603,9 +4603,9 @@ both validate.
           "cdif:index": 3,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:decimalPositions": 2,
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:decimalPositions": 2,
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-temperature"
           }
         },
@@ -4613,9 +4613,9 @@ both validate.
           "cdif:index": 4,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:decimalPositions": 3,
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:decimalPositions": 3,
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-salinity"
           }
         },
@@ -4623,9 +4623,9 @@ both validate.
           "cdif:index": 5,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:decimalPositions": 2,
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:decimalPositions": 2,
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-oxygen"
           }
         }
@@ -4642,7 +4642,7 @@ both validate.
       "schema:name": "station_id",
       "schema:description": "Monitoring station identifier; primary key component.",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "xsd:string",
+      "cdif:hasIntendedDataType": "xsd:string",
       "cdif:role": "UnitIdentifier",
       "cdif:displayLabel": [
         "Monitoring station"
@@ -4657,7 +4657,7 @@ both validate.
       "schema:name": "sample_date",
       "schema:description": "Date the water sample was collected; primary key component.",
       "cdif:physicalDataType": "date",
-      "cdi:intendedDataType": "xsd:date",
+      "cdif:hasIntendedDataType": "xsd:date",
       "cdif:role": "Dimension",
       "cdif:displayLabel": [
         "Sampling date"
@@ -4678,7 +4678,7 @@ both validate.
         }
       ],
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 14.0,
@@ -4686,7 +4686,7 @@ both validate.
         "pH"
       ],
       "cdif:simpleUnitOfMeasure": "1",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/"
         }
@@ -4702,7 +4702,7 @@ both validate.
       "schema:description": "Sea-water temperature at sample depth.",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": -2.0,
       "schema:maxValue": 30.0,
@@ -4728,7 +4728,7 @@ both validate.
       "schema:description": "Practical salinity (PSU).",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 42.0,
@@ -4736,7 +4736,7 @@ both validate.
         "Practical salinity"
       ],
       "cdif:simpleUnitOfMeasure": "1",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/PSALST01/"
         }
@@ -4752,7 +4752,7 @@ both validate.
       "schema:description": "Dissolved oxygen concentration in water.",
       "schema:measurementTechnique": "Optode sensor",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 15.0,
@@ -4769,7 +4769,7 @@ both validate.
       "cdif:simpleUnitOfMeasure": "mg/L"
     }
   ],
-  "cdif:has_PrimaryKey": {
+  "cdif:hasPrimaryKey": {
     "@type": [
       "cdif:PrimaryKey"
     ],
@@ -4779,19 +4779,19 @@ both validate.
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var-station"
         },
-        "cdi:value": 1
+        "cdif:value": 1
       },
       {
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var-sample-date"
         },
-        "cdi:value": 2
+        "cdif:value": 2
       }
     ]
   },
@@ -4916,7 +4916,7 @@ both validate.
       "schema:encodingFormat": [
         "text/csv"
       ],
-      "cdi:characterSet": "UTF-8",
+      "cdif:characterSet": "UTF-8",
       "schema:contentSize": "312 KB",
       "spdx:checksum": {
         "@type": [
@@ -4925,12 +4925,12 @@ both validate.
         "spdx:algorithm": "SHA256",
         "spdx:checksumValue": "2c8e4f1a6d7b9c0e3f5a1b2c4d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e"
       },
-      "cdi:isDelimited": true,
-      "cdi:delimiter": ",",
-      "cdi:hasHeader": true,
-      "cdi:headerRowCount": 1,
-      "cdi:quoteCharacter": "\"",
-      "cdi:skipBlankRows": true,
+      "cdif:isDelimited": true,
+      "cdif:delimiter": ",",
+      "cdif:hasHeader": true,
+      "cdif:headerRowCount": 1,
+      "cdif:quoteCharacter": "\"",
+      "cdif:skipBlankRows": true,
       "schema:additionalProperty": [
         {
           "@type": [
@@ -4962,8 +4962,8 @@ both validate.
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-station"
           }
         },
@@ -4971,8 +4971,8 @@ both validate.
           "cdif:index": 1,
           "cdif:format": "YYYY-MM-DD",
           "cdif:physicalDataType": "date",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-sample-date"
           }
         },
@@ -4980,9 +4980,9 @@ both validate.
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:decimalPositions": 2,
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:decimalPositions": 2,
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-ph"
           }
         },
@@ -4990,9 +4990,9 @@ both validate.
           "cdif:index": 3,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:decimalPositions": 2,
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:decimalPositions": 2,
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-temperature"
           }
         },
@@ -5000,9 +5000,9 @@ both validate.
           "cdif:index": 4,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:decimalPositions": 3,
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:decimalPositions": 3,
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-salinity"
           }
         },
@@ -5010,9 +5010,9 @@ both validate.
           "cdif:index": 5,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:decimalPositions": 2,
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:decimalPositions": 2,
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-oxygen"
           }
         }
@@ -5029,7 +5029,7 @@ both validate.
       "schema:name": "station_id",
       "schema:description": "Monitoring station identifier; primary key component.",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "xsd:string",
+      "cdif:hasIntendedDataType": "xsd:string",
       "cdif:role": "UnitIdentifier",
       "cdif:displayLabel": [
         "Monitoring station"
@@ -5044,7 +5044,7 @@ both validate.
       "schema:name": "sample_date",
       "schema:description": "Date the water sample was collected; primary key component.",
       "cdif:physicalDataType": "date",
-      "cdi:intendedDataType": "xsd:date",
+      "cdif:hasIntendedDataType": "xsd:date",
       "cdif:role": "Dimension",
       "cdif:displayLabel": [
         "Sampling date"
@@ -5065,7 +5065,7 @@ both validate.
         }
       ],
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 14.0,
@@ -5073,7 +5073,7 @@ both validate.
         "pH"
       ],
       "cdif:simpleUnitOfMeasure": "1",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/"
         }
@@ -5089,7 +5089,7 @@ both validate.
       "schema:description": "Sea-water temperature at sample depth.",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": -2.0,
       "schema:maxValue": 30.0,
@@ -5115,7 +5115,7 @@ both validate.
       "schema:description": "Practical salinity (PSU).",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 42.0,
@@ -5123,7 +5123,7 @@ both validate.
         "Practical salinity"
       ],
       "cdif:simpleUnitOfMeasure": "1",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/PSALST01/"
         }
@@ -5139,7 +5139,7 @@ both validate.
       "schema:description": "Dissolved oxygen concentration in water.",
       "schema:measurementTechnique": "Optode sensor",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 15.0,
@@ -5156,7 +5156,7 @@ both validate.
       "cdif:simpleUnitOfMeasure": "mg/L"
     }
   ],
-  "cdif:has_PrimaryKey": {
+  "cdif:hasPrimaryKey": {
     "@type": [
       "cdif:PrimaryKey"
     ],
@@ -5166,19 +5166,19 @@ both validate.
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var-station"
         },
-        "cdi:value": 1
+        "cdif:value": 1
       },
       {
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var-sample-date"
         },
-        "cdi:value": 2
+        "cdif:value": 2
       }
     ]
   },
@@ -5252,13 +5252,6 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
     schema1:distribution [ a cdi:PhysicalDataSet,
                 cdi:TabularTextDataSet,
                 schema1:DataDownload ;
-            cdi:characterSet "UTF-8" ;
-            cdi:delimiter "," ;
-            cdi:hasHeader true ;
-            cdi:headerRowCount 1 ;
-            cdi:isDelimited true ;
-            cdi:quoteCharacter "\"" ;
-            cdi:skipBlankRows true ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
                     schema1:name "countRows" ;
                     schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
@@ -5274,40 +5267,47 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "SHA256" ;
                     spdx:checksumValue "2c8e4f1a6d7b9c0e3f5a1b2c4d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e" ] ;
-            cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                    cdif:format "YYYY-MM-DD" ;
-                    cdif:formats_InstanceVariable ex:var-sample-date ;
+            cdif:characterSet "UTF-8" ;
+            cdif:delimiter "," ;
+            cdif:hasHeader true ;
+            cdif:hasPhysicalMapping [ cdif:format "YYYY-MM-DD" ;
+                    cdif:formatsInstanceVariable ex:var-sample-date ;
                     cdif:index 1 ;
+                    cdif:isRequired true ;
                     cdif:physicalDataType "date" ],
-                [ cdi:decimalPositions 2 ;
-                    cdi:nullSequence "NA" ;
+                [ cdif:decimalPositions 2 ;
                     cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-oxygen ;
+                    cdif:formatsInstanceVariable ex:var-oxygen ;
                     cdif:index 5 ;
+                    cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdi:decimalPositions 3 ;
-                    cdi:nullSequence "NA" ;
+                [ cdif:decimalPositions 2 ;
                     cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-salinity ;
-                    cdif:index 4 ;
-                    cdif:physicalDataType "float64" ],
-                [ cdi:decimalPositions 2 ;
-                    cdi:nullSequence "NA" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-ph ;
+                    cdif:formatsInstanceVariable ex:var-ph ;
                     cdif:index 2 ;
+                    cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdi:decimalPositions 2 ;
-                    cdi:nullSequence "NA" ;
+                [ cdif:decimalPositions 2 ;
                     cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-temperature ;
+                    cdif:formatsInstanceVariable ex:var-temperature ;
                     cdif:index 3 ;
+                    cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdi:isRequired true ;
-                    cdif:format "string" ;
-                    cdif:formats_InstanceVariable ex:var-station ;
+                [ cdif:decimalPositions 3 ;
+                    cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable ex:var-salinity ;
+                    cdif:index 4 ;
+                    cdif:nullSequence "NA" ;
+                    cdif:physicalDataType "float64" ],
+                [ cdif:format "string" ;
+                    cdif:formatsInstanceVariable ex:var-station ;
                     cdif:index 0 ;
-                    cdif:physicalDataType "string" ] ] ;
+                    cdif:isRequired true ;
+                    cdif:physicalDataType "string" ] ;
+            cdif:headerRowCount 1 ;
+            cdif:isDelimited true ;
+            cdif:quoteCharacter "\"" ;
+            cdif:skipBlankRows true ] ;
     schema1:identifier "https://doi.org/10.5281/zenodo.5151515" ;
     schema1:keywords "Gulf of Maine",
         "monitoring",
@@ -5331,7 +5331,7 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
         ex:var-sample-date,
         ex:var-station,
         ex:var-temperature ;
-    cdif:has_PrimaryKey <https://example.org/gom-water-quality-wide-2025/pk> .
+    cdif:hasPrimaryKey <https://example.org/gom-water-quality-wide-2025/pk> .
 
 <https://example.org/gom-water-quality-wide-2025/catalog-record> a schema1:Dataset ;
     dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
@@ -5343,15 +5343,14 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
 
 <https://example.org/gom-water-quality-wide-2025/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes ex:var-sample-date ;
-            cdi:value 2 ],
+            cdif:indexes ex:var-sample-date ;
+            cdif:value 2 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes ex:var-station ;
-            cdi:value 1 ] .
+            cdif:indexes ex:var-station ;
+            cdif:value 1 ] .
 
 ex:var-oxygen a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Dissolved oxygen concentration in water." ;
     schema1:maxValue 1.5e+01 ;
     schema1:measurementTechnique "Optode sensor" ;
@@ -5361,13 +5360,13 @@ ex:var-oxygen a cdi:InstanceVariable,
             schema1:identifier "http://qudt.org/vocab/unit/MilliGM-PER-L" ;
             schema1:name "milligram per litre" ] ;
     cdif:displayLabel "Dissolved oxygen" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "mg/L" .
 
 ex:var-ph a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "pH of the water sample (unitless)." ;
     schema1:maxValue 1.4e+01 ;
     schema1:measurementTechnique "Glass electrode, two-point calibration" ;
@@ -5375,28 +5374,28 @@ ex:var-ph a cdi:InstanceVariable,
     schema1:name "ph" ;
     schema1:propertyID <http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/> ;
     cdif:displayLabel "pH" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "1" ;
-    cdif:uses_Concept <http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/> .
+    cdif:usesConcept <http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/> .
 
 ex:var-salinity a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Practical salinity (PSU)." ;
     schema1:maxValue 4.2e+01 ;
     schema1:measurementTechnique "CTD profiler" ;
     schema1:minValue 0e+00 ;
     schema1:name "salinity" ;
     cdif:displayLabel "Practical salinity" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "1" ;
-    cdif:uses_Concept <http://vocab.nerc.ac.uk/collection/P01/current/PSALST01/> .
+    cdif:usesConcept <http://vocab.nerc.ac.uk/collection/P01/current/PSALST01/> .
 
 ex:var-temperature a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Sea-water temperature at sample depth." ;
     schema1:maxValue 3e+01 ;
     schema1:measurementTechnique "CTD profiler" ;
@@ -5406,6 +5405,7 @@ ex:var-temperature a cdi:InstanceVariable,
             schema1:identifier "http://qudt.org/vocab/unit/DEG_C" ;
             schema1:name "degree Celsius" ] ;
     cdif:displayLabel "Sea-water temperature" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "Cel" .
@@ -5415,19 +5415,19 @@ ex:var-temperature a cdi:InstanceVariable,
 
 ex:var-sample-date a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:date" ;
     schema1:description "Date the water sample was collected; primary key component." ;
     schema1:name "sample_date" ;
     cdif:displayLabel "Sampling date" ;
+    cdif:hasIntendedDataType "xsd:date" ;
     cdif:physicalDataType "date" ;
     cdif:role "Dimension" .
 
 ex:var-station a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:string" ;
     schema1:description "Monitoring station identifier; primary key component." ;
     schema1:name "station_id" ;
     cdif:displayLabel "Monitoring station" ;
+    cdif:hasIntendedDataType "xsd:string" ;
     cdif:physicalDataType "string" ;
     cdif:role "UnitIdentifier" .
 
@@ -5439,7 +5439,7 @@ ex:var-station a cdi:InstanceVariable,
 The record above reduced to the properties the profile actually demands: ten at
 the root instead of twenty-two, each of the six InstanceVariables cut to @id,
 @type, schema:name and cdif:physicalDataType, and six physical mappings cut to
-cdif:index plus cdif:formats_InstanceVariable. Unlike the hand-written minimal
+cdif:index plus cdif:formatsInstanceVariable. Unlike the hand-written minimal
 record below, this one is a reduction of a specific richer record, so the
 difference between the two files is exactly what the profile treats as optional.
 Note that the floor it reaches is lower than it ought to be: @context,
@@ -5477,41 +5477,41 @@ their contents, so an empty object or array satisfies them.
       "schema:encodingFormat": [
         "text/csv"
       ],
-      "cdi:isDelimited": true,
+      "cdif:isDelimited": true,
       "cdif:hasPhysicalMapping": [
         {
           "cdif:index": 0,
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-station"
           }
         },
         {
           "cdif:index": 1,
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-sample-date"
           }
         },
         {
           "cdif:index": 2,
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-ph"
           }
         },
         {
           "cdif:index": 3,
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-temperature"
           }
         },
         {
           "cdif:index": 4,
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-salinity"
           }
         },
         {
           "cdif:index": 5,
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-oxygen"
           }
         }
@@ -5644,41 +5644,41 @@ their contents, so an empty object or array satisfies them.
       "schema:encodingFormat": [
         "text/csv"
       ],
-      "cdi:isDelimited": true,
+      "cdif:isDelimited": true,
       "cdif:hasPhysicalMapping": [
         {
           "cdif:index": 0,
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-station"
           }
         },
         {
           "cdif:index": 1,
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-sample-date"
           }
         },
         {
           "cdif:index": 2,
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-ph"
           }
         },
         {
           "cdif:index": 3,
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-temperature"
           }
         },
         {
           "cdif:index": 4,
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-salinity"
           }
         },
         {
           "cdif:index": 5,
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-oxygen"
           }
         }
@@ -5783,21 +5783,21 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
     schema1:dateModified "2025-10-20" ;
     schema1:distribution [ a cdi:TabularTextDataSet,
                 schema1:DataDownload ;
-            cdi:isDelimited true ;
             schema1:contentUrl "https://example.org/data/gom-water-quality-wide-2025.csv" ;
             schema1:encodingFormat "text/csv" ;
-            cdif:hasPhysicalMapping [ cdif:formats_InstanceVariable ex:var-ph ;
+            cdif:hasPhysicalMapping [ cdif:formatsInstanceVariable ex:var-ph ;
                     cdif:index 2 ],
-                [ cdif:formats_InstanceVariable ex:var-sample-date ;
+                [ cdif:formatsInstanceVariable ex:var-sample-date ;
                     cdif:index 1 ],
-                [ cdif:formats_InstanceVariable ex:var-temperature ;
+                [ cdif:formatsInstanceVariable ex:var-temperature ;
                     cdif:index 3 ],
-                [ cdif:formats_InstanceVariable ex:var-salinity ;
+                [ cdif:formatsInstanceVariable ex:var-salinity ;
                     cdif:index 4 ],
-                [ cdif:formats_InstanceVariable ex:var-station ;
+                [ cdif:formatsInstanceVariable ex:var-station ;
                     cdif:index 0 ],
-                [ cdif:formats_InstanceVariable ex:var-oxygen ;
-                    cdif:index 5 ] ] ;
+                [ cdif:formatsInstanceVariable ex:var-oxygen ;
+                    cdif:index 5 ] ;
+            cdif:isDelimited true ] ;
     schema1:identifier "https://doi.org/10.5281/zenodo.5151515" ;
     schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
     schema1:name "Gulf of Maine water-quality monitoring stations, 2025 (wide form)" ;
@@ -5932,7 +5932,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:encodingFormat": [
         "text/csv"
       ],
-      "cdi:characterSet": "UTF-8",
+      "cdif:characterSet": "UTF-8",
       "schema:contentSize": "712 KB",
       "spdx:checksum": {
         "@type": [
@@ -5941,12 +5941,12 @@ to them is a Data Structure profile concern, not a data description one.
         "spdx:algorithm": "SHA256",
         "spdx:checksumValue": "8b1a7c3e5d9f0a2b4c6d8e0f1a3b5c7d9e1f2a4b6c8d0e2f4a6b8c0d2e4f6a8b"
       },
-      "cdi:isDelimited": true,
-      "cdi:delimiter": ",",
-      "cdi:hasHeader": true,
-      "cdi:headerRowCount": 1,
-      "cdi:quoteCharacter": "\"",
-      "cdi:skipBlankRows": true,
+      "cdif:isDelimited": true,
+      "cdif:delimiter": ",",
+      "cdif:hasHeader": true,
+      "cdif:headerRowCount": 1,
+      "cdif:quoteCharacter": "\"",
+      "cdif:skipBlankRows": true,
       "schema:additionalProperty": [
         {
           "@type": [
@@ -5974,8 +5974,8 @@ to them is a Data Structure profile concern, not a data description one.
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-station"
           }
         },
@@ -5983,8 +5983,8 @@ to them is a Data Structure profile concern, not a data description one.
           "cdif:index": 1,
           "cdif:format": "YYYY-MM-DD",
           "cdif:physicalDataType": "date",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-sample-date"
           }
         },
@@ -5992,8 +5992,8 @@ to them is a Data Structure profile concern, not a data description one.
           "cdif:index": 2,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-parameter"
           }
         },
@@ -6001,9 +6001,9 @@ to them is a Data Structure profile concern, not a data description one.
           "cdif:index": 3,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:nullSequence": "NA",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:nullSequence": "NA",
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-value"
           }
         },
@@ -6011,7 +6011,7 @@ to them is a Data Structure profile concern, not a data description one.
           "cdif:index": 4,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-unit"
           }
         }
@@ -6028,7 +6028,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "station_id",
       "schema:description": "Monitoring station identifier; unit of observation.",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "xsd:string",
+      "cdif:hasIntendedDataType": "xsd:string",
       "cdif:role": "UnitIdentifier",
       "cdif:displayLabel": [
         "Monitoring station"
@@ -6043,7 +6043,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "sample_date",
       "schema:description": "Date the water sample was collected.",
       "cdif:physicalDataType": "date",
-      "cdi:intendedDataType": "xsd:date",
+      "cdif:hasIntendedDataType": "xsd:date",
       "cdif:role": "Dimension",
       "cdif:displayLabel": [
         "Sampling date"
@@ -6058,7 +6058,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "parameter",
       "schema:description": "Descriptor column. Each value names the measured property whose numeric reading is recorded in the value column. Permitted codes are ph, temperature, salinity, dissolved_oxygen.",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "xsd:string",
+      "cdif:hasIntendedDataType": "xsd:string",
       "cdif:role": "Descriptor",
       "cdif:displayLabel": [
         "Parameter"
@@ -6073,7 +6073,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "value",
       "schema:description": "Reference column. Holds the numeric value of whichever parameter is named in the descriptor column for that row.",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "ReferenceVariable",
       "cdif:displayLabel": [
         "Measured value"
@@ -6088,7 +6088,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "unit",
       "schema:description": "Reporting unit symbol for the row's value (e.g., Cel, 1, mg/L).",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "xsd:string",
+      "cdif:hasIntendedDataType": "xsd:string",
       "cdif:role": "Attribute",
       "cdif:displayLabel": [
         "Unit of measure"
@@ -6107,7 +6107,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:description": "pH parameter. Rows whose descriptor column equals 'ph' record values for this variable.",
       "schema:measurementTechnique": "Glass electrode, two-point calibration",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 14.0,
@@ -6115,7 +6115,7 @@ to them is a Data Structure profile concern, not a data description one.
         "pH"
       ],
       "cdif:simpleUnitOfMeasure": "1",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/"
         }
@@ -6131,7 +6131,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:description": "Temperature parameter. Rows whose descriptor column equals 'temperature' record values for this variable.",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": -2.0,
       "schema:maxValue": 30.0,
@@ -6157,7 +6157,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:description": "Practical salinity parameter. Rows whose descriptor column equals 'salinity' record values for this variable.",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 42.0,
@@ -6165,7 +6165,7 @@ to them is a Data Structure profile concern, not a data description one.
         "Practical salinity"
       ],
       "cdif:simpleUnitOfMeasure": "1",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/PSALST01/"
         }
@@ -6181,7 +6181,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:description": "Dissolved oxygen parameter. Rows whose descriptor column equals 'dissolved_oxygen' record values for this variable.",
       "schema:measurementTechnique": "Optode sensor",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 15.0,
@@ -6335,7 +6335,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:encodingFormat": [
         "text/csv"
       ],
-      "cdi:characterSet": "UTF-8",
+      "cdif:characterSet": "UTF-8",
       "schema:contentSize": "712 KB",
       "spdx:checksum": {
         "@type": [
@@ -6344,12 +6344,12 @@ to them is a Data Structure profile concern, not a data description one.
         "spdx:algorithm": "SHA256",
         "spdx:checksumValue": "8b1a7c3e5d9f0a2b4c6d8e0f1a3b5c7d9e1f2a4b6c8d0e2f4a6b8c0d2e4f6a8b"
       },
-      "cdi:isDelimited": true,
-      "cdi:delimiter": ",",
-      "cdi:hasHeader": true,
-      "cdi:headerRowCount": 1,
-      "cdi:quoteCharacter": "\"",
-      "cdi:skipBlankRows": true,
+      "cdif:isDelimited": true,
+      "cdif:delimiter": ",",
+      "cdif:hasHeader": true,
+      "cdif:headerRowCount": 1,
+      "cdif:quoteCharacter": "\"",
+      "cdif:skipBlankRows": true,
       "schema:additionalProperty": [
         {
           "@type": [
@@ -6381,8 +6381,8 @@ to them is a Data Structure profile concern, not a data description one.
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-station"
           }
         },
@@ -6390,8 +6390,8 @@ to them is a Data Structure profile concern, not a data description one.
           "cdif:index": 1,
           "cdif:format": "YYYY-MM-DD",
           "cdif:physicalDataType": "date",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-sample-date"
           }
         },
@@ -6399,8 +6399,8 @@ to them is a Data Structure profile concern, not a data description one.
           "cdif:index": 2,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-parameter"
           }
         },
@@ -6408,9 +6408,9 @@ to them is a Data Structure profile concern, not a data description one.
           "cdif:index": 3,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:nullSequence": "NA",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:nullSequence": "NA",
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-value"
           }
         },
@@ -6418,7 +6418,7 @@ to them is a Data Structure profile concern, not a data description one.
           "cdif:index": 4,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var-unit"
           }
         }
@@ -6435,7 +6435,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "station_id",
       "schema:description": "Monitoring station identifier; unit of observation.",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "xsd:string",
+      "cdif:hasIntendedDataType": "xsd:string",
       "cdif:role": "UnitIdentifier",
       "cdif:displayLabel": [
         "Monitoring station"
@@ -6450,7 +6450,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "sample_date",
       "schema:description": "Date the water sample was collected.",
       "cdif:physicalDataType": "date",
-      "cdi:intendedDataType": "xsd:date",
+      "cdif:hasIntendedDataType": "xsd:date",
       "cdif:role": "Dimension",
       "cdif:displayLabel": [
         "Sampling date"
@@ -6465,7 +6465,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "parameter",
       "schema:description": "Descriptor column. Each value names the measured property whose numeric reading is recorded in the value column. Permitted codes are ph, temperature, salinity, dissolved_oxygen.",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "xsd:string",
+      "cdif:hasIntendedDataType": "xsd:string",
       "cdif:role": "Descriptor",
       "cdif:displayLabel": [
         "Parameter"
@@ -6480,7 +6480,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "value",
       "schema:description": "Reference column. Holds the numeric value of whichever parameter is named in the descriptor column for that row.",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "ReferenceVariable",
       "cdif:displayLabel": [
         "Measured value"
@@ -6495,7 +6495,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:name": "unit",
       "schema:description": "Reporting unit symbol for the row's value (e.g., Cel, 1, mg/L).",
       "cdif:physicalDataType": "string",
-      "cdi:intendedDataType": "xsd:string",
+      "cdif:hasIntendedDataType": "xsd:string",
       "cdif:role": "Attribute",
       "cdif:displayLabel": [
         "Unit of measure"
@@ -6514,7 +6514,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:description": "pH parameter. Rows whose descriptor column equals 'ph' record values for this variable.",
       "schema:measurementTechnique": "Glass electrode, two-point calibration",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 14.0,
@@ -6522,7 +6522,7 @@ to them is a Data Structure profile concern, not a data description one.
         "pH"
       ],
       "cdif:simpleUnitOfMeasure": "1",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/"
         }
@@ -6538,7 +6538,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:description": "Temperature parameter. Rows whose descriptor column equals 'temperature' record values for this variable.",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": -2.0,
       "schema:maxValue": 30.0,
@@ -6564,7 +6564,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:description": "Practical salinity parameter. Rows whose descriptor column equals 'salinity' record values for this variable.",
       "schema:measurementTechnique": "CTD profiler",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 42.0,
@@ -6572,7 +6572,7 @@ to them is a Data Structure profile concern, not a data description one.
         "Practical salinity"
       ],
       "cdif:simpleUnitOfMeasure": "1",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "http://vocab.nerc.ac.uk/collection/P01/current/PSALST01/"
         }
@@ -6588,7 +6588,7 @@ to them is a Data Structure profile concern, not a data description one.
       "schema:description": "Dissolved oxygen parameter. Rows whose descriptor column equals 'dissolved_oxygen' record values for this variable.",
       "schema:measurementTechnique": "Optode sensor",
       "cdif:physicalDataType": "float64",
-      "cdi:intendedDataType": "xsd:decimal",
+      "cdif:hasIntendedDataType": "xsd:decimal",
       "cdif:role": "Measure",
       "schema:minValue": 0.0,
       "schema:maxValue": 15.0,
@@ -6677,13 +6677,6 @@ ex:gom-water-quality-long-2025 a schema1:Dataset ;
     schema1:distribution [ a cdi:LongStructureDataSet,
                 cdi:PhysicalDataSet,
                 schema1:DataDownload ;
-            cdi:characterSet "UTF-8" ;
-            cdi:delimiter "," ;
-            cdi:hasHeader true ;
-            cdi:headerRowCount 1 ;
-            cdi:isDelimited true ;
-            cdi:quoteCharacter "\"" ;
-            cdi:skipBlankRows true ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
                     schema1:name "countColumns" ;
                     schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
@@ -6699,31 +6692,38 @@ ex:gom-water-quality-long-2025 a schema1:Dataset ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "SHA256" ;
                     spdx:checksumValue "8b1a7c3e5d9f0a2b4c6d8e0f1a3b5c7d9e1f2a4b6c8d0e2f4a6b8c0d2e4f6a8b" ] ;
-            cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                    cdif:format "string" ;
-                    cdif:formats_InstanceVariable ex:var-parameter ;
+            cdif:characterSet "UTF-8" ;
+            cdif:delimiter "," ;
+            cdif:hasHeader true ;
+            cdif:hasPhysicalMapping [ cdif:format "string" ;
+                    cdif:formatsInstanceVariable ex:var-parameter ;
                     cdif:index 2 ;
+                    cdif:isRequired true ;
                     cdif:physicalDataType "string" ],
-                [ cdi:isRequired true ;
-                    cdif:format "YYYY-MM-DD" ;
-                    cdif:formats_InstanceVariable ex:var-sample-date ;
+                [ cdif:format "YYYY-MM-DD" ;
+                    cdif:formatsInstanceVariable ex:var-sample-date ;
                     cdif:index 1 ;
+                    cdif:isRequired true ;
                     cdif:physicalDataType "date" ],
-                [ cdi:isRequired true ;
-                    cdi:nullSequence "NA" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-value ;
+                [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable ex:var-value ;
                     cdif:index 3 ;
+                    cdif:isRequired true ;
+                    cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
                 [ cdif:format "string" ;
-                    cdif:formats_InstanceVariable ex:var-unit ;
+                    cdif:formatsInstanceVariable ex:var-unit ;
                     cdif:index 4 ;
                     cdif:physicalDataType "string" ],
-                [ cdi:isRequired true ;
-                    cdif:format "string" ;
-                    cdif:formats_InstanceVariable ex:var-station ;
+                [ cdif:format "string" ;
+                    cdif:formatsInstanceVariable ex:var-station ;
                     cdif:index 0 ;
-                    cdif:physicalDataType "string" ] ] ;
+                    cdif:isRequired true ;
+                    cdif:physicalDataType "string" ] ;
+            cdif:headerRowCount 1 ;
+            cdif:isDelimited true ;
+            cdif:quoteCharacter "\"" ;
+            cdif:skipBlankRows true ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID <https://doi.org> ;
             schema1:url "https://doi.org/10.5281/zenodo.5151516" ;
@@ -6766,7 +6766,6 @@ ex:gom-water-quality-long-2025 a schema1:Dataset ;
 
 ex:var-dissolved-oxygen a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Dissolved oxygen parameter. Rows whose descriptor column equals 'dissolved_oxygen' record values for this variable." ;
     schema1:maxValue 1.5e+01 ;
     schema1:measurementTechnique "Optode sensor" ;
@@ -6776,41 +6775,41 @@ ex:var-dissolved-oxygen a cdi:InstanceVariable,
             schema1:identifier "http://qudt.org/vocab/unit/MilliGM-PER-L" ;
             schema1:name "milligram per litre" ] ;
     cdif:displayLabel "Dissolved oxygen" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "mg/L" .
 
 ex:var-ph a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "pH parameter. Rows whose descriptor column equals 'ph' record values for this variable." ;
     schema1:maxValue 1.4e+01 ;
     schema1:measurementTechnique "Glass electrode, two-point calibration" ;
     schema1:minValue 0e+00 ;
     schema1:name "ph" ;
     cdif:displayLabel "pH" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "1" ;
-    cdif:uses_Concept <http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/> .
+    cdif:usesConcept <http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/> .
 
 ex:var-salinity a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Practical salinity parameter. Rows whose descriptor column equals 'salinity' record values for this variable." ;
     schema1:maxValue 4.2e+01 ;
     schema1:measurementTechnique "CTD profiler" ;
     schema1:minValue 0e+00 ;
     schema1:name "salinity" ;
     cdif:displayLabel "Practical salinity" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "1" ;
-    cdif:uses_Concept <http://vocab.nerc.ac.uk/collection/P01/current/PSALST01/> .
+    cdif:usesConcept <http://vocab.nerc.ac.uk/collection/P01/current/PSALST01/> .
 
 ex:var-temperature a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Temperature parameter. Rows whose descriptor column equals 'temperature' record values for this variable." ;
     schema1:maxValue 3e+01 ;
     schema1:measurementTechnique "CTD profiler" ;
@@ -6820,43 +6819,44 @@ ex:var-temperature a cdi:InstanceVariable,
             schema1:identifier "http://qudt.org/vocab/unit/DEG_C" ;
             schema1:name "degree Celsius" ] ;
     cdif:displayLabel "Sea-water temperature" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "Cel" .
 
 ex:var-parameter a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:string" ;
     schema1:description "Descriptor column. Each value names the measured property whose numeric reading is recorded in the value column. Permitted codes are ph, temperature, salinity, dissolved_oxygen." ;
     schema1:name "parameter" ;
     cdif:displayLabel "Parameter" ;
+    cdif:hasIntendedDataType "xsd:string" ;
     cdif:physicalDataType "string" ;
     cdif:role "Descriptor" .
 
 ex:var-sample-date a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:date" ;
     schema1:description "Date the water sample was collected." ;
     schema1:name "sample_date" ;
     cdif:displayLabel "Sampling date" ;
+    cdif:hasIntendedDataType "xsd:date" ;
     cdif:physicalDataType "date" ;
     cdif:role "Dimension" .
 
 ex:var-station a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:string" ;
     schema1:description "Monitoring station identifier; unit of observation." ;
     schema1:name "station_id" ;
     cdif:displayLabel "Monitoring station" ;
+    cdif:hasIntendedDataType "xsd:string" ;
     cdif:physicalDataType "string" ;
     cdif:role "UnitIdentifier" .
 
 ex:var-unit a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:string" ;
     schema1:description "Reporting unit symbol for the row's value (e.g., Cel, 1, mg/L)." ;
     schema1:name "unit" ;
     cdif:displayLabel "Unit of measure" ;
+    cdif:hasIntendedDataType "xsd:string" ;
     cdif:physicalDataType "string" ;
     cdif:qualifies ex:var-value ;
     cdif:role "Attribute" .
@@ -6866,10 +6866,10 @@ ex:var-unit a cdi:InstanceVariable,
 
 ex:var-value a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Reference column. Holds the numeric value of whichever parameter is named in the descriptor column for that row." ;
     schema1:name "value" ;
     cdif:displayLabel "Measured value" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "ReferenceVariable" .
 
@@ -7064,7 +7064,7 @@ Daily air temperature for Flagstaff, Arizona. Exercises the optional half of
 the profile that the other examples leave out: agents (creator, contributor,
 publisher, provider, funding), spatial and temporal coverage, quality
 measurements, provenance (prov:wasGeneratedBy, prov:wasDerivedFrom),
-cdif:has_PrimaryKey and cdif:statistics, and two distributions -- a delimited
+cdif:hasPrimaryKey and cdif:statistics, and two distributions -- a delimited
 cdi:TabularTextDataSet with checksum and a cdi:StructuredDataSet -- each with
 its own cdif:hasPhysicalMapping.
 #### json
@@ -7391,10 +7391,10 @@ its own cdif:hasPhysicalMapping.
       "schema:encodingFormat": [
         "text/csv"
       ],
-      "cdi:isDelimited": true,
-      "cdi:delimiter": ",",
-      "cdi:hasHeader": true,
-      "cdi:headerRowCount": 1,
+      "cdif:isDelimited": true,
+      "cdif:delimiter": ",",
+      "cdif:hasHeader": true,
+      "cdif:headerRowCount": 1,
       "spdx:checksum": {
         "@type": [
           "spdx:Checksum"
@@ -7412,10 +7412,10 @@ its own cdif:hasPhysicalMapping.
           "cdif:index": 0,
           "cdif:format": "YYYY-MM-DD",
           "cdif:physicalDataType": "date",
-          "cdi:length": 10,
-          "cdi:isRequired": true,
+          "cdif:length": 10,
+          "cdif:isRequired": true,
           "cdif:displayLabel": "Observation date",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/observationDate"
           }
         },
@@ -7423,19 +7423,19 @@ its own cdif:hasPhysicalMapping.
           "cdif:index": 1,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:numberPattern": "#,##0.0",
-          "cdi:defaultDecimalSeparator": ".",
-          "cdi:defaultDigitGroupSeparator": ",",
-          "cdi:length": 7,
-          "cdi:minimumLength": 1,
-          "cdi:maximumLength": 7,
-          "cdi:scale": 1,
-          "cdi:decimalPositions": 1,
-          "cdi:defaultValue": "",
-          "cdi:nullSequence": "NA",
-          "cdi:isRequired": true,
+          "cdif:numberPattern": "#,##0.0",
+          "cdif:defaultDecimalSeparator": ".",
+          "cdif:defaultDigitGroupSeparator": ",",
+          "cdif:length": 7,
+          "cdif:minimumLength": 1,
+          "cdif:maximumLength": 7,
+          "cdif:scale": 1,
+          "cdif:decimalPositions": 1,
+          "cdif:defaultValue": "",
+          "cdif:nullSequence": "NA",
+          "cdif:isRequired": true,
           "cdif:displayLabel": "Daily mean temperature (degC)",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/dailyMeanTemperature"
           }
         },
@@ -7443,8 +7443,8 @@ its own cdif:hasPhysicalMapping.
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/dailyMinTemperature"
           }
         },
@@ -7452,8 +7452,8 @@ its own cdif:hasPhysicalMapping.
           "cdif:index": 3,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/dailyMaxTemperature"
           }
         },
@@ -7461,8 +7461,8 @@ its own cdif:hasPhysicalMapping.
           "cdif:index": 4,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
-          "cdi:nullSequence": "",
-          "cdif:formats_InstanceVariable": {
+          "cdif:nullSequence": "",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/qcFlag"
           }
         }
@@ -7484,30 +7484,30 @@ its own cdif:hasPhysicalMapping.
       ],
       "cdif:hasPhysicalMapping": [
         {
-          "cdi:locator": "/time",
+          "cdif:locator": "/time",
           "cdif:physicalDataType": "int64",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/observationDate"
           }
         },
         {
-          "cdi:locator": "/measurements/tavg",
+          "cdif:locator": "/measurements/tavg",
           "cdif:physicalDataType": "float64",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/dailyMeanTemperature"
           }
         },
         {
-          "cdi:locator": "/measurements/tmin",
+          "cdif:locator": "/measurements/tmin",
           "cdif:physicalDataType": "float64",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/dailyMinTemperature"
           }
         },
         {
-          "cdi:locator": "/measurements/tmax",
+          "cdif:locator": "/measurements/tmax",
           "cdif:physicalDataType": "float64",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/dailyMaxTemperature"
           }
         }
@@ -7538,7 +7538,7 @@ its own cdif:hasPhysicalMapping.
       "schema:description": "Source archive for the hourly inputs to this dataset."
     }
   ],
-  "cdif:has_PrimaryKey": {
+  "cdif:hasPrimaryKey": {
     "@id": "ex:key/airtemp-flg-2024",
     "@type": [
       "cdif:PrimaryKey"
@@ -7549,10 +7549,10 @@ its own cdif:hasPhysicalMapping.
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/observationDate"
         },
-        "cdi:value": 1
+        "cdif:value": 1
       }
     ]
   },
@@ -7570,12 +7570,12 @@ its own cdif:hasPhysicalMapping.
         "schema:termCode": "count",
         "schema:inDefinedTermSet": "https://ddialliance.org/vocab/statistic-types"
       },
-      "cdi:statistic": [
+      "cdif:statistic": [
         {
-          "cdi:computationBase": "Total",
-          "cdi:content": 366,
-          "cdi:isWeighted": false,
-          "cdi:typeOfNumericValue": "decimal"
+          "cdif:computationBase": "Total",
+          "cdif:content": 366,
+          "cdif:isWeighted": false,
+          "cdif:typeOfNumericValue": "decimal"
         }
       ]
     }
@@ -7604,7 +7604,7 @@ its own cdif:hasPhysicalMapping.
       "cdif:function": [
         "temporalDesignation"
       ],
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@type": [
             "schema:DefinedTerm"
@@ -7651,7 +7651,7 @@ its own cdif:hasPhysicalMapping.
       },
       "cdif:platformType": "R statistical environment, v4.3",
       "cdif:source": "Aggregated from NOAA ISD hourly air temperature.",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@type": [
             "schema:DefinedTerm"
@@ -7661,15 +7661,15 @@ its own cdif:hasPhysicalMapping.
           "schema:termCode": "Temperature"
         }
       ],
-      "cdif:isDescribedBy_StatisticsCollection": {
+      "cdif:isDescribedByStatisticsCollection": {
         "@id": "ex:statcoll/tavg",
         "@type": [
           "cdi:StatisticsCollection"
         ],
-        "cdi:hasWeight": {
+        "cdif:hasWeight": {
           "@id": "ex:var/dailyMeanTemperature"
         },
-        "cdif:has_Statistics": [
+        "cdif:hasStatistics": [
           {
             "@id": "ex:stats/tavg-count",
             "@type": [
@@ -7683,21 +7683,21 @@ its own cdif:hasPhysicalMapping.
               "schema:termCode": "count",
               "schema:inDefinedTermSet": "https://ddialliance.org/vocab/statistic-types"
             },
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "ValidOnly",
-                "cdi:content": 366,
-                "cdi:isWeighted": false,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": 366,
+                "cdif:isWeighted": false,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ],
-            "cdif:has_CategoryStatistics": [
+            "cdif:hasCategoryStatistics": [
               {
                 "@id": "ex:catstat/tavg-byMonth-jan",
                 "@type": [
                   "cdi:CategoryStatistics"
                 ],
-                "cdi:for": {
+                "cdif:for": {
                   "@type": [
                     "cdi:Category"
                   ],
@@ -7717,12 +7717,12 @@ its own cdif:hasPhysicalMapping.
                   "schema:name": "Mean",
                   "schema:termCode": "mean"
                 },
-                "cdi:statistic": [
+                "cdif:statistic": [
                   {
-                    "cdi:computationBase": "ValidOnly",
-                    "cdi:content": -3.2,
-                    "cdi:isWeighted": false,
-                    "cdi:typeOfNumericValue": "decimal"
+                    "cdif:computationBase": "ValidOnly",
+                    "cdif:content": -3.2,
+                    "cdif:isWeighted": false,
+                    "cdif:typeOfNumericValue": "decimal"
                   }
                 ]
               }
@@ -7740,18 +7740,18 @@ its own cdif:hasPhysicalMapping.
               "schema:name": "Standard deviation",
               "schema:termCode": "stdDev"
             },
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "ValidOnly",
-                "cdi:content": 9.84,
-                "cdi:isWeighted": false,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": 9.84,
+                "cdif:isWeighted": false,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           }
         ]
       },
-      "cdi:takesSubstantiveValuesFrom": {
+      "cdif:takesSubstantiveValuesFrom": {
         "@id": "ex:vd/temperature-substantive",
         "@type": [
           "cdif:SubstantiveValueDomain"
@@ -7760,13 +7760,13 @@ its own cdif:hasPhysicalMapping.
         "cdif:recommendedDataType": [
           "xsd:decimal"
         ],
-        "cdi:isDescribedBy": {
+        "cdif:isDescribedBy": {
           "@id": "ex:vacd/temperature",
           "@type": [
             "cdi:ValueAndConceptDescription"
           ],
-          "cdi:classificationLevel": "Interval",
-          "cdi:description": "Real-valued air temperature in degrees Celsius within plausible surface bounds.",
+          "cdif:classificationLevel": "Interval",
+          "cdif:description": "Real-valued air temperature in degrees Celsius within plausible surface bounds.",
           "schema:identifier": {
             "@type": [
               "schema:PropertyValue"
@@ -7780,11 +7780,11 @@ its own cdif:hasPhysicalMapping.
           "cdif:formatPattern": "#,##0.0",
           "cdif:logicalExpression": "all reals x such that -90 <= x <= 60",
           "cdif:regularExpression": "^-?\\d{1,2}(\\.\\d)?$",
-          "cdi:minimumValueInclusive": "-90.0",
-          "cdi:maximumValueInclusive": "60.0"
+          "cdif:minimumValueInclusive": "-90.0",
+          "cdif:maximumValueInclusive": "60.0"
         }
       },
-      "cdi:takesSentinelValuesFrom": [
+      "cdif:takesSentinelValuesFrom": [
         {
           "@id": "ex:vd/temperature-sentinel",
           "@type": [
@@ -7815,13 +7815,13 @@ its own cdif:hasPhysicalMapping.
               "@id": "https://example.org/codelists/missingCodes/scheme"
             }
           },
-          "cdi:isDescribedBy": {
+          "cdif:isDescribedBy": {
             "@id": "ex:vacd/temperature-sentinel",
             "@type": [
               "cdi:ValueAndConceptDescription"
             ],
-            "cdi:classificationLevel": "Nominal",
-            "cdi:description": "Sentinel codes used in the source file for missing or suspect values."
+            "cdif:classificationLevel": "Nominal",
+            "cdif:description": "Sentinel codes used in the source file for missing or suspect values."
           }
         }
       ]
@@ -7896,7 +7896,7 @@ its own cdif:hasPhysicalMapping.
         "@id": "ex:var/dailyMeanTemperature"
       },
       "cdif:platformType": "R statistical environment, v4.3",
-      "cdi:takesSubstantiveValuesFrom": {
+      "cdif:takesSubstantiveValuesFrom": {
         "@id": "ex:vd/qcFlag-substantive",
         "@type": [
           "cdif:SubstantiveValueDomain"
@@ -8316,10 +8316,10 @@ its own cdif:hasPhysicalMapping.
       "schema:encodingFormat": [
         "text/csv"
       ],
-      "cdi:isDelimited": true,
-      "cdi:delimiter": ",",
-      "cdi:hasHeader": true,
-      "cdi:headerRowCount": 1,
+      "cdif:isDelimited": true,
+      "cdif:delimiter": ",",
+      "cdif:hasHeader": true,
+      "cdif:headerRowCount": 1,
       "spdx:checksum": {
         "@type": [
           "spdx:Checksum"
@@ -8337,10 +8337,10 @@ its own cdif:hasPhysicalMapping.
           "cdif:index": 0,
           "cdif:format": "YYYY-MM-DD",
           "cdif:physicalDataType": "date",
-          "cdi:length": 10,
-          "cdi:isRequired": true,
+          "cdif:length": 10,
+          "cdif:isRequired": true,
           "cdif:displayLabel": "Observation date",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/observationDate"
           }
         },
@@ -8348,19 +8348,19 @@ its own cdif:hasPhysicalMapping.
           "cdif:index": 1,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:numberPattern": "#,##0.0",
-          "cdi:defaultDecimalSeparator": ".",
-          "cdi:defaultDigitGroupSeparator": ",",
-          "cdi:length": 7,
-          "cdi:minimumLength": 1,
-          "cdi:maximumLength": 7,
-          "cdi:scale": 1,
-          "cdi:decimalPositions": 1,
-          "cdi:defaultValue": "",
-          "cdi:nullSequence": "NA",
-          "cdi:isRequired": true,
+          "cdif:numberPattern": "#,##0.0",
+          "cdif:defaultDecimalSeparator": ".",
+          "cdif:defaultDigitGroupSeparator": ",",
+          "cdif:length": 7,
+          "cdif:minimumLength": 1,
+          "cdif:maximumLength": 7,
+          "cdif:scale": 1,
+          "cdif:decimalPositions": 1,
+          "cdif:defaultValue": "",
+          "cdif:nullSequence": "NA",
+          "cdif:isRequired": true,
           "cdif:displayLabel": "Daily mean temperature (degC)",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/dailyMeanTemperature"
           }
         },
@@ -8368,8 +8368,8 @@ its own cdif:hasPhysicalMapping.
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/dailyMinTemperature"
           }
         },
@@ -8377,8 +8377,8 @@ its own cdif:hasPhysicalMapping.
           "cdif:index": 3,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:nullSequence": "NA",
-          "cdif:formats_InstanceVariable": {
+          "cdif:nullSequence": "NA",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/dailyMaxTemperature"
           }
         },
@@ -8386,8 +8386,8 @@ its own cdif:hasPhysicalMapping.
           "cdif:index": 4,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
-          "cdi:nullSequence": "",
-          "cdif:formats_InstanceVariable": {
+          "cdif:nullSequence": "",
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/qcFlag"
           }
         }
@@ -8409,30 +8409,30 @@ its own cdif:hasPhysicalMapping.
       ],
       "cdif:hasPhysicalMapping": [
         {
-          "cdi:locator": "/time",
+          "cdif:locator": "/time",
           "cdif:physicalDataType": "int64",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/observationDate"
           }
         },
         {
-          "cdi:locator": "/measurements/tavg",
+          "cdif:locator": "/measurements/tavg",
           "cdif:physicalDataType": "float64",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/dailyMeanTemperature"
           }
         },
         {
-          "cdi:locator": "/measurements/tmin",
+          "cdif:locator": "/measurements/tmin",
           "cdif:physicalDataType": "float64",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/dailyMinTemperature"
           }
         },
         {
-          "cdi:locator": "/measurements/tmax",
+          "cdif:locator": "/measurements/tmax",
           "cdif:physicalDataType": "float64",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:var/dailyMaxTemperature"
           }
         }
@@ -8463,7 +8463,7 @@ its own cdif:hasPhysicalMapping.
       "schema:description": "Source archive for the hourly inputs to this dataset."
     }
   ],
-  "cdif:has_PrimaryKey": {
+  "cdif:hasPrimaryKey": {
     "@id": "ex:key/airtemp-flg-2024",
     "@type": [
       "cdif:PrimaryKey"
@@ -8474,10 +8474,10 @@ its own cdif:hasPhysicalMapping.
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/observationDate"
         },
-        "cdi:value": 1
+        "cdif:value": 1
       }
     ]
   },
@@ -8495,12 +8495,12 @@ its own cdif:hasPhysicalMapping.
         "schema:termCode": "count",
         "schema:inDefinedTermSet": "https://ddialliance.org/vocab/statistic-types"
       },
-      "cdi:statistic": [
+      "cdif:statistic": [
         {
-          "cdi:computationBase": "Total",
-          "cdi:content": 366,
-          "cdi:isWeighted": false,
-          "cdi:typeOfNumericValue": "decimal"
+          "cdif:computationBase": "Total",
+          "cdif:content": 366,
+          "cdif:isWeighted": false,
+          "cdif:typeOfNumericValue": "decimal"
         }
       ]
     }
@@ -8529,7 +8529,7 @@ its own cdif:hasPhysicalMapping.
       "cdif:function": [
         "temporalDesignation"
       ],
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@type": [
             "schema:DefinedTerm"
@@ -8576,7 +8576,7 @@ its own cdif:hasPhysicalMapping.
       },
       "cdif:platformType": "R statistical environment, v4.3",
       "cdif:source": "Aggregated from NOAA ISD hourly air temperature.",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@type": [
             "schema:DefinedTerm"
@@ -8586,15 +8586,15 @@ its own cdif:hasPhysicalMapping.
           "schema:termCode": "Temperature"
         }
       ],
-      "cdif:isDescribedBy_StatisticsCollection": {
+      "cdif:isDescribedByStatisticsCollection": {
         "@id": "ex:statcoll/tavg",
         "@type": [
           "cdi:StatisticsCollection"
         ],
-        "cdi:hasWeight": {
+        "cdif:hasWeight": {
           "@id": "ex:var/dailyMeanTemperature"
         },
-        "cdif:has_Statistics": [
+        "cdif:hasStatistics": [
           {
             "@id": "ex:stats/tavg-count",
             "@type": [
@@ -8608,21 +8608,21 @@ its own cdif:hasPhysicalMapping.
               "schema:termCode": "count",
               "schema:inDefinedTermSet": "https://ddialliance.org/vocab/statistic-types"
             },
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "ValidOnly",
-                "cdi:content": 366,
-                "cdi:isWeighted": false,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": 366,
+                "cdif:isWeighted": false,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ],
-            "cdif:has_CategoryStatistics": [
+            "cdif:hasCategoryStatistics": [
               {
                 "@id": "ex:catstat/tavg-byMonth-jan",
                 "@type": [
                   "cdi:CategoryStatistics"
                 ],
-                "cdi:for": {
+                "cdif:for": {
                   "@type": [
                     "cdi:Category"
                   ],
@@ -8642,12 +8642,12 @@ its own cdif:hasPhysicalMapping.
                   "schema:name": "Mean",
                   "schema:termCode": "mean"
                 },
-                "cdi:statistic": [
+                "cdif:statistic": [
                   {
-                    "cdi:computationBase": "ValidOnly",
-                    "cdi:content": -3.2,
-                    "cdi:isWeighted": false,
-                    "cdi:typeOfNumericValue": "decimal"
+                    "cdif:computationBase": "ValidOnly",
+                    "cdif:content": -3.2,
+                    "cdif:isWeighted": false,
+                    "cdif:typeOfNumericValue": "decimal"
                   }
                 ]
               }
@@ -8665,18 +8665,18 @@ its own cdif:hasPhysicalMapping.
               "schema:name": "Standard deviation",
               "schema:termCode": "stdDev"
             },
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "ValidOnly",
-                "cdi:content": 9.84,
-                "cdi:isWeighted": false,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": 9.84,
+                "cdif:isWeighted": false,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           }
         ]
       },
-      "cdi:takesSubstantiveValuesFrom": {
+      "cdif:takesSubstantiveValuesFrom": {
         "@id": "ex:vd/temperature-substantive",
         "@type": [
           "cdif:SubstantiveValueDomain"
@@ -8687,13 +8687,13 @@ its own cdif:hasPhysicalMapping.
         "cdif:recommendedDataType": [
           "xsd:decimal"
         ],
-        "cdi:isDescribedBy": {
+        "cdif:isDescribedBy": {
           "@id": "ex:vacd/temperature",
           "@type": [
             "cdi:ValueAndConceptDescription"
           ],
-          "cdi:classificationLevel": "Interval",
-          "cdi:description": "Real-valued air temperature in degrees Celsius within plausible surface bounds.",
+          "cdif:classificationLevel": "Interval",
+          "cdif:description": "Real-valued air temperature in degrees Celsius within plausible surface bounds.",
           "schema:identifier": {
             "@type": [
               "schema:PropertyValue"
@@ -8707,11 +8707,11 @@ its own cdif:hasPhysicalMapping.
           "cdif:formatPattern": "#,##0.0",
           "cdif:logicalExpression": "all reals x such that -90 <= x <= 60",
           "cdif:regularExpression": "^-?\\d{1,2}(\\.\\d)?$",
-          "cdi:minimumValueInclusive": "-90.0",
-          "cdi:maximumValueInclusive": "60.0"
+          "cdif:minimumValueInclusive": "-90.0",
+          "cdif:maximumValueInclusive": "60.0"
         }
       },
-      "cdi:takesSentinelValuesFrom": [
+      "cdif:takesSentinelValuesFrom": [
         {
           "@id": "ex:vd/temperature-sentinel",
           "@type": [
@@ -8744,13 +8744,13 @@ its own cdif:hasPhysicalMapping.
               "@id": "https://example.org/codelists/missingCodes/scheme"
             }
           },
-          "cdi:isDescribedBy": {
+          "cdif:isDescribedBy": {
             "@id": "ex:vacd/temperature-sentinel",
             "@type": [
               "cdi:ValueAndConceptDescription"
             ],
-            "cdi:classificationLevel": "Nominal",
-            "cdi:description": "Sentinel codes used in the source file for missing or suspect values."
+            "cdif:classificationLevel": "Nominal",
+            "cdif:description": "Sentinel codes used in the source file for missing or suspect values."
           }
         }
       ]
@@ -8825,7 +8825,7 @@ its own cdif:hasPhysicalMapping.
         "@id": "ex:var/dailyMeanTemperature"
       },
       "cdif:platformType": "R statistical environment, v4.3",
-      "cdi:takesSubstantiveValuesFrom": {
+      "cdif:takesSubstantiveValuesFrom": {
         "@id": "ex:vd/qcFlag-substantive",
         "@type": [
           "cdif:SubstantiveValueDomain"
@@ -8929,15 +8929,15 @@ its own cdif:hasPhysicalMapping.
     prov:used <https://example.org/tool/noaa-aggregator> .
 
 <https://example.org/catstat/tavg-byMonth-jan> a cdi:CategoryStatistics ;
-    cdi:for [ a cdi:Category ;
+    cdif:for [ a cdi:Category ;
             cdif:definition "Observations in calendar month January." ;
             cdif:descriptiveText "Month 01 of the observation year." ;
             cdif:displayLabel "Jan" ;
             cdif:name "January" ] ;
-    cdi:statistic [ cdi:computationBase "ValidOnly" ;
-            cdi:content -3.2e+00 ;
-            cdi:isWeighted false ;
-            cdi:typeOfNumericValue "decimal" ] ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content -3.2e+00 ;
+            cdif:isWeighted false ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic [ a schema1:DefinedTerm ;
             schema1:name "Mean" ;
             schema1:termCode "mean" ] .
@@ -9029,7 +9029,7 @@ its own cdif:hasPhysicalMapping.
             schema1:name "NOAA Integrated Surface Database, hourly observations 2024" ;
             schema1:url "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database" ] ;
     prov:wasGeneratedBy <https://example.org/act/aggregation-2024> ;
-    cdif:has_PrimaryKey <https://example.org/key/airtemp-flg-2024> ;
+    cdif:hasPrimaryKey <https://example.org/key/airtemp-flg-2024> ;
     cdif:statistics <https://example.org/stats/dataset-rowcount> .
 
 <https://example.org/dataset/airTemperatureFlagstaff-2024/metadata> a schema1:Dataset ;
@@ -9045,10 +9045,6 @@ its own cdif:hasPhysicalMapping.
 <https://example.org/dist/airtemp-flg-2024.csv> a cdi:PhysicalDataSet,
         cdi:TabularTextDataSet,
         schema1:DataDownload ;
-    cdi:delimiter "," ;
-    cdi:hasHeader true ;
-    cdi:headerRowCount 1 ;
-    cdi:isDelimited true ;
     dcterms:conformsTo <https://example.org/schemas/airtemp.csvw.json> ;
     schema1:contentSize "421888" ;
     schema1:contentUrl "https://example.org/downloads/airtemp-flg-2024.csv" ;
@@ -9058,44 +9054,48 @@ its own cdif:hasPhysicalMapping.
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm "spdx:checksumAlgorithm_sha256" ;
             spdx:checksumValue "9a4ee2f7ba1b3c1d5a6f7b0e2f3a4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d" ] ;
-    cdif:hasPhysicalMapping [ cdi:nullSequence "" ;
-            cdif:format "string" ;
-            cdif:formats_InstanceVariable <https://example.org/var/qcFlag> ;
+    cdif:delimiter "," ;
+    cdif:hasHeader true ;
+    cdif:hasPhysicalMapping [ cdif:format "string" ;
+            cdif:formatsInstanceVariable <https://example.org/var/qcFlag> ;
             cdif:index 4 ;
+            cdif:nullSequence "" ;
             cdif:physicalDataType "string" ],
-        [ cdi:nullSequence "NA" ;
-            cdif:format "decimal" ;
-            cdif:formats_InstanceVariable <https://example.org/var/dailyMinTemperature> ;
-            cdif:index 2 ;
-            cdif:physicalDataType "float64" ],
-        [ cdi:nullSequence "NA" ;
-            cdif:format "decimal" ;
-            cdif:formats_InstanceVariable <https://example.org/var/dailyMaxTemperature> ;
+        [ cdif:format "decimal" ;
+            cdif:formatsInstanceVariable <https://example.org/var/dailyMaxTemperature> ;
             cdif:index 3 ;
+            cdif:nullSequence "NA" ;
             cdif:physicalDataType "float64" ],
-        [ cdi:isRequired true ;
-            cdi:length 10 ;
-            cdif:displayLabel "Observation date" ;
+        [ cdif:format "decimal" ;
+            cdif:formatsInstanceVariable <https://example.org/var/dailyMinTemperature> ;
+            cdif:index 2 ;
+            cdif:nullSequence "NA" ;
+            cdif:physicalDataType "float64" ],
+        [ cdif:displayLabel "Observation date" ;
             cdif:format "YYYY-MM-DD" ;
-            cdif:formats_InstanceVariable <https://example.org/var/observationDate> ;
+            cdif:formatsInstanceVariable <https://example.org/var/observationDate> ;
             cdif:index 0 ;
+            cdif:isRequired true ;
+            cdif:length 10 ;
             cdif:physicalDataType "date" ],
-        [ cdi:decimalPositions 1 ;
-            cdi:defaultDecimalSeparator "." ;
-            cdi:defaultDigitGroupSeparator "," ;
-            cdi:defaultValue "" ;
-            cdi:isRequired true ;
-            cdi:length 7 ;
-            cdi:maximumLength 7 ;
-            cdi:minimumLength 1 ;
-            cdi:nullSequence "NA" ;
-            cdi:numberPattern "#,##0.0" ;
-            cdi:scale 1 ;
+        [ cdif:decimalPositions 1 ;
+            cdif:defaultDecimalSeparator "." ;
+            cdif:defaultDigitGroupSeparator "," ;
+            cdif:defaultValue "" ;
             cdif:displayLabel "Daily mean temperature (degC)" ;
             cdif:format "decimal" ;
-            cdif:formats_InstanceVariable <https://example.org/var/dailyMeanTemperature> ;
+            cdif:formatsInstanceVariable <https://example.org/var/dailyMeanTemperature> ;
             cdif:index 1 ;
-            cdif:physicalDataType "float64" ] .
+            cdif:isRequired true ;
+            cdif:length 7 ;
+            cdif:maximumLength 7 ;
+            cdif:minimumLength 1 ;
+            cdif:nullSequence "NA" ;
+            cdif:numberPattern "#,##0.0" ;
+            cdif:physicalDataType "float64" ;
+            cdif:scale 1 ] ;
+    cdif:headerRowCount 1 ;
+    cdif:isDelimited true .
 
 <https://example.org/dist/airtemp-flg-2024.nc> a cdi:PhysicalDataSet,
         cdi:StructuredDataSet,
@@ -9105,17 +9105,17 @@ its own cdif:hasPhysicalMapping.
     schema1:description "Same observations packaged as a NetCDF-4 (HDF5) structured dataset; variables addressed by group/array path." ;
     schema1:encodingFormat "application/x-netcdf" ;
     schema1:name "airtemp-flg-2024.nc" ;
-    cdif:hasPhysicalMapping [ cdi:locator "/measurements/tavg" ;
-            cdif:formats_InstanceVariable <https://example.org/var/dailyMeanTemperature> ;
+    cdif:hasPhysicalMapping [ cdif:formatsInstanceVariable <https://example.org/var/dailyMaxTemperature> ;
+            cdif:locator "/measurements/tmax" ;
             cdif:physicalDataType "float64" ],
-        [ cdi:locator "/measurements/tmax" ;
-            cdif:formats_InstanceVariable <https://example.org/var/dailyMaxTemperature> ;
-            cdif:physicalDataType "float64" ],
-        [ cdi:locator "/time" ;
-            cdif:formats_InstanceVariable <https://example.org/var/observationDate> ;
+        [ cdif:formatsInstanceVariable <https://example.org/var/observationDate> ;
+            cdif:locator "/time" ;
             cdif:physicalDataType "int64" ],
-        [ cdi:locator "/measurements/tmin" ;
-            cdif:formats_InstanceVariable <https://example.org/var/dailyMinTemperature> ;
+        [ cdif:formatsInstanceVariable <https://example.org/var/dailyMeanTemperature> ;
+            cdif:locator "/measurements/tavg" ;
+            cdif:physicalDataType "float64" ],
+        [ cdif:formatsInstanceVariable <https://example.org/var/dailyMinTemperature> ;
+            cdif:locator "/measurements/tmin" ;
             cdif:physicalDataType "float64" ] .
 
 <https://example.org/enum/missingCodes> a cdif:EnumerationDomain ;
@@ -9148,8 +9148,8 @@ its own cdif:hasPhysicalMapping.
     cdif:isComposedOf <https://example.org/keycomp/observationDate> .
 
 <https://example.org/keycomp/observationDate> a cdi:ComponentPosition ;
-    cdi:indexes <https://example.org/var/observationDate> ;
-    cdi:value 1 .
+    cdif:indexes <https://example.org/var/observationDate> ;
+    cdif:value 1 .
 
 <https://example.org/qm/completeness-2024> a dqv:QualityMeasurement ;
     schema1:description "Fraction of expected daily observations present in 2024." ;
@@ -9157,56 +9157,56 @@ its own cdif:hasPhysicalMapping.
     dqv:value "0.998" .
 
 <https://example.org/statcoll/tavg> a cdi:StatisticsCollection ;
-    cdi:hasWeight <https://example.org/var/dailyMeanTemperature> ;
-    cdif:has_Statistics <https://example.org/stats/tavg-count>,
-        <https://example.org/stats/tavg-meanstddev> .
+    cdif:hasStatistics <https://example.org/stats/tavg-count>,
+        <https://example.org/stats/tavg-meanstddev> ;
+    cdif:hasWeight <https://example.org/var/dailyMeanTemperature> .
 
 <https://example.org/stats/dataset-rowcount> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "Total" ;
-            cdi:content 366 ;
-            cdi:isWeighted false ;
-            cdi:typeOfNumericValue "decimal" ] ;
+    cdif:statistic [ cdif:computationBase "Total" ;
+            cdif:content 366 ;
+            cdif:isWeighted false ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic [ a schema1:DefinedTerm ;
             schema1:inDefinedTermSet "https://ddialliance.org/vocab/statistic-types" ;
             schema1:name "Row count" ;
             schema1:termCode "count" ] .
 
 <https://example.org/stats/tavg-count> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "ValidOnly" ;
-            cdi:content 366 ;
-            cdi:isWeighted false ;
-            cdi:typeOfNumericValue "decimal" ] ;
-    cdif:has_CategoryStatistics <https://example.org/catstat/tavg-byMonth-jan> ;
+    cdif:hasCategoryStatistics <https://example.org/catstat/tavg-byMonth-jan> ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content 366 ;
+            cdif:isWeighted false ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic [ a schema1:DefinedTerm ;
             schema1:inDefinedTermSet "https://ddialliance.org/vocab/statistic-types" ;
             schema1:name "Valid observations" ;
             schema1:termCode "count" ] .
 
 <https://example.org/stats/tavg-meanstddev> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "ValidOnly" ;
-            cdi:content 9.84e+00 ;
-            cdi:isWeighted false ;
-            cdi:typeOfNumericValue "decimal" ] ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content 9.84e+00 ;
+            cdif:isWeighted false ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic [ a schema1:DefinedTerm ;
             schema1:name "Standard deviation" ;
             schema1:termCode "stdDev" ] .
 
 <https://example.org/vacd/temperature> a cdi:ValueAndConceptDescription ;
-    cdi:classificationLevel "Interval" ;
-    cdi:description "Real-valued air temperature in degrees Celsius within plausible surface bounds." ;
-    cdi:maximumValueInclusive "60.0" ;
-    cdi:minimumValueInclusive "-90.0" ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID ex:vacd ;
             schema1:url "https://example.org/vacd/temperature-degC" ;
             schema1:value "temperature-degC" ] ;
+    cdif:classificationLevel "Interval" ;
+    cdif:description "Real-valued air temperature in degrees Celsius within plausible surface bounds." ;
     cdif:formatPattern "#,##0.0" ;
     cdif:logicalExpression "all reals x such that -90 <= x <= 60" ;
+    cdif:maximumValueInclusive "60.0" ;
+    cdif:minimumValueInclusive "-90.0" ;
     cdif:regularExpression "^-?\\d{1,2}(\\.\\d)?$" .
 
 <https://example.org/vacd/temperature-sentinel> a cdi:ValueAndConceptDescription ;
-    cdi:classificationLevel "Nominal" ;
-    cdi:description "Sentinel codes used in the source file for missing or suspect values." .
+    cdif:classificationLevel "Nominal" ;
+    cdif:description "Sentinel codes used in the source file for missing or suspect values." .
 
 <https://example.org/vd/qcFlag-substantive> a cdif:SubstantiveValueDomain ;
     cdif:displayLabel "QC flag codes" ;
@@ -9214,14 +9214,14 @@ its own cdif:hasPhysicalMapping.
     cdif:takesValuesFrom <https://example.org/enum/qcFlags> .
 
 <https://example.org/vd/temperature-sentinel> a cdif:SentinelValueDomain ;
-    cdi:isDescribedBy <https://example.org/vacd/temperature-sentinel> ;
     cdif:displayLabel "Missing-value codes for temperature" ;
+    cdif:isDescribedBy <https://example.org/vacd/temperature-sentinel> ;
     cdif:recommendedDataType "xsd:string" ;
     cdif:takesValuesFrom <https://example.org/enum/missingCodes> .
 
 <https://example.org/vd/temperature-substantive> a cdif:SubstantiveValueDomain ;
-    cdi:isDescribedBy <https://example.org/vacd/temperature> ;
     cdif:displayLabel "Air temperature in degrees Celsius" ;
+    cdif:isDescribedBy <https://example.org/vacd/temperature> ;
     cdif:recommendedDataType "xsd:decimal" .
 
 <https://orcid.org/0000-0001-8898-3457> a schema1:Person ;
@@ -9240,7 +9240,6 @@ its own cdif:hasPhysicalMapping.
 
 <https://example.org/var/qcFlag> a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:takesSubstantiveValuesFrom <https://example.org/vd/qcFlag-substantive> ;
     schema1:description "Quality-control flag qualifying the daily mean temperature value." ;
     schema1:name "qc_flag" ;
     schema1:propertyID <https://example.org/props/qcFlag> ;
@@ -9248,7 +9247,8 @@ its own cdif:hasPhysicalMapping.
     cdif:physicalDataType "string" ;
     cdif:platformType "R statistical environment, v4.3" ;
     cdif:qualifies <https://example.org/var/dailyMeanTemperature> ;
-    cdif:role "Attribute" .
+    cdif:role "Attribute" ;
+    cdif:takesSubstantiveValuesFrom <https://example.org/vd/qcFlag-substantive> .
 
 <https://orcid.org/0000-0002-7933-2154> a schema1:Person ;
     schema1:contactPoint [ a schema1:ContactPoint ;
@@ -9315,15 +9315,13 @@ its own cdif:hasPhysicalMapping.
     cdif:hasIntendedDataType "xsd:date" ;
     cdif:physicalDataType "date" ;
     cdif:role "UnitIdentifier" ;
-    cdif:uses_Concept [ a schema1:DefinedTerm ;
+    cdif:usesConcept [ a schema1:DefinedTerm ;
             schema1:inDefinedTermSet "http://purl.obolibrary.org/obo/" ;
             schema1:name "Date" ;
             schema1:termCode "NCIT_C25164" ] .
 
 <https://example.org/var/dailyMeanTemperature> a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:takesSentinelValuesFrom <https://example.org/vd/temperature-sentinel> ;
-    cdi:takesSubstantiveValuesFrom <https://example.org/vd/temperature-substantive> ;
     schema1:alternateName "mean_temp",
         "tavg" ;
     schema1:description "Daily mean air temperature, degrees Celsius." ;
@@ -9339,13 +9337,15 @@ its own cdif:hasPhysicalMapping.
             schema1:name "degree Celsius" ;
             schema1:termCode "CEL" ] ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:isDescribedBy_StatisticsCollection <https://example.org/statcoll/tavg> ;
+    cdif:isDescribedByStatisticsCollection <https://example.org/statcoll/tavg> ;
     cdif:physicalDataType "float64" ;
     cdif:platformType "R statistical environment, v4.3" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "degree Celsius" ;
     cdif:source "Aggregated from NOAA ISD hourly air temperature." ;
-    cdif:uses_Concept [ a schema1:DefinedTerm ;
+    cdif:takesSentinelValuesFrom <https://example.org/vd/temperature-sentinel> ;
+    cdif:takesSubstantiveValuesFrom <https://example.org/vd/temperature-substantive> ;
+    cdif:usesConcept [ a schema1:DefinedTerm ;
             schema1:inDefinedTermSet "https://qudt.org/vocab/quantitykind/" ;
             schema1:name "Air temperature" ;
             schema1:termCode "Temperature" ] .

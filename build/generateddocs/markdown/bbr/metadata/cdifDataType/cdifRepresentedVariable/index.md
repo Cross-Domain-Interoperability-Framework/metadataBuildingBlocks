@@ -10,7 +10,7 @@ Conceptual variable with a substantive value domain specified.
 ## Examples
 
 ### Represented variable with a unit, a definition, and a concept link.
-A cdi:RepresentedVariable for systolic blood pressure. cdif:uses_Concept
+A cdi:RepresentedVariable for systolic blood pressure. cdif:usesConcept
 names the concept the variable expresses, by reference to a term defined
 in an external vocabulary rather than inline -- the common case, and what
 the cdifRepresentedVariable SHACL advisory recommends.
@@ -31,9 +31,9 @@ the cdifRepresentedVariable SHACL advisory recommends.
   "cdif:name": [
     "systolic_bp"
   ],
-  "cdi:simpleUnitOfMeasure": "mmHg",
+  "cdif:simpleUnitOfMeasure": "mmHg",
   "cdif:definition": "Systolic blood pressure of the patient at the time of measurement.",
-  "cdif:uses_Concept": [
+  "cdif:usesConcept": [
     {
       "@id": "http://loinc.org/rdf/8480-6"
     }
@@ -68,9 +68,9 @@ the cdifRepresentedVariable SHACL advisory recommends.
   "cdif:name": [
     "systolic_bp"
   ],
-  "cdi:simpleUnitOfMeasure": "mmHg",
+  "cdif:simpleUnitOfMeasure": "mmHg",
   "cdif:definition": "Systolic blood pressure of the patient at the time of measurement.",
-  "cdif:uses_Concept": [
+  "cdif:usesConcept": [
     {
       "@id": "http://loinc.org/rdf/8480-6"
     }
@@ -84,10 +84,10 @@ the cdifRepresentedVariable SHACL advisory recommends.
 @prefix cdif: <https://w3id.org/cdif/> .
 
 <https://example.org/rv/systolicBP> a cdi:RepresentedVariable ;
-    cdi:simpleUnitOfMeasure "mmHg" ;
     cdif:definition "Systolic blood pressure of the patient at the time of measurement." ;
     cdif:name "systolic_bp" ;
-    cdif:uses_Concept <http://loinc.org/rdf/8480-6> .
+    cdif:simpleUnitOfMeasure "mmHg" ;
+    cdif:usesConcept <http://loinc.org/rdf/8480-6> .
 
 
 ```
@@ -122,7 +122,7 @@ properties:
     description: The data type intended to be used by this variable. Supports the
       optional use of an external controlled vocabulary.
     x-jsonld-id: https://w3id.org/cdif/hasIntendedDataType
-  cdi:takesSentinelValuesFrom:
+  cdif:takesSentinelValuesFrom:
     type: array
     items:
       anyOf:
@@ -131,15 +131,15 @@ properties:
     minItems: 1
     description: Sentinel (missing / not-applicable) value domain(s) for this RepresentedVariable
       (RepresentedVariable.takesSentinelValuesFrom).
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/takesSentinelValuesFrom
-  cdi:takesSubstantiveValuesFrom:
+    x-jsonld-id: https://w3id.org/cdif/takesSentinelValuesFrom
+  cdif:takesSubstantiveValuesFrom:
     anyOf:
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifValueDomain/schema.yaml#/$defs/SubstantiveValueDomain
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     description: The substantive value domain for this RepresentedVariable - the set
       of valid, meaningful values (RepresentedVariable.takesSubstantiveValuesFrom).
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/takesSubstantiveValuesFrom
-  cdi:simpleUnitOfMeasure:
+    x-jsonld-id: https://w3id.org/cdif/takesSubstantiveValuesFrom
+  cdif:simpleUnitOfMeasure:
     type: string
     description: 'The unit in which the data values are measured (kg, pound, euro),
       expressed as a simple string, in cases where no additional information is available
@@ -147,16 +147,16 @@ properties:
       community of use [i.e., ISO country codes, currencies, etc. in SDMX]). This
       is a RepresentedVariable''s unit property: schema:unitText / schema:unitCode
       belong to variables also typed schema:PropertyValue (review F3).'
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/simpleUnitOfMeasure
+    x-jsonld-id: https://w3id.org/cdif/simpleUnitOfMeasure
   cdif:descriptiveText:
     type: string
     description: A short natural language account of the characteristics of the object.
     x-jsonld-id: https://w3id.org/cdif/descriptiveText
-  cdi:measures:
+  cdif:measures:
     anyOf:
     - $ref: '#/$defs/UnitType'
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/measures
+    x-jsonld-id: https://w3id.org/cdif/measures
   cdif:unitOfMeasureKind:
     $ref: '#/$defs/cdifConceptOrTermOrString'
     description: Kind of unit of measure, so that it may be prone to translation to
@@ -203,7 +203,7 @@ properties:
       mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided
       to specify usage.
     x-jsonld-id: https://w3id.org/cdif/name
-  cdif:uses_Concept:
+  cdif:usesConcept:
     description: Specifies the concept(s) that this variable expresses or aligns with.
     type: array
     items:
@@ -211,7 +211,7 @@ properties:
       - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml
       - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     minItems: 1
-    x-jsonld-id: https://w3id.org/cdif/uses_Concept
+    x-jsonld-id: https://w3id.org/cdif/usesConcept
 required:
 - '@type'
 $defs:
@@ -278,7 +278,7 @@ $defs:
           or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context
           provided to specify usage.
         x-jsonld-id: https://w3id.org/cdif/name
-      cdif:uses_Concept:
+      cdif:usesConcept:
         description: Specifies the concept(s) that this variable expresses or aligns
           with.
         type: array
@@ -287,7 +287,7 @@ $defs:
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         minItems: 1
-        x-jsonld-id: https://w3id.org/cdif/uses_Concept
+        x-jsonld-id: https://w3id.org/cdif/usesConcept
     required:
     - '@type'
 x-jsonld-prefixes:

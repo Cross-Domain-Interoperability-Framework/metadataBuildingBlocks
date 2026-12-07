@@ -31,7 +31,7 @@ A `cdi:DescriptorVariable` carries:
 | `@type` | required | Must include `cdi:DescriptorVariable`. |
 | `@id` | recommended | Identifier for the variable node. |
 | `cdif:hasValuesFrom` | **required** | A `cdi:DescriptorValueDomain` enumerating the descriptor codes (see below). |
-| `cdif:name` | **required** | Array of plain strings. CDIF flattens DDI-CDI's `dt-ObjectName` wrapper, which is why the property is `cdif:` and not `cdi:`. |
+| `cdif:name` | **required** | Array of plain strings. CDIF flattens DDI-CDI's `dt-ObjectName` wrapper. |
 
 The **`cdi:DescriptorValueDomain`** has a required `cdif:takesValuesFrom` array of descriptor entries. Each entry pairs:
 
@@ -42,7 +42,7 @@ This is the controlled-vocabulary descriptor pattern: strings in the descriptor 
 
 ## Use in DataStructure
 
-A `cdi:VariableDescriptorComponent` (in [cdifDataStructureComponent](../cdifDataStructureComponent/)) holds a `cdif:isDefinedBy_DescriptorVariable` pointer to a `cdifDescriptorVariable` instance, plus a `cdi:refersTo` pointer to the `cdi:VariableValueComponent` whose value-column contents the descriptor identifies.
+A `cdi:VariableDescriptorComponent` (in [cdifDataStructureComponent](../cdifDataStructureComponent/)) holds a `cdif:isDefinedByDescriptorVariable` pointer to a `cdifDescriptorVariable` instance, plus a `cdif:refersTo` pointer to the `cdi:VariableValueComponent` whose value-column contents the descriptor identifies.
 
 ## Dependencies
 
@@ -137,8 +137,7 @@ A measure_name descriptor variable with a 4-entry DescriptorValueDomain
 enumerating the codes that can appear in the descriptor column of a
 long-format vitals table — each code paired (via cdif:isDefinedBy) with the
 @id of the InstanceVariable it names. Demonstrates cdif:name (an array of
-plain strings -- CDIF flattens DDI-CDI's dt-ObjectName wrapper, which is why
-the property is cdif: and not cdi:) and a non-trivial code → variable
+plain strings -- CDIF flattens DDI-CDI's dt-ObjectName wrapper) and a non-trivial code → variable
 mapping.
 #### json
 ```json
@@ -173,7 +172,7 @@ mapping.
           "cdif:name": [
             "systolic_blood_pressure"
           ],
-          "cdi:simpleUnitOfMeasure": "mmHg",
+          "cdif:simpleUnitOfMeasure": "mmHg",
           "cdif:hasIntendedDataType": "xsd:decimal"
         }
       },
@@ -187,7 +186,7 @@ mapping.
           "cdif:name": [
             "diastolic_blood_pressure"
           ],
-          "cdi:simpleUnitOfMeasure": "mmHg",
+          "cdif:simpleUnitOfMeasure": "mmHg",
           "cdif:hasIntendedDataType": "xsd:decimal"
         }
       },
@@ -250,7 +249,7 @@ mapping.
           "cdif:name": [
             "systolic_blood_pressure"
           ],
-          "cdi:simpleUnitOfMeasure": "mmHg",
+          "cdif:simpleUnitOfMeasure": "mmHg",
           "cdif:hasIntendedDataType": "xsd:decimal"
         }
       },
@@ -264,7 +263,7 @@ mapping.
           "cdif:name": [
             "diastolic_blood_pressure"
           ],
-          "cdi:simpleUnitOfMeasure": "mmHg",
+          "cdif:simpleUnitOfMeasure": "mmHg",
           "cdif:hasIntendedDataType": "xsd:decimal"
         }
       },
@@ -295,14 +294,14 @@ mapping.
     cdif:name "measure_name" .
 
 <https://example.org/rv/diastolicBP> a cdi:RepresentedVariable ;
-    cdi:simpleUnitOfMeasure "mmHg" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "diastolic_blood_pressure" .
+    cdif:name "diastolic_blood_pressure" ;
+    cdif:simpleUnitOfMeasure "mmHg" .
 
 <https://example.org/rv/systolicBP> a cdi:RepresentedVariable ;
-    cdi:simpleUnitOfMeasure "mmHg" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "systolic_blood_pressure" .
+    cdif:name "systolic_blood_pressure" ;
+    cdif:simpleUnitOfMeasure "mmHg" .
 
 <https://example.org/vd/measureName> a cdi:DescriptorValueDomain ;
     cdif:takesValuesFrom [ cdif:isDefinedBy <https://example.org/rv/temperatureC> ;

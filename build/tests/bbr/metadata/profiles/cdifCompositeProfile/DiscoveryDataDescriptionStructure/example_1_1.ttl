@@ -8,10 +8,10 @@
     schema1:dateModified "2025-09-01" ;
     schema1:distribution [ a cdi:PhysicalDataSet,
                 schema1:DataDownload ;
-            cdi:isStructuredBy <https://example.org/struct/vitalsWide> ;
             schema1:contentUrl "https://example.org/downloads/vitals.csv" ;
             schema1:encodingFormat "text/csv" ;
-            schema1:name "vitals.csv" ] ;
+            schema1:name "vitals.csv" ;
+            cdif:isStructuredBy <https://example.org/struct/vitalsWide> ] ;
     schema1:identifier "https://doi.org/10.1234/vitals-wide-2025" ;
     schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
     schema1:name "Patient vitals (wide table)" ;
@@ -28,24 +28,24 @@
     schema1:additionalType dcat:CatalogRecord .
 
 <https://example.org/struct/vitalsWide> a cdi:WideDataStructure ;
-    cdi:has_DataStructureComponent <https://example.org/struct/vitalsWide/comp/patientId>,
+    cdif:hasDataStructureComponent <https://example.org/struct/vitalsWide/comp/patientId>,
         <https://example.org/struct/vitalsWide/comp/systolicBP> .
 
 <https://example.org/struct/vitalsWide/comp/patientId> a cdi:IdentifierComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsWide/rv/patientId> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/patientId> .
 
 <https://example.org/struct/vitalsWide/comp/systolicBP> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsWide/rv/systolicBP> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/systolicBP> .
 
 <https://example.org/var/patientId> a cdi:InstanceVariable,
         schema1:PropertyValue ;
     schema1:name "patient_id" ;
-    cdif:isDefinedBy_RepresentedVariable <https://example.org/struct/vitalsWide/rv/patientId> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/patientId> .
 
 <https://example.org/var/systolicBP> a cdi:InstanceVariable,
         schema1:PropertyValue ;
     schema1:name "systolic_bp" ;
-    cdif:isDefinedBy_RepresentedVariable <https://example.org/struct/vitalsWide/rv/systolicBP> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/systolicBP> .
 
 <https://example.org/struct/vitalsWide/rv/patientId> a cdi:RepresentedVariable ;
     cdif:definition "Pseudonymous patient identifier." ;
@@ -53,7 +53,7 @@
     cdif:name "patient_id" .
 
 <https://example.org/struct/vitalsWide/rv/systolicBP> a cdi:RepresentedVariable ;
-    cdi:simpleUnitOfMeasure "mmHg" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "systolic_blood_pressure" .
+    cdif:name "systolic_blood_pressure" ;
+    cdif:simpleUnitOfMeasure "mmHg" .
 

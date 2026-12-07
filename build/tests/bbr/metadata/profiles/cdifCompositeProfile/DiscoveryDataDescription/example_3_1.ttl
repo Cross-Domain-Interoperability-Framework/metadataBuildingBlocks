@@ -16,13 +16,6 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
     schema1:distribution [ a cdi:PhysicalDataSet,
                 cdi:TabularTextDataSet,
                 schema1:DataDownload ;
-            cdi:characterSet "UTF-8" ;
-            cdi:delimiter "," ;
-            cdi:hasHeader true ;
-            cdi:headerRowCount 1 ;
-            cdi:isDelimited true ;
-            cdi:quoteCharacter "\"" ;
-            cdi:skipBlankRows true ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
                     schema1:name "countRows" ;
                     schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
@@ -38,40 +31,47 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "SHA256" ;
                     spdx:checksumValue "2c8e4f1a6d7b9c0e3f5a1b2c4d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e" ] ;
-            cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                    cdif:format "YYYY-MM-DD" ;
-                    cdif:formats_InstanceVariable ex:var-sample-date ;
+            cdif:characterSet "UTF-8" ;
+            cdif:delimiter "," ;
+            cdif:hasHeader true ;
+            cdif:hasPhysicalMapping [ cdif:format "YYYY-MM-DD" ;
+                    cdif:formatsInstanceVariable ex:var-sample-date ;
                     cdif:index 1 ;
+                    cdif:isRequired true ;
                     cdif:physicalDataType "date" ],
-                [ cdi:decimalPositions 2 ;
-                    cdi:nullSequence "NA" ;
+                [ cdif:decimalPositions 2 ;
                     cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-oxygen ;
+                    cdif:formatsInstanceVariable ex:var-oxygen ;
                     cdif:index 5 ;
+                    cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdi:decimalPositions 3 ;
-                    cdi:nullSequence "NA" ;
+                [ cdif:decimalPositions 2 ;
                     cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-salinity ;
-                    cdif:index 4 ;
-                    cdif:physicalDataType "float64" ],
-                [ cdi:decimalPositions 2 ;
-                    cdi:nullSequence "NA" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-ph ;
+                    cdif:formatsInstanceVariable ex:var-ph ;
                     cdif:index 2 ;
+                    cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdi:decimalPositions 2 ;
-                    cdi:nullSequence "NA" ;
+                [ cdif:decimalPositions 2 ;
                     cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-temperature ;
+                    cdif:formatsInstanceVariable ex:var-temperature ;
                     cdif:index 3 ;
+                    cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdi:isRequired true ;
-                    cdif:format "string" ;
-                    cdif:formats_InstanceVariable ex:var-station ;
+                [ cdif:decimalPositions 3 ;
+                    cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable ex:var-salinity ;
+                    cdif:index 4 ;
+                    cdif:nullSequence "NA" ;
+                    cdif:physicalDataType "float64" ],
+                [ cdif:format "string" ;
+                    cdif:formatsInstanceVariable ex:var-station ;
                     cdif:index 0 ;
-                    cdif:physicalDataType "string" ] ] ;
+                    cdif:isRequired true ;
+                    cdif:physicalDataType "string" ] ;
+            cdif:headerRowCount 1 ;
+            cdif:isDelimited true ;
+            cdif:quoteCharacter "\"" ;
+            cdif:skipBlankRows true ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID <https://doi.org> ;
             schema1:url "https://doi.org/10.5281/zenodo.5151515" ;
@@ -99,7 +99,7 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
         ex:var-station,
         ex:var-temperature ;
     schema1:version "2025.10" ;
-    cdif:has_PrimaryKey <https://example.org/gom-water-quality-wide-2025/pk> .
+    cdif:hasPrimaryKey <https://example.org/gom-water-quality-wide-2025/pk> .
 
 <https://example.org/gom-water-quality-wide-2025/catalog-record> a schema1:Dataset ;
     dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
@@ -111,15 +111,14 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
 
 <https://example.org/gom-water-quality-wide-2025/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes ex:var-sample-date ;
-            cdi:value 2 ],
+            cdif:indexes ex:var-sample-date ;
+            cdif:value 2 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes ex:var-station ;
-            cdi:value 1 ] .
+            cdif:indexes ex:var-station ;
+            cdif:value 1 ] .
 
 ex:var-oxygen a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Dissolved oxygen concentration in water." ;
     schema1:maxValue 1.5e+01 ;
     schema1:measurementTechnique "Optode sensor" ;
@@ -129,13 +128,13 @@ ex:var-oxygen a cdi:InstanceVariable,
             schema1:identifier "http://qudt.org/vocab/unit/MilliGM-PER-L" ;
             schema1:name "milligram per litre" ] ;
     cdif:displayLabel "Dissolved oxygen" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "mg/L" .
 
 ex:var-ph a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "pH of the water sample (unitless)." ;
     schema1:maxValue 1.4e+01 ;
     schema1:measurementTechnique "Glass electrode, two-point calibration" ;
@@ -143,28 +142,28 @@ ex:var-ph a cdi:InstanceVariable,
     schema1:name "ph" ;
     schema1:propertyID <http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/> ;
     cdif:displayLabel "pH" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "1" ;
-    cdif:uses_Concept <http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/> .
+    cdif:usesConcept <http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/> .
 
 ex:var-salinity a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Practical salinity (PSU)." ;
     schema1:maxValue 4.2e+01 ;
     schema1:measurementTechnique "CTD profiler" ;
     schema1:minValue 0e+00 ;
     schema1:name "salinity" ;
     cdif:displayLabel "Practical salinity" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "1" ;
-    cdif:uses_Concept <http://vocab.nerc.ac.uk/collection/P01/current/PSALST01/> .
+    cdif:usesConcept <http://vocab.nerc.ac.uk/collection/P01/current/PSALST01/> .
 
 ex:var-temperature a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Sea-water temperature at sample depth." ;
     schema1:maxValue 3e+01 ;
     schema1:measurementTechnique "CTD profiler" ;
@@ -174,6 +173,7 @@ ex:var-temperature a cdi:InstanceVariable,
             schema1:identifier "http://qudt.org/vocab/unit/DEG_C" ;
             schema1:name "degree Celsius" ] ;
     cdif:displayLabel "Sea-water temperature" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "Cel" .
@@ -183,19 +183,19 @@ ex:var-temperature a cdi:InstanceVariable,
 
 ex:var-sample-date a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:date" ;
     schema1:description "Date the water sample was collected; primary key component." ;
     schema1:name "sample_date" ;
     cdif:displayLabel "Sampling date" ;
+    cdif:hasIntendedDataType "xsd:date" ;
     cdif:physicalDataType "date" ;
     cdif:role "Dimension" .
 
 ex:var-station a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:string" ;
     schema1:description "Monitoring station identifier; primary key component." ;
     schema1:name "station_id" ;
     cdif:displayLabel "Monitoring station" ;
+    cdif:hasIntendedDataType "xsd:string" ;
     cdif:physicalDataType "string" ;
     cdif:role "UnitIdentifier" .
 

@@ -3,7 +3,7 @@ title: DDI-CDI Data Structure
 description: Adds data-structure description to a CDIF metadata record. Defines the
   three data-structure layouts ($defs DimensionalDataStructure / LongDataStructure
   / WideDataStructure, plus the supporting Component / Key / RepresentedVariable types).
-  A distribution attaches a structure via cdi:isStructuredBy on its schema:DataDownload
+  A distribution attaches a structure via cdif:isStructuredBy on its schema:DataDownload
   item; the structure value is one of the three layouts. cdi:DataStructure is abstract
   and never appears in a record. Metadata records must declare conformance to cdif/data_structure/2.0.
 type: object
@@ -97,17 +97,17 @@ else:
       items:
         type: object
         properties:
-          cdi:isStructuredBy:
+          cdif:isStructuredBy:
             $ref: '#/$defs/IsStructuredByProperty'
-            x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isStructuredBy
+            x-jsonld-id: https://w3id.org/cdif/isStructuredBy
           schema:hasPart:
             type: array
             items:
               type: object
               properties:
-                cdi:isStructuredBy:
+                cdif:isStructuredBy:
                   $ref: '#/$defs/IsStructuredByProperty'
-                  x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isStructuredBy
+                  x-jsonld-id: https://w3id.org/cdif/isStructuredBy
           schema:potentialAction:
             type: array
             items:
@@ -116,9 +116,9 @@ else:
                 schema:result:
                   type: object
                   properties:
-                    cdi:isStructuredBy:
+                    cdif:isStructuredBy:
                       $ref: '#/$defs/IsStructuredByProperty'
-                      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isStructuredBy
+                      x-jsonld-id: https://w3id.org/cdif/isStructuredBy
   allOf:
   - if:
       required:
@@ -167,7 +167,7 @@ $defs:
     type: object
     required:
     - '@type'
-    - cdi:isStructuredBy
+    - cdif:isStructuredBy
     properties:
       '@type':
         type: array
@@ -183,7 +183,7 @@ $defs:
         contains:
           type: object
           required:
-          - cdi:isStructuredBy
+          - cdif:isStructuredBy
   WebAPIWithStructuredResult:
     type: object
     required:
@@ -216,7 +216,7 @@ $defs:
       '@id':
         type: string
         description: Identifier for this DimensionalDataStructure node
-      cdi:has_DataStructureComponent:
+      cdif:hasDataStructureComponent:
         type: array
         items:
           anyOf:
@@ -236,16 +236,16 @@ $defs:
                   const: cdi:DimensionComponent
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         minItems: 1
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
-      cdif:has_PrimaryKey:
+        x-jsonld-id: https://w3id.org/cdif/hasDataStructureComponent
+      cdif:hasPrimaryKey:
         description: 'Variables in the structure that uniquely identify a record:
           an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level
           and a structure-level key can be one node (review IG-1.5-pkRef).'
         anyOf:
         - $ref: '#/$defs/PrimaryKey'
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        x-jsonld-id: https://w3id.org/cdif/has_PrimaryKey
-      cdif:has_ForeignKey:
+        x-jsonld-id: https://w3id.org/cdif/hasPrimaryKey
+      cdif:hasForeignKey:
         description: Variables whose values identify records in a different dataset.
         type: array
         items:
@@ -253,10 +253,10 @@ $defs:
           - $ref: '#/$defs/ForeignKey'
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         minItems: 1
-        x-jsonld-id: https://w3id.org/cdif/has_ForeignKey
+        x-jsonld-id: https://w3id.org/cdif/hasForeignKey
     required:
     - '@type'
-    - cdi:has_DataStructureComponent
+    - cdif:hasDataStructureComponent
   LongDataStructure:
     type: object
     description: Structure of a long dataset (organized collection of long data).
@@ -276,7 +276,7 @@ $defs:
       '@id':
         type: string
         description: Identifier for this LongDataStructure node
-      cdi:has_DataStructureComponent:
+      cdif:hasDataStructureComponent:
         type: array
         description: 'A LongDataStructure must include exactly one IdentifierComponent,
           exactly one VariableDescriptorComponent, exactly one VariableValueComponent,
@@ -305,16 +305,16 @@ $defs:
           minContains: 1
           maxContains: 1
         minItems: 3
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
-      cdif:has_PrimaryKey:
+        x-jsonld-id: https://w3id.org/cdif/hasDataStructureComponent
+      cdif:hasPrimaryKey:
         description: 'Variables in the structure that uniquely identify a record:
           an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level
           and a structure-level key can be one node (review IG-1.5-pkRef).'
         anyOf:
         - $ref: '#/$defs/PrimaryKey'
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        x-jsonld-id: https://w3id.org/cdif/has_PrimaryKey
-      cdif:has_ForeignKey:
+        x-jsonld-id: https://w3id.org/cdif/hasPrimaryKey
+      cdif:hasForeignKey:
         description: Variables whose values identify records in a different dataset.
         type: array
         items:
@@ -322,10 +322,10 @@ $defs:
           - $ref: '#/$defs/ForeignKey'
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         minItems: 1
-        x-jsonld-id: https://w3id.org/cdif/has_ForeignKey
+        x-jsonld-id: https://w3id.org/cdif/hasForeignKey
     required:
     - '@type'
-    - cdi:has_DataStructureComponent
+    - cdif:hasDataStructureComponent
   WideDataStructure:
     type: object
     description: Structure of a wide dataset (organized collection of wide data).
@@ -344,7 +344,7 @@ $defs:
       '@id':
         type: string
         description: Identifier for this WideDataStructure node
-      cdi:has_DataStructureComponent:
+      cdif:hasDataStructureComponent:
         type: array
         items:
           anyOf:
@@ -353,16 +353,16 @@ $defs:
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/AttributeComponent
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         minItems: 1
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
-      cdif:has_PrimaryKey:
+        x-jsonld-id: https://w3id.org/cdif/hasDataStructureComponent
+      cdif:hasPrimaryKey:
         description: 'Variables in the structure that uniquely identify a record:
           an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level
           and a structure-level key can be one node (review IG-1.5-pkRef).'
         anyOf:
         - $ref: '#/$defs/PrimaryKey'
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        x-jsonld-id: https://w3id.org/cdif/has_PrimaryKey
-      cdif:has_ForeignKey:
+        x-jsonld-id: https://w3id.org/cdif/hasPrimaryKey
+      cdif:hasForeignKey:
         description: Variables whose values identify records in a different dataset.
         type: array
         items:
@@ -370,10 +370,10 @@ $defs:
           - $ref: '#/$defs/ForeignKey'
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         minItems: 1
-        x-jsonld-id: https://w3id.org/cdif/has_ForeignKey
+        x-jsonld-id: https://w3id.org/cdif/hasForeignKey
     required:
     - '@type'
-    - cdi:has_DataStructureComponent
+    - cdif:hasDataStructureComponent
   ForeignKey:
     type: object
     description: 'A set of variables whose values reference a primary key elsewhere.
@@ -420,37 +420,37 @@ $defs:
             '@id':
               type: string
               description: Identifier for this ComponentPosition node.
-            cdi:indexes:
+            cdif:indexes:
               description: The variable this position indexes -- an @id-reference
-                to one declared elsewhere in the document, matching cdi:indexes on
+                to one declared elsewhere in the document, matching cdif:indexes on
                 PrimaryKey. A key names variables that are defined once and referenced
                 from the key, so an inline variable here would be a second copy of
                 a node that already exists; framing inlines the target and the embedded
                 copy then had to be told apart from authored content.
               $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-              x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/indexes
-            cdi:value:
+              x-jsonld-id: https://w3id.org/cdif/indexes
+            cdif:value:
               type: integer
               minimum: 1
               default: 1
               description: 1-based position of this variable in the ordered key.
-              x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/value
+              x-jsonld-id: https://w3id.org/cdif/value
           required:
           - '@type'
-          - cdi:indexes
-          - cdi:value
+          - cdif:indexes
+          - cdif:value
         x-jsonld-id: https://w3id.org/cdif/isComposedOf
-      cdif:references_PrimaryKey:
+      cdif:references:
         description: references a primary key in a different dataset
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        x-jsonld-id: https://w3id.org/cdif/references_PrimaryKey
+        x-jsonld-id: https://w3id.org/cdif/references
     required:
     - '@type'
     - cdif:isComposedOf
-    - cdif:references_PrimaryKey
+    - cdif:references
   PrimaryKey:
     description: Set of variables that uniquely identify a data instance. The same
-      cdif:PrimaryKey as cdif:has_PrimaryKey takes at dataset level, so a structure-level
+      cdif:PrimaryKey as cdif:hasPrimaryKey takes at dataset level, so a structure-level
       key and a dataset-level key can be one node referenced twice.
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifKey/schema.yaml
 x-jsonld-prefixes:

@@ -29,8 +29,8 @@ its type: a physical mapping, here locating one variable by path.
   "@type": ["cdi:StructuredDataSet"],
   "cdif:hasPhysicalMapping": [
     {
-      "cdif:formats_InstanceVariable": { "@id": "ex:var-temperature" },
-      "cdi:locator": "/temperature"
+      "cdif:formatsInstanceVariable": { "@id": "ex:var-temperature" },
+      "cdif:locator": "/temperature"
     }
   ]
 }
@@ -57,10 +57,10 @@ its type: a physical mapping, here locating one variable by path.
   ],
   "cdif:hasPhysicalMapping": [
     {
-      "cdif:formats_InstanceVariable": {
+      "cdif:formatsInstanceVariable": {
         "@id": "ex:var-temperature"
       },
-      "cdi:locator": "/temperature"
+      "cdif:locator": "/temperature"
     }
   ]
 }
@@ -73,8 +73,8 @@ its type: a physical mapping, here locating one variable by path.
 @prefix ex: <https://example.org/> .
 
 [] a cdi:StructuredDataSet ;
-    cdif:hasPhysicalMapping [ cdi:locator "/temperature" ;
-            cdif:formats_InstanceVariable ex:var-temperature ] .
+    cdif:hasPhysicalMapping [ cdif:formatsInstanceVariable ex:var-temperature ;
+            cdif:locator "/temperature" ] .
 
 
 ```
@@ -82,7 +82,7 @@ its type: a physical mapping, here locating one variable by path.
 
 ### Complete Data Cube
 Multi-dimensional data cube with cdif:hasPhysicalMapping entries that
-use cdi:locator HDF5-style paths for each variable.
+use cdif:locator HDF5-style paths for each variable.
 #### json
 ```json
 {
@@ -98,19 +98,19 @@ use cdi:locator HDF5-style paths for each variable.
             "cdif:index": 0,
             "cdif:format": "float64",
             "cdif:physicalDataType": "Numeric",
-            "cdif:formats_InstanceVariable": {
+            "cdif:formatsInstanceVariable": {
                 "@id": "ex:var-temperature"
             },
-            "cdi:locator": "/temperature[*][*]"
+            "cdif:locator": "/temperature[*][*]"
         },
         {
             "cdif:index": 1,
             "cdif:format": "float64",
             "cdif:physicalDataType": "Numeric",
-            "cdif:formats_InstanceVariable": {
+            "cdif:formatsInstanceVariable": {
                 "@id": "ex:var-pressure"
             },
-            "cdi:locator": "/pressure[*][*]"
+            "cdif:locator": "/pressure[*][*]"
         }
     ]
 }
@@ -141,19 +141,19 @@ use cdi:locator HDF5-style paths for each variable.
       "cdif:index": 0,
       "cdif:format": "float64",
       "cdif:physicalDataType": "Numeric",
-      "cdif:formats_InstanceVariable": {
+      "cdif:formatsInstanceVariable": {
         "@id": "ex:var-temperature"
       },
-      "cdi:locator": "/temperature[*][*]"
+      "cdif:locator": "/temperature[*][*]"
     },
     {
       "cdif:index": 1,
       "cdif:format": "float64",
       "cdif:physicalDataType": "Numeric",
-      "cdif:formats_InstanceVariable": {
+      "cdif:formatsInstanceVariable": {
         "@id": "ex:var-pressure"
       },
-      "cdi:locator": "/pressure[*][*]"
+      "cdif:locator": "/pressure[*][*]"
     }
   ]
 }
@@ -167,15 +167,15 @@ use cdi:locator HDF5-style paths for each variable.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 [] a cdi:StructuredDataSet ;
-    cdif:hasPhysicalMapping [ cdi:locator "/pressure[*][*]" ;
-            cdif:format "float64" ;
-            cdif:formats_InstanceVariable ex:var-pressure ;
-            cdif:index 1 ;
-            cdif:physicalDataType "Numeric" ],
-        [ cdi:locator "/temperature[*][*]" ;
-            cdif:format "float64" ;
-            cdif:formats_InstanceVariable ex:var-temperature ;
+    cdif:hasPhysicalMapping [ cdif:format "float64" ;
+            cdif:formatsInstanceVariable ex:var-temperature ;
             cdif:index 0 ;
+            cdif:locator "/temperature[*][*]" ;
+            cdif:physicalDataType "Numeric" ],
+        [ cdif:format "float64" ;
+            cdif:formatsInstanceVariable ex:var-pressure ;
+            cdif:index 1 ;
+            cdif:locator "/pressure[*][*]" ;
             cdif:physicalDataType "Numeric" ] .
 
 
@@ -206,11 +206,11 @@ properties:
       - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifPhysicalMapping/schema.yaml
       - type: object
         properties:
-          cdi:locator:
+          cdif:locator:
             type: string
             description: String that can be used by software to locate values of the
               variable in this physical dataset (DDI-CDI LocatorMapping.locator).
-            x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/locator
+            x-jsonld-id: https://w3id.org/cdif/locator
       - if:
           required:
           - '@type'
@@ -242,7 +242,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifDataCube
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

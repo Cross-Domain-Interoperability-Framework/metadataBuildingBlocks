@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.cdifDataType.cdifTextMapping` *v0.1*
 
-Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with cdi:length, cdi:defaultDecimalSeparator, cdi:defaultDigitGroupSeparator, and cdif:displayLabel (cdif: because LabelForDisplay is simplified to a plain string). DDI-CDI TextMapping (a specialization of PhysicalMapping).
+Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with cdif:length, cdif:defaultDecimalSeparator, cdif:defaultDigitGroupSeparator, and cdif:displayLabel (cdif: because LabelForDisplay is simplified to a plain string). DDI-CDI TextMapping (a specialization of PhysicalMapping).
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -15,9 +15,9 @@ Physical mapping for a variable in a delimited or fixed-width **text** dataset. 
 [`cdifPhysicalMapping`](../cdifPhysicalMapping/) (via `allOf`) with the text-format
 properties from DDI-CDI `TextMapping`:
 
-- `cdi:length` — column width for fixed-width text
-- `cdi:defaultDecimalSeparator`
-- `cdi:defaultDigitGroupSeparator`
+- `cdif:length` — column width for fixed-width text
+- `cdif:defaultDecimalSeparator`
+- `cdif:defaultDigitGroupSeparator`
 - `cdif:displayLabel` (cdif: — LabelForDisplay simplified to a plain string)
 
 Used as the item type for `cdif:hasPhysicalMapping` on a distribution typed
@@ -48,18 +48,18 @@ allOf:
       description: A cdifTextMapping instance must be typed cdif:TextMapping (not
         the base cdif:PhysicalMapping). It composes cdifPhysicalMapping via allOf
         for its properties; the base @type accepts the physical-mapping family.
-    cdi:length:
+    cdif:length:
       type: integer
       description: The column width if the tabular text is fixed width (TextMapping.length).
-      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/length
-    cdi:defaultDecimalSeparator:
+      x-jsonld-id: https://w3id.org/cdif/length
+    cdif:defaultDecimalSeparator:
       type: string
       description: Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator).
-      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/defaultDecimalSeparator
-    cdi:defaultDigitGroupSeparator:
+      x-jsonld-id: https://w3id.org/cdif/defaultDecimalSeparator
+    cdif:defaultDigitGroupSeparator:
       type: string
       description: Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator).
-      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/defaultDigitGroupSeparator
+      x-jsonld-id: https://w3id.org/cdif/defaultDigitGroupSeparator
     cdif:displayLabel:
       type: array
       items:
@@ -77,7 +77,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifTextMapping
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

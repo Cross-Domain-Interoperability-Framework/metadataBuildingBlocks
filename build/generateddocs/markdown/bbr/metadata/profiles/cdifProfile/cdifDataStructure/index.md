@@ -25,13 +25,13 @@ record.
     "cdi:WideDataStructure"
   ],
   "@id": "ex:struct/observations",
-  "cdi:has_DataStructureComponent": [
+  "cdif:hasDataStructureComponent": [
     {
       "@type": [
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/observations/comp/observationId",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -47,7 +47,7 @@ record.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/observations/comp/observationValue",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -81,13 +81,13 @@ record.
     "cdi:WideDataStructure"
   ],
   "@id": "ex:struct/observations",
-  "cdi:has_DataStructureComponent": [
+  "cdif:hasDataStructureComponent": [
     {
       "@type": [
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/observations/comp/observationId",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -103,7 +103,7 @@ record.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/observations/comp/observationValue",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -124,14 +124,14 @@ record.
 @prefix cdif: <https://w3id.org/cdif/> .
 
 <https://example.org/struct/observations> a cdi:WideDataStructure ;
-    cdi:has_DataStructureComponent <https://example.org/struct/observations/comp/observationId>,
+    cdif:hasDataStructureComponent <https://example.org/struct/observations/comp/observationId>,
         <https://example.org/struct/observations/comp/observationValue> .
 
 <https://example.org/struct/observations/comp/observationId> a cdi:IdentifierComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/observations/rv/observationId> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/observations/rv/observationId> .
 
 <https://example.org/struct/observations/comp/observationValue> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/observations/rv/observationValue> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/observations/rv/observationValue> .
 
 <https://example.org/struct/observations/rv/observationId> a cdi:RepresentedVariable ;
     cdif:hasIntendedDataType "xsd:string" ;
@@ -168,13 +168,13 @@ ComponentPosition wrapper.
     "cdi:LongDataStructure"
   ],
   "@id": "ex:struct/vitalsLong",
-  "cdi:has_DataStructureComponent": [
+  "cdif:hasDataStructureComponent": [
     {
       "@type": [
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/vitalsLong/comp/patientId",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -190,7 +190,7 @@ ComponentPosition wrapper.
         "cdi:VariableDescriptorComponent"
       ],
       "@id": "ex:struct/vitalsLong/comp/measureName",
-      "cdif:isDefinedBy_DescriptorVariable": {
+      "cdif:isDefinedByDescriptorVariable": {
         "@type": [
           "cdi:DescriptorVariable"
         ],
@@ -219,7 +219,7 @@ ComponentPosition wrapper.
           ]
         }
       },
-      "cdi:refersTo": {
+      "cdif:refersTo": {
         "@id": "ex:struct/vitalsLong/comp/measureValue"
       }
     },
@@ -228,7 +228,7 @@ ComponentPosition wrapper.
         "cdi:VariableValueComponent"
       ],
       "@id": "ex:struct/vitalsLong/comp/measureValue",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -249,7 +249,7 @@ ComponentPosition wrapper.
           "@id": "ex:struct/vitalsLong/comp/measureValue"
         }
       ],
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -261,15 +261,15 @@ ComponentPosition wrapper.
       }
     }
   ],
-  "cdif:has_PrimaryKey": {
+  "cdif:hasPrimaryKey": {
     "@type": [
       "cdif:PrimaryKey"
     ],
     "@id": "ex:struct/vitalsLong/pk",
     "cdif:isComposedOf": [
-      {"@type": ["cdi:ComponentPosition"], "cdi:indexes": {"@id": "ex:var/patientId"}, "cdi:value": 1},
-      {"@type": ["cdi:ComponentPosition"], "cdi:indexes": {"@id": "ex:var/measureName"}, "cdi:value": 2},
-      {"@type": ["cdi:ComponentPosition"], "cdi:indexes": {"@id": "ex:var/observedAt"}, "cdi:value": 3}
+      {"@type": ["cdi:ComponentPosition"], "cdif:indexes": {"@id": "ex:var/patientId"}, "cdif:value": 1},
+      {"@type": ["cdi:ComponentPosition"], "cdif:indexes": {"@id": "ex:var/measureName"}, "cdif:value": 2},
+      {"@type": ["cdi:ComponentPosition"], "cdif:indexes": {"@id": "ex:var/observedAt"}, "cdif:value": 3}
     ]
   }
 }
@@ -298,13 +298,13 @@ ComponentPosition wrapper.
     "cdi:LongDataStructure"
   ],
   "@id": "ex:struct/vitalsLong",
-  "cdi:has_DataStructureComponent": [
+  "cdif:hasDataStructureComponent": [
     {
       "@type": [
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/vitalsLong/comp/patientId",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -320,7 +320,7 @@ ComponentPosition wrapper.
         "cdi:VariableDescriptorComponent"
       ],
       "@id": "ex:struct/vitalsLong/comp/measureName",
-      "cdif:isDefinedBy_DescriptorVariable": {
+      "cdif:isDefinedByDescriptorVariable": {
         "@type": [
           "cdi:DescriptorVariable"
         ],
@@ -349,7 +349,7 @@ ComponentPosition wrapper.
           ]
         }
       },
-      "cdi:refersTo": {
+      "cdif:refersTo": {
         "@id": "ex:struct/vitalsLong/comp/measureValue"
       }
     },
@@ -358,7 +358,7 @@ ComponentPosition wrapper.
         "cdi:VariableValueComponent"
       ],
       "@id": "ex:struct/vitalsLong/comp/measureValue",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -379,7 +379,7 @@ ComponentPosition wrapper.
           "@id": "ex:struct/vitalsLong/comp/measureValue"
         }
       ],
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -391,7 +391,7 @@ ComponentPosition wrapper.
       }
     }
   ],
-  "cdif:has_PrimaryKey": {
+  "cdif:hasPrimaryKey": {
     "@type": [
       "cdif:PrimaryKey"
     ],
@@ -401,28 +401,28 @@ ComponentPosition wrapper.
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/patientId"
         },
-        "cdi:value": 1
+        "cdif:value": 1
       },
       {
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/measureName"
         },
-        "cdi:value": 2
+        "cdif:value": 2
       },
       {
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/observedAt"
         },
-        "cdi:value": 3
+        "cdif:value": 3
       }
     ]
   }
@@ -436,22 +436,22 @@ ComponentPosition wrapper.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/struct/vitalsLong> a cdi:LongDataStructure ;
-    cdi:has_DataStructureComponent <https://example.org/struct/vitalsLong/comp/measureName>,
+    cdif:hasDataStructureComponent <https://example.org/struct/vitalsLong/comp/measureName>,
         <https://example.org/struct/vitalsLong/comp/measureValue>,
         <https://example.org/struct/vitalsLong/comp/observedAt>,
         <https://example.org/struct/vitalsLong/comp/patientId> ;
-    cdif:has_PrimaryKey <https://example.org/struct/vitalsLong/pk> .
+    cdif:hasPrimaryKey <https://example.org/struct/vitalsLong/pk> .
 
 <https://example.org/struct/vitalsLong/comp/measureName> a cdi:VariableDescriptorComponent ;
-    cdi:refersTo <https://example.org/struct/vitalsLong/comp/measureValue> ;
-    cdif:isDefinedBy_DescriptorVariable <https://example.org/struct/vitalsLong/dv/measureName> .
+    cdif:isDefinedByDescriptorVariable <https://example.org/struct/vitalsLong/dv/measureName> ;
+    cdif:refersTo <https://example.org/struct/vitalsLong/comp/measureValue> .
 
 <https://example.org/struct/vitalsLong/comp/observedAt> a cdi:AttributeComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsLong/rv/observedAt> ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/observedAt> ;
     cdif:qualifies <https://example.org/struct/vitalsLong/comp/measureValue> .
 
 <https://example.org/struct/vitalsLong/comp/patientId> a cdi:IdentifierComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsLong/rv/patientId> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/patientId> .
 
 <https://example.org/struct/vitalsLong/dv/measureName> a cdi:DescriptorVariable ;
     cdif:hasValuesFrom <https://example.org/struct/vitalsLong/vd/measureName> ;
@@ -459,14 +459,14 @@ ComponentPosition wrapper.
 
 <https://example.org/struct/vitalsLong/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/observedAt> ;
-            cdi:value 3 ],
+            cdif:indexes <https://example.org/var/measureName> ;
+            cdif:value 2 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/measureName> ;
-            cdi:value 2 ],
+            cdif:indexes <https://example.org/var/observedAt> ;
+            cdif:value 3 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/patientId> ;
-            cdi:value 1 ] .
+            cdif:indexes <https://example.org/var/patientId> ;
+            cdif:value 1 ] .
 
 <https://example.org/struct/vitalsLong/rv/measureValue> a cdi:RepresentedVariable ;
     cdif:hasIntendedDataType "xsd:decimal" ;
@@ -487,7 +487,7 @@ ComponentPosition wrapper.
             cdif:value "heart_rate" ] .
 
 <https://example.org/struct/vitalsLong/comp/measureValue> a cdi:VariableValueComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsLong/rv/measureValue> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/measureValue> .
 
 
 ```
@@ -515,13 +515,13 @@ each cell in the cube.
     "cdi:DimensionalDataStructure"
   ],
   "@id": "ex:struct/salesCube",
-  "cdi:has_DataStructureComponent": [
+  "cdif:hasDataStructureComponent": [
     {
       "@type": [
         "cdi:DimensionComponent"
       ],
       "@id": "ex:struct/salesCube/comp/country",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -537,7 +537,7 @@ each cell in the cube.
         "cdi:DimensionComponent"
       ],
       "@id": "ex:struct/salesCube/comp/quarter",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -553,7 +553,7 @@ each cell in the cube.
         "cdi:DimensionComponent"
       ],
       "@id": "ex:struct/salesCube/comp/productCategory",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -569,7 +569,7 @@ each cell in the cube.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/salesCube/comp/salesAmount",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -577,7 +577,7 @@ each cell in the cube.
         "cdif:name": [
           "sales_amount"
         ],
-        "cdi:simpleUnitOfMeasure": "USD",
+        "cdif:simpleUnitOfMeasure": "USD",
         "cdif:hasIntendedDataType": "xsd:decimal"
       },
       "cdif:semantic": [
@@ -605,7 +605,7 @@ each cell in the cube.
           "@id": "ex:struct/salesCube/comp/salesAmount"
         }
       ],
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -617,7 +617,7 @@ each cell in the cube.
       }
     }
   ],
-  "cdif:has_PrimaryKey": {
+  "cdif:hasPrimaryKey": {
     "@type": [
       "cdif:PrimaryKey"
     ],
@@ -627,28 +627,28 @@ each cell in the cube.
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/country"
         },
-        "cdi:value": 1
+        "cdif:value": 1
       },
       {
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/quarter"
         },
-        "cdi:value": 2
+        "cdif:value": 2
       },
       {
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/productCategory"
         },
-        "cdi:value": 3
+        "cdif:value": 3
       }
     ]
   }
@@ -679,13 +679,13 @@ each cell in the cube.
     "cdi:DimensionalDataStructure"
   ],
   "@id": "ex:struct/salesCube",
-  "cdi:has_DataStructureComponent": [
+  "cdif:hasDataStructureComponent": [
     {
       "@type": [
         "cdi:DimensionComponent"
       ],
       "@id": "ex:struct/salesCube/comp/country",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -701,7 +701,7 @@ each cell in the cube.
         "cdi:DimensionComponent"
       ],
       "@id": "ex:struct/salesCube/comp/quarter",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -717,7 +717,7 @@ each cell in the cube.
         "cdi:DimensionComponent"
       ],
       "@id": "ex:struct/salesCube/comp/productCategory",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -733,7 +733,7 @@ each cell in the cube.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/salesCube/comp/salesAmount",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -741,7 +741,7 @@ each cell in the cube.
         "cdif:name": [
           "sales_amount"
         ],
-        "cdi:simpleUnitOfMeasure": "USD",
+        "cdif:simpleUnitOfMeasure": "USD",
         "cdif:hasIntendedDataType": "xsd:decimal"
       },
       "cdif:semantic": [
@@ -769,7 +769,7 @@ each cell in the cube.
           "@id": "ex:struct/salesCube/comp/salesAmount"
         }
       ],
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -781,7 +781,7 @@ each cell in the cube.
       }
     }
   ],
-  "cdif:has_PrimaryKey": {
+  "cdif:hasPrimaryKey": {
     "@type": [
       "cdif:PrimaryKey"
     ],
@@ -791,28 +791,28 @@ each cell in the cube.
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/country"
         },
-        "cdi:value": 1
+        "cdif:value": 1
       },
       {
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/quarter"
         },
-        "cdi:value": 2
+        "cdif:value": 2
       },
       {
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/productCategory"
         },
-        "cdi:value": 3
+        "cdif:value": 3
       }
     ]
   }
@@ -827,36 +827,36 @@ each cell in the cube.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/struct/salesCube> a cdi:DimensionalDataStructure ;
-    cdi:has_DataStructureComponent <https://example.org/struct/salesCube/comp/country>,
+    cdif:hasDataStructureComponent <https://example.org/struct/salesCube/comp/country>,
         <https://example.org/struct/salesCube/comp/currency>,
         <https://example.org/struct/salesCube/comp/productCategory>,
         <https://example.org/struct/salesCube/comp/quarter>,
         <https://example.org/struct/salesCube/comp/salesAmount> ;
-    cdif:has_PrimaryKey <https://example.org/struct/salesCube/pk> .
+    cdif:hasPrimaryKey <https://example.org/struct/salesCube/pk> .
 
 <https://example.org/struct/salesCube/comp/country> a cdi:DimensionComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/salesCube/rv/country> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/country> .
 
 <https://example.org/struct/salesCube/comp/currency> a cdi:AttributeComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/salesCube/rv/currency> ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/currency> ;
     cdif:qualifies <https://example.org/struct/salesCube/comp/salesAmount> .
 
 <https://example.org/struct/salesCube/comp/productCategory> a cdi:DimensionComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/salesCube/rv/productCategory> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/productCategory> .
 
 <https://example.org/struct/salesCube/comp/quarter> a cdi:DimensionComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/salesCube/rv/quarter> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/quarter> .
 
 <https://example.org/struct/salesCube/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/productCategory> ;
-            cdi:value 3 ],
+            cdif:indexes <https://example.org/var/productCategory> ;
+            cdif:value 3 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/quarter> ;
-            cdi:value 2 ],
+            cdif:indexes <https://example.org/var/quarter> ;
+            cdif:value 2 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/country> ;
-            cdi:value 1 ] .
+            cdif:indexes <https://example.org/var/country> ;
+            cdif:value 1 ] .
 
 <https://example.org/struct/salesCube/rv/country> a cdi:RepresentedVariable ;
     cdif:hasIntendedDataType "xsd:string" ;
@@ -875,9 +875,9 @@ each cell in the cube.
     cdif:name "quarter" .
 
 <https://example.org/struct/salesCube/rv/salesAmount> a cdi:RepresentedVariable ;
-    cdi:simpleUnitOfMeasure "USD" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "sales_amount" .
+    cdif:name "sales_amount" ;
+    cdif:simpleUnitOfMeasure "USD" .
 
 <https://example.org/vocab/measure/monetary-total> a skos:Concept ;
     skos:definition "Total monetary value of sales." ;
@@ -886,7 +886,7 @@ each cell in the cube.
     skos:prefLabel "Monetary Total" .
 
 <https://example.org/struct/salesCube/comp/salesAmount> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/salesCube/rv/salesAmount> ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/salesAmount> ;
     cdif:semantic <https://example.org/vocab/measure/monetary-total> .
 
 
@@ -914,13 +914,13 @@ array — wide-format rows are uniquely identified by patientId alone.
     "cdi:WideDataStructure"
   ],
   "@id": "ex:struct/vitalsWide",
-  "cdi:has_DataStructureComponent": [
+  "cdif:hasDataStructureComponent": [
     {
       "@type": [
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/patientId",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -936,7 +936,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/systolicBP",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -944,7 +944,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdif:name": [
           "systolic_bp"
         ],
-        "cdi:simpleUnitOfMeasure": "mmHg",
+        "cdif:simpleUnitOfMeasure": "mmHg",
         "cdif:hasIntendedDataType": "xsd:integer"
       }
     },
@@ -953,7 +953,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/diastolicBP",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -961,7 +961,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdif:name": [
           "diastolic_bp"
         ],
-        "cdi:simpleUnitOfMeasure": "mmHg",
+        "cdif:simpleUnitOfMeasure": "mmHg",
         "cdif:hasIntendedDataType": "xsd:integer"
       }
     },
@@ -970,7 +970,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/heartRate",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -978,7 +978,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdif:name": [
           "heart_rate"
         ],
-        "cdi:simpleUnitOfMeasure": "bpm",
+        "cdif:simpleUnitOfMeasure": "bpm",
         "cdif:hasIntendedDataType": "xsd:integer"
       }
     },
@@ -987,7 +987,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:AttributeComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/observedAt",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -999,7 +999,7 @@ array — wide-format rows are uniquely identified by patientId alone.
       }
     }
   ],
-  "cdif:has_PrimaryKey": {
+  "cdif:hasPrimaryKey": {
     "@type": [
       "cdif:PrimaryKey"
     ],
@@ -1009,10 +1009,10 @@ array — wide-format rows are uniquely identified by patientId alone.
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/patientId"
         },
-        "cdi:value": 1
+        "cdif:value": 1
       }
     ]
   }
@@ -1042,13 +1042,13 @@ array — wide-format rows are uniquely identified by patientId alone.
     "cdi:WideDataStructure"
   ],
   "@id": "ex:struct/vitalsWide",
-  "cdi:has_DataStructureComponent": [
+  "cdif:hasDataStructureComponent": [
     {
       "@type": [
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/patientId",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1064,7 +1064,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/systolicBP",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1072,7 +1072,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdif:name": [
           "systolic_bp"
         ],
-        "cdi:simpleUnitOfMeasure": "mmHg",
+        "cdif:simpleUnitOfMeasure": "mmHg",
         "cdif:hasIntendedDataType": "xsd:integer"
       }
     },
@@ -1081,7 +1081,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/diastolicBP",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1089,7 +1089,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdif:name": [
           "diastolic_bp"
         ],
-        "cdi:simpleUnitOfMeasure": "mmHg",
+        "cdif:simpleUnitOfMeasure": "mmHg",
         "cdif:hasIntendedDataType": "xsd:integer"
       }
     },
@@ -1098,7 +1098,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/heartRate",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1106,7 +1106,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdif:name": [
           "heart_rate"
         ],
-        "cdi:simpleUnitOfMeasure": "bpm",
+        "cdif:simpleUnitOfMeasure": "bpm",
         "cdif:hasIntendedDataType": "xsd:integer"
       }
     },
@@ -1115,7 +1115,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:AttributeComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/observedAt",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1127,7 +1127,7 @@ array — wide-format rows are uniquely identified by patientId alone.
       }
     }
   ],
-  "cdif:has_PrimaryKey": {
+  "cdif:hasPrimaryKey": {
     "@type": [
       "cdif:PrimaryKey"
     ],
@@ -1137,10 +1137,10 @@ array — wide-format rows are uniquely identified by patientId alone.
         "@type": [
           "cdi:ComponentPosition"
         ],
-        "cdi:indexes": {
+        "cdif:indexes": {
           "@id": "ex:var/patientId"
         },
-        "cdi:value": 1
+        "cdif:value": 1
       }
     ]
   }
@@ -1154,42 +1154,42 @@ array — wide-format rows are uniquely identified by patientId alone.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/struct/vitalsWide> a cdi:WideDataStructure ;
-    cdi:has_DataStructureComponent <https://example.org/struct/vitalsWide/comp/diastolicBP>,
+    cdif:hasDataStructureComponent <https://example.org/struct/vitalsWide/comp/diastolicBP>,
         <https://example.org/struct/vitalsWide/comp/heartRate>,
         <https://example.org/struct/vitalsWide/comp/observedAt>,
         <https://example.org/struct/vitalsWide/comp/patientId>,
         <https://example.org/struct/vitalsWide/comp/systolicBP> ;
-    cdif:has_PrimaryKey <https://example.org/struct/vitalsWide/pk> .
+    cdif:hasPrimaryKey <https://example.org/struct/vitalsWide/pk> .
 
 <https://example.org/struct/vitalsWide/comp/diastolicBP> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsWide/rv/diastolicBP> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/diastolicBP> .
 
 <https://example.org/struct/vitalsWide/comp/heartRate> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsWide/rv/heartRate> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/heartRate> .
 
 <https://example.org/struct/vitalsWide/comp/observedAt> a cdi:AttributeComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsWide/rv/observedAt> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/observedAt> .
 
 <https://example.org/struct/vitalsWide/comp/patientId> a cdi:IdentifierComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsWide/rv/patientId> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/patientId> .
 
 <https://example.org/struct/vitalsWide/comp/systolicBP> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsWide/rv/systolicBP> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/systolicBP> .
 
 <https://example.org/struct/vitalsWide/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/patientId> ;
-            cdi:value 1 ] .
+            cdif:indexes <https://example.org/var/patientId> ;
+            cdif:value 1 ] .
 
 <https://example.org/struct/vitalsWide/rv/diastolicBP> a cdi:RepresentedVariable ;
-    cdi:simpleUnitOfMeasure "mmHg" ;
     cdif:hasIntendedDataType "xsd:integer" ;
-    cdif:name "diastolic_bp" .
+    cdif:name "diastolic_bp" ;
+    cdif:simpleUnitOfMeasure "mmHg" .
 
 <https://example.org/struct/vitalsWide/rv/heartRate> a cdi:RepresentedVariable ;
-    cdi:simpleUnitOfMeasure "bpm" ;
     cdif:hasIntendedDataType "xsd:integer" ;
-    cdif:name "heart_rate" .
+    cdif:name "heart_rate" ;
+    cdif:simpleUnitOfMeasure "bpm" .
 
 <https://example.org/struct/vitalsWide/rv/observedAt> a cdi:RepresentedVariable ;
     cdif:hasIntendedDataType "xsd:dateTime" ;
@@ -1200,9 +1200,9 @@ array — wide-format rows are uniquely identified by patientId alone.
     cdif:name "patient_id" .
 
 <https://example.org/struct/vitalsWide/rv/systolicBP> a cdi:RepresentedVariable ;
-    cdi:simpleUnitOfMeasure "mmHg" ;
     cdif:hasIntendedDataType "xsd:integer" ;
-    cdif:name "systolic_bp" .
+    cdif:name "systolic_bp" ;
+    cdif:simpleUnitOfMeasure "mmHg" .
 
 
 ```
@@ -1212,11 +1212,11 @@ array — wide-format rows are uniquely identified by patientId alone.
 A cdi:WideDataStructure whose siteId is a foreign key into a separate
 sites dataset. The cdif:ForeignKey composes that variable through a
 cdi:ComponentPosition wrapper and names its target with
-cdif:references_PrimaryKey — the property that distinguishes a foreign key from a
+cdif:references — the property that distinguishes a foreign key from a
 cdif:PrimaryKey, and which a foreign key cannot omit.
 
 This is the first cdif:ForeignKey instance in the register. Its
-required cdif:references_PrimaryKey had no example and no negative test, so the
+required cdif:references had no example and no negative test, so the
 constraint had never been shown to accept a valid case.
 #### json
 ```json
@@ -1230,13 +1230,13 @@ constraint had never been shown to accept a valid case.
     "cdi:WideDataStructure"
   ],
   "@id": "ex:struct/measurements",
-  "cdi:has_DataStructureComponent": [
+  "cdif:hasDataStructureComponent": [
     {
       "@type": [
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/measurements/comp/siteId",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1252,7 +1252,7 @@ constraint had never been shown to accept a valid case.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/measurements/comp/temperature",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1264,7 +1264,7 @@ constraint had never been shown to accept a valid case.
       }
     }
   ],
-  "cdif:has_ForeignKey": [
+  "cdif:hasForeignKey": [
     {
       "@type": [
         "cdif:ForeignKey"
@@ -1276,13 +1276,13 @@ constraint had never been shown to accept a valid case.
             "cdi:ComponentPosition"
           ],
           "@id": "ex:struct/measurements/fk/site/pos/1",
-          "cdi:indexes": {
+          "cdif:indexes": {
             "@id": "ex:struct/measurements/rv/siteId"
           },
-          "cdi:value": 1
+          "cdif:value": 1
         }
       ],
-      "cdif:references_PrimaryKey": {
+      "cdif:references": {
         "@id": "ex:struct/sites/pk/siteId"
       }
     }
@@ -1310,13 +1310,13 @@ constraint had never been shown to accept a valid case.
     "cdi:WideDataStructure"
   ],
   "@id": "ex:struct/measurements",
-  "cdi:has_DataStructureComponent": [
+  "cdif:hasDataStructureComponent": [
     {
       "@type": [
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/measurements/comp/siteId",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1332,7 +1332,7 @@ constraint had never been shown to accept a valid case.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/measurements/comp/temperature",
-      "cdif:isDefinedBy_Variable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1344,7 +1344,7 @@ constraint had never been shown to accept a valid case.
       }
     }
   ],
-  "cdif:has_ForeignKey": [
+  "cdif:hasForeignKey": [
     {
       "@type": [
         "cdif:ForeignKey"
@@ -1356,13 +1356,13 @@ constraint had never been shown to accept a valid case.
             "cdi:ComponentPosition"
           ],
           "@id": "ex:struct/measurements/fk/site/pos/1",
-          "cdi:indexes": {
+          "cdif:indexes": {
             "@id": "ex:struct/measurements/rv/siteId"
           },
-          "cdi:value": 1
+          "cdif:value": 1
         }
       ],
-      "cdif:references_PrimaryKey": {
+      "cdif:references": {
         "@id": "ex:struct/sites/pk/siteId"
       }
     }
@@ -1377,23 +1377,23 @@ constraint had never been shown to accept a valid case.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/struct/measurements> a cdi:WideDataStructure ;
-    cdi:has_DataStructureComponent <https://example.org/struct/measurements/comp/siteId>,
+    cdif:hasDataStructureComponent <https://example.org/struct/measurements/comp/siteId>,
         <https://example.org/struct/measurements/comp/temperature> ;
-    cdif:has_ForeignKey <https://example.org/struct/measurements/fk/site> .
+    cdif:hasForeignKey <https://example.org/struct/measurements/fk/site> .
 
 <https://example.org/struct/measurements/comp/siteId> a cdi:IdentifierComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/measurements/rv/siteId> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/measurements/rv/siteId> .
 
 <https://example.org/struct/measurements/comp/temperature> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/measurements/rv/temperature> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/measurements/rv/temperature> .
 
 <https://example.org/struct/measurements/fk/site> a cdif:ForeignKey ;
     cdif:isComposedOf <https://example.org/struct/measurements/fk/site/pos/1> ;
-    cdif:references_PrimaryKey <https://example.org/struct/sites/pk/siteId> .
+    cdif:references <https://example.org/struct/sites/pk/siteId> .
 
 <https://example.org/struct/measurements/fk/site/pos/1> a cdi:ComponentPosition ;
-    cdi:indexes <https://example.org/struct/measurements/rv/siteId> ;
-    cdi:value 1 .
+    cdif:indexes <https://example.org/struct/measurements/rv/siteId> ;
+    cdif:value 1 .
 
 <https://example.org/struct/measurements/rv/temperature> a cdi:RepresentedVariable ;
     cdif:hasIntendedDataType "xsd:decimal" ;
@@ -1414,7 +1414,7 @@ title: DDI-CDI Data Structure
 description: Adds data-structure description to a CDIF metadata record. Defines the
   three data-structure layouts ($defs DimensionalDataStructure / LongDataStructure
   / WideDataStructure, plus the supporting Component / Key / RepresentedVariable types).
-  A distribution attaches a structure via cdi:isStructuredBy on its schema:DataDownload
+  A distribution attaches a structure via cdif:isStructuredBy on its schema:DataDownload
   item; the structure value is one of the three layouts. cdi:DataStructure is abstract
   and never appears in a record. Metadata records must declare conformance to cdif/data_structure/2.0.
 type: object
@@ -1508,17 +1508,17 @@ else:
       items:
         type: object
         properties:
-          cdi:isStructuredBy:
+          cdif:isStructuredBy:
             $ref: '#/$defs/IsStructuredByProperty'
-            x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isStructuredBy
+            x-jsonld-id: https://w3id.org/cdif/isStructuredBy
           schema:hasPart:
             type: array
             items:
               type: object
               properties:
-                cdi:isStructuredBy:
+                cdif:isStructuredBy:
                   $ref: '#/$defs/IsStructuredByProperty'
-                  x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isStructuredBy
+                  x-jsonld-id: https://w3id.org/cdif/isStructuredBy
           schema:potentialAction:
             type: array
             items:
@@ -1527,9 +1527,9 @@ else:
                 schema:result:
                   type: object
                   properties:
-                    cdi:isStructuredBy:
+                    cdif:isStructuredBy:
                       $ref: '#/$defs/IsStructuredByProperty'
-                      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isStructuredBy
+                      x-jsonld-id: https://w3id.org/cdif/isStructuredBy
   allOf:
   - if:
       required:
@@ -1578,7 +1578,7 @@ $defs:
     type: object
     required:
     - '@type'
-    - cdi:isStructuredBy
+    - cdif:isStructuredBy
     properties:
       '@type':
         type: array
@@ -1594,7 +1594,7 @@ $defs:
         contains:
           type: object
           required:
-          - cdi:isStructuredBy
+          - cdif:isStructuredBy
   WebAPIWithStructuredResult:
     type: object
     required:
@@ -1627,7 +1627,7 @@ $defs:
       '@id':
         type: string
         description: Identifier for this DimensionalDataStructure node
-      cdi:has_DataStructureComponent:
+      cdif:hasDataStructureComponent:
         type: array
         items:
           anyOf:
@@ -1647,16 +1647,16 @@ $defs:
                   const: cdi:DimensionComponent
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         minItems: 1
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
-      cdif:has_PrimaryKey:
+        x-jsonld-id: https://w3id.org/cdif/hasDataStructureComponent
+      cdif:hasPrimaryKey:
         description: 'Variables in the structure that uniquely identify a record:
           an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level
           and a structure-level key can be one node (review IG-1.5-pkRef).'
         anyOf:
         - $ref: '#/$defs/PrimaryKey'
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        x-jsonld-id: https://w3id.org/cdif/has_PrimaryKey
-      cdif:has_ForeignKey:
+        x-jsonld-id: https://w3id.org/cdif/hasPrimaryKey
+      cdif:hasForeignKey:
         description: Variables whose values identify records in a different dataset.
         type: array
         items:
@@ -1664,10 +1664,10 @@ $defs:
           - $ref: '#/$defs/ForeignKey'
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         minItems: 1
-        x-jsonld-id: https://w3id.org/cdif/has_ForeignKey
+        x-jsonld-id: https://w3id.org/cdif/hasForeignKey
     required:
     - '@type'
-    - cdi:has_DataStructureComponent
+    - cdif:hasDataStructureComponent
   LongDataStructure:
     type: object
     description: Structure of a long dataset (organized collection of long data).
@@ -1687,7 +1687,7 @@ $defs:
       '@id':
         type: string
         description: Identifier for this LongDataStructure node
-      cdi:has_DataStructureComponent:
+      cdif:hasDataStructureComponent:
         type: array
         description: 'A LongDataStructure must include exactly one IdentifierComponent,
           exactly one VariableDescriptorComponent, exactly one VariableValueComponent,
@@ -1716,16 +1716,16 @@ $defs:
           minContains: 1
           maxContains: 1
         minItems: 3
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
-      cdif:has_PrimaryKey:
+        x-jsonld-id: https://w3id.org/cdif/hasDataStructureComponent
+      cdif:hasPrimaryKey:
         description: 'Variables in the structure that uniquely identify a record:
           an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level
           and a structure-level key can be one node (review IG-1.5-pkRef).'
         anyOf:
         - $ref: '#/$defs/PrimaryKey'
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        x-jsonld-id: https://w3id.org/cdif/has_PrimaryKey
-      cdif:has_ForeignKey:
+        x-jsonld-id: https://w3id.org/cdif/hasPrimaryKey
+      cdif:hasForeignKey:
         description: Variables whose values identify records in a different dataset.
         type: array
         items:
@@ -1733,10 +1733,10 @@ $defs:
           - $ref: '#/$defs/ForeignKey'
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         minItems: 1
-        x-jsonld-id: https://w3id.org/cdif/has_ForeignKey
+        x-jsonld-id: https://w3id.org/cdif/hasForeignKey
     required:
     - '@type'
-    - cdi:has_DataStructureComponent
+    - cdif:hasDataStructureComponent
   WideDataStructure:
     type: object
     description: Structure of a wide dataset (organized collection of wide data).
@@ -1755,7 +1755,7 @@ $defs:
       '@id':
         type: string
         description: Identifier for this WideDataStructure node
-      cdi:has_DataStructureComponent:
+      cdif:hasDataStructureComponent:
         type: array
         items:
           anyOf:
@@ -1764,16 +1764,16 @@ $defs:
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/AttributeComponent
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         minItems: 1
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/has_DataStructureComponent
-      cdif:has_PrimaryKey:
+        x-jsonld-id: https://w3id.org/cdif/hasDataStructureComponent
+      cdif:hasPrimaryKey:
         description: 'Variables in the structure that uniquely identify a record:
           an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level
           and a structure-level key can be one node (review IG-1.5-pkRef).'
         anyOf:
         - $ref: '#/$defs/PrimaryKey'
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        x-jsonld-id: https://w3id.org/cdif/has_PrimaryKey
-      cdif:has_ForeignKey:
+        x-jsonld-id: https://w3id.org/cdif/hasPrimaryKey
+      cdif:hasForeignKey:
         description: Variables whose values identify records in a different dataset.
         type: array
         items:
@@ -1781,10 +1781,10 @@ $defs:
           - $ref: '#/$defs/ForeignKey'
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         minItems: 1
-        x-jsonld-id: https://w3id.org/cdif/has_ForeignKey
+        x-jsonld-id: https://w3id.org/cdif/hasForeignKey
     required:
     - '@type'
-    - cdi:has_DataStructureComponent
+    - cdif:hasDataStructureComponent
   ForeignKey:
     type: object
     description: 'A set of variables whose values reference a primary key elsewhere.
@@ -1831,37 +1831,37 @@ $defs:
             '@id':
               type: string
               description: Identifier for this ComponentPosition node.
-            cdi:indexes:
+            cdif:indexes:
               description: The variable this position indexes -- an @id-reference
-                to one declared elsewhere in the document, matching cdi:indexes on
+                to one declared elsewhere in the document, matching cdif:indexes on
                 PrimaryKey. A key names variables that are defined once and referenced
                 from the key, so an inline variable here would be a second copy of
                 a node that already exists; framing inlines the target and the embedded
                 copy then had to be told apart from authored content.
               $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-              x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/indexes
-            cdi:value:
+              x-jsonld-id: https://w3id.org/cdif/indexes
+            cdif:value:
               type: integer
               minimum: 1
               default: 1
               description: 1-based position of this variable in the ordered key.
-              x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/value
+              x-jsonld-id: https://w3id.org/cdif/value
           required:
           - '@type'
-          - cdi:indexes
-          - cdi:value
+          - cdif:indexes
+          - cdif:value
         x-jsonld-id: https://w3id.org/cdif/isComposedOf
-      cdif:references_PrimaryKey:
+      cdif:references:
         description: references a primary key in a different dataset
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        x-jsonld-id: https://w3id.org/cdif/references_PrimaryKey
+        x-jsonld-id: https://w3id.org/cdif/references
     required:
     - '@type'
     - cdif:isComposedOf
-    - cdif:references_PrimaryKey
+    - cdif:references
   PrimaryKey:
     description: Set of variables that uniquely identify a data instance. The same
-      cdif:PrimaryKey as cdif:has_PrimaryKey takes at dataset level, so a structure-level
+      cdif:PrimaryKey as cdif:hasPrimaryKey takes at dataset level, so a structure-level
       key and a dataset-level key can be one node referenced twice.
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifKey/schema.yaml
 x-jsonld-prefixes:

@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.cdifDataType.cdifInstanceVariable` *v0.2*
 
-Profile of cdi:InstanceVariable / schema:PropertyValue used as a member of a schema:variableMeasured array. Adds DDI-CDI properties (cdif:physicalDataType, cdif:role, cdif:simpleUnitOfMeasure, cdif:uses_Concept, cdif:qualifies) on top of schemaorgProperties/variableMeasured and ddiProperties/ddicdiInstanceVariable. Accepts a single node, an unwrapped @graph array of nodes (OGC pipeline), or a JSON-LD document with @context and @graph.
+Profile of cdi:InstanceVariable / schema:PropertyValue used as a member of a schema:variableMeasured array. Adds DDI-CDI properties (cdif:physicalDataType, cdif:role, cdif:simpleUnitOfMeasure, cdif:usesConcept, cdif:qualifies) on top of schemaorgProperties/variableMeasured and ddiProperties/ddicdiInstanceVariable. Accepts a single node, an unwrapped @graph array of nodes (OGC pipeline), or a JSON-LD document with @context and @graph.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -31,30 +31,30 @@ The schema carries **all `InstanceVariable`-own and `RepresentedVariable`-own pr
 - **cdif:function** — immutable characteristic (geographic designator, weight, temporal designation, …)
 - **cdif:platformType** — application / technical system context the variable was realized in
 - **cdif:source** — provenance reference
-- **cdif:isDescribedBy_StatisticsCollection** — the `StatisticsCollection` of summary / category statistics for this variable (target-suffixed: `isDescribedBy` is polymorphic in DDI-CDI)
+- **cdif:isDescribedByStatisticsCollection** — the `StatisticsCollection` of summary / category statistics for this variable (target-suffixed: `isDescribedBy` is polymorphic in DDI-CDI)
 
 **RepresentedVariable-own:**
 
 - **cdif:hasIntendedDataType** — intended data type, independent of physical representation
 - **cdif:describedUnitOfMeasure** — unit of measure as a controlled-vocabulary entry
 - **cdif:simpleUnitOfMeasure** — unit of measure as a plain string / URI / DefinedTerm
-- **cdi:takesSentinelValuesFrom** — sentinel (missing / not-applicable) value domain(s) — `cdifValueDomain`
-- **cdi:takesSubstantiveValuesFrom** — substantive value domain — `cdifValueDomain`
+- **cdif:takesSentinelValuesFrom** — sentinel (missing / not-applicable) value domain(s) — `cdifValueDomain`
+- **cdif:takesSubstantiveValuesFrom** — substantive value domain — `cdifValueDomain`
 
 **CDIF extensions:**
 
-- **cdif:uses_Concept** — the concept(s) this variable measures or represents (was `cdif:uses` until 2026-12-01)
+- **cdif:usesConcept** — the concept(s) this variable measures or represents (was `cdif:uses` until 2026-12-01)
 - **cdif:qualifies** — `@id` reference to another instance variable; used when `cdif:role` is `Attribute`
 
 ### Data Structure profile constraint
 
-When a dataset's distribution carries `cdi:isStructuredBy` (CDIF **Data Structure** profile), the `RepresentedVariable`-own properties above live on the referenced `RepresentedVariable` and are reached from the InstanceVariable via `cdif:isDefinedBy_RepresentedVariable` — they must **not** be duplicated on the InstanceVariable. The Data Structure profile disallows them on `schema:variableMeasured` items for that reason. In the plain **Data Description** profile (no `cdi:isStructuredBy`), they may be carried directly on the InstanceVariable.
+When a dataset's distribution carries `cdif:isStructuredBy` (CDIF **Data Structure** profile), the `RepresentedVariable`-own properties above live on the referenced `RepresentedVariable` and are reached from the InstanceVariable via `cdif:isDefinedByRepresentedVariable` — they must **not** be duplicated on the InstanceVariable. The Data Structure profile disallows them on `schema:variableMeasured` items for that reason. In the plain **Data Description** profile (no `cdif:isStructuredBy`), they may be carried directly on the InstanceVariable.
 
 ### Dependencies
 
 - [variableMeasured](../../schemaorgProperties/variableMeasured/) — base variable measured properties
 - [cdifValueDomain](../cdifValueDomain/) — substantive / sentinel value domains
-- [cdifStatistics](../cdifStatistics/) — `StatisticsCollection` target of `cdif:isDescribedBy_StatisticsCollection`
+- [cdifStatistics](../cdifStatistics/) — `StatisticsCollection` target of `cdif:isDescribedByStatisticsCollection`
 - [definedTerm](../../schemaorgProperties/definedTerm/) — controlled vocabulary term
 
 ## Examples
@@ -62,7 +62,7 @@ When a dataset's distribution carries `cdi:isStructuredBy` (CDIF **Data Structur
 ### Minimal CDIF Instance Variable
 Single schema:PropertyValue + cdi:InstanceVariable node carrying
 @type, @id, schema:name, cdif:name, cdif:definition and
-cdi:takesSubstantiveValuesFrom.
+cdif:takesSubstantiveValuesFrom.
 
 Nothing here is required by the model. Canonical ddicdiInstanceVariable
 requires only @type -- all six of its attributes and all three of its
@@ -73,7 +73,7 @@ validates; an InstanceVariable carrying @type alone is legal.
 
 Earlier text here claimed the block "inherits ddicdiInstanceVariable's
 required list: @type, cdi:name, cdi:definition,
-cdi:takesSubstantiveValuesFrom" and attributed it to a
+cdif:takesSubstantiveValuesFrom" and attributed it to a
 CdifInstanceVariableNode shape. Four things were wrong: there is no such
 required list to inherit, no shape of that name exists in any rules.shacl,
 and the prefixes were stale -- the example carries cdif:name and
@@ -100,7 +100,7 @@ cdif:physicalDataType rather than requiring any property.
     "temperature"
   ],
   "cdif:definition": "Air temperature measurement.",
-  "cdi:takesSubstantiveValuesFrom": {
+  "cdif:takesSubstantiveValuesFrom": {
     "@id": "ex:value-domain/decimal"
   }
 }
@@ -133,7 +133,7 @@ cdif:physicalDataType rather than requiring any property.
     "temperature"
   ],
   "cdif:definition": "Air temperature measurement.",
-  "cdi:takesSubstantiveValuesFrom": {
+  "cdif:takesSubstantiveValuesFrom": {
     "@id": "ex:value-domain/decimal"
   }
 }
@@ -147,10 +147,10 @@ cdif:physicalDataType rather than requiring any property.
 
 <https://example.org/var/temperature> a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:takesSubstantiveValuesFrom <https://example.org/value-domain/decimal> ;
     schema1:name "temperature" ;
     cdif:definition "Air temperature measurement." ;
-    cdif:name "temperature" .
+    cdif:name "temperature" ;
+    cdif:takesSubstantiveValuesFrom <https://example.org/value-domain/decimal> .
 
 
 ```
@@ -190,12 +190,7 @@ them via schema:variableMeasured.
     }
   ],
   "schema:unitText": "eV",
-  "schema:identifier": {
-    "@type": [
-      "cdi:Identifier"
-    ],
-    "cdi:uri": "https://w3id.org/cdif/xas/monochromatorEnergy"
-  },
+  "schema:identifier": "https://w3id.org/cdif/xas/monochromatorEnergy",
   "cdif:name": [
     "energy"
   ],
@@ -204,11 +199,11 @@ them via schema:variableMeasured.
   ],
   "cdif:definition": "Incident photon energy selected by the monochromator during the XAS scan.",
   "cdif:physicalDataType": "xsd:decimal",
-  "cdi:takesSubstantiveValuesFrom": {
+  "cdif:takesSubstantiveValuesFrom": {
     "@id": "ex:value-domain/decimal-eV"
   },
   "cdif:simpleUnitOfMeasure": "eV",
-  "cdif:uses_Concept": [
+  "cdif:usesConcept": [
     {"@id": "xas:monochromatorEnergyConcept"}
   ],
   "cdif:role": "Attribute",
@@ -256,12 +251,7 @@ them via schema:variableMeasured.
     }
   ],
   "schema:unitText": "eV",
-  "schema:identifier": {
-    "@type": [
-      "cdi:Identifier"
-    ],
-    "cdi:uri": "https://w3id.org/cdif/xas/monochromatorEnergy"
-  },
+  "schema:identifier": "https://w3id.org/cdif/xas/monochromatorEnergy",
   "cdif:name": [
     "energy"
   ],
@@ -270,11 +260,11 @@ them via schema:variableMeasured.
   ],
   "cdif:definition": "Incident photon energy selected by the monochromator during the XAS scan.",
   "cdif:physicalDataType": "xsd:decimal",
-  "cdi:takesSubstantiveValuesFrom": {
+  "cdif:takesSubstantiveValuesFrom": {
     "@id": "ex:value-domain/decimal-eV"
   },
   "cdif:simpleUnitOfMeasure": "eV",
-  "cdif:uses_Concept": [
+  "cdif:usesConcept": [
     {
       "@id": "xas:monochromatorEnergyConcept"
     }
@@ -296,11 +286,9 @@ them via schema:variableMeasured.
 
 xas:monochromatorEnergy a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:takesSubstantiveValuesFrom <https://example.org/value-domain/decimal-eV> ;
     schema1:alternateName "Monochromator energy" ;
     schema1:description "Incident photon energy selected by the monochromator during the XAS scan." ;
-    schema1:identifier [ a cdi:Identifier ;
-            cdi:uri "https://w3id.org/cdif/xas/monochromatorEnergy" ] ;
+    schema1:identifier "https://w3id.org/cdif/xas/monochromatorEnergy" ;
     schema1:name "energy" ;
     schema1:propertyID xas:monochromatorEnergyConcept ;
     schema1:unitText "eV" ;
@@ -311,22 +299,23 @@ xas:monochromatorEnergy a cdi:InstanceVariable,
     cdif:qualifies ex:temperatureVariable ;
     cdif:role "Attribute" ;
     cdif:simpleUnitOfMeasure "eV" ;
-    cdif:uses_Concept xas:monochromatorEnergyConcept .
+    cdif:takesSubstantiveValuesFrom <https://example.org/value-domain/decimal-eV> ;
+    cdif:usesConcept xas:monochromatorEnergyConcept .
 
 
 ```
 
 
 ### CDIF Instance Variable with category statistics (DDI Codebook)
-A categorical InstanceVariable exercising cdif:isDescribedBy_StatisticsCollection.
+A categorical InstanceVariable exercising cdif:isDescribedByStatisticsCollection.
 Derived from variable HH14 ("Language of the Questionnaire") of the MWI 2019 MICS
 household record (DDI Codebook 2.5). Shows how DDI <catgry>/<catStat>/<sumStat>
 map to CDIF: the categories become an enumerated value domain
-(cdi:takesSubstantiveValuesFrom -> SubstantiveValueDomain -> EnumerationDomain ->
+(cdif:takesSubstantiveValuesFrom -> SubstantiveValueDomain -> EnumerationDomain ->
 a skos:ConceptScheme code list), the "Sysmiss" missing category becomes a
 SentinelValueDomain, and the summary + per-category frequencies become a
 StatisticsCollection of cdi:Statistics (count/min/max, split by
-cdi:computationBase) and cdi:CategoryStatistics (one per category, cdi:for
+cdif:computationBase) and cdi:CategoryStatistics (one per category, cdif:for
 referencing the code-list concept).
 #### json
 ```json
@@ -345,7 +334,7 @@ referencing the code-list concept).
     "schema:PropertyValue"
   ],
   "schema:name": "HH14",
-  "schema:description": "Language of the household questionnaire. Categorical variable from the MWI 2019 MICS household record; source DDI Codebook variable HH14. The value domains reference a shared skos:ConceptScheme code list by @id; in a full document that code list is a sibling @graph node (see the cdifCodelist profile). This InstanceVariable declares the value domains directly because it does NOT defer to a RepresentedVariable via cdif:isDefinedBy_RepresentedVariable.",
+  "schema:description": "Language of the household questionnaire. Categorical variable from the MWI 2019 MICS household record; source DDI Codebook variable HH14. The value domains reference a shared skos:ConceptScheme code list by @id; in a full document that code list is a sibling @graph node (see the cdifCodelist profile). This InstanceVariable declares the value domains directly because it does NOT defer to a RepresentedVariable via cdif:isDefinedByRepresentedVariable.",
   "cdif:name": [
     "HH14"
   ],
@@ -356,7 +345,7 @@ referencing the code-list concept).
   "cdif:physicalDataType": "xsd:integer",
   "cdif:role": "Measure",
 
-  "cdi:takesSubstantiveValuesFrom": {
+  "cdif:takesSubstantiveValuesFrom": {
     "@id": "mics:var/HH14/valueDomain/substantive",
     "@type": [
       "cdif:SubstantiveValueDomain"
@@ -374,7 +363,7 @@ referencing the code-list concept).
     }
   },
 
-  "cdi:takesSentinelValuesFrom": [
+  "cdif:takesSentinelValuesFrom": [
     {
       "@id": "mics:var/HH14/valueDomain/sentinel",
       "@type": [
@@ -394,7 +383,7 @@ referencing the code-list concept).
     }
   ],
 
-  "cdif:isDescribedBy_StatisticsCollection": {
+  "cdif:isDescribedByStatisticsCollection": {
     "@id": "mics:var/HH14/statistics",
     "@type": [
       "cdi:StatisticsCollection"
@@ -404,28 +393,28 @@ referencing the code-list concept).
         "@id": "mics:var/HH14"
       }
     ],
-    "cdif:has_Statistics": [
+    "cdif:hasStatistics": [
       {
         "@id": "mics:var/HH14/statistics/count",
         "@type": [
           "cdi:Statistics"
         ],
         "cdif:typeOfStatistic": "count",
-        "cdi:statistic": [
+        "cdif:statistic": [
           {
-            "cdi:computationBase": "ValidOnly",
-            "cdi:content": 25419,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 25419,
+            "cdif:typeOfNumericValue": "decimal"
           },
           {
-            "cdi:computationBase": "MissingOnly",
-            "cdi:content": 1463,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "MissingOnly",
+            "cdif:content": 1463,
+            "cdif:typeOfNumericValue": "decimal"
           },
           {
-            "cdi:computationBase": "Total",
-            "cdi:content": 26882,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "Total",
+            "cdif:content": 26882,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ]
       },
@@ -435,11 +424,11 @@ referencing the code-list concept).
           "cdi:Statistics"
         ],
         "cdif:typeOfStatistic": "minimum",
-        "cdi:statistic": [
+        "cdif:statistic": [
           {
-            "cdi:computationBase": "ValidOnly",
-            "cdi:content": 1,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 1,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ]
       },
@@ -449,11 +438,11 @@ referencing the code-list concept).
           "cdi:Statistics"
         ],
         "cdif:typeOfStatistic": "maximum",
-        "cdi:statistic": [
+        "cdif:statistic": [
           {
-            "cdi:computationBase": "ValidOnly",
-            "cdi:content": 4,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 4,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ]
       },
@@ -463,27 +452,27 @@ referencing the code-list concept).
           "cdi:Statistics"
         ],
         "cdif:typeOfStatistic": "frequency",
-        "cdi:statistic": [
+        "cdif:statistic": [
           {
-            "cdi:computationBase": "Total",
-            "cdi:content": 26882,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "Total",
+            "cdif:content": 26882,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ],
-        "cdif:has_CategoryStatistics": [
+        "cdif:hasCategoryStatistics": [
           {
             "@type": [
               "cdi:CategoryStatistics"
             ],
-            "cdi:for": {
+            "cdif:for": {
               "@id": "mics:codelist/HH14-language/1"
             },
             "cdif:typeOfStatistic": "frequency",
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "ValidOnly",
-                "cdi:content": 108,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": 108,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           },
@@ -491,15 +480,15 @@ referencing the code-list concept).
             "@type": [
               "cdi:CategoryStatistics"
             ],
-            "cdi:for": {
+            "cdif:for": {
               "@id": "mics:codelist/HH14-language/2"
             },
             "cdif:typeOfStatistic": "frequency",
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "ValidOnly",
-                "cdi:content": 21497,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": 21497,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           },
@@ -507,15 +496,15 @@ referencing the code-list concept).
             "@type": [
               "cdi:CategoryStatistics"
             ],
-            "cdi:for": {
+            "cdif:for": {
               "@id": "mics:codelist/HH14-language/3"
             },
             "cdif:typeOfStatistic": "frequency",
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "ValidOnly",
-                "cdi:content": 3739,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": 3739,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           },
@@ -523,15 +512,15 @@ referencing the code-list concept).
             "@type": [
               "cdi:CategoryStatistics"
             ],
-            "cdi:for": {
+            "cdif:for": {
               "@id": "mics:codelist/HH14-language/4"
             },
             "cdif:typeOfStatistic": "frequency",
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "ValidOnly",
-                "cdi:content": 75,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": 75,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           },
@@ -539,15 +528,15 @@ referencing the code-list concept).
             "@type": [
               "cdi:CategoryStatistics"
             ],
-            "cdi:for": {
+            "cdif:for": {
               "@id": "mics:codelist/HH14-missing/sysmiss"
             },
             "cdif:typeOfStatistic": "frequency",
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "MissingOnly",
-                "cdi:content": 1463,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "MissingOnly",
+                "cdif:content": 1463,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           }
@@ -586,7 +575,7 @@ referencing the code-list concept).
     "schema:PropertyValue"
   ],
   "schema:name": "HH14",
-  "schema:description": "Language of the household questionnaire. Categorical variable from the MWI 2019 MICS household record; source DDI Codebook variable HH14. The value domains reference a shared skos:ConceptScheme code list by @id; in a full document that code list is a sibling @graph node (see the cdifCodelist profile). This InstanceVariable declares the value domains directly because it does NOT defer to a RepresentedVariable via cdif:isDefinedBy_RepresentedVariable.",
+  "schema:description": "Language of the household questionnaire. Categorical variable from the MWI 2019 MICS household record; source DDI Codebook variable HH14. The value domains reference a shared skos:ConceptScheme code list by @id; in a full document that code list is a sibling @graph node (see the cdifCodelist profile). This InstanceVariable declares the value domains directly because it does NOT defer to a RepresentedVariable via cdif:isDefinedByRepresentedVariable.",
   "cdif:name": [
     "HH14"
   ],
@@ -596,7 +585,7 @@ referencing the code-list concept).
   "cdif:definition": "The language in which the household questionnaire was administered.",
   "cdif:physicalDataType": "xsd:integer",
   "cdif:role": "Measure",
-  "cdi:takesSubstantiveValuesFrom": {
+  "cdif:takesSubstantiveValuesFrom": {
     "@id": "mics:var/HH14/valueDomain/substantive",
     "@type": [
       "cdif:SubstantiveValueDomain"
@@ -615,7 +604,7 @@ referencing the code-list concept).
       }
     }
   },
-  "cdi:takesSentinelValuesFrom": [
+  "cdif:takesSentinelValuesFrom": [
     {
       "@id": "mics:var/HH14/valueDomain/sentinel",
       "@type": [
@@ -636,7 +625,7 @@ referencing the code-list concept).
       }
     }
   ],
-  "cdif:isDescribedBy_StatisticsCollection": {
+  "cdif:isDescribedByStatisticsCollection": {
     "@id": "mics:var/HH14/statistics",
     "@type": [
       "cdi:StatisticsCollection"
@@ -646,28 +635,28 @@ referencing the code-list concept).
         "@id": "mics:var/HH14"
       }
     ],
-    "cdif:has_Statistics": [
+    "cdif:hasStatistics": [
       {
         "@id": "mics:var/HH14/statistics/count",
         "@type": [
           "cdi:Statistics"
         ],
         "cdif:typeOfStatistic": "count",
-        "cdi:statistic": [
+        "cdif:statistic": [
           {
-            "cdi:computationBase": "ValidOnly",
-            "cdi:content": 25419,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 25419,
+            "cdif:typeOfNumericValue": "decimal"
           },
           {
-            "cdi:computationBase": "MissingOnly",
-            "cdi:content": 1463,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "MissingOnly",
+            "cdif:content": 1463,
+            "cdif:typeOfNumericValue": "decimal"
           },
           {
-            "cdi:computationBase": "Total",
-            "cdi:content": 26882,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "Total",
+            "cdif:content": 26882,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ]
       },
@@ -677,11 +666,11 @@ referencing the code-list concept).
           "cdi:Statistics"
         ],
         "cdif:typeOfStatistic": "minimum",
-        "cdi:statistic": [
+        "cdif:statistic": [
           {
-            "cdi:computationBase": "ValidOnly",
-            "cdi:content": 1,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 1,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ]
       },
@@ -691,11 +680,11 @@ referencing the code-list concept).
           "cdi:Statistics"
         ],
         "cdif:typeOfStatistic": "maximum",
-        "cdi:statistic": [
+        "cdif:statistic": [
           {
-            "cdi:computationBase": "ValidOnly",
-            "cdi:content": 4,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 4,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ]
       },
@@ -705,27 +694,27 @@ referencing the code-list concept).
           "cdi:Statistics"
         ],
         "cdif:typeOfStatistic": "frequency",
-        "cdi:statistic": [
+        "cdif:statistic": [
           {
-            "cdi:computationBase": "Total",
-            "cdi:content": 26882,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "Total",
+            "cdif:content": 26882,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ],
-        "cdif:has_CategoryStatistics": [
+        "cdif:hasCategoryStatistics": [
           {
             "@type": [
               "cdi:CategoryStatistics"
             ],
-            "cdi:for": {
+            "cdif:for": {
               "@id": "mics:codelist/HH14-language/1"
             },
             "cdif:typeOfStatistic": "frequency",
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "ValidOnly",
-                "cdi:content": 108,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": 108,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           },
@@ -733,15 +722,15 @@ referencing the code-list concept).
             "@type": [
               "cdi:CategoryStatistics"
             ],
-            "cdi:for": {
+            "cdif:for": {
               "@id": "mics:codelist/HH14-language/2"
             },
             "cdif:typeOfStatistic": "frequency",
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "ValidOnly",
-                "cdi:content": 21497,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": 21497,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           },
@@ -749,15 +738,15 @@ referencing the code-list concept).
             "@type": [
               "cdi:CategoryStatistics"
             ],
-            "cdi:for": {
+            "cdif:for": {
               "@id": "mics:codelist/HH14-language/3"
             },
             "cdif:typeOfStatistic": "frequency",
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "ValidOnly",
-                "cdi:content": 3739,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": 3739,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           },
@@ -765,15 +754,15 @@ referencing the code-list concept).
             "@type": [
               "cdi:CategoryStatistics"
             ],
-            "cdi:for": {
+            "cdif:for": {
               "@id": "mics:codelist/HH14-language/4"
             },
             "cdif:typeOfStatistic": "frequency",
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "ValidOnly",
-                "cdi:content": 75,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": 75,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           },
@@ -781,15 +770,15 @@ referencing the code-list concept).
             "@type": [
               "cdi:CategoryStatistics"
             ],
-            "cdi:for": {
+            "cdif:for": {
               "@id": "mics:codelist/HH14-missing/sysmiss"
             },
             "cdif:typeOfStatistic": "frequency",
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "MissingOnly",
-                "cdi:content": 1463,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "MissingOnly",
+                "cdif:content": 1463,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           }
@@ -809,16 +798,16 @@ referencing the code-list concept).
 
 <https://example.org/mics/mwi2019/var/HH14> a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:takesSentinelValuesFrom <https://example.org/mics/mwi2019/var/HH14/valueDomain/sentinel> ;
-    cdi:takesSubstantiveValuesFrom <https://example.org/mics/mwi2019/var/HH14/valueDomain/substantive> ;
-    schema1:description "Language of the household questionnaire. Categorical variable from the MWI 2019 MICS household record; source DDI Codebook variable HH14. The value domains reference a shared skos:ConceptScheme code list by @id; in a full document that code list is a sibling @graph node (see the cdifCodelist profile). This InstanceVariable declares the value domains directly because it does NOT defer to a RepresentedVariable via cdif:isDefinedBy_RepresentedVariable." ;
+    schema1:description "Language of the household questionnaire. Categorical variable from the MWI 2019 MICS household record; source DDI Codebook variable HH14. The value domains reference a shared skos:ConceptScheme code list by @id; in a full document that code list is a sibling @graph node (see the cdifCodelist profile). This InstanceVariable declares the value domains directly because it does NOT defer to a RepresentedVariable via cdif:isDefinedByRepresentedVariable." ;
     schema1:name "HH14" ;
     cdif:definition "The language in which the household questionnaire was administered." ;
     cdif:displayLabel "Language of the Questionnaire" ;
-    cdif:isDescribedBy_StatisticsCollection <https://example.org/mics/mwi2019/var/HH14/statistics> ;
+    cdif:isDescribedByStatisticsCollection <https://example.org/mics/mwi2019/var/HH14/statistics> ;
     cdif:name "HH14" ;
     cdif:physicalDataType "xsd:integer" ;
-    cdif:role "Measure" .
+    cdif:role "Measure" ;
+    cdif:takesSentinelValuesFrom <https://example.org/mics/mwi2019/var/HH14/valueDomain/sentinel> ;
+    cdif:takesSubstantiveValuesFrom <https://example.org/mics/mwi2019/var/HH14/valueDomain/substantive> .
 
 <https://example.org/mics/mwi2019/var/HH14/enumerationDomain> a cdif:EnumerationDomain ;
     schema1:name "MWI 2019 MICS questionnaire-language codes" ;
@@ -829,70 +818,70 @@ referencing the code-list concept).
     cdif:references <https://example.org/mics/mwi2019/codelist/HH14-missing> .
 
 <https://example.org/mics/mwi2019/var/HH14/statistics> a cdi:StatisticsCollection ;
-    cdif:has_Statistics <https://example.org/mics/mwi2019/var/HH14/statistics/count>,
+    cdif:hasStatistics <https://example.org/mics/mwi2019/var/HH14/statistics/count>,
         <https://example.org/mics/mwi2019/var/HH14/statistics/frequencies>,
         <https://example.org/mics/mwi2019/var/HH14/statistics/maximum>,
         <https://example.org/mics/mwi2019/var/HH14/statistics/minimum> ;
     cdif:indexedBy <https://example.org/mics/mwi2019/var/HH14> .
 
 <https://example.org/mics/mwi2019/var/HH14/statistics/count> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "MissingOnly" ;
-            cdi:content 1463 ;
-            cdi:typeOfNumericValue "decimal" ],
-        [ cdi:computationBase "ValidOnly" ;
-            cdi:content 25419 ;
-            cdi:typeOfNumericValue "decimal" ],
-        [ cdi:computationBase "Total" ;
-            cdi:content 26882 ;
-            cdi:typeOfNumericValue "decimal" ] ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content 25419 ;
+            cdif:typeOfNumericValue "decimal" ],
+        [ cdif:computationBase "MissingOnly" ;
+            cdif:content 1463 ;
+            cdif:typeOfNumericValue "decimal" ],
+        [ cdif:computationBase "Total" ;
+            cdif:content 26882 ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "count" .
 
 <https://example.org/mics/mwi2019/var/HH14/statistics/frequencies> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "Total" ;
-            cdi:content 26882 ;
-            cdi:typeOfNumericValue "decimal" ] ;
-    cdif:has_CategoryStatistics [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/3> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 3739 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
+    cdif:hasCategoryStatistics [ a cdi:CategoryStatistics ;
+            cdif:for <https://example.org/mics/mwi2019/codelist/HH14-language/1> ;
+            cdif:statistic [ cdif:computationBase "ValidOnly" ;
+                    cdif:content 108 ;
+                    cdif:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-missing/sysmiss> ;
-            cdi:statistic [ cdi:computationBase "MissingOnly" ;
-                    cdi:content 1463 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
+            cdif:for <https://example.org/mics/mwi2019/codelist/HH14-language/2> ;
+            cdif:statistic [ cdif:computationBase "ValidOnly" ;
+                    cdif:content 21497 ;
+                    cdif:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/2> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 21497 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
+            cdif:for <https://example.org/mics/mwi2019/codelist/HH14-language/4> ;
+            cdif:statistic [ cdif:computationBase "ValidOnly" ;
+                    cdif:content 75 ;
+                    cdif:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/4> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 75 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
+            cdif:for <https://example.org/mics/mwi2019/codelist/HH14-language/3> ;
+            cdif:statistic [ cdif:computationBase "ValidOnly" ;
+                    cdif:content 3739 ;
+                    cdif:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/1> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 108 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
+            cdif:for <https://example.org/mics/mwi2019/codelist/HH14-missing/sysmiss> ;
+            cdif:statistic [ cdif:computationBase "MissingOnly" ;
+                    cdif:content 1463 ;
+                    cdif:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ] ;
+    cdif:statistic [ cdif:computationBase "Total" ;
+            cdif:content 26882 ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "frequency" .
 
 <https://example.org/mics/mwi2019/var/HH14/statistics/maximum> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "ValidOnly" ;
-            cdi:content 4 ;
-            cdi:typeOfNumericValue "decimal" ] ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content 4 ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "maximum" .
 
 <https://example.org/mics/mwi2019/var/HH14/statistics/minimum> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "ValidOnly" ;
-            cdi:content 1 ;
-            cdi:typeOfNumericValue "decimal" ] ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content 1 ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "minimum" .
 
 <https://example.org/mics/mwi2019/var/HH14/valueDomain/sentinel> a cdif:SentinelValueDomain ;
@@ -943,7 +932,7 @@ valid count (26882).
   "cdif:physicalDataType": "xsd:integer",
   "cdif:role": "Measure",
 
-  "cdi:takesSubstantiveValuesFrom": {
+  "cdif:takesSubstantiveValuesFrom": {
     "@id": "mics:var/HH6/valueDomain/substantive",
     "@type": [
       "cdif:SubstantiveValueDomain"
@@ -961,7 +950,7 @@ valid count (26882).
     }
   },
 
-  "cdif:isDescribedBy_StatisticsCollection": {
+  "cdif:isDescribedByStatisticsCollection": {
     "@id": "mics:var/HH6/statistics",
     "@type": [
       "cdi:StatisticsCollection"
@@ -971,23 +960,23 @@ valid count (26882).
         "@id": "mics:var/HH6"
       }
     ],
-    "cdif:has_Statistics": [
+    "cdif:hasStatistics": [
       {
         "@id": "mics:var/HH6/statistics/count",
         "@type": [
           "cdi:Statistics"
         ],
         "cdif:typeOfStatistic": "count",
-        "cdi:statistic": [
+        "cdif:statistic": [
           {
-            "cdi:computationBase": "ValidOnly",
-            "cdi:content": 26882,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 26882,
+            "cdif:typeOfNumericValue": "decimal"
           },
           {
-            "cdi:computationBase": "Total",
-            "cdi:content": 26882,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "Total",
+            "cdif:content": 26882,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ]
       },
@@ -997,11 +986,11 @@ valid count (26882).
           "cdi:Statistics"
         ],
         "cdif:typeOfStatistic": "minimum",
-        "cdi:statistic": [
+        "cdif:statistic": [
           {
-            "cdi:computationBase": "ValidOnly",
-            "cdi:content": 1,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 1,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ]
       },
@@ -1011,11 +1000,11 @@ valid count (26882).
           "cdi:Statistics"
         ],
         "cdif:typeOfStatistic": "maximum",
-        "cdi:statistic": [
+        "cdif:statistic": [
           {
-            "cdi:computationBase": "ValidOnly",
-            "cdi:content": 2,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 2,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ]
       },
@@ -1025,27 +1014,27 @@ valid count (26882).
           "cdi:Statistics"
         ],
         "cdif:typeOfStatistic": "frequency",
-        "cdi:statistic": [
+        "cdif:statistic": [
           {
-            "cdi:computationBase": "Total",
-            "cdi:content": 26882,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "Total",
+            "cdif:content": 26882,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ],
-        "cdif:has_CategoryStatistics": [
+        "cdif:hasCategoryStatistics": [
           {
             "@type": [
               "cdi:CategoryStatistics"
             ],
-            "cdi:for": {
+            "cdif:for": {
               "@id": "mics:codelist/HH6-area/1"
             },
             "cdif:typeOfStatistic": "frequency",
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "ValidOnly",
-                "cdi:content": 3936,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": 3936,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           },
@@ -1053,15 +1042,15 @@ valid count (26882).
             "@type": [
               "cdi:CategoryStatistics"
             ],
-            "cdi:for": {
+            "cdif:for": {
               "@id": "mics:codelist/HH6-area/2"
             },
             "cdif:typeOfStatistic": "frequency",
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "ValidOnly",
-                "cdi:content": 22946,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": 22946,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           }
@@ -1110,7 +1099,7 @@ valid count (26882).
   "cdif:definition": "Whether the household is located in an urban or rural area.",
   "cdif:physicalDataType": "xsd:integer",
   "cdif:role": "Measure",
-  "cdi:takesSubstantiveValuesFrom": {
+  "cdif:takesSubstantiveValuesFrom": {
     "@id": "mics:var/HH6/valueDomain/substantive",
     "@type": [
       "cdif:SubstantiveValueDomain"
@@ -1129,7 +1118,7 @@ valid count (26882).
       }
     }
   },
-  "cdif:isDescribedBy_StatisticsCollection": {
+  "cdif:isDescribedByStatisticsCollection": {
     "@id": "mics:var/HH6/statistics",
     "@type": [
       "cdi:StatisticsCollection"
@@ -1139,23 +1128,23 @@ valid count (26882).
         "@id": "mics:var/HH6"
       }
     ],
-    "cdif:has_Statistics": [
+    "cdif:hasStatistics": [
       {
         "@id": "mics:var/HH6/statistics/count",
         "@type": [
           "cdi:Statistics"
         ],
         "cdif:typeOfStatistic": "count",
-        "cdi:statistic": [
+        "cdif:statistic": [
           {
-            "cdi:computationBase": "ValidOnly",
-            "cdi:content": 26882,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 26882,
+            "cdif:typeOfNumericValue": "decimal"
           },
           {
-            "cdi:computationBase": "Total",
-            "cdi:content": 26882,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "Total",
+            "cdif:content": 26882,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ]
       },
@@ -1165,11 +1154,11 @@ valid count (26882).
           "cdi:Statistics"
         ],
         "cdif:typeOfStatistic": "minimum",
-        "cdi:statistic": [
+        "cdif:statistic": [
           {
-            "cdi:computationBase": "ValidOnly",
-            "cdi:content": 1,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 1,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ]
       },
@@ -1179,11 +1168,11 @@ valid count (26882).
           "cdi:Statistics"
         ],
         "cdif:typeOfStatistic": "maximum",
-        "cdi:statistic": [
+        "cdif:statistic": [
           {
-            "cdi:computationBase": "ValidOnly",
-            "cdi:content": 2,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 2,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ]
       },
@@ -1193,27 +1182,27 @@ valid count (26882).
           "cdi:Statistics"
         ],
         "cdif:typeOfStatistic": "frequency",
-        "cdi:statistic": [
+        "cdif:statistic": [
           {
-            "cdi:computationBase": "Total",
-            "cdi:content": 26882,
-            "cdi:typeOfNumericValue": "decimal"
+            "cdif:computationBase": "Total",
+            "cdif:content": 26882,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ],
-        "cdif:has_CategoryStatistics": [
+        "cdif:hasCategoryStatistics": [
           {
             "@type": [
               "cdi:CategoryStatistics"
             ],
-            "cdi:for": {
+            "cdif:for": {
               "@id": "mics:codelist/HH6-area/1"
             },
             "cdif:typeOfStatistic": "frequency",
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "ValidOnly",
-                "cdi:content": 3936,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": 3936,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           },
@@ -1221,15 +1210,15 @@ valid count (26882).
             "@type": [
               "cdi:CategoryStatistics"
             ],
-            "cdi:for": {
+            "cdif:for": {
               "@id": "mics:codelist/HH6-area/2"
             },
             "cdif:typeOfStatistic": "frequency",
-            "cdi:statistic": [
+            "cdif:statistic": [
               {
-                "cdi:computationBase": "ValidOnly",
-                "cdi:content": 22946,
-                "cdi:typeOfNumericValue": "decimal"
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": 22946,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           }
@@ -1249,64 +1238,64 @@ valid count (26882).
 
 <https://example.org/mics/mwi2019/var/HH6> a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:takesSubstantiveValuesFrom <https://example.org/mics/mwi2019/var/HH6/valueDomain/substantive> ;
     schema1:description "Area (urban/rural) of the household. Categorical variable from the MWI 2019 MICS household record; source DDI Codebook variable HH6. Every case is valid (no missing category), so there is a substantive value domain but no sentinel value domain. The value domain references a shared skos:ConceptScheme code list by @id (a sibling @graph node in a full document)." ;
     schema1:name "HH6" ;
     cdif:definition "Whether the household is located in an urban or rural area." ;
     cdif:displayLabel "Area" ;
-    cdif:isDescribedBy_StatisticsCollection <https://example.org/mics/mwi2019/var/HH6/statistics> ;
+    cdif:isDescribedByStatisticsCollection <https://example.org/mics/mwi2019/var/HH6/statistics> ;
     cdif:name "HH6" ;
     cdif:physicalDataType "xsd:integer" ;
-    cdif:role "Measure" .
+    cdif:role "Measure" ;
+    cdif:takesSubstantiveValuesFrom <https://example.org/mics/mwi2019/var/HH6/valueDomain/substantive> .
 
 <https://example.org/mics/mwi2019/var/HH6/enumerationDomain> a cdif:EnumerationDomain ;
     schema1:name "MWI 2019 MICS area codes" ;
     cdif:references <https://example.org/mics/mwi2019/codelist/HH6-area> .
 
 <https://example.org/mics/mwi2019/var/HH6/statistics> a cdi:StatisticsCollection ;
-    cdif:has_Statistics <https://example.org/mics/mwi2019/var/HH6/statistics/count>,
+    cdif:hasStatistics <https://example.org/mics/mwi2019/var/HH6/statistics/count>,
         <https://example.org/mics/mwi2019/var/HH6/statistics/frequencies>,
         <https://example.org/mics/mwi2019/var/HH6/statistics/maximum>,
         <https://example.org/mics/mwi2019/var/HH6/statistics/minimum> ;
     cdif:indexedBy <https://example.org/mics/mwi2019/var/HH6> .
 
 <https://example.org/mics/mwi2019/var/HH6/statistics/count> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "ValidOnly" ;
-            cdi:content 26882 ;
-            cdi:typeOfNumericValue "decimal" ],
-        [ cdi:computationBase "Total" ;
-            cdi:content 26882 ;
-            cdi:typeOfNumericValue "decimal" ] ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content 26882 ;
+            cdif:typeOfNumericValue "decimal" ],
+        [ cdif:computationBase "Total" ;
+            cdif:content 26882 ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "count" .
 
 <https://example.org/mics/mwi2019/var/HH6/statistics/frequencies> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "Total" ;
-            cdi:content 26882 ;
-            cdi:typeOfNumericValue "decimal" ] ;
-    cdif:has_CategoryStatistics [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH6-area/2> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 22946 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
+    cdif:hasCategoryStatistics [ a cdi:CategoryStatistics ;
+            cdif:for <https://example.org/mics/mwi2019/codelist/HH6-area/2> ;
+            cdif:statistic [ cdif:computationBase "ValidOnly" ;
+                    cdif:content 22946 ;
+                    cdif:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH6-area/1> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 3936 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
+            cdif:for <https://example.org/mics/mwi2019/codelist/HH6-area/1> ;
+            cdif:statistic [ cdif:computationBase "ValidOnly" ;
+                    cdif:content 3936 ;
+                    cdif:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ] ;
+    cdif:statistic [ cdif:computationBase "Total" ;
+            cdif:content 26882 ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "frequency" .
 
 <https://example.org/mics/mwi2019/var/HH6/statistics/maximum> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "ValidOnly" ;
-            cdi:content 2 ;
-            cdi:typeOfNumericValue "decimal" ] ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content 2 ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "maximum" .
 
 <https://example.org/mics/mwi2019/var/HH6/statistics/minimum> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "ValidOnly" ;
-            cdi:content 1 ;
-            cdi:typeOfNumericValue "decimal" ] ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content 1 ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "minimum" .
 
 <https://example.org/mics/mwi2019/var/HH6/valueDomain/substantive> a cdif:SubstantiveValueDomain ;
@@ -1371,29 +1360,29 @@ properties:
       (review F3).
     type: string
     x-jsonld-id: https://w3id.org/cdif/simpleUnitOfMeasure
-  cdif:uses_Concept:
+  cdif:usesConcept:
     type: array
     items:
       $ref: '#/$defs/cdifConceptOrTermOrString'
     description: 'The concept(s) this variable measures or represents -- a string,
       an @id reference, a schema:DefinedTerm or an inline skos:Concept. Narrower than
       schema:propertyID, which names the property a PropertyValue states; no RDF subproperty
-      axiom is declared. Not a link to a RepresentedVariable: that is cdif:isDefinedBy_RepresentedVariable.
-      The same property as a RepresentedVariable''s and a UnitType''s cdif:uses_Concept;
+      axiom is declared. Not a link to a RepresentedVariable: that is cdif:isDefinedByRepresentedVariable.
+      The same property as a RepresentedVariable''s and a UnitType''s cdif:usesConcept;
       this was cdif:uses until 2026-12-01 (review F4).'
-    x-jsonld-id: https://w3id.org/cdif/uses_Concept
-  cdif:isDefinedBy_RepresentedVariable:
+    x-jsonld-id: https://w3id.org/cdif/usesConcept
+  cdif:isDefinedByRepresentedVariable:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     description: 'The RepresentedVariable this InstanceVariable instantiates. A reference
       only (@id, nothing else): the point of the link is that the represented-variable-level
       properties are defined once on the RepresentedVariable and NOT duplicated here,
       so an inline copy would defeat it. The equivalent link within a data structure
-      is cdif:isDefinedBy_Variable on cdifDataStructureComponent -- a different name
-      because it means something wider: it accepts an InstanceVariable as well (in
-      DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline,
+      is cdif:isDefinedByRepresentedVariable on cdifDataStructureComponent -- a different
+      name because it means something wider: it accepts an InstanceVariable as well
+      (in DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline,
       because a structure may define a variable that exists nowhere else. This property
       stays narrow: the RepresentedVariable an InstanceVariable instantiates, by reference.'
-    x-jsonld-id: https://w3id.org/cdif/isDefinedBy_RepresentedVariable
+    x-jsonld-id: https://w3id.org/cdif/isDefinedByRepresentedVariable
   cdif:function:
     type: array
     items:
@@ -1414,7 +1403,7 @@ properties:
     description: Reference capturing provenance information for this InstanceVariable
       (InstanceVariable.source).
     x-jsonld-id: https://w3id.org/cdif/source
-  cdif:isDescribedBy_StatisticsCollection:
+  cdif:isDescribedByStatisticsCollection:
     description: "The StatisticsCollection holding summary / category statistics for
       this InstanceVariable (direct JSON mapping of the DDI-CDI `InstanceVariable.isDescribedBy
       \u2192 StatisticsCollection` association). cdif: namespaced and target-suffixed
@@ -1424,7 +1413,7 @@ properties:
     anyOf:
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifStatistics/schema.yaml#/$defs/StatisticsCollection
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-    x-jsonld-id: https://w3id.org/cdif/isDescribedBy_StatisticsCollection
+    x-jsonld-id: https://w3id.org/cdif/isDescribedByStatisticsCollection
   cdif:describedUnitOfMeasure:
     $ref: '#/$defs/cdifConceptOrTerm'
     description: The unit in which the data values are measured, expressed as a controlled-vocabulary
@@ -1453,15 +1442,15 @@ allOf:
     - cdif:qualifies
 - if:
     required:
-    - cdif:isDefinedBy_RepresentedVariable
+    - cdif:isDefinedByRepresentedVariable
   then:
     properties:
-      cdi:takesSubstantiveValuesFrom:
+      cdif:takesSubstantiveValuesFrom:
         not: true
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/takesSubstantiveValuesFrom
-      cdi:takesSentinelValuesFrom:
+        x-jsonld-id: https://w3id.org/cdif/takesSubstantiveValuesFrom
+      cdif:takesSentinelValuesFrom:
         not: true
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/takesSentinelValuesFrom
+        x-jsonld-id: https://w3id.org/cdif/takesSentinelValuesFrom
       cdif:hasIntendedDataType:
         not: true
         x-jsonld-id: https://w3id.org/cdif/hasIntendedDataType
@@ -1471,19 +1460,19 @@ allOf:
       cdif:unitOfMeasureKind:
         not: true
         x-jsonld-id: https://w3id.org/cdif/unitOfMeasureKind
-      cdi:measures:
+      cdif:measures:
         not: true
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/measures
+        x-jsonld-id: https://w3id.org/cdif/measures
       cdif:externalDefinition:
         not: true
         x-jsonld-id: https://w3id.org/cdif/externalDefinition
-      cdif:uses_Concept:
+      cdif:usesConcept:
         not: true
-        x-jsonld-id: https://w3id.org/cdif/uses_Concept
+        x-jsonld-id: https://w3id.org/cdif/usesConcept
       cdif:definition:
         not: true
         x-jsonld-id: https://w3id.org/cdif/definition
-    description: When cdif:isDefinedBy_RepresentedVariable is present, the represented-variable-level
+    description: When cdif:isDefinedByRepresentedVariable is present, the represented-variable-level
       properties live on that RepresentedVariable and may not be declared inline on
       the InstanceVariable.
 $defs:
@@ -1504,7 +1493,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifInstanceVariable
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.2'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

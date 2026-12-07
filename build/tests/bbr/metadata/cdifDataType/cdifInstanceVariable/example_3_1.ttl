@@ -5,16 +5,16 @@
 
 <https://example.org/mics/mwi2019/var/HH14> a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:takesSentinelValuesFrom <https://example.org/mics/mwi2019/var/HH14/valueDomain/sentinel> ;
-    cdi:takesSubstantiveValuesFrom <https://example.org/mics/mwi2019/var/HH14/valueDomain/substantive> ;
-    schema1:description "Language of the household questionnaire. Categorical variable from the MWI 2019 MICS household record; source DDI Codebook variable HH14. The value domains reference a shared skos:ConceptScheme code list by @id; in a full document that code list is a sibling @graph node (see the cdifCodelist profile). This InstanceVariable declares the value domains directly because it does NOT defer to a RepresentedVariable via cdif:isDefinedBy_RepresentedVariable." ;
+    schema1:description "Language of the household questionnaire. Categorical variable from the MWI 2019 MICS household record; source DDI Codebook variable HH14. The value domains reference a shared skos:ConceptScheme code list by @id; in a full document that code list is a sibling @graph node (see the cdifCodelist profile). This InstanceVariable declares the value domains directly because it does NOT defer to a RepresentedVariable via cdif:isDefinedByRepresentedVariable." ;
     schema1:name "HH14" ;
     cdif:definition "The language in which the household questionnaire was administered." ;
     cdif:displayLabel "Language of the Questionnaire" ;
-    cdif:isDescribedBy_StatisticsCollection <https://example.org/mics/mwi2019/var/HH14/statistics> ;
+    cdif:isDescribedByStatisticsCollection <https://example.org/mics/mwi2019/var/HH14/statistics> ;
     cdif:name "HH14" ;
     cdif:physicalDataType "xsd:integer" ;
-    cdif:role "Measure" .
+    cdif:role "Measure" ;
+    cdif:takesSentinelValuesFrom <https://example.org/mics/mwi2019/var/HH14/valueDomain/sentinel> ;
+    cdif:takesSubstantiveValuesFrom <https://example.org/mics/mwi2019/var/HH14/valueDomain/substantive> .
 
 <https://example.org/mics/mwi2019/var/HH14/enumerationDomain> a cdif:EnumerationDomain ;
     schema1:name "MWI 2019 MICS questionnaire-language codes" ;
@@ -25,70 +25,70 @@
     cdif:references <https://example.org/mics/mwi2019/codelist/HH14-missing> .
 
 <https://example.org/mics/mwi2019/var/HH14/statistics> a cdi:StatisticsCollection ;
-    cdif:has_Statistics <https://example.org/mics/mwi2019/var/HH14/statistics/count>,
+    cdif:hasStatistics <https://example.org/mics/mwi2019/var/HH14/statistics/count>,
         <https://example.org/mics/mwi2019/var/HH14/statistics/frequencies>,
         <https://example.org/mics/mwi2019/var/HH14/statistics/maximum>,
         <https://example.org/mics/mwi2019/var/HH14/statistics/minimum> ;
     cdif:indexedBy <https://example.org/mics/mwi2019/var/HH14> .
 
 <https://example.org/mics/mwi2019/var/HH14/statistics/count> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "MissingOnly" ;
-            cdi:content 1463 ;
-            cdi:typeOfNumericValue "decimal" ],
-        [ cdi:computationBase "ValidOnly" ;
-            cdi:content 25419 ;
-            cdi:typeOfNumericValue "decimal" ],
-        [ cdi:computationBase "Total" ;
-            cdi:content 26882 ;
-            cdi:typeOfNumericValue "decimal" ] ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content 25419 ;
+            cdif:typeOfNumericValue "decimal" ],
+        [ cdif:computationBase "MissingOnly" ;
+            cdif:content 1463 ;
+            cdif:typeOfNumericValue "decimal" ],
+        [ cdif:computationBase "Total" ;
+            cdif:content 26882 ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "count" .
 
 <https://example.org/mics/mwi2019/var/HH14/statistics/frequencies> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "Total" ;
-            cdi:content 26882 ;
-            cdi:typeOfNumericValue "decimal" ] ;
-    cdif:has_CategoryStatistics [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/3> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 3739 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
+    cdif:hasCategoryStatistics [ a cdi:CategoryStatistics ;
+            cdif:for <https://example.org/mics/mwi2019/codelist/HH14-language/1> ;
+            cdif:statistic [ cdif:computationBase "ValidOnly" ;
+                    cdif:content 108 ;
+                    cdif:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-missing/sysmiss> ;
-            cdi:statistic [ cdi:computationBase "MissingOnly" ;
-                    cdi:content 1463 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
+            cdif:for <https://example.org/mics/mwi2019/codelist/HH14-language/2> ;
+            cdif:statistic [ cdif:computationBase "ValidOnly" ;
+                    cdif:content 21497 ;
+                    cdif:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/2> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 21497 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
+            cdif:for <https://example.org/mics/mwi2019/codelist/HH14-language/4> ;
+            cdif:statistic [ cdif:computationBase "ValidOnly" ;
+                    cdif:content 75 ;
+                    cdif:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/4> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 75 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
+            cdif:for <https://example.org/mics/mwi2019/codelist/HH14-language/3> ;
+            cdif:statistic [ cdif:computationBase "ValidOnly" ;
+                    cdif:content 3739 ;
+                    cdif:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/mics/mwi2019/codelist/HH14-language/1> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 108 ;
-                    cdi:typeOfNumericValue "decimal" ] ;
+            cdif:for <https://example.org/mics/mwi2019/codelist/HH14-missing/sysmiss> ;
+            cdif:statistic [ cdif:computationBase "MissingOnly" ;
+                    cdif:content 1463 ;
+                    cdif:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ] ;
+    cdif:statistic [ cdif:computationBase "Total" ;
+            cdif:content 26882 ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "frequency" .
 
 <https://example.org/mics/mwi2019/var/HH14/statistics/maximum> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "ValidOnly" ;
-            cdi:content 4 ;
-            cdi:typeOfNumericValue "decimal" ] ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content 4 ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "maximum" .
 
 <https://example.org/mics/mwi2019/var/HH14/statistics/minimum> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "ValidOnly" ;
-            cdi:content 1 ;
-            cdi:typeOfNumericValue "decimal" ] ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content 1 ;
+            cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "minimum" .
 
 <https://example.org/mics/mwi2019/var/HH14/valueDomain/sentinel> a cdif:SentinelValueDomain ;

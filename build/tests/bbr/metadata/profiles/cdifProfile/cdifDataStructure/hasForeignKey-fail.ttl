@@ -3,28 +3,28 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/struct/longWithBadForeignKey> a cdi:LongDataStructure ;
-    cdi:has_DataStructureComponent <https://example.org/struct/vitalsLong/comp/measureName>,
+    cdif:hasDataStructureComponent <https://example.org/struct/vitalsLong/comp/measureName>,
         <https://example.org/struct/vitalsLong/comp/measureValue>,
         <https://example.org/struct/vitalsLong/comp/observedAt>,
         <https://example.org/struct/vitalsLong/comp/patientId> ;
-    cdif:has_ForeignKey <https://example.org/struct/longWithBadForeignKey/fk/patient> ;
-    cdif:has_PrimaryKey <https://example.org/struct/vitalsLong/pk> .
+    cdif:hasForeignKey <https://example.org/struct/longWithBadForeignKey/fk/patient> ;
+    cdif:hasPrimaryKey <https://example.org/struct/vitalsLong/pk> .
 
 <https://example.org/struct/longWithBadForeignKey/fk/patient> a cdif:ForeignKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/struct/vitalsLong/rv/patientId> ;
-            cdi:value 1 ] .
+            cdif:indexes <https://example.org/struct/vitalsLong/rv/patientId> ;
+            cdif:value 1 ] .
 
 <https://example.org/struct/vitalsLong/comp/measureName> a cdi:VariableDescriptorComponent ;
-    cdi:refersTo <https://example.org/struct/vitalsLong/comp/measureValue> ;
-    cdif:isDefinedBy_DescriptorVariable <https://example.org/struct/vitalsLong/dv/measureName> .
+    cdif:isDefinedByDescriptorVariable <https://example.org/struct/vitalsLong/dv/measureName> ;
+    cdif:refersTo <https://example.org/struct/vitalsLong/comp/measureValue> .
 
 <https://example.org/struct/vitalsLong/comp/observedAt> a cdi:AttributeComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsLong/rv/observedAt> ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/observedAt> ;
     cdif:qualifies <https://example.org/struct/vitalsLong/comp/measureValue> .
 
 <https://example.org/struct/vitalsLong/comp/patientId> a cdi:IdentifierComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsLong/rv/patientId> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/patientId> .
 
 <https://example.org/struct/vitalsLong/dv/measureName> a cdi:DescriptorVariable ;
     cdif:hasValuesFrom <https://example.org/struct/vitalsLong/vd/measureName> ;
@@ -32,14 +32,14 @@
 
 <https://example.org/struct/vitalsLong/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/measureName> ;
-            cdi:value 2 ],
+            cdif:indexes <https://example.org/var/measureName> ;
+            cdif:value 2 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/patientId> ;
-            cdi:value 1 ],
+            cdif:indexes <https://example.org/var/observedAt> ;
+            cdif:value 3 ],
         [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/observedAt> ;
-            cdi:value 3 ] .
+            cdif:indexes <https://example.org/var/patientId> ;
+            cdif:value 1 ] .
 
 <https://example.org/struct/vitalsLong/rv/measureValue> a cdi:RepresentedVariable ;
     cdif:hasIntendedDataType "xsd:decimal" ;
@@ -60,5 +60,5 @@
     cdif:name "patient_id" .
 
 <https://example.org/struct/vitalsLong/comp/measureValue> a cdi:VariableValueComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/vitalsLong/rv/measureValue> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/measureValue> .
 

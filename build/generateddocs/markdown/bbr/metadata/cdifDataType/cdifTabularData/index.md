@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.cdifDataType.cdifTabularData` *v0.1*
 
-metadata to document physical data structure, mapping DDI/CDI instance variable to implementation  in a particualr serializtion. This extension plugs into the description of a particular file in a distribution, e.g. schema:DataDownload. Defines properties: @type, cdi:arrayBase, cdi:commentPrefix, cdi:delimiter, cdi:hasHeader, cdi:headerRowCount, cdi:isDelimited, cdi:isFixedWidth, cdi:lineTerminator, cdi:quoteCharacter, cdi:skipBlankRows, cdi:skipDataColumns, cdi:skipInitialSpace, cdi:skipRows, cdi:escapeCharacter, cdi:headerIsCaseSensitive, cdi:treatConsecutiveDelimitersAsOne, cdi:tableDirection, cdi:textDirection, cdi:trim, cdif:hasPhysicalMapping, countRows, countColumns. Uses building blocks: cdifTabularTextDataSet (layout properties, by allOf), cdifPhysicalMapping (cdifDataType).
+metadata to document physical data structure, mapping DDI/CDI instance variable to implementation  in a particualr serializtion. This extension plugs into the description of a particular file in a distribution, e.g. schema:DataDownload. Defines properties: @type, cdif:arrayBase, cdif:commentPrefix, cdif:delimiter, cdif:hasHeader, cdif:headerRowCount, cdif:isDelimited, cdif:isFixedWidth, cdif:lineTerminator, cdif:quoteCharacter, cdif:skipBlankRows, cdif:skipDataColumns, cdif:skipInitialSpace, cdif:skipRows, cdif:escapeCharacter, cdif:headerIsCaseSensitive, cdif:treatConsecutiveDelimitersAsOne, cdif:tableDirection, cdif:textDirection, cdif:trim, cdif:hasPhysicalMapping, countRows, countColumns. Uses building blocks: cdifTabularTextDataSet (layout properties, by allOf), cdifPhysicalMapping (cdifDataType).
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -16,7 +16,7 @@ Describes tabular/structured data files. Typed as `cdi:PhysicalDataSet` and `ada
 ## Examples
 
 ### Minimal Tabular Data
-Bare cdi:TabularTextDataSet + schema:Dataset typing with cdi:isDelimited
+Bare cdi:TabularTextDataSet + schema:Dataset typing with cdif:isDelimited
 (the oneOf branch requires either isDelimited or isFixedWidth = true).
 #### json
 ```json
@@ -31,13 +31,13 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdi:isDelimited
     "cdi:TabularTextDataSet",
     "schema:Dataset"
   ],
-  "cdi:isDelimited": true,
-  "cdi:delimiter": ",",
-  "cdi:hasHeader": true,
-  "cdi:headerRowCount": 1,
-  "cdi:commentPrefix": "#",
-  "cdi:skipBlankRows": false,
-  "cdi:skipInitialSpace": true,
+  "cdif:isDelimited": true,
+  "cdif:delimiter": ",",
+  "cdif:hasHeader": true,
+  "cdif:headerRowCount": 1,
+  "cdif:commentPrefix": "#",
+  "cdif:skipBlankRows": false,
+  "cdif:skipInitialSpace": true,
   "schema:additionalProperty": [
     {
       "@type": [
@@ -64,7 +64,7 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdi:isDelimited
     {
       "cdif:index": 0,
       "cdif:physicalDataType": "String",
-      "cdif:formats_InstanceVariable": {
+      "cdif:formatsInstanceVariable": {
         "@id": "ex:var-station-id"
       }
     },
@@ -72,7 +72,7 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdi:isDelimited
       "cdif:index": 1,
       "cdif:format": "float64",
       "cdif:physicalDataType": "Numeric",
-      "cdif:formats_InstanceVariable": {
+      "cdif:formatsInstanceVariable": {
         "@id": "ex:var-temperature"
       }
     }
@@ -101,13 +101,13 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdi:isDelimited
     "cdi:TabularTextDataSet",
     "schema:Dataset"
   ],
-  "cdi:isDelimited": true,
-  "cdi:delimiter": ",",
-  "cdi:hasHeader": true,
-  "cdi:headerRowCount": 1,
-  "cdi:commentPrefix": "#",
-  "cdi:skipBlankRows": false,
-  "cdi:skipInitialSpace": true,
+  "cdif:isDelimited": true,
+  "cdif:delimiter": ",",
+  "cdif:hasHeader": true,
+  "cdif:headerRowCount": 1,
+  "cdif:commentPrefix": "#",
+  "cdif:skipBlankRows": false,
+  "cdif:skipInitialSpace": true,
   "schema:additionalProperty": [
     {
       "@type": [
@@ -138,7 +138,7 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdi:isDelimited
     {
       "cdif:index": 0,
       "cdif:physicalDataType": "String",
-      "cdif:formats_InstanceVariable": {
+      "cdif:formatsInstanceVariable": {
         "@id": "ex:var-station-id"
       }
     },
@@ -146,7 +146,7 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdi:isDelimited
       "cdif:index": 1,
       "cdif:format": "float64",
       "cdif:physicalDataType": "Numeric",
-      "cdif:formats_InstanceVariable": {
+      "cdif:formatsInstanceVariable": {
         "@id": "ex:var-temperature"
       }
     }
@@ -164,13 +164,6 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdi:isDelimited
 
 [] a cdi:TabularTextDataSet,
         schema1:Dataset ;
-    cdi:commentPrefix "#" ;
-    cdi:delimiter "," ;
-    cdi:hasHeader true ;
-    cdi:headerRowCount 1 ;
-    cdi:isDelimited true ;
-    cdi:skipBlankRows false ;
-    cdi:skipInitialSpace true ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
             schema1:name "countColumns" ;
             schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
@@ -179,13 +172,20 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdi:isDelimited
             schema1:name "countRows" ;
             schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
             schema1:value 1500 ] ;
+    cdif:commentPrefix "#" ;
+    cdif:delimiter "," ;
+    cdif:hasHeader true ;
     cdif:hasPhysicalMapping [ cdif:format "float64" ;
-            cdif:formats_InstanceVariable ex:var-temperature ;
+            cdif:formatsInstanceVariable ex:var-temperature ;
             cdif:index 1 ;
             cdif:physicalDataType "Numeric" ],
-        [ cdif:formats_InstanceVariable ex:var-station-id ;
+        [ cdif:formatsInstanceVariable ex:var-station-id ;
             cdif:index 0 ;
-            cdif:physicalDataType "String" ] .
+            cdif:physicalDataType "String" ] ;
+    cdif:headerRowCount 1 ;
+    cdif:isDelimited true ;
+    cdif:skipBlankRows false ;
+    cdif:skipInitialSpace true .
 
 
 ```
@@ -211,27 +211,27 @@ and three physical-mapping entries.
     "cdi:TabularTextDataSet",
     "schema:Dataset"
   ],
-  "cdi:isDelimited": true,
-  "cdi:isFixedWidth": false,
-  "cdi:arrayBase": 1,
-  "cdi:delimiter": ",",
-  "cdi:quoteCharacter": "\"",
-  "cdi:escapeCharacter": "\"",
-  "cdi:hasHeader": true,
-  "cdi:headerRowCount": 1,
-  "cdi:commentPrefix": "#",
-  "cdi:lineTerminator": [
+  "cdif:isDelimited": true,
+  "cdif:isFixedWidth": false,
+  "cdif:arrayBase": 1,
+  "cdif:delimiter": ",",
+  "cdif:quoteCharacter": "\"",
+  "cdif:escapeCharacter": "\"",
+  "cdif:hasHeader": true,
+  "cdif:headerRowCount": 1,
+  "cdif:commentPrefix": "#",
+  "cdif:lineTerminator": [
     "CRLF"
   ],
-  "cdi:skipBlankRows": false,
-  "cdi:skipDataColumns": 0,
-  "cdi:skipInitialSpace": true,
-  "cdi:skipRows": 0,
-  "cdi:headerIsCaseSensitive": false,
-  "cdi:treatConsecutiveDelimitersAsOne": false,
-  "cdi:tableDirection": "Ltr",
-  "cdi:textDirection": "Inherit",
-  "cdi:trim": "Both",
+  "cdif:skipBlankRows": false,
+  "cdif:skipDataColumns": 0,
+  "cdif:skipInitialSpace": true,
+  "cdif:skipRows": 0,
+  "cdif:headerIsCaseSensitive": false,
+  "cdif:treatConsecutiveDelimitersAsOne": false,
+  "cdif:tableDirection": "Ltr",
+  "cdif:textDirection": "Inherit",
+  "cdif:trim": "Both",
   "schema:additionalProperty": [
     {
       "@type": [
@@ -258,9 +258,9 @@ and three physical-mapping entries.
     {
       "cdif:index": 0,
       "cdif:physicalDataType": "String",
-      "cdi:length": 16,
-      "cdi:isRequired": true,
-      "cdif:formats_InstanceVariable": {
+      "cdif:length": 16,
+      "cdif:isRequired": true,
+      "cdif:formatsInstanceVariable": {
         "@id": "ex:var-station-id"
       }
     },
@@ -268,8 +268,8 @@ and three physical-mapping entries.
       "cdif:index": 1,
       "cdif:format": "YYYY-MM-DD",
       "cdif:physicalDataType": "Date",
-      "cdi:nullSequence": "NA",
-      "cdif:formats_InstanceVariable": {
+      "cdif:nullSequence": "NA",
+      "cdif:formatsInstanceVariable": {
         "@id": "ex:var-date"
       }
     },
@@ -277,10 +277,10 @@ and three physical-mapping entries.
       "cdif:index": 2,
       "cdif:format": "#,##0.00",
       "cdif:physicalDataType": "Numeric",
-      "cdi:length": 12,
-      "cdi:scale": 1,
-      "cdi:decimalPositions": 2,
-      "cdif:formats_InstanceVariable": {
+      "cdif:length": 12,
+      "cdif:scale": 1,
+      "cdif:decimalPositions": 2,
+      "cdif:formatsInstanceVariable": {
         "@id": "ex:var-temperature"
       }
     }
@@ -309,27 +309,27 @@ and three physical-mapping entries.
     "cdi:TabularTextDataSet",
     "schema:Dataset"
   ],
-  "cdi:isDelimited": true,
-  "cdi:isFixedWidth": false,
-  "cdi:arrayBase": 1,
-  "cdi:delimiter": ",",
-  "cdi:quoteCharacter": "\"",
-  "cdi:escapeCharacter": "\"",
-  "cdi:hasHeader": true,
-  "cdi:headerRowCount": 1,
-  "cdi:commentPrefix": "#",
-  "cdi:lineTerminator": [
+  "cdif:isDelimited": true,
+  "cdif:isFixedWidth": false,
+  "cdif:arrayBase": 1,
+  "cdif:delimiter": ",",
+  "cdif:quoteCharacter": "\"",
+  "cdif:escapeCharacter": "\"",
+  "cdif:hasHeader": true,
+  "cdif:headerRowCount": 1,
+  "cdif:commentPrefix": "#",
+  "cdif:lineTerminator": [
     "CRLF"
   ],
-  "cdi:skipBlankRows": false,
-  "cdi:skipDataColumns": 0,
-  "cdi:skipInitialSpace": true,
-  "cdi:skipRows": 0,
-  "cdi:headerIsCaseSensitive": false,
-  "cdi:treatConsecutiveDelimitersAsOne": false,
-  "cdi:tableDirection": "Ltr",
-  "cdi:textDirection": "Inherit",
-  "cdi:trim": "Both",
+  "cdif:skipBlankRows": false,
+  "cdif:skipDataColumns": 0,
+  "cdif:skipInitialSpace": true,
+  "cdif:skipRows": 0,
+  "cdif:headerIsCaseSensitive": false,
+  "cdif:treatConsecutiveDelimitersAsOne": false,
+  "cdif:tableDirection": "Ltr",
+  "cdif:textDirection": "Inherit",
+  "cdif:trim": "Both",
   "schema:additionalProperty": [
     {
       "@type": [
@@ -360,9 +360,9 @@ and three physical-mapping entries.
     {
       "cdif:index": 0,
       "cdif:physicalDataType": "String",
-      "cdi:length": 16,
-      "cdi:isRequired": true,
-      "cdif:formats_InstanceVariable": {
+      "cdif:length": 16,
+      "cdif:isRequired": true,
+      "cdif:formatsInstanceVariable": {
         "@id": "ex:var-station-id"
       }
     },
@@ -370,8 +370,8 @@ and three physical-mapping entries.
       "cdif:index": 1,
       "cdif:format": "YYYY-MM-DD",
       "cdif:physicalDataType": "Date",
-      "cdi:nullSequence": "NA",
-      "cdif:formats_InstanceVariable": {
+      "cdif:nullSequence": "NA",
+      "cdif:formatsInstanceVariable": {
         "@id": "ex:var-date"
       }
     },
@@ -379,10 +379,10 @@ and three physical-mapping entries.
       "cdif:index": 2,
       "cdif:format": "#,##0.00",
       "cdif:physicalDataType": "Numeric",
-      "cdi:length": 12,
-      "cdi:scale": 1,
-      "cdi:decimalPositions": 2,
-      "cdif:formats_InstanceVariable": {
+      "cdif:length": 12,
+      "cdif:scale": 1,
+      "cdif:decimalPositions": 2,
+      "cdif:formatsInstanceVariable": {
         "@id": "ex:var-temperature"
       }
     }
@@ -400,25 +400,6 @@ and three physical-mapping entries.
 
 [] a cdi:TabularTextDataSet,
         schema1:Dataset ;
-    cdi:arrayBase 1 ;
-    cdi:commentPrefix "#" ;
-    cdi:delimiter "," ;
-    cdi:escapeCharacter "\"" ;
-    cdi:hasHeader true ;
-    cdi:headerIsCaseSensitive false ;
-    cdi:headerRowCount 1 ;
-    cdi:isDelimited true ;
-    cdi:isFixedWidth false ;
-    cdi:lineTerminator "CRLF" ;
-    cdi:quoteCharacter "\"" ;
-    cdi:skipBlankRows false ;
-    cdi:skipDataColumns 0 ;
-    cdi:skipInitialSpace true ;
-    cdi:skipRows 0 ;
-    cdi:tableDirection "Ltr" ;
-    cdi:textDirection "Inherit" ;
-    cdi:treatConsecutiveDelimitersAsOne false ;
-    cdi:trim "Both" ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
             schema1:name "countColumns" ;
             schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
@@ -427,23 +408,42 @@ and three physical-mapping entries.
             schema1:name "countRows" ;
             schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity> ;
             schema1:value 1500 ] ;
-    cdif:hasPhysicalMapping [ cdi:nullSequence "NA" ;
-            cdif:format "YYYY-MM-DD" ;
-            cdif:formats_InstanceVariable ex:var-date ;
-            cdif:index 1 ;
-            cdif:physicalDataType "Date" ],
-        [ cdi:decimalPositions 2 ;
-            cdi:length 12 ;
-            cdi:scale 1 ;
+    cdif:arrayBase 1 ;
+    cdif:commentPrefix "#" ;
+    cdif:delimiter "," ;
+    cdif:escapeCharacter "\"" ;
+    cdif:hasHeader true ;
+    cdif:hasPhysicalMapping [ cdif:decimalPositions 2 ;
             cdif:format "#,##0.00" ;
-            cdif:formats_InstanceVariable ex:var-temperature ;
+            cdif:formatsInstanceVariable ex:var-temperature ;
             cdif:index 2 ;
-            cdif:physicalDataType "Numeric" ],
-        [ cdi:isRequired true ;
-            cdi:length 16 ;
-            cdif:formats_InstanceVariable ex:var-station-id ;
+            cdif:length 12 ;
+            cdif:physicalDataType "Numeric" ;
+            cdif:scale 1 ],
+        [ cdif:format "YYYY-MM-DD" ;
+            cdif:formatsInstanceVariable ex:var-date ;
+            cdif:index 1 ;
+            cdif:nullSequence "NA" ;
+            cdif:physicalDataType "Date" ],
+        [ cdif:formatsInstanceVariable ex:var-station-id ;
             cdif:index 0 ;
-            cdif:physicalDataType "String" ] .
+            cdif:isRequired true ;
+            cdif:length 16 ;
+            cdif:physicalDataType "String" ] ;
+    cdif:headerIsCaseSensitive false ;
+    cdif:headerRowCount 1 ;
+    cdif:isDelimited true ;
+    cdif:isFixedWidth false ;
+    cdif:lineTerminator "CRLF" ;
+    cdif:quoteCharacter "\"" ;
+    cdif:skipBlankRows false ;
+    cdif:skipDataColumns 0 ;
+    cdif:skipInitialSpace true ;
+    cdif:skipRows 0 ;
+    cdif:tableDirection "Ltr" ;
+    cdif:textDirection "Inherit" ;
+    cdif:treatConsecutiveDelimitersAsOne false ;
+    cdif:trim "Both" .
 
 
 ```
@@ -523,7 +523,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifTabularData
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

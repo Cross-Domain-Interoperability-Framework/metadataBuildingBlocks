@@ -20,10 +20,10 @@ This is a CDIF profile of DDI-CDI's `Key` / `PrimaryKey` concept. Where the cano
 - `@type` must contain `"cdif:PrimaryKey"`.
 - `cdif:isComposedOf` is an ordered array of one or more `cdi:ComponentPosition` entries.
 - Each `cdi:ComponentPosition` carries:
-  - `cdi:indexes` — an `@id`-only reference to the `cdi:InstanceVariable`, which is declared elsewhere in the document (normally in `schema:variableMeasured`);
-  - `cdi:value` — an integer indicating the position of this component within the key, counting upward from `0` or `1`.
+  - `cdif:indexes` — an `@id`-only reference to the `cdi:InstanceVariable`, which is declared elsewhere in the document (normally in `schema:variableMeasured`);
+  - `cdif:value` — an integer indicating the position of this component within the key, counting upward from `0` or `1`.
 
-The `cdi:value` ordering matters for composite (multi-column) keys: it determines the canonical sort/lookup order so that `(year, country)` and `(country, year)` keys are distinguishable.
+The `cdif:value` ordering matters for composite (multi-column) keys: it determines the canonical sort/lookup order so that `(year, country)` and `(country, year)` keys are distinguishable.
 
 ## Examples
 
@@ -44,8 +44,8 @@ a non-empty cdif:isComposedOf array, and each entry carrying
   "cdif:isComposedOf": [
     {
       "@type": ["cdi:ComponentPosition"],
-      "cdi:indexes": { "@id": "ex:var/sampleId" },
-      "cdi:value": 1
+      "cdif:indexes": { "@id": "ex:var/sampleId" },
+      "cdif:value": 1
     }
   ]
 }
@@ -75,10 +75,10 @@ a non-empty cdif:isComposedOf array, and each entry carrying
       "@type": [
         "cdi:ComponentPosition"
       ],
-      "cdi:indexes": {
+      "cdif:indexes": {
         "@id": "ex:var/sampleId"
       },
-      "cdi:value": 1
+      "cdif:value": 1
     }
   ]
 }
@@ -92,8 +92,8 @@ a non-empty cdif:isComposedOf array, and each entry carrying
 
 [] a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
-            cdi:indexes <https://example.org/var/sampleId> ;
-            cdi:value 1 ] .
+            cdif:indexes <https://example.org/var/sampleId> ;
+            cdif:value 1 ] .
 
 
 ```
@@ -124,8 +124,8 @@ every property the schema permits including @id on the Key itself.
         "cdi:ComponentPosition"
       ],
       "@id": "ex:dataset/observations/key/primary/pos/1",
-      "cdi:value": 1,
-      "cdi:indexes": {
+      "cdif:value": 1,
+      "cdif:indexes": {
         "@id": "ex:var/year"
       }
     },
@@ -134,8 +134,8 @@ every property the schema permits including @id on the Key itself.
         "cdi:ComponentPosition"
       ],
       "@id": "ex:dataset/observations/key/primary/pos/2",
-      "cdi:value": 2,
-      "cdi:indexes": {
+      "cdif:value": 2,
+      "cdif:indexes": {
         "@id": "ex:var/countryCode"
       }
     }
@@ -172,8 +172,8 @@ every property the schema permits including @id on the Key itself.
         "cdi:ComponentPosition"
       ],
       "@id": "ex:dataset/observations/key/primary/pos/1",
-      "cdi:value": 1,
-      "cdi:indexes": {
+      "cdif:value": 1,
+      "cdif:indexes": {
         "@id": "ex:var/year"
       }
     },
@@ -182,8 +182,8 @@ every property the schema permits including @id on the Key itself.
         "cdi:ComponentPosition"
       ],
       "@id": "ex:dataset/observations/key/primary/pos/2",
-      "cdi:value": 2,
-      "cdi:indexes": {
+      "cdif:value": 2,
+      "cdif:indexes": {
         "@id": "ex:var/countryCode"
       }
     }
@@ -202,12 +202,12 @@ every property the schema permits including @id on the Key itself.
         <https://example.org/dataset/observations/key/primary/pos/2> .
 
 <https://example.org/dataset/observations/key/primary/pos/1> a cdi:ComponentPosition ;
-    cdi:indexes <https://example.org/var/year> ;
-    cdi:value 1 .
+    cdif:indexes <https://example.org/var/year> ;
+    cdif:value 1 .
 
 <https://example.org/dataset/observations/key/primary/pos/2> a cdi:ComponentPosition ;
-    cdi:indexes <https://example.org/var/countryCode> ;
-    cdi:value 2 .
+    cdif:indexes <https://example.org/var/countryCode> ;
+    cdif:value 2 .
 
 
 ```
@@ -220,8 +220,8 @@ title: CDIF Key
 description: 'Profile of ddi-cdi Key/PrimaryKey: a CDIF Key is the role of an ordered
   set of cdi:InstanceVariables (referenced via cdifInstanceVariable) that uniquely
   identify a data instance. Each variable''s position in the key is recorded with
-  an explicit cdi:ComponentPosition wrapper carrying cdi:indexes (the variable) and
-  cdi:value (the integer position), matching the canonical DDI-CDI PrimaryKey structure
+  an explicit cdi:ComponentPosition wrapper carrying cdif:indexes (the variable) and
+  cdif:value (the integer position), matching the canonical DDI-CDI PrimaryKey structure
   in ddicdiDataStructure.'
 type: object
 properties:
@@ -238,8 +238,8 @@ properties:
   cdif:isComposedOf:
     type: array
     description: Ordered list of 'cdi:ComponentPosition' wrappers. Each wrapper carries
-      'cdi:indexes' (an @id-reference to a 'cdi:InstanceVariable' declared elsewhere
-      in the dataset) and 'cdi:value' (the 1-based integer position in the key).
+      'cdif:indexes' (an @id-reference to a 'cdi:InstanceVariable' declared elsewhere
+      in the dataset) and 'cdif:value' (the 1-based integer position in the key).
     items:
       type: object
       description: ComponentPosition wrapper indexing one variable's position in the
@@ -255,18 +255,18 @@ properties:
         '@id':
           type: string
           description: Identifier for this ComponentPosition node.
-        cdi:indexes:
+        cdif:indexes:
           description: The variable this position indexes -- an @id-reference to one
-            declared elsewhere in the document. At dataset level (cdif:has_PrimaryKey)
+            declared elsewhere in the document. At dataset level (cdif:hasPrimaryKey)
             that is a 'cdi:InstanceVariable' in 'schema:variableMeasured'; at data-structure
-            level (cdif:has_PrimaryKey, cdif:has_ForeignKey) it is a cdi:RepresentedVariable
+            level (cdif:hasPrimaryKey, cdif:hasForeignKey) it is a cdi:RepresentedVariable
             in the structure. The value is a bare objectReference either way- a key
             names variables that are defined once and referenced from the key, so
             an inline variable here would be a second copy of a node that already
             exists.
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-          x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/indexes
-        cdi:value:
+          x-jsonld-id: https://w3id.org/cdif/indexes
+        cdif:value:
           type: integer
           minimum: 1
           default: 1
@@ -275,11 +275,11 @@ properties:
             ordering, which defeats the purpose of recording a position at all --
             and because both structure-level key definitions already rejected 0, so
             the latitude this description used to advertise was never honoured anywhere.
-          x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/value
+          x-jsonld-id: https://w3id.org/cdif/value
       required:
       - '@type'
-      - cdi:indexes
-      - cdi:value
+      - cdif:indexes
+      - cdif:value
     minItems: 1
     x-jsonld-id: https://w3id.org/cdif/isComposedOf
 required:

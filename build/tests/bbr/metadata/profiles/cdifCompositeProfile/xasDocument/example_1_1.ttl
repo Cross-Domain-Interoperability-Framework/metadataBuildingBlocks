@@ -26,37 +26,38 @@ xas:487y54 a schema1:Dataset,
     schema1:description "Example metadata including all properties in the CDIF XAS profile" ;
     schema1:distribution [ a cdi:PhysicalDataSet,
                 schema1:DataDownload ;
-            cdi:allowsDuplicates false ;
-            cdi:isStructuredBy [ a cdi:WideDataStructure ;
-                    cdi:allowsDuplicates false ;
-                    cdi:arrayBase 1 ;
-                    cdi:commentPrefix "#" ;
-                    cdi:hasHeader true ;
-                    cdi:has_DataStructureComponent [ a cdi:IdentifierComponent ;
-                            cdi:has [ a cdi:ValueMapping ;
-                                    cdi:hasIndex 1 ;
-                                    cdi:length 12 ] ;
-                            cdif:isDefinedBy_Variable <file:///github/workspace/#rv-energy> ],
-                        [ a cdi:MeasureComponent ;
-                            cdi:has [ a cdi:ValueMapping ;
-                                    cdi:hasIndex 3 ;
-                                    cdi:length 13 ] ;
-                            cdif:isDefinedBy_Variable <file:///github/workspace/#i0> ],
-                        [ a cdi:MeasureComponent ;
-                            cdi:has [ a cdi:ValueMapping ;
-                                    cdi:hasIndex 2 ;
-                                    cdi:length 12 ] ;
-                            cdif:isDefinedBy_Variable <file:///github/workspace/#itrans> ] ;
-                    cdi:headerRowCount 27 ;
-                    cdi:isDelimited false ;
-                    cdi:isFixedWidth true ;
-                    cdi:skipInitialSpace true ] ;
             dcterms:conformsTo <https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md> ;
             schema1:contentSize "30 kb" ;
             schema1:contentUrl "https://github.com/XraySpectroscopy/XASDataLibrary/blob/master/data/Se/Se_Na2SeO4_rt_01.xdi" ;
             schema1:description "Distribution = PhysicalDataSet text file conformant with XDI specification" ;
             schema1:encodingFormat "text/plain" ;
-            schema1:name "Se_Na2SeO4_rt_01 XDI data file" ] ;
+            schema1:name "Se_Na2SeO4_rt_01 XDI data file" ;
+            cdif:hasPhysicalMapping [ a cdif:TextMapping ;
+                    cdif:formatsInstanceVariable <file:///github/workspace/#energy> ;
+                    cdif:index 1 ;
+                    cdif:length 12 ],
+                [ a cdif:TextMapping ;
+                    cdif:formatsInstanceVariable <file:///github/workspace/#i0> ;
+                    cdif:index 3 ;
+                    cdif:length 13 ],
+                [ a cdif:TextMapping ;
+                    cdif:formatsInstanceVariable <file:///github/workspace/#itrans> ;
+                    cdif:index 2 ;
+                    cdif:length 12 ] ;
+            cdif:isStructuredBy [ a cdi:WideDataStructure ;
+                    cdif:arrayBase 1 ;
+                    cdif:commentPrefix "#" ;
+                    cdif:hasDataStructureComponent [ a cdi:MeasureComponent ;
+                            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#itrans> ],
+                        [ a cdi:IdentifierComponent ;
+                            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#rv-energy> ],
+                        [ a cdi:MeasureComponent ;
+                            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#i0> ] ;
+                    cdif:hasHeader true ;
+                    cdif:headerRowCount 27 ;
+                    cdif:isDelimited false ;
+                    cdif:isFixedWidth true ;
+                    cdif:skipInitialSpace true ] ] ;
     schema1:identifier "https://doi.org/10.9999/aqweropjh" ;
     schema1:keywords [ a schema1:DefinedTerm ;
             schema1:about "element.edge" ;
@@ -84,10 +85,10 @@ xas:487y54 a schema1:Dataset,
     schema1:relatedLink [ a schema1:LinkRole ;
             schema1:linkRelationship "projectProposal" ;
             schema1:target [ a schema1:EntryPoint ;
-                    cdi:encodingType "text/html" ;
+                    schema1:encodingFormat "text/html" ;
                     schema1:identifier "identifier for proposal, could used text or schema:PropertyValue pattern" ;
-                    schema1:url "https://example.org/locatorForProposalText" ;
-                    cdif:name "name of the proposal" ] ] ;
+                    schema1:name "name of the proposal" ;
+                    schema1:url "https://example.org/locatorForProposalText" ] ] ;
     schema1:subjectOf xas:ja51-pz63 ;
     schema1:variableMeasured <file:///github/workspace/#energy>,
         <file:///github/workspace/#i0>,
@@ -247,19 +248,6 @@ xas:487y54 a schema1:Dataset,
                     schema1:name "Na2SeO4" ] ;
             schema1:startTime "2008-04-10T21:58:50" ] .
 
-<file:///github/workspace/#energy> a cdi:InstanceVariable,
-        schema1:PropertyValue ;
-    cdi:simpleUnitOfMeasure "eV" ;
-    schema1:alternateName "Monochromator energy" ;
-    schema1:description "The energy selected by the X-ray monochromator and delivered to the sample during an absorption scan." ;
-    schema1:name "energy" ;
-    schema1:propertyID xas:monochromatorenergy ;
-    schema1:unitText "eV" ;
-    cdif:displayLabel "monochromator energy" ;
-    cdif:isDefinedBy_RepresentedVariable <file:///github/workspace/#rv-energy> ;
-    cdif:name "energy" ;
-    cdif:physicalDataType "xsd:decimal" .
-
 ex:xasfacility_37yht a schema1:Place ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
             schema1:name "Facility current" ;
@@ -305,29 +293,18 @@ xas:ja51-pz63 a schema1:Dataset ;
     schema1:maintainer <https://ada.org/person/3479> ;
     schema1:sdDatePublished "2025-08-26" .
 
-<file:///github/workspace/#i0> a cdi:InstanceVariable,
+<file:///github/workspace/#energy> a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    schema1:alternateName "Monitor intensity" ;
-    schema1:description "The measured X-ray intensity before it interacts with the sample." ;
-    schema1:name "i0 monitor intensity" ;
-    schema1:propertyID xas:incidentintensity ;
-    schema1:unitText "counts" ;
-    cdif:displayLabel "monitor intensity" ;
-    cdif:name "i0" ;
+    schema1:alternateName "Monochromator energy" ;
+    schema1:description "The energy selected by the X-ray monochromator and delivered to the sample during an absorption scan." ;
+    schema1:name "energy" ;
+    schema1:propertyID xas:monochromatorenergy ;
+    schema1:unitText "eV" ;
+    cdif:displayLabel "monochromator energy" ;
+    cdif:isDefinedByRepresentedVariable <file:///github/workspace/#rv-energy> ;
+    cdif:name "energy" ;
     cdif:physicalDataType "xsd:decimal" ;
-    cdif:uses_Concept xas:incidentintensity .
-
-<file:///github/workspace/#itrans> a cdi:InstanceVariable,
-        schema1:PropertyValue ;
-    schema1:alternateName "transmission intensity" ;
-    schema1:description "The measured X-ray intensity transmitted through a sample." ;
-    schema1:name "itrans" ;
-    schema1:propertyID xas:transmittedintensity ;
-    schema1:unitText "counts" ;
-    cdif:displayLabel "transmission intensity" ;
-    cdif:name "itrans" ;
-    cdif:physicalDataType "xsd:decimal" ;
-    cdif:uses_Concept xas:transmittedintensity .
+    cdif:simpleUnitOfMeasure "eV" .
 
 <file:///github/workspace/#rv-energy> a cdi:RepresentedVariable ;
     cdif:name "monochromator energy" .
@@ -342,4 +319,28 @@ xas:ja51-pz63 a schema1:Dataset ;
     schema1:contactPoint [ a schema1:ContactPoint ;
             schema1:email "poindexter.collectus@example.org" ] ;
     schema1:name "Collectus, Poindexter" .
+
+<file:///github/workspace/#i0> a cdi:InstanceVariable,
+        schema1:PropertyValue ;
+    schema1:alternateName "Monitor intensity" ;
+    schema1:description "The measured X-ray intensity before it interacts with the sample." ;
+    schema1:name "i0 monitor intensity" ;
+    schema1:propertyID xas:incidentintensity ;
+    schema1:unitText "counts" ;
+    cdif:displayLabel "monitor intensity" ;
+    cdif:name "i0" ;
+    cdif:physicalDataType "xsd:decimal" ;
+    cdif:usesConcept xas:incidentintensity .
+
+<file:///github/workspace/#itrans> a cdi:InstanceVariable,
+        schema1:PropertyValue ;
+    schema1:alternateName "transmission intensity" ;
+    schema1:description "The measured X-ray intensity transmitted through a sample." ;
+    schema1:name "itrans" ;
+    schema1:propertyID xas:transmittedintensity ;
+    schema1:unitText "counts" ;
+    cdif:displayLabel "transmission intensity" ;
+    cdif:name "itrans" ;
+    cdif:physicalDataType "xsd:decimal" ;
+    cdif:usesConcept xas:transmittedintensity .
 

@@ -3,11 +3,11 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 <https://example.org/struct/salesCube> a cdi:DimensionalDataStructure ;
-    cdi:has_DataStructureComponent <https://example.org/struct/salesCube/comp/currency>,
+    cdif:hasDataStructureComponent <https://example.org/struct/salesCube/comp/currency>,
         <https://example.org/struct/salesCube/comp/salesAmount> .
 
 <https://example.org/struct/salesCube/comp/currency> a cdi:AttributeComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/salesCube/rv/currency> ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/currency> ;
     cdif:qualifies <https://example.org/struct/salesCube/comp/salesAmount> .
 
 <https://example.org/struct/salesCube/rv/currency> a cdi:RepresentedVariable ;
@@ -15,9 +15,9 @@
     cdif:name "currency" .
 
 <https://example.org/struct/salesCube/rv/salesAmount> a cdi:RepresentedVariable ;
-    cdi:simpleUnitOfMeasure "USD" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "sales_amount" .
+    cdif:name "sales_amount" ;
+    cdif:simpleUnitOfMeasure "USD" .
 
 <https://example.org/vocab/measure/monetary-total> a skos:Concept ;
     skos:definition "Total monetary value of sales." ;
@@ -26,6 +26,6 @@
     skos:prefLabel "Monetary Total" .
 
 <https://example.org/struct/salesCube/comp/salesAmount> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/salesCube/rv/salesAmount> ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/salesAmount> ;
     cdif:semantic <https://example.org/vocab/measure/monetary-total> .
 

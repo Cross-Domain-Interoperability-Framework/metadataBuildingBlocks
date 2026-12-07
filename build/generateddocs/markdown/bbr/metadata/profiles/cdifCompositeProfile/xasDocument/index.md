@@ -153,17 +153,48 @@ Example CDIF XAS metadata, not real values.
           "@id": "https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md"
         }
       ],
-      "cdi:allowsDuplicates": false,
-      "cdi:isStructuredBy": {
+      "cdif:hasPhysicalMapping": [
+        {
+          "@type": [
+            "cdif:TextMapping"
+          ],
+          "cdif:index": 1,
+          "cdif:length": 12,
+          "cdif:formatsInstanceVariable": {
+            "@id": "#energy"
+          }
+        },
+        {
+          "@type": [
+            "cdif:TextMapping"
+          ],
+          "cdif:index": 3,
+          "cdif:length": 13,
+          "cdif:formatsInstanceVariable": {
+            "@id": "#i0"
+          }
+        },
+        {
+          "@type": [
+            "cdif:TextMapping"
+          ],
+          "cdif:index": 2,
+          "cdif:length": 12,
+          "cdif:formatsInstanceVariable": {
+            "@id": "#itrans"
+          }
+        }
+      ],
+      "cdif:isStructuredBy": {
         "@type": [
           "cdi:WideDataStructure"
         ],
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@type": [
               "cdi:IdentifierComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -171,54 +202,32 @@ Example CDIF XAS metadata, not real values.
               "cdif:name": [
                 "monochromator energy"
               ]
-            },
-            "cdi:has": {
-              "@type": [
-                "cdi:ValueMapping"
-              ],
-              "cdi:hasIndex": 1,
-              "cdi:length": 12
             }
           },
           {
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "#i0"
-            },
-            "cdi:has": {
-              "@type": [
-                "cdi:ValueMapping"
-              ],
-              "cdi:hasIndex": 3,
-              "cdi:length": 13
             }
           },
           {
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "#itrans"
-            },
-            "cdi:has": {
-              "@type": [
-                "cdi:ValueMapping"
-              ],
-              "cdi:hasIndex": 2,
-              "cdi:length": 12
             }
           }
         ],
-        "cdi:allowsDuplicates": false,
-        "cdi:arrayBase": 1,
-        "cdi:commentPrefix": "#",
-        "cdi:hasHeader": true,
-        "cdi:headerRowCount": 27,
-        "cdi:skipInitialSpace": true,
-        "cdi:isDelimited": false,
-        "cdi:isFixedWidth": true
+        "cdif:arrayBase": 1,
+        "cdif:commentPrefix": "#",
+        "cdif:hasHeader": true,
+        "cdif:headerRowCount": 27,
+        "cdif:skipInitialSpace": true,
+        "cdif:isDelimited": false,
+        "cdif:isFixedWidth": true
       }
     }
   ],
@@ -772,8 +781,8 @@ Example CDIF XAS metadata, not real values.
       ],
       "schema:unitText": "eV",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdi:simpleUnitOfMeasure": "eV",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:simpleUnitOfMeasure": "eV",
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "#rv-energy"
       },
       "cdif:name": "energy",
@@ -797,7 +806,7 @@ Example CDIF XAS metadata, not real values.
       ],
       "schema:unitText": "counts",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {"@id": "xas:incidentintensity"}
       ],
       "cdif:name": "i0",
@@ -821,7 +830,7 @@ Example CDIF XAS metadata, not real values.
         "transmission intensity"
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {"@id": "xas:transmittedintensity"}
       ],
       "cdif:name": "itrans",
@@ -838,8 +847,8 @@ Example CDIF XAS metadata, not real values.
         "@type": [
           "schema:EntryPoint"
         ],
-        "cdi:encodingType": "text/html",
-        "cdif:name": "name of the proposal",
+        "schema:encodingFormat": "text/html",
+        "schema:name": "name of the proposal",
         "schema:url": "https://example.org/locatorForProposalText",
         "schema:identifier": "identifier for proposal, could used text or schema:PropertyValue pattern"
       }
@@ -1028,17 +1037,48 @@ Example CDIF XAS metadata, not real values.
           "@id": "https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md"
         }
       ],
-      "cdi:allowsDuplicates": false,
-      "cdi:isStructuredBy": {
+      "cdif:hasPhysicalMapping": [
+        {
+          "@type": [
+            "cdif:TextMapping"
+          ],
+          "cdif:index": 1,
+          "cdif:length": 12,
+          "cdif:formatsInstanceVariable": {
+            "@id": "#energy"
+          }
+        },
+        {
+          "@type": [
+            "cdif:TextMapping"
+          ],
+          "cdif:index": 3,
+          "cdif:length": 13,
+          "cdif:formatsInstanceVariable": {
+            "@id": "#i0"
+          }
+        },
+        {
+          "@type": [
+            "cdif:TextMapping"
+          ],
+          "cdif:index": 2,
+          "cdif:length": 12,
+          "cdif:formatsInstanceVariable": {
+            "@id": "#itrans"
+          }
+        }
+      ],
+      "cdif:isStructuredBy": {
         "@type": [
           "cdi:WideDataStructure"
         ],
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@type": [
               "cdi:IdentifierComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -1046,54 +1086,32 @@ Example CDIF XAS metadata, not real values.
               "cdif:name": [
                 "monochromator energy"
               ]
-            },
-            "cdi:has": {
-              "@type": [
-                "cdi:ValueMapping"
-              ],
-              "cdi:hasIndex": 1,
-              "cdi:length": 12
             }
           },
           {
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "#i0"
-            },
-            "cdi:has": {
-              "@type": [
-                "cdi:ValueMapping"
-              ],
-              "cdi:hasIndex": 3,
-              "cdi:length": 13
             }
           },
           {
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "#itrans"
-            },
-            "cdi:has": {
-              "@type": [
-                "cdi:ValueMapping"
-              ],
-              "cdi:hasIndex": 2,
-              "cdi:length": 12
             }
           }
         ],
-        "cdi:allowsDuplicates": false,
-        "cdi:arrayBase": 1,
-        "cdi:commentPrefix": "#",
-        "cdi:hasHeader": true,
-        "cdi:headerRowCount": 27,
-        "cdi:skipInitialSpace": true,
-        "cdi:isDelimited": false,
-        "cdi:isFixedWidth": true
+        "cdif:arrayBase": 1,
+        "cdif:commentPrefix": "#",
+        "cdif:hasHeader": true,
+        "cdif:headerRowCount": 27,
+        "cdif:skipInitialSpace": true,
+        "cdif:isDelimited": false,
+        "cdif:isFixedWidth": true
       }
     }
   ],
@@ -1647,8 +1665,8 @@ Example CDIF XAS metadata, not real values.
       ],
       "schema:unitText": "eV",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdi:simpleUnitOfMeasure": "eV",
-      "cdif:isDefinedBy_RepresentedVariable": {
+      "cdif:simpleUnitOfMeasure": "eV",
+      "cdif:isDefinedByRepresentedVariable": {
         "@id": "#rv-energy"
       },
       "cdif:name": "energy",
@@ -1672,7 +1690,7 @@ Example CDIF XAS metadata, not real values.
       ],
       "schema:unitText": "counts",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "xas:incidentintensity"
         }
@@ -1698,7 +1716,7 @@ Example CDIF XAS metadata, not real values.
         "transmission intensity"
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "xas:transmittedintensity"
         }
@@ -1717,8 +1735,8 @@ Example CDIF XAS metadata, not real values.
         "@type": [
           "schema:EntryPoint"
         ],
-        "cdi:encodingType": "text/html",
-        "cdif:name": "name of the proposal",
+        "schema:encodingFormat": "text/html",
+        "schema:name": "name of the proposal",
         "schema:url": "https://example.org/locatorForProposalText",
         "schema:identifier": "identifier for proposal, could used text or schema:PropertyValue pattern"
       }
@@ -1814,37 +1832,38 @@ xas:487y54 a schema1:Dataset,
     schema1:description "Example metadata including all properties in the CDIF XAS profile" ;
     schema1:distribution [ a cdi:PhysicalDataSet,
                 schema1:DataDownload ;
-            cdi:allowsDuplicates false ;
-            cdi:isStructuredBy [ a cdi:WideDataStructure ;
-                    cdi:allowsDuplicates false ;
-                    cdi:arrayBase 1 ;
-                    cdi:commentPrefix "#" ;
-                    cdi:hasHeader true ;
-                    cdi:has_DataStructureComponent [ a cdi:IdentifierComponent ;
-                            cdi:has [ a cdi:ValueMapping ;
-                                    cdi:hasIndex 1 ;
-                                    cdi:length 12 ] ;
-                            cdif:isDefinedBy_Variable <file:///github/workspace/#rv-energy> ],
-                        [ a cdi:MeasureComponent ;
-                            cdi:has [ a cdi:ValueMapping ;
-                                    cdi:hasIndex 3 ;
-                                    cdi:length 13 ] ;
-                            cdif:isDefinedBy_Variable <file:///github/workspace/#i0> ],
-                        [ a cdi:MeasureComponent ;
-                            cdi:has [ a cdi:ValueMapping ;
-                                    cdi:hasIndex 2 ;
-                                    cdi:length 12 ] ;
-                            cdif:isDefinedBy_Variable <file:///github/workspace/#itrans> ] ;
-                    cdi:headerRowCount 27 ;
-                    cdi:isDelimited false ;
-                    cdi:isFixedWidth true ;
-                    cdi:skipInitialSpace true ] ;
             dcterms:conformsTo <https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md> ;
             schema1:contentSize "30 kb" ;
             schema1:contentUrl "https://github.com/XraySpectroscopy/XASDataLibrary/blob/master/data/Se/Se_Na2SeO4_rt_01.xdi" ;
             schema1:description "Distribution = PhysicalDataSet text file conformant with XDI specification" ;
             schema1:encodingFormat "text/plain" ;
-            schema1:name "Se_Na2SeO4_rt_01 XDI data file" ] ;
+            schema1:name "Se_Na2SeO4_rt_01 XDI data file" ;
+            cdif:hasPhysicalMapping [ a cdif:TextMapping ;
+                    cdif:formatsInstanceVariable <file:///github/workspace/#energy> ;
+                    cdif:index 1 ;
+                    cdif:length 12 ],
+                [ a cdif:TextMapping ;
+                    cdif:formatsInstanceVariable <file:///github/workspace/#i0> ;
+                    cdif:index 3 ;
+                    cdif:length 13 ],
+                [ a cdif:TextMapping ;
+                    cdif:formatsInstanceVariable <file:///github/workspace/#itrans> ;
+                    cdif:index 2 ;
+                    cdif:length 12 ] ;
+            cdif:isStructuredBy [ a cdi:WideDataStructure ;
+                    cdif:arrayBase 1 ;
+                    cdif:commentPrefix "#" ;
+                    cdif:hasDataStructureComponent [ a cdi:MeasureComponent ;
+                            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#itrans> ],
+                        [ a cdi:IdentifierComponent ;
+                            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#rv-energy> ],
+                        [ a cdi:MeasureComponent ;
+                            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#i0> ] ;
+                    cdif:hasHeader true ;
+                    cdif:headerRowCount 27 ;
+                    cdif:isDelimited false ;
+                    cdif:isFixedWidth true ;
+                    cdif:skipInitialSpace true ] ] ;
     schema1:identifier "https://doi.org/10.9999/aqweropjh" ;
     schema1:keywords [ a schema1:DefinedTerm ;
             schema1:about "element.edge" ;
@@ -1872,10 +1891,10 @@ xas:487y54 a schema1:Dataset,
     schema1:relatedLink [ a schema1:LinkRole ;
             schema1:linkRelationship "projectProposal" ;
             schema1:target [ a schema1:EntryPoint ;
-                    cdi:encodingType "text/html" ;
+                    schema1:encodingFormat "text/html" ;
                     schema1:identifier "identifier for proposal, could used text or schema:PropertyValue pattern" ;
-                    schema1:url "https://example.org/locatorForProposalText" ;
-                    cdif:name "name of the proposal" ] ] ;
+                    schema1:name "name of the proposal" ;
+                    schema1:url "https://example.org/locatorForProposalText" ] ] ;
     schema1:subjectOf xas:ja51-pz63 ;
     schema1:variableMeasured <file:///github/workspace/#energy>,
         <file:///github/workspace/#i0>,
@@ -2035,19 +2054,6 @@ xas:487y54 a schema1:Dataset,
                     schema1:name "Na2SeO4" ] ;
             schema1:startTime "2008-04-10T21:58:50" ] .
 
-<file:///github/workspace/#energy> a cdi:InstanceVariable,
-        schema1:PropertyValue ;
-    cdi:simpleUnitOfMeasure "eV" ;
-    schema1:alternateName "Monochromator energy" ;
-    schema1:description "The energy selected by the X-ray monochromator and delivered to the sample during an absorption scan." ;
-    schema1:name "energy" ;
-    schema1:propertyID xas:monochromatorenergy ;
-    schema1:unitText "eV" ;
-    cdif:displayLabel "monochromator energy" ;
-    cdif:isDefinedBy_RepresentedVariable <file:///github/workspace/#rv-energy> ;
-    cdif:name "energy" ;
-    cdif:physicalDataType "xsd:decimal" .
-
 ex:xasfacility_37yht a schema1:Place ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
             schema1:name "Facility current" ;
@@ -2093,29 +2099,18 @@ xas:ja51-pz63 a schema1:Dataset ;
     schema1:maintainer <https://ada.org/person/3479> ;
     schema1:sdDatePublished "2025-08-26" .
 
-<file:///github/workspace/#i0> a cdi:InstanceVariable,
+<file:///github/workspace/#energy> a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    schema1:alternateName "Monitor intensity" ;
-    schema1:description "The measured X-ray intensity before it interacts with the sample." ;
-    schema1:name "i0 monitor intensity" ;
-    schema1:propertyID xas:incidentintensity ;
-    schema1:unitText "counts" ;
-    cdif:displayLabel "monitor intensity" ;
-    cdif:name "i0" ;
+    schema1:alternateName "Monochromator energy" ;
+    schema1:description "The energy selected by the X-ray monochromator and delivered to the sample during an absorption scan." ;
+    schema1:name "energy" ;
+    schema1:propertyID xas:monochromatorenergy ;
+    schema1:unitText "eV" ;
+    cdif:displayLabel "monochromator energy" ;
+    cdif:isDefinedByRepresentedVariable <file:///github/workspace/#rv-energy> ;
+    cdif:name "energy" ;
     cdif:physicalDataType "xsd:decimal" ;
-    cdif:uses_Concept xas:incidentintensity .
-
-<file:///github/workspace/#itrans> a cdi:InstanceVariable,
-        schema1:PropertyValue ;
-    schema1:alternateName "transmission intensity" ;
-    schema1:description "The measured X-ray intensity transmitted through a sample." ;
-    schema1:name "itrans" ;
-    schema1:propertyID xas:transmittedintensity ;
-    schema1:unitText "counts" ;
-    cdif:displayLabel "transmission intensity" ;
-    cdif:name "itrans" ;
-    cdif:physicalDataType "xsd:decimal" ;
-    cdif:uses_Concept xas:transmittedintensity .
+    cdif:simpleUnitOfMeasure "eV" .
 
 <file:///github/workspace/#rv-energy> a cdi:RepresentedVariable ;
     cdif:name "monochromator energy" .
@@ -2130,6 +2125,30 @@ xas:ja51-pz63 a schema1:Dataset ;
     schema1:contactPoint [ a schema1:ContactPoint ;
             schema1:email "poindexter.collectus@example.org" ] ;
     schema1:name "Collectus, Poindexter" .
+
+<file:///github/workspace/#i0> a cdi:InstanceVariable,
+        schema1:PropertyValue ;
+    schema1:alternateName "Monitor intensity" ;
+    schema1:description "The measured X-ray intensity before it interacts with the sample." ;
+    schema1:name "i0 monitor intensity" ;
+    schema1:propertyID xas:incidentintensity ;
+    schema1:unitText "counts" ;
+    cdif:displayLabel "monitor intensity" ;
+    cdif:name "i0" ;
+    cdif:physicalDataType "xsd:decimal" ;
+    cdif:usesConcept xas:incidentintensity .
+
+<file:///github/workspace/#itrans> a cdi:InstanceVariable,
+        schema1:PropertyValue ;
+    schema1:alternateName "transmission intensity" ;
+    schema1:description "The measured X-ray intensity transmitted through a sample." ;
+    schema1:name "itrans" ;
+    schema1:propertyID xas:transmittedintensity ;
+    schema1:unitText "counts" ;
+    cdif:displayLabel "transmission intensity" ;
+    cdif:name "itrans" ;
+    cdif:physicalDataType "xsd:decimal" ;
+    cdif:usesConcept xas:transmittedintensity .
 
 
 ```
@@ -2250,7 +2269,7 @@ Metadata for an example XAS dataset.
       "schema:encodingFormat": [
         "text/plain"
       ],
-      "cdi:isFixedWidth": true,
+      "cdif:isFixedWidth": true,
       "dcterms:conformsTo": [
         {
           "@id": "https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md"
@@ -2261,8 +2280,8 @@ Metadata for an example XAS dataset.
           "cdif:index": 0,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "xas:monochromatorenergy"
           }
         },
@@ -2270,8 +2289,8 @@ Metadata for an example XAS dataset.
           "cdif:index": 1,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "xas:transmittedintensity"
           }
         },
@@ -2279,23 +2298,23 @@ Metadata for an example XAS dataset.
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "xas:incidentintensity"
           }
         }
       ],
-      "cdi:isStructuredBy": {
+      "cdif:isStructuredBy": {
         "@id": "xas:xdiWideStructure",
         "@type": [
           "cdi:WideDataStructure"
         ],
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@type": [
               "cdi:IdentifierComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "xas:monochromatorenergy"
             }
           },
@@ -2303,7 +2322,7 @@ Metadata for an example XAS dataset.
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "xas:incidentintensity"
             }
           },
@@ -2311,7 +2330,7 @@ Metadata for an example XAS dataset.
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "xas:transmittedintensity"
             }
           }
@@ -3163,10 +3182,10 @@ Metadata for an example XAS dataset.
         }
       ],
       "schema:unitText": "eV",
-      "cdi:identifier": "should be URI from nexusFormat organization",
+      "cdif:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdi:simpleUnitOfMeasure": "eV",
-      "cdif:uses_Concept": [
+      "cdif:simpleUnitOfMeasure": "eV",
+      "cdif:usesConcept": [
         {"@id": "xas:monochromatorenergy"}
       ],
       "cdif:name": "energy",
@@ -3189,9 +3208,9 @@ Metadata for an example XAS dataset.
         }
       ],
       "schema:unitText": "counts",
-      "cdi:identifier": "should be URI from nexusFormat organization",
+      "cdif:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {"@id": "xas:incidentintensity"}
       ],
       "cdif:name": "i0",
@@ -3215,8 +3234,8 @@ Metadata for an example XAS dataset.
         "transmission intensity"
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdi:identifier": "should be URI from nexusFormat organization",
-      "cdif:uses_Concept": [
+      "cdif:identifier": "should be URI from nexusFormat organization",
+      "cdif:usesConcept": [
         {"@id": "xas:transmittedintensity"}
       ],
       "cdif:name": "itrans",
@@ -3233,10 +3252,10 @@ Metadata for an example XAS dataset.
         "@type": [
           "schema:EntryPoint"
         ],
-        "cdi:encodingType": "text/html",
-        "cdif:name": "name of the proposal",
+        "schema:encodingFormat": "text/html",
+        "schema:name": "name of the proposal",
         "schema:url": "https://example.org/locatorForProposalText",
-        "cdi:identifier": "identifier for proposal, could used text or schema:PropertyValue pattern"
+        "schema:identifier": "identifier for proposal, could used text or schema:PropertyValue pattern"
       }
     }
   ],
@@ -3416,7 +3435,7 @@ Metadata for an example XAS dataset.
       "schema:encodingFormat": [
         "text/plain"
       ],
-      "cdi:isFixedWidth": true,
+      "cdif:isFixedWidth": true,
       "dcterms:conformsTo": [
         {
           "@id": "https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md"
@@ -3427,8 +3446,8 @@ Metadata for an example XAS dataset.
           "cdif:index": 0,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "xas:monochromatorenergy"
           }
         },
@@ -3436,8 +3455,8 @@ Metadata for an example XAS dataset.
           "cdif:index": 1,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "xas:transmittedintensity"
           }
         },
@@ -3445,23 +3464,23 @@ Metadata for an example XAS dataset.
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
-          "cdi:isRequired": true,
-          "cdif:formats_InstanceVariable": {
+          "cdif:isRequired": true,
+          "cdif:formatsInstanceVariable": {
             "@id": "xas:incidentintensity"
           }
         }
       ],
-      "cdi:isStructuredBy": {
+      "cdif:isStructuredBy": {
         "@id": "xas:xdiWideStructure",
         "@type": [
           "cdi:WideDataStructure"
         ],
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@type": [
               "cdi:IdentifierComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "xas:monochromatorenergy"
             }
           },
@@ -3469,7 +3488,7 @@ Metadata for an example XAS dataset.
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "xas:incidentintensity"
             }
           },
@@ -3477,7 +3496,7 @@ Metadata for an example XAS dataset.
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@id": "xas:transmittedintensity"
             }
           }
@@ -4329,10 +4348,10 @@ Metadata for an example XAS dataset.
         }
       ],
       "schema:unitText": "eV",
-      "cdi:identifier": "should be URI from nexusFormat organization",
+      "cdif:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdi:simpleUnitOfMeasure": "eV",
-      "cdif:uses_Concept": [
+      "cdif:simpleUnitOfMeasure": "eV",
+      "cdif:usesConcept": [
         {
           "@id": "xas:monochromatorenergy"
         }
@@ -4357,9 +4376,9 @@ Metadata for an example XAS dataset.
         }
       ],
       "schema:unitText": "counts",
-      "cdi:identifier": "should be URI from nexusFormat organization",
+      "cdif:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         {
           "@id": "xas:incidentintensity"
         }
@@ -4385,8 +4404,8 @@ Metadata for an example XAS dataset.
         "transmission intensity"
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdi:identifier": "should be URI from nexusFormat organization",
-      "cdif:uses_Concept": [
+      "cdif:identifier": "should be URI from nexusFormat organization",
+      "cdif:usesConcept": [
         {
           "@id": "xas:transmittedintensity"
         }
@@ -4405,10 +4424,10 @@ Metadata for an example XAS dataset.
         "@type": [
           "schema:EntryPoint"
         ],
-        "cdi:encodingType": "text/html",
-        "cdif:name": "name of the proposal",
+        "schema:encodingFormat": "text/html",
+        "schema:name": "name of the proposal",
         "schema:url": "https://example.org/locatorForProposalText",
-        "cdi:identifier": "identifier for proposal, could used text or schema:PropertyValue pattern"
+        "schema:identifier": "identifier for proposal, could used text or schema:PropertyValue pattern"
       }
     }
   ],
@@ -4532,28 +4551,28 @@ xas:487y54123 a schema1:Dataset,
     schema1:description "Example metadata including all properties in the CDIF XAS profile" ;
     schema1:distribution [ a cdi:TabularTextDataSet,
                 schema1:DataDownload ;
-            cdi:isFixedWidth true ;
-            cdi:isStructuredBy xas:xdiWideStructure ;
             dcterms:conformsTo <https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md> ;
             schema1:contentUrl "https://github.com/XraySpectroscopy/XASDataLibrary/blob/master/data/Se/Se_Na2SeO4_rt_01.xdi" ;
             schema1:description "Fixed-width text file conformant with XDI specification. Contains three data columns: monochromator energy (eV), transmitted intensity (counts), and incident intensity (counts). 27-line header with comment prefix '#'." ;
             schema1:encodingFormat "text/plain" ;
             schema1:name "XDI data file for Se K-edge XAS" ;
-            cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable xas:transmittedintensity ;
+            cdif:hasPhysicalMapping [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable xas:transmittedintensity ;
                     cdif:index 1 ;
+                    cdif:isRequired true ;
                     cdif:physicalDataType "float64" ],
-                [ cdi:isRequired true ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable xas:incidentintensity ;
-                    cdif:index 2 ;
-                    cdif:physicalDataType "float64" ],
-                [ cdi:isRequired true ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable xas:monochromatorenergy ;
+                [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable xas:monochromatorenergy ;
                     cdif:index 0 ;
-                    cdif:physicalDataType "float64" ] ] ;
+                    cdif:isRequired true ;
+                    cdif:physicalDataType "float64" ],
+                [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable xas:incidentintensity ;
+                    cdif:index 2 ;
+                    cdif:isRequired true ;
+                    cdif:physicalDataType "float64" ] ;
+            cdif:isFixedWidth true ;
+            cdif:isStructuredBy xas:xdiWideStructure ] ;
     schema1:identifier "https://doi.org/10.9999/aqweropjh" ;
     schema1:keywords [ a schema1:DefinedTerm ;
             schema1:about "element.edge" ;
@@ -4581,10 +4600,10 @@ xas:487y54123 a schema1:Dataset,
     schema1:relatedLink [ a schema1:LinkRole ;
             schema1:linkRelationship "projectProposal" ;
             schema1:target [ a schema1:EntryPoint ;
-                    cdi:encodingType "text/html" ;
-                    cdi:identifier "identifier for proposal, could used text or schema:PropertyValue pattern" ;
-                    schema1:url "https://example.org/locatorForProposalText" ;
-                    cdif:name "name of the proposal" ] ] ;
+                    schema1:encodingFormat "text/html" ;
+                    schema1:identifier "identifier for proposal, could used text or schema:PropertyValue pattern" ;
+                    schema1:name "name of the proposal" ;
+                    schema1:url "https://example.org/locatorForProposalText" ] ] ;
     schema1:subjectOf xas:ja51-pz63 ;
     schema1:variableMeasured xas:incidentintensity,
         xas:monochromatorenergy,
@@ -4864,12 +4883,12 @@ xas:ja51-pz63 a schema1:Dataset ;
     schema1:description "metadata about documentation for se_na2so4" .
 
 xas:xdiWideStructure a cdi:WideDataStructure ;
-    cdi:has_DataStructureComponent [ a cdi:IdentifierComponent ;
-            cdif:isDefinedBy_Variable xas:monochromatorenergy ],
+    cdif:hasDataStructureComponent [ a cdi:IdentifierComponent ;
+            cdif:isDefinedByRepresentedVariable xas:monochromatorenergy ],
         [ a cdi:MeasureComponent ;
-            cdif:isDefinedBy_Variable xas:transmittedintensity ],
+            cdif:isDefinedByRepresentedVariable xas:transmittedintensity ],
         [ a cdi:MeasureComponent ;
-            cdif:isDefinedBy_Variable xas:incidentintensity ] .
+            cdif:isDefinedByRepresentedVariable xas:incidentintensity ] .
 
 <https://orcid.org/3547ulkj> a schema1:Person ;
     schema1:contactPoint [ a schema1:ContactPoint ;
@@ -4878,43 +4897,43 @@ xas:xdiWideStructure a cdi:WideDataStructure ;
 
 xas:incidentintensity a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:identifier "should be URI from nexusFormat organization" ;
     schema1:alternateName "Monitor intensity" ;
     schema1:description "missing, definition of what this variable is about (maybe even an iAdopt description)" ;
     schema1:name "i0 monitory intensity" ;
     schema1:propertyID xas:incidentintensity ;
     schema1:unitText "counts" ;
     cdif:displayLabel "monitor intensity" ;
+    cdif:identifier "should be URI from nexusFormat organization" ;
     cdif:name "i0" ;
     cdif:physicalDataType "xsd:decimal" ;
-    cdif:uses_Concept xas:incidentintensity .
+    cdif:usesConcept xas:incidentintensity .
 
 xas:monochromatorenergy a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:identifier "should be URI from nexusFormat organization" ;
-    cdi:simpleUnitOfMeasure "eV" ;
     schema1:alternateName "Monochromator energy" ;
     schema1:description "missing, definition of what this variable is about (maybe even an iAdopt description" ;
     schema1:name "energy" ;
     schema1:propertyID xas:monochromatorenergy ;
     schema1:unitText "eV" ;
     cdif:displayLabel "monochromator energy" ;
+    cdif:identifier "should be URI from nexusFormat organization" ;
     cdif:name "energy" ;
     cdif:physicalDataType "xsd:decimal" ;
-    cdif:uses_Concept xas:monochromatorenergy .
+    cdif:simpleUnitOfMeasure "eV" ;
+    cdif:usesConcept xas:monochromatorenergy .
 
 xas:transmittedintensity a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:identifier "should be URI from nexusFormat organization" ;
     schema1:alternateName "transmission intensity" ;
     schema1:description "missing, definition of what this variable is about (maybe even an iAdopt description" ;
     schema1:name "itrans" ;
     schema1:propertyID xas:transmittedintensity ;
     schema1:unitText "counts" ;
     cdif:displayLabel "transmission intensity" ;
+    cdif:identifier "should be URI from nexusFormat organization" ;
     cdif:name "itrans" ;
     cdif:physicalDataType "xsd:decimal" ;
-    cdif:uses_Concept xas:transmittedintensity .
+    cdif:usesConcept xas:transmittedintensity .
 
 
 ```
@@ -4997,23 +5016,23 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
         "cdi:TabularTextDataSet",
         "schema:DataDownload"
       ],
-      "cdi:arrayBase": 1,
-      "cdi:commentPrefix": "#",
-      "cdi:hasHeader": true,
-      "cdi:isDelimited": false,
-      "cdi:isFixedWidth": true,
-      "cdi:isStructuredBy": {
+      "cdif:arrayBase": 1,
+      "cdif:commentPrefix": "#",
+      "cdif:hasHeader": true,
+      "cdif:isDelimited": false,
+      "cdif:isFixedWidth": true,
+      "cdif:isStructuredBy": {
         "@id": "ex:struct/DV/BYSPHH",
         "@type": [
           "cdi:WideDataStructure"
         ],
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@id": "ex:struct/DV/BYSPHH/comp/Column_1",
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -5028,7 +5047,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -5043,7 +5062,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -5058,7 +5077,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -5070,7 +5089,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
           }
         ]
       },
-      "cdi:skipInitialSpace": true,
+      "cdif:skipInitialSpace": true,
       "dcterms:conformsTo": [
         {
           "@id": "https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md"
@@ -5085,10 +5104,10 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
       "cdif:hasPhysicalMapping": [
         {
           "@id": "_:b0",
-          "cdi:maximumLength": 15,
-          "cdi:minimumLength": 15,
+          "cdif:maximumLength": 15,
+          "cdif:minimumLength": 15,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/BYSPHH/iv/Column_1"
           },
           "cdif:index": 1,
@@ -5096,10 +5115,10 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
         },
         {
           "@id": "_:b1",
-          "cdi:maximumLength": 15,
-          "cdi:minimumLength": 15,
+          "cdif:maximumLength": 15,
+          "cdif:minimumLength": 15,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/BYSPHH/iv/Column_2"
           },
           "cdif:index": 2,
@@ -5107,10 +5126,10 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
         },
         {
           "@id": "_:b2",
-          "cdi:maximumLength": 15,
-          "cdi:minimumLength": 15,
+          "cdif:maximumLength": 15,
+          "cdif:minimumLength": 15,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/BYSPHH/iv/Column_3"
           },
           "cdif:index": 3,
@@ -5118,10 +5137,10 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
         },
         {
           "@id": "_:b3",
-          "cdi:maximumLength": 15,
-          "cdi:minimumLength": 15,
+          "cdif:maximumLength": 15,
+          "cdif:minimumLength": 15,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/BYSPHH/iv/Column_4"
           },
           "cdif:index": 4,
@@ -5238,7 +5257,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
         }
       ],
       "schema:unitText": "eV",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         "https://example.org/struct/DV/BYSPHH/rv/Column_1"
       ]
     },
@@ -5259,7 +5278,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
         }
       ],
       "schema:unitText": "",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         "https://example.org/struct/DV/BYSPHH/rv/Column_2"
       ]
     },
@@ -5280,7 +5299,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
         }
       ],
       "schema:unitText": "",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         "https://example.org/struct/DV/BYSPHH/rv/Column_3"
       ]
     },
@@ -5301,7 +5320,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
         }
       ],
       "schema:unitText": "",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         "https://example.org/struct/DV/BYSPHH/rv/Column_4"
       ]
     }
@@ -5640,23 +5659,23 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
         "cdi:TabularTextDataSet",
         "schema:DataDownload"
       ],
-      "cdi:arrayBase": 1,
-      "cdi:commentPrefix": "#",
-      "cdi:hasHeader": true,
-      "cdi:isDelimited": false,
-      "cdi:isFixedWidth": true,
-      "cdi:isStructuredBy": {
+      "cdif:arrayBase": 1,
+      "cdif:commentPrefix": "#",
+      "cdif:hasHeader": true,
+      "cdif:isDelimited": false,
+      "cdif:isFixedWidth": true,
+      "cdif:isStructuredBy": {
         "@id": "ex:struct/DV/BYSPHH",
         "@type": [
           "cdi:WideDataStructure"
         ],
-        "cdi:has_DataStructureComponent": [
+        "cdif:hasDataStructureComponent": [
           {
             "@id": "ex:struct/DV/BYSPHH/comp/Column_1",
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -5671,7 +5690,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -5686,7 +5705,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -5701,7 +5720,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedBy_Variable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -5713,7 +5732,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
           }
         ]
       },
-      "cdi:skipInitialSpace": true,
+      "cdif:skipInitialSpace": true,
       "dcterms:conformsTo": [
         {
           "@id": "https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md"
@@ -5728,10 +5747,10 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
       "cdif:hasPhysicalMapping": [
         {
           "@id": "_:b0",
-          "cdi:maximumLength": 15,
-          "cdi:minimumLength": 15,
+          "cdif:maximumLength": 15,
+          "cdif:minimumLength": 15,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/BYSPHH/iv/Column_1"
           },
           "cdif:index": 1,
@@ -5739,10 +5758,10 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
         },
         {
           "@id": "_:b1",
-          "cdi:maximumLength": 15,
-          "cdi:minimumLength": 15,
+          "cdif:maximumLength": 15,
+          "cdif:minimumLength": 15,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/BYSPHH/iv/Column_2"
           },
           "cdif:index": 2,
@@ -5750,10 +5769,10 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
         },
         {
           "@id": "_:b2",
-          "cdi:maximumLength": 15,
-          "cdi:minimumLength": 15,
+          "cdif:maximumLength": 15,
+          "cdif:minimumLength": 15,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/BYSPHH/iv/Column_3"
           },
           "cdif:index": 3,
@@ -5761,10 +5780,10 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
         },
         {
           "@id": "_:b3",
-          "cdi:maximumLength": 15,
-          "cdi:minimumLength": 15,
+          "cdif:maximumLength": 15,
+          "cdif:minimumLength": 15,
           "cdif:format": "decimal",
-          "cdif:formats_InstanceVariable": {
+          "cdif:formatsInstanceVariable": {
             "@id": "ex:DV/BYSPHH/iv/Column_4"
           },
           "cdif:index": 4,
@@ -5881,7 +5900,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
         }
       ],
       "schema:unitText": "eV",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         "https://example.org/struct/DV/BYSPHH/rv/Column_1"
       ]
     },
@@ -5902,7 +5921,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
         }
       ],
       "schema:unitText": "",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         "https://example.org/struct/DV/BYSPHH/rv/Column_2"
       ]
     },
@@ -5923,7 +5942,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
         }
       ],
       "schema:unitText": "",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         "https://example.org/struct/DV/BYSPHH/rv/Column_3"
       ]
     },
@@ -5944,7 +5963,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
         }
       ],
       "schema:unitText": "",
-      "cdif:uses_Concept": [
+      "cdif:usesConcept": [
         "https://example.org/struct/DV/BYSPHH/rv/Column_4"
       ]
     }
@@ -6228,42 +6247,42 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
     schema1:distribution [ a cdi:PhysicalDataSet,
                 cdi:TabularTextDataSet,
                 schema1:DataDownload ;
-            cdi:arrayBase 1 ;
-            cdi:commentPrefix "#" ;
-            cdi:hasHeader true ;
-            cdi:isDelimited false ;
-            cdi:isFixedWidth true ;
-            cdi:isStructuredBy <https://example.org/struct/DV/BYSPHH> ;
-            cdi:skipInitialSpace true ;
             dcterms:conformsTo <https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md> ;
             schema1:contentSize "29783" ;
             schema1:contentUrl "http://localhost:8080/api/access/datafile/29" ;
             schema1:description "Se_Na2SeO4_rt_01.xdi" ;
             schema1:encodingFormat "application/octet-stream" ;
-            cdif:hasPhysicalMapping [ cdi:maximumLength 15 ;
-                    cdi:minimumLength 15 ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable <https://example.org/DV/BYSPHH/iv/Column_1> ;
+            cdif:arrayBase 1 ;
+            cdif:commentPrefix "#" ;
+            cdif:hasHeader true ;
+            cdif:hasPhysicalMapping [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_1> ;
                     cdif:index 1 ;
+                    cdif:maximumLength 15 ;
+                    cdif:minimumLength 15 ;
                     cdif:physicalDataType "decimal" ],
-                [ cdi:maximumLength 15 ;
-                    cdi:minimumLength 15 ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable <https://example.org/DV/BYSPHH/iv/Column_4> ;
-                    cdif:index 4 ;
-                    cdif:physicalDataType "decimal" ],
-                [ cdi:maximumLength 15 ;
-                    cdi:minimumLength 15 ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable <https://example.org/DV/BYSPHH/iv/Column_2> ;
-                    cdif:index 2 ;
-                    cdif:physicalDataType "decimal" ],
-                [ cdi:maximumLength 15 ;
-                    cdi:minimumLength 15 ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable <https://example.org/DV/BYSPHH/iv/Column_3> ;
+                [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_3> ;
                     cdif:index 3 ;
-                    cdif:physicalDataType "decimal" ] ] ;
+                    cdif:maximumLength 15 ;
+                    cdif:minimumLength 15 ;
+                    cdif:physicalDataType "decimal" ],
+                [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_2> ;
+                    cdif:index 2 ;
+                    cdif:maximumLength 15 ;
+                    cdif:minimumLength 15 ;
+                    cdif:physicalDataType "decimal" ],
+                [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_4> ;
+                    cdif:index 4 ;
+                    cdif:maximumLength 15 ;
+                    cdif:minimumLength 15 ;
+                    cdif:physicalDataType "decimal" ] ;
+            cdif:isDelimited false ;
+            cdif:isFixedWidth true ;
+            cdif:isStructuredBy <https://example.org/struct/DV/BYSPHH> ;
+            cdif:skipInitialSpace true ] ;
     schema1:identifier "http://localhost:8080/citation?persistentId=perma:DV/BYSPHH" ;
     schema1:keywords [ a schema1:DefinedTerm ;
             schema1:inDefinedTermSet "https://data.crossref.org/reports/schemes.html" ;
@@ -6309,22 +6328,22 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
     schema1:additionalType dcat:CatalogRecord .
 
 <https://example.org/struct/DV/BYSPHH> a cdi:WideDataStructure ;
-    cdi:has_DataStructureComponent <https://example.org/struct/DV/BYSPHH/comp/Column_1>,
+    cdif:hasDataStructureComponent <https://example.org/struct/DV/BYSPHH/comp/Column_1>,
         <https://example.org/struct/DV/BYSPHH/comp/Column_2>,
         <https://example.org/struct/DV/BYSPHH/comp/Column_3>,
         <https://example.org/struct/DV/BYSPHH/comp/Column_4> .
 
 <https://example.org/struct/DV/BYSPHH/comp/Column_1> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/DV/BYSPHH/rv/Column_1> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/DV/BYSPHH/rv/Column_1> .
 
 <https://example.org/struct/DV/BYSPHH/comp/Column_2> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/DV/BYSPHH/rv/Column_2> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/DV/BYSPHH/rv/Column_2> .
 
 <https://example.org/struct/DV/BYSPHH/comp/Column_3> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/DV/BYSPHH/rv/Column_3> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/DV/BYSPHH/rv/Column_3> .
 
 <https://example.org/struct/DV/BYSPHH/comp/Column_4> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/DV/BYSPHH/rv/Column_4> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/DV/BYSPHH/rv/Column_4> .
 
 <https://example.org/struct/DV/BYSPHH/rv/Column_1> a cdi:RepresentedVariable ;
     cdif:name "energy" .
@@ -6424,7 +6443,7 @@ xas:provevent a schema1:Action,
     schema1:name "energy" ;
     schema1:propertyID xas:monochromatorenergy ;
     schema1:unitText "eV" ;
-    cdif:uses_Concept "https://example.org/struct/DV/BYSPHH/rv/Column_1" .
+    cdif:usesConcept "https://example.org/struct/DV/BYSPHH/rv/Column_1" .
 
 <https://example.org/DV/BYSPHH/iv/Column_2> a cdi:InstanceVariable,
         schema1:PropertyValue ;
@@ -6433,7 +6452,7 @@ xas:provevent a schema1:Action,
     schema1:name "time" ;
     schema1:propertyID xas:time ;
     schema1:unitText "" ;
-    cdif:uses_Concept "https://example.org/struct/DV/BYSPHH/rv/Column_2" .
+    cdif:usesConcept "https://example.org/struct/DV/BYSPHH/rv/Column_2" .
 
 <https://example.org/DV/BYSPHH/iv/Column_3> a cdi:InstanceVariable,
         schema1:PropertyValue ;
@@ -6442,7 +6461,7 @@ xas:provevent a schema1:Action,
     schema1:name "i0" ;
     schema1:propertyID xas:incidentintensity ;
     schema1:unitText "" ;
-    cdif:uses_Concept "https://example.org/struct/DV/BYSPHH/rv/Column_3" .
+    cdif:usesConcept "https://example.org/struct/DV/BYSPHH/rv/Column_3" .
 
 <https://example.org/DV/BYSPHH/iv/Column_4> a cdi:InstanceVariable,
         schema1:PropertyValue ;
@@ -6451,7 +6470,7 @@ xas:provevent a schema1:Action,
     schema1:name "itrans" ;
     schema1:propertyID xas:transmittedintensity ;
     schema1:unitText "" ;
-    cdif:uses_Concept "https://example.org/struct/DV/BYSPHH/rv/Column_4" .
+    cdif:usesConcept "https://example.org/struct/DV/BYSPHH/rv/Column_4" .
 
 
 ```

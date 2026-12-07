@@ -30,27 +30,27 @@ Each subclass carries the same shape:
 | `@type` | array | Required. Must contain `cdif:SubstantiveValueDomain` or `cdif:SentinelValueDomain` |
 | `@id` | string | Optional IRI for the domain node |
 | `cdif:takesValuesFrom` | anyOf | Inline [cdifEnumerationDomain](../cdifEnumerationDomain/) or `{@id}` reference. The *extensional* specification: the values are the members of a codelist |
-| `cdi:isDescribedBy` | anyOf | Inline `cdi:ValueAndConceptDescription` (see below) or `{@id}` reference. The *intensional* specification: ranges, patterns, classification level, expressions |
+| `cdif:isDescribedBy` | anyOf | Inline `cdi:ValueAndConceptDescription` (see below) or `{@id}` reference. The *intensional* specification: ranges, patterns, classification level, expressions |
 | `cdif:displayLabel` | string | Short human-readable label (multilingual via repeat) |
 | `cdif:recommendedDataType` | array | One or more `xsd:` type tokens (e.g. `xsd:decimal`, `xsd:date`) drawn from the enum in `$defs/xsdDataType` |
 
-`@type` is required, plus **at least one of** `cdif:takesValuesFrom` or `cdif:recommendedDataType` — a value domain that pins neither an enumeration nor a recommended data type is not informative. Note that `cdi:isDescribedBy` does **not** satisfy that choice on its own.
+`@type` is required, plus **at least one of** `cdif:takesValuesFrom` or `cdif:recommendedDataType` — a value domain that pins neither an enumeration nor a recommended data type is not informative. Note that `cdif:isDescribedBy` does **not** satisfy that choice on its own.
 
 ### `cdi:ValueAndConceptDescription`
 
-The target of `cdi:isDescribedBy`, defined in this block's `$defs`. `@type` (containing
+The target of `cdif:isDescribedBy`, defined in this block's `$defs`. `@type` (containing
 `cdi:ValueAndConceptDescription`) is the only required property; all of the following are optional.
 
 | Property | Type | Notes |
 |---|---|---|
-| `cdi:classificationLevel` | string | One of `Continuous`, `Interval`, `Nominal`, `Ordinal`, `Ratio` |
-| `cdi:description` | string | Formal description of the value set in human-readable language |
+| `cdif:classificationLevel` | string | One of `Continuous`, `Interval`, `Nominal`, `Ordinal`, `Ratio` |
+| `cdif:description` | string | Formal description of the value set in human-readable language |
 | `cdif:formatPattern` | string | Unicode LDML number or date pattern, e.g. `#,##0.###` or `yyyy.MM.dd` |
 | `cdif:logicalExpression` | string | Expression whose satisfying values are the valid ones |
-| `cdi:minimumValueInclusive` | string | Lower bound, inclusive. Mutually exclusive with `cdi:minimumValueExclusive` |
-| `cdi:minimumValueExclusive` | string | Lower bound, exclusive. Mutually exclusive with `cdi:minimumValueInclusive` |
-| `cdi:maximumValueInclusive` | string | Upper bound, inclusive. Mutually exclusive with `cdi:maximumValueExclusive` |
-| `cdi:maximumValueExclusive` | string | Upper bound, exclusive. Mutually exclusive with `cdi:maximumValueInclusive` |
+| `cdif:minimumValueInclusive` | string | Lower bound, inclusive. Mutually exclusive with `cdif:minimumValueExclusive` |
+| `cdif:minimumValueExclusive` | string | Lower bound, exclusive. Mutually exclusive with `cdif:minimumValueInclusive` |
+| `cdif:maximumValueInclusive` | string | Upper bound, inclusive. Mutually exclusive with `cdif:maximumValueExclusive` |
+| `cdif:maximumValueExclusive` | string | Upper bound, exclusive. Mutually exclusive with `cdif:maximumValueInclusive` |
 | `cdif:regularExpression` | string | Regular expression matching the valid values |
 
 The bounds are typed `string`, not number, following the wording of the W3C *Metadata Vocabulary for
@@ -67,9 +67,9 @@ comparison would be lexical and would reject `"9"` against `"10"`.
 
 ## Combining the two specifications
 
-`cdif:takesValuesFrom` and `cdi:isDescribedBy` may both be present. It is coherent when the
-description carries **scale or annotation** properties — `cdi:classificationLevel` and
-`cdi:description` — because an enumerated domain may still be ordinal, and the classification level
+`cdif:takesValuesFrom` and `cdif:isDescribedBy` may both be present. It is coherent when the
+description carries **scale or annotation** properties — `cdif:classificationLevel` and
+`cdif:description` — because an enumerated domain may still be ordinal, and the classification level
 has nowhere else to live. A syntactic `cdif:formatPattern` or `cdif:regularExpression` alongside a
 codelist is redundant but not contradictory; both are exempt from the advisory below on purpose,
 since they constrain the *form* of a value rather than which values exist and so stay useful as a
@@ -82,7 +82,7 @@ specifications with nothing checking they agree. `rules.shacl` reports this at `
 set twice is not invalid, and whether a given bound annotates an enumeration or redefines it is a
 judgement SHACL cannot make.
 
-A `cdi:classificationLevel` of `Continuous` together with `cdif:takesValuesFrom` is a contradiction
+A `cdif:classificationLevel` of `Continuous` together with `cdif:takesValuesFrom` is a contradiction
 rather than a redundancy — a continuous scale has uncountably many values — and is an `sh:Violation`
 (`cdifd:cdifValueDomainContinuousNotEnumerableShape`). `Ratio` and `Interval` are deliberately **not**
 treated the same way, though an earlier draft of this page called them equally contradictory: both
@@ -91,7 +91,7 @@ defensible, and a codelist of calendar years is interval-scaled. They are left t
 above, which fires on the bounds rather than on the classification.
 
 Every check that spans the two properties lives in SHACL rather than the JSON Schema, because
-`cdi:isDescribedBy` and `cdif:takesValuesFrom` both accept a sealed `{@id}` reference. JSON Schema
+`cdif:isDescribedBy` and `cdif:takesValuesFrom` both accept a sealed `{@id}` reference. JSON Schema
 sees one document, so a rule written there would police the inline spelling and pass the referenced
 one — and a rule that reports nothing is indistinguishable from a rule that passes.
 
@@ -104,7 +104,7 @@ one — and a rule that reports nothing is indistinguishable from a rule that pa
 
 ## Notes
 
-- The `cdif:` spelling of `takesValuesFrom`, `displayLabel` and `recommendedDataType` is deliberate: by the repository's namespace rule, a property whose value type diverges from the canonical DDI-CDI XMI is renamed to `cdif:` so the divergence is visible. `cdi:isDescribedBy` keeps the `cdi:` prefix because its value *is* a `cdi:ValueAndConceptDescription`.
+- Property names carry the `cdif:` prefix and are camelCase, including those taken from DDI-CDI (decisions D29 and D41). Class names such as `cdi:ValueAndConceptDescription` are unchanged.
 - The `xsdDataType` enum is the same fixed list of 35 tokens used elsewhere in CDIF for advertising recommended XML Schema datatypes.
 - `rules.shacl` holds five shapes. Two restate the `takesValuesFrom`/`recommendedDataType` choice as an `sh:or` at `sh:Violation`, one per branch, and recommend `cdif:displayLabel` at `sh:Warning` — an advisory with no JSON Schema counterpart. The other three are the coherence rules described above: `cdifd:cdifValueDomainContinuousNotEnumerableShape`, `cdifd:cdifValueDomainEnumerationRedundancyShape` and `cdifd:cdifValueAndConceptDescriptionBoundsShape`. The negative cases under `tests/` cover the JSON Schema half only; the three SHACL rules are exercised by probe instances rather than by test fixtures, because a `tests/*-fail.json` that fails SHACL but passes JSON Schema would register as asserting nothing under `test_fail_cases.py --strict`.
 
@@ -266,7 +266,7 @@ cdif:displayLabel, and cdif:recommendedDataType (two xsd: types).
 ### Continuous domain with a full value description
 A cdif:SubstantiveValueDomain for air temperature. Satisfies the root choice through
 cdif:recommendedDataType alone — no codelist is cited — and carries an inline
-cdi:isDescribedBy whose cdi:ValueAndConceptDescription states the classification level,
+cdif:isDescribedBy whose cdi:ValueAndConceptDescription states the classification level,
 a prose description, an LDML number pattern, a logical expression, inclusive bounds and
 a regular expression.
 #### json
@@ -283,15 +283,15 @@ a regular expression.
   "@id": "ex:vd/air-temperature-degc",
   "cdif:displayLabel": ["Air temperature (degrees Celsius)"],
   "cdif:recommendedDataType": ["xsd:double", "xsd:decimal"],
-  "cdi:isDescribedBy": {
+  "cdif:isDescribedBy": {
     "@type": ["cdi:ValueAndConceptDescription"],
     "@id": "ex:vacd/air-temperature-degc",
-    "cdi:classificationLevel": "Continuous",
-    "cdi:description": "Near-surface air temperature in degrees Celsius, reported to two decimal places, bounded by the range of values observed in the terrestrial record.",
+    "cdif:classificationLevel": "Continuous",
+    "cdif:description": "Near-surface air temperature in degrees Celsius, reported to two decimal places, bounded by the range of values observed in the terrestrial record.",
     "cdif:formatPattern": "#,##0.0#",
     "cdif:logicalExpression": "(all reals x such that -90.0 <= x <= 60.0)",
-    "cdi:minimumValueInclusive": "-90.0",
-    "cdi:maximumValueInclusive": "60.0",
+    "cdif:minimumValueInclusive": "-90.0",
+    "cdif:maximumValueInclusive": "60.0",
     "cdif:regularExpression": "^-?\\d{1,2}(\\.\\d{1,2})?$"
   }
 }
@@ -328,17 +328,17 @@ a regular expression.
     "xsd:double",
     "xsd:decimal"
   ],
-  "cdi:isDescribedBy": {
+  "cdif:isDescribedBy": {
     "@type": [
       "cdi:ValueAndConceptDescription"
     ],
     "@id": "ex:vacd/air-temperature-degc",
-    "cdi:classificationLevel": "Continuous",
-    "cdi:description": "Near-surface air temperature in degrees Celsius, reported to two decimal places, bounded by the range of values observed in the terrestrial record.",
+    "cdif:classificationLevel": "Continuous",
+    "cdif:description": "Near-surface air temperature in degrees Celsius, reported to two decimal places, bounded by the range of values observed in the terrestrial record.",
     "cdif:formatPattern": "#,##0.0#",
     "cdif:logicalExpression": "(all reals x such that -90.0 <= x <= 60.0)",
-    "cdi:minimumValueInclusive": "-90.0",
-    "cdi:maximumValueInclusive": "60.0",
+    "cdif:minimumValueInclusive": "-90.0",
+    "cdif:maximumValueInclusive": "60.0",
     "cdif:regularExpression": "^-?\\d{1,2}(\\.\\d{1,2})?$"
   }
 }
@@ -350,18 +350,18 @@ a regular expression.
 @prefix cdif: <https://w3id.org/cdif/> .
 
 <https://example.org/vd/air-temperature-degc> a cdif:SubstantiveValueDomain ;
-    cdi:isDescribedBy <https://example.org/vacd/air-temperature-degc> ;
     cdif:displayLabel "Air temperature (degrees Celsius)" ;
+    cdif:isDescribedBy <https://example.org/vacd/air-temperature-degc> ;
     cdif:recommendedDataType "xsd:decimal",
         "xsd:double" .
 
 <https://example.org/vacd/air-temperature-degc> a cdi:ValueAndConceptDescription ;
-    cdi:classificationLevel "Continuous" ;
-    cdi:description "Near-surface air temperature in degrees Celsius, reported to two decimal places, bounded by the range of values observed in the terrestrial record." ;
-    cdi:maximumValueInclusive "60.0" ;
-    cdi:minimumValueInclusive "-90.0" ;
+    cdif:classificationLevel "Continuous" ;
+    cdif:description "Near-surface air temperature in degrees Celsius, reported to two decimal places, bounded by the range of values observed in the terrestrial record." ;
     cdif:formatPattern "#,##0.0#" ;
     cdif:logicalExpression "(all reals x such that -90.0 <= x <= 60.0)" ;
+    cdif:maximumValueInclusive "60.0" ;
+    cdif:minimumValueInclusive "-90.0" ;
     cdif:regularExpression "^-?\\d{1,2}(\\.\\d{1,2})?$" .
 
 
@@ -369,7 +369,7 @@ a regular expression.
 
 
 ### Substantive domain by reference
-A cdif:SubstantiveValueDomain whose cdif:takesValuesFrom and cdi:isDescribedBy are both
+A cdif:SubstantiveValueDomain whose cdif:takesValuesFrom and cdif:isDescribedBy are both
 @id references to nodes declared elsewhere in the graph, exercising the sealed
 objectReference branch of each property. The root choice is satisfied by
 cdif:takesValuesFrom, with no cdif:recommendedDataType present.
@@ -388,7 +388,7 @@ cdif:takesValuesFrom, with no cdif:recommendedDataType present.
   "cdif:takesValuesFrom": {
     "@id": "ex:enum-domain/cgi-simple-lithology"
   },
-  "cdi:isDescribedBy": {
+  "cdif:isDescribedBy": {
     "@id": "ex:vacd/lithology"
   }
 }
@@ -422,7 +422,7 @@ cdif:takesValuesFrom, with no cdif:recommendedDataType present.
   "cdif:takesValuesFrom": {
     "@id": "ex:enum-domain/cgi-simple-lithology"
   },
-  "cdi:isDescribedBy": {
+  "cdif:isDescribedBy": {
     "@id": "ex:vacd/lithology"
   }
 }
@@ -430,12 +430,11 @@ cdif:takesValuesFrom, with no cdif:recommendedDataType present.
 
 #### ttl
 ```ttl
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 
 <https://example.org/vd/lithology> a cdif:SubstantiveValueDomain ;
-    cdi:isDescribedBy <https://example.org/vacd/lithology> ;
     cdif:displayLabel "Lithology" ;
+    cdif:isDescribedBy <https://example.org/vacd/lithology> ;
     cdif:takesValuesFrom <https://example.org/enum-domain/cgi-simple-lithology> .
 
 
@@ -473,11 +472,11 @@ schema:identifier in schema:PropertyValue form.
       "schema:value": "agreement-likert5"
     }
   },
-  "cdi:isDescribedBy": {
+  "cdif:isDescribedBy": {
     "@type": ["cdi:ValueAndConceptDescription"],
     "@id": "ex:vacd/agreement-likert5",
-    "cdi:classificationLevel": "Ordinal",
-    "cdi:description": "Five ordered response categories. The order of the categories is meaningful but the intervals between them are not."
+    "cdif:classificationLevel": "Ordinal",
+    "cdif:description": "Five ordered response categories. The order of the categories is meaningful but the intervals between them are not."
   }
 }
 
@@ -528,13 +527,13 @@ schema:identifier in schema:PropertyValue form.
       "schema:value": "agreement-likert5"
     }
   },
-  "cdi:isDescribedBy": {
+  "cdif:isDescribedBy": {
     "@type": [
       "cdi:ValueAndConceptDescription"
     ],
     "@id": "ex:vacd/agreement-likert5",
-    "cdi:classificationLevel": "Ordinal",
-    "cdi:description": "Five ordered response categories. The order of the categories is meaningful but the intervals between them are not."
+    "cdif:classificationLevel": "Ordinal",
+    "cdif:description": "Five ordered response categories. The order of the categories is meaningful but the intervals between them are not."
   }
 }
 ```
@@ -546,8 +545,8 @@ schema:identifier in schema:PropertyValue form.
 @prefix schema1: <http://schema.org/> .
 
 <https://example.org/vd/agreement-likert5> a cdif:SubstantiveValueDomain ;
-    cdi:isDescribedBy <https://example.org/vacd/agreement-likert5> ;
     cdif:displayLabel "Level of agreement (five-point Likert scale)" ;
+    cdif:isDescribedBy <https://example.org/vacd/agreement-likert5> ;
     cdif:recommendedDataType "xsd:token" ;
     cdif:takesValuesFrom <https://example.org/enum-domain/agreement-likert5> .
 
@@ -560,8 +559,8 @@ schema:identifier in schema:PropertyValue form.
     cdif:purpose "Record ordered attitudinal responses without committing the survey to an external code register." .
 
 <https://example.org/vacd/agreement-likert5> a cdi:ValueAndConceptDescription ;
-    cdi:classificationLevel "Ordinal" ;
-    cdi:description "Five ordered response categories. The order of the categories is meaningful but the intervals between them are not." .
+    cdif:classificationLevel "Ordinal" ;
+    cdif:description "Five ordered response categories. The order of the categories is meaningful but the intervals between them are not." .
 
 
 ```
@@ -569,7 +568,7 @@ schema:identifier in schema:PropertyValue form.
 
 ### Interval domain with exclusive bounds
 A cdif:SubstantiveValueDomain for a four-digit collection year, bounded by
-cdi:minimumValueExclusive and cdi:maximumValueExclusive and formatted by an LDML date
+cdif:minimumValueExclusive and cdif:maximumValueExclusive and formatted by an LDML date
 pattern. The inclusive bounds appear in the continuous-domain example instead; stating
 both pairs on one domain would be contradictory.
 #### json
@@ -586,14 +585,14 @@ both pairs on one domain would be contradictory.
   "@id": "ex:vd/collection-year",
   "cdif:displayLabel": ["Year of collection"],
   "cdif:recommendedDataType": ["xsd:gYear"],
-  "cdi:isDescribedBy": {
+  "cdif:isDescribedBy": {
     "@type": ["cdi:ValueAndConceptDescription"],
     "@id": "ex:vacd/collection-year",
-    "cdi:classificationLevel": "Interval",
-    "cdi:description": "Four-digit calendar year in which the specimen was collected. Bounds are stated exclusively: the collection postdates 1799 and precedes 2101.",
+    "cdif:classificationLevel": "Interval",
+    "cdif:description": "Four-digit calendar year in which the specimen was collected. Bounds are stated exclusively: the collection postdates 1799 and precedes 2101.",
     "cdif:formatPattern": "yyyy",
-    "cdi:minimumValueExclusive": "1799",
-    "cdi:maximumValueExclusive": "2101"
+    "cdif:minimumValueExclusive": "1799",
+    "cdif:maximumValueExclusive": "2101"
   }
 }
 
@@ -628,16 +627,16 @@ both pairs on one domain would be contradictory.
   "cdif:recommendedDataType": [
     "xsd:gYear"
   ],
-  "cdi:isDescribedBy": {
+  "cdif:isDescribedBy": {
     "@type": [
       "cdi:ValueAndConceptDescription"
     ],
     "@id": "ex:vacd/collection-year",
-    "cdi:classificationLevel": "Interval",
-    "cdi:description": "Four-digit calendar year in which the specimen was collected. Bounds are stated exclusively: the collection postdates 1799 and precedes 2101.",
+    "cdif:classificationLevel": "Interval",
+    "cdif:description": "Four-digit calendar year in which the specimen was collected. Bounds are stated exclusively: the collection postdates 1799 and precedes 2101.",
     "cdif:formatPattern": "yyyy",
-    "cdi:minimumValueExclusive": "1799",
-    "cdi:maximumValueExclusive": "2101"
+    "cdif:minimumValueExclusive": "1799",
+    "cdif:maximumValueExclusive": "2101"
   }
 }
 ```
@@ -648,16 +647,16 @@ both pairs on one domain would be contradictory.
 @prefix cdif: <https://w3id.org/cdif/> .
 
 <https://example.org/vd/collection-year> a cdif:SubstantiveValueDomain ;
-    cdi:isDescribedBy <https://example.org/vacd/collection-year> ;
     cdif:displayLabel "Year of collection" ;
+    cdif:isDescribedBy <https://example.org/vacd/collection-year> ;
     cdif:recommendedDataType "xsd:gYear" .
 
 <https://example.org/vacd/collection-year> a cdi:ValueAndConceptDescription ;
-    cdi:classificationLevel "Interval" ;
-    cdi:description "Four-digit calendar year in which the specimen was collected. Bounds are stated exclusively: the collection postdates 1799 and precedes 2101." ;
-    cdi:maximumValueExclusive "2101" ;
-    cdi:minimumValueExclusive "1799" ;
-    cdif:formatPattern "yyyy" .
+    cdif:classificationLevel "Interval" ;
+    cdif:description "Four-digit calendar year in which the specimen was collected. Bounds are stated exclusively: the collection postdates 1799 and precedes 2101." ;
+    cdif:formatPattern "yyyy" ;
+    cdif:maximumValueExclusive "2101" ;
+    cdif:minimumValueExclusive "1799" .
 
 
 ```
@@ -680,12 +679,12 @@ inclusive lower bound of zero.
   "@id": "ex:vd/specimen-count",
   "cdif:displayLabel": ["Number of specimens"],
   "cdif:recommendedDataType": ["xsd:nonNegativeInteger"],
-  "cdi:isDescribedBy": {
+  "cdif:isDescribedBy": {
     "@type": ["cdi:ValueAndConceptDescription"],
     "@id": "ex:vacd/specimen-count",
-    "cdi:classificationLevel": "Ratio",
-    "cdi:description": "A count of physical specimens. Zero is meaningful and denotes absence, so ratios between values are interpretable.",
-    "cdi:minimumValueInclusive": "0"
+    "cdif:classificationLevel": "Ratio",
+    "cdif:description": "A count of physical specimens. Zero is meaningful and denotes absence, so ratios between values are interpretable.",
+    "cdif:minimumValueInclusive": "0"
   }
 }
 
@@ -720,14 +719,14 @@ inclusive lower bound of zero.
   "cdif:recommendedDataType": [
     "xsd:nonNegativeInteger"
   ],
-  "cdi:isDescribedBy": {
+  "cdif:isDescribedBy": {
     "@type": [
       "cdi:ValueAndConceptDescription"
     ],
     "@id": "ex:vacd/specimen-count",
-    "cdi:classificationLevel": "Ratio",
-    "cdi:description": "A count of physical specimens. Zero is meaningful and denotes absence, so ratios between values are interpretable.",
-    "cdi:minimumValueInclusive": "0"
+    "cdif:classificationLevel": "Ratio",
+    "cdif:description": "A count of physical specimens. Zero is meaningful and denotes absence, so ratios between values are interpretable.",
+    "cdif:minimumValueInclusive": "0"
   }
 }
 ```
@@ -738,14 +737,14 @@ inclusive lower bound of zero.
 @prefix cdif: <https://w3id.org/cdif/> .
 
 <https://example.org/vd/specimen-count> a cdif:SubstantiveValueDomain ;
-    cdi:isDescribedBy <https://example.org/vacd/specimen-count> ;
     cdif:displayLabel "Number of specimens" ;
+    cdif:isDescribedBy <https://example.org/vacd/specimen-count> ;
     cdif:recommendedDataType "xsd:nonNegativeInteger" .
 
 <https://example.org/vacd/specimen-count> a cdi:ValueAndConceptDescription ;
-    cdi:classificationLevel "Ratio" ;
-    cdi:description "A count of physical specimens. Zero is meaningful and denotes absence, so ratios between values are interpretable." ;
-    cdi:minimumValueInclusive "0" .
+    cdif:classificationLevel "Ratio" ;
+    cdif:description "A count of physical specimens. Zero is meaningful and denotes absence, so ratios between values are interpretable." ;
+    cdif:minimumValueInclusive "0" .
 
 
 ```
@@ -779,11 +778,11 @@ that does cite cdif:references, and an inline cdi:ValueAndConceptDescription.
       "@id": "ex:codelist/missing-value-codes"
     }
   },
-  "cdi:isDescribedBy": {
+  "cdif:isDescribedBy": {
     "@type": ["cdi:ValueAndConceptDescription"],
     "@id": "ex:vacd/missing-value-codes",
-    "cdi:classificationLevel": "Nominal",
-    "cdi:description": "Negative integer codes reserved for non-substantive responses: -97 below detection limit, -98 refused, -99 not applicable. These values are never measurements and must be excluded before any arithmetic.",
+    "cdif:classificationLevel": "Nominal",
+    "cdif:description": "Negative integer codes reserved for non-substantive responses: -97 below detection limit, -98 refused, -99 not applicable. These values are never measurements and must be excluded before any arithmetic.",
     "cdif:regularExpression": "^-9[789]$"
   }
 }
@@ -830,13 +829,13 @@ that does cite cdif:references, and an inline cdi:ValueAndConceptDescription.
       "@id": "ex:codelist/missing-value-codes"
     }
   },
-  "cdi:isDescribedBy": {
+  "cdif:isDescribedBy": {
     "@type": [
       "cdi:ValueAndConceptDescription"
     ],
     "@id": "ex:vacd/missing-value-codes",
-    "cdi:classificationLevel": "Nominal",
-    "cdi:description": "Negative integer codes reserved for non-substantive responses: -97 below detection limit, -98 refused, -99 not applicable. These values are never measurements and must be excluded before any arithmetic.",
+    "cdif:classificationLevel": "Nominal",
+    "cdif:description": "Negative integer codes reserved for non-substantive responses: -97 below detection limit, -98 refused, -99 not applicable. These values are never measurements and must be excluded before any arithmetic.",
     "cdif:regularExpression": "^-9[789]$"
   }
 }
@@ -849,8 +848,8 @@ that does cite cdif:references, and an inline cdi:ValueAndConceptDescription.
 @prefix schema1: <http://schema.org/> .
 
 <https://example.org/vd/missing-value-codes> a cdif:SentinelValueDomain ;
-    cdi:isDescribedBy <https://example.org/vacd/missing-value-codes> ;
     cdif:displayLabel "Missing and below-detection codes" ;
+    cdif:isDescribedBy <https://example.org/vacd/missing-value-codes> ;
     cdif:recommendedDataType "xsd:int" ;
     cdif:takesValuesFrom <https://example.org/enum-domain/missing-value-codes> .
 
@@ -860,8 +859,8 @@ that does cite cdif:references, and an inline cdi:ValueAndConceptDescription.
     cdif:references <https://example.org/codelist/missing-value-codes> .
 
 <https://example.org/vacd/missing-value-codes> a cdi:ValueAndConceptDescription ;
-    cdi:classificationLevel "Nominal" ;
-    cdi:description "Negative integer codes reserved for non-substantive responses: -97 below detection limit, -98 refused, -99 not applicable. These values are never measurements and must be excluded before any arithmetic." ;
+    cdif:classificationLevel "Nominal" ;
+    cdif:description "Negative integer codes reserved for non-substantive responses: -97 below detection limit, -98 refused, -99 not applicable. These values are never measurements and must be excluded before any arithmetic." ;
     cdif:regularExpression "^-9[789]$" .
 
 
@@ -975,14 +974,14 @@ $defs:
           $ref: '#/$defs/xsdDataType'
         minItems: 1
         x-jsonld-id: https://w3id.org/cdif/recommendedDataType
-      cdi:isDescribedBy:
+      cdif:isDescribedBy:
         description: A ValueAndConceptDescription giving the formal description (ranges,
           patterns, classification level, expressions) of the values this domain admits.
         anyOf:
         - $ref: '#/$defs/ValueAndConceptDescription'
         - description: JSON-LD @id reference to a node defined elsewhere in the graph
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDescribedBy
+        x-jsonld-id: https://w3id.org/cdif/isDescribedBy
     required:
     - '@type'
     anyOf:
@@ -1028,14 +1027,14 @@ $defs:
           $ref: '#/$defs/xsdDataType'
         minItems: 1
         x-jsonld-id: https://w3id.org/cdif/recommendedDataType
-      cdi:isDescribedBy:
+      cdif:isDescribedBy:
         description: A ValueAndConceptDescription giving the formal description (ranges,
           patterns, classification level, expressions) of the values this domain admits.
         anyOf:
         - $ref: '#/$defs/ValueAndConceptDescription'
         - description: JSON-LD @id reference to a node defined elsewhere in the graph
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isDescribedBy
+        x-jsonld-id: https://w3id.org/cdif/isDescribedBy
     required:
     - '@type'
     anyOf:
@@ -1057,7 +1056,7 @@ $defs:
       '@id':
         type: string
         description: Identifier for this ValueAndConceptDescription node
-      cdi:classificationLevel:
+      cdif:classificationLevel:
         type: string
         enum:
         - Continuous
@@ -1067,11 +1066,11 @@ $defs:
         - Ratio
         description: Indicates the type of relationship, nominal, ordinal, interval,
           ratio, or continuous. Use where appropriate for the representation type.
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/classificationLevel
-      cdi:description:
+        x-jsonld-id: https://w3id.org/cdif/classificationLevel
+      cdif:description:
         type: string
         description: A formal description of the set of values in human-readable language.
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/description
+        x-jsonld-id: https://w3id.org/cdif/description
       cdif:formatPattern:
         type: string
         description: 'A pattern for a number as described in Unicode Locale Data Markup
@@ -1087,7 +1086,7 @@ $defs:
           true are the members of the set of valid values. For example, "(all reals
           x such that x > 0)" describes the real numbers greater than 0.
         x-jsonld-id: https://w3id.org/cdif/logicalExpression
-      cdi:maximumValueExclusive:
+      cdif:maximumValueExclusive:
         type: string
         description: 'A string denoting the maximum possible value (excluding this
           value). From the W3C Recommendation "Metadata Vocabulary for Tabular Data"
@@ -1096,8 +1095,8 @@ $defs:
           value (exclusive). The value of this property becomes the maximum exclusive
           annotation for the described datatype. See Value Constraints in [tabular-data-model]
           for details."'
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/maximumValueExclusive
-      cdi:maximumValueInclusive:
+        x-jsonld-id: https://w3id.org/cdif/maximumValueExclusive
+      cdif:maximumValueInclusive:
         type: string
         description: 'A string denoting the maximum possible value. From the W3C Recommendation
           "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/)
@@ -1105,8 +1104,8 @@ $defs:
           that is the maximum valid value (inclusive); equivalent to maxInclusive.
           The value of this property becomes the maximum annotation for the described
           datatype. See Value Constraints in [tabular-data-model] for details."'
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/maximumValueInclusive
-      cdi:minimumValueExclusive:
+        x-jsonld-id: https://w3id.org/cdif/maximumValueInclusive
+      cdif:minimumValueExclusive:
         type: string
         description: 'A string denoting the minimum possible value (excluding this
           value). From the W3C Recommendation "Metadata Vocabulary for Tabular Data"
@@ -1115,8 +1114,8 @@ $defs:
           value (exclusive). The value of this property becomes the minimum exclusive
           annotation for the described datatype. See Value Constraints in [tabular-data-model]
           for details."'
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/minimumValueExclusive
-      cdi:minimumValueInclusive:
+        x-jsonld-id: https://w3id.org/cdif/minimumValueExclusive
+      cdif:minimumValueInclusive:
         type: string
         description: 'A string denoting the minimum possible value. From the W3C Recommendation
           "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/)
@@ -1124,7 +1123,7 @@ $defs:
           that is the minimum valid value (inclusive); equivalent to minInclusive.
           The value of this property becomes the minimum annotation for the described
           datatype. See Value Constraints in [tabular-data-model] for details."'
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/minimumValueInclusive
+        x-jsonld-id: https://w3id.org/cdif/minimumValueInclusive
       cdif:regularExpression:
         type: string
         description: A regular expression where strings matching the expression belong
@@ -1135,18 +1134,18 @@ $defs:
     allOf:
     - if:
         required:
-        - cdi:maximumValueInclusive
+        - cdif:maximumValueInclusive
       then:
         not:
           required:
-          - cdi:maximumValueExclusive
+          - cdif:maximumValueExclusive
     - if:
         required:
-        - cdi:minimumValueInclusive
+        - cdif:minimumValueInclusive
       then:
         not:
           required:
-          - cdi:minimumValueExclusive
+          - cdif:minimumValueExclusive
   xsdDataType:
     type: string
     enum:

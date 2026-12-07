@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.cdifDataType.cdifPhysicalMapping` *v0.1*
 
-Base physical mapping: metadata to document the physical serialization of a variable in a data structure. Defines properties: cdif:index, cdif:format, cdif:physicalDataType, cdi:numberPattern, cdi:nullSequence, cdi:defaultValue, cdi:scale, cdi:decimalPositions, cdi:minimumLength, cdi:maximumLength, cdi:isRequired, cdif:formats_InstanceVariable. Text-format specifics (cdi:length and number separators) are in cdifTextMapping; structured-document location is in cdifLocatorMapping.
+Base physical mapping: metadata to document the physical serialization of a variable in a data structure. Defines properties: cdif:index, cdif:format, cdif:physicalDataType, cdif:numberPattern, cdif:nullSequence, cdif:defaultValue, cdif:scale, cdif:decimalPositions, cdif:minimumLength, cdif:maximumLength, cdif:isRequired, cdif:formatsInstanceVariable. Text-format specifics (cdif:length and number separators) are in cdifTextMapping; structured-document location is in cdifLocatorMapping.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -17,7 +17,7 @@ Describes tabular/structured data files. Typed as `cdi:PhysicalDataSet` and `ada
 
 ### Minimal Physical Mapping
 Date column mapping with index, format, physical data type, null sequence,
-isRequired flag, and a single formats_InstanceVariable reference.
+isRequired flag, and a single formatsInstanceVariable reference.
 #### json
 ```json
 {
@@ -29,9 +29,9 @@ isRequired flag, and a single formats_InstanceVariable reference.
     "cdif:index": 0,
     "cdif:format": "YYYY-MM-DD",
     "cdif:physicalDataType": "Date",
-    "cdi:nullSequence": "NA",
-    "cdi:isRequired": true,
-    "cdif:formats_InstanceVariable": {
+    "cdif:nullSequence": "NA",
+    "cdif:isRequired": true,
+    "cdif:formatsInstanceVariable": {
         "@id": "ex:var-collection-date"
     }
 }
@@ -55,9 +55,9 @@ isRequired flag, and a single formats_InstanceVariable reference.
   "cdif:index": 0,
   "cdif:format": "YYYY-MM-DD",
   "cdif:physicalDataType": "Date",
-  "cdi:nullSequence": "NA",
-  "cdi:isRequired": true,
-  "cdif:formats_InstanceVariable": {
+  "cdif:nullSequence": "NA",
+  "cdif:isRequired": true,
+  "cdif:formatsInstanceVariable": {
     "@id": "ex:var-collection-date"
   }
 }
@@ -65,16 +65,15 @@ isRequired flag, and a single formats_InstanceVariable reference.
 
 #### ttl
 ```ttl
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix ex: <https://example.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-[] cdi:isRequired true ;
-    cdi:nullSequence "NA" ;
-    cdif:format "YYYY-MM-DD" ;
-    cdif:formats_InstanceVariable ex:var-collection-date ;
+[] cdif:format "YYYY-MM-DD" ;
+    cdif:formatsInstanceVariable ex:var-collection-date ;
     cdif:index 0 ;
+    cdif:isRequired true ;
+    cdif:nullSequence "NA" ;
     cdif:physicalDataType "Date" .
 
 
@@ -84,7 +83,7 @@ isRequired flag, and a single formats_InstanceVariable reference.
 ### Complete Physical Mapping
 Numeric column mapping exercising every CSVW-aligned property: index,
 format, physicalDataType, length (with min/max), scale, decimalPositions,
-nullSequence, defaultValue, isRequired, and formats_InstanceVariable.
+nullSequence, defaultValue, isRequired, and formatsInstanceVariable.
 #### json
 ```json
 {
@@ -96,15 +95,15 @@ nullSequence, defaultValue, isRequired, and formats_InstanceVariable.
   "cdif:index": 3,
   "cdif:format": "#,##0.00",
   "cdif:physicalDataType": "Numeric",
-  "cdi:length": 12,
-  "cdi:minimumLength": 1,
-  "cdi:maximumLength": 12,
-  "cdi:scale": 1,
-  "cdi:decimalPositions": 2,
-  "cdi:nullSequence": "NA",
-  "cdi:defaultValue": "",
-  "cdi:isRequired": true,
-  "cdif:formats_InstanceVariable": {
+  "cdif:length": 12,
+  "cdif:minimumLength": 1,
+  "cdif:maximumLength": 12,
+  "cdif:scale": 1,
+  "cdif:decimalPositions": 2,
+  "cdif:nullSequence": "NA",
+  "cdif:defaultValue": "",
+  "cdif:isRequired": true,
+  "cdif:formatsInstanceVariable": {
     "@id": "ex:var-temperature"
   }
 }
@@ -128,15 +127,15 @@ nullSequence, defaultValue, isRequired, and formats_InstanceVariable.
   "cdif:index": 3,
   "cdif:format": "#,##0.00",
   "cdif:physicalDataType": "Numeric",
-  "cdi:length": 12,
-  "cdi:minimumLength": 1,
-  "cdi:maximumLength": 12,
-  "cdi:scale": 1,
-  "cdi:decimalPositions": 2,
-  "cdi:nullSequence": "NA",
-  "cdi:defaultValue": "",
-  "cdi:isRequired": true,
-  "cdif:formats_InstanceVariable": {
+  "cdif:length": 12,
+  "cdif:minimumLength": 1,
+  "cdif:maximumLength": 12,
+  "cdif:scale": 1,
+  "cdif:decimalPositions": 2,
+  "cdif:nullSequence": "NA",
+  "cdif:defaultValue": "",
+  "cdif:isRequired": true,
+  "cdif:formatsInstanceVariable": {
     "@id": "ex:var-temperature"
   }
 }
@@ -144,23 +143,22 @@ nullSequence, defaultValue, isRequired, and formats_InstanceVariable.
 
 #### ttl
 ```ttl
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix ex: <https://example.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-[] cdi:decimalPositions 2 ;
-    cdi:defaultValue "" ;
-    cdi:isRequired true ;
-    cdi:length 12 ;
-    cdi:maximumLength 12 ;
-    cdi:minimumLength 1 ;
-    cdi:nullSequence "NA" ;
-    cdi:scale 1 ;
+[] cdif:decimalPositions 2 ;
+    cdif:defaultValue "" ;
     cdif:format "#,##0.00" ;
-    cdif:formats_InstanceVariable ex:var-temperature ;
+    cdif:formatsInstanceVariable ex:var-temperature ;
     cdif:index 3 ;
-    cdif:physicalDataType "Numeric" .
+    cdif:isRequired true ;
+    cdif:length 12 ;
+    cdif:maximumLength 12 ;
+    cdif:minimumLength 1 ;
+    cdif:nullSequence "NA" ;
+    cdif:physicalDataType "Numeric" ;
+    cdif:scale 1 .
 
 
 ```
@@ -205,42 +203,42 @@ properties:
     $ref: '#/$defs/cdifConceptOrTermOrString'
     description: identifier or name for the data type concept.
     x-jsonld-id: https://w3id.org/cdif/physicalDataType
-  cdi:numberPattern:
+  cdif:numberPattern:
     type: string
     description: Number format pattern for the field (PhysicalMapping.numberPattern).
       Text-format properties (column width, decimal/digit-group separators, display
       label) live on cdifTextMapping.
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/numberPattern
-  cdi:nullSequence:
+    x-jsonld-id: https://w3id.org/cdif/numberPattern
+  cdif:nullSequence:
     type: string
     description: The value of this property becomes the null annotation for the described
       column.
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/nullSequence
-  cdi:defaultValue:
+    x-jsonld-id: https://w3id.org/cdif/nullSequence
+  cdif:defaultValue:
     type: string
     description: A default string indicating the value to substitute for an empty
       string.
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/defaultValue
-  cdi:scale:
+    x-jsonld-id: https://w3id.org/cdif/defaultValue
+  cdif:scale:
     type: integer
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/scale
-  cdi:decimalPositions:
+    x-jsonld-id: https://w3id.org/cdif/scale
+  cdif:decimalPositions:
     type: integer
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/decimalPositions
-  cdi:minimumLength:
+    x-jsonld-id: https://w3id.org/cdif/decimalPositions
+  cdif:minimumLength:
     type: integer
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/minimumLength
-  cdi:maximumLength:
+    x-jsonld-id: https://w3id.org/cdif/minimumLength
+  cdif:maximumLength:
     type: integer
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/maximumLength
-  cdi:isRequired:
+    x-jsonld-id: https://w3id.org/cdif/maximumLength
+  cdif:isRequired:
     type: boolean
     default: false
-    x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isRequired
-  cdif:formats_InstanceVariable:
+    x-jsonld-id: https://w3id.org/cdif/isRequired
+  cdif:formatsInstanceVariable:
     description: Reference to a variable defined in schema:variableMeasured.
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-    x-jsonld-id: https://w3id.org/cdif/formats_InstanceVariable
+    x-jsonld-id: https://w3id.org/cdif/formatsInstanceVariable
 allOf:
 - if:
     required:
@@ -261,7 +259,7 @@ allOf:
           const: cdif:LocatorMapping
   then:
     required:
-    - cdi:locator
+    - cdif:locator
 $defs:
   cdifConceptOrTermOrString:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
@@ -276,7 +274,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifPhysicalMapping
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

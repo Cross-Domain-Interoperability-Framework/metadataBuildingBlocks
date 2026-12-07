@@ -16,19 +16,19 @@ CDIF profile of the DDI-CDI **Statistics**, **CategoryStatistics**, and **Statis
 ## CDIF divergences from canonical DDI-CDI
 
 - Properties valued by `InternationalString` / `LabelForDisplay` / `ObjectName` in DDI-CDI are simplified to plain strings and carried under the `cdif:` namespace — here, on `cdi:Category`: `cdif:name`, `cdif:descriptiveText`, `cdif:definition`, `cdif:displayLabel`.
-- The polymorphic `cdi:has` association is split into target-specific keys: `cdif:has_CategoryStatistics` (on `Statistics`) and `cdif:has_Statistics` (on `StatisticsCollection`).
+- The polymorphic `cdi:has` association is split into target-specific keys: `cdif:hasCategoryStatistics` (on `Statistics`) and `cdif:hasStatistics` (on `StatisticsCollection`).
 - `cdif:appliesTo` and `cdif:indexedBy` are CDIF additions — they link statistics to the `InstanceVariable`(s) they describe and are **not** present in the canonical DDI-CDI model.
 
 ## Classes
 
 ### `cdi:Statistic` (dataType)
 
-A single computed value. A value object — no identity, always appears inline inside a `cdi:statistic` array. Properties:
+A single computed value. A value object — no identity, always appears inline inside a `cdif:statistic` array. Properties:
 
-- `cdi:computationBase` — the cases included in the computation: `Total` (all cases), `ValidOnly` (valid values only), `MissingOnly` (invalid cases only).
-- `cdi:content` — the numeric value of the statistic.
-- `cdi:isWeighted` — `true` when the value was computed using a weighting variable; default `false`.
-- `cdi:typeOfNumericValue` — the numeric type of `cdi:content` — `decimal`, `float`, or `double`.
+- `cdif:computationBase` — the cases included in the computation: `Total` (all cases), `ValidOnly` (valid values only), `MissingOnly` (invalid cases only).
+- `cdif:content` — the numeric value of the statistic.
+- `cdif:isWeighted` — `true` when the value was computed using a weighting variable; default `false`.
+- `cdif:typeOfNumericValue` — the numeric type of `cdif:content` — `decimal`, `float`, or `double`.
 
 ### `cdi:Statistics`
 
@@ -37,19 +37,19 @@ A named bundle of one or more `cdi:Statistic` value objects for an instance vari
 - `@id` — optional identifier.
 - `@type` — must contain `cdi:Statistics`.
 - `cdif:typeOfStatistic` — the kind of statistic (mean, median, count, …) for the whole bundle.
-- `cdi:statistic` — ordered array of one or more inline `Statistic` objects (required).
-- `cdi:hasWeight` — `cdi:InstanceVariable` whose values were used as weights (inline or `@id`-ref).
+- `cdif:statistic` — ordered array of one or more inline `Statistic` objects (required).
+- `cdif:hasWeight` — `cdi:InstanceVariable` whose values were used as weights (inline or `@id`-ref).
 - `cdif:appliesTo` — CDIF addition: the `InstanceVariable`(s) this bundle summarizes.
-- `cdif:has_CategoryStatistics` — array of `CategoryStatistics` entries for per-category breakdowns.
+- `cdif:hasCategoryStatistics` — array of `CategoryStatistics` entries for per-category breakdowns.
 
 ### `cdi:CategoryStatistics`
 
 Statistics for a specific `cdi:Category` of an instance variable.
 
-- `cdi:for` — the `Category` (inline or `@id`-ref) (required).
+- `cdif:for` — the `Category` (inline or `@id`-ref) (required).
 - `cdif:typeOfStatistic` — the kind of statistic.
-- `cdi:statistic` — per-category `Statistic` value objects (required).
-- `cdi:hasWeight` — the weighting `InstanceVariable`.
+- `cdif:statistic` — per-category `Statistic` value objects (required).
+- `cdif:hasWeight` — the weighting `InstanceVariable`.
 
 ### `cdi:StatisticsCollection`
 
@@ -57,9 +57,9 @@ Groups multiple `Statistics` nodes for an instance variable. Properties:
 
 - `@id` — optional identifier.
 - `@type` — must contain `cdi:StatisticsCollection`.
-- `cdif:has_Statistics` — array of one or more `Statistics` nodes (inline or `@id`-ref) (required).
+- `cdif:hasStatistics` — array of one or more `Statistics` nodes (inline or `@id`-ref) (required).
 - `cdif:indexedBy` — CDIF addition: the `InstanceVariable`(s) the contained statistics index — the collection-level coordinate space.
-- `cdi:hasWeight` — the weighting `InstanceVariable`.
+- `cdif:hasWeight` — the weighting `InstanceVariable`.
 
 ### `cdi:Category`
 
@@ -73,11 +73,12 @@ The root of this building block validates **any of** a `Statistics`, `CategorySt
 
 ### Minimal CDIF Statistics
 Smallest valid cdi:Statistics node — one cdif:typeOfStatistic ("count") and
-one cdi:statistic value object carrying cdi:computationBase + cdi:content.
+one cdif:statistic value object carrying cdif:computationBase + cdif:content.
 #### json
 ```json
 {
   "@context": {
+    "cdif": "https://w3id.org/cdif/",
     "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
     "ex": "https://example.org/",
     "schema": "http://schema.org/"
@@ -93,10 +94,10 @@ one cdi:statistic value object carrying cdi:computationBase + cdi:content.
     "schema:termCode": "count",
     "schema:inDefinedTermSet": "https://ddialliance.org/vocab/statistic-types"
   },
-  "cdi:statistic": [
+  "cdif:statistic": [
     {
-      "cdi:computationBase": "Total",
-      "cdi:content": 1500
+      "cdif:computationBase": "Total",
+      "cdif:content": 1500
     }
   ]
 }
@@ -112,6 +113,7 @@ one cdi:statistic value object carrying cdi:computationBase + cdi:content.
     },
     "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifStatistics/context.jsonld",
     {
+      "cdif": "https://w3id.org/cdif/",
       "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
       "ex": "https://example.org/",
       "schema": "http://schema.org/"
@@ -128,10 +130,10 @@ one cdi:statistic value object carrying cdi:computationBase + cdi:content.
     "schema:termCode": "count",
     "schema:inDefinedTermSet": "https://ddialliance.org/vocab/statistic-types"
   },
-  "cdi:statistic": [
+  "cdif:statistic": [
     {
-      "cdi:computationBase": "Total",
-      "cdi:content": 1500
+      "cdif:computationBase": "Total",
+      "cdif:content": 1500
     }
   ]
 }
@@ -145,8 +147,8 @@ one cdi:statistic value object carrying cdi:computationBase + cdi:content.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 [] a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "Total" ;
-            cdi:content 1500 ] ;
+    cdif:statistic [ cdif:computationBase "Total" ;
+            cdif:content 1500 ] ;
     cdif:typeOfStatistic [ a schema1:DefinedTerm ;
             schema1:inDefinedTermSet "https://ddialliance.org/vocab/statistic-types" ;
             schema1:name "Count" ;
@@ -158,9 +160,9 @@ one cdi:statistic value object carrying cdi:computationBase + cdi:content.
 
 ### Statistics with weighting and per-category breakdown
 A cdi:Statistics bundle for a temperature variable: typeOfStatistic = mean,
-cdif:appliesTo links the variable, cdi:hasWeight references the weighting
-variable, two cdi:statistic value variants (weighted ValidOnly + unweighted
-Total), and cdif:has_CategoryStatistics carrying surface / deep breakdowns.
+cdif:appliesTo links the variable, cdif:hasWeight references the weighting
+variable, two cdif:statistic value variants (weighted ValidOnly + unweighted
+Total), and cdif:hasCategoryStatistics carrying surface / deep breakdowns.
 #### json
 ```json
 {
@@ -187,24 +189,24 @@ Total), and cdif:has_CategoryStatistics carrying surface / deep breakdowns.
       "@id": "ex:var-temperature"
     }
   ],
-  "cdi:hasWeight": {
+  "cdif:hasWeight": {
     "@id": "ex:var-sample-weight"
   },
-  "cdi:statistic": [
+  "cdif:statistic": [
     {
-      "cdi:computationBase": "ValidOnly",
-      "cdi:content": 12.43,
-      "cdi:typeOfNumericValue": "double",
-      "cdi:isWeighted": true
+      "cdif:computationBase": "ValidOnly",
+      "cdif:content": 12.43,
+      "cdif:typeOfNumericValue": "double",
+      "cdif:isWeighted": true
     },
     {
-      "cdi:computationBase": "Total",
-      "cdi:content": 12.1,
-      "cdi:typeOfNumericValue": "double",
-      "cdi:isWeighted": false
+      "cdif:computationBase": "Total",
+      "cdif:content": 12.1,
+      "cdif:typeOfNumericValue": "double",
+      "cdif:isWeighted": false
     }
   ],
-  "cdif:has_CategoryStatistics": [
+  "cdif:hasCategoryStatistics": [
     {
       "@type": [
         "cdi:CategoryStatistics"
@@ -217,18 +219,18 @@ Total), and cdif:has_CategoryStatistics carrying surface / deep breakdowns.
         "schema:termCode": "mean",
         "schema:inDefinedTermSet": "https://ddialliance.org/vocab/statistic-types"
       },
-      "cdi:for": {
+      "cdif:for": {
         "@type": [
           "cdi:Category"
         ],
         "@id": "ex:category/surface",
         "cdif:descriptiveText": "Surface samples (depth < 10 m)"
       },
-      "cdi:statistic": [
+      "cdif:statistic": [
         {
-          "cdi:computationBase": "ValidOnly",
-          "cdi:content": 15.81,
-          "cdi:isWeighted": true
+          "cdif:computationBase": "ValidOnly",
+          "cdif:content": 15.81,
+          "cdif:isWeighted": true
         }
       ]
     },
@@ -244,14 +246,14 @@ Total), and cdif:has_CategoryStatistics carrying surface / deep breakdowns.
         "schema:termCode": "mean",
         "schema:inDefinedTermSet": "https://ddialliance.org/vocab/statistic-types"
       },
-      "cdi:for": {
+      "cdif:for": {
         "@id": "ex:category/deep"
       },
-      "cdi:statistic": [
+      "cdif:statistic": [
         {
-          "cdi:computationBase": "ValidOnly",
-          "cdi:content": 10.07,
-          "cdi:isWeighted": true
+          "cdif:computationBase": "ValidOnly",
+          "cdif:content": 10.07,
+          "cdif:isWeighted": true
         }
       ]
     }
@@ -294,24 +296,24 @@ Total), and cdif:has_CategoryStatistics carrying surface / deep breakdowns.
       "@id": "ex:var-temperature"
     }
   ],
-  "cdi:hasWeight": {
+  "cdif:hasWeight": {
     "@id": "ex:var-sample-weight"
   },
-  "cdi:statistic": [
+  "cdif:statistic": [
     {
-      "cdi:computationBase": "ValidOnly",
-      "cdi:content": 12.43,
-      "cdi:typeOfNumericValue": "double",
-      "cdi:isWeighted": true
+      "cdif:computationBase": "ValidOnly",
+      "cdif:content": 12.43,
+      "cdif:typeOfNumericValue": "double",
+      "cdif:isWeighted": true
     },
     {
-      "cdi:computationBase": "Total",
-      "cdi:content": 12.1,
-      "cdi:typeOfNumericValue": "double",
-      "cdi:isWeighted": false
+      "cdif:computationBase": "Total",
+      "cdif:content": 12.1,
+      "cdif:typeOfNumericValue": "double",
+      "cdif:isWeighted": false
     }
   ],
-  "cdif:has_CategoryStatistics": [
+  "cdif:hasCategoryStatistics": [
     {
       "@type": [
         "cdi:CategoryStatistics"
@@ -324,18 +326,18 @@ Total), and cdif:has_CategoryStatistics carrying surface / deep breakdowns.
         "schema:termCode": "mean",
         "schema:inDefinedTermSet": "https://ddialliance.org/vocab/statistic-types"
       },
-      "cdi:for": {
+      "cdif:for": {
         "@type": [
           "cdi:Category"
         ],
         "@id": "ex:category/surface",
         "cdif:descriptiveText": "Surface samples (depth < 10 m)"
       },
-      "cdi:statistic": [
+      "cdif:statistic": [
         {
-          "cdi:computationBase": "ValidOnly",
-          "cdi:content": 15.81,
-          "cdi:isWeighted": true
+          "cdif:computationBase": "ValidOnly",
+          "cdif:content": 15.81,
+          "cdif:isWeighted": true
         }
       ]
     },
@@ -351,14 +353,14 @@ Total), and cdif:has_CategoryStatistics carrying surface / deep breakdowns.
         "schema:termCode": "mean",
         "schema:inDefinedTermSet": "https://ddialliance.org/vocab/statistic-types"
       },
-      "cdi:for": {
+      "cdif:for": {
         "@id": "ex:category/deep"
       },
-      "cdi:statistic": [
+      "cdif:statistic": [
         {
-          "cdi:computationBase": "ValidOnly",
-          "cdi:content": 10.07,
-          "cdi:isWeighted": true
+          "cdif:computationBase": "ValidOnly",
+          "cdif:content": 10.07,
+          "cdif:isWeighted": true
         }
       ]
     }
@@ -375,34 +377,34 @@ Total), and cdif:has_CategoryStatistics carrying surface / deep breakdowns.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/stats/temperature-mean> a cdi:Statistics ;
-    cdi:hasWeight ex:var-sample-weight ;
-    cdi:statistic [ cdi:computationBase "Total" ;
-            cdi:content 1.21e+01 ;
-            cdi:isWeighted false ;
-            cdi:typeOfNumericValue "double" ],
-        [ cdi:computationBase "ValidOnly" ;
-            cdi:content 1.243e+01 ;
-            cdi:isWeighted true ;
-            cdi:typeOfNumericValue "double" ] ;
     cdif:appliesTo ex:var-temperature ;
-    cdif:has_CategoryStatistics [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/category/deep> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 1.007e+01 ;
-                    cdi:isWeighted true ] ;
+    cdif:hasCategoryStatistics [ a cdi:CategoryStatistics ;
+            cdif:for <https://example.org/category/deep> ;
+            cdif:statistic [ cdif:computationBase "ValidOnly" ;
+                    cdif:content 1.007e+01 ;
+                    cdif:isWeighted true ] ;
             cdif:typeOfStatistic [ a schema1:DefinedTerm ;
                     schema1:inDefinedTermSet "https://ddialliance.org/vocab/statistic-types" ;
                     schema1:name "Mean" ;
                     schema1:termCode "mean" ] ],
         [ a cdi:CategoryStatistics ;
-            cdi:for <https://example.org/category/surface> ;
-            cdi:statistic [ cdi:computationBase "ValidOnly" ;
-                    cdi:content 1.581e+01 ;
-                    cdi:isWeighted true ] ;
+            cdif:for <https://example.org/category/surface> ;
+            cdif:statistic [ cdif:computationBase "ValidOnly" ;
+                    cdif:content 1.581e+01 ;
+                    cdif:isWeighted true ] ;
             cdif:typeOfStatistic [ a schema1:DefinedTerm ;
                     schema1:inDefinedTermSet "https://ddialliance.org/vocab/statistic-types" ;
                     schema1:name "Mean" ;
                     schema1:termCode "mean" ] ] ;
+    cdif:hasWeight ex:var-sample-weight ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content 1.243e+01 ;
+            cdif:isWeighted true ;
+            cdif:typeOfNumericValue "double" ],
+        [ cdif:computationBase "Total" ;
+            cdif:content 1.21e+01 ;
+            cdif:isWeighted false ;
+            cdif:typeOfNumericValue "double" ] ;
     cdif:typeOfStatistic [ a schema1:DefinedTerm ;
             schema1:identifier "https://example.org/vocab/stat-types/mean" ;
             schema1:inDefinedTermSet "https://example.org/vocab/stat-types" ;
@@ -418,7 +420,7 @@ Total), and cdif:has_CategoryStatistics carrying surface / deep breakdowns.
 ### CDIF StatisticsCollection
 A cdi:StatisticsCollection grouping two Statistics nodes (one per indexed
 variable). cdif:indexedBy names the collection-level coordinate space;
-cdif:has_Statistics carries the member Statistics nodes.
+cdif:hasStatistics carries the member Statistics nodes.
 #### json
 ```json
 {
@@ -433,7 +435,7 @@ cdif:has_Statistics carries the member Statistics nodes.
     { "@id": "ex:var-temperature" },
     { "@id": "ex:var-salinity" }
   ],
-  "cdif:has_Statistics": [
+  "cdif:hasStatistics": [
     {
       "@id": "ex:stats/temperature-mean",
       "@type": ["cdi:Statistics"],
@@ -441,10 +443,10 @@ cdif:has_Statistics carries the member Statistics nodes.
       "cdif:appliesTo": [
         { "@id": "ex:var-temperature" }
       ],
-      "cdi:statistic": [
+      "cdif:statistic": [
         {
-          "cdi:computationBase": "Total",
-          "cdi:content": 12.43
+          "cdif:computationBase": "Total",
+          "cdif:content": 12.43
         }
       ]
     },
@@ -455,10 +457,10 @@ cdif:has_Statistics carries the member Statistics nodes.
       "cdif:appliesTo": [
         { "@id": "ex:var-salinity" }
       ],
-      "cdi:statistic": [
+      "cdif:statistic": [
         {
-          "cdi:computationBase": "Total",
-          "cdi:content": 34.21
+          "cdif:computationBase": "Total",
+          "cdif:content": 34.21
         }
       ]
     }
@@ -494,7 +496,7 @@ cdif:has_Statistics carries the member Statistics nodes.
       "@id": "ex:var-salinity"
     }
   ],
-  "cdif:has_Statistics": [
+  "cdif:hasStatistics": [
     {
       "@id": "ex:stats/temperature-mean",
       "@type": [
@@ -506,10 +508,10 @@ cdif:has_Statistics carries the member Statistics nodes.
           "@id": "ex:var-temperature"
         }
       ],
-      "cdi:statistic": [
+      "cdif:statistic": [
         {
-          "cdi:computationBase": "Total",
-          "cdi:content": 12.43
+          "cdif:computationBase": "Total",
+          "cdif:content": 12.43
         }
       ]
     },
@@ -524,10 +526,10 @@ cdif:has_Statistics carries the member Statistics nodes.
           "@id": "ex:var-salinity"
         }
       ],
-      "cdi:statistic": [
+      "cdif:statistic": [
         {
-          "cdi:computationBase": "Total",
-          "cdi:content": 34.21
+          "cdif:computationBase": "Total",
+          "cdif:content": 34.21
         }
       ]
     }
@@ -543,21 +545,21 @@ cdif:has_Statistics carries the member Statistics nodes.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/stats/dataset-summary> a cdi:StatisticsCollection ;
-    cdif:has_Statistics <https://example.org/stats/salinity-mean>,
+    cdif:hasStatistics <https://example.org/stats/salinity-mean>,
         <https://example.org/stats/temperature-mean> ;
     cdif:indexedBy ex:var-salinity,
         ex:var-temperature .
 
 <https://example.org/stats/salinity-mean> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "Total" ;
-            cdi:content 3.421e+01 ] ;
     cdif:appliesTo ex:var-salinity ;
+    cdif:statistic [ cdif:computationBase "Total" ;
+            cdif:content 3.421e+01 ] ;
     cdif:typeOfStatistic "mean" .
 
 <https://example.org/stats/temperature-mean> a cdi:Statistics ;
-    cdi:statistic [ cdi:computationBase "Total" ;
-            cdi:content 1.243e+01 ] ;
     cdif:appliesTo ex:var-temperature ;
+    cdif:statistic [ cdif:computationBase "Total" ;
+            cdif:content 1.243e+01 ] ;
     cdif:typeOfStatistic "mean" .
 
 
@@ -592,10 +594,10 @@ $defs:
     title: Statistic
     description: "DDI-CDI Statistic dataType \u2014 a single computed value (mean,
       count, median, etc.). A value object with no identity; appears inline inside
-      a cdi:statistic array."
+      a cdif:statistic array."
     type: object
     properties:
-      cdi:computationBase:
+      cdif:computationBase:
         type: string
         enum:
         - MissingOnly
@@ -604,21 +606,21 @@ $defs:
         description: "The cases included in determining the statistic \u2014 Total
           (all cases, valid and missing), ValidOnly (valid values only), MissingOnly
           (invalid cases only)."
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/computationBase
-      cdi:content:
+        x-jsonld-id: https://w3id.org/cdif/computationBase
+      cdif:content:
         type: number
         description: The value of the statistic expressed as a real number.
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/content
-      cdi:isWeighted:
+        x-jsonld-id: https://w3id.org/cdif/content
+      cdif:isWeighted:
         type: boolean
         default: false
         description: True if the statistic was computed using a weighting variable.
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/isWeighted
-      cdi:typeOfNumericValue:
+        x-jsonld-id: https://w3id.org/cdif/isWeighted
+      cdif:typeOfNumericValue:
         type: string
-        description: "The type of numeric value carried in cdi:content \u2014 decimal,
+        description: "The type of numeric value carried in cdif:content \u2014 decimal,
           float, or double."
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/typeOfNumericValue
+        x-jsonld-id: https://w3id.org/cdif/typeOfNumericValue
   Statistics:
     title: Statistics
     description: A named bundle of one or more Statistic value objects for an instance
@@ -640,20 +642,20 @@ $defs:
           e.g. mean, median, count, sum, stdDev."
         $ref: '#/$defs/cdifConceptOrTermOrString'
         x-jsonld-id: https://w3id.org/cdif/typeOfStatistic
-      cdi:statistic:
+      cdif:statistic:
         type: array
         description: "Ordered list of Statistic value objects carried by this bundle.
           Order is significant \u2014 consumers MAY rely on array position."
         items:
           $ref: '#/$defs/Statistic'
         minItems: 1
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/statistic
-      cdi:hasWeight:
+        x-jsonld-id: https://w3id.org/cdif/statistic
+      cdif:hasWeight:
         description: The InstanceVariable whose values were used as weights when computing
           the Statistic entries, as an @id reference to a variable declared in schema:variableMeasured
           (review IG-1.4-hasWeight).
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/hasWeight
+        x-jsonld-id: https://w3id.org/cdif/hasWeight
       cdif:appliesTo:
         type: array
         description: "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s)
@@ -662,24 +664,24 @@ $defs:
           StatisticsCollection that indexes more than one variable, to disambiguate
           which variable each bundle describes. It MUST NOT appear on a Statistics
           bundle attached at Dataset level via `cdif:statistics`; per-variable stats
-          belong under `schema:variableMeasured[i].cdif:isDescribedBy_StatisticsCollection`
+          belong under `schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection`
           (the direct JSON mapping of the DDI-CDI `InstanceVariable.isDescribedBy`
           association)."
         items:
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         minItems: 1
         x-jsonld-id: https://w3id.org/cdif/appliesTo
-      cdif:has_CategoryStatistics:
+      cdif:hasCategoryStatistics:
         type: array
         description: 'CategoryStatistics entries breaking this Statistics bundle down
           by Category. cdif: namespaced and target-suffixed because the DDI-CDI cdi:has
           association is polymorphic.'
         items:
           $ref: '#/$defs/CategoryStatistics'
-        x-jsonld-id: https://w3id.org/cdif/has_CategoryStatistics
+        x-jsonld-id: https://w3id.org/cdif/hasCategoryStatistics
     required:
     - '@type'
-    - cdi:statistic
+    - cdif:statistic
   CategoryStatistics:
     title: CategoryStatistics
     description: Statistics for a specific Category of an instance variable within
@@ -696,33 +698,33 @@ $defs:
         contains:
           const: cdi:CategoryStatistics
         minItems: 1
-      cdi:for:
+      cdif:for:
         description: The Category this CategoryStatistics is for (inline Category
           node or an @id-reference).
         anyOf:
         - $ref: '#/$defs/Category'
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/for
+        x-jsonld-id: https://w3id.org/cdif/for
       cdif:typeOfStatistic:
         description: Controlled-vocabulary entry naming the kind of statistic.
         $ref: '#/$defs/cdifConceptOrTermOrString'
         x-jsonld-id: https://w3id.org/cdif/typeOfStatistic
-      cdi:statistic:
+      cdif:statistic:
         type: array
         description: Per-category Statistic value objects.
         items:
           $ref: '#/$defs/Statistic'
         minItems: 1
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/statistic
-      cdi:hasWeight:
+        x-jsonld-id: https://w3id.org/cdif/statistic
+      cdif:hasWeight:
         description: The InstanceVariable whose values were used as weights, as an
           @id reference to a variable declared in schema:variableMeasured.
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/hasWeight
+        x-jsonld-id: https://w3id.org/cdif/hasWeight
     required:
     - '@type'
-    - cdi:for
-    - cdi:statistic
+    - cdif:for
+    - cdif:statistic
   StatisticsCollection:
     title: StatisticsCollection
     description: Groups one or more Statistics nodes for an instance variable. A typical
@@ -740,12 +742,12 @@ $defs:
         contains:
           const: cdi:StatisticsCollection
         minItems: 1
-      cdi:hasWeight:
+      cdif:hasWeight:
         description: The InstanceVariable whose values were used as weights, as an
           @id reference to a variable declared in schema:variableMeasured.
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/hasWeight
-      cdif:has_Statistics:
+        x-jsonld-id: https://w3id.org/cdif/hasWeight
+      cdif:hasStatistics:
         type: array
         description: 'Statistics nodes carried by this collection (inline or @id-ref).
           cdif: namespaced and target-suffixed because the DDI-CDI cdi:has association
@@ -755,13 +757,13 @@ $defs:
           - $ref: '#/$defs/Statistics'
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         minItems: 1
-        x-jsonld-id: https://w3id.org/cdif/has_Statistics
+        x-jsonld-id: https://w3id.org/cdif/hasStatistics
       cdif:indexedBy:
         type: array
         description: "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s)
           the contained Statistics index \u2014 the collection-level coordinate space.
           Marks the collection as per-variable-scoped: a StatisticsCollection carrying
-          `cdif:indexedBy` MUST be attached via `schema:variableMeasured[i].cdif:isDescribedBy_StatisticsCollection`
+          `cdif:indexedBy` MUST be attached via `schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection`
           on one of the indexed variables, NOT at Dataset level via `cdif:statistics`
           (which is reserved for genuinely dataset-scope aggregates like row count)."
         items:
@@ -770,7 +772,7 @@ $defs:
         x-jsonld-id: https://w3id.org/cdif/indexedBy
     required:
     - '@type'
-    - cdif:has_Statistics
+    - cdif:hasStatistics
   Category:
     title: Category
     description: 'Minimal Category shape used as a CategoryStatistics target. CDIF
@@ -836,7 +838,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifStatistics
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

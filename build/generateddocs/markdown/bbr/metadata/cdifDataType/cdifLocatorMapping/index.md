@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.cdifDataType.cdifLocatorMapping` *v0.1*
 
-Locates a variable's value(s) within a structured (hierarchical) dataset such as XML or JSON using a locator expression (XPath, JSONPath). Defines cdi:locator and cdif:formats_InstanceVariable. DDI-CDI LocatorMapping; used instead of column-index/text mappings for cdi:StructuredDataSet distributions.
+Locates a variable's value(s) within a structured (hierarchical) dataset such as XML or JSON using a locator expression (XPath, JSONPath). Defines cdif:locator and cdif:formatsInstanceVariable. DDI-CDI LocatorMapping; used instead of column-index/text mappings for cdi:StructuredDataSet distributions.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -15,8 +15,8 @@ Locates a variable's value(s) within a **structured** (hierarchical) dataset suc
 XML or JSON, via a locator expression (XPath, JSONPath, JSON Pointer, etc.). DDI-CDI
 `LocatorMapping`.
 
-- `cdi:locator` (required) — the locator expression
-- `cdif:formats_InstanceVariable` — reference to the `schema:variableMeasured` variable this locates
+- `cdif:locator` (required) — the locator expression
+- `cdif:formatsInstanceVariable` — reference to the `schema:variableMeasured` variable this locates
 
 Used as the item type for `cdif:hasPhysicalMapping` on a distribution typed
 `cdi:StructuredDataSet`, where a column index / text mapping does not apply.
@@ -43,13 +43,13 @@ allOf:
       minItems: 1
       description: A cdifLocatorMapping instance must be typed cdif:LocatorMapping
         (not cdif:PhysicalMapping).
-    cdi:locator:
+    cdif:locator:
       type: string
       description: Expression locating the variable's value(s) in the structured document
         (XPath, JSONPath, pointer, etc.). LocatorMapping.locator.
-      x-jsonld-id: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/locator
+      x-jsonld-id: https://w3id.org/cdif/locator
   required:
-  - cdi:locator
+  - cdif:locator
 x-jsonld-prefixes:
   schema: http://schema.org/
   cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
@@ -58,7 +58,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifLocatorMapping
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

@@ -17,13 +17,6 @@ ex:gom-water-quality-long-2025 a schema1:Dataset ;
     schema1:distribution [ a cdi:LongStructureDataSet,
                 cdi:PhysicalDataSet,
                 schema1:DataDownload ;
-            cdi:characterSet "UTF-8" ;
-            cdi:delimiter "," ;
-            cdi:hasHeader true ;
-            cdi:headerRowCount 1 ;
-            cdi:isDelimited true ;
-            cdi:quoteCharacter "\"" ;
-            cdi:skipBlankRows true ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
                     schema1:name "countColumns" ;
                     schema1:propertyID <http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity> ;
@@ -39,31 +32,38 @@ ex:gom-water-quality-long-2025 a schema1:Dataset ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "SHA256" ;
                     spdx:checksumValue "8b1a7c3e5d9f0a2b4c6d8e0f1a3b5c7d9e1f2a4b6c8d0e2f4a6b8c0d2e4f6a8b" ] ;
-            cdif:hasPhysicalMapping [ cdi:isRequired true ;
-                    cdif:format "string" ;
-                    cdif:formats_InstanceVariable ex:var-parameter ;
+            cdif:characterSet "UTF-8" ;
+            cdif:delimiter "," ;
+            cdif:hasHeader true ;
+            cdif:hasPhysicalMapping [ cdif:format "string" ;
+                    cdif:formatsInstanceVariable ex:var-parameter ;
                     cdif:index 2 ;
+                    cdif:isRequired true ;
                     cdif:physicalDataType "string" ],
-                [ cdi:isRequired true ;
-                    cdif:format "YYYY-MM-DD" ;
-                    cdif:formats_InstanceVariable ex:var-sample-date ;
+                [ cdif:format "YYYY-MM-DD" ;
+                    cdif:formatsInstanceVariable ex:var-sample-date ;
                     cdif:index 1 ;
+                    cdif:isRequired true ;
                     cdif:physicalDataType "date" ],
-                [ cdi:isRequired true ;
-                    cdi:nullSequence "NA" ;
-                    cdif:format "decimal" ;
-                    cdif:formats_InstanceVariable ex:var-value ;
+                [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable ex:var-value ;
                     cdif:index 3 ;
+                    cdif:isRequired true ;
+                    cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
                 [ cdif:format "string" ;
-                    cdif:formats_InstanceVariable ex:var-unit ;
+                    cdif:formatsInstanceVariable ex:var-unit ;
                     cdif:index 4 ;
                     cdif:physicalDataType "string" ],
-                [ cdi:isRequired true ;
-                    cdif:format "string" ;
-                    cdif:formats_InstanceVariable ex:var-station ;
+                [ cdif:format "string" ;
+                    cdif:formatsInstanceVariable ex:var-station ;
                     cdif:index 0 ;
-                    cdif:physicalDataType "string" ] ] ;
+                    cdif:isRequired true ;
+                    cdif:physicalDataType "string" ] ;
+            cdif:headerRowCount 1 ;
+            cdif:isDelimited true ;
+            cdif:quoteCharacter "\"" ;
+            cdif:skipBlankRows true ] ;
     schema1:identifier [ a schema1:PropertyValue ;
             schema1:propertyID <https://doi.org> ;
             schema1:url "https://doi.org/10.5281/zenodo.5151516" ;
@@ -106,7 +106,6 @@ ex:gom-water-quality-long-2025 a schema1:Dataset ;
 
 ex:var-dissolved-oxygen a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Dissolved oxygen parameter. Rows whose descriptor column equals 'dissolved_oxygen' record values for this variable." ;
     schema1:maxValue 1.5e+01 ;
     schema1:measurementTechnique "Optode sensor" ;
@@ -116,41 +115,41 @@ ex:var-dissolved-oxygen a cdi:InstanceVariable,
             schema1:identifier "http://qudt.org/vocab/unit/MilliGM-PER-L" ;
             schema1:name "milligram per litre" ] ;
     cdif:displayLabel "Dissolved oxygen" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "mg/L" .
 
 ex:var-ph a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "pH parameter. Rows whose descriptor column equals 'ph' record values for this variable." ;
     schema1:maxValue 1.4e+01 ;
     schema1:measurementTechnique "Glass electrode, two-point calibration" ;
     schema1:minValue 0e+00 ;
     schema1:name "ph" ;
     cdif:displayLabel "pH" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "1" ;
-    cdif:uses_Concept <http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/> .
+    cdif:usesConcept <http://vocab.nerc.ac.uk/collection/P01/current/PHXXZZXX/> .
 
 ex:var-salinity a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Practical salinity parameter. Rows whose descriptor column equals 'salinity' record values for this variable." ;
     schema1:maxValue 4.2e+01 ;
     schema1:measurementTechnique "CTD profiler" ;
     schema1:minValue 0e+00 ;
     schema1:name "salinity" ;
     cdif:displayLabel "Practical salinity" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "1" ;
-    cdif:uses_Concept <http://vocab.nerc.ac.uk/collection/P01/current/PSALST01/> .
+    cdif:usesConcept <http://vocab.nerc.ac.uk/collection/P01/current/PSALST01/> .
 
 ex:var-temperature a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Temperature parameter. Rows whose descriptor column equals 'temperature' record values for this variable." ;
     schema1:maxValue 3e+01 ;
     schema1:measurementTechnique "CTD profiler" ;
@@ -160,43 +159,44 @@ ex:var-temperature a cdi:InstanceVariable,
             schema1:identifier "http://qudt.org/vocab/unit/DEG_C" ;
             schema1:name "degree Celsius" ] ;
     cdif:displayLabel "Sea-water temperature" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "Measure" ;
     cdif:simpleUnitOfMeasure "Cel" .
 
 ex:var-parameter a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:string" ;
     schema1:description "Descriptor column. Each value names the measured property whose numeric reading is recorded in the value column. Permitted codes are ph, temperature, salinity, dissolved_oxygen." ;
     schema1:name "parameter" ;
     cdif:displayLabel "Parameter" ;
+    cdif:hasIntendedDataType "xsd:string" ;
     cdif:physicalDataType "string" ;
     cdif:role "Descriptor" .
 
 ex:var-sample-date a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:date" ;
     schema1:description "Date the water sample was collected." ;
     schema1:name "sample_date" ;
     cdif:displayLabel "Sampling date" ;
+    cdif:hasIntendedDataType "xsd:date" ;
     cdif:physicalDataType "date" ;
     cdif:role "Dimension" .
 
 ex:var-station a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:string" ;
     schema1:description "Monitoring station identifier; unit of observation." ;
     schema1:name "station_id" ;
     cdif:displayLabel "Monitoring station" ;
+    cdif:hasIntendedDataType "xsd:string" ;
     cdif:physicalDataType "string" ;
     cdif:role "UnitIdentifier" .
 
 ex:var-unit a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:string" ;
     schema1:description "Reporting unit symbol for the row's value (e.g., Cel, 1, mg/L)." ;
     schema1:name "unit" ;
     cdif:displayLabel "Unit of measure" ;
+    cdif:hasIntendedDataType "xsd:string" ;
     cdif:physicalDataType "string" ;
     cdif:qualifies ex:var-value ;
     cdif:role "Attribute" .
@@ -206,10 +206,10 @@ ex:var-unit a cdi:InstanceVariable,
 
 ex:var-value a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    cdi:intendedDataType "xsd:decimal" ;
     schema1:description "Reference column. Holds the numeric value of whichever parameter is named in the descriptor column for that row." ;
     schema1:name "value" ;
     cdif:displayLabel "Measured value" ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
     cdif:physicalDataType "float64" ;
     cdif:role "ReferenceVariable" .
 

@@ -3,23 +3,23 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/struct/measurements> a cdi:WideDataStructure ;
-    cdi:has_DataStructureComponent <https://example.org/struct/measurements/comp/siteId>,
+    cdif:hasDataStructureComponent <https://example.org/struct/measurements/comp/siteId>,
         <https://example.org/struct/measurements/comp/temperature> ;
-    cdif:has_ForeignKey <https://example.org/struct/measurements/fk/site> .
+    cdif:hasForeignKey <https://example.org/struct/measurements/fk/site> .
 
 <https://example.org/struct/measurements/comp/siteId> a cdi:IdentifierComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/measurements/rv/siteId> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/measurements/rv/siteId> .
 
 <https://example.org/struct/measurements/comp/temperature> a cdi:MeasureComponent ;
-    cdif:isDefinedBy_Variable <https://example.org/struct/measurements/rv/temperature> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/measurements/rv/temperature> .
 
 <https://example.org/struct/measurements/fk/site> a cdif:ForeignKey ;
     cdif:isComposedOf <https://example.org/struct/measurements/fk/site/pos/1> ;
-    cdif:references_PrimaryKey <https://example.org/struct/sites/pk/siteId> .
+    cdif:references <https://example.org/struct/sites/pk/siteId> .
 
 <https://example.org/struct/measurements/fk/site/pos/1> a cdi:ComponentPosition ;
-    cdi:indexes <https://example.org/struct/measurements/rv/siteId> ;
-    cdi:value 1 .
+    cdif:indexes <https://example.org/struct/measurements/rv/siteId> ;
+    cdif:value 1 .
 
 <https://example.org/struct/measurements/rv/temperature> a cdi:RepresentedVariable ;
     cdif:hasIntendedDataType "xsd:decimal" ;
