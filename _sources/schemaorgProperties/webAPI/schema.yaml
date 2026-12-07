@@ -2,7 +2,7 @@
 $schema: https://json-schema.org/draft/2020-12/schema
 title: Direct data access to a resource via web service
 description: use schema.org Action to document url or url template and parameters to request data through
-  a web accessible location. At this point, schema is set up for one action-- an HTTP Get that requests
+  a web accessible location. At this point, schema is set up for one action- an HTTP Get that requests
   data. The url template parameters (in curly brackets '{}') specify query paramters to filter the source
   data, request particular output formats or other aspects of data.
 type: object
@@ -28,9 +28,6 @@ properties:
     description: Description of access privileges required to use the API, e.g. registration, licensing,
       payments. Note that access constraints applying to all distributions of the resource should be specified
       in the access constraints for the resource description as a whole.
-    # The {@id} branch matches the SHACL (cdifd:webAPINode accepts sh:nodeKind sh:IRI) and
-    # cdifCore's schema:license. Until 2026-12-02 a bare reference to a terms document
-    # passed SHACL and failed here (review SH-2.1-tos).
     anyOf:
     - type: string
       default: not specified
@@ -55,9 +52,6 @@ properties:
     description: actions that can be invoked via the API
     items:
       $ref: '#/$defs/Action'
-# @type is required so that the contains schema:WebAPI above always applies (Wackerow's schema
-# review A5): until 2026-11-29 a WebAPI distribution with no @type passed, because contains is
-# checked only when @type is present. Required as on the DataDownload branch beside it.
 required:
 - '@type'
 - 'schema:serviceType'
