@@ -9,5 +9,34 @@
         {
             "$ref": "../cdifConceptOrTerm/cdifConceptOrTermSchema.json"
         }
-    ]
+    ],
+    "$defs": {
+        "additionalTypeValue": {
+            "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "$ref": "../objectReference/objectReferenceSchema.json"
+                },
+                {
+                    "$ref": "../../schemaorgProperties/definedTerm/definedTermSchema.json"
+                },
+                {
+                    "allOf": [
+                        {
+                            "$ref": "../../skosProperties/skosConcept/schema.yaml#/$defs/Concept"
+                        },
+                        {
+                            "type": "object",
+                            "required": [
+                                "@id"
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    }
 }

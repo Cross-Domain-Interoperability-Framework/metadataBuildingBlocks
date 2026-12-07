@@ -250,7 +250,7 @@
                         "description": "Domain-specific type classifications for this place (e.g. facility type,laboratory classification, feature type).",
                         "type": "array",
                         "items": {
-                          "$ref": "#/$defs/cdifConceptOrTermOrString"
+                          "$ref": "#/$defs/additionalTypeValue"
                         }
                       },
                       "schema:name": {
@@ -715,7 +715,7 @@
                                 "description": "Domain-specific type classifications for this place (e.g. facility type,laboratory classification, feature type).",
                                 "type": "array",
                                 "items": {
-                                  "$ref": "#/$defs/cdifConceptOrTermOrString"
+                                  "$ref": "#/$defs/additionalTypeValue"
                                 }
                               },
                               "schema:name": {
@@ -991,7 +991,7 @@
                     "description": "Domain type(s) for the activity; must include xas:analysisevent (an XAS analysis event).",
                     "type": "array",
                     "items": {
-                      "$ref": "#/$defs/cdifConceptOrTermOrString"
+                      "$ref": "#/$defs/additionalTypeValue"
                     },
                     "contains": {
                       "type": "object",
@@ -1064,7 +1064,7 @@
                                   "description": "Domain-specific type classifications. Should include a scientific instrument type URI (e.g. wd:Q3099911 for Wikidata scientific instrument).",
                                   "type": "array",
                                   "items": {
-                                    "$ref": "#/$defs/cdifConceptOrTermOrString"
+                                    "$ref": "#/$defs/additionalTypeValue"
                                   },
                                   "minItems": 1
                                 },
@@ -1225,8 +1225,28 @@
                                         "minItems": 1
                                       },
                                       "schema:linkRelationship": {
-                                        "$ref": "#/$defs/cdifConceptOrTermOrString",
-                                        "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for."
+                                        "title": "CDIF Concept-or-Term-or-String",
+                                        "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for.",
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "description": "A SKOS concept identified by URI, a schema:DefinedTerm, or an inline cdif:Concept. Shared shape used wherever a CDIF property carries either a controlled-vocabulary reference or an inline concept definition.",
+                                            "anyOf": [
+                                              {
+                                                "$ref": "#/$defs/ObjectReference",
+                                                "description": "reference to a skos concept for the data type"
+                                              },
+                                              {
+                                                "$ref": "#/$defs/DefinedTerm"
+                                              },
+                                              {
+                                                "$ref": "#/$defs/Concept"
+                                              }
+                                            ]
+                                          }
+                                        ]
                                       },
                                       "schema:target": {
                                         "type": "object",
@@ -1318,7 +1338,7 @@
                                 "schema:additionalType": {
                                   "type": "array",
                                   "items": {
-                                    "$ref": "#/$defs/cdifConceptOrTermOrString"
+                                    "$ref": "#/$defs/additionalTypeValue"
                                   },
                                   "minItems": 1,
                                   "uniqueItems": true,
@@ -1470,7 +1490,7 @@
                             "description": "Domain-specific type classifications for this place (e.g. facility type,laboratory classification, feature type).",
                             "type": "array",
                             "items": {
-                              "$ref": "#/$defs/cdifConceptOrTermOrString"
+                              "$ref": "#/$defs/additionalTypeValue"
                             }
                           },
                           "schema:name": {
@@ -1741,7 +1761,7 @@
                       "schema:additionalType": {
                         "type": "array",
                         "items": {
-                          "$ref": "#/$defs/cdifConceptOrTermOrString"
+                          "$ref": "#/$defs/additionalTypeValue"
                         },
                         "minItems": 2,
                         "uniqueItems": true,
@@ -2078,7 +2098,7 @@
                   "schema:additionalType": {
                     "type": "array",
                     "items": {
-                      "$ref": "#/$defs/cdifConceptOrTermOrString"
+                      "$ref": "#/$defs/additionalTypeValue"
                     },
                     "minItems": 2,
                     "uniqueItems": true,
@@ -2183,7 +2203,7 @@
             "type": "array",
             "description": "Domain-specific type classification for this distribution: what KIND of thing the file is, beyond its MIME type. schema:encodingFormat says how to parse the bytes; this says what they are. A plain string is accepted, but a schema:DefinedTerm carrying schema:inDefinedTermSet is preferred where the value comes from a controlled vocabulary, so the vocabulary travels with the data rather than being asserted only in a profile.",
             "items": {
-              "$ref": "#/$defs/cdifConceptOrTermOrString"
+              "$ref": "#/$defs/additionalTypeValue"
             }
           },
           "schema:contentSize": {
@@ -2506,25 +2526,58 @@
     }
   },
   "$defs": {
-    "cdifConceptOrTermOrString": {
-      "title": "CDIF Concept-or-Term-or-String",
-      "description": "Shared shape for a CDIF property that carries either a controlled-vocabulary value or a bare string label. Wraps cdifConceptOrTerm (SKOS-concept @id-ref, schema:DefinedTerm, or inline cdif:Concept) with a plain-string alternative used for legacy or single-word labels not yet bound to a vocabulary.",
-      "anyOf": [
-        {
-          "type": "string"
+    "Identifier": {
+      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "contains": {
+            "const": "schema:PropertyValue"
+          },
+          "minItems": 1
         },
-        {
-          "description": "A SKOS concept identified by URI, a schema:DefinedTerm, or an inline cdif:Concept. Shared shape used wherever a CDIF property carries either a controlled-vocabulary reference or an inline concept definition.",
+        "schema:propertyID": {
           "anyOf": [
             {
-              "$ref": "#/$defs/ObjectReference",
-              "description": "reference to a skos concept for the data type"
+              "type": "string"
             },
             {
-              "$ref": "#/$defs/DefinedTerm"
+              "$ref": "#/$defs/ObjectReference"
+            }
+          ],
+          "description": "In this context for the schema:PropertyValue, this field is an identifier for the identifier schema, e.g. DOI, ARK.  Get values from https://registry.identifiers.org/registry/ for interoperability. URI-shape values MUST be serialized as JSON-LD IRI references ({\"@id\":\"...\"}) so they participate in RDF entailment; free-label strings remain valid as strings."
+        },
+        "schema:value": {
+          "type": "string",
+          "description": "the identifier string. E.g. 10.5066/F7VX0DMQ"
+        },
+        "schema:url": {
+          "type": "string",
+          "format": "uri",
+          "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
+        }
+      },
+      "allOf": [
+        {
+          "required": [
+            "@type"
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "schema:value"
+              ]
             },
             {
-              "$ref": "#/$defs/Concept"
+              "required": [
+                "schema:url"
+              ]
             }
           ]
         }
@@ -2544,6 +2597,77 @@
         "@id"
       ],
       "additionalProperties": false
+    },
+    "AdditionalProperty": {
+      "type": "object",
+      "title": "additionalProperty PropertyValue",
+      "description": "PropertyValue values required to define a soft-typed property with a value. ",
+      "properties": {
+        "@type": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "contains": {
+            "const": "schema:PropertyValue"
+          },
+          "minItems": 1
+        },
+        "schema:propertyID": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ObjectReference"
+              },
+              {
+                "$ref": "#/$defs/DefinedTerm"
+              }
+            ]
+          },
+          "minItems": 1,
+          "description": "identifier or name for the property concept quantified by the values in this variable slot. Multiple values can specify the property at different levels of granularity."
+        },
+        "schema:name": {
+          "type": "string"
+        },
+        "schema:value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "schema:unitCode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/DefinedTerm"
+            }
+          ]
+        },
+        "schema:unitText": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema:name",
+        "schema:value"
+      ]
     },
     "DefinedTerm": {
       "description": "schema.org Defined Term schema.\n\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:DefinedTerm is represented by a single attribute of that class type.\nThe JSON Schema implementation permits the property value to be EITHER a\nplain string (interpreted as schema:name or schema:termCode in the default\nvocabulary) OR a full schema:DefinedTerm object (with explicit @type, name,\nidentifier, termCode, inDefinedTermSet). Consumers should accept either form.\n\nNote that this differs from the cdif Concept policy: a Concept (skos:Concept)\nin CDIF profiles MUST be a controlled-vocabulary entry (object form or\n@id-reference) — plain strings are not permitted for Concept-typed values\nbecause vocabulary identity cannot be recovered from an unscoped label.\n",
@@ -2627,134 +2751,6 @@
         }
       ]
     },
-    "Identifier": {
-      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
-      "type": "object",
-      "properties": {
-        "@type": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "contains": {
-            "const": "schema:PropertyValue"
-          },
-          "minItems": 1
-        },
-        "schema:propertyID": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/ObjectReference"
-            }
-          ],
-          "description": "In this context for the schema:PropertyValue, this field is an identifier for the identifier schema, e.g. DOI, ARK.  Get values from https://registry.identifiers.org/registry/ for interoperability. URI-shape values MUST be serialized as JSON-LD IRI references ({\"@id\":\"...\"}) so they participate in RDF entailment; free-label strings remain valid as strings."
-        },
-        "schema:value": {
-          "type": "string",
-          "description": "the identifier string. E.g. 10.5066/F7VX0DMQ"
-        },
-        "schema:url": {
-          "type": "string",
-          "format": "uri",
-          "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
-        }
-      },
-      "allOf": [
-        {
-          "required": [
-            "@type"
-          ]
-        },
-        {
-          "anyOf": [
-            {
-              "required": [
-                "schema:value"
-              ]
-            },
-            {
-              "required": [
-                "schema:url"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    "AdditionalProperty": {
-      "type": "object",
-      "title": "additionalProperty PropertyValue",
-      "description": "PropertyValue values required to define a soft-typed property with a value. ",
-      "properties": {
-        "@type": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "contains": {
-            "const": "schema:PropertyValue"
-          },
-          "minItems": 1
-        },
-        "schema:propertyID": {
-          "type": "array",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/ObjectReference"
-              },
-              {
-                "$ref": "#/$defs/DefinedTerm"
-              }
-            ]
-          },
-          "minItems": 1,
-          "description": "identifier or name for the property concept quantified by the values in this variable slot. Multiple values can specify the property at different levels of granularity."
-        },
-        "schema:name": {
-          "type": "string"
-        },
-        "schema:value": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "number"
-            },
-            {
-              "type": "boolean"
-            },
-            {
-              "type": "object"
-            }
-          ]
-        },
-        "schema:unitCode": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/DefinedTerm"
-            }
-          ]
-        },
-        "schema:unitText": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "schema:name",
-        "schema:value"
-      ]
-    },
     "Organization": {
       "type": "object",
       "properties": {
@@ -2789,7 +2785,7 @@
         "schema:additionalType": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/cdifConceptOrTermOrString"
+            "$ref": "#/$defs/additionalTypeValue"
           }
         },
         "schema:name": {
@@ -3012,7 +3008,28 @@
           "minItems": 1
         },
         "schema:roleName": {
-          "$ref": "#/$defs/cdifConceptOrTermOrString"
+          "title": "CDIF Concept-or-Term-or-String",
+          "description": "Shared shape for a CDIF property that carries either a controlled-vocabulary value or a bare string label. Wraps cdifConceptOrTerm (SKOS-concept @id-ref, schema:DefinedTerm, or inline cdif:Concept) with a plain-string alternative used for legacy or single-word labels not yet bound to a vocabulary.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "description": "A SKOS concept identified by URI, a schema:DefinedTerm, or an inline cdif:Concept. Shared shape used wherever a CDIF property carries either a controlled-vocabulary reference or an inline concept definition.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ObjectReference",
+                  "description": "reference to a skos concept for the data type"
+                },
+                {
+                  "$ref": "#/$defs/DefinedTerm"
+                },
+                {
+                  "$ref": "#/$defs/Concept"
+                }
+              ]
+            }
+          ]
         },
         "schema:contributor": {
           "$ref": "#/$defs/RoleFiller"
@@ -3042,6 +3059,33 @@
         {
           "required": [
             "schema:participant"
+          ]
+        }
+      ]
+    },
+    "additionalTypeValue": {
+      "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/ObjectReference"
+        },
+        {
+          "$ref": "#/$defs/DefinedTerm"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Concept"
+            },
+            {
+              "type": "object",
+              "required": [
+                "@id"
+              ]
+            }
           ]
         }
       ]
@@ -3557,7 +3601,7 @@
           "description": "Component type classification.",
           "type": "array",
           "items": {
-            "$ref": "#/$defs/cdifConceptOrTermOrString"
+            "$ref": "#/$defs/additionalTypeValue"
           }
         },
         "schema:additionalProperty": {
@@ -3808,7 +3852,7 @@
                 "description": "Domain-specific type classifications. Should include a scientific instrument type URI (e.g. wd:Q3099911 for Wikidata scientific instrument).",
                 "type": "array",
                 "items": {
-                  "$ref": "#/$defs/cdifConceptOrTermOrString"
+                  "$ref": "#/$defs/additionalTypeValue"
                 },
                 "minItems": 1
               },
@@ -3969,8 +4013,28 @@
                       "minItems": 1
                     },
                     "schema:linkRelationship": {
-                      "$ref": "#/$defs/cdifConceptOrTermOrString",
-                      "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for."
+                      "title": "CDIF Concept-or-Term-or-String",
+                      "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "description": "A SKOS concept identified by URI, a schema:DefinedTerm, or an inline cdif:Concept. Shared shape used wherever a CDIF property carries either a controlled-vocabulary reference or an inline concept definition.",
+                          "anyOf": [
+                            {
+                              "$ref": "#/$defs/ObjectReference",
+                              "description": "reference to a skos concept for the data type"
+                            },
+                            {
+                              "$ref": "#/$defs/DefinedTerm"
+                            },
+                            {
+                              "$ref": "#/$defs/Concept"
+                            }
+                          ]
+                        }
+                      ]
                     },
                     "schema:target": {
                       "type": "object",
@@ -4331,7 +4395,7 @@
         "schema:additionalType": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/cdifConceptOrTermOrString"
+            "$ref": "#/$defs/additionalTypeValue"
           },
           "description": "Further classification of this step: an @id reference to a concept (e.g. an activity in the CDIF provenance activity vocabulary, https://w3id.org/cdif/concepts/provenance/activity/), a schema:DefinedTerm, or a string label (e.g. bios:LabProcess for a wet-lab step, schema:CreateAction for a step that produces something)."
         },
