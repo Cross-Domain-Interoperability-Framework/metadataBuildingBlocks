@@ -70,8 +70,9 @@ TERM = re.compile(r"^cdif:([A-Za-z_][A-Za-z0-9_]*)$")
 # walker that stops seeing real declarations fails the self-test instead of
 # quietly reporting a smaller vocabulary.
 KNOWN_CLASSES = [
-    "cdif:EnumerationDomain", "cdif:ForeignKey", "cdif:Key",
-    "cdif:LocatorMapping", "cdif:PhysicalMapping", "cdif:SentinelValueDomain",
+    "cdif:EnumerationDomain", "cdif:ForeignKey",
+    "cdif:LocatorMapping", "cdif:PhysicalMapping", "cdif:PrimaryKey",
+    "cdif:SentinelValueDomain",
     "cdif:SubstantiveValueDomain", "cdif:TextMapping",
 ]
 

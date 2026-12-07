@@ -303,7 +303,7 @@ else:
       'cdif:has_PrimaryKey':
         description: >-
           Variables in the structure that uniquely identify a record: an inline
-          cdif:Key or an @id reference to one, so a dataset-level and a
+          cdif:PrimaryKey or an @id reference to one, so a dataset-level and a
           structure-level key can be one node (review IG-1.5-pkRef).
         anyOf:
         - '$ref': '#/$defs/PrimaryKey'
@@ -385,7 +385,7 @@ else:
       'cdif:has_PrimaryKey':
         description: >-
           Variables in the structure that uniquely identify a record: an inline
-          cdif:Key or an @id reference to one, so a dataset-level and a
+          cdif:PrimaryKey or an @id reference to one, so a dataset-level and a
           structure-level key can be one node (review IG-1.5-pkRef).
         anyOf:
         - '$ref': '#/$defs/PrimaryKey'
@@ -437,7 +437,7 @@ else:
       'cdif:has_PrimaryKey':
         description: >-
           Variables in the structure that uniquely identify a record: an inline
-          cdif:Key or an @id reference to one, so a dataset-level and a
+          cdif:PrimaryKey or an @id reference to one, so a dataset-level and a
           structure-level key can be one node (review IG-1.5-pkRef).
         anyOf:
         - '$ref': '#/$defs/PrimaryKey'
@@ -464,7 +464,7 @@ else:
       this is a CDIF simplification, not the DDI-CDI shape. DDI-CDI composes a foreign key from cdi:ForeignKeyComponent
       nodes, each with cdi:correspondsTo and cdi:references; this form composes the variables directly,
       each carrying cdif:position. The prefix is what makes that divergence visible, and it matches the
-      sibling cdif:Key. Until 2026-09-05 the definition required 'cdif:isComposedOf' while declaring
+      sibling cdif:PrimaryKey. Until 2026-09-05 the definition required 'cdif:isComposedOf' while declaring
       'cdi:isComposedOf', so it could only be satisfied by an undeclared and therefore unconstrained property.
     properties:
       '@type':
@@ -482,7 +482,7 @@ else:
         minItems: 1
         description: >-
           Ordered list of cdi:ComponentPosition wrappers, one per key component, matching the sibling
-          cdif:Key. The position sits on the wrapper rather than on the variable, and that is load-bearing:
+          cdif:PrimaryKey. The position sits on the wrapper rather than on the variable, and that is load-bearing:
           an earlier form required cdif:position on the item itself, which made the objectReference branch
           unsatisfiable, because objectReference is sealed with additionalProperties false. A key could
           then only be written by inlining whole variables, duplicating what schema:variableMeasured already
@@ -526,20 +526,18 @@ else:
         description: references a primary key in a different dataset
         '$ref': '../../../cdifDataType/objectReference/schema.yaml'
     # A foreign key that references nothing is not a foreign key; cdif:references_PrimaryKey
-    # is what distinguishes this from a cdif:Key and so is required.
+    # is what distinguishes this from a cdif:PrimaryKey and so is required.
     required:
     - '@type'
     - 'cdif:isComposedOf'
     - 'cdif:references_PrimaryKey'
   PrimaryKey:
-    # Was a full class definition typed cdif:PrimaryKey, structurally identical to
-    # cdifKey apart from the type token and a cdi:value minimum. Two classes for one
-    # concept meant a document with both a dataset-level cdif:has_PrimaryKey and a
-    # structure-level cdif:has_PrimaryKey wrote the same key twice, as differently
-    # typed nodes, with nothing relating them. cdifKey is the survivor because five
-    # ddiProperties blocks $ref it and those are canonical.
+    # One class for both levels: a document with a dataset-level and a structure-level
+    # key can use one node for both. The definition lives in cdifKey because
+    # cdifDataDescription uses it too, and a $ref from there into this module would
+    # pull this module's SHACL into the data description profile.
     description: >-
-      Set of variables that uniquely identify a data instance. The same cdif:Key as
+      Set of variables that uniquely identify a data instance. The same cdif:PrimaryKey as
       cdif:has_PrimaryKey takes at dataset level, so a structure-level key and a
       dataset-level key can be one node referenced twice.
     '$ref': '../../../cdifDataType/cdifKey/schema.yaml'

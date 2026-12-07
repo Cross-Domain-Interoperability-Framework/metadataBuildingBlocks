@@ -471,11 +471,14 @@ their refs are resolved over the network at their build time, not ours.
   definitions of the name now permit a bare reference (the eleven canonical `ddiProperties` ones
   via `ddicdiDataTypes#/$defs/id-reference`, which is exactly `{@id}`). Narrow any new
   `cdi:indexes` the same way or that collapse starts destroying data.
-  `$defs/PrimaryKey` in `cdifDataStructure` is now a `$ref` to `cdifKey`: the two were structurally
-  identical apart from the type token and a `cdi:value` minimum, and **`cdif:PrimaryKey` no longer
-  exists as a class** -- nodes are `cdif:Key`, so a dataset-level and a structure-level key can be
-  one node referenced twice. `cdifKey` is the survivor because five `ddiProperties` blocks `$ref`
-  it. `cdif:ForeignKey` stays separate: `cdif:references` is a real difference, and it is now
+  `$defs/PrimaryKey` in `cdifDataStructure` is a `$ref` to `cdifKey`, and **the one key class is
+  `cdif:PrimaryKey`**, so a dataset-level and a structure-level key can be one node referenced
+  twice. It was typed `cdif:Key` from 2026-09-25 to 2026-12-07 and renamed because DDI-CDI's `Key`
+  means something else (data instances, not the components that identify them). The block keeps the
+  name `cdifKey`: `cdifDataDescription` uses it too, and a `$ref` from there into
+  `cdifDataStructure` would pull that module's SHACL, conformance advisory included, into the data
+  description bundle.
+  `cdif:ForeignKey` stays separate: `cdif:references` is a real difference, and it is now
   required, as are `cdi:indexes` and `cdi:value` on its wrappers (until 2026-09-25 only `@type`
   was, so a wrapper naming no variable and no position validated). `cdi:value` is `minimum: 1,
   default: 1` everywhere; the "0- or 1-based" latitude `cdifKey` used to document was never
