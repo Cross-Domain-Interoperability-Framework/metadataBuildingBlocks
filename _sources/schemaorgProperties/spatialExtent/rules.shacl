@@ -5,6 +5,7 @@
 @prefix schema:      <http://schema.org/>.
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
 @prefix geosparql:   <http://www.opengis.net/ont/geosparql#> .
+@prefix sf:          <http://www.opengis.net/ont/sf#> .
 
 
 # A Place must be identified one of four ways. Was cdifd:spatialExtentProperty until
@@ -85,6 +86,16 @@ cdifd:geometryWktShape
         sh:datatype geosparql:wktLiteral ;
         sh:severity sh:Warning ;
         sh:message "geosparql:asWKT should be a geosparql:wktLiteral: write it as {\"@type\": \"geosparql:wktLiteral\", \"@value\": \"...\"}, with @type a single string. An array @type does not produce a wktLiteral in RDF." ;
+    ];
+    # The schema leaves @type unchecked, so this is a Warning (toolkit decision
+    # D50, accepted in part).
+    sh:property [
+        sh:path rdf:type ;
+        sh:minCount 1 ;
+        sh:in ( sf:Point sf:LineString sf:Polygon sf:MultiPoint sf:MultiLineString
+                sf:MultiPolygon sf:GeometryCollection ) ;
+        sh:severity sh:Warning ;
+        sh:message "A geometry should be typed with one of sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon or sf:GeometryCollection." ;
     ] .
 
 cdifd:geoCoordinatesNode
