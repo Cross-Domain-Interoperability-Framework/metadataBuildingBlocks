@@ -110,16 +110,18 @@ cdifd:CDIFDatasetMandatoryShape a sh:NodeShape ;
               # individually accessible". The only way to satisfy it was to
               # invent metadata for a file nobody can fetch.
               #
-              # Scoped to parts of a DISTRIBUTION rather than to every object
-              # of schema:hasPart, deliberately: hasPart carries several
-              # different meanings in CDIF, and a member dataset of a
-              # collection IS an independently documented resource that should
-              # still be held to these requirements. Only a component of a
-              # packaged download is not. Same discipline as the exclusions
-              # above -- the documented resource is never reached this way.
+              # Member datasets of a collection are a separate case, below.
               FILTER NOT EXISTS {
                 ?dsd schema:distribution ?dist .
                 ?dist schema:hasPart ?this .
+              }
+              # Not a member dataset of a collection: cdifCore's CDIFCollectionMemberShape
+              # states what a member needs.
+              FILTER NOT EXISTS {
+                ?coll schema:hasPart ?this .
+                { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
+                FILTER NOT EXISTS { ?coll a schema:DataDownload }
+                FILTER( EXISTS { ?coll schema:subjectOf ?collRecord } || NOT EXISTS { ?this schema:subjectOf ?ownRecord } )
               }
             }
           """ ;
@@ -141,10 +143,43 @@ cdifd:CDIFDatasetMandatoryShape a sh:NodeShape ;
 		cdifd:datasetSubjectOfProperty
 .
 
+cdifd:CDIFCollectionMemberShape a sh:NodeShape ;
+# A dataset that is a part of a collection (D69, 2026-12-07). It must be independently
+# accessible and identified, but needs no dateModified and no catalog record.
+# description, creator and keywords stay recommended.
+    sh:target [
+      a sh:SPARQLTarget ;
+      sh:select """
+        PREFIX schema: <http://schema.org/>
+        PREFIX dcat: <http://www.w3.org/ns/dcat#>
+        SELECT DISTINCT ?this
+        WHERE {
+          ?this a schema:Dataset .
+          MINUS { ?this schema:additionalType dcat:CatalogRecord . }
+          ?coll schema:hasPart ?this .
+          { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
+          FILTER NOT EXISTS { ?coll a schema:DataDownload }
+          FILTER( EXISTS { ?coll schema:subjectOf ?collRecord } || NOT EXISTS { ?this schema:subjectOf ?ownRecord } )
+        }
+      """ ;
+    ] ;
+    sh:nodeKind sh:IRI ;
+    sh:message "A Dataset that is part of a collection must have an @id that is a URI (IRI)" ;
+    sh:property
+        cdifd:resourceIdentifierProperty,
+        cdifd:nameProperty,
+        cdifd:rightsProperty,
+        cdifd:accessProperty,
+        cdifd:descriptionProperty,
+        cdifd:creatorProperty,
+        cdifd:creatorValueProperty,
+        cdifd:creatorListMemberProperty,
+        cdifd:keywordsProperty
+    .
+
 cdifd:datasetSubjectOfProperty
 # The schema requires schema:subjectOf at the root (review SH-2.1-subjectOf).
-# Warning, not Violation, because CDIFDatasetMandatoryShape also selects member
-# datasets of a collection, which the schema's root-level rule does not reach.
+# Members of a collection are not selected: they need no catalog record.
     a sh:PropertyShape ;
     sh:path schema:subjectOf ;
     sh:minCount 1 ;
