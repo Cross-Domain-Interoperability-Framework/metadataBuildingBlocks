@@ -531,7 +531,7 @@
           "description": "Further type classification (e.g. File, Dataset, PropertyValue, DataType)",
           "type": "array",
           "items": {
-            "$ref": "#/$defs/CdifConceptOrTermOrString"
+            "$ref": "#/$defs/additionalTypeValue"
           }
         },
         "schema:encodingFormat": {
@@ -1199,6 +1199,33 @@
         "skos:prefLabel",
         "skos:definition",
         "skos:inScheme"
+      ]
+    },
+    "additionalTypeValue": {
+      "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/ObjectReference"
+        },
+        {
+          "$ref": "#/$defs/DefinedTerm"
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Concept"
+            },
+            {
+              "type": "object",
+              "required": [
+                "@id"
+              ]
+            }
+          ]
+        }
       ]
     },
     "LanguageTaggedValue": {
