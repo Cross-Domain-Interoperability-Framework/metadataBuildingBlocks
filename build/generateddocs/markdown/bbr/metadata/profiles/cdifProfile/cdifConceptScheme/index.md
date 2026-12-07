@@ -162,7 +162,7 @@ properties:
       schema:additionalType:
         type: array
         items:
-          $ref: '#/$defs/cdifConceptOrTermOrString'
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue
         contains:
           type: object
           additionalProperties: false
@@ -201,8 +201,6 @@ required:
 - skos:hasTopConcept
 - schema:subjectOf
 $defs:
-  cdifConceptOrTermOrString:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
   cdifConcept:
     type: object
     properties:
@@ -309,7 +307,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifConceptScheme
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-04'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

@@ -1245,7 +1245,7 @@ allOf:
         (an XAS analysis event).
       type: array
       items:
-        $ref: '#/$defs/cdifConceptOrTermOrString'
+        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue
       contains:
         type: object
         additionalProperties: false
@@ -1349,8 +1349,6 @@ allOf:
       $ref: '#/$defs/Sample'
       x-jsonld-id: http://schema.org/object
 $defs:
-  cdifConceptOrTermOrString:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
   Identifier:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
   Sample:

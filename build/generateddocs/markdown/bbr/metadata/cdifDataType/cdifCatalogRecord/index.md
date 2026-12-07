@@ -388,7 +388,7 @@ properties:
       class, so it would not mark the node as a catalog record. Other types may be
       added.'
     items:
-      $ref: '#/$defs/cdifConceptOrTermOrString'
+      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue
     contains:
       type: object
       additionalProperties: false
@@ -474,8 +474,6 @@ required:
 - '@type'
 - '@id'
 $defs:
-  cdifConceptOrTermOrString:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
   Identifier:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
   Person:
@@ -492,7 +490,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifCatalogRecord
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.2'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

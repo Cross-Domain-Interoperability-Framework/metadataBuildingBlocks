@@ -1450,7 +1450,7 @@ properties:
       that apply to this metadata.
     type: array
     items:
-      $ref: '#/$defs/cdifConceptOrTermOrString'
+      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue
     x-jsonld-id: http://schema.org/additionalType
   schema:sameAs:
     description: Other identifiers for the dataset, as IRI references, literal strings,

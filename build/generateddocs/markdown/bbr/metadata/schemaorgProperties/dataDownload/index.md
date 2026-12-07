@@ -513,7 +513,7 @@ properties:
       the value comes from a controlled vocabulary, so the vocabulary travels with
       the data rather than being asserted only in a profile.'
     items:
-      $ref: '#/$defs/cdifConceptOrTermOrString'
+      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue
     x-jsonld-id: http://schema.org/additionalType
   schema:contentSize:
     type: string
@@ -630,16 +630,13 @@ allOf:
   else:
     required:
     - schema:hasPart
-$defs:
-  cdifConceptOrTermOrString:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
 x-jsonld-prefixes:
   schema: http://schema.org/
 x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.dataDownload
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

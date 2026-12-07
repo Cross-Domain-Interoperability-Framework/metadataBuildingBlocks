@@ -1969,7 +1969,7 @@ properties:
       instrument type URI (e.g. wd:Q3099911 for Wikidata scientific instrument).
     type: array
     items:
-      $ref: '#/$defs/cdifConceptOrTermOrString'
+      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue
     minItems: 1
     x-jsonld-id: http://schema.org/additionalType
   schema:name:
@@ -2125,8 +2125,6 @@ required:
 - '@type'
 - schema:name
 $defs:
-  cdifConceptOrTermOrString:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
   Identifier:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
   Organization:
@@ -2244,7 +2242,7 @@ $defs:
         description: Component type classification.
         type: array
         items:
-          $ref: '#/$defs/cdifConceptOrTermOrString'
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue
         x-jsonld-id: http://schema.org/additionalType
       schema:additionalProperty:
         type: array
@@ -2299,7 +2297,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.instrument
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.2'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

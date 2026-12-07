@@ -520,7 +520,7 @@ $defs:
           DataType)
         type: array
         items:
-          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue
         x-jsonld-id: http://schema.org/additionalType
       schema:encodingFormat:
         description: MIME type or URL for expected data format
@@ -717,7 +717,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.bioschemasProperties.cdifBioschemasProperties
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

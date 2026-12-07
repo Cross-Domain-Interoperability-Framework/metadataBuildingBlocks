@@ -590,7 +590,7 @@ properties:
       type,laboratory classification, feature type).
     type: array
     items:
-      $ref: '#/$defs/cdifConceptOrTermOrString'
+      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue
     x-jsonld-id: http://schema.org/additionalType
   schema:name:
     description: A place name for the location, either as a string or a DefinedTerm
@@ -750,8 +750,6 @@ anyOf:
 - required:
   - geosparql:hasGeometry
 $defs:
-  cdifConceptOrTermOrString:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
   DefinedTerm:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml
   Identifier:

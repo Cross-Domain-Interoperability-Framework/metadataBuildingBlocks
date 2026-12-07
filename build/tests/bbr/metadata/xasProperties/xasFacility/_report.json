@@ -65,7 +65,7 @@
               "exception": "ValidationError",
               "errorMessage": "42 is not of type 'array'",
               "isError": true,
-              "message": "ValidationError: 42 is not of type 'array'\n\nFailed validating 'type' in schema['allOf'][0]['properties']['schema:additionalType']:\n    {'description': 'Domain-specific type classifications for this place '\n                    '(e.g. facility type,laboratory classification, '\n                    'feature type).',\n     'type': 'array',\n     'items': {'$ref': '#/$defs/cdifConceptOrTermOrString'},\n     'x-jsonld-id': 'http://schema.org/additionalType'}\n\nOn instance['schema:additionalType']:\n    42"
+              "message": "ValidationError: 42 is not of type 'array'\n\nFailed validating 'type' in schema['allOf'][0]['properties']['schema:additionalType']:\n    {'description': 'Domain-specific type classifications for this place '\n                    '(e.g. facility type,laboratory classification, '\n                    'feature type).',\n     'type': 'array',\n     'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue'},\n     'x-jsonld-id': 'http://schema.org/additionalType'}\n\nOn instance['schema:additionalType']:\n    42"
             }
           ]
         },
@@ -196,7 +196,7 @@
             {
               "op": "shacl-report",
               "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
-              "graph": "@prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode 42 ;\n            sh:resultMessage \"schema:additionalType value looks like a URI or CURIE (prefix:localname) but is serialized as a string literal. Serialize URI values as JSON-LD IRI references: {\\\"@id\\\":\\\"...\\\"}. Free-label strings like 'MaterialSample' remain valid as strings; schema:DefinedTerm objects are also permitted.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:OrConstraintComponent ;\n            sh:sourceShape cdifd:AdditionalTypeUriShouldBeIRIShape ;\n            sh:value 42 ] .\n\n",
+              "graph": "@prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode 42 ;\n            sh:resultMessage \"schema:additionalType must be a JSON-LD IRI reference, a schema:DefinedTerm, or a label string that does not look like a URI or CURIE. Write a URI or CURIE as {\\\"@id\\\":\\\"...\\\"}; an inline skos:Concept needs an @id.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:OrConstraintComponent ;\n            sh:sourceShape cdifd:AdditionalTypeUriShouldBeIRIShape ;\n            sh:value 42 ] .\n\n",
               "isError": false,
               "message": "Validation result for _sources/schemaorgProperties/identifier/rules.shacl: 1 violation"
             },
@@ -209,11 +209,11 @@
               "sourceShape": "https://cdif.org/validation/0.1/shacl#AdditionalTypeUriShouldBeIRIShape",
               "sourceShapeDescription": "cdifd:AdditionalTypeUriShouldBeIRIShape",
               "value": "\"42\"^^xsd:integer",
-              "resultMessage": "schema:additionalType value looks like a URI or CURIE (prefix:localname) but is serialized as a string literal. Serialize URI values as JSON-LD IRI references: {\"@id\":\"...\"}. Free-label strings like 'MaterialSample' remain valid as strings; schema:DefinedTerm objects are also permitted.",
+              "resultMessage": "schema:additionalType must be a JSON-LD IRI reference, a schema:DefinedTerm, or a label string that does not look like a URI or CURIE. Write a URI or CURIE as {\"@id\":\"...\"}; an inline skos:Concept needs an @id.",
               "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
               "isError": true,
               "severity": "error",
-              "message": "Violation (sh:OrConstraintComponent):\n  Source shape: cdifd:AdditionalTypeUriShouldBeIRIShape\n  Focus node: 42\n  Value: \"42\"^^xsd:integer\n  Message: schema:additionalType value looks like a URI or CURIE (prefix:localname) but is serialized as a string literal. Serialize URI values as JSON-LD IRI references: {\"@id\":\"...\"}. Free-label strings like 'MaterialSample' remain valid as strings; schema:DefinedTerm objects are also permitted."
+              "message": "Violation (sh:OrConstraintComponent):\n  Source shape: cdifd:AdditionalTypeUriShouldBeIRIShape\n  Focus node: 42\n  Value: \"42\"^^xsd:integer\n  Message: schema:additionalType must be a JSON-LD IRI reference, a schema:DefinedTerm, or a label string that does not look like a URI or CURIE. Write a URI or CURIE as {\"@id\":\"...\"}; an inline skos:Concept needs an @id."
             },
             {
               "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",

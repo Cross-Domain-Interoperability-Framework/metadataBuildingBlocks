@@ -728,7 +728,7 @@ allOf:
     schema:additionalType:
       type: array
       items:
-        $ref: '#/$defs/cdifConceptOrTermOrString'
+        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue
       minItems: 1
       uniqueItems: true
       contains:
@@ -744,9 +744,6 @@ allOf:
       x-jsonld-id: http://schema.org/additionalType
   required:
   - schema:additionalType
-$defs:
-  cdifConceptOrTermOrString:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
 x-jsonld-prefixes:
   schema: http://schema.org/
   wd: https://www.wikidata.org/entity/
@@ -755,7 +752,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.xasProperties.xasInstrument
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.0'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

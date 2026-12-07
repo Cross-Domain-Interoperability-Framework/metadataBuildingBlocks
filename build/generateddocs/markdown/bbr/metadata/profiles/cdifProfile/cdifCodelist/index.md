@@ -209,7 +209,7 @@ $defs:
           schema:additionalType:
             type: array
             items:
-              $ref: '#/$defs/cdifConceptOrTermOrString'
+              $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue
             contains:
               type: object
               additionalProperties: false
@@ -257,8 +257,6 @@ $defs:
     - schema:identifier
     - schema:dateModified
     - skos:hasTopConcept
-  cdifConceptOrTermOrString:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
   CdifCodelistConcept:
     description: A SKOS Concept constrained for CDIF codelist use. Must be typed skos:Concept
       and have a resolvable @id, skos:inScheme, skos:notation, and skos:prefLabel.
@@ -375,7 +373,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-07'
 
 ```
 

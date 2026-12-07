@@ -519,8 +519,6 @@ properties:
 required:
 - schema:subjectOf
 $defs:
-  cdifConceptOrTermOrString:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
   Person:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml
   Organization:
@@ -666,7 +664,7 @@ $defs:
             is accepted; a schema:DefinedTerm carrying schema:inDefinedTermSet is
             preferred where the value comes from a controlled vocabulary.'
           items:
-            $ref: '#/$defs/cdifConceptOrTermOrString'
+            $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue
         schema:contentSize:
           type: string
           description: File size of this component, preferably a byte count (e.g.
