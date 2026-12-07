@@ -138,3 +138,59 @@ cdifd:CDIFIdentifierTypeTermShape
 		];
 	sh:message "A DefinedTerm used as a schema:propertyID should have a schema:identifier." 
 	.
+
+
+# The next two shapes apply to every schema:additionalType and schema:propertyID
+# value. They live in this file because every profile's bundle reaches it; until
+# 2026-12-07 they were in additionalProperty, which Core, Discovery, Data
+# Description and Data Structure do not reach.
+cdifd:AdditionalTypeUriShouldBeIRIShape
+# JSON-LD semantic policy: if a schema:additionalType value looks like a URI or
+# CURIE (matches "prefix:localname" or full IRI), it must be serialized as an
+# IRI reference (in JSON-LD: {"@id": "..."}), not as a string literal.
+# Free-label strings (e.g. "MaterialSample") are permitted as strings, and
+# schema:DefinedTerm objects (blank node or named IRI) are also permitted.
+    a sh:NodeShape ;
+    sh:targetObjectsOf schema:additionalType ;
+    sh:or (
+        # OK: it's an IRI reference (RDF IRI node)
+        [ sh:nodeKind sh:IRI ]
+        # OK: it's a schema:DefinedTerm object (any node kind)
+        [ sh:class schema:DefinedTerm ]
+        # OK: it's a string literal that does NOT look like a URI or CURIE
+        [
+            sh:datatype xsd:string ;
+            sh:not [
+                sh:pattern "^[A-Za-z][A-Za-z0-9+.\\-]*:[^\\s\"]+$"
+            ]
+        ]
+    ) ;
+    sh:severity sh:Violation ;
+    sh:message "schema:additionalType value looks like a URI or CURIE (prefix:localname) but is serialized as a string literal. Serialize URI values as JSON-LD IRI references: {\"@id\":\"...\"}. Free-label strings like 'MaterialSample' remain valid as strings; schema:DefinedTerm objects are also permitted." .
+
+
+cdifd:PropertyIDUriShouldBeIRIShape
+# JSON-LD semantic policy: if a schema:propertyID value looks like a URI or
+# CURIE (matches the RFC 3986 scheme-like pattern "prefix:localname"), it
+# must be serialized as an IRI reference (in JSON-LD: {"@id": "..."}),
+# not as a string literal. Free-label strings (e.g. "temperature") are
+# permitted as strings. Purpose: strings that look like URIs but are
+# serialized as literals do NOT participate in RDF entailment as
+# resource references, which defeats interoperability.
+    a sh:NodeShape ;
+    sh:targetObjectsOf schema:propertyID ;
+    sh:or (
+        # OK: it's an IRI reference (RDF IRI node)
+        [ sh:nodeKind sh:IRI ]
+        # OK: it's a schema:DefinedTerm blank node/object
+        [ sh:class schema:DefinedTerm ]
+        # OK: it's a string literal that does NOT look like a URI or CURIE
+        [
+            sh:datatype xsd:string ;
+            sh:not [
+                sh:pattern "^[A-Za-z][A-Za-z0-9+.\\-]*:[^\\s\"]+$"
+            ]
+        ]
+    ) ;
+    sh:severity sh:Violation ;
+    sh:message "schema:propertyID value looks like a URI or CURIE (prefix:localname) but is serialized as a string literal. Serialize URI values as JSON-LD IRI references: {\"@id\":\"...\"}. Free-label strings like 'temperature' remain valid as strings." .

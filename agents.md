@@ -434,7 +434,7 @@ schema:propertyID:
 
 For `schema:additionalType`, the shape is widened at `items` to accept either a bare string or an `{"@id": "…"}` object. Required-value `contains` checks in the XAS profile schemas (source, monochromator, beamline, monochromator-crystal, monitor, analysisevent, facility) all require the object form. The base `schemaorgProperties/instrument/schema.yaml` was widened so peer-instrument `additionalType` can carry `{"@id":}` items. Widened files: `schemaorg/instrument`, `xasProperties/xasFacility`, `xasInstrument`, `xasGeneratedBy`, `xasSample`.
 
-**SHACL layer** — two shapes in `schemaorgProperties/additionalProperty/rules.shacl`:
+**SHACL layer** — two shapes in `schemaorgProperties/identifier/rules.shacl`. They apply to every profile, because every profile's bundle reaches that file (moved there 2026-12-07 from `additionalProperty`, which Core, Discovery, Data Description and Data Structure do not reach):
 
 - `cdifd:PropertyIDUriShouldBeIRIShape` — targets `schema:propertyID` object values; fails when the value is a string literal matching `^[A-Za-z][A-Za-z0-9+.\-]*:[^\s"]+$`.
 - `cdifd:AdditionalTypeUriShouldBeIRIShape` — same pattern for `schema:additionalType`.
