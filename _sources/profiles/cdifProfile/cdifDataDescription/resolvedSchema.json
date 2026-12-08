@@ -1266,7 +1266,7 @@
                                             "schema:additionalType": {
                                               "type": "array",
                                               "items": {
-                                                "$ref": "#/$defs/additionalTypeValue"
+                                                "$ref": "#/$defs/ObjectReference"
                                               },
                                               "contains": {
                                                 "type": "object",
@@ -1813,7 +1813,7 @@
                                           "schema:additionalType": {
                                             "type": "array",
                                             "items": {
-                                              "$ref": "#/$defs/additionalTypeValue"
+                                              "$ref": "#/$defs/ObjectReference"
                                             },
                                             "contains": {
                                               "type": "object",
@@ -3396,33 +3396,6 @@
         "skos:inScheme"
       ]
     },
-    "additionalTypeValue": {
-      "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "$ref": "#/$defs/ObjectReference"
-        },
-        {
-          "$ref": "#/$defs/DefinedTerm"
-        },
-        {
-          "allOf": [
-            {
-              "$ref": "#/$defs/Concept"
-            },
-            {
-              "type": "object",
-              "required": [
-                "@id"
-              ]
-            }
-          ]
-        }
-      ]
-    },
     "Statistic": {
       "title": "Statistic",
       "description": "DDI-CDI Statistic dataType — a single computed value (mean, count, median, etc.). A value object with no identity; appears inline inside a cdif:statistic array.",
@@ -3562,7 +3535,31 @@
                 "schema:additionalType": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/$defs/additionalTypeValue"
+                    "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "$ref": "#/$defs/ObjectReference"
+                      },
+                      {
+                        "$ref": "#/$defs/DefinedTerm"
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "$ref": "#/$defs/Concept"
+                          },
+                          {
+                            "type": "object",
+                            "required": [
+                              "@id"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
                   }
                 },
                 "schema:name": {
@@ -3749,7 +3746,31 @@
             "schema:additionalType": {
               "type": "array",
               "items": {
-                "$ref": "#/$defs/additionalTypeValue"
+                "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ObjectReference"
+                  },
+                  {
+                    "$ref": "#/$defs/DefinedTerm"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/Concept"
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "@id"
+                        ]
+                      }
+                    ]
+                  }
+                ]
               }
             },
             "schema:name": {
