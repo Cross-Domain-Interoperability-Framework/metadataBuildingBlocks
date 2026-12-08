@@ -386,9 +386,9 @@ properties:
       the IRI reference {"@id": "dcat:CatalogRecord"}. The string "dcat:CatalogRecord"
       does not count: in JSON-LD a string is a literal, not the dcat:CatalogRecord
       class, so it would not mark the node as a catalog record. Other types may be
-      added.'
+      added, also as IRI references.'
     items:
-      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue
+      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     contains:
       type: object
       additionalProperties: false
@@ -506,11 +506,11 @@ Links to the schema:
 {
   "@context": {
     "schema": "http://schema.org/",
-    "skos": "http://www.w3.org/2004/02/skos/core#",
     "ex": "https://example.org/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "dcterms": "http://purl.org/dc/terms/",
     "dcat": "http://www.w3.org/ns/dcat#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
     "@version": 1.1
   }
 }
