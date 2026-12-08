@@ -1182,10 +1182,21 @@
         },
         "schema:additionalType": {
           "type": "array",
-          "description": "Additional type assertions for the catalog record node. Must include the IRI reference {\"@id\": \"dcat:CatalogRecord\"}. The string \"dcat:CatalogRecord\" does not count: in JSON-LD a string is a literal, not the dcat:CatalogRecord class, so it would not mark the node as a catalog record. Other types may be added.",
+          "description": "Additional type assertions for the catalog record node. Must include the IRI reference {\"@id\": \"dcat:CatalogRecord\"}. The string \"dcat:CatalogRecord\" does not count: in JSON-LD a string is a literal, not the dcat:CatalogRecord class, so it would not mark the node as a catalog record. Other types may be added, also as IRI references.",
           "items": {
-            "type": "string",
-            "description": "Additional type URI or label"
+            "title": "Object Reference",
+            "description": "A reference to a node defined elsewhere, by its @id.",
+            "type": "object",
+            "properties": {
+              "@id": {
+                "type": "string",
+                "description": "resolvable @id of the referenced node"
+              }
+            },
+            "required": [
+              "@id"
+            ],
+            "additionalProperties": false
           }
         },
         "@id": {
