@@ -527,7 +527,7 @@ quality measurements.
             "@type": [
               "cdi:IdentifierComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "ex:var-sampleID"
             }
           },
@@ -535,7 +535,7 @@ quality measurements.
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "ex:var-concentration"
             }
           },
@@ -543,7 +543,7 @@ quality measurements.
             "@type": [
               "cdi:AttributeComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "ex:var-uncertainty"
             }
           }
@@ -1746,7 +1746,7 @@ quality measurements.
             "@type": [
               "cdi:IdentifierComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "ex:var-sampleID"
             }
           },
@@ -1754,7 +1754,7 @@ quality measurements.
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "ex:var-concentration"
             }
           },
@@ -1762,7 +1762,7 @@ quality measurements.
             "@type": [
               "cdi:AttributeComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "ex:var-uncertainty"
             }
           }
@@ -2624,11 +2624,11 @@ ex:activity-geochem-analysis a schema1:Action,
 
 ex:geochem-detailed-structure a cdi:WideDataStructure ;
     cdif:hasDataStructureComponent [ a cdi:IdentifierComponent ;
-            cdif:isDefinedByRepresentedVariable ex:var-sampleID ],
+            cdif:isDefinedByVariable ex:var-sampleID ],
         [ a cdi:MeasureComponent ;
-            cdif:isDefinedByRepresentedVariable ex:var-concentration ],
+            cdif:isDefinedByVariable ex:var-concentration ],
         [ a cdi:AttributeComponent ;
-            cdif:isDefinedByRepresentedVariable ex:var-uncertainty ] .
+            cdif:isDefinedByVariable ex:var-uncertainty ] .
 
 ex:ieda-catalog a schema1:DataCatalog ;
     schema1:name "IEDA Data Catalog" ;

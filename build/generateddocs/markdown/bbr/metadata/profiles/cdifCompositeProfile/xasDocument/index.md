@@ -194,7 +194,7 @@ Example CDIF XAS metadata, not real values.
             "@type": [
               "cdi:IdentifierComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -208,7 +208,7 @@ Example CDIF XAS metadata, not real values.
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "#i0"
             }
           },
@@ -216,7 +216,7 @@ Example CDIF XAS metadata, not real values.
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "#itrans"
             }
           }
@@ -1078,7 +1078,7 @@ Example CDIF XAS metadata, not real values.
             "@type": [
               "cdi:IdentifierComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -1092,7 +1092,7 @@ Example CDIF XAS metadata, not real values.
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "#i0"
             }
           },
@@ -1100,7 +1100,7 @@ Example CDIF XAS metadata, not real values.
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "#itrans"
             }
           }
@@ -1853,12 +1853,12 @@ xas:487y54 a schema1:Dataset,
             cdif:isStructuredBy [ a cdi:WideDataStructure ;
                     cdif:arrayBase 1 ;
                     cdif:commentPrefix "#" ;
-                    cdif:hasDataStructureComponent [ a cdi:MeasureComponent ;
-                            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#itrans> ],
-                        [ a cdi:IdentifierComponent ;
-                            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#rv-energy> ],
+                    cdif:hasDataStructureComponent [ a cdi:IdentifierComponent ;
+                            cdif:isDefinedByVariable <file:///github/workspace/#rv-energy> ],
                         [ a cdi:MeasureComponent ;
-                            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#i0> ] ;
+                            cdif:isDefinedByVariable <file:///github/workspace/#itrans> ],
+                        [ a cdi:MeasureComponent ;
+                            cdif:isDefinedByVariable <file:///github/workspace/#i0> ] ;
                     cdif:hasHeader true ;
                     cdif:headerRowCount 27 ;
                     cdif:isDelimited false ;
@@ -2314,7 +2314,7 @@ Metadata for an example XAS dataset.
             "@type": [
               "cdi:IdentifierComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "xas:monochromatorenergy"
             }
           },
@@ -2322,7 +2322,7 @@ Metadata for an example XAS dataset.
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "xas:incidentintensity"
             }
           },
@@ -2330,7 +2330,7 @@ Metadata for an example XAS dataset.
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "xas:transmittedintensity"
             }
           }
@@ -3480,7 +3480,7 @@ Metadata for an example XAS dataset.
             "@type": [
               "cdi:IdentifierComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "xas:monochromatorenergy"
             }
           },
@@ -3488,7 +3488,7 @@ Metadata for an example XAS dataset.
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "xas:incidentintensity"
             }
           },
@@ -3496,7 +3496,7 @@ Metadata for an example XAS dataset.
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@id": "xas:transmittedintensity"
             }
           }
@@ -4884,11 +4884,11 @@ xas:ja51-pz63 a schema1:Dataset ;
 
 xas:xdiWideStructure a cdi:WideDataStructure ;
     cdif:hasDataStructureComponent [ a cdi:IdentifierComponent ;
-            cdif:isDefinedByRepresentedVariable xas:monochromatorenergy ],
+            cdif:isDefinedByVariable xas:monochromatorenergy ],
         [ a cdi:MeasureComponent ;
-            cdif:isDefinedByRepresentedVariable xas:transmittedintensity ],
+            cdif:isDefinedByVariable xas:transmittedintensity ],
         [ a cdi:MeasureComponent ;
-            cdif:isDefinedByRepresentedVariable xas:incidentintensity ] .
+            cdif:isDefinedByVariable xas:incidentintensity ] .
 
 <https://orcid.org/3547ulkj> a schema1:Person ;
     schema1:contactPoint [ a schema1:ContactPoint ;
@@ -5032,7 +5032,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -5047,7 +5047,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -5062,7 +5062,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -5077,7 +5077,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -5675,7 +5675,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -5690,7 +5690,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -5705,7 +5705,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -5720,7 +5720,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
             "@type": [
               "cdi:MeasureComponent"
             ],
-            "cdif:isDefinedByRepresentedVariable": {
+            "cdif:isDefinedByVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -6334,16 +6334,16 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
         <https://example.org/struct/DV/BYSPHH/comp/Column_4> .
 
 <https://example.org/struct/DV/BYSPHH/comp/Column_1> a cdi:MeasureComponent ;
-    cdif:isDefinedByRepresentedVariable <https://example.org/struct/DV/BYSPHH/rv/Column_1> .
+    cdif:isDefinedByVariable <https://example.org/struct/DV/BYSPHH/rv/Column_1> .
 
 <https://example.org/struct/DV/BYSPHH/comp/Column_2> a cdi:MeasureComponent ;
-    cdif:isDefinedByRepresentedVariable <https://example.org/struct/DV/BYSPHH/rv/Column_2> .
+    cdif:isDefinedByVariable <https://example.org/struct/DV/BYSPHH/rv/Column_2> .
 
 <https://example.org/struct/DV/BYSPHH/comp/Column_3> a cdi:MeasureComponent ;
-    cdif:isDefinedByRepresentedVariable <https://example.org/struct/DV/BYSPHH/rv/Column_3> .
+    cdif:isDefinedByVariable <https://example.org/struct/DV/BYSPHH/rv/Column_3> .
 
 <https://example.org/struct/DV/BYSPHH/comp/Column_4> a cdi:MeasureComponent ;
-    cdif:isDefinedByRepresentedVariable <https://example.org/struct/DV/BYSPHH/rv/Column_4> .
+    cdif:isDefinedByVariable <https://example.org/struct/DV/BYSPHH/rv/Column_4> .
 
 <https://example.org/struct/DV/BYSPHH/rv/Column_1> a cdi:RepresentedVariable ;
     cdif:name "energy" .
