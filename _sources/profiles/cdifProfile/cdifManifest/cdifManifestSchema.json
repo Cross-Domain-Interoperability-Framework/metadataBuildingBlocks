@@ -43,6 +43,9 @@
                 "geosparql": {
                     "const": "http://www.opengis.net/ont/geosparql#"
                 },
+                "sf": {
+                    "const": "http://www.opengis.net/ont/sf#"
+                },
                 "cdi": {
                     "const": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
                 },
@@ -524,7 +527,10 @@
                                     "type": "string",
                                     "description": "Unit of measure (e.g. 'pixel')."
                                 }
-                            }
+                            },
+                            "required": [
+                                "schema:value"
+                            ]
                         },
                         "schema:height": {
                             "type": "object",
@@ -548,7 +554,10 @@
                                     "type": "string",
                                     "description": "Unit of measure (e.g. 'pixel')."
                                 }
-                            }
+                            },
+                            "required": [
+                                "schema:value"
+                            ]
                         },
                         "schema:about": {
                             "type": "array",
@@ -576,7 +585,9 @@
                                     "type": "string"
                                 },
                                 "spdx:checksumValue": {
-                                    "type": "string"
+                                    "type": "string",
+                                    "pattern": "^[0-9a-fA-F]+$",
+                                    "description": "The checksum as hexadecimal digits."
                                 }
                             },
                             "required": [
@@ -588,8 +599,7 @@
                     },
                     "required": [
                         "@type",
-                        "schema:name",
-                        "schema:encodingFormat"
+                        "schema:name"
                     ]
                 },
                 {

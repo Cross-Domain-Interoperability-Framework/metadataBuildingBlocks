@@ -40,6 +40,8 @@ properties:
         const: "http://www.w3.org/ns/dqv#"
       geosparql:
         const: "http://www.opengis.net/ont/geosparql#"
+      sf:
+        const: "http://www.opengis.net/ont/sf#"
       cdi:
         const: "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
       cdif:
@@ -253,6 +255,30 @@ required:
 # data_description declaration from it asserts a description it does not carry.
 # Same shape as the manifest pin in geochemProduct, which fires only when a
 # distribution contains a schema:Collection.
+# A record that declares the profile describes at least one variable (R-DD-01).
+# An empty list stays valid for a record that does not declare it.
+allOf:
+- if:
+    required:
+    - 'schema:subjectOf'
+    properties:
+      'schema:subjectOf':
+        type: object
+        required:
+        - 'dcterms:conformsTo'
+        properties:
+          'dcterms:conformsTo':
+            type: array
+            contains:
+              type: object
+              required: ['@id']
+              properties:
+                '@id':
+                  const: 'https://w3id.org/cdif/data_description/2.0'
+  then:
+    properties:
+      'schema:variableMeasured':
+        minItems: 1
 if:
   required:
   - 'schema:variableMeasured'

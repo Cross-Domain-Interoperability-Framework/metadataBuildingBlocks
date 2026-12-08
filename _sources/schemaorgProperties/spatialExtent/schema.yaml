@@ -130,42 +130,56 @@ properties:
     properties:
       '@type':
         type: array
+        description: 'The simple feature class of the geometry (sf: <http://www.opengis.net/ont/sf#>).'
         items:
           type: string
+          enum:
+          - sf:Point
+          - sf:LineString
+          - sf:Polygon
+          - sf:MultiPoint
+          - sf:MultiLineString
+          - sf:MultiPolygon
+          - sf:GeometryCollection
         minItems: 1
-        description: 'Optional in this schema. SHACL warns unless it is one of sf:Point, sf:LineString,
-          sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon or sf:GeometryCollection
-          (sf: <http://www.opengis.net/ont/sf#>).'
+        maxItems: 1
       'geosparql:asWKT':
-        type: object
-        properties:
-          # A JSON-LD value object: @type must be ONE string. Until 2026-12-02 only
-          # an array was accepted, which is invalid JSON-LD -- rdflib, and so the OGC
-          # postprocessor, turns ["geosparql:wktLiteral"] into the datatype IRI
-          # <['geosparql:wktLiteral']>. The string is the correct form; the array is
-          # still accepted so existing records validate, and SHACL warns on it
-          # (cdifd:geometryWktShape; review SH-2.2-geosparql).
-          '@type':
-            anyOf:
-            - type: string
-              const: geosparql:wktLiteral
-            - type: array
-              description: deprecated, invalid JSON-LD; use the string form
-              items:
-                type: string
-              contains:
+        type: array
+        description: >-
+          The geometry as WKT. Repeatable, for example to give the same geometry in more
+          than one coordinate reference system.
+        minItems: 1
+        items:
+          type: object
+          properties:
+            # A JSON-LD value object: @type must be ONE string. Until 2026-12-02 only
+            # an array was accepted, which is invalid JSON-LD -- rdflib, and so the OGC
+            # postprocessor, turns ["geosparql:wktLiteral"] into the datatype IRI
+            # <['geosparql:wktLiteral']>. The string is the correct form; the array is
+            # still accepted so existing records validate, and SHACL warns on it
+            # (cdifd:geometryWktShape; review SH-2.2-geosparql).
+            '@type':
+              anyOf:
+              - type: string
                 const: geosparql:wktLiteral
-              minItems: 1
-          '@value':
-            type: string
-            description: 'a WKT geometry description string, e.g. ''POINT(-76 -18)''. The coordinate
-              reference system is CRS84 (longitude then latitude) unless the string starts with another
-              CRS IRI in angle brackets, e.g. ''<http://www.opengis.net/def/crs/EPSG/0/4326> POINT(-18
-              -76)''.'
+              - type: array
+                description: deprecated, invalid JSON-LD; use the string form
+                items:
+                  type: string
+                contains:
+                  const: geosparql:wktLiteral
+                minItems: 1
+            '@value':
+              type: string
+              description: 'a WKT geometry description string, e.g. ''POINT(-76 -18)''. The coordinate
+                reference system is CRS84 (longitude then latitude) unless the string starts with another
+                CRS IRI in angle brackets, e.g. ''<http://www.opengis.net/def/crs/EPSG/0/4326> POINT(-18
+                -76)''.'
     # A geometry that states no WKT states nothing. geosparql:hasGeometry itself
     # stays optional -- one of the anyOf branches below -- so this only applies
     # once a geometry is present.
     required:
+    - '@type'
     - 'geosparql:asWKT'
 # @type is required so that the contains schema:Place above always applies (Wackerow's
 # schema review A5, 2026-12-03): until then an untyped schema:spatialCoverage Place

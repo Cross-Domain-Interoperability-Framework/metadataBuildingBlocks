@@ -123,7 +123,7 @@ def files(paths):
     for path in map(Path, paths):
         if path.is_dir():
             yield from sorted(p for p in path.rglob("*")
-                              if p.suffix in SUFFIXES and ".git" not in p.parts)
+                              if p.suffix.lower() in SUFFIXES and ".git" not in p.parts)
         else:
             yield path
 
@@ -138,7 +138,7 @@ def main():
     for path in files(args.paths):
         try:
             text = path.read_bytes().decode("utf-8")
-            new, count, notes = convert(text, path.suffix in (".json", ".jsonld"))
+            new, count, notes = convert(text, path.suffix.lower() in (".json", ".jsonld"))
         except (UnicodeDecodeError, ValueError) as error:
             print(f"SKIPPED {path}: {error}")
             failed += 1

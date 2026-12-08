@@ -43,6 +43,8 @@ properties:
         const: "http://www.w3.org/ns/dqv#"
       geosparql:
         const: "http://www.opengis.net/ont/geosparql#"
+      sf:
+        const: "http://www.opengis.net/ont/sf#"
       cdi:
         const: "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
       cdif:
@@ -300,6 +302,14 @@ else:
                   const: 'cdi:DimensionComponent'
           - '$ref': '../../../cdifDataType/objectReference/schema.yaml'
         minItems: 1
+      'cdif:usesDimensionGroup':
+        type: array
+        description: Groups of dimensions this structure uses, inline or by @id.
+        items:
+          anyOf:
+          - '$ref': '#/$defs/DimensionGroup'
+          - '$ref': '../../../cdifDataType/objectReference/schema.yaml'
+        minItems: 1
       'cdif:hasPrimaryKey':
         description: >-
           Variables in the structure that uniquely identify a record: an inline
@@ -454,9 +464,43 @@ else:
     required:
     - '@type'
     - 'cdif:hasDataStructureComponent'
-  # DimensionGroup was retired 2026-12-02 (review IG-1.5-dimensionGroup): no
-  # property reached it once cdi:has_DimensionGroup was removed, so it
-  # constrained nothing and documented a class no record could carry.
+  DimensionGroup:
+    type: object
+    description: >-
+      A named set of dimensions that can be reused across dimensional structures.
+      Its dimension components are also components of each structure that uses it.
+    properties:
+      '@type':
+        type: array
+        items:
+          type: string
+        contains:
+          const: 'cdi:DimensionGroup'
+        minItems: 1
+      '@id':
+        type: string
+        description: Identifier for this DimensionGroup node
+      'schema:identifier':
+        '$ref': '../../../schemaorgProperties/identifier/schema.yaml'
+      'cdif:name':
+        anyOf:
+        - type: string
+        - type: array
+          items:
+            type: string
+          minItems: 1
+        description: Human-understandable name of the group.
+      'cdif:hasDimensionComponent':
+        type: array
+        description: The dimension components in this group, inline or by @id.
+        items:
+          anyOf:
+          - '$ref': '../../../cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/DimensionComponent'
+          - '$ref': '../../../cdifDataType/objectReference/schema.yaml'
+        minItems: 1
+    required:
+    - '@type'
+    - 'cdif:hasDimensionComponent'
   ForeignKey:
     type: object
     description: >-

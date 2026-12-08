@@ -7,7 +7,7 @@ Defines a set of properties for use describing the spatial extent of a resource 
 - **@type** — must be schema:Place
 - **schema:name** — place names or DefinedTerms with place name and URI
 - **schema:geo** — point location (schema:GeoCoordinates with latitude/longitude), bounding box (schema:GeoShape with box), or curvilinear trace (schema:GeoShape with line)
-- **geosparql:hasGeometry** — geographic extent using WKT geometry (geosparql:asWKT with optional coordinate reference system)
+- **geosparql:hasGeometry** — geographic extent using WKT geometry. `@type` is one of sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon or sf:GeometryCollection; geosparql:asWKT is an array of WKT values, each with an optional coordinate reference system
 
 ### Dependencies
 

@@ -442,11 +442,9 @@ Both are `sh:Violation`. Free-label strings (no colon or don't match the URI sha
 
 ## Building Block Conformance URIs
 
-Building blocks that represent CDIF specification components declare required `dcterms:conformsTo` URIs in the metadata catalog record (`schema:subjectOf`). Each building block's `schema.yaml` adds a `contains` constraint on `schema:subjectOf` → `dcterms:conformsTo` requiring its specific URI. Corresponding SHACL shapes state the same constraint with `sh:hasValue` — but **advisory, at `sh:Warning`** (2026-09-03).
+Building blocks that represent CDIF specification components declare required `dcterms:conformsTo` URIs in the metadata catalog record (`schema:subjectOf`). Each building block's `schema.yaml` adds a `contains` constraint on `schema:subjectOf` → `dcterms:conformsTo` requiring its specific URI. Corresponding SHACL shapes state the same constraint with `sh:hasValue`, at **`sh:Violation`** (toolkit decision C13, 2026-12-07; they were advisory Warnings from 2026-09-03), so the two layers agree.
 
-SHACL cannot tell whether a record actually meets a profile's requirements, so it is in no position to fail one for not *saying* it does; a record should declare core conformance only if it conforms. Whether a declaration is *correct* is checked where the evidence is, by `detect_conformance` — see **Declared vs detected conformance** below. The structural half of the old shape (a `conformsTo` is present, and is an IRI) split out into `cdifd:metadataConformsToPresent`, which stays a **Violation**: declaring *nothing* is still an error.
-
-The JSON Schema `contains` remains a hard failure. JSON Schema has no advisory severity, so the two encodings of this constraint deliberately differ in strictness.
+Whether a declaration is *correct* is checked where the evidence is, by `detect_conformance` — see **Declared vs detected conformance** below. `cdifd:metadataConformsToPresent` separately requires that a `conformsTo` is present and is an IRI.
 
 | Building Block | Conformance URI | SHACL Shape |
 |---|---|---|
@@ -932,7 +930,7 @@ Settled 2026-12-02 (maintainer; review SH-1.5-namespaces, SH-3.5-targeting, SH-3
   nothing).
 - **Severity:** Violation for what the JSON Schema requires; **Warning for anything an
   implementation guide calls recommended**; Info only for "may" hints and for checks of a value
-  form a guide offers as one option among several. Profile-conformance advisories are Warning (see
+  form a guide offers as one option among several. Profile-conformance shapes are Violations (see
   *Building Block Conformance URIs*). Applying this rule raised only the distribution
   `dcterms:conformsTo` shape: every other Info shape checks something the guides call optional
   (Person `contactPoint`, variable `description`) or a form they merely suggest
@@ -943,8 +941,8 @@ Settled 2026-12-02 (maintainer; review SH-1.5-namespaces, SH-3.5-targeting, SH-3
 ## Vocabulary Namespaces
 
 **The shared prefixes are defined by `context/cdif-context-2.0.jsonld`**, the normative CDIF
-context (15 prefixes: `schema`, `dcterms`, `dcat`, `prov`, `spdx`, `skos`, `time`, `xsd`, `rdf`,
-`odrl`, `dqv`, `geosparql`, `cdi`, `cdif`, `wd`). Read the file, not a copy of it here.
+context (16 prefixes: `schema`, `dcterms`, `dcat`, `prov`, `spdx`, `skos`, `time`, `xsd`, `rdf`,
+`odrl`, `dqv`, `geosparql`, `sf`, `cdi`, `cdif`, `wd`). Read the file, not a copy of it here.
 
 Records do **not** reference that file: a CDIF record spells its `@context` out inline, as an
 object. The file states which IRI each prefix stands for, and the schemas enforce it with

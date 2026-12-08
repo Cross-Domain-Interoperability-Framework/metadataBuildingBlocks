@@ -42,17 +42,10 @@ cdifd:CDIFConceptSchemeShape a sh:NodeShape ;
             sh:message "Each skos:hasTopConcept must be a skos:Concept, or an IRI reference to a concept defined elsewhere." ;
             sh:path skos:hasTopConcept ] .
 
-# Concept inside a CDIF concept scheme ($defs/cdifConcept).
-# Only @type and skos:prefLabel are required here -- deliberately weaker than
-# CDIFCodelistConceptShape, which additionally requires skos:inScheme and
-# skos:notation. A codelist is a concept scheme used as a value domain, so it
-# constrains more; do not copy those two rules over without changing the schema.
-#
-# There is no concept shape in this file. The prefLabel rule is
-# cdifd:conceptPrefLabelProperty (skosProperties/skosConcept), which this profile's
-# bundle carries and which targets skos:Concept exactly as the
-# cdifd:CDIFConceptSchemeConceptShape that stood here did, so one missing label was
-# reported twice. Removed 2026-11-29.
+# Concept inside a CDIF concept scheme ($defs/cdifConcept). skos:definition and
+# skos:inScheme are required by cdifd:conceptSchemeConceptShape below. The prefLabel
+# rule is cdifd:conceptPrefLabelProperty (skosProperties/skosConcept), which this
+# profile's bundle carries, so it is not repeated here.
 
 # ------------------------------------------------------------
 # dcat:CatalogRecord is never an rdf:type (review G1). A catalog record is a
@@ -69,3 +62,16 @@ cdifd:catalogRecordNotAClassShape
     sh:severity sh:Violation ;
     sh:message "dcat:CatalogRecord must not be an @type. Type the catalog record schema:Dataset and give dcat:CatalogRecord in schema:additionalType as the IRI reference {\"@id\": \"dcat:CatalogRecord\"}." ;
     .
+
+cdifd:conceptSchemeConceptShape
+    a sh:NodeShape ;
+    sh:targetClass skos:Concept ;
+    sh:property [
+        sh:path skos:definition ;
+        sh:minCount 1 ;
+        sh:message "A concept in a CDIF concept scheme must give a skos:definition."
+    ] , [
+        sh:path skos:inScheme ;
+        sh:minCount 1 ;
+        sh:message "A concept in a CDIF concept scheme must name its scheme with skos:inScheme."
+    ] .

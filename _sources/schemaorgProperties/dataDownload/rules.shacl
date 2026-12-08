@@ -136,4 +136,15 @@ cdifd:checksumValueProperty
     sh:path spdx:checksumValue ;
     sh:minCount 1 ;
     sh:datatype xsd:string ;
-    sh:message "an spdx:Checksum must give its spdx:checksumValue as a string." .
+    sh:pattern "^[0-9a-fA-F]+$" ;
+    sh:message "an spdx:Checksum must give its spdx:checksumValue as hexadecimal digits." .
+
+# A pixel size given as a schema:QuantitativeValue states its value.
+cdifd:pixelSizeValueShape
+    a sh:NodeShape ;
+    sh:targetObjectsOf schema:width , schema:height ;
+    sh:property [
+        sh:path schema:value ;
+        sh:minCount 1 ;
+        sh:message "schema:width and schema:height must give their number in schema:value."
+    ] .

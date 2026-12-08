@@ -87,15 +87,14 @@ cdifd:geometryWktShape
         sh:severity sh:Warning ;
         sh:message "geosparql:asWKT should be a geosparql:wktLiteral: write it as {\"@type\": \"geosparql:wktLiteral\", \"@value\": \"...\"}, with @type a single string. An array @type does not produce a wktLiteral in RDF." ;
     ];
-    # The schema leaves @type unchecked, so this is a Warning (toolkit decision
-    # D50, accepted in part).
+    # The schema requires exactly one of these (toolkit decision D50).
     sh:property [
         sh:path rdf:type ;
         sh:minCount 1 ;
+        sh:maxCount 1 ;
         sh:in ( sf:Point sf:LineString sf:Polygon sf:MultiPoint sf:MultiLineString
                 sf:MultiPolygon sf:GeometryCollection ) ;
-        sh:severity sh:Warning ;
-        sh:message "A geometry should be typed with one of sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon or sf:GeometryCollection." ;
+        sh:message "A geometry must be typed with exactly one of sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon or sf:GeometryCollection." ;
     ] .
 
 cdifd:geoCoordinatesNode
@@ -200,3 +199,31 @@ cdifd:termLabelProperty
     	# sh:severity sh:Warning ;
         sh:message "a label (schema:name) for the term must be provided, and must not be empty" 
     .
+
+# R-DISC-05 to R-DISC-11: the WKT string starts with the keyword for its declared
+# type, after an optional <CRS IRI>.
+cdifd:geometryWktKeywordShape
+    a sh:NodeShape ;
+    sh:targetObjectsOf geosparql:hasGeometry ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The geosparql:asWKT string does not start with the keyword for the geometry's sf: type." ;
+        sh:select """
+            PREFIX sf: <http://www.opengis.net/ont/sf#>
+            PREFIX geosparql: <http://www.opengis.net/ont/geosparql#>
+            SELECT $this WHERE {
+                $this a ?type ; geosparql:asWKT ?wkt .
+                BIND(UCASE(REPLACE(STR(?wkt), "^[^A-Za-z<]*(<[^>]*>)?[^A-Za-z]*", "")) AS ?body)
+                FILTER(
+                    (?type = sf:Point && !STRSTARTS(?body, "POINT")) ||
+                    (?type = sf:LineString && !STRSTARTS(?body, "LINESTRING")) ||
+                    (?type = sf:Polygon && !STRSTARTS(?body, "POLYGON")) ||
+                    (?type = sf:MultiPoint && !STRSTARTS(?body, "MULTIPOINT")) ||
+                    (?type = sf:MultiLineString && !STRSTARTS(?body, "MULTILINESTRING")) ||
+                    (?type = sf:MultiPolygon && !STRSTARTS(?body, "MULTIPOLYGON")) ||
+                    (?type = sf:GeometryCollection && !STRSTARTS(?body, "GEOMETRYCOLLECTION"))
+                )
+            }
+        """ ;
+    ] .

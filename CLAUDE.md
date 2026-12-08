@@ -331,12 +331,10 @@ their refs are resolved over the network at their build time, not ours.
   have surfaced as spurious findings. **A new tool that discovers examples by
   globbing `example*.json` reintroduces all of this silently**, which is how it
   went unnoticed twice.
-- **SHACL severity is not uniform, and the JSON Schema twin of a rule may be stricter.**
-  "A record must declare conformance to <profile>" is `sh:Warning` — SHACL cannot tell
-  whether a record meets a profile, so it does not fail one for not saying it does. The
-  structural half (a `conformsTo` is present and is an IRI) is `cdifd:metadataConformsToPresent`
-  and stays a Violation. The JSON Schema `contains` for the same constraint is still a hard
-  failure, because JSON Schema has no advisory severity.
+- **Profile conformance is a Violation in both layers** (toolkit decision C13, 2026-12-07; it
+  was `sh:Warning` from 2026-09-03). A record that omits a profile's `dcterms:conformsTo` URI
+  now fails SHACL as it fails the JSON Schema. Whether a declaration is *correct* is still
+  checked by `detect_conformance`, not by these shapes.
 - **A JSON Forms `defaults.json` is the only source of its records' conformance, and nothing
   checks it.** `convert_for_jsonforms.py` copies `defaults.json` and `uischema.json` into `build/`
   verbatim — no generator. Most of a defaults file exists to give form controls a shape to bind to

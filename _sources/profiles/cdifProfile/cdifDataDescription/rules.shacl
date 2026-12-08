@@ -69,7 +69,8 @@ cdifd:CDIFDataDescriptionConformsToShape a sh:NodeShape ;
                 ?this a schema:Dataset ;
                       schema:additionalType dcat:CatalogRecord .
                 { ?this schema:about ?resource } UNION { ?resource schema:subjectOf ?this }
-                ?resource a schema:Dataset .
+                ?resource a schema:Dataset ;
+                          schema:variableMeasured ?variable .
             }
         """;
     ] ;
@@ -78,7 +79,7 @@ cdifd:CDIFDataDescriptionConformsToShape a sh:NodeShape ;
         sh:path dcterms:conformsTo ;
         sh:hasValue <https://w3id.org/cdif/data_description/2.0> ;
         sh:message "Metadata record must declare conformance to the CDIF data description profile (https://w3id.org/cdif/data_description/2.0)" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     ] .
 
 # Statistics entries attached at Dataset level via cdif:statistics are reserved
@@ -132,4 +133,25 @@ cdifd:structuredDataSetLocatorMappingShape
         ] ;
         sh:severity sh:Violation ;
         sh:message "A cdi:StructuredDataSet distribution's cdif:hasPhysicalMapping entries must be LocatorMappings (carry cdif:locator), not column-index/text mappings." ;
+    ] .
+
+# R-DD-01: a record that declares Data Description describes at least one variable.
+cdifd:declaredDataDescriptionHasVariableShape
+    a sh:NodeShape ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            PREFIX dcterms: <http://purl.org/dc/terms/>
+            SELECT DISTINCT ?this WHERE {
+                ?record dcterms:conformsTo <https://w3id.org/cdif/data_description/2.0> .
+                { ?record schema:about ?this } UNION { ?this schema:subjectOf ?record }
+                ?this a schema:Dataset .
+            }
+        """ ;
+    ] ;
+    sh:property [
+        sh:path schema:variableMeasured ;
+        sh:minCount 1 ;
+        sh:message "A record that declares the CDIF data description profile must describe at least one variable in schema:variableMeasured."
     ] .

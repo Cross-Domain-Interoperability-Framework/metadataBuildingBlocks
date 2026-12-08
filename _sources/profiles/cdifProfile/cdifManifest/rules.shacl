@@ -118,7 +118,7 @@ cdifd:CDIFManifestConformsToShape a sh:NodeShape ;
         sh:path dcterms:conformsTo ;
         sh:hasValue <https://w3id.org/cdif/manifest/2.0> ;
         sh:message "Metadata record must declare conformance to the CDIF manifest profile (https://w3id.org/cdif/manifest/2.0)" ;
-    sh:severity sh:Warning ;
+    sh:severity sh:Violation ;
     ] .
 
 # An spdx:checksum (review SH-2.3-csvw). The schema requires @type spdx:Checksum,
@@ -147,4 +147,15 @@ cdifd:checksumValueProperty
     sh:path spdx:checksumValue ;
     sh:minCount 1 ;
     sh:datatype xsd:string ;
-    sh:message "an spdx:Checksum must give its spdx:checksumValue as a string." .
+    sh:pattern "^[0-9a-fA-F]+$" ;
+    sh:message "an spdx:Checksum must give its spdx:checksumValue as hexadecimal digits." .
+
+# A pixel size given as a schema:QuantitativeValue states its value.
+cdifd:pixelSizeValueShape
+    a sh:NodeShape ;
+    sh:targetObjectsOf schema:width , schema:height ;
+    sh:property [
+        sh:path schema:value ;
+        sh:minCount 1 ;
+        sh:message "schema:width and schema:height must give their number in schema:value."
+    ] .

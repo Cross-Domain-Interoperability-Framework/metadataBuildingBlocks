@@ -33,11 +33,14 @@ properties:
       licensing, payments). Maps OpenAPI info.termsOfService. Note that access constraints
       applying to all distributions of the resource should be specified at the resource level.
     # {@id} branch as in schemaorgProperties/webAPI (review SH-2.1-tos).
-    anyOf:
-    - type: string
-    - description: a reference to a terms-of-service document
-      $ref: ../objectReference/schema.yaml
-    - $ref: '#/$defs/Reference'
+    type: array
+    items:
+      anyOf:
+      - type: string
+      - description: a reference to a terms-of-service document
+        $ref: ../objectReference/schema.yaml
+      - $ref: '#/$defs/Reference'
+    minItems: 1
   'schema:documentation':
     description: a document that provides a machine-actionable description of this service
       instance, typically the canonical OpenAPI document. Even when this BB inlines OAS detail,

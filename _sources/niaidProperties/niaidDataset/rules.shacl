@@ -9,17 +9,16 @@
 # Until it existed, a cdifNIAID record omitting niaid/1.0 failed the schema and
 # conformed to SHACL: the composite's bundle demanded core/2.0 and nothing else.
 # Lives here, beside the pin, so it travels the $ref graph the same way as
-# cdifDiscovery's and cdifDataDescription's ConformsToShape. Warning, as for every
-# other profile: SHACL cannot tell whether a record meets a profile, so it does
-# not fail one for not saying it does. discovery/2.0 is deliberately not pinned:
-# cdifNIAID does not compose cdifDiscovery.
+# cdifDiscovery's and cdifDataDescription's ConformsToShape. Violation, as in the
+# JSON Schema. discovery/2.0 is deliberately not pinned: cdifNIAID does not compose
+# cdifDiscovery.
 cdifd:CDIFNIAIDConformsToShape a sh:NodeShape ;
     sh:property [ a sh:PropertyShape ;
             sh:path <http://purl.org/dc/terms/conformsTo> ;
             sh:hasValue <https://w3id.org/cdif/niaid/1.0> ;
             sh:minCount 1 ;
-            sh:severity sh:Warning ;
-            sh:message "A catalog record on a dataset using the CDIF NIAID properties should include dcterms:conformsTo <https://w3id.org/cdif/niaid/1.0>." ] ;
+            sh:severity sh:Violation ;
+            sh:message "A catalog record on a dataset using the CDIF NIAID properties must include dcterms:conformsTo <https://w3id.org/cdif/niaid/1.0>." ] ;
     sh:target [ a sh:SPARQLTarget ;
         sh:select """
             PREFIX schema: <http://schema.org/>
