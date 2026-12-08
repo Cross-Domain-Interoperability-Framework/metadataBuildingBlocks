@@ -46,7 +46,7 @@ cdifd:cdifVariableDescriptorComponentShape
 # ------------------------------------------------------------
 # cdi:IdentifierComponent / cdi:DimensionComponent
 #
-# The JSON Schema makes cdif:isDefinedByRepresentedVariable a
+# The JSON Schema makes cdif:isDefinedByVariable a
 # required property on these two component subclasses (it is
 # optional on the others). These shapes mirror that.
 # ------------------------------------------------------------
@@ -56,10 +56,10 @@ cdifd:cdifIdentifierComponentShape
     sh:targetClass cdi:IdentifierComponent ;
 
     sh:property [
-        sh:path cdif:isDefinedByRepresentedVariable ;
+        sh:path cdif:isDefinedByVariable ;
         sh:minCount 1 ;
         sh:severity sh:Violation ;
-        sh:message "A cdi:IdentifierComponent must carry cdif:isDefinedByRepresentedVariable (the RepresentedVariable or InstanceVariable it is a role of)." ;
+        sh:message "A cdi:IdentifierComponent must carry cdif:isDefinedByVariable (the RepresentedVariable or InstanceVariable it is a role of)." ;
     ] ;
     .
 
@@ -68,10 +68,10 @@ cdifd:cdifDimensionComponentShape
     sh:targetClass cdi:DimensionComponent ;
 
     sh:property [
-        sh:path cdif:isDefinedByRepresentedVariable ;
+        sh:path cdif:isDefinedByVariable ;
         sh:minCount 1 ;
         sh:severity sh:Violation ;
-        sh:message "A cdi:DimensionComponent must carry cdif:isDefinedByRepresentedVariable (the RepresentedVariable or InstanceVariable it is a role of)." ;
+        sh:message "A cdi:DimensionComponent must carry cdif:isDefinedByVariable (the RepresentedVariable or InstanceVariable it is a role of)." ;
     ] ;
     .
 
@@ -124,11 +124,11 @@ cdifd:cdifQualifiesTargetShape
 # ReferenceVariable = VariableValueComponent. A variable with no cdif:role is not
 # checked: the property is optional.
 #
-# The variable is reached two ways: cdif:isDefinedByRepresentedVariable naming it directly, or
+# The variable is reached two ways: cdif:isDefinedByVariable naming it directly, or
 # naming a RepresentedVariable that the role-carrying InstanceVariable defers to
 # (cdif:isDefinedByRepresentedVariable). A VariableDescriptorComponent names a
 # cdi:DescriptorVariable through cdif:isDefinedByDescriptorVariable, and that class
-# declares no cdif:role; isDefinedByRepresentedVariable is disallowed on that component, so
+# declares no cdif:role; isDefinedByVariable is disallowed on that component, so
 # the Descriptor row fires only on a record the JSON Schema already rejects. It is
 # kept so the mapping here stays complete. A Warning, because the schema cannot express
 # the agreement and the role is advisory. The severity sits on the node shape:
@@ -159,10 +159,10 @@ cdifd:componentRoleAgreementShape
                 FILTER ( ?expected != "" )
                 BIND ( REPLACE(STR(?ct), "^http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/", "cdi:") AS ?ctype )
                 {
-                    $this <https://w3id.org/cdif/isDefinedByRepresentedVariable> ?value .
+                    $this <https://w3id.org/cdif/isDefinedByVariable> ?value .
                     ?value <https://w3id.org/cdif/role> ?role .
                 } UNION {
-                    $this <https://w3id.org/cdif/isDefinedByRepresentedVariable> ?rv .
+                    $this <https://w3id.org/cdif/isDefinedByVariable> ?rv .
                     ?value <https://w3id.org/cdif/isDefinedByRepresentedVariable> ?rv ;
                            <https://w3id.org/cdif/role> ?role .
                 }

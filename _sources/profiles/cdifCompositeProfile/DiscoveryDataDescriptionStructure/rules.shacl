@@ -31,7 +31,7 @@
 # subset check, so we use the simplification: any overlap is forbidden.
 #
 # It also adds two structural-integrity rules for RepresentedVariables that are
-# referenced by a DataStructureComponent (cdif:isDefinedByRepresentedVariable):
+# referenced by a DataStructureComponent (cdif:isDefinedByVariable):
 #   - each such RepresentedVariable must have a stable @id (be an IRI node, not an
 #     inline blank node), so that it can be referenced; and
 #   - each such RepresentedVariable must be instantiated by at least one
@@ -167,24 +167,14 @@ cdifd:NoDuplicateTakesSubstantiveValuesFromShape
 # A RepresentedVariable referenced by a DataStructureComponent must be identified
 # by a stable @id (an IRI node), not an inline blank node. Without an @id it
 # cannot be the target of an InstanceVariable's cdif:isDefinedByRepresentedVariable, which the next rule
-# requires. Targets the objects of cdif:isDefinedByRepresentedVariable directly,
+# requires. Targets the objects of cdif:isDefinedByVariable directly,
 # so it applies whether the RepresentedVariable is inlined or referenced by @id.
 cdifd:RepresentedVariableMustHaveStableIdShape
     a sh:NodeShape ;
-    sh:target [
-        a sh:SPARQLTarget ;
-        sh:select """
-            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
-            PREFIX cdif: <https://w3id.org/cdif/>
-            SELECT DISTINCT ?this
-            WHERE {
-                ?component cdif:isDefinedByRepresentedVariable ?this .
-                FILTER NOT EXISTS { ?component a cdi:InstanceVariable }
-            }""" ;
-    ] ;
+    sh:targetObjectsOf cdif:isDefinedByVariable ;
     sh:nodeKind sh:IRI ;
     sh:severity sh:Violation ;
-    sh:message "A RepresentedVariable referenced by a DataStructureComponent (cdif:isDefinedByRepresentedVariable) must be identified by a stable @id (IRI), not an inline blank node, so that an InstanceVariable can reference it via cdif:isDefinedByRepresentedVariable." ;
+    sh:message "A RepresentedVariable referenced by a DataStructureComponent (cdif:isDefinedByVariable) must be identified by a stable @id (IRI), not an inline blank node, so that an InstanceVariable can reference it via cdif:isDefinedByRepresentedVariable." ;
     .
 
 # Every RepresentedVariable referenced by a DataStructureComponent must also be
@@ -192,24 +182,14 @@ cdifd:RepresentedVariableMustHaveStableIdShape
 # Uses the inverse of cdif:isDefinedByRepresentedVariable from the RepresentedVariable (the target object)
 # and requires at least one such subject typed cdi:InstanceVariable.
 #
-# The sh:or exists because cdif:isDefinedByRepresentedVariable now also accepts an
+# The sh:or exists because cdif:isDefinedByVariable now also accepts an
 # InstanceVariable directly. Such a target is already an instance, so requiring a
 # further InstanceVariable to cdif:isDefinedByRepresentedVariable it would demand a variable that instantiates
 # an instance. Without this branch the rule would fail every component that takes the
 # new direct route.
 cdifd:RepresentedVariableMustBeInstantiatedShape
     a sh:NodeShape ;
-    sh:target [
-        a sh:SPARQLTarget ;
-        sh:select """
-            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
-            PREFIX cdif: <https://w3id.org/cdif/>
-            SELECT DISTINCT ?this
-            WHERE {
-                ?component cdif:isDefinedByRepresentedVariable ?this .
-                FILTER NOT EXISTS { ?component a cdi:InstanceVariable }
-            }""" ;
-    ] ;
+    sh:targetObjectsOf cdif:isDefinedByVariable ;
     sh:or (
         [ sh:class cdi:InstanceVariable ]
         [ sh:property [
@@ -219,7 +199,7 @@ cdifd:RepresentedVariableMustBeInstantiatedShape
         ] ]
     ) ;
     sh:severity sh:Violation ;
-    sh:message "This RepresentedVariable is referenced by a DataStructureComponent (cdif:isDefinedByRepresentedVariable) but no InstanceVariable references it via cdif:isDefinedByRepresentedVariable. Add an InstanceVariable in schema:variableMeasured whose cdif:isDefinedByRepresentedVariable points at this RepresentedVariable, or point the component straight at the InstanceVariable." ;
+    sh:message "This RepresentedVariable is referenced by a DataStructureComponent (cdif:isDefinedByVariable) but no InstanceVariable references it via cdif:isDefinedByRepresentedVariable. Add an InstanceVariable in schema:variableMeasured whose cdif:isDefinedByRepresentedVariable points at this RepresentedVariable, or point the component straight at the InstanceVariable." ;
     .
 
 # ------------------------------------------------------------
