@@ -453,7 +453,7 @@ Whether a declaration is *correct* is checked where the evidence is, by `detect_
 | `cdifDataDescription` | `https://w3id.org/cdif/data_description/2.0` (**conditional** — non-empty `schema:variableMeasured`; see below) | `CDIFDataDescriptionConformsToShape` |
 | `cdifDataStructure` | `https://w3id.org/cdif/data_structure/2.0` | `CDIFDataStructureConformsToShape` |
 | `cdifManifest` | `https://w3id.org/cdif/manifest/2.0` | `CDIFManifestConformsToShape` |
-| `cdifProvenance` | `https://w3id.org/cdif/provenance/2.0` | `CDIFProvenanceConformsToShape` |
+| `cdifProvenance` | `https://w3id.org/cdif/provenance/1.0` | `CDIFProvenanceConformsToShape` |
 | `cdifAccess` | `https://w3id.org/cdif/access/1.0` (draft) | `CDIFAccessConformsToShape` (in `conformance.shacl`) |
 | `cdifCodelist` | `https://w3id.org/cdif/codelist/2.0` | `CDIFCodelistConformsToShape` (in `conformance.shacl`) |
 | `cdifConceptScheme` | `https://w3id.org/cdif/conceptscheme/2.0` | `CDIFConceptSchemeConformsToShape` (in `conformance.shacl`) |

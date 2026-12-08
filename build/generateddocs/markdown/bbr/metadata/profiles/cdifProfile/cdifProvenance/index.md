@@ -61,7 +61,7 @@ Example dataset with provenance activity describing how the resource was generat
     },
     "dcterms:conformsTo": [
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
       }
     ]
   },
@@ -160,7 +160,7 @@ Example dataset with provenance activity describing how the resource was generat
     },
     "dcterms:conformsTo": [
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
       }
     ]
   },
@@ -259,7 +259,7 @@ ex:dataset_with_provenance_001 a schema1:Dataset ;
             schema1:startTime "2025-01-10T00:00:00Z" ] .
 
 ex:metadata_provenance_001 a schema1:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/provenance/2.0> ;
+    dcterms:conformsTo <https://w3id.org/cdif/provenance/1.0> ;
     schema1:about ex:dataset_with_provenance_001 ;
     schema1:additionalType dcat:CatalogRecord .
 
@@ -320,7 +320,7 @@ linked via schema:object references for action chaining.
     },
     "dcterms:conformsTo": [
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
       }
     ]
   },
@@ -709,7 +709,7 @@ linked via schema:object references for action chaining.
     },
     "dcterms:conformsTo": [
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
       }
     ]
   },
@@ -1121,7 +1121,7 @@ ex:epma_olivine_001_metadata a schema1:Dataset ;
         <file:///github/workspace/#SamplePreparation> .
 
 ex:epma_olivine_001_metadata-record a schema1:Dataset ;
-    dcterms:conformsTo <https://w3id.org/cdif/provenance/2.0> ;
+    dcterms:conformsTo <https://w3id.org/cdif/provenance/1.0> ;
     schema1:about ex:epma_olivine_001_metadata ;
     schema1:additionalType dcat:CatalogRecord .
 
@@ -1293,7 +1293,7 @@ properties:
           additionalProperties: false
           properties:
             '@id':
-              const: https://w3id.org/cdif/provenance/2.0
+              const: https://w3id.org/cdif/provenance/1.0
   prov:wasGeneratedBy:
     description: Provenance activities describing how the resource was generated,
       including agents, instruments, methodology, temporal bounds, and action chaining.

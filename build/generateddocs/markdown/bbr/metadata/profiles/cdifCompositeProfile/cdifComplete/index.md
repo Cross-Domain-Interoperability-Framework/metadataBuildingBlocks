@@ -1229,7 +1229,7 @@ quality measurements.
         "@id": "https://w3id.org/cdif/manifest/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
       }
     ],
     "schema:maintainer": {
@@ -2450,7 +2450,7 @@ quality measurements.
         "@id": "https://w3id.org/cdif/manifest/2.0"
       },
       {
-        "@id": "https://w3id.org/cdif/provenance/2.0"
+        "@id": "https://w3id.org/cdif/provenance/1.0"
       }
     ],
     "schema:maintainer": {
@@ -2649,7 +2649,7 @@ ex:metadata-record-001 a schema1:Dataset ;
         <https://w3id.org/cdif/data_structure/2.0>,
         <https://w3id.org/cdif/discovery/2.0>,
         <https://w3id.org/cdif/manifest/2.0>,
-        <https://w3id.org/cdif/provenance/2.0> ;
+        <https://w3id.org/cdif/provenance/1.0> ;
     schema1:about ex:complete-dataset-001 ;
     schema1:additionalType dcat:CatalogRecord ;
     schema1:includedInDataCatalog ex:ieda-catalog ;
@@ -3079,7 +3079,7 @@ allOf:
               additionalProperties: false
               properties:
                 '@id':
-                  const: https://w3id.org/cdif/provenance/2.0
+                  const: https://w3id.org/cdif/provenance/1.0
           x-jsonld-id: http://purl.org/dc/terms/conformsTo
       x-jsonld-id: http://schema.org/subjectOf
 x-jsonld-prefixes:
