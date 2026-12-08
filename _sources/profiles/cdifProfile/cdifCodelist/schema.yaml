@@ -107,18 +107,44 @@ $defs:
         description: Web location of a page describing the codelist. Where there is none, use the
           OGC nil URI http://www.opengis.net/def/nil/OGC/0/missing, the default.
         default: 'http://www.opengis.net/def/nil/OGC/0/missing'
+      'schema:creator':
+        description: >-
+          Author or originator of the vocabulary. One agent or an array of agents; where the order
+          of authors matters, a JSON-LD @list object holding the agents (a plain array is unordered
+          in RDF).
+        anyOf:
+        - $ref: '#/$defs/creatorAgent'
+        - type: array
+          minItems: 1
+          items:
+            $ref: '#/$defs/creatorAgent'
+        - type: object
+          properties:
+            '@list':
+              type: array
+              minItems: 1
+              items:
+                $ref: '#/$defs/creatorAgent'
+          required:
+          - '@list'
+          additionalProperties: false
       'schema:license':
-        description: License for the codelist.
-        type: array
-        items:
-          anyOf:
-          - type: string
-          - $ref: ../../../cdifDataType/objectReference/schema.yaml
+        description: License for the codelist. One value or an array.
+        anyOf:
+        - type: string
+        - $ref: ../../../cdifDataType/objectReference/schema.yaml
+        - type: array
+          items:
+            anyOf:
+            - type: string
+            - $ref: ../../../cdifDataType/objectReference/schema.yaml
       'schema:conditionsOfAccess':
-        description: Text statement of access conditions for the codelist.
-        type: array
-        items:
-          type: string
+        description: Text statement of access conditions for the codelist. One value or an array.
+        anyOf:
+        - type: string
+        - type: array
+          items:
+            type: string
       'skos:prefLabel':
         description: |
           Preferred lexical label for the concept scheme. Required. A single
@@ -146,19 +172,24 @@ $defs:
           minItems: 1
           items:
             $ref: '#/$defs/LanguageTaggedValue'
+      'skos:altLabel':
+        description: Alternative lexical labels (acronyms, abbreviations, spelling variants).
+        $ref: '#/$defs/LangStringOrString'
       'skos:definition':
         description: Formal explanation of the meaning or purpose of this concept scheme.
-        type: string
+        $ref: '#/$defs/LangStringOrString'
       'skos:note':
         description: General note about the concept scheme.
-        type: string
+        $ref: '#/$defs/LangStringOrString'
       'skos:hasTopConcept':
         description: Top-level concepts that have no skos:broader in this scheme.
-          Required for hierarchical codelists.
-        type: array
-        minItems: 1
-        items:
-          $ref: '#/$defs/CdifCodelistConcept'
+          Required for hierarchical codelists. One concept or an array.
+        anyOf:
+        - $ref: '#/$defs/CdifCodelistConcept'
+        - type: array
+          minItems: 1
+          items:
+            $ref: '#/$defs/CdifCodelistConcept'
       'schema:subjectOf':
         description: >-
           Catalog record describing this codelist as CDIF-conformant metadata.
@@ -246,9 +277,11 @@ $defs:
       'skos:inScheme':
         description: The concept scheme this concept belongs to. Required for
           CDIF codelist concepts.
-        type: array
-        items:
-          $ref: ../../../cdifDataType/objectReference/schema.yaml
+        anyOf:
+        - $ref: ../../../cdifDataType/objectReference/schema.yaml
+        - type: array
+          items:
+            $ref: ../../../cdifDataType/objectReference/schema.yaml
       'skos:prefLabel':
         description: |
           Preferred lexical label for this concept. A single string,
@@ -272,29 +305,40 @@ $defs:
       'skos:notation':
         description: Classification code for this concept within a scheme.
         type: string
+      'skos:altLabel':
+        description: Alternative lexical labels (acronyms, abbreviations, spelling variants).
+        $ref: '#/$defs/LangStringOrString'
       'skos:definition':
-        description: Formal definition of this concept. Optional for CDIF
-          codelist concepts. A plain string.
-        type: string
+        description: Formal definition of this concept. Optional for CDIF codelist concepts.
+        $ref: '#/$defs/LangStringOrString'
+      'skos:note':
+        description: General note about this concept.
+        $ref: '#/$defs/LangStringOrString'
+      'skos:topConceptOf':
+        description: Concept scheme(s) for which this is a top concept, by @id.
+        anyOf:
+        - $ref: ../../../cdifDataType/objectReference/schema.yaml
+        - type: array
+          items:
+            $ref: ../../../cdifDataType/objectReference/schema.yaml
       'skos:narrower':
         description: Narrower (child) concepts. If present, each inline concept
           must also declare skos:broader pointing back to the parent concept.
           Both skos:narrower and skos:broader must be explicit in CDIF codelists.
-        type: array
-        items:
-          anyOf:
-          - $ref: ../../../cdifDataType/objectReference/schema.yaml
-          - allOf:
-            - $ref: '#/$defs/CdifCodelistConcept'
-            - required:
-              - 'skos:broader'
+        anyOf:
+        - $ref: '#/$defs/CdifNarrowerConcept'
+        - type: array
+          items:
+            $ref: '#/$defs/CdifNarrowerConcept'
       'skos:broader':
         description: Broader (parent) concepts. Required on any concept that
           appears as a skos:narrower value of another concept. CDIF requires
           both directions to be explicit for hierarchy traversal.
-        type: array
-        items:
-          $ref: ../../../cdifDataType/objectReference/schema.yaml
+        anyOf:
+        - $ref: ../../../cdifDataType/objectReference/schema.yaml
+        - type: array
+          items:
+            $ref: ../../../cdifDataType/objectReference/schema.yaml
     required:
     - '@id'
     - '@type'
@@ -320,3 +364,29 @@ $defs:
     - '@value'
     - '@language'
     additionalProperties: false
+  CdifNarrowerConcept:
+    description: A skos:narrower value, a reference or an inline concept that declares skos:broader.
+    anyOf:
+    - $ref: ../../../cdifDataType/objectReference/schema.yaml
+    - allOf:
+      - $ref: '#/$defs/CdifCodelistConcept'
+      - required:
+        - 'skos:broader'
+  LangStringOrString:
+    description: >-
+      Text, plain or language-tagged. One value, or an array of values (for example one per
+      language).
+    anyOf:
+    - type: string
+    - $ref: '#/$defs/LanguageTaggedValue'
+    - type: array
+      items:
+        anyOf:
+        - type: string
+        - $ref: '#/$defs/LanguageTaggedValue'
+  creatorAgent:
+    description: One creator, a Person, an Organization or an @id reference.
+    anyOf:
+    - $ref: ../../../cdifDataType/objectReference/schema.yaml
+    - $ref: ../../../schemaorgProperties/person/schema.yaml
+    - $ref: ../../../schemaorgProperties/organization/schema.yaml
