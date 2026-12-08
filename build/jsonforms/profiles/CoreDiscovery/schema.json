@@ -57,6 +57,10 @@
           "default": "http://www.opengis.net/ont/geosparql#",
           "type": "string"
         },
+        "sf": {
+          "default": "http://www.opengis.net/ont/sf#",
+          "type": "string"
+        },
         "cdi": {
           "default": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
           "type": "string"
@@ -244,7 +248,9 @@
                 "type": "string"
               },
               "spdx:checksumValue": {
-                "type": "string"
+                "type": "string",
+                "pattern": "^[0-9a-fA-F]+$",
+                "description": "The checksum as hexadecimal digits."
               },
               "@type": {
                 "type": "array",
@@ -337,7 +343,10 @@
                 "type": "string",
                 "description": "Unit of measure, e.g. 'pixel'."
               }
-            }
+            },
+            "required": [
+              "schema:value"
+            ]
           },
           "schema:height": {
             "type": "object",
@@ -363,7 +372,10 @@
                 "type": "string",
                 "description": "Unit of measure, e.g. 'pixel'."
               }
-            }
+            },
+            "required": [
+              "schema:value"
+            ]
           },
           "dcterms:conformsTo": {
             "description": "An identifier for a standard or specification that the distribution conforms to. Recommended to enable machine-actionable data access.",
@@ -405,30 +417,33 @@
           },
           "schema:termsOfService": {
             "description": "Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole.",
-            "anyOf": [
-              {
-                "type": "string",
-                "default": "not specified"
-              },
-              {
-                "title": "Object Reference",
-                "description": "a reference to a terms-of-service document",
-                "type": "object",
-                "properties": {
-                  "@id": {
-                    "type": "string",
-                    "description": "resolvable @id of the referenced node"
-                  }
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "default": "not specified"
                 },
-                "required": [
-                  "@id"
-                ],
-                "additionalProperties": false
-              },
-              {
-                "$ref": "#/$defs/Shared_8425d567"
-              }
-            ]
+                {
+                  "title": "Object Reference",
+                  "description": "a reference to a terms-of-service document",
+                  "type": "object",
+                  "properties": {
+                    "@id": {
+                      "type": "string",
+                      "description": "resolvable @id of the referenced node"
+                    }
+                  },
+                  "required": [
+                    "@id"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "$ref": "#/$defs/Shared_8425d567"
+                }
+              ]
+            }
           },
           "schema:potentialAction": {
             "type": "array",
@@ -697,12 +712,17 @@
                 "type": "string",
                 "description": "registered MIME types are expected"
               }
-            }
+            },
+            "required": [
+              "@type",
+              "schema:url"
+            ]
           }
         },
         "required": [
           "@type",
-          "schema:linkRelationship"
+          "schema:linkRelationship",
+          "schema:target"
         ]
       }
     },
@@ -866,7 +886,8 @@
                         }
                       },
                       "schema:email": {
-                        "type": "string"
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
                       },
                       "schema:url": {
                         "type": "string",
@@ -1511,13 +1532,16 @@
             ]
           },
           "dqv:value": {
-            "description": "The reported result of the quality measure, as a string or a number. A vocabulary term identifies the measure, in dqv:isMeasurementOf, not the result; until 2026-12-01 this also accepted a schema:DefinedTerm (review G7).",
+            "description": "The reported result of the quality measure: a string, a number, or a schema:DefinedTerm for a result taken from a vocabulary. The measure itself is identified in dqv:isMeasurementOf.",
             "anyOf": [
               {
                 "type": "string"
               },
               {
                 "type": "number"
+              },
+              {
+                "$ref": "#/$defs/Shared_81b94743"
               }
             ]
           }
