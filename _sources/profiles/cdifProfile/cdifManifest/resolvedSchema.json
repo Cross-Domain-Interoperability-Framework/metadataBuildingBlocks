@@ -1391,7 +1391,8 @@
           }
         },
         "schema:url": {
-          "type": "string"
+          "type": "string",
+          "format": "uri"
         },
         "schema:contentUrl": {
           "type": "string",
@@ -1608,7 +1609,6 @@
         "schema:distribution": {
           "type": "array",
           "description": "How to retrieve this part -- a download or a web API, as on the Dataset.",
-          "minItems": 1,
           "items": {
             "anyOf": [
               {
@@ -2222,10 +2222,7 @@
               "@type": {
                 "type": "array",
                 "contains": {
-                  "enum": [
-                    "schema:Dataset",
-                    "http://schema.org/Dataset"
-                  ]
+                  "const": "schema:Dataset"
                 }
               }
             }
@@ -2264,6 +2261,42 @@
                     ]
                   }
                 ]
+              },
+              {
+                "if": {
+                  "required": [
+                    "schema:distribution"
+                  ],
+                  "properties": {
+                    "schema:distribution": {
+                      "type": "array",
+                      "contains": {
+                        "type": "object",
+                        "required": [
+                          "@type"
+                        ],
+                        "properties": {
+                          "@type": {
+                            "type": "array",
+                            "contains": {
+                              "const": "schema:Collection"
+                            }
+                          }
+                        },
+                        "not": {
+                          "required": [
+                            "schema:contentUrl"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "schema:url"
+                  ]
+                }
               }
             ]
           },
