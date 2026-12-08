@@ -1,0 +1,67 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/vocab/datatype/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema1: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:datatypeScheme-catalogrecord a schema1:Dataset ;
+    dcterms:conformsTo <https://w3id.org/cdif/conceptscheme/2.0> ;
+    schema1:about ex:datatypeScheme ;
+    schema1:additionalType dcat:CatalogRecord .
+
+ex:date a skos:Concept ;
+    skos:definition "A calendar date." ;
+    skos:inScheme ex:datatypeScheme ;
+    skos:notation "date",
+        "xsd:date" ;
+    skos:prefLabel "Date" ;
+    skos:topConceptOf ex:datatypeScheme .
+
+ex:float a skos:Concept ;
+    skos:broader ex:numeric ;
+    skos:definition "A floating-point numeric value." ;
+    skos:inScheme ex:datatypeScheme ;
+    skos:notation "float" ;
+    skos:prefLabel "Float" .
+
+ex:integer a skos:Concept ;
+    skos:broader ex:numeric ;
+    skos:definition "A whole number with no fractional part." ;
+    skos:inScheme ex:datatypeScheme ;
+    skos:notation "integer" ;
+    skos:prefLabel "Integer" .
+
+ex:text a skos:Concept ;
+    skos:altLabel "String",
+        "Texte"@fr ;
+    skos:definition "A character string." ;
+    skos:inScheme ex:datatypeScheme ;
+    skos:notation "text" ;
+    skos:prefLabel "Text" .
+
+ex:numeric a skos:Concept ;
+    skos:definition "A numeric value (integer or floating point)." ;
+    skos:inScheme ex:datatypeScheme ;
+    skos:narrower ex:float,
+        ex:integer ;
+    skos:notation "numeric" ;
+    skos:prefLabel "Numeric" ;
+    skos:topConceptOf ex:datatypeScheme .
+
+ex:datatypeScheme a skos:ConceptScheme ;
+    schema1:creator ( [ a schema1:Organization ;
+                schema1:name "Example Data Curation Group" ] ) ;
+    schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
+    schema1:subjectOf ex:datatypeScheme-catalogrecord ;
+    schema1:url "https://example.org/vocab/datatype/" ;
+    schema1:version "1.0" ;
+    skos:altLabel 42 ;
+    skos:definition "Controlled vocabulary of physical data type concepts used to qualify cdif:physicalDataType in CDIF physical mappings." ;
+    skos:hasTopConcept ex:date,
+        ex:numeric,
+        ex:text ;
+    skos:note "Illustrative vocabulary; not for production use."@en ;
+    skos:prefLabel "Example Physical Data Type Vocabulary" .
+

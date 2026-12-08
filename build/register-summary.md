@@ -194,18 +194,6 @@ Base physical mapping: metadata to document the physical serialization of a vari
 
 Profile of DDI-CDI Statistics, StatisticsCollection, Statistic, CategoryStatistics, and Category. A Statistics node bundles one or more Statistic value objects (mean, count, median, etc.) optionally weighted by an InstanceVariable and optionally broken down by Category via CategoryStatistics. A StatisticsCollection groups multiple Statistics nodes and records the InstanceVariables they index. Composes building block: cdifInstanceVariable (cdifDataType).
 
-### `cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist` — CDIF Codelist
-
-**Type:** schema
-
-A controlled-vocabulary codelist as a skos:ConceptScheme constrained for CDIF use: resolvable @id, @type skos:ConceptScheme, schema:identifier and schema:dateModified, schema:license or schema:conditionsOfAccess, and skos:hasTopConcept whose items are CdifCodelistConcept (each requiring @id, @type skos:Concept, skos:inScheme, skos:prefLabel, skos:notation; hierarchy expressed via paired skos:narrower/skos:broader). Referenced by CDIFCodelistProfile and by cdifEnumerationDomain (cdif:references).
-
-### `cdif.bbr.metadata.profiles.cdifProfile.cdifConceptScheme` — CDIF Concept Scheme
-
-**Type:** schema
-
-Profile module for SKOS concept schemes used as controlled vocabularies in CDIF metadata. A self-contained SKOS concept scheme schema (inlines the SKOS Concept and language-tagged-value definitions); reserved for concept-scheme-specific extensions and conformance rules.
-
 ### `cdif.bbr.metadata.schemaorgProperties.labeledLink` — Labeled Link
 
 **Type:** schema
@@ -253,12 +241,6 @@ Locates a variable's value(s) within a structured (hierarchical) dataset such as
 **Type:** schema
 
 Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with cdif:length, cdif:defaultDecimalSeparator, cdif:defaultDigitGroupSeparator, and cdif:displayLabel (cdif: because LabelForDisplay is simplified to a plain string). DDI-CDI TextMapping (a specialization of PhysicalMapping).
-
-### `cdif.bbr.metadata.cdifDataType.cdifEnumerationDomain` — CDIF Enumeration Domain
-
-**Type:** schema
-
-Extension point that documents a codification vocabulary as an enumerated value domain. Composes schemaorgProperties/identifier for schema:identifier; cdif:references accepts a cdifProfile/cdifCodelist, a schemaorgProperties/definedTermSet, or an @id-only id-reference; cdif:purpose uses a plain string.
 
 ### `cdif.bbr.metadata.cdifDataType.cdifOpenApi` — CDIF OpenAPI WebAPI distribution
 
@@ -308,12 +290,6 @@ metadata to document physical data structure for data cube or hierarchical data.
 
 metadata to document physical data structure, mapping DDI/CDI instance variable to implementation  in a particualr serializtion. This extension plugs into the description of a particular file in a distribution, e.g. schema:DataDownload. Defines properties: @type, cdif:arrayBase, cdif:commentPrefix, cdif:delimiter, cdif:hasHeader, cdif:headerRowCount, cdif:isDelimited, cdif:isFixedWidth, cdif:lineTerminator, cdif:quoteCharacter, cdif:skipBlankRows, cdif:skipDataColumns, cdif:skipInitialSpace, cdif:skipRows, cdif:escapeCharacter, cdif:headerIsCaseSensitive, cdif:treatConsecutiveDelimitersAsOne, cdif:tableDirection, cdif:textDirection, cdif:trim, cdif:hasPhysicalMapping, countRows, countColumns. Uses building blocks: cdifTabularTextDataSet (layout properties, by allOf), cdifPhysicalMapping (cdifDataType).
 
-### `cdif.bbr.metadata.cdifDataType.cdifValueDomain` — CDIF Value Domain
-
-**Type:** schema
-
-CDIF profile of the DDI-CDI ValueDomain. A single node is either a cdif:SubstantiveValueDomain (subject-matter values) or a cdif:SentinelValueDomain (processing/missing-value codes). Each carries cdif:takesValuesFrom (refs cdifEnumerationDomain), cdif:displayLabel, and an array cdif:recommendedDataType of xsd: type tokens; at least one of takesValuesFrom or recommendedDataType is required.
-
 ### `cdif.bbr.metadata.cdifDataType.cdifInstanceVariable` — CDIF Instance Variable
 
 **Type:** schema
@@ -338,6 +314,18 @@ properties for a CDIF metadata-about-metadata catalog record node, typed as dcat
 
 W3C ODRL 2.2 Party (a person, organization or agent identified by IRI) or PartyCollection (a group of parties, identified by @id, or by odrl:source narrowed with odrl:refinement). A Party may be typed odrl:Party, schema:Person or schema:Organization (ODRL declares Party a subclass of these), and a schema.org-typed party is validated by the person or organization block. Used for the assigner and assignee of ODRL rules and policies. Uses building blocks: odrlConstraint (odrlProperties), person, organization (schemaorgProperties), objectReference (cdifDataType).
 
+### `cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist` — CDIF Codelist
+
+**Type:** schema
+
+A controlled-vocabulary codelist as a skos:ConceptScheme constrained for CDIF use: resolvable @id, @type skos:ConceptScheme, schema:identifier and schema:dateModified, schema:license or schema:conditionsOfAccess, and skos:hasTopConcept whose items are CdifCodelistConcept (each requiring @id, @type skos:Concept, skos:inScheme, skos:prefLabel, skos:notation; hierarchy expressed via paired skos:narrower/skos:broader). Referenced by CDIFCodelistProfile and by cdifEnumerationDomain (cdif:references).
+
+### `cdif.bbr.metadata.profiles.cdifProfile.cdifConceptScheme` — CDIF Concept Scheme
+
+**Type:** schema
+
+Profile module for SKOS concept schemes used as controlled vocabularies in CDIF metadata. A self-contained SKOS concept scheme schema (inlines the SKOS Concept and language-tagged-value definitions); reserved for concept-scheme-specific extensions and conformance rules.
+
 ### `cdif.bbr.metadata.schemaorgProperties.agentInRole` — Person or Organization in Role
 
 **Type:** schema
@@ -356,18 +344,6 @@ Schema defining properties of a DataDownload. Used as value to describe a distri
 
 properties for acknowledging funding, CDIF profile of schema.org/MonetaryGrant. Defines properties: @type, schema:identifier, schema:description, schema:name, schema:funder. Uses building blocks: person (schemaorgProperties), organization (schemaorgProperties), identifier (schemaorgProperties).
 
-### `cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable` — DDI-CDI Represented Variable
-
-**Type:** schema
-
-Conceptual variable with a substantive value domain specified.
-
-### `cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription` — CDIF Data Description
-
-**Type:** schema
-
-Additional constraints for CDIF data description level. Recommends (but does not require) cdif:physicalDataType on variableMeasured items, and adds distribution-level properties for file characterization (cdif:characterSet). File size is schema:contentSize and the checksum is spdx:checksum, both defined on every distribution. Used by CDIFDataDescriptionProfile and CDIFcompleteProfile profiles.
-
 ### `cdif.bbr.metadata.xasProperties.xasOptional` — Optional Fields for XAS data
 
 **Type:** schema
@@ -379,6 +355,12 @@ Genuinely-optional XAS fields layered on cdifCore (no requirements). Permits and
 **Type:** schema
 
 W3C ODRL 2.2 Rule: Permission (with duties), Prohibition (with remedies) or Duty (with consequences). Each rule has one action and may name its target asset or asset collection, output, assigner, assignee and constraints; target and parties may instead be given at policy level. Uses building blocks: odrlAction, odrlAsset, odrlParty, odrlConstraint (odrlProperties), objectReference (cdifDataType).
+
+### `cdif.bbr.metadata.cdifDataType.cdifEnumerationDomain` — CDIF Enumeration Domain
+
+**Type:** schema
+
+Extension point that documents a codification vocabulary as an enumerated value domain. Composes schemaorgProperties/identifier for schema:identifier; cdif:references accepts a cdifProfile/cdifCodelist, a schemaorgProperties/definedTermSet, or an @id-only id-reference; cdif:purpose uses a plain string.
 
 ### `cdif.bbr.metadata.schemaorgProperties.instrument` — Instrument Description
 
@@ -404,17 +386,17 @@ A schema:MonetaryGrant with the NIAID Data Discovery Portal's breakdown of an NI
 
 Core properties for CDIF metadata, applicable to any resource type. Required properties: @id, @type, schema:name, schema:identifier, schema:dateModified, schema:conditionsOfAccess or schema:license, schema:url or schema:distribution, schema:subjectOf. Optional core properties: schema:description, schema:additionalType, schema:sameAs, schema:version, schema:inLanguage, schema:datePublished, schema:relatedLink, schema:publishingPrinciples, schema:keywords, schema:creator, schema:contributor, schema:publisher, schema:provider, schema:funding, prov:wasGeneratedBy, prov:wasDerivedFrom. Uses building blocks: labeledLink, identifier, definedTerm, dataDownload, webAPI, person, organization, agentInRole, funder, generatedBy, derivedFrom, cdifCatalogRecord.
 
-### `cdif.bbr.metadata.cdifDataType.cdifDescriptorVariable` — DDI-CDI Descriptor Variable
-
-**Type:** schema
-
-Variable that records values of multiple variables in the context of a data structure.
-
 ### `cdif.bbr.metadata.odrlProperties.odrlPolicy` — ODRL Policy
 
 **Type:** schema
 
 W3C ODRL 2.2 Policy typed by one of its subclasses (Set, Offer, Agreement, Request, Ticket, Assertion, Privacy), with permissions, prohibitions and obligations, policy-level target and parties, odrl:profile, odrl:inheritFrom and odrl:conflict. Checks each subclass's requirements from the ODRL vocabulary (e.g. an Agreement needs an assigner and an assignee, a Ticket no assignee), met at policy level or on every rule. Uses building blocks: odrlRule, odrlTerms (odrlProperties), objectReference (cdifDataType).
+
+### `cdif.bbr.metadata.cdifDataType.cdifValueDomain` — CDIF Value Domain
+
+**Type:** schema
+
+CDIF profile of the DDI-CDI ValueDomain. A single node is either a cdif:SubstantiveValueDomain (subject-matter values) or a cdif:SentinelValueDomain (processing/missing-value codes). Each carries cdif:takesValuesFrom (refs cdifEnumerationDomain), cdif:displayLabel, and an array cdif:recommendedDataType of xsd: type tokens; at least one of takesValuesFrom or recommendedDataType is required.
 
 ### `cdif.bbr.metadata.cdifDataType.cdifProvActivity` — CDIF Provenance Activity
 
@@ -446,23 +428,23 @@ The properties NIAID Data Discovery Portal records add to a CDIF dataset, layere
 
 CDIF Discovery profile composing cdifCore with discovery-oriented properties: measurement technique, variables measured, spatial and temporal coverage, quality measurements. Declares conformance to cdif/core/1.0/ and cdif/discovery/1.0/.
 
-### `cdif.bbr.metadata.profiles.cdifCompositeProfile.DiscoveryDataDescription` — CDIF discovery and data description metadata
-
-**Type:** schema
-
-Schema extends data discovery with properties to desribe data structures for tabular and structured (grid, datacube, hierarchialc) datasets
-
-### `cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent` — CDIF Data Structure Component
-
-**Type:** schema
-
-Role given to a represented variable in the context of a long or wide data structure to identify the units associated to data points, and in dimensional and key value data structures to provide identifying fields for the instance values.
-
 ### `cdif.bbr.metadata.odrlProperties.odrlOffer` — ODRL Offer
 
 **Type:** schema
 
 W3C ODRL 2.2 Offer policy stating the access and usage conditions a data provider sets for a digital object: permissions (may do), obligations (must do) and prohibitions (must not do), each with an action, a target asset and optional constraints. A permission duty constrained by odrl:event odrl:lt odrl:policyUsage marks an access condition, to be fulfilled before the object is retrieved. Keys carry the odrl: prefix, with the odrl, cdifa1 and rdf prefixes declared in the @context; IRI values are {@id} objects. Draft: the cdifa1 action vocabulary and the ODRL profile it lives in are not yet defined. Built on the generic ODRL blocks; this block adds only CDIF Access rules (fixed odrl:profile, policy-level assigner, targets on permissions and prohibitions, the access-condition marker). Uses building blocks: odrlPolicy (odrlProperties).
+
+### `cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable` — DDI-CDI Represented Variable
+
+**Type:** schema
+
+Conceptual variable with a substantive value domain specified.
+
+### `cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription` — CDIF Data Description
+
+**Type:** schema
+
+Additional constraints for CDIF data description level. Recommends (but does not require) cdif:physicalDataType on variableMeasured items, and adds distribution-level properties for file characterization (cdif:characterSet). File size is schema:contentSize and the checksum is spdx:checksum, both defined on every distribution. Used by CDIFDataDescriptionProfile and CDIFcompleteProfile profiles.
 
 ### `cdif.bbr.metadata.profiles.cdifProfile.cdifProvenance` — CDIF Provenance
 
@@ -482,23 +464,41 @@ Extends cdifProvActivity with XAS-specific provenance: triple-typed activity (sc
 
 Document-level CDIF profile for dataset records from the NIAID Data Discovery Portal: composes cdifCore with niaidDataset. Records that also carry discovery content claim and are validated against cdifDiscovery separately. Conformance URI https://w3id.org/cdif/niaid/1.0.
 
-### `cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure` — CDIF Data Structure
-
-**Type:** schema
-
-Data organization based on reusable data structure components.
-
 ### `cdif.bbr.metadata.profiles.cdifProfile.cdifAccess` — CDIF Access
 
 **Type:** schema
 
 Profile module for machine-actionable access and usage conditions expressed as ODRL Offer policies. Requires that the metadata record declare conformance to https://w3id.org/cdif/access/1.0 and carry at least one policy: inline or by {@id} reference as odrl:hasPolicy on a schema:distribution item, or as an {@id} reference in schema:conditionsOfAccess on the Dataset (only a reference there, because cdifCore's item shapes do not admit an inline Offer). Draft: the cdifa1 action vocabulary is not yet minted. Uses building blocks: odrlOffer (odrlProperties), objectReference (cdifDataType).
 
+### `cdif.bbr.metadata.cdifDataType.cdifDescriptorVariable` — DDI-CDI Descriptor Variable
+
+**Type:** schema
+
+Variable that records values of multiple variables in the context of a data structure.
+
+### `cdif.bbr.metadata.profiles.cdifCompositeProfile.DiscoveryDataDescription` — CDIF discovery and data description metadata
+
+**Type:** schema
+
+Schema extends data discovery with properties to desribe data structures for tabular and structured (grid, datacube, hierarchialc) datasets
+
 ### `cdif.bbr.metadata.xasProperties.xasCore` — XAS Core metadata properties
 
 **Type:** schema
 
 Required XAS metadata constraints layered on cdifCore (composed once by the xasDocument profile). Requires schema:Dataset in @type (schema:Product optional -- no root-level property depends on it), a required prov:wasGeneratedBy containing at least one analysis activity whose schema:instrument carries the instruments (NXsource and NXmonochromator with required type/probe/d_spacing/reflection), an XDI- or NeXus-conformant schema:distribution, required XAS measurementTechnique DefinedTerms, and the schema:object material sample. Defines properties: @type, schema:subjectOf, prov:wasGeneratedBy, schema:distribution, schema:measurementTechnique, schema:variableMeasured. Uses building blocks: cdifProvActivity (cdifDataType), definedTerm (schemaorgProperties), additionalProperty (schemaorgProperties), dataDownload (schemaorgProperties), xasSample (xasProperties).
+
+### `cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent` — CDIF Data Structure Component
+
+**Type:** schema
+
+Role given to a represented variable in the context of a long or wide data structure to identify the units associated to data points, and in dimensional and key value data structures to provide identifying fields for the instance values.
+
+### `cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure` — CDIF Data Structure
+
+**Type:** schema
+
+Data organization based on reusable data structure components.
 
 ### `cdif.bbr.metadata.profiles.cdifCompositeProfile.DiscoveryDataDescriptionStructure` — CDIF Data Structure profile
 

@@ -1,0 +1,51 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix mat: <https://w3id.org/isample/vocabulary/material/> .
+@prefix schema1: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+mat:catalogrecord a schema1:Dataset ;
+    dcterms:conformsTo <https://w3id.org/cdif/codelist/2.0> ;
+    schema1:about mat:materialsvocabulary ;
+    schema1:additionalType dcat:CatalogRecord .
+
+mat:earthmaterial a skos:Concept ;
+    skos:broader mat:material ;
+    skos:definition "A naturally occurring solid material that is not anthropogenic, biogenic, or ice." ;
+    skos:inScheme mat:materialsvocabulary ;
+    skos:notation "earthmaterial" ;
+    skos:prefLabel "Natural Solid Material" .
+
+mat:organicmaterial a skos:Concept ;
+    skos:altLabel "Biogenic material",
+        "Matière organique"@fr ;
+    skos:broader mat:material ;
+    skos:definition "Material derived from living organisms and composed primarily of one or more very large molecules of biological origin." ;
+    skos:inScheme mat:materialsvocabulary ;
+    skos:notation "organicmaterial" ;
+    skos:note "Includes material from living and formerly living organisms."@en ;
+    skos:prefLabel "Organic material" .
+
+mat:material a skos:Concept ;
+    skos:definition "Top Concept in iSamples Material Category scheme" ;
+    skos:inScheme mat:materialsvocabulary ;
+    skos:narrower mat:earthmaterial,
+        mat:organicmaterial ;
+    skos:notation "material" ;
+    skos:prefLabel "Material"@en ;
+    skos:topConceptOf "mat:materialsvocabulary" .
+
+mat:materialsvocabulary a skos:ConceptScheme ;
+    schema1:creator [ a schema1:Organization ;
+            schema1:name "iSamples project" ] ;
+    schema1:dateModified "2024-01-01" ;
+    schema1:identifier "https://w3id.org/isample/vocabulary/material/" ;
+    schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
+    schema1:subjectOf mat:catalogrecord ;
+    schema1:url "https://w3id.org/isample/vocabulary/material/" ;
+    skos:altLabel "iSamples material types" ;
+    skos:definition "Categories of material that physical samples are made of."@en,
+        "Catégories de matériaux composant les échantillons physiques."@fr ;
+    skos:hasTopConcept mat:material ;
+    skos:prefLabel "iSamples Materials Vocabulary"@en .
+

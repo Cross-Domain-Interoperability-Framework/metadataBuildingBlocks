@@ -138,19 +138,46 @@ $defs:
           the default.
         default: http://www.opengis.net/def/nil/OGC/0/missing
         x-jsonld-id: http://schema.org/url
+      schema:creator:
+        description: Author or originator of the vocabulary. One agent or an array
+          of agents; where the order of authors matters, a JSON-LD @list object holding
+          the agents (a plain array is unordered in RDF).
+        anyOf:
+        - $ref: '#/$defs/creatorAgent'
+        - type: array
+          minItems: 1
+          items:
+            $ref: '#/$defs/creatorAgent'
+        - type: object
+          properties:
+            '@list':
+              type: array
+              minItems: 1
+              items:
+                $ref: '#/$defs/creatorAgent'
+          required:
+          - '@list'
+          additionalProperties: false
+        x-jsonld-id: http://schema.org/creator
       schema:license:
-        description: License for the codelist.
-        type: array
-        items:
-          anyOf:
-          - type: string
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+        description: License for the codelist. One value or an array.
+        anyOf:
+        - type: string
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+        - type: array
+          items:
+            anyOf:
+            - type: string
+            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         x-jsonld-id: http://schema.org/license
       schema:conditionsOfAccess:
-        description: Text statement of access conditions for the codelist.
-        type: array
-        items:
-          type: string
+        description: Text statement of access conditions for the codelist. One value
+          or an array.
+        anyOf:
+        - type: string
+        - type: array
+          items:
+            type: string
         x-jsonld-id: http://schema.org/conditionsOfAccess
       skos:prefLabel:
         description: "Preferred lexical label for the concept scheme. Required. A
@@ -173,22 +200,29 @@ $defs:
           items:
             $ref: '#/$defs/LanguageTaggedValue'
         x-jsonld-id: http://www.w3.org/2004/02/skos/core#prefLabel
+      skos:altLabel:
+        description: Alternative lexical labels (acronyms, abbreviations, spelling
+          variants).
+        $ref: '#/$defs/LangStringOrString'
+        x-jsonld-id: http://www.w3.org/2004/02/skos/core#altLabel
       skos:definition:
         description: Formal explanation of the meaning or purpose of this concept
           scheme.
-        type: string
+        $ref: '#/$defs/LangStringOrString'
         x-jsonld-id: http://www.w3.org/2004/02/skos/core#definition
       skos:note:
         description: General note about the concept scheme.
-        type: string
+        $ref: '#/$defs/LangStringOrString'
         x-jsonld-id: http://www.w3.org/2004/02/skos/core#note
       skos:hasTopConcept:
         description: Top-level concepts that have no skos:broader in this scheme.
-          Required for hierarchical codelists.
-        type: array
-        minItems: 1
-        items:
-          $ref: '#/$defs/CdifCodelistConcept'
+          Required for hierarchical codelists. One concept or an array.
+        anyOf:
+        - $ref: '#/$defs/CdifCodelistConcept'
+        - type: array
+          minItems: 1
+          items:
+            $ref: '#/$defs/CdifCodelistConcept'
         x-jsonld-id: http://www.w3.org/2004/02/skos/core#hasTopConcept
       schema:subjectOf:
         description: Catalog record describing this codelist as CDIF-conformant metadata.
@@ -281,9 +315,11 @@ $defs:
       skos:inScheme:
         description: The concept scheme this concept belongs to. Required for CDIF
           codelist concepts.
-        type: array
-        items:
-          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+        anyOf:
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+        - type: array
+          items:
+            $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         x-jsonld-id: http://www.w3.org/2004/02/skos/core#inScheme
       skos:prefLabel:
         description: 'Preferred lexical label for this concept. A single string,
@@ -319,31 +355,47 @@ $defs:
         description: Classification code for this concept within a scheme.
         type: string
         x-jsonld-id: http://www.w3.org/2004/02/skos/core#notation
+      skos:altLabel:
+        description: Alternative lexical labels (acronyms, abbreviations, spelling
+          variants).
+        $ref: '#/$defs/LangStringOrString'
+        x-jsonld-id: http://www.w3.org/2004/02/skos/core#altLabel
       skos:definition:
         description: Formal definition of this concept. Optional for CDIF codelist
-          concepts. A plain string.
-        type: string
+          concepts.
+        $ref: '#/$defs/LangStringOrString'
         x-jsonld-id: http://www.w3.org/2004/02/skos/core#definition
+      skos:note:
+        description: General note about this concept.
+        $ref: '#/$defs/LangStringOrString'
+        x-jsonld-id: http://www.w3.org/2004/02/skos/core#note
+      skos:topConceptOf:
+        description: Concept scheme(s) for which this is a top concept, by @id.
+        anyOf:
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+        - type: array
+          items:
+            $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+        x-jsonld-id: http://www.w3.org/2004/02/skos/core#topConceptOf
       skos:narrower:
         description: Narrower (child) concepts. If present, each inline concept must
           also declare skos:broader pointing back to the parent concept. Both skos:narrower
           and skos:broader must be explicit in CDIF codelists.
-        type: array
-        items:
-          anyOf:
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-          - allOf:
-            - $ref: '#/$defs/CdifCodelistConcept'
-            - required:
-              - skos:broader
+        anyOf:
+        - $ref: '#/$defs/CdifNarrowerConcept'
+        - type: array
+          items:
+            $ref: '#/$defs/CdifNarrowerConcept'
         x-jsonld-id: http://www.w3.org/2004/02/skos/core#narrower
       skos:broader:
         description: Broader (parent) concepts. Required on any concept that appears
           as a skos:narrower value of another concept. CDIF requires both directions
           to be explicit for hierarchy traversal.
-        type: array
-        items:
-          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+        anyOf:
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+        - type: array
+          items:
+            $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         x-jsonld-id: http://www.w3.org/2004/02/skos/core#broader
     required:
     - '@id'
@@ -367,6 +419,32 @@ $defs:
     - '@value'
     - '@language'
     additionalProperties: false
+  CdifNarrowerConcept:
+    description: A skos:narrower value, a reference or an inline concept that declares
+      skos:broader.
+    anyOf:
+    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+    - allOf:
+      - $ref: '#/$defs/CdifCodelistConcept'
+      - required:
+        - skos:broader
+  LangStringOrString:
+    description: Text, plain or language-tagged. One value, or an array of values
+      (for example one per language).
+    anyOf:
+    - type: string
+    - $ref: '#/$defs/LanguageTaggedValue'
+    - type: array
+      items:
+        anyOf:
+        - type: string
+        - $ref: '#/$defs/LanguageTaggedValue'
+  creatorAgent:
+    description: One creator, a Person, an Organization or an @id reference.
+    anyOf:
+    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml
+    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml
 x-jsonld-prefixes:
   skos: http://www.w3.org/2004/02/skos/core#
   dcterms: http://purl.org/dc/terms/

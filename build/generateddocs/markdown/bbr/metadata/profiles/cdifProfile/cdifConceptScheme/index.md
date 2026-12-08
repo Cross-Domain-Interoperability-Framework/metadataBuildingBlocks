@@ -95,54 +95,81 @@ properties:
         $ref: '#/$defs/LanguageTaggedValue'
   skos:altLabel:
     description: Alternative lexical labels (acronyms, abbreviations, spelling variants).
-    anyOf:
-    - type: string
-    - $ref: '#/$defs/LanguageTaggedValue'
-    - type: array
-      items:
-        anyOf:
-        - type: string
-        - $ref: '#/$defs/LanguageTaggedValue'
+    $ref: '#/$defs/LangStringOrString'
   skos:definition:
     description: Formal explanation of the meaning or purpose of this concept scheme.
+    $ref: '#/$defs/LangStringOrString'
+  skos:notation:
+    description: Classification code or notation for this concept scheme. One value
+      or an array.
     anyOf:
     - type: string
-    - $ref: '#/$defs/LanguageTaggedValue'
     - type: array
       items:
-        anyOf:
-        - type: string
-        - $ref: '#/$defs/LanguageTaggedValue'
-  skos:notation:
-    description: Classification code or notation for this concept scheme.
-    type: array
-    items:
-      type: string
+        type: string
   skos:note:
     description: General note about the concept scheme.
+    $ref: '#/$defs/LangStringOrString'
+  skos:hasTopConcept:
+    description: Top-level concepts in this scheme. Each is a skos:Concept (inline
+      or @id reference). One concept or an array.
     anyOf:
-    - type: string
-    - $ref: '#/$defs/LanguageTaggedValue'
+    - $ref: '#/$defs/cdifConcept'
+    - $ref: '#/$defs/ConceptRef'
     - type: array
+      minItems: 1
       items:
         anyOf:
-        - type: string
-        - $ref: '#/$defs/LanguageTaggedValue'
-  skos:hasTopConcept:
-    description: Top-level concepts in this scheme. Each item is a skos:Concept (inline
-      or @id reference).
-    type: array
-    minItems: 1
-    items:
-      anyOf:
-      - $ref: '#/$defs/cdifConcept'
-      - description: URI reference to a concept defined elsewhere
-        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+        - $ref: '#/$defs/cdifConcept'
+        - description: URI reference to a concept defined elsewhere
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
   schema:version:
     description: Version identifier for the concept scheme.
     type:
     - string
     - number
+  schema:url:
+    type: string
+    format: uri
+    description: Web location of a page describing the concept scheme.
+  schema:creator:
+    description: Author or originator of the vocabulary. One agent or an array of
+      agents; where the order of authors matters, a JSON-LD @list object holding the
+      agents (a plain array is unordered in RDF).
+    anyOf:
+    - $ref: '#/$defs/creatorAgent'
+    - type: array
+      minItems: 1
+      items:
+        $ref: '#/$defs/creatorAgent'
+    - type: object
+      properties:
+        '@list':
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/$defs/creatorAgent'
+      required:
+      - '@list'
+      additionalProperties: false
+  schema:license:
+    description: License for the concept scheme. One value or an array.
+    anyOf:
+    - type: string
+    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+    - type: array
+      items:
+        anyOf:
+        - type: string
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+  schema:conditionsOfAccess:
+    description: Text statement of access conditions for the concept scheme. One value
+      or an array.
+    anyOf:
+    - type: string
+    - type: array
+      items:
+        type: string
   schema:subjectOf:
     description: Catalog record describing this concept scheme as CDIF-conformant
       metadata. Must declare conformance to the cdifConceptScheme profile via dcterms:conformsTo
@@ -234,30 +261,23 @@ $defs:
         - type: array
           items:
             $ref: '#/$defs/LanguageTaggedValue'
+      skos:altLabel:
+        description: Alternative lexical labels (acronyms, abbreviations, spelling
+          variants).
+        $ref: '#/$defs/LangStringOrString'
       skos:notation:
-        description: Classification code for this concept within a scheme (a single
-          notation string, consistent with CdifCodelistConcept).
-        type: string
+        description: Classification code(s) for this concept within a scheme.
+        anyOf:
+        - type: string
+        - type: array
+          items:
+            type: string
       skos:definition:
         description: Formal explanation of the meaning of this concept.
-        anyOf:
-        - type: string
-        - $ref: '#/$defs/LanguageTaggedValue'
-        - type: array
-          items:
-            anyOf:
-            - type: string
-            - $ref: '#/$defs/LanguageTaggedValue'
+        $ref: '#/$defs/LangStringOrString'
       skos:note:
         description: General note about this concept.
-        anyOf:
-        - type: string
-        - $ref: '#/$defs/LanguageTaggedValue'
-        - type: array
-          items:
-            anyOf:
-            - type: string
-            - $ref: '#/$defs/LanguageTaggedValue'
+        $ref: '#/$defs/LangStringOrString'
       skos:inScheme:
         description: Concept scheme(s) this concept belongs to.
         anyOf:
@@ -265,22 +285,35 @@ $defs:
         - type: array
           items:
             $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+      skos:topConceptOf:
+        description: Concept scheme(s) for which this is a top concept, by @id.
+        anyOf:
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+        - type: array
+          items:
+            $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
       skos:broader:
         description: Broader (parent) concepts in the hierarchy. Items are inline
-          concept objects or @id references.
-        type: array
-        items:
-          anyOf:
-          - $ref: '#/$defs/ConceptRef'
-          - $ref: '#/$defs/cdifConcept'
+          concept objects or @id references. One value or an array.
+        anyOf:
+        - $ref: '#/$defs/ConceptRef'
+        - $ref: '#/$defs/cdifConcept'
+        - type: array
+          items:
+            anyOf:
+            - $ref: '#/$defs/ConceptRef'
+            - $ref: '#/$defs/cdifConcept'
       skos:narrower:
         description: Narrower (child) concepts in the hierarchy. Items are inline
-          concept objects or @id references.
-        type: array
-        items:
-          anyOf:
-          - $ref: '#/$defs/ConceptRef'
-          - $ref: '#/$defs/cdifConcept'
+          concept objects or @id references. One value or an array.
+        anyOf:
+        - $ref: '#/$defs/ConceptRef'
+        - $ref: '#/$defs/cdifConcept'
+        - type: array
+          items:
+            anyOf:
+            - $ref: '#/$defs/ConceptRef'
+            - $ref: '#/$defs/cdifConcept'
     required:
     - '@type'
     - skos:prefLabel
@@ -307,6 +340,23 @@ $defs:
     - '@value'
     - '@language'
     additionalProperties: false
+  LangStringOrString:
+    description: Text, plain or language-tagged. One value, or an array of values
+      (for example one per language).
+    anyOf:
+    - type: string
+    - $ref: '#/$defs/LanguageTaggedValue'
+    - type: array
+      items:
+        anyOf:
+        - type: string
+        - $ref: '#/$defs/LanguageTaggedValue'
+  creatorAgent:
+    description: One creator, a Person, an Organization or an @id reference.
+    anyOf:
+    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml
+    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml
 x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifConceptScheme
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json

@@ -143,13 +143,64 @@ Failed validating 'required' in schema:
                                                                          'default.',
                                                           'default': 'http://www.opengis.net/def/nil/OGC/0/missing',
                                                           'x-jsonld-id': 'http://schema.org/url'},
+                                           'schema:creator': {'description': 'Author '
+                                                                             'or '
+                                                                             'originator '
+                                                                             'of '
+                                                                             'the '
+                                                                             'vocabulary. '
+                                                                             'One '
+                                                                             'agent '
+                                                                             'or '
+                                                                             'an '
+                                                                             'array '
+                                                                             'of '
+                                                                             'agents; '
+                                                                             'where '
+                                                                             'the '
+                                                                             'order '
+                                                                             'of '
+                                                                             'authors '
+                                                                             'matters, '
+                                                                             'a '
+                                                                             'JSON-LD '
+                                                                             '@list '
+                                                                             'object '
+                                                                             'holding '
+                                                                             'the '
+                                                                             'agents '
+                                                                             '(a '
+                                                                             'plain '
+                                                                             'array '
+                                                                             'is '
+                                                                             'unordered '
+                                                                             'in '
+                                                                             'RDF).',
+                                                              'anyOf': [{'$ref': '#/$defs/creatorAgent'},
+                                                                        {'type': 'array',
+                                                                         'minItems': 1,
+                                                                         'items': {'$ref': '#/$defs/creatorAgent'}},
+                                                                        {'type': 'object',
+                                                                         'properties': {'@list': {'type': 'array',
+                                                                                                  'minItems': 1,
+                                                                                                  'items': {'$ref': '#/$defs/creatorAgent'}}},
+                                                                         'required': ['@list'],
+                                                                         'additionalProperties': False}],
+                                                              'x-jsonld-id': 'http://schema.org/creator'},
                                            'schema:license': {'description': 'License '
                                                                              'for '
                                                                              'the '
-                                                                             'codelist.',
-                                                              'type': 'array',
-                                                              'items': {'anyOf': [{'type': 'string'},
-                                                                                  {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}]},
+                                                                             'codelist. '
+                                                                             'One '
+                                                                             'value '
+                                                                             'or '
+                                                                             'an '
+                                                                             'array.',
+                                                              'anyOf': [{'type': 'string'},
+                                                                        {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                                        {'type': 'array',
+                                                                         'items': {'anyOf': [{'type': 'string'},
+                                                                                             {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}]}}],
                                                               'x-jsonld-id': 'http://schema.org/license'},
                                            'schema:conditionsOfAccess': {'description': 'Text '
                                                                                         'statement '
@@ -158,9 +209,15 @@ Failed validating 'required' in schema:
                                                                                         'conditions '
                                                                                         'for '
                                                                                         'the '
-                                                                                        'codelist.',
-                                                                         'type': 'array',
-                                                                         'items': {'type': 'string'},
+                                                                                        'codelist. '
+                                                                                        'One '
+                                                                                        'value '
+                                                                                        'or '
+                                                                                        'an '
+                                                                                        'array.',
+                                                                         'anyOf': [{'type': 'string'},
+                                                                                   {'type': 'array',
+                                                                                    'items': {'type': 'string'}}],
                                                                          'x-jsonld-id': 'http://schema.org/conditionsOfAccess'},
                                            'skos:prefLabel': {'description': 'Preferred '
                                                                              'lexical '
@@ -298,6 +355,15 @@ Failed validating 'required' in schema:
                                                                          'minItems': 1,
                                                                          'items': {'$ref': '#/$defs/LanguageTaggedValue'}}],
                                                               'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#prefLabel'},
+                                           'skos:altLabel': {'description': 'Alternative '
+                                                                            'lexical '
+                                                                            'labels '
+                                                                            '(acronyms, '
+                                                                            'abbreviations, '
+                                                                            'spelling '
+                                                                            'variants).',
+                                                             '$ref': '#/$defs/LangStringOrString',
+                                                             'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#altLabel'},
                                            'skos:definition': {'description': 'Formal '
                                                                               'explanation '
                                                                               'of '
@@ -309,7 +375,7 @@ Failed validating 'required' in schema:
                                                                               'this '
                                                                               'concept '
                                                                               'scheme.',
-                                                               'type': 'string',
+                                                               '$ref': '#/$defs/LangStringOrString',
                                                                'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#definition'},
                                            'skos:note': {'description': 'General '
                                                                         'note '
@@ -317,7 +383,7 @@ Failed validating 'required' in schema:
                                                                         'the '
                                                                         'concept '
                                                                         'scheme.',
-                                                         'type': 'string',
+                                                         '$ref': '#/$defs/LangStringOrString',
                                                          'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#note'},
                                            'skos:hasTopConcept': {'description': 'Top-level '
                                                                                  'concepts '
@@ -331,10 +397,16 @@ Failed validating 'required' in schema:
                                                                                  'Required '
                                                                                  'for '
                                                                                  'hierarchical '
-                                                                                 'codelists.',
-                                                                  'type': 'array',
-                                                                  'minItems': 1,
-                                                                  'items': {'$ref': '#/$defs/CdifCodelistConcept'},
+                                                                                 'codelists. '
+                                                                                 'One '
+                                                                                 'concept '
+                                                                                 'or '
+                                                                                 'an '
+                                                                                 'array.',
+                                                                  'anyOf': [{'$ref': '#/$defs/CdifCodelistConcept'},
+                                                                            {'type': 'array',
+                                                                             'minItems': 1,
+                                                                             'items': {'$ref': '#/$defs/CdifCodelistConcept'}}],
                                                                   'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#hasTopConcept'},
                                            'schema:subjectOf': {'description': 'Catalog '
                                                                                'record '
@@ -463,8 +535,9 @@ Failed validating 'required' in schema:
                                                                                        'CDIF '
                                                                                        'codelist '
                                                                                        'concepts.',
-                                                                        'type': 'array',
-                                                                        'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                                        'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                                                  {'type': 'array',
+                                                                                   'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}}],
                                                                         'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#inScheme'},
                                                       'skos:prefLabel': {'description': 'Preferred '
                                                                                         'lexical '
@@ -566,6 +639,15 @@ Failed validating 'required' in schema:
                                                                                        'scheme.',
                                                                         'type': 'string',
                                                                         'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#notation'},
+                                                      'skos:altLabel': {'description': 'Alternative '
+                                                                                       'lexical '
+                                                                                       'labels '
+                                                                                       '(acronyms, '
+                                                                                       'abbreviations, '
+                                                                                       'spelling '
+                                                                                       'variants).',
+                                                                        '$ref': '#/$defs/LangStringOrString',
+                                                                        'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#altLabel'},
                                                       'skos:definition': {'description': 'Formal '
                                                                                          'definition '
                                                                                          'of '
@@ -575,12 +657,31 @@ Failed validating 'required' in schema:
                                                                                          'for '
                                                                                          'CDIF '
                                                                                          'codelist '
-                                                                                         'concepts. '
-                                                                                         'A '
-                                                                                         'plain '
-                                                                                         'string.',
-                                                                          'type': 'string',
+                                                                                         'concepts.',
+                                                                          '$ref': '#/$defs/LangStringOrString',
                                                                           'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#definition'},
+                                                      'skos:note': {'description': 'General '
+                                                                                   'note '
+                                                                                   'about '
+                                                                                   'this '
+                                                                                   'concept.',
+                                                                    '$ref': '#/$defs/LangStringOrString',
+                                                                    'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#note'},
+                                                      'skos:topConceptOf': {'description': 'Concept '
+                                                                                           'scheme(s) '
+                                                                                           'for '
+                                                                                           'which '
+                                                                                           'this '
+                                                                                           'is '
+                                                                                           'a '
+                                                                                           'top '
+                                                                                           'concept, '
+                                                                                           'by '
+                                                                                           '@id.',
+                                                                            'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                                                      {'type': 'array',
+                                                                                       'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}}],
+                                                                            'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#topConceptOf'},
                                                       'skos:narrower': {'description': 'Narrower '
                                                                                        '(child) '
                                                                                        'concepts. '
@@ -609,10 +710,9 @@ Failed validating 'required' in schema:
                                                                                        'in '
                                                                                        'CDIF '
                                                                                        'codelists.',
-                                                                        'type': 'array',
-                                                                        'items': {'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
-                                                                                            {'allOf': [{'$ref': '#/$defs/CdifCodelistConcept'},
-                                                                                                       {'required': ['skos:broader']}]}]},
+                                                                        'anyOf': [{'$ref': '#/$defs/CdifNarrowerConcept'},
+                                                                                  {'type': 'array',
+                                                                                   'items': {'$ref': '#/$defs/CdifNarrowerConcept'}}],
                                                                         'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#narrower'},
                                                       'skos:broader': {'description': 'Broader '
                                                                                       '(parent) '
@@ -640,8 +740,9 @@ Failed validating 'required' in schema:
                                                                                       'for '
                                                                                       'hierarchy '
                                                                                       'traversal.',
-                                                                       'type': 'array',
-                                                                       'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                                       'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                                                 {'type': 'array',
+                                                                                  'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}}],
                                                                        'x-jsonld-id': 'http://www.w3.org/2004/02/skos/core#broader'}},
                                        'required': ['@id',
                                                     '@type',
@@ -670,7 +771,33 @@ Failed validating 'required' in schema:
                                                                                    'zh-Hant-TW).',
                                                                     'pattern': '^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$'}},
                                        'required': ['@value', '@language'],
-                                       'additionalProperties': False}},
+                                       'additionalProperties': False},
+               'CdifNarrowerConcept': {'description': 'A skos:narrower '
+                                                      'value, a reference '
+                                                      'or an inline '
+                                                      'concept that '
+                                                      'declares '
+                                                      'skos:broader.',
+                                       'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                 {'allOf': [{'$ref': '#/$defs/CdifCodelistConcept'},
+                                                            {'required': ['skos:broader']}]}]},
+               'LangStringOrString': {'description': 'Text, plain or '
+                                                     'language-tagged. One '
+                                                     'value, or an array '
+                                                     'of values (for '
+                                                     'example one per '
+                                                     'language).',
+                                      'anyOf': [{'type': 'string'},
+                                                {'$ref': '#/$defs/LanguageTaggedValue'},
+                                                {'type': 'array',
+                                                 'items': {'anyOf': [{'type': 'string'},
+                                                                     {'$ref': '#/$defs/LanguageTaggedValue'}]}}]},
+               'creatorAgent': {'description': 'One creator, a Person, an '
+                                               'Organization or an @id '
+                                               'reference.',
+                                'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                          {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml'},
+                                          {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml'}]}},
      'x-jsonld-prefixes': {'skos': 'http://www.w3.org/2004/02/skos/core#',
                            'dcterms': 'http://purl.org/dc/terms/',
                            'schema': 'http://schema.org/'},
@@ -805,6 +932,31 @@ Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:
  - Shape cdifd:ConceptShape: mat:earthmaterial,mat:material,mat:organicmaterial
  - Shape cdifd:conceptBroaderNotSelfShape: mat:earthmaterial,mat:material,mat:organicmaterial
  - Shape cdifd:prefLabelUniqueLangShape: mat:earthmaterial,mat:material,mat:organicmaterial
+
+Validation result for _sources/schemaorgProperties/organization/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:
+ - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFOrganizationShape: *none*
+
+Validation result for _sources/schemaorgProperties/person/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/person/rules.shacl:
+ - Shape _:cb20f6d5180c9e94b31f68de2de55157badbe3f5ca276cf0687194691c314056002: *none*
+ - Shape _:cb2377299e6ab54f9c3337c1a791e9ce2fb729acdca3bb4f125f918c59910076d5b: *none*
+ - Shape _:cb9ffcf0ea1d6b2995019edf9561b2265a987b8be1346328cf38f6ba29e6303e51: *none*
+ - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFContactPointShape: *none*
+ - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFPersonShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFPersonShape: *none*
+ - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*
+ - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*
+ - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:maintainerOrProviderContactPointShape: *none*
 
 === End SHACL ===
 
