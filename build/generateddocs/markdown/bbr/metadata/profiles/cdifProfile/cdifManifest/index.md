@@ -927,6 +927,7 @@ $defs:
           type: string
       schema:url:
         type: string
+        format: uri
       schema:contentUrl:
         type: string
         description: Download address, on a part that is itself a schema:DataDownload.
@@ -984,7 +985,6 @@ $defs:
         type: array
         description: How to retrieve this part -- a download or a web API, as on the
           Dataset.
-        minItems: 1
         items:
           anyOf:
           - $ref: '#/$defs/DataDownload'
@@ -997,9 +997,7 @@ $defs:
           '@type':
             type: array
             contains:
-              enum:
-              - schema:Dataset
-              - http://schema.org/Dataset
+              const: schema:Dataset
       then:
         required:
         - '@id'
@@ -1015,6 +1013,27 @@ $defs:
           - required:
             - schema:distribution
           - required:
+            - schema:url
+        - if:
+            required:
+            - schema:distribution
+            properties:
+              schema:distribution:
+                type: array
+                contains:
+                  type: object
+                  required:
+                  - '@type'
+                  properties:
+                    '@type':
+                      type: array
+                      contains:
+                        const: schema:Collection
+                  not:
+                    required:
+                    - schema:contentUrl
+          then:
+            required:
             - schema:url
       else:
         anyOf:
