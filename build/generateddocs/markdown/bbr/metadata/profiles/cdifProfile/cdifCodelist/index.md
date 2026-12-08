@@ -122,6 +122,7 @@ $defs:
               x-jsonld-id: http://schema.org/value
             schema:url:
               type: string
+              format: uri
               x-jsonld-id: http://schema.org/url
         x-jsonld-id: http://schema.org/identifier
       schema:dateModified:
