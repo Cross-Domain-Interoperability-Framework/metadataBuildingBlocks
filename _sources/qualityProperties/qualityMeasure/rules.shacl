@@ -31,15 +31,15 @@ cdifd:qualityMeasurementNode
 			sh:message "a dataquality measurement must report a result value";
 			sh:minCount 1;
 		] ;
-	# A string or a number. The schema:DefinedTerm branch went on 2026-12-01 (review G7):
-	# a vocabulary term identifies the measure (dqv:isMeasurementOf), not the result.
+	# A string, a number, or a schema:DefinedTerm for a result taken from a vocabulary.
 	sh:property 
 		[sh:path dqv:value;
 			sh:or ( 
          	[sh:datatype xsd:string]
          	[sh:datatype xsd:decimal]
          	[sh:datatype xsd:integer]
-         	[sh:datatype xsd:double] ) ;
-			sh:message "dqv:value must be a string or a number; name a vocabulary term in dqv:isMeasurementOf, not in the result.";
+         	[sh:datatype xsd:double]
+         	[sh:class schema:DefinedTerm] ) ;
+			sh:message "dqv:value must be a string, a number or a schema:DefinedTerm.";
 		]  
 			.

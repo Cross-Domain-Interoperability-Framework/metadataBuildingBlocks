@@ -68,7 +68,10 @@
           "type": "string",
           "description": "Unit of measure, e.g. 'pixel'."
         }
-      }
+      },
+      "required": [
+        "schema:value"
+      ]
     },
     "schema:height": {
       "type": "object",
@@ -92,7 +95,10 @@
           "type": "string",
           "description": "Unit of measure, e.g. 'pixel'."
         }
-      }
+      },
+      "required": [
+        "schema:value"
+      ]
     },
     "spdx:checksum": {
       "type": "object",
@@ -112,7 +118,9 @@
           "type": "string"
         },
         "spdx:checksumValue": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]+$",
+          "description": "The checksum as hexadecimal digits."
         }
       },
       "required": [
@@ -315,7 +323,8 @@
                     "minItems": 1
                   },
                   "schema:email": {
-                    "type": "string"
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
                   },
                   "schema:url": {
                     "type": "string",

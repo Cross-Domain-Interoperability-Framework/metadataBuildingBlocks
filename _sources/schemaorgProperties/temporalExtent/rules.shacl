@@ -60,6 +60,16 @@ cdifd:timeIntervalNode
 	) ;
 	sh:message "A time interval needs at least one bound: time:hasBeginning, time:hasEnd, time:intervalStartedBy or time:intervalFinishedBy" ;
 	sh:property
+		[ sh:path time:intervalStartedBy ;
+		sh:nodeKind sh:IRI ;
+		sh:message "time:intervalStartedBy must be an @id reference to a named era"
+		] ;
+	sh:property
+		[ sh:path time:intervalFinishedBy ;
+		sh:nodeKind sh:IRI ;
+		sh:message "time:intervalFinishedBy must be an @id reference to a named era"
+		] ;
+	sh:property
 		[ sh:path time:hasBeginning ;
 		sh:or ( cdifd:numericInstantShape cdifd:calendarInstantShape ) ;
 		sh:message "A time interval beginning must be typed time:Instant and give either a time:inTimePosition that is a time:TimePosition, or a time:inXSDDate (YYYY-MM-DD)"

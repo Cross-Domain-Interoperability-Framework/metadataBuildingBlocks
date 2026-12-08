@@ -44,6 +44,9 @@
                 "geosparql": {
                     "const": "http://www.opengis.net/ont/geosparql#"
                 },
+                "sf": {
+                    "const": "http://www.opengis.net/ont/sf#"
+                },
                 "cdi": {
                     "const": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
                 },
@@ -375,6 +378,21 @@
                     },
                     "minItems": 1
                 },
+                "cdif:usesDimensionGroup": {
+                    "type": "array",
+                    "description": "Groups of dimensions this structure uses, inline or by @id.",
+                    "items": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/DimensionGroup"
+                            },
+                            {
+                                "$ref": "../../../cdifDataType/objectReference/objectReferenceSchema.json"
+                            }
+                        ]
+                    },
+                    "minItems": 1
+                },
                 "cdif:hasPrimaryKey": {
                     "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
                     "anyOf": [
@@ -582,6 +600,63 @@
             "required": [
                 "@type",
                 "cdif:hasDataStructureComponent"
+            ]
+        },
+        "DimensionGroup": {
+            "type": "object",
+            "description": "A named set of dimensions that can be reused across dimensional structures. Its dimension components are also components of each structure that uses it.",
+            "properties": {
+                "@type": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "contains": {
+                        "const": "cdi:DimensionGroup"
+                    },
+                    "minItems": 1
+                },
+                "@id": {
+                    "type": "string",
+                    "description": "Identifier for this DimensionGroup node"
+                },
+                "schema:identifier": {
+                    "$ref": "../../../schemaorgProperties/identifier/identifierSchema.json"
+                },
+                "cdif:name": {
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "minItems": 1
+                        }
+                    ],
+                    "description": "Human-understandable name of the group."
+                },
+                "cdif:hasDimensionComponent": {
+                    "type": "array",
+                    "description": "The dimension components in this group, inline or by @id.",
+                    "items": {
+                        "anyOf": [
+                            {
+                                "$ref": "../../../cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/DimensionComponent"
+                            },
+                            {
+                                "$ref": "../../../cdifDataType/objectReference/objectReferenceSchema.json"
+                            }
+                        ]
+                    },
+                    "minItems": 1
+                }
+            },
+            "required": [
+                "@type",
+                "cdif:hasDimensionComponent"
             ]
         },
         "ForeignKey": {

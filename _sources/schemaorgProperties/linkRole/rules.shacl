@@ -6,10 +6,8 @@
 @prefix cdifd:       <https://cdif.org/validation/0.1/shacl#> .
 
 
-# A LinkRole with no target says a relationship exists but not to what, which is
-# advisory rather than invalid: the JSON Schema does not require schema:target
-# either, and every instance in the corpus carries one, so this reports the
-# outlier without failing it.
+# A LinkRole names the relationship and the target, and the target gives its URL
+# (toolkit decision D33), matching the JSON Schema.
 cdifd:CDIFLinkRoleShape
     a sh:NodeShape ;
     sh:targetClass schema:LinkRole ;
@@ -17,8 +15,7 @@ cdifd:CDIFLinkRoleShape
         a sh:PropertyShape ;
         sh:path schema:target ;
         sh:minCount 1 ;
-        sh:severity sh:Warning ;
-        sh:message "A schema:LinkRole should carry a schema:target naming what is linked to."
+        sh:message "A schema:LinkRole must carry a schema:target naming what is linked to."
     ] ;
     # What the target IS, kept apart from whether one is present (above). The
     # schema requires a schema:EntryPoint object; before this, a target of 42
@@ -33,8 +30,7 @@ cdifd:CDIFLinkRoleShape
         a sh:PropertyShape ;
         sh:path schema:linkRelationship ;
         sh:minCount 1 ;
-        sh:severity sh:Warning ;
-        sh:message "A schema:LinkRole should carry a schema:linkRelationship saying how the target relates to the subject."
+        sh:message "A schema:LinkRole must carry a schema:linkRelationship saying how the target relates to the subject."
     ] .
 
 
@@ -61,4 +57,19 @@ cdifd:CDIFEntryPointShape
         sh:datatype xsd:string ;
         sh:pattern "^(https?|ftps?|sftp|s3|gs)://[^\\s]+$" ;
         sh:message "If a schema:EntryPoint carries schema:url, it must be an http(s), ftp(s), sftp, s3 or gs URL."
+    ] .
+
+cdifd:linkRoleTargetUrlShape
+    a sh:NodeShape ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT DISTINCT ?this WHERE { ?role a schema:LinkRole ; schema:target ?this . }
+        """ ;
+    ] ;
+    sh:property [
+        sh:path schema:url ;
+        sh:minCount 1 ;
+        sh:message "The schema:target of a schema:LinkRole must give its schema:url."
     ] .

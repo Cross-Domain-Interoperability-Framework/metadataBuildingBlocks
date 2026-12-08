@@ -44,6 +44,9 @@
                 "geosparql": {
                     "const": "http://www.opengis.net/ont/geosparql#"
                 },
+                "sf": {
+                    "const": "http://www.opengis.net/ont/sf#"
+                },
                 "cdi": {
                     "const": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
                 },
@@ -327,6 +330,46 @@
     },
     "required": [
         "schema:variableMeasured"
+    ],
+    "allOf": [
+        {
+            "if": {
+                "required": [
+                    "schema:subjectOf"
+                ],
+                "properties": {
+                    "schema:subjectOf": {
+                        "type": "object",
+                        "required": [
+                            "dcterms:conformsTo"
+                        ],
+                        "properties": {
+                            "dcterms:conformsTo": {
+                                "type": "array",
+                                "contains": {
+                                    "type": "object",
+                                    "required": [
+                                        "@id"
+                                    ],
+                                    "properties": {
+                                        "@id": {
+                                            "const": "https://w3id.org/cdif/data_description/2.0"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "then": {
+                "properties": {
+                    "schema:variableMeasured": {
+                        "minItems": 1
+                    }
+                }
+            }
+        }
     ],
     "if": {
         "required": [

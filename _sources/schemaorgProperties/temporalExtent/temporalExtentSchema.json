@@ -5,6 +5,12 @@
         "schema:description": {
             "type": "string",
             "description": "free text description of the temporal extent. Declared here rather than in one interval form so that any object form below may carry it; the plain ISO 8601 string form cannot."
+        },
+        "time:intervalStartedBy": {
+            "$ref": "../../cdifDataType/objectReference/objectReferenceSchema.json"
+        },
+        "time:intervalFinishedBy": {
+            "$ref": "../../cdifDataType/objectReference/objectReferenceSchema.json"
         }
     },
     "anyOf": [
@@ -26,14 +32,12 @@
                     "minItems": 1
                 },
                 "time:intervalStartedBy": {
-                    "type": "string",
-                    "format": "uri",
-                    "description": "identifier for a named time ordinal era that is older bound of time interval, e.g. 'isc:LowerDevonian' "
+                    "$ref": "../../cdifDataType/objectReference/objectReferenceSchema.json",
+                    "description": "reference to the named time ordinal era that is the older bound of the interval, e.g. {'@id': 'isc:LowerDevonian'}"
                 },
                 "time:intervalFinishedBy": {
-                    "type": "string",
-                    "format": "uri",
-                    "description": "identifier for a named time ordinal era that is younger bound of time interval, e.g. 'isc:LowerDevonian' "
+                    "$ref": "../../cdifDataType/objectReference/objectReferenceSchema.json",
+                    "description": "reference to the named time ordinal era that is the younger bound of the interval, e.g. {'@id': 'isc:LowerDevonian'}"
                 },
                 "time:hasBeginning": {
                     "$ref": "#/$defs/instant_type"

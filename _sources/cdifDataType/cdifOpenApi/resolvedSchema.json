@@ -181,18 +181,22 @@
     },
     "schema:termsOfService": {
       "description": "Description of access privileges required to use the API (e.g. registration, licensing, payments). Maps OpenAPI info.termsOfService. Note that access constraints applying to all distributions of the resource should be specified at the resource level.",
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "$ref": "#/$defs/ObjectReference",
-          "description": "a reference to a terms-of-service document"
-        },
-        {
-          "$ref": "#/$defs/Reference"
-        }
-      ]
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "$ref": "#/$defs/ObjectReference",
+            "description": "a reference to a terms-of-service document"
+          },
+          {
+            "$ref": "#/$defs/Reference"
+          }
+        ]
+      },
+      "minItems": 1
     },
     "schema:documentation": {
       "description": "a document that provides a machine-actionable description of this service instance, typically the canonical OpenAPI document. Even when this BB inlines OAS detail, schema:documentation may still link to an authoritative OAS source.",
