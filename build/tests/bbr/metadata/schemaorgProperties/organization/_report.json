@@ -83,9 +83,6 @@
             {
               "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
               "focusNodes": {
-                "_:cb809b1e95c6adceb6bef62be981f5fdead911fda9c4b1f2e7a7b2a9a12534628f": {
-                  "nodes": []
-                },
                 "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
                   "nodes": []
                 },
@@ -99,7 +96,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape _:cb809b1e95c6adceb6bef62be981f5fdead911fda9c4b1f2e7a7b2a9a12534628f: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape: ex:exampleOrg_fW\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape: ex:exampleOrg_fW\n"
             },
             {
               "op": "shacl-report",
@@ -361,9 +358,9 @@
             {
               "op": "shacl-report",
               "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
-              "graph": "@prefix schema1: <http://schema.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <https://example.org/exampleOrg_fW> ;\n            sh:resultMessage \"schema:name of an Organization, if given, must be a string.\" ;\n            sh:resultPath schema1:name ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;\n            sh:sourceShape [ sh:datatype xsd:string ;\n                    sh:message \"schema:name of an Organization, if given, must be a string.\" ;\n                    sh:path schema1:name ] ;\n            sh:value 42 ] .\n\n",
+              "graph": "@prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .\n@prefix schema1: <http://schema.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <https://example.org/exampleOrg_fW> ;\n            sh:resultMessage \"Organization must have a non-empty schema:name or a schema:identifier; an @id alone is not enough. A name that is present but empty does not satisfy this.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:OrConstraintComponent ;\n            sh:sourceShape cdifd:CDIFOrganizationShape ;\n            sh:value <https://example.org/exampleOrg_fW> ],\n        [ a sh:ValidationResult ;\n            sh:focusNode <https://example.org/exampleOrg_fW> ;\n            sh:resultMessage \"schema:name of an Organization, if given, must be a string.\" ;\n            sh:resultPath schema1:name ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:DatatypeConstraintComponent ;\n            sh:sourceShape [ sh:datatype xsd:string ;\n                    sh:message \"schema:name of an Organization, if given, must be a string.\" ;\n                    sh:path schema1:name ] ;\n            sh:value 42 ] .\n\n",
               "isError": false,
-              "message": "Validation result for _sources/schemaorgProperties/organization/rules.shacl: 1 violation"
+              "message": "Validation result for _sources/schemaorgProperties/organization/rules.shacl: 2 violations"
             },
             {
               "op": "shacl-result",
@@ -381,11 +378,23 @@
               "message": "Violation (sh:DatatypeConstraintComponent):\n  Source shape: cdifd:CDIFOrganizationShape/sh:property (path schema1:name)\n  Focus node: ex:exampleOrg_fW\n  Result path: schema1:name\n  Value: \"42\"^^xsd:integer\n  Message: schema:name of an Organization, if given, must be a string."
             },
             {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "https://example.org/exampleOrg_fW",
+              "resultPath": null,
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#OrConstraintComponent",
+              "sourceShape": "https://cdif.org/validation/0.1/shacl#CDIFOrganizationShape",
+              "sourceShapeDescription": "cdifd:CDIFOrganizationShape",
+              "value": "ex:exampleOrg_fW",
+              "resultMessage": "Organization must have a non-empty schema:name or a schema:identifier; an @id alone is not enough. A name that is present but empty does not satisfy this.",
+              "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:OrConstraintComponent):\n  Source shape: cdifd:CDIFOrganizationShape\n  Focus node: ex:exampleOrg_fW\n  Value: ex:exampleOrg_fW\n  Message: Organization must have a non-empty schema:name or a schema:identifier; an @id alone is not enough. A name that is present but empty does not satisfy this."
+            },
+            {
               "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
               "focusNodes": {
-                "_:cb809b1e95c6adceb6bef62be981f5fdead911fda9c4b1f2e7a7b2a9a12534628f": {
-                  "nodes": []
-                },
                 "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
                   "nodes": []
                 },
@@ -399,7 +408,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape _:cb809b1e95c6adceb6bef62be981f5fdead911fda9c4b1f2e7a7b2a9a12534628f: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape: ex:exampleOrg_fW\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape: ex:exampleOrg_fW\n"
             },
             {
               "op": "shacl-report",
@@ -643,9 +652,6 @@
             {
               "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
               "focusNodes": {
-                "_:cb809b1e95c6adceb6bef62be981f5fdead911fda9c4b1f2e7a7b2a9a12534628f": {
-                  "nodes": []
-                },
                 "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
                   "nodes": []
                 },
@@ -659,7 +665,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape _:cb809b1e95c6adceb6bef62be981f5fdead911fda9c4b1f2e7a7b2a9a12534628f: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape: ex:exampleOrg_fW\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape: ex:exampleOrg_fW\n"
             },
             {
               "op": "shacl-report",
@@ -903,9 +909,6 @@
             {
               "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
               "focusNodes": {
-                "_:cb809b1e95c6adceb6bef62be981f5fdead911fda9c4b1f2e7a7b2a9a12534628f": {
-                  "nodes": []
-                },
                 "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
                   "nodes": []
                 },
@@ -919,7 +922,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape _:cb809b1e95c6adceb6bef62be981f5fdead911fda9c4b1f2e7a7b2a9a12534628f: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape: ex:OrgComplete_001\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape: ex:OrgComplete_001\n"
             },
             {
               "op": "shacl-report",

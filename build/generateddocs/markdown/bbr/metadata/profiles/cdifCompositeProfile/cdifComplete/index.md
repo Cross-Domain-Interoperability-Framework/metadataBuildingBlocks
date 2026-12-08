@@ -313,10 +313,12 @@ quality measurements.
         "@type": [
           "sf:Polygon"
         ],
-        "geosparql:asWKT": {
-          "@type": "geosparql:wktLiteral",
-          "@value": "POLYGON((-120.0 36.0, -114.0 36.0, -114.0 42.0, -120.0 42.0, -120.0 36.0))"
-        }
+        "geosparql:asWKT": [
+          {
+            "@type": "geosparql:wktLiteral",
+            "@value": "POLYGON((-120.0 36.0, -114.0 36.0, -114.0 42.0, -120.0 42.0, -120.0 36.0))"
+          }
+        ]
       }
     }
   ],
@@ -796,7 +798,7 @@ quality measurements.
         "schema:inDefinedTermSet": "https://www.ogc.org/standards",
         "schema:termCode": "ogcapi-features"
       },
-      "schema:termsOfService": "Open access, no authentication required",
+      "schema:termsOfService": ["Open access, no authentication required"],
       "schema:documentation": {
         "@type": [
           "schema:CreativeWork",
@@ -1530,10 +1532,12 @@ quality measurements.
         "@type": [
           "sf:Polygon"
         ],
-        "geosparql:asWKT": {
-          "@type": "geosparql:wktLiteral",
-          "@value": "POLYGON((-120.0 36.0, -114.0 36.0, -114.0 42.0, -120.0 42.0, -120.0 36.0))"
-        }
+        "geosparql:asWKT": [
+          {
+            "@type": "geosparql:wktLiteral",
+            "@value": "POLYGON((-120.0 36.0, -114.0 36.0, -114.0 42.0, -120.0 42.0, -120.0 36.0))"
+          }
+        ]
       }
     }
   ],
@@ -2013,7 +2017,9 @@ quality measurements.
         "schema:inDefinedTermSet": "https://www.ogc.org/standards",
         "schema:termCode": "ogcapi-features"
       },
-      "schema:termsOfService": "Open access, no authentication required",
+      "schema:termsOfService": [
+        "Open access, no authentication required"
+      ],
       "schema:documentation": {
         "@type": [
           "schema:CreativeWork",
@@ -3095,7 +3101,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.cdifComplete
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-08'
 
 ```
 

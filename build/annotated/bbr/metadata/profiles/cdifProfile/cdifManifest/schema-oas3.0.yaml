@@ -81,6 +81,7 @@ x-defs:
             minItems: 1
           schema:email:
             type: string
+            pattern: ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$
             x-jsonld-id: http://schema.org/email
           schema:url:
             type: string
@@ -116,7 +117,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.person
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.organization:
@@ -197,7 +198,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.organization
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.identifier:
@@ -508,6 +509,8 @@ x-defs:
             type: string
             description: Unit of measure, e.g. 'pixel'.
             x-jsonld-id: http://schema.org/unitText
+        required:
+        - schema:value
         x-jsonld-id: http://schema.org/width
       schema:height:
         type: object
@@ -534,6 +537,8 @@ x-defs:
             type: string
             description: Unit of measure, e.g. 'pixel'.
             x-jsonld-id: http://schema.org/unitText
+        required:
+        - schema:value
         x-jsonld-id: http://schema.org/height
       spdx:checksum:
         type: object
@@ -553,6 +558,8 @@ x-defs:
             type: string
           spdx:checksumValue:
             type: string
+            pattern: ^[0-9a-fA-F]+$
+            description: The checksum as hexadecimal digits.
         required:
         - '@type'
         - spdx:algorithm
@@ -606,7 +613,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.dataDownload
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/dataDownload/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.webAPI:
@@ -644,13 +651,16 @@ x-defs:
           registration, licensing, payments. Note that access constraints applying
           to all distributions of the resource should be specified in the access constraints
           for the resource description as a whole.
-        anyOf:
-        - type: string
-          default: not specified
-        - description: a reference to a terms-of-service document
-          allOf:
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifManifest/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifManifest/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.webAPI/$defs/Reference
+        type: array
+        items:
+          anyOf:
+          - type: string
+            default: not specified
+          - description: a reference to a terms-of-service document
+            allOf:
+            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifManifest/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifManifest/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.webAPI/$defs/Reference
+        minItems: 1
         x-jsonld-id: http://schema.org/termsOfService
       schema:documentation:
         description: a document that provides a machine-actionable description of
@@ -691,7 +701,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.webAPI
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/webAPI/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString:
@@ -1944,6 +1954,9 @@ properties:
       geosparql:
         enum:
         - http://www.opengis.net/ont/geosparql#
+      sf:
+        enum:
+        - http://www.opengis.net/ont/sf#
       cdi:
         enum:
         - http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
@@ -2299,6 +2312,8 @@ $defs:
             schema:unitText:
               type: string
               description: Unit of measure (e.g. 'pixel').
+          required:
+          - schema:value
         schema:height:
           type: object
           description: Pixel height of a raster file, as a QuantitativeValue. schema:height
@@ -2321,6 +2336,8 @@ $defs:
             schema:unitText:
               type: string
               description: Unit of measure (e.g. 'pixel').
+          required:
+          - schema:value
         schema:about:
           type: array
           description: For metadata sidecar files, references the data file this metadata
@@ -2345,6 +2362,8 @@ $defs:
               type: string
             spdx:checksumValue:
               type: string
+              pattern: ^[0-9a-fA-F]+$
+              description: The checksum as hexadecimal digits.
           required:
           - '@type'
           - spdx:algorithm
@@ -2352,7 +2371,6 @@ $defs:
       required:
       - '@type'
       - schema:name
-      - schema:encodingFormat
     - if:
         required:
         - '@type'
@@ -2379,5 +2397,5 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifManifest
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-08'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

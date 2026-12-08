@@ -101,17 +101,19 @@ Failed validating 'required' in schema:
                                                              'resource '
                                                              'description '
                                                              'as a whole.',
-                                              'anyOf': [{'type': 'string',
-                                                         'default': 'not '
-                                                                    'specified'},
-                                                        {'description': 'a '
-                                                                        'reference '
-                                                                        'to '
-                                                                        'a '
-                                                                        'terms-of-service '
-                                                                        'document',
-                                                         '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
-                                                        {'$ref': '#/$defs/Reference'}],
+                                              'type': 'array',
+                                              'items': {'anyOf': [{'type': 'string',
+                                                                   'default': 'not '
+                                                                              'specified'},
+                                                                  {'description': 'a '
+                                                                                  'reference '
+                                                                                  'to '
+                                                                                  'a '
+                                                                                  'terms-of-service '
+                                                                                  'document',
+                                                                   '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                                  {'$ref': '#/$defs/Reference'}]},
+                                              'minItems': 1,
                                               'x-jsonld-id': 'http://schema.org/termsOfService'},
                     'schema:documentation': {'description': 'a document '
                                                             'that provides '
@@ -184,7 +186,7 @@ Failed validating 'required' in schema:
      'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.schemaorgProperties.webAPI',
                             'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',
                             'version': '0.1',
-                            'dateOfLastChange': '2026-12-07'},
+                            'dateOfLastChange': '2026-12-08'},
      '$id': 'file:///github/workspace/build/annotated/bbr/metadata/schemaorgProperties/webAPI/schema.yaml'}
 
 On instance:
@@ -195,13 +197,14 @@ On instance:
                   'dcat': 'http://www.w3.org/ns/dcat#'},
      '@id': 'ex:exampleWebAPI_354btrh',
      '@type': ['schema:WebAPI'],
-     'schema:termsOfService': {'@type': ['schema:CreativeWork',
-                                         'dcat:Relationship'],
-                               'schema:name': 'Terms of Service for '
-                                              'Example Data Portal',
-                               'schema:description': 'Public access with '
-                                                     'attribution required',
-                               'schema:url': 'http://example.com/resource/termsDoc35yh'},
+     'schema:termsOfService': [{'@type': ['schema:CreativeWork',
+                                          'dcat:Relationship'],
+                                'schema:name': 'Terms of Service for '
+                                               'Example Data Portal',
+                                'schema:description': 'Public access with '
+                                                      'attribution '
+                                                      'required',
+                                'schema:url': 'http://example.com/resource/termsDoc35yh'}],
      'schema:documentation': {'@type': ['schema:CreativeWork',
                                         'dcat:Relationship'],
                               'schema:name': 'OpenAPI specification',

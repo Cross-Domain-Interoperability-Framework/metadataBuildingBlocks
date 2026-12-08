@@ -51,6 +51,9 @@ x-defs:
           geosparql:
             enum:
             - http://www.opengis.net/ont/geosparql#
+          sf:
+            enum:
+            - http://www.opengis.net/ont/sf#
           cdi:
             enum:
             - http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
@@ -431,7 +434,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifCore
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCore/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.niaidProperties.niaidDataset:
@@ -789,7 +792,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.niaidProperties.niaidDataset
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '1.0'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/niaidProperties/niaidDataset/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString:
@@ -903,10 +906,14 @@ x-defs:
             type: string
             description: registered MIME types are expected
             x-jsonld-id: http://schema.org/encodingFormat
+        required:
+        - '@type'
+        - schema:url
         x-jsonld-id: http://schema.org/target
     required:
     - '@type'
     - schema:linkRelationship
+    - schema:target
     $defs:
       cdifConceptOrTermOrString:
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
@@ -917,7 +924,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.linkRole
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/linkRole/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.labeledLink:
@@ -1245,6 +1252,8 @@ x-defs:
             type: string
             description: Unit of measure, e.g. 'pixel'.
             x-jsonld-id: http://schema.org/unitText
+        required:
+        - schema:value
         x-jsonld-id: http://schema.org/width
       schema:height:
         type: object
@@ -1271,6 +1280,8 @@ x-defs:
             type: string
             description: Unit of measure, e.g. 'pixel'.
             x-jsonld-id: http://schema.org/unitText
+        required:
+        - schema:value
         x-jsonld-id: http://schema.org/height
       spdx:checksum:
         type: object
@@ -1290,6 +1301,8 @@ x-defs:
             type: string
           spdx:checksumValue:
             type: string
+            pattern: ^[0-9a-fA-F]+$
+            description: The checksum as hexadecimal digits.
         required:
         - '@type'
         - spdx:algorithm
@@ -1343,7 +1356,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.dataDownload
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/dataDownload/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.webAPI:
@@ -1381,13 +1394,16 @@ x-defs:
           registration, licensing, payments. Note that access constraints applying
           to all distributions of the resource should be specified in the access constraints
           for the resource description as a whole.
-        anyOf:
-        - type: string
-          default: not specified
-        - description: a reference to a terms-of-service document
-          allOf:
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.webAPI/$defs/Reference
+        type: array
+        items:
+          anyOf:
+          - type: string
+            default: not specified
+          - description: a reference to a terms-of-service document
+            allOf:
+            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.webAPI/$defs/Reference
+        minItems: 1
         x-jsonld-id: http://schema.org/termsOfService
       schema:documentation:
         description: a document that provides a machine-actionable description of
@@ -1428,7 +1444,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.webAPI
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/webAPI/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.person:
@@ -1495,6 +1511,7 @@ x-defs:
             minItems: 1
           schema:email:
             type: string
+            pattern: ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$
             x-jsonld-id: http://schema.org/email
           schema:url:
             type: string
@@ -1530,7 +1547,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.person
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.organization:
@@ -1611,7 +1628,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.organization
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.agentInRole:
@@ -1679,7 +1696,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.agentInRole
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/agentInRole/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.monetaryGrant:
@@ -1744,7 +1761,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.monetaryGrant
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/monetaryGrant/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.provProperties.generatedBy:
@@ -1958,7 +1975,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifCatalogRecord
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.2'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifCatalogRecord/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.bioschemasProperties.bioschemasSample:
@@ -2472,7 +2489,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.niaidProperties.niaidMonetaryGrant
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '1.0'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/niaidProperties/niaidMonetaryGrant/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.niaidProperties.niaidPlace:
@@ -3114,5 +3131,5 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.cdifNIAID
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.0'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-08'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

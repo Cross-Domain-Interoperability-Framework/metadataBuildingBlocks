@@ -544,6 +544,8 @@ properties:
         type: string
         description: Unit of measure, e.g. 'pixel'.
         x-jsonld-id: http://schema.org/unitText
+    required:
+    - schema:value
     x-jsonld-id: http://schema.org/width
   schema:height:
     type: object
@@ -569,6 +571,8 @@ properties:
         type: string
         description: Unit of measure, e.g. 'pixel'.
         x-jsonld-id: http://schema.org/unitText
+    required:
+    - schema:value
     x-jsonld-id: http://schema.org/height
   spdx:checksum:
     type: object
@@ -587,6 +591,8 @@ properties:
         type: string
       spdx:checksumValue:
         type: string
+        pattern: ^[0-9a-fA-F]+$
+        description: The checksum as hexadecimal digits.
     required:
     - '@type'
     - spdx:algorithm
@@ -636,7 +642,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.dataDownload
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-08'
 
 ```
 

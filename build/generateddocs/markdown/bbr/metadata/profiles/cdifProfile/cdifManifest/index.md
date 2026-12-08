@@ -66,6 +66,7 @@ cdifArchive at the smallest valid shape.
 ```json
 {
   "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
     "schema": "http://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
     "ex": "https://example.org/"
@@ -74,6 +75,10 @@ cdifArchive at the smallest valid shape.
   "@id": "ex:dataset/minimal-archived",
   "schema:name": "Minimal archived dataset",
   "schema:subjectOf": {
+    "@id": "ex:metadata/minimal-archived",
+    "@type": ["schema:Dataset"],
+    "schema:additionalType": [{"@id": "dcat:CatalogRecord"}],
+    "schema:about": {"@id": "ex:dataset/minimal-archived"},
     "dcterms:conformsTo": [
       { "@id": "https://w3id.org/cdif/manifest/2.0" }
     ]
@@ -108,6 +113,7 @@ cdifArchive at the smallest valid shape.
     },
     "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifManifest/context.jsonld",
     {
+      "dcat": "http://www.w3.org/ns/dcat#",
       "schema": "http://schema.org/",
       "dcterms": "http://purl.org/dc/terms/",
       "ex": "https://example.org/"
@@ -119,6 +125,18 @@ cdifArchive at the smallest valid shape.
   "@id": "ex:dataset/minimal-archived",
   "schema:name": "Minimal archived dataset",
   "schema:subjectOf": {
+    "@id": "ex:metadata/minimal-archived",
+    "@type": [
+      "schema:Dataset"
+    ],
+    "schema:additionalType": [
+      {
+        "@id": "dcat:CatalogRecord"
+      }
+    ],
+    "schema:about": {
+      "@id": "ex:dataset/minimal-archived"
+    },
     "dcterms:conformsTo": [
       {
         "@id": "https://w3id.org/cdif/manifest/2.0"
@@ -155,8 +173,13 @@ cdifArchive at the smallest valid shape.
 
 #### ttl
 ```ttl
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix schema1: <http://schema.org/> .
+
+<file:///github/workspace/#part-1> a schema1:MediaObject ;
+    schema1:encodingFormat "text/csv" ;
+    schema1:name "data.csv" .
 
 <https://example.org/dataset/minimal-archived> a schema1:Dataset ;
     schema1:distribution [ a schema1:Collection,
@@ -166,11 +189,12 @@ cdifArchive at the smallest valid shape.
             schema1:hasPart <file:///github/workspace/#part-1> ;
             schema1:name "Bundle" ] ;
     schema1:name "Minimal archived dataset" ;
-    schema1:subjectOf [ dcterms:conformsTo <https://w3id.org/cdif/manifest/2.0> ] .
+    schema1:subjectOf <https://example.org/metadata/minimal-archived> .
 
-<file:///github/workspace/#part-1> a schema1:MediaObject ;
-    schema1:encodingFormat "text/csv" ;
-    schema1:name "data.csv" .
+<https://example.org/metadata/minimal-archived> a schema1:Dataset ;
+    dcterms:conformsTo <https://w3id.org/cdif/manifest/2.0> ;
+    schema1:about <https://example.org/dataset/minimal-archived> ;
+    schema1:additionalType dcat:CatalogRecord .
 
 
 ```
@@ -441,6 +465,7 @@ and an @id reference.
 ```json
 {
   "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
     "schema": "http://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
     "ex": "https://example.org/"
@@ -449,6 +474,10 @@ and an @id reference.
   "@id": "ex:collection/river-survey",
   "schema:name": "River survey collection",
   "schema:subjectOf": {
+    "@id": "ex:metadata/river-survey",
+    "@type": ["schema:Dataset"],
+    "schema:additionalType": [{"@id": "dcat:CatalogRecord"}],
+    "schema:about": {"@id": "ex:collection/river-survey"},
     "dcterms:conformsTo": [
       { "@id": "https://w3id.org/cdif/manifest/2.0" }
     ]
@@ -472,7 +501,7 @@ and an @id reference.
         {
           "@type": ["schema:WebAPI"],
           "schema:serviceType": "OGC API - Features",
-          "schema:termsOfService": "Registration is required.",
+          "schema:termsOfService": ["Registration is required."],
           "schema:potentialAction": [
             {
               "@type": ["schema:Action"],
@@ -529,6 +558,7 @@ and an @id reference.
     },
     "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifManifest/context.jsonld",
     {
+      "dcat": "http://www.w3.org/ns/dcat#",
       "schema": "http://schema.org/",
       "dcterms": "http://purl.org/dc/terms/",
       "ex": "https://example.org/"
@@ -541,6 +571,18 @@ and an @id reference.
   "@id": "ex:collection/river-survey",
   "schema:name": "River survey collection",
   "schema:subjectOf": {
+    "@id": "ex:metadata/river-survey",
+    "@type": [
+      "schema:Dataset"
+    ],
+    "schema:additionalType": [
+      {
+        "@id": "dcat:CatalogRecord"
+      }
+    ],
+    "schema:about": {
+      "@id": "ex:collection/river-survey"
+    },
     "dcterms:conformsTo": [
       {
         "@id": "https://w3id.org/cdif/manifest/2.0"
@@ -576,7 +618,9 @@ and an @id reference.
             "schema:WebAPI"
           ],
           "schema:serviceType": "OGC API - Features",
-          "schema:termsOfService": "Registration is required.",
+          "schema:termsOfService": [
+            "Registration is required."
+          ],
           "schema:potentialAction": [
             {
               "@type": [
@@ -642,8 +686,14 @@ and an @id reference.
 
 #### ttl
 ```ttl
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix schema1: <http://schema.org/> .
+
+<https://example.org/collection/field-photos> a schema1:Collection ;
+    schema1:hasPart <https://example.org/image/station-1> ;
+    schema1:name "Field photographs" ;
+    schema1:url "https://example.org/photos" .
 
 <https://example.org/collection/river-survey> a schema1:Collection,
         schema1:Dataset ;
@@ -654,12 +704,7 @@ and an @id reference.
         <https://example.org/doc/codebook>,
         <https://example.org/file/site-map> ;
     schema1:name "River survey collection" ;
-    schema1:subjectOf [ dcterms:conformsTo <https://w3id.org/cdif/manifest/2.0> ] .
-
-<https://example.org/collection/field-photos> a schema1:Collection ;
-    schema1:hasPart <https://example.org/image/station-1> ;
-    schema1:name "Field photographs" ;
-    schema1:url "https://example.org/photos" .
+    schema1:subjectOf <https://example.org/metadata/river-survey> .
 
 <https://example.org/dataset/discharge> a schema1:Dataset ;
     schema1:conditionsOfAccess "Registration is required." ;
@@ -685,6 +730,11 @@ and an @id reference.
 <https://example.org/image/station-1> a schema1:ImageObject ;
     schema1:name "Station 1" ;
     schema1:url "https://example.org/photos/station-1.jpg" .
+
+<https://example.org/metadata/river-survey> a schema1:Dataset ;
+    dcterms:conformsTo <https://w3id.org/cdif/manifest/2.0> ;
+    schema1:about <https://example.org/collection/river-survey> ;
+    schema1:additionalType dcat:CatalogRecord .
 
 <https://example.org/dataset/water-chemistry> a schema1:Dataset ;
     schema1:identifier "https://example.org/id/water-chemistry" ;
@@ -744,6 +794,8 @@ properties:
         const: http://www.w3.org/ns/dqv#
       geosparql:
         const: http://www.opengis.net/ont/geosparql#
+      sf:
+        const: http://www.opengis.net/ont/sf#
       cdi:
         const: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
       cdif:
@@ -1081,6 +1133,8 @@ $defs:
             schema:unitText:
               type: string
               description: Unit of measure (e.g. 'pixel').
+          required:
+          - schema:value
         schema:height:
           type: object
           description: Pixel height of a raster file, as a QuantitativeValue. schema:height
@@ -1102,6 +1156,8 @@ $defs:
             schema:unitText:
               type: string
               description: Unit of measure (e.g. 'pixel').
+          required:
+          - schema:value
         schema:about:
           type: array
           description: For metadata sidecar files, references the data file this metadata
@@ -1124,6 +1180,8 @@ $defs:
               type: string
             spdx:checksumValue:
               type: string
+              pattern: ^[0-9a-fA-F]+$
+              description: The checksum as hexadecimal digits.
           required:
           - '@type'
           - spdx:algorithm
@@ -1131,7 +1189,6 @@ $defs:
       required:
       - '@type'
       - schema:name
-      - schema:encodingFormat
     - if:
         required:
         - '@type'
@@ -1156,7 +1213,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifManifest
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-08'
 
 ```
 

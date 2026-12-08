@@ -76,9 +76,24 @@
             {
               "op": "shacl-report",
               "shaclFile": "_sources/niaidProperties/niaidDataset/rules.shacl",
-              "graph": "@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix schema1: <http://schema.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <https://data.niaid.nih.gov/resources?id=pxd027351> ;\n            sh:resultMessage \"NIAID Blueprint element temporalCoverage: the Blueprint asks for temporal coverage (ISO 8601 start/end).\" ;\n            sh:resultPath schema1:temporalCoverage ;\n            sh:resultSeverity sh:Warning ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"NIAID Blueprint element temporalCoverage: the Blueprint asks for temporal coverage (ISO 8601 start/end).\" ;\n                    sh:minCount 1 ;\n                    sh:path schema1:temporalCoverage ;\n                    sh:severity sh:Warning ] ],\n        [ a sh:ValidationResult ;\n            sh:focusNode <https://data.niaid.nih.gov/resources?id=pxd027351#metadata> ;\n            sh:resultMessage \"A catalog record on a dataset using the CDIF NIAID properties should include dcterms:conformsTo <https://w3id.org/cdif/niaid/1.0>.\" ;\n            sh:resultPath dcterms:conformsTo ;\n            sh:resultSeverity sh:Warning ;\n            sh:sourceConstraintComponent sh:HasValueConstraintComponent ;\n            sh:sourceShape [ a sh:PropertyShape ;\n                    sh:hasValue <https://w3id.org/cdif/niaid/1.0> ;\n                    sh:message \"A catalog record on a dataset using the CDIF NIAID properties should include dcterms:conformsTo <https://w3id.org/cdif/niaid/1.0>.\" ;\n                    sh:minCount 1 ;\n                    sh:path dcterms:conformsTo ;\n                    sh:severity sh:Warning ] ],\n        [ a sh:ValidationResult ;\n            sh:focusNode <https://data.niaid.nih.gov/resources?id=pxd027351> ;\n            sh:resultMessage \"NIAID Blueprint element spatialCoverage: the Blueprint asks for spatial coverage, by default ISO 3166 country codes.\" ;\n            sh:resultPath schema1:spatialCoverage ;\n            sh:resultSeverity sh:Warning ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"NIAID Blueprint element spatialCoverage: the Blueprint asks for spatial coverage, by default ISO 3166 country codes.\" ;\n                    sh:minCount 1 ;\n                    sh:path schema1:spatialCoverage ;\n                    sh:severity sh:Warning ] ] .\n\n",
+              "graph": "@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix schema1: <http://schema.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <https://data.niaid.nih.gov/resources?id=pxd027351> ;\n            sh:resultMessage \"NIAID Blueprint element temporalCoverage: the Blueprint asks for temporal coverage (ISO 8601 start/end).\" ;\n            sh:resultPath schema1:temporalCoverage ;\n            sh:resultSeverity sh:Warning ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"NIAID Blueprint element temporalCoverage: the Blueprint asks for temporal coverage (ISO 8601 start/end).\" ;\n                    sh:minCount 1 ;\n                    sh:path schema1:temporalCoverage ;\n                    sh:severity sh:Warning ] ],\n        [ a sh:ValidationResult ;\n            sh:focusNode <https://data.niaid.nih.gov/resources?id=pxd027351#metadata> ;\n            sh:resultMessage \"A catalog record on a dataset using the CDIF NIAID properties must include dcterms:conformsTo <https://w3id.org/cdif/niaid/1.0>.\" ;\n            sh:resultPath dcterms:conformsTo ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:HasValueConstraintComponent ;\n            sh:sourceShape [ a sh:PropertyShape ;\n                    sh:hasValue <https://w3id.org/cdif/niaid/1.0> ;\n                    sh:message \"A catalog record on a dataset using the CDIF NIAID properties must include dcterms:conformsTo <https://w3id.org/cdif/niaid/1.0>.\" ;\n                    sh:minCount 1 ;\n                    sh:path dcterms:conformsTo ;\n                    sh:severity sh:Violation ] ],\n        [ a sh:ValidationResult ;\n            sh:focusNode <https://data.niaid.nih.gov/resources?id=pxd027351> ;\n            sh:resultMessage \"NIAID Blueprint element spatialCoverage: the Blueprint asks for spatial coverage, by default ISO 3166 country codes.\" ;\n            sh:resultPath schema1:spatialCoverage ;\n            sh:resultSeverity sh:Warning ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"NIAID Blueprint element spatialCoverage: the Blueprint asks for spatial coverage, by default ISO 3166 country codes.\" ;\n                    sh:minCount 1 ;\n                    sh:path schema1:spatialCoverage ;\n                    sh:severity sh:Warning ] ] .\n\n",
               "isError": false,
-              "message": "Validation result for _sources/niaidProperties/niaidDataset/rules.shacl: 3 warnings"
+              "message": "Validation result for _sources/niaidProperties/niaidDataset/rules.shacl: 1 violation, 2 warnings"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "https://data.niaid.nih.gov/resources?id=pxd027351#metadata",
+              "resultPath": "dcterms:conformsTo",
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent",
+              "sourceShape": null,
+              "sourceShapeDescription": "cdifd:CDIFNIAIDConformsToShape/sh:property (path dcterms:conformsTo)",
+              "value": null,
+              "resultMessage": "A catalog record on a dataset using the CDIF NIAID properties must include dcterms:conformsTo <https://w3id.org/cdif/niaid/1.0>.",
+              "shaclFile": "_sources/niaidProperties/niaidDataset/rules.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:HasValueConstraintComponent):\n  Source shape: cdifd:CDIFNIAIDConformsToShape/sh:property (path dcterms:conformsTo)\n  Focus node: <https://data.niaid.nih.gov/resources?id=pxd027351#metadata>\n  Result path: dcterms:conformsTo\n  Message: A catalog record on a dataset using the CDIF NIAID properties must include dcterms:conformsTo <https://w3id.org/cdif/niaid/1.0>."
             },
             {
               "op": "shacl-result",
@@ -109,21 +124,6 @@
               "isError": false,
               "severity": "warning",
               "message": "Warning (sh:MinCountConstraintComponent):\n  Source shape: cdifd:NiaidBlueprintShape/sh:property (path schema1:temporalCoverage)\n  Focus node: <https://data.niaid.nih.gov/resources?id=pxd027351>\n  Result path: schema1:temporalCoverage\n  Message: NIAID Blueprint element temporalCoverage: the Blueprint asks for temporal coverage (ISO 8601 start/end)."
-            },
-            {
-              "op": "shacl-result",
-              "resultSeverity": "http://www.w3.org/ns/shacl#Warning",
-              "focusNode": "https://data.niaid.nih.gov/resources?id=pxd027351#metadata",
-              "resultPath": "dcterms:conformsTo",
-              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#HasValueConstraintComponent",
-              "sourceShape": null,
-              "sourceShapeDescription": "cdifd:CDIFNIAIDConformsToShape/sh:property (path dcterms:conformsTo)",
-              "value": null,
-              "resultMessage": "A catalog record on a dataset using the CDIF NIAID properties should include dcterms:conformsTo <https://w3id.org/cdif/niaid/1.0>.",
-              "shaclFile": "_sources/niaidProperties/niaidDataset/rules.shacl",
-              "isError": false,
-              "severity": "warning",
-              "message": "Warning (sh:HasValueConstraintComponent):\n  Source shape: cdifd:CDIFNIAIDConformsToShape/sh:property (path dcterms:conformsTo)\n  Focus node: <https://data.niaid.nih.gov/resources?id=pxd027351#metadata>\n  Result path: dcterms:conformsTo\n  Message: A catalog record on a dataset using the CDIF NIAID properties should include dcterms:conformsTo <https://w3id.org/cdif/niaid/1.0>."
             },
             {
               "shaclFile": "_sources/niaidProperties/niaidDataset/rules.shacl",
@@ -335,9 +335,6 @@
             {
               "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
               "focusNodes": {
-                "_:cb809b1e95c6adceb6bef62be981f5fdead911fda9c4b1f2e7a7b2a9a12534628f": {
-                  "nodes": []
-                },
                 "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
                   "nodes": []
                 },
@@ -354,7 +351,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape _:cb809b1e95c6adceb6bef62be981f5fdead911fda9c4b1f2e7a7b2a9a12534628f: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape: <https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:creator/rdf:first/schema1:affiliation,<https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:funding/schema1:funder,<https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:sdPublisher,_:cb24fda9b21f7ee3e2635de6d152e0df4661efce4d9deff335ca11f6a871d0fe6f\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape: <https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:creator/rdf:first/schema1:affiliation,<https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:funding/schema1:funder,<https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:sdPublisher,_:cb24fda9b21f7ee3e2635de6d152e0df4661efce4d9deff335ca11f6a871d0fe6f\n"
             },
             {
               "op": "shacl-report",
@@ -942,10 +939,13 @@
                   "nodes": [
                     "<https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:distribution"
                   ]
+                },
+                "cdifd:pixelSizeValueShape": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumNode: *none*\n - Shape cdifd:dataDownloadConformsToRecommended: <https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:distribution\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumNode: *none*\n - Shape cdifd:dataDownloadConformsToRecommended: <https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:distribution\n - Shape cdifd:pixelSizeValueShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -972,10 +972,13 @@
                   "nodes": [
                     "<https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:relatedLink"
                   ]
+                },
+                "cdifd:linkRoleTargetUrlShape": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/linkRole/rules.shacl:\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape: <https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:relatedLink/schema1:target\n - Shape cdifd:CDIFLinkRoleShape: <https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:relatedLink\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/linkRole/rules.shacl:\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape: <https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:relatedLink/schema1:target\n - Shape cdifd:CDIFLinkRoleShape: <https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:relatedLink\n - Shape cdifd:linkRoleTargetUrlShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1383,9 +1386,6 @@
             {
               "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
               "focusNodes": {
-                "_:cb809b1e95c6adceb6bef62be981f5fdead911fda9c4b1f2e7a7b2a9a12534628f": {
-                  "nodes": []
-                },
                 "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
                   "nodes": []
                 },
@@ -1402,7 +1402,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape _:cb809b1e95c6adceb6bef62be981f5fdead911fda9c4b1f2e7a7b2a9a12534628f: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape: <https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:creator/rdf:first/schema1:affiliation,<https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:funding/schema1:funder,<https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:sdPublisher,_:cb24fda9b21f7ee3e2635de6d152e0df4661efce4d9deff335ca11f6a871d0fe6f\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape: <https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:creator/rdf:first/schema1:affiliation,<https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:funding/schema1:funder,<https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:sdPublisher,_:cb24fda9b21f7ee3e2635de6d152e0df4661efce4d9deff335ca11f6a871d0fe6f\n"
             },
             {
               "op": "shacl-report",
@@ -1990,10 +1990,13 @@
                   "nodes": [
                     "<https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:distribution"
                   ]
+                },
+                "cdifd:pixelSizeValueShape": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumNode: *none*\n - Shape cdifd:dataDownloadConformsToRecommended: <https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:distribution\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumNode: *none*\n - Shape cdifd:dataDownloadConformsToRecommended: <https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:distribution\n - Shape cdifd:pixelSizeValueShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -2020,10 +2023,13 @@
                   "nodes": [
                     "<https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:relatedLink"
                   ]
+                },
+                "cdifd:linkRoleTargetUrlShape": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/linkRole/rules.shacl:\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape: <https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:relatedLink/schema1:target\n - Shape cdifd:CDIFLinkRoleShape: <https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:relatedLink\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/linkRole/rules.shacl:\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape: <https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:relatedLink/schema1:target\n - Shape cdifd:CDIFLinkRoleShape: <https://data.niaid.nih.gov/resources?id=pxd027351>/schema1:relatedLink\n - Shape cdifd:linkRoleTargetUrlShape: *none*\n"
             },
             {
               "op": "shacl-report",

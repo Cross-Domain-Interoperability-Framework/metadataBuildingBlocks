@@ -1268,6 +1268,8 @@ properties:
         const: http://www.w3.org/ns/dqv#
       geosparql:
         const: http://www.opengis.net/ont/geosparql#
+      sf:
+        const: http://www.opengis.net/ont/sf#
       cdi:
         const: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
       cdif:
@@ -1304,7 +1306,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifProvenance
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-08'
 
 ```
 

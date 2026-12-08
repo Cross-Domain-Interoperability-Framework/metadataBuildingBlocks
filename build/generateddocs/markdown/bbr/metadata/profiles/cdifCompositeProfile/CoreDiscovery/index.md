@@ -456,7 +456,7 @@ In **Markdown** format.
           "spdx:Checksum"
         ],
         "spdx:algorithm": "MD5",
-        "spdx:checksumValue": "MITGLcmBjeFYWmjP"
+        "spdx:checksumValue": "9e107d9d372bb6826bd81d3542a419d6"
       },
       "schema:provider": [
         {
@@ -530,7 +530,7 @@ In **Markdown** format.
           "spdx:Checksum"
         ],
         "spdx:algorithm": "j",
-        "spdx:checksumValue": "h"
+        "spdx:checksumValue": "e4d909c290d0fb1ca068ffaddf22cbd0"
       },
       "schema:provider": [
         {
@@ -1112,7 +1112,7 @@ In **Markdown** format.
           "spdx:Checksum"
         ],
         "spdx:algorithm": "MD5",
-        "spdx:checksumValue": "MITGLcmBjeFYWmjP"
+        "spdx:checksumValue": "9e107d9d372bb6826bd81d3542a419d6"
       },
       "schema:provider": [
         {
@@ -1188,7 +1188,7 @@ In **Markdown** format.
           "spdx:Checksum"
         ],
         "spdx:algorithm": "j",
-        "spdx:checksumValue": "h"
+        "spdx:checksumValue": "e4d909c290d0fb1ca068ffaddf22cbd0"
       },
       "schema:provider": [
         {
@@ -1403,7 +1403,7 @@ ex:YOPx123 a schema1:Dataset ;
             schema1:provider ex:ABYcNWHKYhTiLLNEzJx ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "MD5" ;
-                    spdx:checksumValue "MITGLcmBjeFYWmjP" ] ],
+                    spdx:checksumValue "9e107d9d372bb6826bd81d3542a419d6" ] ],
         [ a schema1:DataDownload ;
             dcterms:conformsTo <http://www.opengis.net/def/nil/OGC/0/missing> ;
             schema1:contentUrl "http://example.com/resource?foo=bar#fragment" ;
@@ -1415,7 +1415,7 @@ ex:YOPx123 a schema1:Dataset ;
                 ex:sr68lgy ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "j" ;
-                    spdx:checksumValue "h" ] ] ;
+                    spdx:checksumValue "e4d909c290d0fb1ca068ffaddf22cbd0" ] ] ;
     schema1:funding [ a schema1:MonetaryGrant ;
             schema1:funder <https://ror.org/3572wjht> ;
             schema1:identifier [ a schema1:PropertyValue ;
@@ -2318,10 +2318,12 @@ complete CatalogRecord metadata.
         "@type": [
           "sf:Polygon"
         ],
-        "geosparql:asWKT": {
-          "@type": "geosparql:wktLiteral",
-          "@value": "POLYGON((-60 53, -45 53, -45 65, -60 65, -60 53))"
-        }
+        "geosparql:asWKT": [
+          {
+            "@type": "geosparql:wktLiteral",
+            "@value": "POLYGON((-60 53, -45 53, -45 65, -60 65, -60 53))"
+          }
+        ]
       }
     },
     {
@@ -2930,10 +2932,12 @@ complete CatalogRecord metadata.
         "@type": [
           "sf:Polygon"
         ],
-        "geosparql:asWKT": {
-          "@type": "geosparql:wktLiteral",
-          "@value": "POLYGON((-60 53, -45 53, -45 65, -60 65, -60 53))"
-        }
+        "geosparql:asWKT": [
+          {
+            "@type": "geosparql:wktLiteral",
+            "@value": "POLYGON((-60 53, -45 53, -45 65, -60 65, -60 53))"
+          }
+        ]
       }
     },
     {
@@ -3384,7 +3388,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.CoreDiscovery
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-08'
 
 ```
 

@@ -979,7 +979,7 @@ optional Attribute) and its own cdif:PrimaryKey.
         "schema:identifier": "https://www.ogc.org/standard/ogcapi-features/",
         "schema:termCode": "ogcapi-features"
       },
-      "schema:termsOfService": "Open access, no authentication required.",
+      "schema:termsOfService": ["Open access, no authentication required."],
       "schema:documentation": {
         "@type": [
           "schema:CreativeWork",
@@ -1749,7 +1749,9 @@ optional Attribute) and its own cdif:PrimaryKey.
         "schema:identifier": "https://www.ogc.org/standard/ogcapi-features/",
         "schema:termCode": "ogcapi-features"
       },
-      "schema:termsOfService": "Open access, no authentication required.",
+      "schema:termsOfService": [
+        "Open access, no authentication required."
+      ],
       "schema:documentation": {
         "@type": [
           "schema:CreativeWork",
@@ -2303,7 +2305,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.DiscoveryDataDescriptionStructure
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-08'
 
 ```
 

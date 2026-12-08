@@ -30,6 +30,14 @@ properties:
       than in one interval form so that any object form below may carry it; the plain
       ISO 8601 string form cannot.
     x-jsonld-id: http://schema.org/description
+  time:intervalStartedBy:
+    x-jsonld-id: http://www.w3.org/2006/time#intervalStartedBy
+    allOf:
+    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/temporalExtent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+  time:intervalFinishedBy:
+    x-jsonld-id: http://www.w3.org/2006/time#intervalFinishedBy
+    allOf:
+    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/temporalExtent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
 anyOf:
 - type: object
   description: a w3c time proper interval with bounds that are named time ordinal
@@ -46,17 +54,17 @@ anyOf:
         - time:ProperInterval
       minItems: 1
     time:intervalStartedBy:
-      type: string
-      format: uri
-      description: 'identifier for a named time ordinal era that is older bound of
-        time interval, e.g. ''isc:LowerDevonian'' '
+      description: 'reference to the named time ordinal era that is the older bound
+        of the interval, e.g. {''@id'': ''isc:LowerDevonian''}'
       x-jsonld-id: http://www.w3.org/2006/time#intervalStartedBy
+      allOf:
+      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/temporalExtent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
     time:intervalFinishedBy:
-      type: string
-      format: uri
-      description: 'identifier for a named time ordinal era that is younger bound
-        of time interval, e.g. ''isc:LowerDevonian'' '
+      description: 'reference to the named time ordinal era that is the younger bound
+        of the interval, e.g. {''@id'': ''isc:LowerDevonian''}'
       x-jsonld-id: http://www.w3.org/2006/time#intervalFinishedBy
+      allOf:
+      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/temporalExtent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
     time:hasBeginning:
       x-jsonld-id: http://www.w3.org/2006/time#hasBeginning
       allOf:
@@ -233,5 +241,5 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.temporalExtent
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-08'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

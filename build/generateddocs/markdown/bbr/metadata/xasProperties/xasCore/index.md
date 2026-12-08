@@ -89,7 +89,7 @@ XAS core properties: instrument components, XDI distribution, measurement techni
           "spdx:Checksum"
         ],
         "spdx:algorithm": "SHA-256",
-        "spdx:checksumValue": "a1b2c3d4e5f6..."
+        "spdx:checksumValue": "7d793037a0760186574b0282f2f435e7"
       },
       "schema:provider": [
         {
@@ -481,7 +481,7 @@ XAS core properties: instrument components, XDI distribution, measurement techni
           "spdx:Checksum"
         ],
         "spdx:algorithm": "SHA-256",
-        "spdx:checksumValue": "a1b2c3d4e5f6..."
+        "spdx:checksumValue": "7d793037a0760186574b0282f2f435e7"
       },
       "schema:provider": [
         {
@@ -830,7 +830,7 @@ XAS core properties: instrument components, XDI distribution, measurement techni
     schema1:provider <https://ror.org/04qxsr837> ;
     spdx:checksum [ a spdx:Checksum ;
             spdx:algorithm "SHA-256" ;
-            spdx:checksumValue "a1b2c3d4e5f6..." ] .
+            spdx:checksumValue "7d793037a0760186574b0282f2f435e7" ] .
 
 <file:///github/workspace/nKwywfsuBh> a schema1:Person ;
     schema1:contactPoint [ a schema1:ContactPoint ;
@@ -1346,7 +1346,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.xasProperties.xasCore
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.2'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-08'
 
 ```
 

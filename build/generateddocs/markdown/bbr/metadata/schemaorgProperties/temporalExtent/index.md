@@ -139,8 +139,8 @@ hasBeginning/hasEnd with TimePosition (hasTRS, numericPosition).
   },
   "@type": ["time:ProperInterval"],
   "schema:description": "Late Cretaceous to early Paleogene interval, approximately 72 to 56 million years before present",
-  "time:intervalStartedBy": "http://resource.geosciml.org/classifier/ics/ischart/Maastrichtian",
-  "time:intervalFinishedBy": "http://resource.geosciml.org/classifier/ics/ischart/Thanetian",
+  "time:intervalStartedBy": {"@id": "http://resource.geosciml.org/classifier/ics/ischart/Maastrichtian"},
+  "time:intervalFinishedBy": {"@id": "http://resource.geosciml.org/classifier/ics/ischart/Thanetian"},
   "time:hasBeginning": {
     "@type": ["time:Instant"],
     "time:inTimePosition": {
@@ -179,8 +179,12 @@ hasBeginning/hasEnd with TimePosition (hasTRS, numericPosition).
     "time:ProperInterval"
   ],
   "schema:description": "Late Cretaceous to early Paleogene interval, approximately 72 to 56 million years before present",
-  "time:intervalStartedBy": "http://resource.geosciml.org/classifier/ics/ischart/Maastrichtian",
-  "time:intervalFinishedBy": "http://resource.geosciml.org/classifier/ics/ischart/Thanetian",
+  "time:intervalStartedBy": {
+    "@id": "http://resource.geosciml.org/classifier/ics/ischart/Maastrichtian"
+  },
+  "time:intervalFinishedBy": {
+    "@id": "http://resource.geosciml.org/classifier/ics/ischart/Thanetian"
+  },
   "time:hasBeginning": {
     "@type": [
       "time:Instant"
@@ -224,8 +228,8 @@ hasBeginning/hasEnd with TimePosition (hasTRS, numericPosition).
             time:inTimePosition [ a time:TimePosition ;
                     time:hasTRS "http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime" ;
                     time:numericPosition 5.6e+01 ] ] ;
-    time:intervalFinishedBy "http://resource.geosciml.org/classifier/ics/ischart/Thanetian" ;
-    time:intervalStartedBy "http://resource.geosciml.org/classifier/ics/ischart/Maastrichtian" .
+    time:intervalFinishedBy <http://resource.geosciml.org/classifier/ics/ischart/Thanetian> ;
+    time:intervalStartedBy <http://resource.geosciml.org/classifier/ics/ischart/Maastrichtian> .
 
 
 ```
@@ -328,6 +332,12 @@ properties:
       than in one interval form so that any object form below may carry it; the plain
       ISO 8601 string form cannot.
     x-jsonld-id: http://schema.org/description
+  time:intervalStartedBy:
+    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+    x-jsonld-id: http://www.w3.org/2006/time#intervalStartedBy
+  time:intervalFinishedBy:
+    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+    x-jsonld-id: http://www.w3.org/2006/time#intervalFinishedBy
 anyOf:
 - type: object
   description: a w3c time proper interval with bounds that are named time ordinal
@@ -343,16 +353,14 @@ anyOf:
         const: time:ProperInterval
       minItems: 1
     time:intervalStartedBy:
-      type: string
-      format: uri
-      description: 'identifier for a named time ordinal era that is older bound of
-        time interval, e.g. ''isc:LowerDevonian'' '
+      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+      description: 'reference to the named time ordinal era that is the older bound
+        of the interval, e.g. {''@id'': ''isc:LowerDevonian''}'
       x-jsonld-id: http://www.w3.org/2006/time#intervalStartedBy
     time:intervalFinishedBy:
-      type: string
-      format: uri
-      description: 'identifier for a named time ordinal era that is younger bound
-        of time interval, e.g. ''isc:LowerDevonian'' '
+      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+      description: 'reference to the named time ordinal era that is the younger bound
+        of the interval, e.g. {''@id'': ''isc:LowerDevonian''}'
       x-jsonld-id: http://www.w3.org/2006/time#intervalFinishedBy
     time:hasBeginning:
       $ref: '#/$defs/instant_type'
@@ -516,7 +524,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.temporalExtent
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-08'
 
 ```
 

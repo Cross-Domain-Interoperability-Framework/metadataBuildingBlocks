@@ -50,15 +50,17 @@ Example distribution webAPI, based on schema.org Action
     "schema:WebAPI"
   ],
   "schema:serviceType": "OGC:WFS",
-  "schema:termsOfService": {
-    "@type": [
-      "schema:CreativeWork",
-      "dcat:Relationship"
-    ],
-    "schema:name": "Terms of Service for Example Data Portal",
-    "schema:description": "Public access with attribution required",
-    "schema:url": "http://example.com/resource/termsDoc35yh"
-  },
+  "schema:termsOfService": [
+    {
+      "@type": [
+        "schema:CreativeWork",
+        "dcat:Relationship"
+      ],
+      "schema:name": "Terms of Service for Example Data Portal",
+      "schema:description": "Public access with attribution required",
+      "schema:url": "http://example.com/resource/termsDoc35yh"
+    }
+  ],
   "schema:documentation": {
     "@type": [
       "schema:CreativeWork",
@@ -240,15 +242,17 @@ Example distribution webAPI, based on schema.org Action
     "schema:WebAPI"
   ],
   "schema:serviceType": "OGC:WFS",
-  "schema:termsOfService": {
-    "@type": [
-      "schema:CreativeWork",
-      "dcat:Relationship"
-    ],
-    "schema:name": "Terms of Service for Example Data Portal",
-    "schema:description": "Public access with attribution required",
-    "schema:url": "http://example.com/resource/termsDoc35yh"
-  },
+  "schema:termsOfService": [
+    {
+      "@type": [
+        "schema:CreativeWork",
+        "dcat:Relationship"
+      ],
+      "schema:name": "Terms of Service for Example Data Portal",
+      "schema:description": "Public access with attribution required",
+      "schema:url": "http://example.com/resource/termsDoc35yh"
+    }
+  ],
   "schema:documentation": {
     "@type": [
       "schema:CreativeWork",
@@ -518,12 +522,14 @@ and contentType, result, object with encodingFormat-input, query-input).
     "schema:termCode": "WFS",
     "schema:inDefinedTermSet": "https://www.opengis.net/def/serviceType/ogc/"
   },
-  "schema:termsOfService": {
-    "@type": ["schema:CreativeWork", "dcat:Relationship"],
-    "schema:name": "Data Portal Terms of Use",
-    "schema:description": "Open access with CC-BY 4.0 attribution requirement; rate limited to 1000 requests per hour",
-    "schema:url": "https://geochem.example.org/terms-of-use"
-  },
+  "schema:termsOfService": [
+    {
+      "@type": ["schema:CreativeWork", "dcat:Relationship"],
+      "schema:name": "Data Portal Terms of Use",
+      "schema:description": "Open access with CC-BY 4.0 attribution requirement; rate limited to 1000 requests per hour",
+      "schema:url": "https://geochem.example.org/terms-of-use"
+    }
+  ],
   "schema:documentation": {
     "@type": ["schema:CreativeWork", "dcat:Relationship"],
     "schema:name": "Geochemistry Data Service OpenAPI Specification",
@@ -612,15 +618,17 @@ and contentType, result, object with encodingFormat-input, query-input).
     "schema:termCode": "WFS",
     "schema:inDefinedTermSet": "https://www.opengis.net/def/serviceType/ogc/"
   },
-  "schema:termsOfService": {
-    "@type": [
-      "schema:CreativeWork",
-      "dcat:Relationship"
-    ],
-    "schema:name": "Data Portal Terms of Use",
-    "schema:description": "Open access with CC-BY 4.0 attribution requirement; rate limited to 1000 requests per hour",
-    "schema:url": "https://geochem.example.org/terms-of-use"
-  },
+  "schema:termsOfService": [
+    {
+      "@type": [
+        "schema:CreativeWork",
+        "dcat:Relationship"
+      ],
+      "schema:name": "Data Portal Terms of Use",
+      "schema:description": "Open access with CC-BY 4.0 attribution requirement; rate limited to 1000 requests per hour",
+      "schema:url": "https://geochem.example.org/terms-of-use"
+    }
+  ],
   "schema:documentation": {
     "@type": [
       "schema:CreativeWork",
@@ -807,12 +815,15 @@ properties:
       licensing, payments. Note that access constraints applying to all distributions
       of the resource should be specified in the access constraints for the resource
       description as a whole.
-    anyOf:
-    - type: string
-      default: not specified
-    - description: a reference to a terms-of-service document
-      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-    - $ref: '#/$defs/Reference'
+    type: array
+    items:
+      anyOf:
+      - type: string
+        default: not specified
+      - description: a reference to a terms-of-service document
+        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+      - $ref: '#/$defs/Reference'
+    minItems: 1
     x-jsonld-id: http://schema.org/termsOfService
   schema:documentation:
     description: a document that provides a machine-actionable description of a service
@@ -851,7 +862,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.webAPI
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-08'
 
 ```
 

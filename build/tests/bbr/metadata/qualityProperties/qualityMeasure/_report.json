@@ -49,7 +49,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "dqv-value-fail.ttl",
-              "size": 17,
+              "size": 8,
               "isError": false,
               "message": "Output Turtle dqv-value-fail.ttl created"
             }
@@ -63,9 +63,9 @@
               "op": "validation",
               "result": false,
               "exception": "ValidationError",
-              "errorMessage": "{'@type': ['schema:DefinedTerm'], 'schema:name': 'Pass', 'schema:identifier': {'@type': ['schema:PropertyValue'], 'schema:propertyID': {'@id': 'https://standards.iso.org/iso/19157/qualityResult'}, 'schema:value': 'conformant', 'schema:url': 'http://example.com/resource?foo=bar#fragment'}, 'schema:inDefinedTermSet': 'https://standards.iso.org/iso/19157/conformanceResult', 'schema:termCode': 'pass'} is not valid under any of the given schemas",
+              "errorMessage": "True is not valid under any of the given schemas",
               "isError": true,
-              "message": "ValidationError: {'@type': ['schema:DefinedTerm'], 'schema:name': 'Pass', 'schema:identifier': {'@type': ['schema:PropertyValue'], 'schema:propertyID': {'@id': 'https://standards.iso.org/iso/19157/qualityResult'}, 'schema:value': 'conformant', 'schema:url': 'http://example.com/resource?foo=bar#fragment'}, 'schema:inDefinedTermSet': 'https://standards.iso.org/iso/19157/conformanceResult', 'schema:termCode': 'pass'} is not valid under any of the given schemas\n\nFailed validating 'anyOf' in schema['properties']['dqv:value']:\n    {'description': 'The reported result of the quality measure, as a '\n                    'string or a number. A vocabulary term identifies the '\n                    'measure, in dqv:isMeasurementOf, not the result; '\n                    'until 2026-12-01 this also accepted a '\n                    'schema:DefinedTerm (review G7).',\n     'anyOf': [{'type': 'string'}, {'type': 'number'}]}\n\nOn instance['dqv:value']:\n    {'@type': ['schema:DefinedTerm'],\n     'schema:name': 'Pass',\n     'schema:identifier': {'@type': ['schema:PropertyValue'],\n                           'schema:propertyID': {'@id': 'https://standards.iso.org/iso/19157/qualityResult'},\n                           'schema:value': 'conformant',\n                           'schema:url': 'http://example.com/resource?foo=bar#fragment'},\n     'schema:inDefinedTermSet': 'https://standards.iso.org/iso/19157/conformanceResult',\n     'schema:termCode': 'pass'}"
+              "message": "ValidationError: True is not valid under any of the given schemas\n\nFailed validating 'anyOf' in schema['properties']['dqv:value']:\n    {'description': 'The reported result of the quality measure: a string, '\n                    'a number, or a schema:DefinedTerm for a result taken '\n                    'from a vocabulary. The measure itself is identified '\n                    'in dqv:isMeasurementOf.',\n     'anyOf': [{'type': 'string'},\n               {'type': 'number'},\n               {'$ref': '#/$defs/DefinedTerm'}]}\n\nOn instance['dqv:value']:\n    True"
             }
           ]
         },
@@ -83,19 +83,22 @@
             {
               "shaclFile": "_sources/qualityProperties/qualityMeasure/rules.shacl",
               "focusNodes": {
-                "_:cb1465729973f6fca1a6b2d8d8d103b532cc4464aec5cd51d721f7c2aba9a296346": {
+                "_:cb1082a496ac06f58715a34a5fe9cba3a0ce741c83c0faaaf42addb479f346f450e": {
                   "nodes": []
                 },
-                "_:cb577d223b7f55002f9b666fc103e87674e81c9df385f97a570f9f1441ef2596ac": {
+                "_:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d": {
                   "nodes": []
                 },
-                "_:cbc57b5efe3669776c199f9277063ef2b808f103f8de9e10d1c8d2ae30154af99c": {
+                "_:cb18b2b471b5409c054e3785a52f97e198aa249b0c3ea74bad59a6a22a7387f6213": {
+                  "nodes": []
+                },
+                "_:cb1bc3c56f2b419ed5c0918319d13897406e2eace3ac4515cd61d70c76de86f3e16": {
+                  "nodes": []
+                },
+                "_:cbcbc551f77cab02e4be41242cae830ff90de437d9ee0105599ca30ca1269b0257": {
                   "nodes": []
                 },
                 "_:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe": {
-                  "nodes": []
-                },
-                "_:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e": {
                   "nodes": []
                 },
                 "cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first": {
@@ -106,7 +109,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/qualityProperties/qualityMeasure/rules.shacl:\n - Shape _:cb1465729973f6fca1a6b2d8d8d103b532cc4464aec5cd51d721f7c2aba9a296346: *none*\n - Shape _:cb577d223b7f55002f9b666fc103e87674e81c9df385f97a570f9f1441ef2596ac: *none*\n - Shape _:cbc57b5efe3669776c199f9277063ef2b808f103f8de9e10d1c8d2ae30154af99c: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape _:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode: *none*\n"
+              "message": "Focus nodes for _sources/qualityProperties/qualityMeasure/rules.shacl:\n - Shape _:cb1082a496ac06f58715a34a5fe9cba3a0ce741c83c0faaaf42addb479f346f450e: *none*\n - Shape _:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d: *none*\n - Shape _:cb18b2b471b5409c054e3785a52f97e198aa249b0c3ea74bad59a6a22a7387f6213: *none*\n - Shape _:cb1bc3c56f2b419ed5c0918319d13897406e2eace3ac4515cd61d70c76de86f3e16: *none*\n - Shape _:cbcbc551f77cab02e4be41242cae830ff90de437d9ee0105599ca30ca1269b0257: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -238,13 +241,11 @@
                   "nodes": []
                 },
                 "cdifd:PropertyIDUriShouldBeIRIShape": {
-                  "nodes": [
-                    "<https://standards.iso.org/iso/19157/qualityResult>"
-                  ]
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb13078030a88dc4c1fa658a27f4131275abef27b1f5d9d36c9dc4fe964d410c2b9: *none*\n - Shape _:cb14cc30b1c01d3c973e289172cb27dbfa0751773fb97572c9eb9945b649f6c5837: *none*\n - Shape _:cb158f9d94ad6b2a3e22b77885455c592c1c89dad4e38a5ed629ac5a54c97348a6e: *none*\n - Shape _:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d: *none*\n - Shape _:cb1881c8c91c344e7198d8d67cd870a0813e962ff854c0bc8dac3beeea343eef9fd: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1b727f1c4274dea05e2afcfe146557529247a54019eff4ffaee488b00c5e788ec: *none*\n - Shape _:cb1fd303ade1349fad93973ee5598decc46fb8accafd5226124a63b8c037d63fcf6: *none*\n - Shape _:cb8177a0ee5595e99e53f8d676180c274daa6c453f3f6123e35cc1e0f099a3851c: *none*\n - Shape _:cb954fcd2d2bd0e534f4fd9102eb100ff2f617e2530282a409355ee265bcb1a6c3: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: <https://standards.iso.org/iso/19157/qualityResult>\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb13078030a88dc4c1fa658a27f4131275abef27b1f5d9d36c9dc4fe964d410c2b9: *none*\n - Shape _:cb14cc30b1c01d3c973e289172cb27dbfa0751773fb97572c9eb9945b649f6c5837: *none*\n - Shape _:cb158f9d94ad6b2a3e22b77885455c592c1c89dad4e38a5ed629ac5a54c97348a6e: *none*\n - Shape _:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d: *none*\n - Shape _:cb1881c8c91c344e7198d8d67cd870a0813e962ff854c0bc8dac3beeea343eef9fd: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1b727f1c4274dea05e2afcfe146557529247a54019eff4ffaee488b00c5e788ec: *none*\n - Shape _:cb1fd303ade1349fad93973ee5598decc46fb8accafd5226124a63b8c037d63fcf6: *none*\n - Shape _:cb8177a0ee5595e99e53f8d676180c274daa6c453f3f6123e35cc1e0f099a3851c: *none*\n - Shape _:cb954fcd2d2bd0e534f4fd9102eb100ff2f617e2530282a409355ee265bcb1a6c3: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: *none*\n"
             }
           ]
         }
@@ -311,7 +312,7 @@
               "exception": "ValidationError",
               "errorMessage": "'dqv:isMeasurementOf' is a required property",
               "isError": true,
-              "message": "ValidationError: 'dqv:isMeasurementOf' is a required property\n\nFailed validating 'required' in schema:\n    {'$schema': 'https://json-schema.org/draft/2020-12/schema',\n     'title': 'definitions for simple quality measure property',\n     'type': 'object',\n     'properties': {'@type': {'type': 'array',\n                              'items': {'type': 'string'},\n                              'contains': {'const': 'dqv:QualityMeasurement'},\n                              'minItems': 1},\n                    'dqv:isMeasurementOf': {'description': 'specify the '\n                                                           'quality '\n                                                           'measure that '\n                                                           'is reported, '\n                                                           'by name, with '\n                                                           'an ID ref, or '\n                                                           'as a Defined '\n                                                           'Term',\n                                            'anyOf': [{'type': 'string'},\n                                                      {'description': 'a '\n                                                                      'resolvable '\n                                                                      'reference '\n                                                                      'to '\n                                                                      'a '\n                                                                      'representation '\n                                                                      'of '\n                                                                      'a '\n                                                                      'quality '\n                                                                      'measure',\n                                                       '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},\n                                                      {'$ref': '#/$defs/DefinedTerm'}]},\n                    'dqv:value': {'description': 'The reported result of '\n                                                 'the quality measure, as '\n                                                 'a string or a number. A '\n                                                 'vocabulary term '\n                                                 'identifies the measure, '\n                                                 'in dqv:isMeasurementOf, '\n                                                 'not the result; until '\n                                                 '2026-12-01 this also '\n                                                 'accepted a '\n                                                 'schema:DefinedTerm '\n                                                 '(review G7).',\n                                  'anyOf': [{'type': 'string'},\n                                            {'type': 'number'}]}},\n     'required': ['@type', 'dqv:isMeasurementOf', 'dqv:value'],\n     '$defs': {'DefinedTerm': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml'}},\n     'x-jsonld-prefixes': {'schema': 'http://schema.org/'},\n     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.qualityProperties.qualityMeasure',\n                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2026-12-03'},\n     '$id': 'file:///github/workspace/build/annotated/bbr/metadata/qualityProperties/qualityMeasure/schema.yaml'}\n\nOn instance:\n    {'@type': ['dqv:QualityMeasurement'], 'dqv:value': 'Pass'}"
+              "message": "ValidationError: 'dqv:isMeasurementOf' is a required property\n\nFailed validating 'required' in schema:\n    {'$schema': 'https://json-schema.org/draft/2020-12/schema',\n     'title': 'definitions for simple quality measure property',\n     'type': 'object',\n     'properties': {'@type': {'type': 'array',\n                              'items': {'type': 'string'},\n                              'contains': {'const': 'dqv:QualityMeasurement'},\n                              'minItems': 1},\n                    'dqv:isMeasurementOf': {'description': 'specify the '\n                                                           'quality '\n                                                           'measure that '\n                                                           'is reported, '\n                                                           'by name, with '\n                                                           'an ID ref, or '\n                                                           'as a Defined '\n                                                           'Term',\n                                            'anyOf': [{'type': 'string'},\n                                                      {'description': 'a '\n                                                                      'resolvable '\n                                                                      'reference '\n                                                                      'to '\n                                                                      'a '\n                                                                      'representation '\n                                                                      'of '\n                                                                      'a '\n                                                                      'quality '\n                                                                      'measure',\n                                                       '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},\n                                                      {'$ref': '#/$defs/DefinedTerm'}]},\n                    'dqv:value': {'description': 'The reported result of '\n                                                 'the quality measure: a '\n                                                 'string, a number, or a '\n                                                 'schema:DefinedTerm for a '\n                                                 'result taken from a '\n                                                 'vocabulary. The measure '\n                                                 'itself is identified in '\n                                                 'dqv:isMeasurementOf.',\n                                  'anyOf': [{'type': 'string'},\n                                            {'type': 'number'},\n                                            {'$ref': '#/$defs/DefinedTerm'}]}},\n     'required': ['@type', 'dqv:isMeasurementOf', 'dqv:value'],\n     '$defs': {'DefinedTerm': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml'}},\n     'x-jsonld-prefixes': {'schema': 'http://schema.org/'},\n     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.qualityProperties.qualityMeasure',\n                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2026-12-08'},\n     '$id': 'file:///github/workspace/build/annotated/bbr/metadata/qualityProperties/qualityMeasure/schema.yaml'}\n\nOn instance:\n    {'@type': ['dqv:QualityMeasurement'], 'dqv:value': 'Pass'}"
             }
           ]
         },
@@ -329,19 +330,22 @@
             {
               "shaclFile": "_sources/qualityProperties/qualityMeasure/rules.shacl",
               "focusNodes": {
-                "_:cb1465729973f6fca1a6b2d8d8d103b532cc4464aec5cd51d721f7c2aba9a296346": {
+                "_:cb1082a496ac06f58715a34a5fe9cba3a0ce741c83c0faaaf42addb479f346f450e": {
                   "nodes": []
                 },
-                "_:cb577d223b7f55002f9b666fc103e87674e81c9df385f97a570f9f1441ef2596ac": {
+                "_:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d": {
                   "nodes": []
                 },
-                "_:cbc57b5efe3669776c199f9277063ef2b808f103f8de9e10d1c8d2ae30154af99c": {
+                "_:cb18b2b471b5409c054e3785a52f97e198aa249b0c3ea74bad59a6a22a7387f6213": {
+                  "nodes": []
+                },
+                "_:cb1bc3c56f2b419ed5c0918319d13897406e2eace3ac4515cd61d70c76de86f3e16": {
+                  "nodes": []
+                },
+                "_:cbcbc551f77cab02e4be41242cae830ff90de437d9ee0105599ca30ca1269b0257": {
                   "nodes": []
                 },
                 "_:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe": {
-                  "nodes": []
-                },
-                "_:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e": {
                   "nodes": []
                 },
                 "cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first": {
@@ -352,7 +356,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/qualityProperties/qualityMeasure/rules.shacl:\n - Shape _:cb1465729973f6fca1a6b2d8d8d103b532cc4464aec5cd51d721f7c2aba9a296346: *none*\n - Shape _:cb577d223b7f55002f9b666fc103e87674e81c9df385f97a570f9f1441ef2596ac: *none*\n - Shape _:cbc57b5efe3669776c199f9277063ef2b808f103f8de9e10d1c8d2ae30154af99c: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape _:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode: *none*\n"
+              "message": "Focus nodes for _sources/qualityProperties/qualityMeasure/rules.shacl:\n - Shape _:cb1082a496ac06f58715a34a5fe9cba3a0ce741c83c0faaaf42addb479f346f450e: *none*\n - Shape _:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d: *none*\n - Shape _:cb18b2b471b5409c054e3785a52f97e198aa249b0c3ea74bad59a6a22a7387f6213: *none*\n - Shape _:cb1bc3c56f2b419ed5c0918319d13897406e2eace3ac4515cd61d70c76de86f3e16: *none*\n - Shape _:cbcbc551f77cab02e4be41242cae830ff90de437d9ee0105599ca30ca1269b0257: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -555,7 +559,7 @@
               "exception": "ValidationError",
               "errorMessage": "'dqv:value' is a required property",
               "isError": true,
-              "message": "ValidationError: 'dqv:value' is a required property\n\nFailed validating 'required' in schema:\n    {'$schema': 'https://json-schema.org/draft/2020-12/schema',\n     'title': 'definitions for simple quality measure property',\n     'type': 'object',\n     'properties': {'@type': {'type': 'array',\n                              'items': {'type': 'string'},\n                              'contains': {'const': 'dqv:QualityMeasurement'},\n                              'minItems': 1},\n                    'dqv:isMeasurementOf': {'description': 'specify the '\n                                                           'quality '\n                                                           'measure that '\n                                                           'is reported, '\n                                                           'by name, with '\n                                                           'an ID ref, or '\n                                                           'as a Defined '\n                                                           'Term',\n                                            'anyOf': [{'type': 'string'},\n                                                      {'description': 'a '\n                                                                      'resolvable '\n                                                                      'reference '\n                                                                      'to '\n                                                                      'a '\n                                                                      'representation '\n                                                                      'of '\n                                                                      'a '\n                                                                      'quality '\n                                                                      'measure',\n                                                       '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},\n                                                      {'$ref': '#/$defs/DefinedTerm'}]},\n                    'dqv:value': {'description': 'The reported result of '\n                                                 'the quality measure, as '\n                                                 'a string or a number. A '\n                                                 'vocabulary term '\n                                                 'identifies the measure, '\n                                                 'in dqv:isMeasurementOf, '\n                                                 'not the result; until '\n                                                 '2026-12-01 this also '\n                                                 'accepted a '\n                                                 'schema:DefinedTerm '\n                                                 '(review G7).',\n                                  'anyOf': [{'type': 'string'},\n                                            {'type': 'number'}]}},\n     'required': ['@type', 'dqv:isMeasurementOf', 'dqv:value'],\n     '$defs': {'DefinedTerm': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml'}},\n     'x-jsonld-prefixes': {'schema': 'http://schema.org/'},\n     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.qualityProperties.qualityMeasure',\n                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2026-12-03'},\n     '$id': 'file:///github/workspace/build/annotated/bbr/metadata/qualityProperties/qualityMeasure/schema.yaml'}\n\nOn instance:\n    {'@type': ['dqv:QualityMeasurement'],\n     'dqv:isMeasurementOf': {'@type': ['schema:DefinedTerm'],\n                             'schema:name': 'Positional Accuracy',\n                             'schema:identifier': 'https://standards.iso.org/iso/19157/qualityMeasure/28',\n                             'schema:inDefinedTermSet': 'https://standards.iso.org/iso/19157',\n                             'schema:termCode': 'DQ_AbsoluteExternalPositionalAccuracy'}}"
+              "message": "ValidationError: 'dqv:value' is a required property\n\nFailed validating 'required' in schema:\n    {'$schema': 'https://json-schema.org/draft/2020-12/schema',\n     'title': 'definitions for simple quality measure property',\n     'type': 'object',\n     'properties': {'@type': {'type': 'array',\n                              'items': {'type': 'string'},\n                              'contains': {'const': 'dqv:QualityMeasurement'},\n                              'minItems': 1},\n                    'dqv:isMeasurementOf': {'description': 'specify the '\n                                                           'quality '\n                                                           'measure that '\n                                                           'is reported, '\n                                                           'by name, with '\n                                                           'an ID ref, or '\n                                                           'as a Defined '\n                                                           'Term',\n                                            'anyOf': [{'type': 'string'},\n                                                      {'description': 'a '\n                                                                      'resolvable '\n                                                                      'reference '\n                                                                      'to '\n                                                                      'a '\n                                                                      'representation '\n                                                                      'of '\n                                                                      'a '\n                                                                      'quality '\n                                                                      'measure',\n                                                       '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},\n                                                      {'$ref': '#/$defs/DefinedTerm'}]},\n                    'dqv:value': {'description': 'The reported result of '\n                                                 'the quality measure: a '\n                                                 'string, a number, or a '\n                                                 'schema:DefinedTerm for a '\n                                                 'result taken from a '\n                                                 'vocabulary. The measure '\n                                                 'itself is identified in '\n                                                 'dqv:isMeasurementOf.',\n                                  'anyOf': [{'type': 'string'},\n                                            {'type': 'number'},\n                                            {'$ref': '#/$defs/DefinedTerm'}]}},\n     'required': ['@type', 'dqv:isMeasurementOf', 'dqv:value'],\n     '$defs': {'DefinedTerm': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml'}},\n     'x-jsonld-prefixes': {'schema': 'http://schema.org/'},\n     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.qualityProperties.qualityMeasure',\n                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2026-12-08'},\n     '$id': 'file:///github/workspace/build/annotated/bbr/metadata/qualityProperties/qualityMeasure/schema.yaml'}\n\nOn instance:\n    {'@type': ['dqv:QualityMeasurement'],\n     'dqv:isMeasurementOf': {'@type': ['schema:DefinedTerm'],\n                             'schema:name': 'Positional Accuracy',\n                             'schema:identifier': 'https://standards.iso.org/iso/19157/qualityMeasure/28',\n                             'schema:inDefinedTermSet': 'https://standards.iso.org/iso/19157',\n                             'schema:termCode': 'DQ_AbsoluteExternalPositionalAccuracy'}}"
             }
           ]
         },
@@ -573,19 +577,22 @@
             {
               "shaclFile": "_sources/qualityProperties/qualityMeasure/rules.shacl",
               "focusNodes": {
-                "_:cb1465729973f6fca1a6b2d8d8d103b532cc4464aec5cd51d721f7c2aba9a296346": {
+                "_:cb1082a496ac06f58715a34a5fe9cba3a0ce741c83c0faaaf42addb479f346f450e": {
                   "nodes": []
                 },
-                "_:cb577d223b7f55002f9b666fc103e87674e81c9df385f97a570f9f1441ef2596ac": {
+                "_:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d": {
                   "nodes": []
                 },
-                "_:cbc57b5efe3669776c199f9277063ef2b808f103f8de9e10d1c8d2ae30154af99c": {
+                "_:cb18b2b471b5409c054e3785a52f97e198aa249b0c3ea74bad59a6a22a7387f6213": {
+                  "nodes": []
+                },
+                "_:cb1bc3c56f2b419ed5c0918319d13897406e2eace3ac4515cd61d70c76de86f3e16": {
+                  "nodes": []
+                },
+                "_:cbcbc551f77cab02e4be41242cae830ff90de437d9ee0105599ca30ca1269b0257": {
                   "nodes": []
                 },
                 "_:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe": {
-                  "nodes": []
-                },
-                "_:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e": {
                   "nodes": []
                 },
                 "cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first": {
@@ -596,7 +603,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/qualityProperties/qualityMeasure/rules.shacl:\n - Shape _:cb1465729973f6fca1a6b2d8d8d103b532cc4464aec5cd51d721f7c2aba9a296346: *none*\n - Shape _:cb577d223b7f55002f9b666fc103e87674e81c9df385f97a570f9f1441ef2596ac: *none*\n - Shape _:cbc57b5efe3669776c199f9277063ef2b808f103f8de9e10d1c8d2ae30154af99c: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape _:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode: *none*\n"
+              "message": "Focus nodes for _sources/qualityProperties/qualityMeasure/rules.shacl:\n - Shape _:cb1082a496ac06f58715a34a5fe9cba3a0ce741c83c0faaaf42addb479f346f450e: *none*\n - Shape _:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d: *none*\n - Shape _:cb18b2b471b5409c054e3785a52f97e198aa249b0c3ea74bad59a6a22a7387f6213: *none*\n - Shape _:cb1bc3c56f2b419ed5c0918319d13897406e2eace3ac4515cd61d70c76de86f3e16: *none*\n - Shape _:cbcbc551f77cab02e4be41242cae830ff90de437d9ee0105599ca30ca1269b0257: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -806,19 +813,22 @@
             {
               "shaclFile": "_sources/qualityProperties/qualityMeasure/rules.shacl",
               "focusNodes": {
-                "_:cb1465729973f6fca1a6b2d8d8d103b532cc4464aec5cd51d721f7c2aba9a296346": {
+                "_:cb1082a496ac06f58715a34a5fe9cba3a0ce741c83c0faaaf42addb479f346f450e": {
                   "nodes": []
                 },
-                "_:cb577d223b7f55002f9b666fc103e87674e81c9df385f97a570f9f1441ef2596ac": {
+                "_:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d": {
                   "nodes": []
                 },
-                "_:cbc57b5efe3669776c199f9277063ef2b808f103f8de9e10d1c8d2ae30154af99c": {
+                "_:cb18b2b471b5409c054e3785a52f97e198aa249b0c3ea74bad59a6a22a7387f6213": {
+                  "nodes": []
+                },
+                "_:cb1bc3c56f2b419ed5c0918319d13897406e2eace3ac4515cd61d70c76de86f3e16": {
+                  "nodes": []
+                },
+                "_:cbcbc551f77cab02e4be41242cae830ff90de437d9ee0105599ca30ca1269b0257": {
                   "nodes": []
                 },
                 "_:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe": {
-                  "nodes": []
-                },
-                "_:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e": {
                   "nodes": []
                 },
                 "cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first": {
@@ -829,7 +839,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/qualityProperties/qualityMeasure/rules.shacl:\n - Shape _:cb1465729973f6fca1a6b2d8d8d103b532cc4464aec5cd51d721f7c2aba9a296346: *none*\n - Shape _:cb577d223b7f55002f9b666fc103e87674e81c9df385f97a570f9f1441ef2596ac: *none*\n - Shape _:cbc57b5efe3669776c199f9277063ef2b808f103f8de9e10d1c8d2ae30154af99c: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape _:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode: *none*\n"
+              "message": "Focus nodes for _sources/qualityProperties/qualityMeasure/rules.shacl:\n - Shape _:cb1082a496ac06f58715a34a5fe9cba3a0ce741c83c0faaaf42addb479f346f450e: *none*\n - Shape _:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d: *none*\n - Shape _:cb18b2b471b5409c054e3785a52f97e198aa249b0c3ea74bad59a6a22a7387f6213: *none*\n - Shape _:cb1bc3c56f2b419ed5c0918319d13897406e2eace3ac4515cd61d70c76de86f3e16: *none*\n - Shape _:cbcbc551f77cab02e4be41242cae830ff90de437d9ee0105599ca30ca1269b0257: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1039,19 +1049,22 @@
             {
               "shaclFile": "_sources/qualityProperties/qualityMeasure/rules.shacl",
               "focusNodes": {
-                "_:cb1465729973f6fca1a6b2d8d8d103b532cc4464aec5cd51d721f7c2aba9a296346": {
+                "_:cb1082a496ac06f58715a34a5fe9cba3a0ce741c83c0faaaf42addb479f346f450e": {
                   "nodes": []
                 },
-                "_:cb577d223b7f55002f9b666fc103e87674e81c9df385f97a570f9f1441ef2596ac": {
+                "_:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d": {
                   "nodes": []
                 },
-                "_:cbc57b5efe3669776c199f9277063ef2b808f103f8de9e10d1c8d2ae30154af99c": {
+                "_:cb18b2b471b5409c054e3785a52f97e198aa249b0c3ea74bad59a6a22a7387f6213": {
+                  "nodes": []
+                },
+                "_:cb1bc3c56f2b419ed5c0918319d13897406e2eace3ac4515cd61d70c76de86f3e16": {
+                  "nodes": []
+                },
+                "_:cbcbc551f77cab02e4be41242cae830ff90de437d9ee0105599ca30ca1269b0257": {
                   "nodes": []
                 },
                 "_:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe": {
-                  "nodes": []
-                },
-                "_:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e": {
                   "nodes": []
                 },
                 "cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first": {
@@ -1062,7 +1075,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/qualityProperties/qualityMeasure/rules.shacl:\n - Shape _:cb1465729973f6fca1a6b2d8d8d103b532cc4464aec5cd51d721f7c2aba9a296346: *none*\n - Shape _:cb577d223b7f55002f9b666fc103e87674e81c9df385f97a570f9f1441ef2596ac: *none*\n - Shape _:cbc57b5efe3669776c199f9277063ef2b808f103f8de9e10d1c8d2ae30154af99c: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape _:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode: *none*\n"
+              "message": "Focus nodes for _sources/qualityProperties/qualityMeasure/rules.shacl:\n - Shape _:cb1082a496ac06f58715a34a5fe9cba3a0ce741c83c0faaaf42addb479f346f450e: *none*\n - Shape _:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d: *none*\n - Shape _:cb18b2b471b5409c054e3785a52f97e198aa249b0c3ea74bad59a6a22a7387f6213: *none*\n - Shape _:cb1bc3c56f2b419ed5c0918319d13897406e2eace3ac4515cd61d70c76de86f3e16: *none*\n - Shape _:cbcbc551f77cab02e4be41242cae830ff90de437d9ee0105599ca30ca1269b0257: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityMeasurementNode: *none*\n"
             },
             {
               "op": "shacl-report",

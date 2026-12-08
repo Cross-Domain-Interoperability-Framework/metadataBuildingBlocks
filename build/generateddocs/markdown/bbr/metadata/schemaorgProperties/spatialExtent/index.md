@@ -18,7 +18,7 @@ Defines a set of properties for use describing the spatial extent of a resource 
 - **@type** — must be schema:Place
 - **schema:name** — place names or DefinedTerms with place name and URI
 - **schema:geo** — point location (schema:GeoCoordinates with latitude/longitude), bounding box (schema:GeoShape with box), or curvilinear trace (schema:GeoShape with line)
-- **geosparql:hasGeometry** — geographic extent using WKT geometry (geosparql:asWKT with optional coordinate reference system)
+- **geosparql:hasGeometry** — geographic extent using WKT geometry. `@type` is one of sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon or sf:GeometryCollection; geosparql:asWKT is an array of WKT values, each with an optional coordinate reference system
 
 ### Dependencies
 
@@ -465,10 +465,12 @@ and geosparql:hasGeometry with WKT polygon and CRS.
     "@type": [
       "sf:Polygon"
     ],
-    "geosparql:asWKT": {
-      "@type": "geosparql:wktLiteral",
-      "@value": "POLYGON((-122.5 36.5, -121.8 36.5, -121.8 37.0, -122.5 37.0, -122.5 36.5))"
-    }
+    "geosparql:asWKT": [
+      {
+        "@type": "geosparql:wktLiteral",
+        "@value": "POLYGON((-122.5 36.5, -121.8 36.5, -121.8 37.0, -122.5 37.0, -122.5 36.5))"
+      }
+    ]
   }
 }
 
@@ -532,10 +534,12 @@ and geosparql:hasGeometry with WKT polygon and CRS.
     "@type": [
       "sf:Polygon"
     ],
-    "geosparql:asWKT": {
-      "@type": "geosparql:wktLiteral",
-      "@value": "POLYGON((-122.5 36.5, -121.8 36.5, -121.8 37.0, -122.5 37.0, -122.5 36.5))"
-    }
+    "geosparql:asWKT": [
+      {
+        "@type": "geosparql:wktLiteral",
+        "@value": "POLYGON((-122.5 36.5, -121.8 36.5, -121.8 37.0, -122.5 37.0, -122.5 36.5))"
+      }
+    ]
   }
 }
 ```
@@ -710,33 +714,46 @@ properties:
     properties:
       '@type':
         type: array
+        description: 'The simple feature class of the geometry (sf: <http://www.opengis.net/ont/sf#>).'
         items:
           type: string
+          enum:
+          - sf:Point
+          - sf:LineString
+          - sf:Polygon
+          - sf:MultiPoint
+          - sf:MultiLineString
+          - sf:MultiPolygon
+          - sf:GeometryCollection
         minItems: 1
-        description: 'Optional in this schema. SHACL warns unless it is one of sf:Point,
-          sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon
-          or sf:GeometryCollection (sf: <http://www.opengis.net/ont/sf#>).'
+        maxItems: 1
       geosparql:asWKT:
-        type: object
-        properties:
-          '@type':
-            anyOf:
-            - type: string
-              const: geosparql:wktLiteral
-            - type: array
-              description: deprecated, invalid JSON-LD; use the string form
-              items:
-                type: string
-              contains:
+        type: array
+        description: The geometry as WKT. Repeatable, for example to give the same
+          geometry in more than one coordinate reference system.
+        minItems: 1
+        items:
+          type: object
+          properties:
+            '@type':
+              anyOf:
+              - type: string
                 const: geosparql:wktLiteral
-              minItems: 1
-          '@value':
-            type: string
-            description: a WKT geometry description string, e.g. 'POINT(-76 -18)'.
-              The coordinate reference system is CRS84 (longitude then latitude) unless
-              the string starts with another CRS IRI in angle brackets, e.g. '<http://www.opengis.net/def/crs/EPSG/0/4326>
-              POINT(-18 -76)'.
+              - type: array
+                description: deprecated, invalid JSON-LD; use the string form
+                items:
+                  type: string
+                contains:
+                  const: geosparql:wktLiteral
+                minItems: 1
+            '@value':
+              type: string
+              description: a WKT geometry description string, e.g. 'POINT(-76 -18)'.
+                The coordinate reference system is CRS84 (longitude then latitude)
+                unless the string starts with another CRS IRI in angle brackets, e.g.
+                '<http://www.opengis.net/def/crs/EPSG/0/4326> POINT(-18 -76)'.
     required:
+    - '@type'
     - geosparql:asWKT
 required:
 - '@type'
@@ -760,7 +777,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.spatialExtent
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-08'
 
 ```
 

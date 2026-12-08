@@ -63,6 +63,8 @@ properties:
         const: http://www.w3.org/ns/dqv#
       geosparql:
         const: http://www.opengis.net/ont/geosparql#
+      sf:
+        const: http://www.opengis.net/ont/sf#
       cdi:
         const: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
       cdif:
@@ -282,6 +284,8 @@ $defs:
     required:
     - '@type'
     - skos:prefLabel
+    - skos:definition
+    - skos:inScheme
   ConceptRef:
     description: Reference (by URI) to a skos:Concept defined elsewhere. Used inside
       skos:broader / skos:narrower as the @id-reference alternative to an inline Concept.
@@ -307,7 +311,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifConceptScheme
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-08'
 
 ```
 

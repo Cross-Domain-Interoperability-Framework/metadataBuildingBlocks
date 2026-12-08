@@ -1,0 +1,69 @@
+Validation report for cdif.bbr.metadata.schemaorgProperties.temporalExtent - Temporal Extent properites
+=== General ===
+Test was expected to fail and it did.
+=== End General ===
+
+=== Files ===
+Using intervalStartedBy-fail.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD intervalStartedBy-fail.jsonld created
+Output Turtle intervalStartedBy-fail.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: 'http://resource.geosciml.org/classifier/ics/ischart/Maastrichtian' is not of type 'object'
+
+Failed validating 'type' in schema['properties']['time:intervalStartedBy']:
+    {'$schema': 'https://json-schema.org/draft/2020-12/schema',
+     'title': 'Object Reference',
+     'description': 'A reference to a node defined elsewhere, by its @id.',
+     'type': 'object',
+     'properties': {'@id': {'type': 'string',
+                            'description': 'resolvable @id of the '
+                                           'referenced node'}},
+     'required': ['@id'],
+     'additionalProperties': False,
+     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.cdifDataType.objectReference',
+                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',
+                            'version': '0.1',
+                            'dateOfLastChange': '2026-11-30'}}
+
+On instance['time:intervalStartedBy']:
+    'http://resource.geosciml.org/classifier/ics/ischart/Maastrichtian'
+=== End JSON Schema ===
+
+=== SHACL ===
+Validation result for _sources/schemaorgProperties/temporalExtent/rules.shacl: 1 violation
+
+** Validation error **
+Violation (sh:NodeKindConstraintComponent):
+  Source shape: cdifd:timeIntervalNode/sh:property (path time:intervalStartedBy)
+  Focus node: _:cb198cd092707551580490192f8301b152c9e5c0644dfdad6a89163ceab8bb73637
+  Result path: time:intervalStartedBy
+  Value: "http://resource.geosciml.org/classifier/ics/ischart/Maastrichtian"
+  Message: time:intervalStartedBy must be an @id reference to a named era
+Focus nodes for _sources/schemaorgProperties/temporalExtent/rules.shacl:
+ - Shape _:cb11484607fb19dd6dca8c583d0989d646b251063ad7941b7896179ed44a17d0342: *none*
+ - Shape _:cb1465729973f6fca1a6b2d8d8d103b532cc4464aec5cd51d721f7c2aba9a296346: *none*
+ - Shape _:cb147534a9ed70e91dcbe8504a42c8bbbc9b67a312f65cc72bf498b34a6829e9479: *none*
+ - Shape _:cbc4be902ce6eb529cc669cc8fc2d52935f1247171f8d5a3a0874ec28b3c87f7e5: *none*
+ - Shape _:cbc57b5efe3669776c199f9277063ef2b808f103f8de9e10d1c8d2ae30154af99c: *none*
+ - Shape _:cbc7e2838d4f9f852af245d1abff427dfd6eaf5f10b8066bae68b5bfbd4478ea65: *none*
+ - Shape cdifd:calendarInstantShape: *none*
+ - Shape cdifd:numericInstantShape: *none*
+ - Shape cdifd:temporalCoverageNode: *none*
+ - Shape cdifd:temporalCoverageObjectProperty/sh:or/rdf:first: *none*
+ - Shape cdifd:temporalCoverageObjectProperty/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:temporalExtentProperty/sh:or/rdf:first: *none*
+ - Shape cdifd:temporalExtentProperty/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:timeInstantNode: _:cb132440d887de1cd31b4d003ea281d8cbb2db4dd3f1ef92fa63af19e6037c8c807,_:cbc34fdce7756ac8402ab563336a2851a78b151449df9d6db45696ac3e0adbc46e
+ - Shape cdifd:timeIntervalNode/sh:or/rdf:first: *none*
+ - Shape cdifd:timeIntervalNode/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:timeIntervalNode: _:cb198cd092707551580490192f8301b152c9e5c0644dfdad6a89163ceab8bb73637
+ - Shape cdifd:timePositionNode/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:timePositionNode: _:cb1978e51a1067d06af034e180d7154c3e61753f682e913582ccc8bebd256ea9070,_:cb1c501e0196c5f7330ab44ab188f31726e2c6972183af4489a24abacb8f647aa2b
+
+=== End SHACL ===
+

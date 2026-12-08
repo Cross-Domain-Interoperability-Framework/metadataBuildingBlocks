@@ -1,5 +1,10 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix schema1: <http://schema.org/> .
+
+<file:///github/workspace/#part-1> a schema1:MediaObject ;
+    schema1:encodingFormat "text/csv" ;
+    schema1:name "data.csv" .
 
 <https://example.org/dataset/minimal-archived> a schema1:Dataset ;
     schema1:distribution [ a schema1:Collection,
@@ -9,9 +14,10 @@
             schema1:hasPart <file:///github/workspace/#part-1> ;
             schema1:name "Bundle" ] ;
     schema1:name "Minimal archived dataset" ;
-    schema1:subjectOf [ dcterms:conformsTo <https://w3id.org/cdif/manifest/2.0> ] .
+    schema1:subjectOf <https://example.org/metadata/minimal-archived> .
 
-<file:///github/workspace/#part-1> a schema1:MediaObject ;
-    schema1:encodingFormat "text/csv" ;
-    schema1:name "data.csv" .
+<https://example.org/metadata/minimal-archived> a schema1:Dataset ;
+    dcterms:conformsTo <https://w3id.org/cdif/manifest/2.0> ;
+    schema1:about <https://example.org/dataset/minimal-archived> ;
+    schema1:additionalType dcat:CatalogRecord .
 

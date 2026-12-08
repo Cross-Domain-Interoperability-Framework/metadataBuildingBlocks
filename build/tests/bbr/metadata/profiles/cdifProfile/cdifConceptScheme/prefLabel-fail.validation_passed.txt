@@ -40,6 +40,7 @@ Failed validating 'required' in schema:
                                                 'odrl': {'const': 'http://www.w3.org/ns/odrl/2/'},
                                                 'dqv': {'const': 'http://www.w3.org/ns/dqv#'},
                                                 'geosparql': {'const': 'http://www.opengis.net/ont/geosparql#'},
+                                                'sf': {'const': 'http://www.opengis.net/ont/sf#'},
                                                 'cdi': {'const': 'http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/'},
                                                 'cdif': {'const': 'https://w3id.org/cdif/'},
                                                 'wd': {'const': 'https://www.wikidata.org/entity/'}},
@@ -307,7 +308,10 @@ Failed validating 'required' in schema:
                                                                 'type': 'array',
                                                                 'items': {'anyOf': [{'$ref': '#/$defs/ConceptRef'},
                                                                                     {'$ref': '#/$defs/cdifConcept'}]}}},
-                               'required': ['@type', 'skos:prefLabel']},
+                               'required': ['@type',
+                                            'skos:prefLabel',
+                                            'skos:definition',
+                                            'skos:inScheme']},
                'ConceptRef': {'description': 'Reference (by URI) to a '
                                              'skos:Concept defined '
                                              'elsewhere. Used inside '
@@ -348,7 +352,7 @@ Failed validating 'required' in schema:
      'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.profiles.cdifProfile.cdifConceptScheme',
                             'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',
                             'version': '0.1',
-                            'dateOfLastChange': '2026-12-07'},
+                            'dateOfLastChange': '2026-12-08'},
      '$id': 'file:///github/workspace/build/annotated/bbr/metadata/profiles/cdifProfile/cdifConceptScheme/schema.yaml'}
 
 On instance:
@@ -421,6 +425,7 @@ Focus nodes for _sources/profiles/cdifProfile/cdifConceptScheme/rules.shacl:
  - Shape cdifd:CDIFConceptSchemeShape: ex:datatypeScheme
  - Shape cdifd:catalogRecordNotAClassShape/sh:not: *none*
  - Shape cdifd:catalogRecordNotAClassShape: *none*
+ - Shape cdifd:conceptSchemeConceptShape: ex:date,ex:float,ex:integer,ex:numeric,ex:text
 
 Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:

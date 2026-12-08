@@ -70,6 +70,11 @@
                 "http://www.opengis.net/ont/geosparql#"
               ]
             },
+            "sf": {
+              "enum": [
+                "http://www.opengis.net/ont/sf#"
+              ]
+            },
             "cdi": {
               "enum": [
                 "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
@@ -613,7 +618,7 @@
         "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifCore",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-07"
+        "dateOfLastChange": "2026-12-08"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCore/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -1240,7 +1245,7 @@
         "itemIdentifier": "cdif.bbr.metadata.niaidProperties.niaidDataset",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "1.0",
-        "dateOfLastChange": "2026-12-07"
+        "dateOfLastChange": "2026-12-08"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/niaidProperties/niaidDataset/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -1379,12 +1384,17 @@
               "x-jsonld-id": "http://schema.org/encodingFormat"
             }
           },
+          "required": [
+            "@type",
+            "schema:url"
+          ],
           "x-jsonld-id": "http://schema.org/target"
         }
       },
       "required": [
         "@type",
-        "schema:linkRelationship"
+        "schema:linkRelationship",
+        "schema:target"
       ],
       "$defs": {
         "cdifConceptOrTermOrString": {
@@ -1399,7 +1409,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.linkRole",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-03"
+        "dateOfLastChange": "2026-12-08"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/linkRole/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -1727,6 +1737,9 @@
               "x-jsonld-id": "http://schema.org/unitText"
             }
           },
+          "required": [
+            "schema:value"
+          ],
           "x-jsonld-id": "http://schema.org/width"
         },
         "schema:height": {
@@ -1756,6 +1769,9 @@
               "x-jsonld-id": "http://schema.org/unitText"
             }
           },
+          "required": [
+            "schema:value"
+          ],
           "x-jsonld-id": "http://schema.org/height"
         },
         "spdx:checksum": {
@@ -1778,7 +1794,9 @@
               "type": "string"
             },
             "spdx:checksumValue": {
-              "type": "string"
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]+$",
+              "description": "The checksum as hexadecimal digits."
             }
           },
           "required": [
@@ -1866,7 +1884,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.dataDownload",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-07"
+        "dateOfLastChange": "2026-12-08"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/dataDownload/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -1902,23 +1920,27 @@
         },
         "schema:termsOfService": {
           "description": "Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole.",
-          "anyOf": [
-            {
-              "type": "string",
-              "default": "not specified"
-            },
-            {
-              "description": "a reference to a terms-of-service document",
-              "allOf": [
-                {
-                  "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
-                }
-              ]
-            },
-            {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.webAPI/$defs/Reference"
-            }
-          ],
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string",
+                "default": "not specified"
+              },
+              {
+                "description": "a reference to a terms-of-service document",
+                "allOf": [
+                  {
+                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
+                  }
+                ]
+              },
+              {
+                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.webAPI/$defs/Reference"
+              }
+            ]
+          },
+          "minItems": 1,
           "x-jsonld-id": "http://schema.org/termsOfService"
         },
         "schema:documentation": {
@@ -1974,7 +1996,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.webAPI",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-07"
+        "dateOfLastChange": "2026-12-08"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/webAPI/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -2065,6 +2087,7 @@
             },
             "schema:email": {
               "type": "string",
+              "pattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$",
               "x-jsonld-id": "http://schema.org/email"
             },
             "schema:url": {
@@ -2134,7 +2157,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.person",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-07"
+        "dateOfLastChange": "2026-12-08"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -2260,7 +2283,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.organization",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-07"
+        "dateOfLastChange": "2026-12-08"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -2369,7 +2392,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.agentInRole",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-07"
+        "dateOfLastChange": "2026-12-08"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/agentInRole/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -2474,7 +2497,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.monetaryGrant",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-07"
+        "dateOfLastChange": "2026-12-08"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/monetaryGrant/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -2742,7 +2765,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifCatalogRecord",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.2",
-        "dateOfLastChange": "2026-12-07"
+        "dateOfLastChange": "2026-12-08"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifCatalogRecord/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -3533,7 +3556,7 @@
         "itemIdentifier": "cdif.bbr.metadata.niaidProperties.niaidMonetaryGrant",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "1.0",
-        "dateOfLastChange": "2026-12-07"
+        "dateOfLastChange": "2026-12-08"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/niaidProperties/niaidMonetaryGrant/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -4452,7 +4475,7 @@
     "itemIdentifier": "cdif.bbr.metadata.profiles.cdifCompositeProfile.cdifNIAID",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "1.0",
-    "dateOfLastChange": "2026-12-07"
+    "dateOfLastChange": "2026-12-08"
   },
   "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
 }

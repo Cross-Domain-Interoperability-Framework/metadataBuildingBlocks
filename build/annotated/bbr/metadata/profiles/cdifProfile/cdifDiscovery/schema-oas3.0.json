@@ -393,46 +393,62 @@
           "properties": {
             "@type": {
               "type": "array",
+              "description": "The simple feature class of the geometry (sf: <http://www.opengis.net/ont/sf#>).",
               "items": {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "sf:Point",
+                  "sf:LineString",
+                  "sf:Polygon",
+                  "sf:MultiPoint",
+                  "sf:MultiLineString",
+                  "sf:MultiPolygon",
+                  "sf:GeometryCollection"
+                ]
               },
               "minItems": 1,
-              "description": "Optional in this schema. SHACL warns unless it is one of sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon or sf:GeometryCollection (sf: <http://www.opengis.net/ont/sf#>)."
+              "maxItems": 1
             },
             "geosparql:asWKT": {
-              "type": "object",
-              "properties": {
-                "@type": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "enum": [
-                        "geosparql:wktLiteral"
-                      ]
-                    },
-                    {
-                      "type": "array",
-                      "description": "deprecated, invalid JSON-LD; use the string form",
-                      "items": {
-                        "type": "string"
-                      },
-                      "contains": {
+              "type": "array",
+              "description": "The geometry as WKT. Repeatable, for example to give the same geometry in more than one coordinate reference system.",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "@type": {
+                    "anyOf": [
+                      {
+                        "type": "string",
                         "enum": [
                           "geosparql:wktLiteral"
                         ]
                       },
-                      "minItems": 1
-                    }
-                  ]
-                },
-                "@value": {
-                  "type": "string",
-                  "description": "a WKT geometry description string, e.g. 'POINT(-76 -18)'. The coordinate reference system is CRS84 (longitude then latitude) unless the string starts with another CRS IRI in angle brackets, e.g. '<http://www.opengis.net/def/crs/EPSG/0/4326> POINT(-18 -76)'."
+                      {
+                        "type": "array",
+                        "description": "deprecated, invalid JSON-LD; use the string form",
+                        "items": {
+                          "type": "string"
+                        },
+                        "contains": {
+                          "enum": [
+                            "geosparql:wktLiteral"
+                          ]
+                        },
+                        "minItems": 1
+                      }
+                    ]
+                  },
+                  "@value": {
+                    "type": "string",
+                    "description": "a WKT geometry description string, e.g. 'POINT(-76 -18)'. The coordinate reference system is CRS84 (longitude then latitude) unless the string starts with another CRS IRI in angle brackets, e.g. '<http://www.opengis.net/def/crs/EPSG/0/4326> POINT(-18 -76)'."
+                  }
                 }
               }
             }
           },
           "required": [
+            "@type",
             "geosparql:asWKT"
           ]
         }
@@ -477,7 +493,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.spatialExtent",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-07"
+        "dateOfLastChange": "2026-12-08"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/spatialExtent/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -489,6 +505,22 @@
           "type": "string",
           "description": "free text description of the temporal extent. Declared here rather than in one interval form so that any object form below may carry it; the plain ISO 8601 string form cannot.",
           "x-jsonld-id": "http://schema.org/description"
+        },
+        "time:intervalStartedBy": {
+          "x-jsonld-id": "http://www.w3.org/2006/time#intervalStartedBy",
+          "allOf": [
+            {
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
+            }
+          ]
+        },
+        "time:intervalFinishedBy": {
+          "x-jsonld-id": "http://www.w3.org/2006/time#intervalFinishedBy",
+          "allOf": [
+            {
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
+            }
+          ]
         }
       },
       "anyOf": [
@@ -512,16 +544,22 @@
               "minItems": 1
             },
             "time:intervalStartedBy": {
-              "type": "string",
-              "format": "uri",
-              "description": "identifier for a named time ordinal era that is older bound of time interval, e.g. 'isc:LowerDevonian' ",
-              "x-jsonld-id": "http://www.w3.org/2006/time#intervalStartedBy"
+              "description": "reference to the named time ordinal era that is the older bound of the interval, e.g. {'@id': 'isc:LowerDevonian'}",
+              "x-jsonld-id": "http://www.w3.org/2006/time#intervalStartedBy",
+              "allOf": [
+                {
+                  "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
+                }
+              ]
             },
             "time:intervalFinishedBy": {
-              "type": "string",
-              "format": "uri",
-              "description": "identifier for a named time ordinal era that is younger bound of time interval, e.g. 'isc:LowerDevonian' ",
-              "x-jsonld-id": "http://www.w3.org/2006/time#intervalFinishedBy"
+              "description": "reference to the named time ordinal era that is the younger bound of the interval, e.g. {'@id': 'isc:LowerDevonian'}",
+              "x-jsonld-id": "http://www.w3.org/2006/time#intervalFinishedBy",
+              "allOf": [
+                {
+                  "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
+                }
+              ]
             },
             "time:hasBeginning": {
               "x-jsonld-id": "http://www.w3.org/2006/time#hasBeginning",
@@ -810,7 +848,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.temporalExtent",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-03"
+        "dateOfLastChange": "2026-12-08"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/temporalExtent/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -851,13 +889,16 @@
           ]
         },
         "dqv:value": {
-          "description": "The reported result of the quality measure, as a string or a number. A vocabulary term identifies the measure, in dqv:isMeasurementOf, not the result; until 2026-12-01 this also accepted a schema:DefinedTerm (review G7).",
+          "description": "The reported result of the quality measure: a string, a number, or a schema:DefinedTerm for a result taken from a vocabulary. The measure itself is identified in dqv:isMeasurementOf.",
           "anyOf": [
             {
               "type": "string"
             },
             {
               "type": "number"
+            },
+            {
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.qualityProperties.qualityMeasure/$defs/DefinedTerm"
             }
           ]
         }
@@ -879,7 +920,7 @@
         "itemIdentifier": "cdif.bbr.metadata.qualityProperties.qualityMeasure",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-03"
+        "dateOfLastChange": "2026-12-08"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/qualityProperties/qualityMeasure/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -1855,6 +1896,11 @@
             "http://www.opengis.net/ont/geosparql#"
           ]
         },
+        "sf": {
+          "enum": [
+            "http://www.opengis.net/ont/sf#"
+          ]
+        },
         "cdi": {
           "enum": [
             "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
@@ -1958,7 +2004,7 @@
     "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-07"
+    "dateOfLastChange": "2026-12-08"
   },
   "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
 }

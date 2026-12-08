@@ -1314,23 +1314,27 @@
     },
     "schema:termsOfService": {
       "description": "Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole.",
-      "anyOf": [
-        {
-          "type": "string",
-          "default": "not specified"
-        },
-        {
-          "description": "a reference to a terms-of-service document",
-          "allOf": [
-            {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/webAPI/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
-            }
-          ]
-        },
-        {
-          "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/webAPI/schema-oas3.0.json#/$defs/Reference"
-        }
-      ],
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "default": "not specified"
+          },
+          {
+            "description": "a reference to a terms-of-service document",
+            "allOf": [
+              {
+                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/webAPI/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
+              }
+            ]
+          },
+          {
+            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/webAPI/schema-oas3.0.json#/$defs/Reference"
+          }
+        ]
+      },
+      "minItems": 1,
       "x-jsonld-id": "http://schema.org/termsOfService"
     },
     "schema:documentation": {
@@ -1386,7 +1390,7 @@
     "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.webAPI",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-07"
+    "dateOfLastChange": "2026-12-08"
   },
   "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
 }

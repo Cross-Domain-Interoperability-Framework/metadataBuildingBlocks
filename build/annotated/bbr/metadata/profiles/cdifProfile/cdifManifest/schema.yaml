@@ -44,6 +44,8 @@ properties:
         const: http://www.w3.org/ns/dqv#
       geosparql:
         const: http://www.opengis.net/ont/geosparql#
+      sf:
+        const: http://www.opengis.net/ont/sf#
       cdi:
         const: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
       cdif:
@@ -381,6 +383,8 @@ $defs:
             schema:unitText:
               type: string
               description: Unit of measure (e.g. 'pixel').
+          required:
+          - schema:value
         schema:height:
           type: object
           description: Pixel height of a raster file, as a QuantitativeValue. schema:height
@@ -402,6 +406,8 @@ $defs:
             schema:unitText:
               type: string
               description: Unit of measure (e.g. 'pixel').
+          required:
+          - schema:value
         schema:about:
           type: array
           description: For metadata sidecar files, references the data file this metadata
@@ -424,6 +430,8 @@ $defs:
               type: string
             spdx:checksumValue:
               type: string
+              pattern: ^[0-9a-fA-F]+$
+              description: The checksum as hexadecimal digits.
           required:
           - '@type'
           - spdx:algorithm
@@ -431,7 +439,6 @@ $defs:
       required:
       - '@type'
       - schema:name
-      - schema:encodingFormat
     - if:
         required:
         - '@type'
@@ -456,4 +463,4 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifManifest
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-08'

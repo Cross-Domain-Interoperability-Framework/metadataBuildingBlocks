@@ -26,7 +26,11 @@ Failed validating 'required' in schema['properties']['spdx:checksum']:
                               'contains': {'const': 'spdx:Checksum'},
                               'minItems': 1},
                     'spdx:algorithm': {'type': 'string'},
-                    'spdx:checksumValue': {'type': 'string'}},
+                    'spdx:checksumValue': {'type': 'string',
+                                           'pattern': '^[0-9a-fA-F]+$',
+                                           'description': 'The checksum as '
+                                                          'hexadecimal '
+                                                          'digits.'}},
      'required': ['@type', 'spdx:algorithm', 'spdx:checksumValue']}
 
 On instance['spdx:checksum']:
@@ -41,13 +45,14 @@ Violation (sh:MinCountConstraintComponent):
   Source shape: cdifd:checksumValueProperty
   Focus node: _:cb4b7f259e482568cc81642da62123d7ab1127bd19d6d0a14b9baf58a52da6833f
   Result path: spdx:checksumValue
-  Message: an spdx:Checksum must give its spdx:checksumValue as a string.
+  Message: an spdx:Checksum must give its spdx:checksumValue as hexadecimal digits.
 Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:
  - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*
  - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*
  - Shape cdifd:CDIFDataDownloadShape: *none*
  - Shape cdifd:checksumNode: _:cb4b7f259e482568cc81642da62123d7ab1127bd19d6d0a14b9baf58a52da6833f
  - Shape cdifd:dataDownloadConformsToRecommended: _:cb5004b84abd44b9d4870fa1b54b34bcdc2ce53ffbfa72b4de8496e25d318d0220
+ - Shape cdifd:pixelSizeValueShape: *none*
 
 Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:
@@ -102,7 +107,6 @@ Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:
 
 Validation result for _sources/schemaorgProperties/organization/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:
- - Shape _:cb809b1e95c6adceb6bef62be981f5fdead911fda9c4b1f2e7a7b2a9a12534628f: *none*
  - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*
  - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape cdifd:CDIFOrganizationShape: <https://ror.org/347237>

@@ -37,6 +37,7 @@ Failed validating 'type' in schema['properties']['schema:target']:
                                                              'MIME types '
                                                              'are expected',
                                               'x-jsonld-id': 'http://schema.org/encodingFormat'}},
+     'required': ['@type', 'schema:url'],
      'x-jsonld-id': 'http://schema.org/target'}
 
 On instance['schema:target']:
@@ -44,7 +45,14 @@ On instance['schema:target']:
 === End JSON Schema ===
 
 === SHACL ===
-Validation result for _sources/schemaorgProperties/linkRole/rules.shacl: 1 violation
+Validation result for _sources/schemaorgProperties/linkRole/rules.shacl: 2 violations
+
+** Validation error **
+Violation (sh:MinCountConstraintComponent):
+  Source shape: cdifd:linkRoleTargetUrlShape/sh:property (path schema1:url)
+  Focus node: 42
+  Result path: schema1:url
+  Message: The schema:target of a schema:LinkRole must give its schema:url.
 
 ** Validation error **
 Violation (sh:ClassConstraintComponent):
@@ -58,6 +66,7 @@ Focus nodes for _sources/schemaorgProperties/linkRole/rules.shacl:
  - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape cdifd:CDIFEntryPointShape: *none*
  - Shape cdifd:CDIFLinkRoleShape: _:cb0
+ - Shape cdifd:linkRoleTargetUrlShape: *none*
 
 Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:

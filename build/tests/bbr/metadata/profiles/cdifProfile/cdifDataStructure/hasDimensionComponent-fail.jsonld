@@ -1,0 +1,163 @@
+{
+  "@context": [
+    "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/context.jsonld",
+    {
+      "schema": "http://schema.org/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdif": "https://w3id.org/cdif/",
+      "xsd": "http://www.w3.org/2001/XMLSchema#",
+      "ex": "https://example.org/",
+      "skos": "http://www.w3.org/2004/02/skos/core#"
+    }
+  ],
+  "@type": [
+    "cdi:DimensionalDataStructure"
+  ],
+  "@id": "ex:struct/salesCube",
+  "cdif:hasDataStructureComponent": [
+    {
+      "@type": [
+        "cdi:DimensionComponent"
+      ],
+      "@id": "ex:struct/salesCube/comp/country",
+      "cdif:isDefinedByRepresentedVariable": {
+        "@type": [
+          "cdi:RepresentedVariable"
+        ],
+        "@id": "ex:struct/salesCube/rv/country",
+        "cdif:name": [
+          "country"
+        ],
+        "cdif:hasIntendedDataType": "xsd:string"
+      }
+    },
+    {
+      "@type": [
+        "cdi:DimensionComponent"
+      ],
+      "@id": "ex:struct/salesCube/comp/quarter",
+      "cdif:isDefinedByRepresentedVariable": {
+        "@type": [
+          "cdi:RepresentedVariable"
+        ],
+        "@id": "ex:struct/salesCube/rv/quarter",
+        "cdif:name": [
+          "quarter"
+        ],
+        "cdif:hasIntendedDataType": "xsd:gYearMonth"
+      }
+    },
+    {
+      "@type": [
+        "cdi:DimensionComponent"
+      ],
+      "@id": "ex:struct/salesCube/comp/productCategory",
+      "cdif:isDefinedByRepresentedVariable": {
+        "@type": [
+          "cdi:RepresentedVariable"
+        ],
+        "@id": "ex:struct/salesCube/rv/productCategory",
+        "cdif:name": [
+          "product_category"
+        ],
+        "cdif:hasIntendedDataType": "xsd:string"
+      }
+    },
+    {
+      "@type": [
+        "cdi:MeasureComponent"
+      ],
+      "@id": "ex:struct/salesCube/comp/salesAmount",
+      "cdif:isDefinedByRepresentedVariable": {
+        "@type": [
+          "cdi:RepresentedVariable"
+        ],
+        "@id": "ex:struct/salesCube/rv/salesAmount",
+        "cdif:name": [
+          "sales_amount"
+        ],
+        "cdif:simpleUnitOfMeasure": "USD",
+        "cdif:hasIntendedDataType": "xsd:decimal"
+      },
+      "cdif:semantic": [
+        {
+          "@id": "https://example.org/vocab/measure/monetary-total",
+          "@type": [
+            "skos:Concept"
+          ],
+          "skos:prefLabel": "Monetary Total",
+          "skos:definition": "Total monetary value of sales.",
+          "skos:notation": "monetary-total",
+          "skos:inScheme": {
+            "@id": "https://example.org/vocab/measure"
+          }
+        }
+      ]
+    },
+    {
+      "@type": [
+        "cdi:AttributeComponent"
+      ],
+      "@id": "ex:struct/salesCube/comp/currency",
+      "cdif:qualifies": [
+        {
+          "@id": "ex:struct/salesCube/comp/salesAmount"
+        }
+      ],
+      "cdif:isDefinedByRepresentedVariable": {
+        "@type": [
+          "cdi:RepresentedVariable"
+        ],
+        "@id": "ex:struct/salesCube/rv/currency",
+        "cdif:name": [
+          "currency"
+        ],
+        "cdif:hasIntendedDataType": "xsd:string"
+      }
+    }
+  ],
+  "cdif:hasPrimaryKey": {
+    "@type": [
+      "cdif:PrimaryKey"
+    ],
+    "@id": "ex:struct/salesCube/pk",
+    "cdif:isComposedOf": [
+      {
+        "@type": [
+          "cdi:ComponentPosition"
+        ],
+        "cdif:indexes": {
+          "@id": "ex:var/country"
+        },
+        "cdif:value": 1
+      },
+      {
+        "@type": [
+          "cdi:ComponentPosition"
+        ],
+        "cdif:indexes": {
+          "@id": "ex:var/quarter"
+        },
+        "cdif:value": 2
+      },
+      {
+        "@type": [
+          "cdi:ComponentPosition"
+        ],
+        "cdif:indexes": {
+          "@id": "ex:var/productCategory"
+        },
+        "cdif:value": 3
+      }
+    ]
+  },
+  "cdif:usesDimensionGroup": [
+    {
+      "@type": [
+        "cdi:DimensionGroup"
+      ],
+      "@id": "ex:dimensionGroup/1",
+      "cdif:name": "Record dimensions"
+    }
+  ]
+}

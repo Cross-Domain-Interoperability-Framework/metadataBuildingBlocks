@@ -170,6 +170,173 @@
     },
     {
       "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/schemaorgProperties/temporalExtent/tests/intervalStartedBy-fail.json",
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/temporalExtent/tests/intervalStartedBy-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using intervalStartedBy-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "intervalStartedBy-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD intervalStartedBy-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "intervalStartedBy-fail.ttl",
+              "size": 16,
+              "isError": false,
+              "message": "Output Turtle intervalStartedBy-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "'http://resource.geosciml.org/classifier/ics/ischart/Maastrichtian' is not of type 'object'",
+              "isError": true,
+              "message": "ValidationError: 'http://resource.geosciml.org/classifier/ics/ischart/Maastrichtian' is not of type 'object'\n\nFailed validating 'type' in schema['properties']['time:intervalStartedBy']:\n    {'$schema': 'https://json-schema.org/draft/2020-12/schema',\n     'title': 'Object Reference',\n     'description': 'A reference to a node defined elsewhere, by its @id.',\n     'type': 'object',\n     'properties': {'@id': {'type': 'string',\n                            'description': 'resolvable @id of the '\n                                           'referenced node'}},\n     'required': ['@id'],\n     'additionalProperties': False,\n     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.cdifDataType.objectReference',\n                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2026-11-30'}}\n\nOn instance['time:intervalStartedBy']:\n    'http://resource.geosciml.org/classifier/ics/ischart/Maastrichtian'"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/temporalExtent/rules.shacl",
+              "graph": "@prefix schema1: <http://schema.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode [ a time:ProperInterval ;\n                    schema1:description \"Late Cretaceous to early Paleogene interval, approximately 72 to 56 million years before present\" ;\n                    time:hasBeginning [ a time:Instant ;\n                            time:inTimePosition [ a time:TimePosition ;\n                                    time:hasTRS \"http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime\" ;\n                                    time:numericPosition 7.21e+01 ] ] ;\n                    time:hasEnd [ a time:Instant ;\n                            time:inTimePosition [ a time:TimePosition ;\n                                    time:hasTRS \"http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime\" ;\n                                    time:numericPosition 5.6e+01 ] ] ;\n                    time:intervalFinishedBy <http://resource.geosciml.org/classifier/ics/ischart/Thanetian> ;\n                    time:intervalStartedBy \"http://resource.geosciml.org/classifier/ics/ischart/Maastrichtian\" ] ;\n            sh:resultMessage \"time:intervalStartedBy must be an @id reference to a named era\" ;\n            sh:resultPath time:intervalStartedBy ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:NodeKindConstraintComponent ;\n            sh:sourceShape [ sh:message \"time:intervalStartedBy must be an @id reference to a named era\" ;\n                    sh:nodeKind sh:IRI ;\n                    sh:path time:intervalStartedBy ] ;\n            sh:value \"http://resource.geosciml.org/classifier/ics/ischart/Maastrichtian\" ] .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/temporalExtent/rules.shacl: 1 violation"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "cb198cd092707551580490192f8301b152c9e5c0644dfdad6a89163ceab8bb73637",
+              "resultPath": "time:intervalStartedBy",
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#NodeKindConstraintComponent",
+              "sourceShape": null,
+              "sourceShapeDescription": "cdifd:timeIntervalNode/sh:property (path time:intervalStartedBy)",
+              "value": "\"http://resource.geosciml.org/classifier/ics/ischart/Maastrichtian\"",
+              "resultMessage": "time:intervalStartedBy must be an @id reference to a named era",
+              "shaclFile": "_sources/schemaorgProperties/temporalExtent/rules.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:NodeKindConstraintComponent):\n  Source shape: cdifd:timeIntervalNode/sh:property (path time:intervalStartedBy)\n  Focus node: _:cb198cd092707551580490192f8301b152c9e5c0644dfdad6a89163ceab8bb73637\n  Result path: time:intervalStartedBy\n  Value: \"http://resource.geosciml.org/classifier/ics/ischart/Maastrichtian\"\n  Message: time:intervalStartedBy must be an @id reference to a named era"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/temporalExtent/rules.shacl",
+              "focusNodes": {
+                "_:cb11484607fb19dd6dca8c583d0989d646b251063ad7941b7896179ed44a17d0342": {
+                  "nodes": []
+                },
+                "_:cb1465729973f6fca1a6b2d8d8d103b532cc4464aec5cd51d721f7c2aba9a296346": {
+                  "nodes": []
+                },
+                "_:cb147534a9ed70e91dcbe8504a42c8bbbc9b67a312f65cc72bf498b34a6829e9479": {
+                  "nodes": []
+                },
+                "_:cbc4be902ce6eb529cc669cc8fc2d52935f1247171f8d5a3a0874ec28b3c87f7e5": {
+                  "nodes": []
+                },
+                "_:cbc57b5efe3669776c199f9277063ef2b808f103f8de9e10d1c8d2ae30154af99c": {
+                  "nodes": []
+                },
+                "_:cbc7e2838d4f9f852af245d1abff427dfd6eaf5f10b8066bae68b5bfbd4478ea65": {
+                  "nodes": []
+                },
+                "cdifd:calendarInstantShape": {
+                  "nodes": []
+                },
+                "cdifd:numericInstantShape": {
+                  "nodes": []
+                },
+                "cdifd:temporalCoverageNode": {
+                  "nodes": []
+                },
+                "cdifd:temporalCoverageObjectProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:temporalCoverageObjectProperty/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:temporalExtentProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:temporalExtentProperty/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:timeInstantNode": {
+                  "nodes": [
+                    "_:cb132440d887de1cd31b4d003ea281d8cbb2db4dd3f1ef92fa63af19e6037c8c807",
+                    "_:cbc34fdce7756ac8402ab563336a2851a78b151449df9d6db45696ac3e0adbc46e"
+                  ]
+                },
+                "cdifd:timeIntervalNode/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:timeIntervalNode/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:timeIntervalNode": {
+                  "nodes": [
+                    "_:cb198cd092707551580490192f8301b152c9e5c0644dfdad6a89163ceab8bb73637"
+                  ]
+                },
+                "cdifd:timePositionNode/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:timePositionNode": {
+                  "nodes": [
+                    "_:cb1978e51a1067d06af034e180d7154c3e61753f682e913582ccc8bebd256ea9070",
+                    "_:cb1c501e0196c5f7330ab44ab188f31726e2c6972183af4489a24abacb8f647aa2b"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/temporalExtent/rules.shacl:\n - Shape _:cb11484607fb19dd6dca8c583d0989d646b251063ad7941b7896179ed44a17d0342: *none*\n - Shape _:cb1465729973f6fca1a6b2d8d8d103b532cc4464aec5cd51d721f7c2aba9a296346: *none*\n - Shape _:cb147534a9ed70e91dcbe8504a42c8bbbc9b67a312f65cc72bf498b34a6829e9479: *none*\n - Shape _:cbc4be902ce6eb529cc669cc8fc2d52935f1247171f8d5a3a0874ec28b3c87f7e5: *none*\n - Shape _:cbc57b5efe3669776c199f9277063ef2b808f103f8de9e10d1c8d2ae30154af99c: *none*\n - Shape _:cbc7e2838d4f9f852af245d1abff427dfd6eaf5f10b8066bae68b5bfbd4478ea65: *none*\n - Shape cdifd:calendarInstantShape: *none*\n - Shape cdifd:numericInstantShape: *none*\n - Shape cdifd:temporalCoverageNode: *none*\n - Shape cdifd:temporalCoverageObjectProperty/sh:or/rdf:first: *none*\n - Shape cdifd:temporalCoverageObjectProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:temporalExtentProperty/sh:or/rdf:first: *none*\n - Shape cdifd:temporalExtentProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:timeInstantNode: _:cb132440d887de1cd31b4d003ea281d8cbb2db4dd3f1ef92fa63af19e6037c8c807,_:cbc34fdce7756ac8402ab563336a2851a78b151449df9d6db45696ac3e0adbc46e\n - Shape cdifd:timeIntervalNode/sh:or/rdf:first: *none*\n - Shape cdifd:timeIntervalNode/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:timeIntervalNode: _:cb198cd092707551580490192f8301b152c9e5c0644dfdad6a89163ceab8bb73637\n - Shape cdifd:timePositionNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:timePositionNode: _:cb1978e51a1067d06af034e180d7154c3e61753f682e913582ccc8bebd256ea9070,_:cb1c501e0196c5f7330ab44ab188f31726e2c6972183af4489a24abacb8f647aa2b\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
         "type": "EXAMPLE",
         "requireFail": false,
         "filename": "build/tests/bbr/metadata/schemaorgProperties/temporalExtent/example_1_1.json",
@@ -430,7 +597,7 @@
                 },
                 "cdifd:timeIntervalNode": {
                   "nodes": [
-                    "_:cb20dfc65ba69eb56ab681f21e161ab3bc19a4ff8ff3d8df37aadd3434cf9556ec4"
+                    "_:cb1b709a72ab7dca36f413ea2d72f19c30a3b37a3335e3e6f4e34816372c8a47273"
                   ]
                 },
                 "cdifd:timePositionNode/sh:property/sh:or/rdf:first": {
@@ -444,7 +611,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/temporalExtent/rules.shacl:\n - Shape _:cb11484607fb19dd6dca8c583d0989d646b251063ad7941b7896179ed44a17d0342: *none*\n - Shape _:cb1465729973f6fca1a6b2d8d8d103b532cc4464aec5cd51d721f7c2aba9a296346: *none*\n - Shape _:cb147534a9ed70e91dcbe8504a42c8bbbc9b67a312f65cc72bf498b34a6829e9479: *none*\n - Shape _:cbc4be902ce6eb529cc669cc8fc2d52935f1247171f8d5a3a0874ec28b3c87f7e5: *none*\n - Shape _:cbc57b5efe3669776c199f9277063ef2b808f103f8de9e10d1c8d2ae30154af99c: *none*\n - Shape _:cbc7e2838d4f9f852af245d1abff427dfd6eaf5f10b8066bae68b5bfbd4478ea65: *none*\n - Shape cdifd:calendarInstantShape: *none*\n - Shape cdifd:numericInstantShape: *none*\n - Shape cdifd:temporalCoverageNode: *none*\n - Shape cdifd:temporalCoverageObjectProperty/sh:or/rdf:first: *none*\n - Shape cdifd:temporalCoverageObjectProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:temporalExtentProperty/sh:or/rdf:first: *none*\n - Shape cdifd:temporalExtentProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:timeInstantNode: _:cb132440d887de1cd31b4d003ea281d8cbb2db4dd3f1ef92fa63af19e6037c8c807,_:cbc34fdce7756ac8402ab563336a2851a78b151449df9d6db45696ac3e0adbc46e\n - Shape cdifd:timeIntervalNode/sh:or/rdf:first: *none*\n - Shape cdifd:timeIntervalNode/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:timeIntervalNode: _:cb20dfc65ba69eb56ab681f21e161ab3bc19a4ff8ff3d8df37aadd3434cf9556ec4\n - Shape cdifd:timePositionNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:timePositionNode: _:cb1978e51a1067d06af034e180d7154c3e61753f682e913582ccc8bebd256ea9070,_:cb1c501e0196c5f7330ab44ab188f31726e2c6972183af4489a24abacb8f647aa2b\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/temporalExtent/rules.shacl:\n - Shape _:cb11484607fb19dd6dca8c583d0989d646b251063ad7941b7896179ed44a17d0342: *none*\n - Shape _:cb1465729973f6fca1a6b2d8d8d103b532cc4464aec5cd51d721f7c2aba9a296346: *none*\n - Shape _:cb147534a9ed70e91dcbe8504a42c8bbbc9b67a312f65cc72bf498b34a6829e9479: *none*\n - Shape _:cbc4be902ce6eb529cc669cc8fc2d52935f1247171f8d5a3a0874ec28b3c87f7e5: *none*\n - Shape _:cbc57b5efe3669776c199f9277063ef2b808f103f8de9e10d1c8d2ae30154af99c: *none*\n - Shape _:cbc7e2838d4f9f852af245d1abff427dfd6eaf5f10b8066bae68b5bfbd4478ea65: *none*\n - Shape cdifd:calendarInstantShape: *none*\n - Shape cdifd:numericInstantShape: *none*\n - Shape cdifd:temporalCoverageNode: *none*\n - Shape cdifd:temporalCoverageObjectProperty/sh:or/rdf:first: *none*\n - Shape cdifd:temporalCoverageObjectProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:temporalExtentProperty/sh:or/rdf:first: *none*\n - Shape cdifd:temporalExtentProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:timeInstantNode: _:cb132440d887de1cd31b4d003ea281d8cbb2db4dd3f1ef92fa63af19e6037c8c807,_:cbc34fdce7756ac8402ab563336a2851a78b151449df9d6db45696ac3e0adbc46e\n - Shape cdifd:timeIntervalNode/sh:or/rdf:first: *none*\n - Shape cdifd:timeIntervalNode/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:timeIntervalNode: _:cb1b709a72ab7dca36f413ea2d72f19c30a3b37a3335e3e6f4e34816372c8a47273\n - Shape cdifd:timePositionNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:timePositionNode: _:cb1978e51a1067d06af034e180d7154c3e61753f682e913582ccc8bebd256ea9070,_:cb1c501e0196c5f7330ab44ab188f31726e2c6972183af4489a24abacb8f647aa2b\n"
             }
           ]
         }
@@ -592,8 +759,8 @@
   "globalErrors": {},
   "hasWarnings": false,
   "counts": {
-    "total": 4,
-    "passed": 4,
+    "total": 5,
+    "passed": 5,
     "failed": 0
   }
 }

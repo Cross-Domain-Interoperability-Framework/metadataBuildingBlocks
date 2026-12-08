@@ -51,6 +51,9 @@ x-defs:
           geosparql:
             enum:
             - http://www.opengis.net/ont/geosparql#
+          sf:
+            enum:
+            - http://www.opengis.net/ont/sf#
           cdi:
             enum:
             - http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
@@ -431,7 +434,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifCore
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCore/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery:
@@ -485,6 +488,9 @@ x-defs:
           geosparql:
             enum:
             - http://www.opengis.net/ont/geosparql#
+          sf:
+            enum:
+            - http://www.opengis.net/ont/sf#
           cdi:
             enum:
             - http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
@@ -553,7 +559,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription:
@@ -607,6 +613,9 @@ x-defs:
           geosparql:
             enum:
             - http://www.opengis.net/ont/geosparql#
+          sf:
+            enum:
+            - http://www.opengis.net/ont/sf#
           cdi:
             enum:
             - http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
@@ -814,6 +823,30 @@ x-defs:
                               (e.g., UTF-8).
     required:
     - schema:variableMeasured
+    allOf:
+    - if:
+        required:
+        - schema:subjectOf
+        properties:
+          schema:subjectOf:
+            type: object
+            required:
+            - dcterms:conformsTo
+            properties:
+              dcterms:conformsTo:
+                type: array
+                contains:
+                  type: object
+                  required:
+                  - '@id'
+                  properties:
+                    '@id':
+                      enum:
+                      - https://w3id.org/cdif/data_description/2.0
+      then:
+        properties:
+          schema:variableMeasured:
+            minItems: 1
     if:
       required:
       - schema:variableMeasured
@@ -843,7 +876,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure:
@@ -897,6 +930,9 @@ x-defs:
           geosparql:
             enum:
             - http://www.opengis.net/ont/geosparql#
+          sf:
+            enum:
+            - http://www.opengis.net/ont/sf#
           cdi:
             enum:
             - http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
@@ -1112,6 +1148,15 @@ x-defs:
               - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
             minItems: 1
             x-jsonld-id: https://w3id.org/cdif/hasDataStructureComponent
+          cdif:usesDimensionGroup:
+            type: array
+            description: Groups of dimensions this structure uses, inline or by @id.
+            items:
+              anyOf:
+              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure/$defs/DimensionGroup
+              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+            minItems: 1
+            x-jsonld-id: https://w3id.org/cdif/usesDimensionGroup
           cdif:hasPrimaryKey:
             description: 'Variables in the structure that uniquely identify a record:
               an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level
@@ -1253,6 +1298,46 @@ x-defs:
         required:
         - '@type'
         - cdif:hasDataStructureComponent
+      DimensionGroup:
+        type: object
+        description: A named set of dimensions that can be reused across dimensional
+          structures. Its dimension components are also components of each structure
+          that uses it.
+        properties:
+          '@type':
+            type: array
+            items:
+              type: string
+            contains:
+              enum:
+              - cdi:DimensionGroup
+            minItems: 1
+          '@id':
+            type: string
+            description: Identifier for this DimensionGroup node
+          schema:identifier:
+            $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.identifier
+          cdif:name:
+            anyOf:
+            - type: string
+            - type: array
+              items:
+                type: string
+              minItems: 1
+            description: Human-understandable name of the group.
+            x-jsonld-id: https://w3id.org/cdif/name
+          cdif:hasDimensionComponent:
+            type: array
+            description: The dimension components in this group, inline or by @id.
+            items:
+              anyOf:
+              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent/$defs/DimensionComponent
+              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+            minItems: 1
+            x-jsonld-id: https://w3id.org/cdif/hasDimensionComponent
+        required:
+        - '@type'
+        - cdif:hasDimensionComponent
       ForeignKey:
         type: object
         description: 'A set of variables whose values reference a primary key elsewhere.
@@ -1347,7 +1432,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.profiles.cdifProfile.cdifManifest:
@@ -1409,6 +1494,9 @@ x-defs:
           geosparql:
             enum:
             - http://www.opengis.net/ont/geosparql#
+          sf:
+            enum:
+            - http://www.opengis.net/ont/sf#
           cdi:
             enum:
             - http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
@@ -1769,6 +1857,8 @@ x-defs:
                 schema:unitText:
                   type: string
                   description: Unit of measure (e.g. 'pixel').
+              required:
+              - schema:value
             schema:height:
               type: object
               description: Pixel height of a raster file, as a QuantitativeValue.
@@ -1792,6 +1882,8 @@ x-defs:
                 schema:unitText:
                   type: string
                   description: Unit of measure (e.g. 'pixel').
+              required:
+              - schema:value
             schema:about:
               type: array
               description: For metadata sidecar files, references the data file this
@@ -1817,6 +1909,8 @@ x-defs:
                   type: string
                 spdx:checksumValue:
                   type: string
+                  pattern: ^[0-9a-fA-F]+$
+                  description: The checksum as hexadecimal digits.
               required:
               - '@type'
               - spdx:algorithm
@@ -1824,7 +1918,6 @@ x-defs:
           required:
           - '@type'
           - schema:name
-          - schema:encodingFormat
         - if:
             required:
             - '@type'
@@ -1851,7 +1944,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifManifest
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifManifest/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.profiles.cdifProfile.cdifProvenance:
@@ -1904,6 +1997,9 @@ x-defs:
           geosparql:
             enum:
             - http://www.opengis.net/ont/geosparql#
+          sf:
+            enum:
+            - http://www.opengis.net/ont/sf#
           cdi:
             enum:
             - http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
@@ -1947,7 +2043,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifProvenance
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifProvenance/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString:
@@ -2061,10 +2157,14 @@ x-defs:
             type: string
             description: registered MIME types are expected
             x-jsonld-id: http://schema.org/encodingFormat
+        required:
+        - '@type'
+        - schema:url
         x-jsonld-id: http://schema.org/target
     required:
     - '@type'
     - schema:linkRelationship
+    - schema:target
     $defs:
       cdifConceptOrTermOrString:
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
@@ -2075,7 +2175,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.linkRole
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/linkRole/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.labeledLink:
@@ -2403,6 +2503,8 @@ x-defs:
             type: string
             description: Unit of measure, e.g. 'pixel'.
             x-jsonld-id: http://schema.org/unitText
+        required:
+        - schema:value
         x-jsonld-id: http://schema.org/width
       schema:height:
         type: object
@@ -2429,6 +2531,8 @@ x-defs:
             type: string
             description: Unit of measure, e.g. 'pixel'.
             x-jsonld-id: http://schema.org/unitText
+        required:
+        - schema:value
         x-jsonld-id: http://schema.org/height
       spdx:checksum:
         type: object
@@ -2448,6 +2552,8 @@ x-defs:
             type: string
           spdx:checksumValue:
             type: string
+            pattern: ^[0-9a-fA-F]+$
+            description: The checksum as hexadecimal digits.
         required:
         - '@type'
         - spdx:algorithm
@@ -2501,7 +2607,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.dataDownload
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/dataDownload/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.webAPI:
@@ -2539,13 +2645,16 @@ x-defs:
           registration, licensing, payments. Note that access constraints applying
           to all distributions of the resource should be specified in the access constraints
           for the resource description as a whole.
-        anyOf:
-        - type: string
-          default: not specified
-        - description: a reference to a terms-of-service document
-          allOf:
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.webAPI/$defs/Reference
+        type: array
+        items:
+          anyOf:
+          - type: string
+            default: not specified
+          - description: a reference to a terms-of-service document
+            allOf:
+            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.webAPI/$defs/Reference
+        minItems: 1
         x-jsonld-id: http://schema.org/termsOfService
       schema:documentation:
         description: a document that provides a machine-actionable description of
@@ -2586,7 +2695,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.webAPI
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/webAPI/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.person:
@@ -2653,6 +2762,7 @@ x-defs:
             minItems: 1
           schema:email:
             type: string
+            pattern: ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$
             x-jsonld-id: http://schema.org/email
           schema:url:
             type: string
@@ -2688,7 +2798,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.person
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.organization:
@@ -2769,7 +2879,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.organization
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.agentInRole:
@@ -2837,7 +2947,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.agentInRole
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/agentInRole/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.monetaryGrant:
@@ -2902,7 +3012,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.monetaryGrant
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/monetaryGrant/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.provProperties.generatedBy:
@@ -3116,7 +3226,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifCatalogRecord
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.2'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifCatalogRecord/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.variableMeasured:
@@ -3365,35 +3475,49 @@ x-defs:
         properties:
           '@type':
             type: array
+            description: 'The simple feature class of the geometry (sf: <http://www.opengis.net/ont/sf#>).'
             items:
               type: string
+              enum:
+              - sf:Point
+              - sf:LineString
+              - sf:Polygon
+              - sf:MultiPoint
+              - sf:MultiLineString
+              - sf:MultiPolygon
+              - sf:GeometryCollection
             minItems: 1
-            description: 'Optional in this schema. SHACL warns unless it is one of
-              sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString,
-              sf:MultiPolygon or sf:GeometryCollection (sf: <http://www.opengis.net/ont/sf#>).'
+            maxItems: 1
           geosparql:asWKT:
-            type: object
-            properties:
-              '@type':
-                anyOf:
-                - type: string
-                  enum:
-                  - geosparql:wktLiteral
-                - type: array
-                  description: deprecated, invalid JSON-LD; use the string form
-                  items:
-                    type: string
-                  contains:
+            type: array
+            description: The geometry as WKT. Repeatable, for example to give the
+              same geometry in more than one coordinate reference system.
+            minItems: 1
+            items:
+              type: object
+              properties:
+                '@type':
+                  anyOf:
+                  - type: string
                     enum:
                     - geosparql:wktLiteral
-                  minItems: 1
-              '@value':
-                type: string
-                description: a WKT geometry description string, e.g. 'POINT(-76 -18)'.
-                  The coordinate reference system is CRS84 (longitude then latitude)
-                  unless the string starts with another CRS IRI in angle brackets,
-                  e.g. '<http://www.opengis.net/def/crs/EPSG/0/4326> POINT(-18 -76)'.
+                  - type: array
+                    description: deprecated, invalid JSON-LD; use the string form
+                    items:
+                      type: string
+                    contains:
+                      enum:
+                      - geosparql:wktLiteral
+                    minItems: 1
+                '@value':
+                  type: string
+                  description: a WKT geometry description string, e.g. 'POINT(-76
+                    -18)'. The coordinate reference system is CRS84 (longitude then
+                    latitude) unless the string starts with another CRS IRI in angle
+                    brackets, e.g. '<http://www.opengis.net/def/crs/EPSG/0/4326> POINT(-18
+                    -76)'.
         required:
+        - '@type'
         - geosparql:asWKT
     required:
     - '@type'
@@ -3417,7 +3541,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.spatialExtent
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/spatialExtent/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.temporalExtent:
@@ -3434,6 +3558,14 @@ x-defs:
           than in one interval form so that any object form below may carry it; the
           plain ISO 8601 string form cannot.
         x-jsonld-id: http://schema.org/description
+      time:intervalStartedBy:
+        x-jsonld-id: http://www.w3.org/2006/time#intervalStartedBy
+        allOf:
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+      time:intervalFinishedBy:
+        x-jsonld-id: http://www.w3.org/2006/time#intervalFinishedBy
+        allOf:
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
     anyOf:
     - type: object
       description: a w3c time proper interval with bounds that are named time ordinal
@@ -3450,17 +3582,17 @@ x-defs:
             - time:ProperInterval
           minItems: 1
         time:intervalStartedBy:
-          type: string
-          format: uri
-          description: 'identifier for a named time ordinal era that is older bound
-            of time interval, e.g. ''isc:LowerDevonian'' '
+          description: 'reference to the named time ordinal era that is the older
+            bound of the interval, e.g. {''@id'': ''isc:LowerDevonian''}'
           x-jsonld-id: http://www.w3.org/2006/time#intervalStartedBy
+          allOf:
+          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
         time:intervalFinishedBy:
-          type: string
-          format: uri
-          description: 'identifier for a named time ordinal era that is younger bound
-            of time interval, e.g. ''isc:LowerDevonian'' '
+          description: 'reference to the named time ordinal era that is the younger
+            bound of the interval, e.g. {''@id'': ''isc:LowerDevonian''}'
           x-jsonld-id: http://www.w3.org/2006/time#intervalFinishedBy
+          allOf:
+          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
         time:hasBeginning:
           x-jsonld-id: http://www.w3.org/2006/time#hasBeginning
           allOf:
@@ -3637,7 +3769,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.temporalExtent
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/temporalExtent/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.qualityProperties.qualityMeasure:
@@ -3662,13 +3794,13 @@ x-defs:
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.qualityProperties.qualityMeasure/$defs/DefinedTerm
       dqv:value:
-        description: The reported result of the quality measure, as a string or a
-          number. A vocabulary term identifies the measure, in dqv:isMeasurementOf,
-          not the result; until 2026-12-01 this also accepted a schema:DefinedTerm
-          (review G7).
+        description: 'The reported result of the quality measure: a string, a number,
+          or a schema:DefinedTerm for a result taken from a vocabulary. The measure
+          itself is identified in dqv:isMeasurementOf.'
         anyOf:
         - type: string
         - type: number
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.qualityProperties.qualityMeasure/$defs/DefinedTerm
     required:
     - '@type'
     - dqv:isMeasurementOf
@@ -3682,7 +3814,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.qualityProperties.qualityMeasure
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/qualityProperties/qualityMeasure/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifKey:
@@ -3906,12 +4038,11 @@ x-defs:
               - cdi:CategoryStatistics
             minItems: 1
           cdif:for:
-            description: The Category this CategoryStatistics is for (inline Category
-              node or an @id-reference).
-            anyOf:
-            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifStatistics/$defs/Category
-            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+            description: 'The category this CategoryStatistics is for: a string, a
+              defined term, a skos:Concept, or an @id reference to one.'
             x-jsonld-id: https://w3id.org/cdif/for
+            allOf:
+            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifStatistics/$defs/cdifConceptOrTermOrString
           cdif:typeOfStatistic:
             description: Controlled-vocabulary entry naming the kind of statistic.
             x-jsonld-id: https://w3id.org/cdif/typeOfStatistic
@@ -3984,52 +4115,6 @@ x-defs:
         required:
         - '@type'
         - cdif:hasStatistics
-      Category:
-        title: Category
-        description: 'Minimal Category shape used as a CategoryStatistics target.
-          CDIF simplifies the DDI-CDI InternationalString / LabelForDisplay / ObjectName
-          valued properties to plain strings carried under the cdif: namespace. A
-          full CDIF treatment of categories lives in cdifEnumerationDomain / SKOS
-          Concept.'
-        type: object
-        properties:
-          '@id':
-            type: string
-          '@type':
-            type: array
-            items:
-              type: string
-            contains:
-              enum:
-              - cdi:Category
-            minItems: 1
-          cdif:name:
-            anyOf:
-            - type: string
-            - type: array
-              items:
-                type: string
-              minItems: 1
-            description: Human-understandable name(s). CDIF-simplified from DDI-CDI
-              Category.name (ObjectName) to plain strings.
-            x-jsonld-id: https://w3id.org/cdif/name
-          cdif:descriptiveText:
-            type: string
-            description: Short natural-language account of the category. CDIF-simplified
-              from DDI-CDI Category.descriptiveText (InternationalString).
-            x-jsonld-id: https://w3id.org/cdif/descriptiveText
-          cdif:definition:
-            type: string
-            description: Natural-language definition of the category. CDIF-simplified
-              from DDI-CDI Category.definition (InternationalString).
-            x-jsonld-id: https://w3id.org/cdif/definition
-          cdif:displayLabel:
-            type: array
-            items:
-              type: string
-            description: Human-readable display label(s). CDIF-simplified from DDI-CDI
-              Category.displayLabel (LabelForDisplay).
-            x-jsonld-id: https://w3id.org/cdif/displayLabel
       SkosConcept:
         title: SKOS Concept (CDIF vocabulary-bound term reference)
         description: "Vocabulary-bound term reference. CDIF policy implements the
@@ -4051,7 +4136,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifStatistics
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifStatistics/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifInstanceVariable:
@@ -4248,7 +4333,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifInstanceVariable
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.2'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifInstanceVariable/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifValueDomain:
@@ -5157,7 +5242,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifDataCube:
@@ -5854,7 +5939,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifProvActivity
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifProvActivity/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.definedTerm:
@@ -7218,7 +7303,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.instrument
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.2'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/instrument/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.actionResult:
@@ -7329,6 +7414,9 @@ x-defs:
           geosparql:
             enum:
             - http://www.opengis.net/ont/geosparql#
+          sf:
+            enum:
+            - http://www.opengis.net/ont/sf#
           cdi:
             enum:
             - http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
@@ -7642,7 +7730,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-08'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCodelist/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
 type: object
@@ -7727,5 +7815,5 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.cdifComplete
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-08'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

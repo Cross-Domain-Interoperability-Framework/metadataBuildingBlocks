@@ -317,7 +317,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifInstanceVariable",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.2",
-        "dateOfLastChange": "2026-12-07"
+        "dateOfLastChange": "2026-12-08"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifInstanceVariable/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -593,16 +593,13 @@
               "minItems": 1
             },
             "cdif:for": {
-              "description": "The Category this CategoryStatistics is for (inline Category node or an @id-reference).",
-              "anyOf": [
+              "description": "The category this CategoryStatistics is for: a string, a defined term, a skos:Concept, or an @id reference to one.",
+              "x-jsonld-id": "https://w3id.org/cdif/for",
+              "allOf": [
                 {
-                  "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasOptional/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifStatistics/$defs/Category"
-                },
-                {
-                  "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasOptional/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
+                  "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasOptional/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifStatistics/$defs/cdifConceptOrTermOrString"
                 }
-              ],
-              "x-jsonld-id": "https://w3id.org/cdif/for"
+              ]
             },
             "cdif:typeOfStatistic": {
               "description": "Controlled-vocabulary entry naming the kind of statistic.",
@@ -699,62 +696,6 @@
             "cdif:hasStatistics"
           ]
         },
-        "Category": {
-          "title": "Category",
-          "description": "Minimal Category shape used as a CategoryStatistics target. CDIF simplifies the DDI-CDI InternationalString / LabelForDisplay / ObjectName valued properties to plain strings carried under the cdif: namespace. A full CDIF treatment of categories lives in cdifEnumerationDomain / SKOS Concept.",
-          "type": "object",
-          "properties": {
-            "@id": {
-              "type": "string"
-            },
-            "@type": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "contains": {
-                "enum": [
-                  "cdi:Category"
-                ]
-              },
-              "minItems": 1
-            },
-            "cdif:name": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "minItems": 1
-                }
-              ],
-              "description": "Human-understandable name(s). CDIF-simplified from DDI-CDI Category.name (ObjectName) to plain strings.",
-              "x-jsonld-id": "https://w3id.org/cdif/name"
-            },
-            "cdif:descriptiveText": {
-              "type": "string",
-              "description": "Short natural-language account of the category. CDIF-simplified from DDI-CDI Category.descriptiveText (InternationalString).",
-              "x-jsonld-id": "https://w3id.org/cdif/descriptiveText"
-            },
-            "cdif:definition": {
-              "type": "string",
-              "description": "Natural-language definition of the category. CDIF-simplified from DDI-CDI Category.definition (InternationalString).",
-              "x-jsonld-id": "https://w3id.org/cdif/definition"
-            },
-            "cdif:displayLabel": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "description": "Human-readable display label(s). CDIF-simplified from DDI-CDI Category.displayLabel (LabelForDisplay).",
-              "x-jsonld-id": "https://w3id.org/cdif/displayLabel"
-            }
-          }
-        },
         "SkosConcept": {
           "title": "SKOS Concept (CDIF vocabulary-bound term reference)",
           "description": "Vocabulary-bound term reference. CDIF policy implements the DDI-CDI ControlledVocabularyEntry / PairedControlledVocabularyEntry concept as a skos:Concept from the skosProperties building block. Under the union-type-policy a Concept value MUST be a controlled-vocabulary term \u2014 either an @id-only reference into a known scheme, a structured schema:DefinedTerm, or a full inline skos:Concept node. Plain strings are NOT permitted because vocabulary identity cannot be recovered from an unscoped string label.",
@@ -780,7 +721,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifStatistics",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-07"
+        "dateOfLastChange": "2026-12-08"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifStatistics/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -1939,7 +1880,7 @@
     "itemIdentifier": "cdif.bbr.metadata.xasProperties.xasOptional",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "1.2",
-    "dateOfLastChange": "2026-12-07"
+    "dateOfLastChange": "2026-12-08"
   },
   "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
 }

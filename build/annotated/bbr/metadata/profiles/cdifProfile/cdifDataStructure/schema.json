@@ -44,6 +44,9 @@
         "geosparql": {
           "const": "http://www.opengis.net/ont/geosparql#"
         },
+        "sf": {
+          "const": "http://www.opengis.net/ont/sf#"
+        },
         "cdi": {
           "const": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
         },
@@ -379,6 +382,22 @@
           "minItems": 1,
           "x-jsonld-id": "https://w3id.org/cdif/hasDataStructureComponent"
         },
+        "cdif:usesDimensionGroup": {
+          "type": "array",
+          "description": "Groups of dimensions this structure uses, inline or by @id.",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/DimensionGroup"
+              },
+              {
+                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.json"
+              }
+            ]
+          },
+          "minItems": 1,
+          "x-jsonld-id": "https://w3id.org/cdif/usesDimensionGroup"
+        },
         "cdif:hasPrimaryKey": {
           "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
           "anyOf": [
@@ -596,6 +615,65 @@
         "cdif:hasDataStructureComponent"
       ]
     },
+    "DimensionGroup": {
+      "type": "object",
+      "description": "A named set of dimensions that can be reused across dimensional structures. Its dimension components are also components of each structure that uses it.",
+      "properties": {
+        "@type": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "contains": {
+            "const": "cdi:DimensionGroup"
+          },
+          "minItems": 1
+        },
+        "@id": {
+          "type": "string",
+          "description": "Identifier for this DimensionGroup node"
+        },
+        "schema:identifier": {
+          "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.json"
+        },
+        "cdif:name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            }
+          ],
+          "description": "Human-understandable name of the group.",
+          "x-jsonld-id": "https://w3id.org/cdif/name"
+        },
+        "cdif:hasDimensionComponent": {
+          "type": "array",
+          "description": "The dimension components in this group, inline or by @id.",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.json#/$defs/DimensionComponent"
+              },
+              {
+                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.json"
+              }
+            ]
+          },
+          "minItems": 1,
+          "x-jsonld-id": "https://w3id.org/cdif/hasDimensionComponent"
+        }
+      },
+      "required": [
+        "@type",
+        "cdif:hasDimensionComponent"
+      ]
+    },
     "ForeignKey": {
       "type": "object",
       "description": "A set of variables whose values reference a primary key elsewhere. cdif:, not cdi:, throughout: this is a CDIF simplification, not the DDI-CDI shape. DDI-CDI composes a foreign key from cdi:ForeignKeyComponent nodes, each with cdi:correspondsTo and cdi:references; this form composes the variables directly, each carrying cdif:position. The prefix is what makes that divergence visible, and it matches the sibling cdif:PrimaryKey. Until 2026-09-05 the definition required 'cdif:isComposedOf' while declaring 'cdi:isComposedOf', so it could only be satisfied by an undeclared and therefore unconstrained property.",
@@ -682,6 +760,6 @@
     "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-07"
+    "dateOfLastChange": "2026-12-08"
   }
 }

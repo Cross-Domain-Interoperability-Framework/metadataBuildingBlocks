@@ -418,7 +418,7 @@ physical mappings.
           "spdx:Checksum"
         ],
         "spdx:algorithm": "MD5",
-        "spdx:checksumValue": "MITGLcmBjeFYWmjP"
+        "spdx:checksumValue": "e4d909c290d0fb1ca068ffaddf22cbd0"
       },
       "schema:provider": [
         {
@@ -493,7 +493,7 @@ physical mappings.
           "spdx:Checksum"
         ],
         "spdx:algorithm": "j",
-        "spdx:checksumValue": "h"
+        "spdx:checksumValue": "098f6bcd4621d373cade4e832627b4f6"
       },
       "schema:provider": [
         {
@@ -677,7 +677,7 @@ physical mappings.
         "schema:inDefinedTermSet": "https://www.ogc.org/standards",
         "schema:termCode": "ogcapi-features"
       },
-      "schema:termsOfService": "Open access, no authentication required",
+      "schema:termsOfService": ["Open access, no authentication required"],
       "schema:documentation": {
         "@type": [
           "schema:CreativeWork",
@@ -924,10 +924,12 @@ physical mappings.
         "@type": [
           "sf:Polygon"
         ],
-        "geosparql:asWKT": {
-          "@type": "geosparql:wktLiteral",
-          "@value": "POLYGON((-71 41,-65 41,-65 45,-71 45,-71 41))"
-        }
+        "geosparql:asWKT": [
+          {
+            "@type": "geosparql:wktLiteral",
+            "@value": "POLYGON((-71 41,-65 41,-65 45,-71 45,-71 41))"
+          }
+        ]
       }
     },
     {
@@ -1502,7 +1504,7 @@ physical mappings.
           "spdx:Checksum"
         ],
         "spdx:algorithm": "MD5",
-        "spdx:checksumValue": "MITGLcmBjeFYWmjP"
+        "spdx:checksumValue": "e4d909c290d0fb1ca068ffaddf22cbd0"
       },
       "schema:provider": [
         {
@@ -1579,7 +1581,7 @@ physical mappings.
           "spdx:Checksum"
         ],
         "spdx:algorithm": "j",
-        "spdx:checksumValue": "h"
+        "spdx:checksumValue": "098f6bcd4621d373cade4e832627b4f6"
       },
       "schema:provider": [
         {
@@ -1767,7 +1769,9 @@ physical mappings.
         "schema:inDefinedTermSet": "https://www.ogc.org/standards",
         "schema:termCode": "ogcapi-features"
       },
-      "schema:termsOfService": "Open access, no authentication required",
+      "schema:termsOfService": [
+        "Open access, no authentication required"
+      ],
       "schema:documentation": {
         "@type": [
           "schema:CreativeWork",
@@ -2014,10 +2018,12 @@ physical mappings.
         "@type": [
           "sf:Polygon"
         ],
-        "geosparql:asWKT": {
-          "@type": "geosparql:wktLiteral",
-          "@value": "POLYGON((-71 41,-65 41,-65 45,-71 45,-71 41))"
-        }
+        "geosparql:asWKT": [
+          {
+            "@type": "geosparql:wktLiteral",
+            "@value": "POLYGON((-71 41,-65 41,-65 45,-71 45,-71 41))"
+          }
+        ]
       }
     },
     {
@@ -2282,7 +2288,7 @@ ex:YOPx a schema1:Dataset ;
             schema1:provider ex:ABYcNWHKYhTiLLNEzJx ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "MD5" ;
-                    spdx:checksumValue "MITGLcmBjeFYWmjP" ] ],
+                    spdx:checksumValue "e4d909c290d0fb1ca068ffaddf22cbd0" ] ],
         [ a cdi:PhysicalDataSet,
                 cdi:StructuredDataSet,
                 schema1:DataDownload ;
@@ -2318,7 +2324,7 @@ ex:YOPx a schema1:Dataset ;
                 ex:sr68lgy ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "j" ;
-                    spdx:checksumValue "h" ] ],
+                    spdx:checksumValue "098f6bcd4621d373cade4e832627b4f6" ] ],
         [ a cdi:PhysicalDataSet,
                 cdi:TabularTextDataSet,
                 schema1:DataDownload ;
@@ -7699,16 +7705,10 @@ its own cdif:hasPhysicalMapping.
                 ],
                 "cdif:for": {
                   "@type": [
-                    "cdi:Category"
+                    "schema:DefinedTerm"
                   ],
-                  "cdif:name": [
-                    "January"
-                  ],
-                  "cdif:definition": "Observations in calendar month January.",
-                  "cdif:displayLabel": [
-                    "Jan"
-                  ],
-                  "cdif:descriptiveText": "Month 01 of the observation year."
+                  "schema:name": "January",
+                  "schema:description": "Observations in calendar month January."
                 },
                 "cdif:typeOfStatistic": {
                   "@type": [
@@ -8624,16 +8624,10 @@ its own cdif:hasPhysicalMapping.
                 ],
                 "cdif:for": {
                   "@type": [
-                    "cdi:Category"
+                    "schema:DefinedTerm"
                   ],
-                  "cdif:name": [
-                    "January"
-                  ],
-                  "cdif:definition": "Observations in calendar month January.",
-                  "cdif:displayLabel": [
-                    "Jan"
-                  ],
-                  "cdif:descriptiveText": "Month 01 of the observation year."
+                  "schema:name": "January",
+                  "schema:description": "Observations in calendar month January."
                 },
                 "cdif:typeOfStatistic": {
                   "@type": [
@@ -8929,11 +8923,9 @@ its own cdif:hasPhysicalMapping.
     prov:used <https://example.org/tool/noaa-aggregator> .
 
 <https://example.org/catstat/tavg-byMonth-jan> a cdi:CategoryStatistics ;
-    cdif:for [ a cdi:Category ;
-            cdif:definition "Observations in calendar month January." ;
-            cdif:descriptiveText "Month 01 of the observation year." ;
-            cdif:displayLabel "Jan" ;
-            cdif:name "January" ] ;
+    cdif:for [ a schema1:DefinedTerm ;
+            schema1:description "Observations in calendar month January." ;
+            schema1:name "January" ] ;
     cdif:statistic [ cdif:computationBase "ValidOnly" ;
             cdif:content -3.2e+00 ;
             cdif:isWeighted false ;
@@ -9379,7 +9371,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.DiscoveryDataDescription
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-08'
 
 ```
 

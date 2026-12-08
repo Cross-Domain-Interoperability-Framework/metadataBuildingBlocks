@@ -682,12 +682,15 @@ properties:
       licensing, payments). Maps OpenAPI info.termsOfService. Note that access constraints
       applying to all distributions of the resource should be specified at the resource
       level.
-    anyOf:
-    - type: string
-    - description: a reference to a terms-of-service document
-      allOf:
-      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifOpenApi/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
-    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifOpenApi/schema-oas3.0.yaml#/$defs/Reference
+    type: array
+    items:
+      anyOf:
+      - type: string
+      - description: a reference to a terms-of-service document
+        allOf:
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifOpenApi/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifOpenApi/schema-oas3.0.yaml#/$defs/Reference
+    minItems: 1
     x-jsonld-id: http://schema.org/termsOfService
   schema:documentation:
     description: a document that provides a machine-actionable description of this
@@ -998,5 +1001,5 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifOpenApi
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-08'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

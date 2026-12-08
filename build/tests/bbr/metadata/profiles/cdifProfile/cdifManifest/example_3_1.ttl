@@ -1,5 +1,11 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix schema1: <http://schema.org/> .
+
+<https://example.org/collection/field-photos> a schema1:Collection ;
+    schema1:hasPart <https://example.org/image/station-1> ;
+    schema1:name "Field photographs" ;
+    schema1:url "https://example.org/photos" .
 
 <https://example.org/collection/river-survey> a schema1:Collection,
         schema1:Dataset ;
@@ -10,12 +16,7 @@
         <https://example.org/doc/codebook>,
         <https://example.org/file/site-map> ;
     schema1:name "River survey collection" ;
-    schema1:subjectOf [ dcterms:conformsTo <https://w3id.org/cdif/manifest/2.0> ] .
-
-<https://example.org/collection/field-photos> a schema1:Collection ;
-    schema1:hasPart <https://example.org/image/station-1> ;
-    schema1:name "Field photographs" ;
-    schema1:url "https://example.org/photos" .
+    schema1:subjectOf <https://example.org/metadata/river-survey> .
 
 <https://example.org/dataset/discharge> a schema1:Dataset ;
     schema1:conditionsOfAccess "Registration is required." ;
@@ -41,6 +42,11 @@
 <https://example.org/image/station-1> a schema1:ImageObject ;
     schema1:name "Station 1" ;
     schema1:url "https://example.org/photos/station-1.jpg" .
+
+<https://example.org/metadata/river-survey> a schema1:Dataset ;
+    dcterms:conformsTo <https://w3id.org/cdif/manifest/2.0> ;
+    schema1:about <https://example.org/collection/river-survey> ;
+    schema1:additionalType dcat:CatalogRecord .
 
 <https://example.org/dataset/water-chemistry> a schema1:Dataset ;
     schema1:identifier "https://example.org/id/water-chemistry" ;

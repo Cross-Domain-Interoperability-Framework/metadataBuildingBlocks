@@ -73,7 +73,7 @@ oas:code/schema:description/oas:content).
     "schema:name": "Minimal data service v1",
     "schema:termCode": "minimal-api/v1"
   },
-  "schema:termsOfService": "https://example.org/api/terms",
+  "schema:termsOfService": ["https://example.org/api/terms"],
   "schema:potentialAction": [
     {
       "@type": ["schema:SearchAction"],
@@ -126,7 +126,9 @@ oas:code/schema:description/oas:content).
     "schema:name": "Minimal data service v1",
     "schema:termCode": "minimal-api/v1"
   },
-  "schema:termsOfService": "https://example.org/api/terms",
+  "schema:termsOfService": [
+    "https://example.org/api/terms"
+  ],
   "schema:potentialAction": [
     {
       "@type": [
@@ -207,12 +209,14 @@ response media types, and a POST create operation with a request body.
     "schema:termCode": "geochem-api/v2",
     "schema:inDefinedTermSet": "https://geochem.example.org/serviceType/"
   },
-  "schema:termsOfService": {
-    "@type": ["schema:CreativeWork", "dcat:Relationship"],
-    "schema:name": "Data Portal Terms of Use",
-    "schema:description": "Open access with CC-BY 4.0 attribution requirement; rate limited to 1000 requests per hour.",
-    "schema:url": "https://geochem.example.org/terms-of-use"
-  },
+  "schema:termsOfService": [
+    {
+      "@type": ["schema:CreativeWork", "dcat:Relationship"],
+      "schema:name": "Data Portal Terms of Use",
+      "schema:description": "Open access with CC-BY 4.0 attribution requirement; rate limited to 1000 requests per hour.",
+      "schema:url": "https://geochem.example.org/terms-of-use"
+    }
+  ],
   "schema:documentation": {
     "@type": ["schema:CreativeWork", "dcat:Relationship"],
     "schema:name": "Geochemistry Data Service OpenAPI 3.1 specification",
@@ -411,15 +415,17 @@ response media types, and a POST create operation with a request body.
     "schema:termCode": "geochem-api/v2",
     "schema:inDefinedTermSet": "https://geochem.example.org/serviceType/"
   },
-  "schema:termsOfService": {
-    "@type": [
-      "schema:CreativeWork",
-      "dcat:Relationship"
-    ],
-    "schema:name": "Data Portal Terms of Use",
-    "schema:description": "Open access with CC-BY 4.0 attribution requirement; rate limited to 1000 requests per hour.",
-    "schema:url": "https://geochem.example.org/terms-of-use"
-  },
+  "schema:termsOfService": [
+    {
+      "@type": [
+        "schema:CreativeWork",
+        "dcat:Relationship"
+      ],
+      "schema:name": "Data Portal Terms of Use",
+      "schema:description": "Open access with CC-BY 4.0 attribution requirement; rate limited to 1000 requests per hour.",
+      "schema:url": "https://geochem.example.org/terms-of-use"
+    }
+  ],
   "schema:documentation": {
     "@type": [
       "schema:CreativeWork",
@@ -754,11 +760,14 @@ properties:
       licensing, payments). Maps OpenAPI info.termsOfService. Note that access constraints
       applying to all distributions of the resource should be specified at the resource
       level.
-    anyOf:
-    - type: string
-    - description: a reference to a terms-of-service document
-      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-    - $ref: '#/$defs/Reference'
+    type: array
+    items:
+      anyOf:
+      - type: string
+      - description: a reference to a terms-of-service document
+        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+      - $ref: '#/$defs/Reference'
+    minItems: 1
     x-jsonld-id: http://schema.org/termsOfService
   schema:documentation:
     description: a document that provides a machine-actionable description of this
@@ -1062,7 +1071,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifOpenApi
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-08'
 
 ```
 

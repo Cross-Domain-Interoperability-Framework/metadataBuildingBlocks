@@ -169,12 +169,13 @@ properties:
       $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     - $ref: '#/$defs/DefinedTerm'
   dqv:value:
-    description: The reported result of the quality measure, as a string or a number.
-      A vocabulary term identifies the measure, in dqv:isMeasurementOf, not the result;
-      until 2026-12-01 this also accepted a schema:DefinedTerm (review G7).
+    description: 'The reported result of the quality measure: a string, a number,
+      or a schema:DefinedTerm for a result taken from a vocabulary. The measure itself
+      is identified in dqv:isMeasurementOf.'
     anyOf:
     - type: string
     - type: number
+    - $ref: '#/$defs/DefinedTerm'
 required:
 - '@type'
 - dqv:isMeasurementOf
@@ -188,7 +189,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.qualityProperties.qualityMeasure
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-08'
 
 ```
 
