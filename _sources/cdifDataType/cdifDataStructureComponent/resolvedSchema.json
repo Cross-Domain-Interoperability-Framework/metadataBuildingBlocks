@@ -3361,7 +3361,7 @@
             "schema:additionalType": {
               "type": "array",
               "items": {
-                "$ref": "#/$defs/additionalTypeValue"
+                "$ref": "#/$defs/ObjectReference"
               },
               "contains": {
                 "type": "object",
@@ -3430,33 +3430,6 @@
         "schema:identifier",
         "schema:dateModified",
         "skos:hasTopConcept"
-      ]
-    },
-    "additionalTypeValue": {
-      "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "$ref": "#/$defs/ObjectReference"
-        },
-        {
-          "$ref": "#/$defs/DefinedTerm"
-        },
-        {
-          "allOf": [
-            {
-              "$ref": "#/$defs/Concept"
-            },
-            {
-              "type": "object",
-              "required": [
-                "@id"
-              ]
-            }
-          ]
-        }
       ]
     },
     "LanguageTaggedValue": {
@@ -3705,7 +3678,31 @@
                 "schema:additionalType": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/$defs/additionalTypeValue"
+                    "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "$ref": "#/$defs/ObjectReference"
+                      },
+                      {
+                        "$ref": "#/$defs/DefinedTerm"
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "$ref": "#/$defs/Concept"
+                          },
+                          {
+                            "type": "object",
+                            "required": [
+                              "@id"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
                   }
                 },
                 "schema:name": {
@@ -3892,7 +3889,31 @@
             "schema:additionalType": {
               "type": "array",
               "items": {
-                "$ref": "#/$defs/additionalTypeValue"
+                "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/ObjectReference"
+                  },
+                  {
+                    "$ref": "#/$defs/DefinedTerm"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/Concept"
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "@id"
+                        ]
+                      }
+                    ]
+                  }
+                ]
               }
             },
             "schema:name": {
