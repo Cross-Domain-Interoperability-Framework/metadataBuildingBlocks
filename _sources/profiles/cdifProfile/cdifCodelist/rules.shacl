@@ -77,6 +77,19 @@ cdifd:CDIFCodelistConceptShape a sh:NodeShape ;
             sh:message "skos:broader should reference a skos:Concept." ;
             sh:path skos:broader ] .
 
+# skos:definition on a codelist concept (review S55). The schema leaves it optional
+# ($defs/CdifCodelistConcept; description.md), so absence is reported at Info
+# severity only, never as a violation. A separate node shape, so the message is not
+# mixed with those of CDIFCodelistConceptShape.
+cdifd:CDIFCodelistConceptDefinitionShape a sh:NodeShape ;
+    sh:targetObjectsOf skos:hasTopConcept ;
+    sh:targetObjectsOf skos:narrower ;
+    sh:property [ a sh:PropertyShape ;
+            sh:minCount 1 ;
+            sh:severity sh:Info ;
+            sh:message "Definitions should be included for codelist items (skos:definition)." ;
+            sh:path skos:definition ] .
+
 # narrower => broader (review SH-3.1-clskos). The schema requires skos:broader on
 # every concept given inline as a skos:narrower value. In RDF an inline concept
 # and a bare reference look alike, so carrying skos:inScheme (which the schema
