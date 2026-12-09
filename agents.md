@@ -2018,9 +2018,9 @@ and each now has a self-test case that fails without its fix:
   `states_required` — so correcting a guide swapped one finding for another instead of clearing it.
 
 Two tolerances were added deliberately, and both are guarded. `DIVERGENCE_ACCEPTED` records the
-property names a reviewer has looked at and judged correctly context-dependent (`name`,
-`schema:name`, `identifier`, `schema:identifier`, `propertyID`, `skos:definition`, and
-`cdif:references`, which is two properties sharing one name). A shared opening of
+property names a reviewer has looked at and judged correctly context-dependent (`schema:name`,
+`schema:identifier`, `schema:propertyID`, `skos:definition`, and `cdif:references`, which is two
+properties sharing one name). A shared opening of
 `DIVERGENCE_PREFIX_MIN` (60) normalised characters counts as agreement, because `result`,
 `spatialCoverage` and `variableMeasured` stayed flagged after every guide carried the agreed
 text — the document-level guides continue into a profile-comparison table and

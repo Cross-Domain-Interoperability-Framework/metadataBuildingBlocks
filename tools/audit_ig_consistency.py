@@ -547,11 +547,9 @@ def resolution_target(src_rel):
 DIVERGENCE_PREFIX_MIN = 60
 
 DIVERGENCE_ACCEPTED = {
-    "name": "used in different contexts; the distinct descriptions are correct",
     "schema:name": "used in different contexts; the distinct descriptions are correct",
-    "identifier": "used in different contexts; the distinct descriptions are correct",
     "schema:identifier": "used in different contexts; the distinct descriptions are correct",
-    "propertyID": "used in different contexts; the distinct descriptions are correct",
+    "schema:propertyID": "used in different contexts; the distinct descriptions are correct",
     "skos:definition": "used in different contexts; the distinct descriptions are correct",
     # Two genuinely different properties sharing a name: on cdif:ForeignKey it is
     # the key's target, on a value domain it is the codelist supplying the allowed
