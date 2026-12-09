@@ -217,7 +217,7 @@ def merge_shapes_dedup(rule_files, profile_name):
     for prefix, ns in (
         ("rdf", rdflib.RDF), ("rdfs", rdflib.RDFS), ("sh", SH), ("xsd", rdflib.XSD),
         ("schema", "http://schema.org/"), ("dcterms", "http://purl.org/dc/terms/"),
-        ("cdi", "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"),
+        ("cdi", "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/"),
         ("cdif", "https://cdif.org/0.1/"),
         ("cdifd", "https://cdif.org/validation/0.1/shacl#"),
         ("skos", "http://www.w3.org/2004/02/skos/core#"),

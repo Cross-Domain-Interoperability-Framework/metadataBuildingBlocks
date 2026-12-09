@@ -27,19 +27,17 @@ cdifd:CDIFConceptSchemeShape a sh:NodeShape ;
             sh:message "A concept scheme should have at most one skos:prefLabel per language tag (SKOS integrity condition S14)." ;
             sh:path skos:prefLabel ] ,
         # Presence and value are separate shapes, so each message describes its own
-        # failure. The schema allows a top concept inline or as a sealed {"@id"}
-        # reference to a concept defined elsewhere; such a reference is an IRI with no
-        # rdf:type in the graph, so sh:class alone rejected it (release-guide review,
-        # 2026-12-03). A node that is typed must be a skos:Concept.
+        # failure. A top concept is embedded, never a bare {"@id"} reference (decided
+        # 2026-12-09): the document lists the scheme's concepts here instead of in a
+        # @graph, and an IRI with no rdf:type in the graph would leave a scheme that
+        # names a concept it does not describe.
         [ a sh:PropertyShape ;
             sh:minCount 1 ;
             sh:message "A concept scheme must declare at least one skos:hasTopConcept." ;
             sh:path skos:hasTopConcept ] ,
         [ a sh:PropertyShape ;
-            sh:or ( [ sh:class skos:Concept ]
-                    [ sh:nodeKind sh:IRI ;
-                      sh:property [ sh:path rdf:type ; sh:maxCount 0 ] ] ) ;
-            sh:message "Each skos:hasTopConcept must be a skos:Concept, or an IRI reference to a concept defined elsewhere." ;
+            sh:class skos:Concept ;
+            sh:message "Each skos:hasTopConcept must be an embedded skos:Concept, not an @id reference." ;
             sh:path skos:hasTopConcept ] .
 
 # Concept inside a CDIF concept scheme ($defs/cdifConcept). skos:definition and

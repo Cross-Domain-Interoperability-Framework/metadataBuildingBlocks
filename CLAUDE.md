@@ -894,7 +894,7 @@ their refs are resolved over the network at their build time, not ours.
   a passing rule.** The first run of this one printed 0 before / 0 after for all three
   `cdifDataDescription` cases, which looks like "the floor was never doing anything"; the cause was
   the TEST, which typed its node with a guessed `cdi:` IRI -- `cdi:` is
-  `http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/`, not a `w3id.org` namespace. **The
+  `http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/`, not a `w3id.org` namespace. **The
   `absent` case is what catches it:** where the property shape carries `sh:minCount 1`, absent MUST
   be flagged, so a clean `absent` means the target never matched and every other verdict in that
   row is void. Verified 18 of 18 after the fix: 6 of 6 short values flip Violation/Warning ->
@@ -1384,6 +1384,16 @@ their refs are resolved over the network at their build time, not ours.
   `resolvedSchema` URLs and `augment_register.py` re-injects 86 of them -- which is by design and
   documented in `agents.md`, but it means a net `-86` on every postprocessing commit is normal and
   not a sign of anything.
+
+- **`cdi:` is bound to DDI-CDI 1.1 since 2026-12-09, and that namespace does not resolve.**
+  `http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/` returned 404 the day it was adopted (the DDI site
+  publishes the 1.0 RDF files only), so an IRI check or a fetch of it is not a defect here. Decided by the
+  maintainer (review S7/H2) because the Data Structure profile uses 1.1 changes. Three things were left on
+  1.0 deliberately: `archive/ddiProperties` (reference-only transcriptions), the `bblock.json` `link`s to the
+  1.0 specification page, and `tools/rename_cdif_properties.py`, which must keep recognising the 1.0 IRIs
+  that old records spell out in full. The binding lives in `context/cdif-context-2.0.jsonld`, the nine
+  module pins, each block's `context.jsonld`, `rules.shacl` and examples; `check_context_pins.py` guards
+  the table.
 
 ## Traps — other CDIF repos
 
