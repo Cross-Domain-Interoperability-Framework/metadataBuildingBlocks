@@ -172,13 +172,13 @@ oneOf:
   - cdif:isFixedWidth
 x-jsonld-prefixes:
   schema: http://schema.org/
-  cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+  cdi: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
   cdif: https://w3id.org/cdif/
 x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifTabularTextDataSet
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -194,7 +194,7 @@ Links to the schema:
 {
   "@context": {
     "schema": "http://schema.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "@version": 1.1
   }

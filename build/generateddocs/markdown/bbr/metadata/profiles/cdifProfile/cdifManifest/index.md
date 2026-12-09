@@ -797,7 +797,7 @@ properties:
       sf:
         const: http://www.opengis.net/ont/sf#
       cdi:
-        const: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+        const: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
       cdif:
         const: https://w3id.org/cdif/
       wd:
@@ -1233,7 +1233,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifManifest
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-08'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -1254,7 +1254,7 @@ Links to the schema:
     "dcat": "http://www.w3.org/ns/dcat#",
     "cdif": "https://w3id.org/cdif/",
     "ada": "https://ada.astromat.org/metadata/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "nxs": "https://manual.nexusformat.org/classes/",
     "@version": 1.1
   }

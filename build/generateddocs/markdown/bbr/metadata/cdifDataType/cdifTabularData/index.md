@@ -23,7 +23,7 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdif:isDelimited
 {
   "@context": {
     "schema": "http://schema.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "ex": "https://example.org/"
   },
@@ -86,13 +86,13 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdif:isDelimited
 {
   "@context": [
     {
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "schema": "http://schema.org/"
     },
     "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularData/context.jsonld",
     {
       "schema": "http://schema.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "cdif": "https://w3id.org/cdif/",
       "ex": "https://example.org/"
     }
@@ -156,7 +156,7 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdif:isDelimited
 
 #### ttl
 ```ttl
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix ex: <https://example.org/> .
 @prefix schema1: <http://schema.org/> .
@@ -203,7 +203,7 @@ and three physical-mapping entries.
 {
   "@context": {
     "schema": "http://schema.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "ex": "https://example.org/"
   },
@@ -294,13 +294,13 @@ and three physical-mapping entries.
 {
   "@context": [
     {
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "schema": "http://schema.org/"
     },
     "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularData/context.jsonld",
     {
       "schema": "http://schema.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "cdif": "https://w3id.org/cdif/",
       "ex": "https://example.org/"
     }
@@ -392,7 +392,7 @@ and three physical-mapping entries.
 
 #### ttl
 ```ttl
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix ex: <https://example.org/> .
 @prefix schema1: <http://schema.org/> .
@@ -518,12 +518,12 @@ x-jsonld-prefixes:
   cdif: https://w3id.org/cdif/
   schema: http://schema.org/
   ada: https://ada.astromat.org/metadata/
-  cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+  cdi: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
 x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifTabularData
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -539,7 +539,7 @@ Links to the schema:
 {
   "@context": {
     "schema": "http://schema.org/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "ada": "https://ada.astromat.org/metadata/",
     "skos": "http://www.w3.org/2004/02/skos/core#",

@@ -22,7 +22,7 @@ isRequired flag, and a single formatsInstanceVariable reference.
 ```json
 {
     "@context": {
-        "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+        "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
         "cdif": "https://w3id.org/cdif/",
         "ex": "https://example.org/"
     },
@@ -43,11 +43,11 @@ isRequired flag, and a single formatsInstanceVariable reference.
 {
   "@context": [
     {
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/"
     },
     "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifPhysicalMapping/context.jsonld",
     {
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "cdif": "https://w3id.org/cdif/",
       "ex": "https://example.org/"
     }
@@ -88,7 +88,7 @@ nullSequence, defaultValue, isRequired, and formatsInstanceVariable.
 ```json
 {
   "@context": {
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "ex": "https://example.org/"
   },
@@ -115,11 +115,11 @@ nullSequence, defaultValue, isRequired, and formatsInstanceVariable.
 {
   "@context": [
     {
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/"
     },
     "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifPhysicalMapping/context.jsonld",
     {
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "cdif": "https://w3id.org/cdif/",
       "ex": "https://example.org/"
     }
@@ -269,12 +269,12 @@ x-jsonld-prefixes:
   cdif: https://w3id.org/cdif/
   schema: http://schema.org/
   ada: https://ada.astromat.org/metadata/
-  cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+  cdi: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
 x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifPhysicalMapping
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -292,7 +292,7 @@ Links to the schema:
     "cdif": "https://w3id.org/cdif/",
     "schema": "http://schema.org/",
     "ada": "https://ada.astromat.org/metadata/",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "@version": 1.1
   }

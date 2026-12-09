@@ -47,7 +47,7 @@ Example CDIF XAS metadata, not real values.
     "dcterms": "http://purl.org/dc/terms/",
     "geosparql": "http://www.opengis.net/ont/geosparql#",
     "spdx": "http://spdx.org/rdf/terms#",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "time": "http://www.w3.org/2006/time#",
     "skos": "http://www.w3.org/2004/02/skos/core#",
@@ -930,7 +930,7 @@ Example CDIF XAS metadata, not real values.
       "dcterms": "http://purl.org/dc/terms/",
       "geosparql": "http://www.opengis.net/ont/geosparql#",
       "spdx": "http://spdx.org/rdf/terms#",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "cdif": "https://w3id.org/cdif/",
       "time": "http://www.w3.org/2006/time#",
       "skos": "http://www.w3.org/2004/02/skos/core#",
@@ -1804,7 +1804,7 @@ Example CDIF XAS metadata, not real values.
 
 #### ttl
 ```ttl
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -2165,7 +2165,7 @@ Metadata for an example XAS dataset.
     "dcterms": "http://purl.org/dc/terms/",
     "geosparql": "http://www.opengis.net/ont/geosparql#",
     "spdx": "http://spdx.org/rdf/terms#",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "time": "http://www.w3.org/2006/time#",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "csvw": "http://www.w3.org/ns/csvw#",
@@ -3319,7 +3319,7 @@ Metadata for an example XAS dataset.
     {
       "schema": "http://schema.org/",
       "ada": "https://ada.astromat.org/metadata/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "dcterms": "http://purl.org/dc/terms/",
       "spdx": "http://spdx.org/rdf/terms#"
     },
@@ -3330,7 +3330,7 @@ Metadata for an example XAS dataset.
       "dcterms": "http://purl.org/dc/terms/",
       "geosparql": "http://www.opengis.net/ont/geosparql#",
       "spdx": "http://spdx.org/rdf/terms#",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "time": "http://www.w3.org/2006/time#",
       "skos": "http://www.w3.org/2004/02/skos/core#",
       "csvw": "http://www.w3.org/ns/csvw#",
@@ -4485,7 +4485,7 @@ Metadata for an example XAS dataset.
 
 #### ttl
 ```ttl
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -4883,12 +4883,12 @@ xas:ja51-pz63 a schema1:Dataset ;
     schema1:description "metadata about documentation for se_na2so4" .
 
 xas:xdiWideStructure a cdi:WideDataStructure ;
-    cdif:hasDataStructureComponent [ a cdi:IdentifierComponent ;
+    cdif:hasDataStructureComponent [ a cdi:MeasureComponent ;
+            cdif:isDefinedByVariable xas:incidentintensity ],
+        [ a cdi:IdentifierComponent ;
             cdif:isDefinedByVariable xas:monochromatorenergy ],
         [ a cdi:MeasureComponent ;
-            cdif:isDefinedByVariable xas:transmittedintensity ],
-        [ a cdi:MeasureComponent ;
-            cdif:isDefinedByVariable xas:incidentintensity ] .
+            cdif:isDefinedByVariable xas:transmittedintensity ] .
 
 <https://orcid.org/3547ulkj> a schema1:Person ;
     schema1:contactPoint [ a schema1:ContactPoint ;
@@ -4951,7 +4951,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
     "dcterms": "http://purl.org/dc/terms/",
     "dcat": "http://www.w3.org/ns/dcat#",
     "prov": "http://www.w3.org/ns/prov#",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "ex": "https://example.org/",
     "nxs": "https://manual.nexusformat.org/classes/",
@@ -5584,7 +5584,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
       "dcterms": "http://purl.org/dc/terms/",
       "dcat": "http://www.w3.org/ns/dcat#",
       "prov": "http://www.w3.org/ns/prov#",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/"
     },
     "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/context.jsonld",
     {
@@ -5593,7 +5593,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
       "dcterms": "http://purl.org/dc/terms/",
       "dcat": "http://www.w3.org/ns/dcat#",
       "prov": "http://www.w3.org/ns/prov#",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "cdif": "https://w3id.org/cdif/",
       "ex": "https://example.org/",
       "nxs": "https://manual.nexusformat.org/classes/",
@@ -6219,7 +6219,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
 
 #### ttl
 ```ttl
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -6496,7 +6496,7 @@ allOf:
 - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasOptional/schema.yaml
 x-jsonld-prefixes:
   schema: http://schema.org/
-  cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+  cdi: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
   cdif: https://w3id.org/cdif/
   dcterms: http://purl.org/dc/terms/
   dcat: http://www.w3.org/ns/dcat#
@@ -6512,7 +6512,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.xasDocument
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.2'
-  dateOfLastChange: '2026-12-08'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -6535,7 +6535,7 @@ Links to the schema:
     "prov": "http://www.w3.org/ns/prov#",
     "ex": "https://example.org/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "geosparql": "http://www.opengis.net/ont/geosparql#",
     "spdx": "http://spdx.org/rdf/terms#",
     "csvw": "http://www.w3.org/ns/csvw#",

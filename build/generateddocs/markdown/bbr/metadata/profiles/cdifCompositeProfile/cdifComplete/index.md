@@ -52,7 +52,7 @@ quality measurements.
     "dcterms": "http://purl.org/dc/terms/",
     "geosparql": "http://www.opengis.net/ont/geosparql#",
     "spdx": "http://spdx.org/rdf/terms#",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "prov": "http://www.w3.org/ns/prov#",
     "time": "http://www.w3.org/2006/time#",
@@ -1259,7 +1259,7 @@ quality measurements.
   "@context": [
     {
       "schema": "http://schema.org/",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "dcterms": "http://purl.org/dc/terms/",
       "spdx": "http://spdx.org/rdf/terms#",
       "prov": "http://www.w3.org/ns/prov#"
@@ -1270,7 +1270,7 @@ quality measurements.
       "dcterms": "http://purl.org/dc/terms/",
       "geosparql": "http://www.opengis.net/ont/geosparql#",
       "spdx": "http://spdx.org/rdf/terms#",
-      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "cdif": "https://w3id.org/cdif/",
       "prov": "http://www.w3.org/ns/prov#",
       "time": "http://www.w3.org/2006/time#",
@@ -2475,7 +2475,7 @@ quality measurements.
 
 #### ttl
 ```ttl
-@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/> .
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -2623,12 +2623,12 @@ ex:activity-geochem-analysis a schema1:Action,
     schema1:startTime "2025-07-15T08:00:00Z" .
 
 ex:geochem-detailed-structure a cdi:WideDataStructure ;
-    cdif:hasDataStructureComponent [ a cdi:IdentifierComponent ;
+    cdif:hasDataStructureComponent [ a cdi:AttributeComponent ;
+            cdif:isDefinedByVariable ex:var-uncertainty ],
+        [ a cdi:IdentifierComponent ;
             cdif:isDefinedByVariable ex:var-sampleID ],
         [ a cdi:MeasureComponent ;
-            cdif:isDefinedByVariable ex:var-concentration ],
-        [ a cdi:AttributeComponent ;
-            cdif:isDefinedByVariable ex:var-uncertainty ] .
+            cdif:isDefinedByVariable ex:var-concentration ] .
 
 ex:ieda-catalog a schema1:DataCatalog ;
     schema1:name "IEDA Data Catalog" ;
@@ -3051,7 +3051,7 @@ allOf:
         dqv:
           const: http://www.w3.org/ns/dqv#
         cdi:
-          const: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+          const: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
     schema:subjectOf:
       properties:
         dcterms:conformsTo:
@@ -3088,7 +3088,7 @@ x-jsonld-prefixes:
   dcterms: http://purl.org/dc/terms/
   geosparql: http://www.opengis.net/ont/geosparql#
   spdx: http://spdx.org/rdf/terms#
-  cdi: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+  cdi: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
   csvw: http://www.w3.org/ns/csvw#
   prov: http://www.w3.org/ns/prov#
   time: http://www.w3.org/2006/time#
@@ -3101,7 +3101,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.cdifComplete
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-08'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
@@ -3126,7 +3126,7 @@ Links to the schema:
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "geosparql": "http://www.opengis.net/ont/geosparql#",
     "spdx": "http://spdx.org/rdf/terms#",
-    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "csvw": "http://www.w3.org/ns/csvw#",
     "time": "http://www.w3.org/2006/time#",
     "dqv": "http://www.w3.org/ns/dqv#",

@@ -74,7 +74,7 @@ properties:
       sf:
         const: http://www.opengis.net/ont/sf#
       cdi:
-        const: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+        const: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
       cdif:
         const: https://w3id.org/cdif/
       wd:
@@ -137,7 +137,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-08'
+  dateOfLastChange: '2026-12-09'
 
 ```
 

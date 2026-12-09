@@ -66,7 +66,7 @@ properties:
       sf:
         const: http://www.opengis.net/ont/sf#
       cdi:
-        const: http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/
+        const: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/
       cdif:
         const: https://w3id.org/cdif/
       wd:
@@ -111,18 +111,15 @@ properties:
     description: General note about the concept scheme.
     $ref: '#/$defs/LangStringOrString'
   skos:hasTopConcept:
-    description: Top-level concepts in this scheme. Each is a skos:Concept (inline
-      or @id reference). One concept or an array.
+    description: Top-level concepts in this scheme. Each is an embedded skos:Concept,
+      never an @id reference, because the scheme document lists its concepts here
+      rather than in a @graph. One concept or an array.
     anyOf:
     - $ref: '#/$defs/cdifConcept'
-    - $ref: '#/$defs/ConceptRef'
     - type: array
       minItems: 1
       items:
-        anyOf:
-        - $ref: '#/$defs/cdifConcept'
-        - description: URI reference to a concept defined elsewhere
-          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+        $ref: '#/$defs/cdifConcept'
   schema:version:
     description: Version identifier for the concept scheme.
     type:
@@ -361,7 +358,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifConceptScheme
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-08'
+  dateOfLastChange: '2026-12-09'
 
 ```
 
