@@ -225,3 +225,19 @@ cdifd:dimensionGroupShape
         sh:message "A cdi:DimensionGroup must list its dimension components in cdif:hasDimensionComponent."
     ] ;
     sh:message "The value of cdif:usesDimensionGroup must be a cdi:DimensionGroup." .
+
+# ------------------------------------------------------------
+# One data structure per distribution or part (maintainer decision, 2026-12-08).
+# The JSON Schema accepts a single value; in RDF a second value is a second triple,
+# so only a cardinality limit stops a record from naming two. The target reads the
+# property but the constraint is its count, so a node with no structure is not
+# selected and is not this shape's business.
+# ------------------------------------------------------------
+cdifd:cdifDataStructure_isStructuredByCardinalityShape
+	a sh:NodeShape ;
+	sh:targetSubjectsOf cdif:isStructuredBy ;
+	sh:property [
+		sh:path cdif:isStructuredBy ;
+		sh:maxCount 1 ;
+		sh:message "A distribution or part has at most one cdif:isStructuredBy; describe a second dataset in the file as a part of its own."
+	] .
