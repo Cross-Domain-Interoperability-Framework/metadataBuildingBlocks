@@ -31,7 +31,7 @@ record.
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/observations/comp/observationId",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -47,7 +47,7 @@ record.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/observations/comp/observationValue",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -87,7 +87,7 @@ record.
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/observations/comp/observationId",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -103,7 +103,7 @@ record.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/observations/comp/observationValue",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -128,10 +128,10 @@ record.
         <https://example.org/struct/observations/comp/observationValue> .
 
 <https://example.org/struct/observations/comp/observationId> a cdi:IdentifierComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/observations/rv/observationId> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/observations/rv/observationId> .
 
 <https://example.org/struct/observations/comp/observationValue> a cdi:MeasureComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/observations/rv/observationValue> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/observations/rv/observationValue> .
 
 <https://example.org/struct/observations/rv/observationId> a cdi:RepresentedVariable ;
     cdif:hasIntendedDataType "xsd:string" ;
@@ -146,8 +146,8 @@ record.
 
 
 ### Complete CDIF Data Structure (Long)
-A cdi:LongDataStructure exercising the array-level cardinality constraint:
-exactly one IdentifierComponent (patient id), exactly one
+A cdi:LongDataStructure with the expected components (a count the schema does
+not enforce; SHACL warns when it is off): exactly one IdentifierComponent (patient id), exactly one
 VariableDescriptorComponent (the column naming which vital sign is in each
 row), exactly one VariableValueComponent (the value column), plus one
 optional AttributeComponent (observation timestamp) that cdif:qualifies the
@@ -174,7 +174,7 @@ ComponentPosition wrapper.
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/vitalsLong/comp/patientId",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -228,7 +228,7 @@ ComponentPosition wrapper.
         "cdi:VariableValueComponent"
       ],
       "@id": "ex:struct/vitalsLong/comp/measureValue",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -249,7 +249,7 @@ ComponentPosition wrapper.
           "@id": "ex:struct/vitalsLong/comp/measureValue"
         }
       ],
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -304,7 +304,7 @@ ComponentPosition wrapper.
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/vitalsLong/comp/patientId",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -358,7 +358,7 @@ ComponentPosition wrapper.
         "cdi:VariableValueComponent"
       ],
       "@id": "ex:struct/vitalsLong/comp/measureValue",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -379,7 +379,7 @@ ComponentPosition wrapper.
           "@id": "ex:struct/vitalsLong/comp/measureValue"
         }
       ],
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -447,11 +447,11 @@ ComponentPosition wrapper.
     cdif:refersTo <https://example.org/struct/vitalsLong/comp/measureValue> .
 
 <https://example.org/struct/vitalsLong/comp/observedAt> a cdi:AttributeComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/vitalsLong/rv/observedAt> ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/observedAt> ;
     cdif:qualifies <https://example.org/struct/vitalsLong/comp/measureValue> .
 
 <https://example.org/struct/vitalsLong/comp/patientId> a cdi:IdentifierComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/vitalsLong/rv/patientId> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/patientId> .
 
 <https://example.org/struct/vitalsLong/dv/measureName> a cdi:DescriptorVariable ;
     cdif:hasValuesFrom <https://example.org/struct/vitalsLong/vd/measureName> ;
@@ -487,7 +487,7 @@ ComponentPosition wrapper.
             cdif:value "heart_rate" ] .
 
 <https://example.org/struct/vitalsLong/comp/measureValue> a cdi:VariableValueComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/vitalsLong/rv/measureValue> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/measureValue> .
 
 
 ```
@@ -521,7 +521,7 @@ each cell in the cube.
         "cdi:DimensionComponent"
       ],
       "@id": "ex:struct/salesCube/comp/country",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -537,7 +537,7 @@ each cell in the cube.
         "cdi:DimensionComponent"
       ],
       "@id": "ex:struct/salesCube/comp/quarter",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -553,7 +553,7 @@ each cell in the cube.
         "cdi:DimensionComponent"
       ],
       "@id": "ex:struct/salesCube/comp/productCategory",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -569,7 +569,7 @@ each cell in the cube.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/salesCube/comp/salesAmount",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -605,7 +605,7 @@ each cell in the cube.
           "@id": "ex:struct/salesCube/comp/salesAmount"
         }
       ],
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -685,7 +685,7 @@ each cell in the cube.
         "cdi:DimensionComponent"
       ],
       "@id": "ex:struct/salesCube/comp/country",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -701,7 +701,7 @@ each cell in the cube.
         "cdi:DimensionComponent"
       ],
       "@id": "ex:struct/salesCube/comp/quarter",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -717,7 +717,7 @@ each cell in the cube.
         "cdi:DimensionComponent"
       ],
       "@id": "ex:struct/salesCube/comp/productCategory",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -733,7 +733,7 @@ each cell in the cube.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/salesCube/comp/salesAmount",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -769,7 +769,7 @@ each cell in the cube.
           "@id": "ex:struct/salesCube/comp/salesAmount"
         }
       ],
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -835,17 +835,17 @@ each cell in the cube.
     cdif:hasPrimaryKey <https://example.org/struct/salesCube/pk> .
 
 <https://example.org/struct/salesCube/comp/country> a cdi:DimensionComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/salesCube/rv/country> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/country> .
 
 <https://example.org/struct/salesCube/comp/currency> a cdi:AttributeComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/salesCube/rv/currency> ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/currency> ;
     cdif:qualifies <https://example.org/struct/salesCube/comp/salesAmount> .
 
 <https://example.org/struct/salesCube/comp/productCategory> a cdi:DimensionComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/salesCube/rv/productCategory> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/productCategory> .
 
 <https://example.org/struct/salesCube/comp/quarter> a cdi:DimensionComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/salesCube/rv/quarter> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/quarter> .
 
 <https://example.org/struct/salesCube/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
@@ -886,7 +886,7 @@ each cell in the cube.
     skos:prefLabel "Monetary Total" .
 
 <https://example.org/struct/salesCube/comp/salesAmount> a cdi:MeasureComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/salesCube/rv/salesAmount> ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/salesAmount> ;
     cdif:semantic <https://example.org/vocab/measure/monetary-total> .
 
 
@@ -920,7 +920,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/patientId",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -936,7 +936,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/systolicBP",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -953,7 +953,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/diastolicBP",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -970,7 +970,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/heartRate",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -987,7 +987,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:AttributeComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/observedAt",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1048,7 +1048,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/patientId",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1064,7 +1064,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/systolicBP",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1081,7 +1081,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/diastolicBP",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1098,7 +1098,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/heartRate",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1115,7 +1115,7 @@ array — wide-format rows are uniquely identified by patientId alone.
         "cdi:AttributeComponent"
       ],
       "@id": "ex:struct/vitalsWide/comp/observedAt",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1162,19 +1162,19 @@ array — wide-format rows are uniquely identified by patientId alone.
     cdif:hasPrimaryKey <https://example.org/struct/vitalsWide/pk> .
 
 <https://example.org/struct/vitalsWide/comp/diastolicBP> a cdi:MeasureComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/vitalsWide/rv/diastolicBP> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/diastolicBP> .
 
 <https://example.org/struct/vitalsWide/comp/heartRate> a cdi:MeasureComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/vitalsWide/rv/heartRate> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/heartRate> .
 
 <https://example.org/struct/vitalsWide/comp/observedAt> a cdi:AttributeComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/vitalsWide/rv/observedAt> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/observedAt> .
 
 <https://example.org/struct/vitalsWide/comp/patientId> a cdi:IdentifierComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/vitalsWide/rv/patientId> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/patientId> .
 
 <https://example.org/struct/vitalsWide/comp/systolicBP> a cdi:MeasureComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/vitalsWide/rv/systolicBP> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/systolicBP> .
 
 <https://example.org/struct/vitalsWide/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
@@ -1236,7 +1236,7 @@ constraint had never been shown to accept a valid case.
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/measurements/comp/siteId",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1252,7 +1252,7 @@ constraint had never been shown to accept a valid case.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/measurements/comp/temperature",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1316,7 +1316,7 @@ constraint had never been shown to accept a valid case.
         "cdi:IdentifierComponent"
       ],
       "@id": "ex:struct/measurements/comp/siteId",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1332,7 +1332,7 @@ constraint had never been shown to accept a valid case.
         "cdi:MeasureComponent"
       ],
       "@id": "ex:struct/measurements/comp/temperature",
-      "cdif:isDefinedByVariable": {
+      "cdif:isDefinedByRepresentedVariable": {
         "@type": [
           "cdi:RepresentedVariable"
         ],
@@ -1382,10 +1382,10 @@ constraint had never been shown to accept a valid case.
     cdif:hasForeignKey <https://example.org/struct/measurements/fk/site> .
 
 <https://example.org/struct/measurements/comp/siteId> a cdi:IdentifierComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/measurements/rv/siteId> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/measurements/rv/siteId> .
 
 <https://example.org/struct/measurements/comp/temperature> a cdi:MeasureComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/measurements/rv/temperature> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/measurements/rv/temperature> .
 
 <https://example.org/struct/measurements/fk/site> a cdif:ForeignKey ;
     cdif:isComposedOf <https://example.org/struct/measurements/fk/site/pos/1> ;
@@ -1632,17 +1632,6 @@ $defs:
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/AttributeComponent
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/DimensionComponent
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        contains:
-          anyOf:
-          - type: object
-            required:
-            - '@type'
-            properties:
-              '@type':
-                type: array
-                contains:
-                  const: cdi:DimensionComponent
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         minItems: 1
         x-jsonld-id: https://w3id.org/cdif/hasDataStructureComponent
       cdif:usesDimensionGroup:
@@ -1695,12 +1684,11 @@ $defs:
         description: Identifier for this LongDataStructure node
       cdif:hasDataStructureComponent:
         type: array
-        description: 'A LongDataStructure must include exactly one IdentifierComponent,
-          exactly one VariableDescriptorComponent, exactly one VariableValueComponent,
-          plus zero or more AttributeComponents. Those three required components must
-          be given inline: the schema recognises a component by its @type, which an
-          @id reference does not carry, so a reference cannot count as one of them.
-          AttributeComponents may be given inline or as @id references.'
+        description: A LongDataStructure is expected to include exactly one IdentifierComponent,
+          exactly one VariableDescriptorComponent and exactly one VariableValueComponent,
+          plus zero or more AttributeComponents. That count is advisory (a SHACL Warning,
+          review C17, R-DS-07), not a schema requirement. Measure and Dimension components
+          are not allowed. Any component may be given inline or as an @id reference.
         items:
           anyOf:
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/IdentifierComponent
@@ -1708,20 +1696,7 @@ $defs:
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/VariableValueComponent
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/AttributeComponent
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        allOf:
-        - contains:
-            $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/IdentifierComponent
-          minContains: 1
-          maxContains: 1
-        - contains:
-            $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/VariableDescriptorComponent
-          minContains: 1
-          maxContains: 1
-        - contains:
-            $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/VariableValueComponent
-          minContains: 1
-          maxContains: 1
-        minItems: 3
+        minItems: 1
         x-jsonld-id: https://w3id.org/cdif/hasDataStructureComponent
       cdif:hasPrimaryKey:
         description: 'Variables in the structure that uniquely identify a record:

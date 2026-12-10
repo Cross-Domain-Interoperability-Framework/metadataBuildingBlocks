@@ -13,7 +13,7 @@ Output Turtle isStructuredBy-fail.ttl created
 === JSON Schema ===
 
 ** Validation error **
-ValidationError: [{'@type': ['cdi:WideDataStructure'], '@id': 'ex:struct/vitalsWide', 'cdif:hasDataStructureComponent': [{'@type': ['cdi:IdentifierComponent'], '@id': 'ex:struct/vitalsWide/comp/patientId', 'cdif:isDefinedByVariable': {'@type': ['cdi:RepresentedVariable'], '@id': 'ex:struct/vitalsWide/rv/patientId', 'cdif:name': ['patient_id'], 'cdif:definition': 'Pseudonymous patient identifier.', 'cdif:hasIntendedDataType': 'xsd:string'}}, {'@type': ['cdi:MeasureComponent'], '@id': 'ex:struct/vitalsWide/comp/systolicBP', 'cdif:isDefinedByVariable': {'@type': ['cdi:RepresentedVariable'], '@id': 'ex:struct/vitalsWide/rv/systolicBP', 'cdif:name': ['systolic_blood_pressure'], 'cdif:simpleUnitOfMeasure': 'mmHg', 'cdif:hasIntendedDataType': 'xsd:decimal'}}]}, {'@id': 'https://example.org/structure/second'}] is not valid under any of the given schemas
+ValidationError: [{'@type': ['cdi:WideDataStructure'], '@id': 'ex:struct/vitalsWide', 'cdif:hasDataStructureComponent': [{'@type': ['cdi:IdentifierComponent'], '@id': 'ex:struct/vitalsWide/comp/patientId', 'cdif:isDefinedByRepresentedVariable': {'@type': ['cdi:RepresentedVariable'], '@id': 'ex:struct/vitalsWide/rv/patientId', 'cdif:name': ['patient_id'], 'cdif:definition': 'Pseudonymous patient identifier.', 'cdif:hasIntendedDataType': 'xsd:string'}}, {'@type': ['cdi:MeasureComponent'], '@id': 'ex:struct/vitalsWide/comp/systolicBP', 'cdif:isDefinedByRepresentedVariable': {'@type': ['cdi:RepresentedVariable'], '@id': 'ex:struct/vitalsWide/rv/systolicBP', 'cdif:name': ['systolic_blood_pressure'], 'cdif:simpleUnitOfMeasure': 'mmHg', 'cdif:hasIntendedDataType': 'xsd:decimal'}}]}, {'@id': 'https://example.org/structure/second'}] is not valid under any of the given schemas
 
 Failed validating 'anyOf' in schema['allOf'][3]['else']['properties']['schema:distribution']['items']['properties']['cdif:isStructuredBy']:
     {'description': 'Reusable data-structure description for this '
@@ -32,20 +32,20 @@ On instance['schema:distribution'][0]['cdif:isStructuredBy']:
       '@id': 'ex:struct/vitalsWide',
       'cdif:hasDataStructureComponent': [{'@type': ['cdi:IdentifierComponent'],
                                           '@id': 'ex:struct/vitalsWide/comp/patientId',
-                                          'cdif:isDefinedByVariable': {'@type': ['cdi:RepresentedVariable'],
-                                                                       '@id': 'ex:struct/vitalsWide/rv/patientId',
-                                                                       'cdif:name': ['patient_id'],
-                                                                       'cdif:definition': 'Pseudonymous '
-                                                                                          'patient '
-                                                                                          'identifier.',
-                                                                       'cdif:hasIntendedDataType': 'xsd:string'}},
+                                          'cdif:isDefinedByRepresentedVariable': {'@type': ['cdi:RepresentedVariable'],
+                                                                                  '@id': 'ex:struct/vitalsWide/rv/patientId',
+                                                                                  'cdif:name': ['patient_id'],
+                                                                                  'cdif:definition': 'Pseudonymous '
+                                                                                                     'patient '
+                                                                                                     'identifier.',
+                                                                                  'cdif:hasIntendedDataType': 'xsd:string'}},
                                          {'@type': ['cdi:MeasureComponent'],
                                           '@id': 'ex:struct/vitalsWide/comp/systolicBP',
-                                          'cdif:isDefinedByVariable': {'@type': ['cdi:RepresentedVariable'],
-                                                                       '@id': 'ex:struct/vitalsWide/rv/systolicBP',
-                                                                       'cdif:name': ['systolic_blood_pressure'],
-                                                                       'cdif:simpleUnitOfMeasure': 'mmHg',
-                                                                       'cdif:hasIntendedDataType': 'xsd:decimal'}}]},
+                                          'cdif:isDefinedByRepresentedVariable': {'@type': ['cdi:RepresentedVariable'],
+                                                                                  '@id': 'ex:struct/vitalsWide/rv/systolicBP',
+                                                                                  'cdif:name': ['systolic_blood_pressure'],
+                                                                                  'cdif:simpleUnitOfMeasure': 'mmHg',
+                                                                                  'cdif:hasIntendedDataType': 'xsd:decimal'}}]},
      {'@id': 'https://example.org/structure/second'}]
 === End JSON Schema ===
 
@@ -68,8 +68,8 @@ Focus nodes for _sources/profiles/cdifCompositeProfile/DiscoveryDataDescriptionS
  - Shape cdifd:ReferencedStructureImpliesReferencedRVShape: <https://example.org/dataset/vitalsWide/metadata>,<https://example.org/dataset/vitalsWide>
  - Shape cdifd:RepresentedVariableMustBeInstantiatedShape/sh:or/rdf:first: *none*
  - Shape cdifd:RepresentedVariableMustBeInstantiatedShape/sh:or/rdf:rest/rdf:first: *none*
- - Shape cdifd:RepresentedVariableMustBeInstantiatedShape: <https://example.org/struct/vitalsWide/rv/patientId>,<https://example.org/struct/vitalsWide/rv/systolicBP>
- - Shape cdifd:RepresentedVariableMustHaveStableIdShape: <https://example.org/struct/vitalsWide/rv/patientId>,<https://example.org/struct/vitalsWide/rv/systolicBP>
+ - Shape cdifd:RepresentedVariableMustBeInstantiatedShape: *none*
+ - Shape cdifd:RepresentedVariableMustHaveStableIdShape: *none*
 
 Validation result for _sources/profiles/cdifProfile/cdifCore/rules.shacl: 3 warnings
 
@@ -492,7 +492,7 @@ Focus nodes for _sources/profiles/cdifProfile/cdifDataStructure/rules.shacl:
  - Shape _:cb2447720f0c0f89302aeed9a6ce6c9583be4d7ea241861d75fb777c5de70bb01f: *none*
  - Shape _:cb5e90ef03571d8ae6050dcf5da6cb838caebba8b276dda2304ea4d55fc874f251: *none*
  - Shape _:cb78e991ba50068f154db58cfa57aac99869d40689d573e6beaaffaa6f39bbcb35: *none*
- - Shape _:cb791f6365c9c59fd43ad3a63c672a3bc2aa246b091cd53e89a422a5e110fc8857: *none*
+ - Shape _:cb9fcc6a58e92f03a8035c9b07070b12d0c66ea2431f5e122ffbcd0665883096ce: *none*
  - Shape _:cbcb097d5e7c7225867307bdc283dfbec91e45d22ff935df5c58bc454e2ef5a645: *none*
  - Shape _:cbd88a6f30b4f488d540c85788230f74782615658ece45e70eb420fa850859ce03: *none*
  - Shape _:cbfdc126af5df23c9e883fdf01263d147f7707eee30c86d7799a6b2c0451f08d89: *none*

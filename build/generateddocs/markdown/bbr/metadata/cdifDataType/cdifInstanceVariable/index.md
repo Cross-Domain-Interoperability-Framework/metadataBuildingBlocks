@@ -1377,9 +1377,9 @@ properties:
       only (@id, nothing else): the point of the link is that the represented-variable-level
       properties are defined once on the RepresentedVariable and NOT duplicated here,
       so an inline copy would defeat it. The equivalent link within a data structure
-      is cdif:isDefinedByVariable on cdifDataStructureComponent -- a different name
-      because it means something wider: it accepts an InstanceVariable as well (in
-      DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline,
+      is cdif:isDefinedByRepresentedVariable on cdifDataStructureComponent -- a different
+      name because it means something wider: it accepts an InstanceVariable as well
+      (in DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline,
       because a structure may define a variable that exists nowhere else. This property
       stays narrow: the RepresentedVariable an InstanceVariable instantiates, by reference.'
     x-jsonld-id: https://w3id.org/cdif/isDefinedByRepresentedVariable
@@ -1493,7 +1493,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifInstanceVariable
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.2'
-  dateOfLastChange: '2026-12-09'
+  dateOfLastChange: '2026-12-10'
 
 ```
 

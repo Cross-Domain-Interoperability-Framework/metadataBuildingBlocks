@@ -129,7 +129,7 @@ elsewhere. The conformsTo array carries the three required URIs
               "cdi:IdentifierComponent"
             ],
             "@id": "ex:struct/vitalsWide/comp/patientId",
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -146,7 +146,7 @@ elsewhere. The conformsTo array carries the three required URIs
               "cdi:MeasureComponent"
             ],
             "@id": "ex:struct/vitalsWide/comp/systolicBP",
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -272,7 +272,7 @@ elsewhere. The conformsTo array carries the three required URIs
               "cdi:IdentifierComponent"
             ],
             "@id": "ex:struct/vitalsWide/comp/patientId",
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -289,7 +289,7 @@ elsewhere. The conformsTo array carries the three required URIs
               "cdi:MeasureComponent"
             ],
             "@id": "ex:struct/vitalsWide/comp/systolicBP",
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -372,10 +372,10 @@ elsewhere. The conformsTo array carries the three required URIs
         <https://example.org/struct/vitalsWide/comp/systolicBP> .
 
 <https://example.org/struct/vitalsWide/comp/patientId> a cdi:IdentifierComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/vitalsWide/rv/patientId> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/patientId> .
 
 <https://example.org/struct/vitalsWide/comp/systolicBP> a cdi:MeasureComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/vitalsWide/rv/systolicBP> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/systolicBP> .
 
 <https://example.org/var/patientId> a cdi:InstanceVariable,
         schema1:PropertyValue ;
@@ -795,7 +795,7 @@ optional Attribute) and its own cdif:PrimaryKey.
               "cdi:IdentifierComponent"
             ],
             "@id": "ex:struct/vitalsLong/comp/patientId",
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -894,7 +894,7 @@ optional Attribute) and its own cdif:PrimaryKey.
               "cdi:VariableValueComponent"
             ],
             "@id": "ex:struct/vitalsLong/comp/measureValue",
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -916,7 +916,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "@id": "ex:struct/vitalsLong/comp/measureValue"
               }
             ],
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -1565,7 +1565,7 @@ optional Attribute) and its own cdif:PrimaryKey.
               "cdi:IdentifierComponent"
             ],
             "@id": "ex:struct/vitalsLong/comp/patientId",
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -1664,7 +1664,7 @@ optional Attribute) and its own cdif:PrimaryKey.
               "cdi:VariableValueComponent"
             ],
             "@id": "ex:struct/vitalsLong/comp/measureValue",
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -1686,7 +1686,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "@id": "ex:struct/vitalsLong/comp/measureValue"
               }
             ],
-            "cdif:isDefinedByVariable": {
+            "cdif:isDefinedByRepresentedVariable": {
               "@type": [
                 "cdi:RepresentedVariable"
               ],
@@ -2149,11 +2149,11 @@ optional Attribute) and its own cdif:PrimaryKey.
     cdif:refersTo <https://example.org/struct/vitalsLong/comp/measureValue> .
 
 <https://example.org/struct/vitalsLong/comp/observedAt> a cdi:AttributeComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/vitalsLong/rv/observedAt> ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/observedAt> ;
     cdif:qualifies <https://example.org/struct/vitalsLong/comp/measureValue> .
 
 <https://example.org/struct/vitalsLong/comp/patientId> a cdi:IdentifierComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/vitalsLong/rv/patientId> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/patientId> .
 
 <https://example.org/struct/vitalsLong/dv/measureName> a cdi:DescriptorVariable ;
     cdif:hasValuesFrom <https://example.org/struct/vitalsLong/vd/measureName> ;
@@ -2257,7 +2257,7 @@ optional Attribute) and its own cdif:PrimaryKey.
     schema1:name "Demo Health Data Repository" .
 
 <https://example.org/struct/vitalsLong/comp/measureValue> a cdi:VariableValueComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/vitalsLong/rv/measureValue> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/measureValue> .
 
 <https://example.org/var/measureValue> a cdi:InstanceVariable,
         schema1:PropertyValue ;

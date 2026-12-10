@@ -11,7 +11,7 @@ Role given to a represented variable in the context of a long or wide data struc
 
 ### Measure component defined by a represented variable
 A cdi:MeasureComponent — the role a variable takes in a data structure to hold the
-observed or derived values. Its cdif:isDefinedByVariable carries an inline
+observed or derived values. Its cdif:isDefinedByRepresentedVariable carries an inline
 cdi:RepresentedVariable, exercising the first branch of that property's anyOf; the
 alternatives are an inline cdi:InstanceVariable or an @id reference. MeasureComponent
 requires only @type, so every property shown beneath it is optional. This block's root
@@ -30,7 +30,7 @@ anyOf offers six component types and this example covers one of them.
     "cdi:MeasureComponent"
   ],
   "@id": "ex:struct/vitalsWide/comp/systolicBP",
-  "cdif:isDefinedByVariable": {
+  "cdif:isDefinedByRepresentedVariable": {
     "@type": [
       "cdi:RepresentedVariable"
     ],
@@ -67,7 +67,7 @@ anyOf offers six component types and this example covers one of them.
     "cdi:MeasureComponent"
   ],
   "@id": "ex:struct/vitalsWide/comp/systolicBP",
-  "cdif:isDefinedByVariable": {
+  "cdif:isDefinedByRepresentedVariable": {
     "@type": [
       "cdi:RepresentedVariable"
     ],
@@ -87,7 +87,7 @@ anyOf offers six component types and this example covers one of them.
 @prefix cdif: <https://w3id.org/cdif/> .
 
 <https://example.org/struct/vitalsWide/comp/systolicBP> a cdi:MeasureComponent ;
-    cdif:isDefinedByVariable <https://example.org/struct/vitalsWide/rv/systolicBP> .
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/systolicBP> .
 
 <https://example.org/struct/vitalsWide/rv/systolicBP> a cdi:RepresentedVariable ;
     cdif:hasIntendedDataType "xsd:integer" ;
@@ -132,14 +132,14 @@ $defs:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
         description: Identifier for objects requiring short- or long-lasting referencing
           and management.
-      cdif:isDefinedByVariable:
+      cdif:isDefinedByRepresentedVariable:
         description: The variable this component is a role of -- a RepresentedVariable
           or an InstanceVariable, inline or by @id reference. See the note above $defs.
         anyOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifRepresentedVariable/schema.yaml
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifInstanceVariable/schema.yaml
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        x-jsonld-id: https://w3id.org/cdif/isDefinedByVariable
+        x-jsonld-id: https://w3id.org/cdif/isDefinedByRepresentedVariable
       cdif:semantic:
         type: array
         items:
@@ -166,7 +166,7 @@ $defs:
           minItems: 1
       required:
       - '@type'
-      - cdif:isDefinedByVariable
+      - cdif:isDefinedByRepresentedVariable
   MeasureComponent:
     description: Role given to a represented variable in the context of a data structure
       to hold the observed/derived values.
@@ -258,7 +258,7 @@ $defs:
           x-jsonld-id: https://w3id.org/cdif/categoricalAdditivity
       required:
       - '@type'
-      - cdif:isDefinedByVariable
+      - cdif:isDefinedByRepresentedVariable
   VariableValueComponent:
     description: Role given to a represented variable in the context of a data structure
       to record values of multiple variables.
@@ -302,9 +302,9 @@ $defs:
             below rather than left available.'
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDescriptorVariable/schema.yaml
           x-jsonld-id: https://w3id.org/cdif/isDefinedByDescriptorVariable
-        cdif:isDefinedByVariable:
+        cdif:isDefinedByRepresentedVariable:
           not: {}
-          x-jsonld-id: https://w3id.org/cdif/isDefinedByVariable
+          x-jsonld-id: https://w3id.org/cdif/isDefinedByRepresentedVariable
         cdif:refersTo:
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
           x-jsonld-id: https://w3id.org/cdif/refersTo
