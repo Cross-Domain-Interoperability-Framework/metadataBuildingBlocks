@@ -3,9 +3,7 @@
 Every CDIF property taken from DDI-CDI moves from cdi: to cdif:, and no property
 name keeps an underscore. Class names (cdi:InstanceVariable and so on) do not
 change. The table below is the whole mapping, including keys that only the 1.1
-schemas used, with one addition that depends on the node: in a JSON file, a data
-structure component that carries cdif:isDefinedByRepresentedVariable gets
-cdif:isDefinedByVariable. That name stays on an InstanceVariable.
+schemas used.
 
     python tools/rename_cdif_properties.py record.jsonld [more files or folders]
     python tools/rename_cdif_properties.py --check folder      # report, write nothing
@@ -57,8 +55,8 @@ TABLE.update({
     "cdif:isDefinedBy_RepresentedVariable": "cdif:isDefinedByRepresentedVariable",
     "cdif:isDescribedBy_StatisticsCollection": "cdif:isDescribedByStatisticsCollection",
     "cdif:uses_Concept": "cdif:usesConcept",
-    # a component's variable may be a RepresentedVariable or an InstanceVariable
-    "cdif:isDefinedBy_Variable": "cdif:isDefinedByVariable",
+    # D03: components and InstanceVariables use one property
+    "cdif:isDefinedBy_Variable": "cdif:isDefinedByRepresentedVariable",
     # spellings older than 1.1 that some records still carry
     "cdi:hasPhysicalMapping": "cdif:hasPhysicalMapping",
     "cdi:intendedDataType": "cdif:hasIntendedDataType",
@@ -106,42 +104,10 @@ def _declare_cdif(text):
     return text[:start.end()] + entry + rest, True
 
 
-def _component_links(text):
-    """Rename cdif:isDefinedByRepresentedVariable on data structure components only."""
-    names = {"cdif:isDefinedByRepresentedVariable": "cdif:isDefinedByVariable",
-             CDIF + "isDefinedByRepresentedVariable": CDIF + "isDefinedByVariable"}
-    keys = re.compile(r'"(%s)"(?=\s*:)' % "|".join(map(re.escape, names)))
-    if not keys.search(text):
-        return text, 0
-    on_component = []  # one entry per matching key, in document order
-
-    def walk(node, parent=None):
-        if isinstance(node, list):
-            for item in node:
-                walk(item, parent)
-        elif isinstance(node, dict):
-            types = node.get("@type") or []
-            types = [types] if isinstance(types, str) else types
-            component = any(str(t).endswith("Component") for t in types) or str(parent).endswith(
-                ("hasDataStructureComponent", "hasDimensionComponent"))
-            for key, value in node.items():
-                if key in names:
-                    on_component.append(component)
-                walk(value, key)
-
-    walk(json.loads(text))
-    flags = iter(on_component)
-    new = keys.sub(lambda m: f'"{names[m.group(1)]}"' if next(flags) else m.group(0), text)
-    return new, sum(on_component)
-
-
 def convert(text, is_json):
     """Return (new text, number of names changed, notes)."""
     new, count = PATTERN.subn(lambda m: REPLACEMENTS[m.group(1)], text)
     notes = []
-    if is_json:
-        new, linked = _component_links(new)
-        count += linked
     if not count or not is_json:
         return new, count, notes
     uses_prefix = re.search(r'"cdif:', new)
