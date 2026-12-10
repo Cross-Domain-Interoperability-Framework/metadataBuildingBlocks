@@ -184,19 +184,12 @@ else:
 '$defs':
   # Factored out so the same value schema applies to a distribution's own
   # cdif:isStructuredBy and to the one on a WebAPI action's result.
-  # The property as written on a node: one structure, or several. A single file
-  # may hold more than one dataset without being a bundle of parts -- a NeXus
-  # file carrying both a dimensional view and the raw wide table is one download
-  # with two structures, and neither is "the" structure of the file.
-  # minItems is 1 because an empty array would otherwise satisfy the
-  # "declares a structure" test while declaring nothing.
+  # The property as written on a node: ONE structure, inline or by @id reference, per
+  # distribution or part (maintainer decision, 2026-12-08; it allowed an array until then).
+  # A file that holds two datasets -- a NeXus file carrying a dimensional view and the raw
+  # wide table -- is described as two parts, each with its own structure.
   IsStructuredByProperty:
-    anyOf:
-    - '$ref': '#/$defs/IsStructuredByValue'
-    - type: array
-      minItems: 1
-      items:
-        '$ref': '#/$defs/IsStructuredByValue'
+    '$ref': '#/$defs/IsStructuredByValue'
   IsStructuredByValue:
     description: >-
       Reusable data-structure description for this distribution. One of the three layouts
@@ -481,7 +474,9 @@ else:
         type: string
         description: Identifier for this DimensionGroup node
       'schema:identifier':
-        '$ref': '../../../schemaorgProperties/identifier/schema.yaml'
+        anyOf:
+        - type: string
+        - '$ref': '../../../schemaorgProperties/identifier/schema.yaml'
       'cdif:name':
         anyOf:
         - type: string

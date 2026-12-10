@@ -1,0 +1,133 @@
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+    "cdif": "https://w3id.org/cdif/",
+    "ex": "https://example.org/",
+    "prov": "http://www.w3.org/ns/prov#"
+  },
+  "@id": "ex:dataset/vitalsWide",
+  "@type": [
+    "schema:Dataset"
+  ],
+  "schema:name": "Patient vitals (wide table)",
+  "schema:identifier": "https://doi.org/10.1234/vitals-wide-2025",
+  "schema:dateModified": "2025-09-01",
+  "schema:license": [
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "schema:variableMeasured": [
+    {
+      "@id": "ex:var/patientId",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "patient_id",
+      "cdif:isDefinedByRepresentedVariable": {
+        "@id": "ex:struct/vitalsWide/rv/patientId"
+      }
+    },
+    {
+      "@id": "ex:var/systolicBP",
+      "@type": [
+        "schema:PropertyValue",
+        "cdi:InstanceVariable"
+      ],
+      "schema:name": "systolic_bp",
+      "cdif:isDefinedByRepresentedVariable": {
+        "@id": "ex:struct/vitalsWide/rv/systolicBP"
+      }
+    }
+  ],
+  "schema:distribution": [
+    {
+      "@type": [
+        "schema:DataDownload",
+        "cdi:PhysicalDataSet"
+      ],
+      "schema:name": "vitals.csv",
+      "schema:contentUrl": "https://example.org/downloads/vitals.csv",
+      "schema:encodingFormat": [
+        "text/csv"
+      ],
+      "cdif:isStructuredBy": [
+        {
+          "@type": [
+            "cdi:WideDataStructure"
+          ],
+          "@id": "ex:struct/vitalsWide",
+          "cdif:hasDataStructureComponent": [
+            {
+              "@type": [
+                "cdi:IdentifierComponent"
+              ],
+              "@id": "ex:struct/vitalsWide/comp/patientId",
+              "cdif:isDefinedByVariable": {
+                "@type": [
+                  "cdi:RepresentedVariable"
+                ],
+                "@id": "ex:struct/vitalsWide/rv/patientId",
+                "cdif:name": [
+                  "patient_id"
+                ],
+                "cdif:definition": "Pseudonymous patient identifier.",
+                "cdif:hasIntendedDataType": "xsd:string"
+              }
+            },
+            {
+              "@type": [
+                "cdi:MeasureComponent"
+              ],
+              "@id": "ex:struct/vitalsWide/comp/systolicBP",
+              "cdif:isDefinedByVariable": {
+                "@type": [
+                  "cdi:RepresentedVariable"
+                ],
+                "@id": "ex:struct/vitalsWide/rv/systolicBP",
+                "cdif:name": [
+                  "systolic_blood_pressure"
+                ],
+                "cdif:simpleUnitOfMeasure": "mmHg",
+                "cdif:hasIntendedDataType": "xsd:decimal"
+              }
+            }
+          ]
+        },
+        {
+          "@id": "https://example.org/structure/second"
+        }
+      ]
+    }
+  ],
+  "schema:subjectOf": {
+    "@id": "ex:dataset/vitalsWide/metadata",
+    "@type": [
+      "schema:Dataset"
+    ],
+    "schema:additionalType": [
+      {
+        "@id": "dcat:CatalogRecord"
+      }
+    ],
+    "schema:about": {
+      "@id": "ex:dataset/vitalsWide"
+    },
+    "dcterms:conformsTo": [
+      {
+        "@id": "https://w3id.org/cdif/core/2.0"
+      },
+      {
+        "@id": "https://w3id.org/cdif/data_description/2.0"
+      },
+      {
+        "@id": "https://w3id.org/cdif/data_structure/2.0"
+      },
+      {
+        "@id": "https://w3id.org/cdif/discovery/2.0"
+      }
+    ]
+  }
+}
