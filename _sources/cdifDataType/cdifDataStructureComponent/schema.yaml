@@ -11,16 +11,15 @@ anyOf:
 - '$ref': '#/$defs/DimensionComponent'
 - '$ref': '#/$defs/VariableValueComponent'
 - '$ref': '#/$defs/VariableDescriptorComponent'
-# cdif:isDefinedByVariable (on every component below) was cdif:isDefinedBy_Variable
-# in 1.1. The name says Variable because the target may be a RepresentedVariable or an
-# InstanceVariable. In DDI-CDI an InstanceVariable IS a RepresentedVariable
-# (subclass), but JSON Schema has no inheritance and cannot infer it, so both
-# branches are listed explicitly in each anyOf.
+# cdif:isDefinedByRepresentedVariable (on every component below) was
+# cdif:isDefinedBy_Variable until the 2.0 rename (D03). In DDI-CDI an
+# InstanceVariable IS a RepresentedVariable (subclass), so an InstanceVariable
+# satisfies the property -- but JSON Schema has no inheritance and cannot infer it,
+# so both branches are listed explicitly in each anyOf.
 #
-# cdif:isDefinedByRepresentedVariable on cdifInstanceVariable (the RepresentedVariable
-# that an InstanceVariable instantiates) is a different, narrower property:
-# reference-only, with a conditional rule suppressing duplicated
-# represented-variable-level properties.
+# The same property on cdifInstanceVariable (the RepresentedVariable that an
+# InstanceVariable instantiates) is narrower: reference-only, with a conditional
+# rule suppressing duplicated represented-variable-level properties.
 #
 # ---------------------------------------------------------------------------
 # GENERALIZATION, expressed as allOf.
@@ -75,7 +74,7 @@ anyOf:
         - '$ref': '../../schemaorgProperties/identifier/schema.yaml'
         description: >-
           Identifier for objects requiring short- or long-lasting referencing and management.
-      'cdif:isDefinedByVariable':
+      'cdif:isDefinedByRepresentedVariable':
         description: >-
           The variable this component is a role of -- a RepresentedVariable or an
           InstanceVariable, inline or by @id reference. See the note above $defs.
@@ -108,7 +107,7 @@ anyOf:
           minItems: 1
       required:
       - '@type'
-      - 'cdif:isDefinedByVariable'
+      - 'cdif:isDefinedByRepresentedVariable'
   MeasureComponent:
     description: >-
       Role given to a represented variable in the context of a data structure to hold the
@@ -211,7 +210,7 @@ anyOf:
             categories: five-year age categories can be collapsed into 10-year age categories.
       required:
       - '@type'
-      - 'cdif:isDefinedByVariable'
+      - 'cdif:isDefinedByRepresentedVariable'
   VariableValueComponent:
     description: >-
       Role given to a represented variable in the context of a data structure to record values
@@ -258,7 +257,7 @@ anyOf:
             below rather than left available.
           '$ref': ../../cdifDataType/cdifDescriptorVariable/schema.yaml
         # Disallowed, not merely unused -- and it has to be said explicitly, because
-        # allOf is additive. The base contributes cdif:isDefinedByVariable to every
+        # allOf is additive. The base contributes cdif:isDefinedByRepresentedVariable to every
         # component, so without this line a VariableDescriptorComponent could carry
         # its required DescriptorVariable AND a second isDefinedBy naming any other
         # variable: two different answers to "what variable is this a role of", with
@@ -278,9 +277,9 @@ anyOf:
         # That costs twice here: this schema's root is a union, so any failure arrives
         # as an anyOf whose message restates the whole instance, and test_fail_cases.py
         # discounts that message and judges a case on the error PATH. Under `false`
-        # the path was empty, and tests/isDefinedByVariable-fail.json was correctly
+        # the path was empty, and tests/isDefinedByRepresentedVariable-fail.json was correctly
         # reported as asserting nothing about the constraint its name claims.
-        'cdif:isDefinedByVariable':
+        'cdif:isDefinedByRepresentedVariable':
           not: {}
         # The model gives refersTo 1..1 at both ends (EA connector 344, to
         # VariableValueComponent). CDIF deliberately relaxes it to optional: a data

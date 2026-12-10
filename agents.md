@@ -309,7 +309,7 @@ Building blocks that add properties to `schema:distribution` items must use part
 
 **Every CDIF property is `cdif:` and camelCase, including those taken from DDI-CDI** (decisions D29 and D41, 2.0 release). `cdi:` (`http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/`) is used for **class names only** (`cdi:InstanceVariable`, `cdi:LongDataStructure`, ...), which did not change. No property name has an underscore: write `cdif:hasDataStructureComponent`, not `cdif:has_DataStructureComponent`. How a CDIF property corresponds to a DDI-CDI one is a mapping, generated from the model by the workbook toolkit in `cdif-umlmodel`, not something the prefix says.
 
-**Converting existing records.** `python tools/rename_cdif_properties.py <files or folders>` rewrites 1.1 and pre-rename names in place (`--check` only reports). The table in that script is the whole mapping. Two names are more than a spelling change: a data structure component's `cdif:isDefinedBy_Variable` is now `cdif:isDefinedByVariable` (an InstanceVariable's own link stays `cdif:isDefinedByRepresentedVariable`), and a foreign key's `cdif:references_PrimaryKey` is now `cdif:references` (D04). In JSON files the tool also moves a component that carries `cdif:isDefinedByRepresentedVariable`, as written for a short time after the rename, to `cdif:isDefinedByVariable`.
+**Converting existing records.** `python tools/rename_cdif_properties.py <files or folders>` rewrites 1.1 and pre-rename names in place (`--check` only reports). The table in that script is the whole mapping. Two names are more than a spelling change: a data structure component's `cdif:isDefinedBy_Variable` is now `cdif:isDefinedByRepresentedVariable`, the same property an InstanceVariable uses (D03), and a foreign key's `cdif:references_PrimaryKey` is now `cdif:references` (D04). Because of the first, a SHACL rule that means "what a component points at" must select by the subject, not by `sh:targetObjectsOf`.
 
 Value shapes that are unchanged by the rename:
 - **InternationalString / LabelForDisplay / ObjectName simplification.** Where the DDI-CDI property is valued by one of those structured-string datatypes, CDIF uses a plain string (`cdif:name`, `cdif:displayLabel`, `cdif:definition`, `cdif:descriptiveText`).
@@ -347,7 +347,7 @@ To prevent the same property being declared in both places at this profile level
 
 Simplification: JSON Schema and SHACL can't easily express "the InstanceVariable's value domain is a subset of the RepresentedVariable's" — so any duplication is forbidden rather than verifying subsetness. The JSON schema does NOT blanket-disallow these properties on the InstanceVariable; only the SHACL rules fire (and only when there is actually a RepresentedVariable to consult).
 
-`CDIFDataStructureProfile/rules.shacl` also carries two **cross-reference integrity** shapes for RepresentedVariables referenced by a component (`cdif:isDefinedByVariable`), both `sh:Violation` and both targeting the objects of that property:
+`CDIFDataStructureProfile/rules.shacl` also carries two **cross-reference integrity** shapes for RepresentedVariables referenced by a component (`cdif:isDefinedByRepresentedVariable`), both `sh:Violation` and both selecting the objects of that property on a node that is not an InstanceVariable:
 
 - `RepresentedVariableMustHaveStableIdShape` — the RV must be an IRI node (`sh:nodeKind sh:IRI`), i.e. have a stable `@id`, not an inline blank node.
 - `RepresentedVariableMustBeInstantiatedShape` — the RV must be referenced by at least one `cdi:InstanceVariable` via `cdif:isDefinedByRepresentedVariable` (inverse-path qualified count), **unless the component points straight at an InstanceVariable**, which is already an instance: an `sh:or` covers that branch, because without it the rule would demand a variable that instantiates an instance and would fail every component taking the widened route.
@@ -1966,7 +1966,7 @@ a fix without a finding has either been implemented or gone stale. `ig_audit.jso
 
 Direction is not inferable. A mismatch says the guide and the schema disagree, not which is
 wrong: of the cardinality findings settled in that pass, `DimensionComponent`'s
-`cdif:isDefinedByVariable` and `cdifEnumerationDomain`'s `cdif:references` were both fixed on
+`cdif:isDefinedByRepresentedVariable` and `cdifEnumerationDomain`'s `cdif:references` were both fixed on
 the **schema** side, and `cdif:name` on `cdifDescriptorVariable` gained a `required` entry
 because `minItems: 1` had been mistaken for requiredness — it constrains an array's length if
 present, not its presence.

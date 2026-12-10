@@ -555,6 +555,11 @@ their refs are resolved over the network at their build time, not ours.
   layout requires components). A Dimensional structure **requires a dimension component** (or an
   undescribed `@id` reference; the user's decision, 2026-11-27, replacing an earlier
   dimension-or-measure rule). Whether it should also exclude identifier components is still open.
+  **On 2026-12-10 the user rolled the SHACL severity of those counts back to `sh:Warning` (review
+  C17, R-DS-07):** a Long structure's exactly-one identifier, descriptor and value, and a Dimensional
+  structure's required dimension. The JSON Schema still rejects them, so only SHACL changed; the
+  rules that a structure carry components at all, and that a layout exclude the wrong kinds, stay
+  Violations.
   The converters were brought into line the same week, and checked against these rules on
   2026-11-28 with 0 structure findings: the Croissant importer emits a `cdi:WideDataStructure` per
   table for keys and references (`converters#61`), and `cdifnexmetadata` marks `NXdata` axes as
