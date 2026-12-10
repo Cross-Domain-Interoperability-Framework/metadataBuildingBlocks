@@ -57,6 +57,8 @@ TABLE.update({
     "cdif:uses_Concept": "cdif:usesConcept",
     # D03: components and InstanceVariables use one property
     "cdif:isDefinedBy_Variable": "cdif:isDefinedByRepresentedVariable",
+    # 2026-12-08 to 2026-12-10 only: the name 76266a8fd6 introduced and the team rolled back
+    "cdif:isDefinedByVariable": "cdif:isDefinedByRepresentedVariable",
     # spellings older than 1.1 that some records still carry
     "cdi:hasPhysicalMapping": "cdif:hasPhysicalMapping",
     "cdi:intendedDataType": "cdif:hasIntendedDataType",
