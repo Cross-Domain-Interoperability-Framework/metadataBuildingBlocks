@@ -233,18 +233,7 @@
   },
   "$defs": {
     "IsStructuredByProperty": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/IsStructuredByValue"
-        },
-        {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "$ref": "#/$defs/IsStructuredByValue"
-          }
-        }
-      ]
+      "$ref": "#/$defs/IsStructuredByValue"
     },
     "IsStructuredByValue": {
       "description": "Reusable data-structure description for this distribution. One of the three layouts (Dimensional, Long, Wide) as an inline definition, or an @id reference to one declared elsewhere in the document or published at a resolvable URI. (A profile may further require the inline form via SHACL.)",
@@ -634,7 +623,14 @@
           "description": "Identifier for this DimensionGroup node"
         },
         "schema:identifier": {
-          "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.json"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.json"
+            }
+          ]
         },
         "cdif:name": {
           "anyOf": [
@@ -760,6 +756,6 @@
     "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-09"
+    "dateOfLastChange": "2026-12-10"
   }
 }

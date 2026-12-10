@@ -143,7 +143,23 @@ Failed validating 'required' in schema:
                                                          'contact '
                                                          'information.',
                                           'anyOf': [{'$ref': '#/$defs/Person'},
-                                                    {'$ref': '#/$defs/Organization'}],
+                                                    {'$ref': '#/$defs/Organization'},
+                                                    {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml',
+                                                     'description': 'An '
+                                                                    'object '
+                                                                    'reference '
+                                                                    '(an '
+                                                                    '@id '
+                                                                    'only) '
+                                                                    'to a '
+                                                                    'Person '
+                                                                    'or '
+                                                                    'Organization '
+                                                                    'described '
+                                                                    'elsewhere '
+                                                                    'in '
+                                                                    'the '
+                                                                    'document.'}],
                                           'x-jsonld-id': 'http://schema.org/maintainer'},
                     'schema:sdDatePublished': {'description': 'ISO 8601 '
                                                               'date of the '
@@ -199,7 +215,8 @@ Failed validating 'required' in schema:
                                                                                                   'or '
                                                                                                   'catalog',
                                                                                    'x-jsonld-id': 'http://schema.org/url'},
-                                                                    'schema:identifier': {'$ref': '#/$defs/Identifier',
+                                                                    'schema:identifier': {'anyOf': [{'type': 'string'},
+                                                                                                    {'$ref': '#/$defs/Identifier'}],
                                                                                           'description': 'identifier '
                                                                                                          'for '
                                                                                                          'the '
@@ -236,7 +253,7 @@ Failed validating 'required' in schema:
      'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.cdifDataType.cdifCatalogRecord',
                             'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',
                             'version': '0.2',
-                            'dateOfLastChange': '2026-12-08'},
+                            'dateOfLastChange': '2026-12-10'},
      '$id': 'file:///github/workspace/build/annotated/bbr/metadata/cdifDataType/cdifCatalogRecord/schema.yaml'}
 
 On instance:
@@ -302,14 +319,14 @@ Violation (sh:MinCountConstraintComponent):
   Message: a catalog record must declare at least one dcterms:conformsTo IRI identifying the conventions its serialization follows
 
 ** Validation error **
-Violation (sh:HasValueConstraintComponent):
+Violation (sh:MinCountConstraintComponent):
   Source shape: cdifd:metadataProfileProperty
   Focus node: ex:URIforMetadata3575
   Result path: dcterms:conformsTo
   Message: a catalog record must declare conformance to https://w3id.org/cdif/core/2.0, and should list any further specifications it follows, to guide machine agents processing the metadata record
 
 ** Validation error **
-Violation (sh:MinCountConstraintComponent):
+Violation (sh:HasValueConstraintComponent):
   Source shape: cdifd:metadataProfileProperty
   Focus node: ex:URIforMetadata3575
   Result path: dcterms:conformsTo

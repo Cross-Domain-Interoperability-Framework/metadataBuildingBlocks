@@ -213,7 +213,9 @@ properties:
     type: string
     description: Identifier for this EnumerationDomain node
   schema:identifier:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
+    anyOf:
+    - type: string
+    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
     description: Identifier for this enumerated (categorical) domain.
     x-jsonld-id: http://schema.org/identifier
   schema:name:
@@ -257,7 +259,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifEnumerationDomain
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-09'
+  dateOfLastChange: '2026-12-10'
 
 ```
 

@@ -1560,12 +1560,7 @@ else:
                     const: https://w3id.org/cdif/manifest/2.0
 $defs:
   IsStructuredByProperty:
-    anyOf:
-    - $ref: '#/$defs/IsStructuredByValue'
-    - type: array
-      minItems: 1
-      items:
-        $ref: '#/$defs/IsStructuredByValue'
+    $ref: '#/$defs/IsStructuredByValue'
   IsStructuredByValue:
     description: Reusable data-structure description for this distribution. One of
       the three layouts (Dimensional, Long, Wide) as an inline definition, or an @id
@@ -1812,7 +1807,9 @@ $defs:
         type: string
         description: Identifier for this DimensionGroup node
       schema:identifier:
-        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
+        anyOf:
+        - type: string
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
       cdif:name:
         anyOf:
         - type: string
@@ -1920,7 +1917,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-09'
+  dateOfLastChange: '2026-12-10'
 
 ```
 
@@ -1935,9 +1932,9 @@ Links to the schema:
 ```jsonld
 {
   "@context": {
-    "schema": "http://schema.org/",
     "cdif": "https://w3id.org/cdif/",
     "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+    "schema": "http://schema.org/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "dcterms": "http://purl.org/dc/terms/",

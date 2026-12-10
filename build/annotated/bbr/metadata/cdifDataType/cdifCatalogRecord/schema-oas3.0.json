@@ -1357,6 +1357,14 @@
         },
         {
           "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifCatalogRecord/schema-oas3.0.json#/$defs/Organization"
+        },
+        {
+          "description": "An object reference (an @id only) to a Person or Organization described elsewhere in the document.",
+          "allOf": [
+            {
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifCatalogRecord/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
+            }
+          ]
         }
       ],
       "x-jsonld-id": "http://schema.org/maintainer"
@@ -1401,13 +1409,16 @@
           "x-jsonld-id": "http://schema.org/url"
         },
         "schema:identifier": {
-          "description": "identifier for the collection or catalog; use identifier_type to provide information on identifier scheme and context for identifier",
-          "x-jsonld-id": "http://schema.org/identifier",
-          "allOf": [
+          "anyOf": [
+            {
+              "type": "string"
+            },
             {
               "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifCatalogRecord/schema-oas3.0.json#/$defs/Identifier"
             }
-          ]
+          ],
+          "description": "identifier for the collection or catalog; use identifier_type to provide information on identifier scheme and context for identifier",
+          "x-jsonld-id": "http://schema.org/identifier"
         }
       },
       "x-jsonld-id": "http://schema.org/includedInDataCatalog"
@@ -1442,7 +1453,7 @@
     "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifCatalogRecord",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.2",
-    "dateOfLastChange": "2026-12-08"
+    "dateOfLastChange": "2026-12-10"
   },
   "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
 }

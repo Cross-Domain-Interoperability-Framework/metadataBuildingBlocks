@@ -735,6 +735,10 @@ properties:
     anyOf:
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifCatalogRecord/schema-oas3.0.yaml#/$defs/Person
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifCatalogRecord/schema-oas3.0.yaml#/$defs/Organization
+    - description: An object reference (an @id only) to a Person or Organization described
+        elsewhere in the document.
+      allOf:
+      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifCatalogRecord/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
     x-jsonld-id: http://schema.org/maintainer
   schema:sdDatePublished:
     description: ISO 8601 date of the most recent update to the metadata content;
@@ -768,11 +772,12 @@ properties:
         description: locator to access a landing page for the collection or catalog
         x-jsonld-id: http://schema.org/url
       schema:identifier:
+        anyOf:
+        - type: string
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifCatalogRecord/schema-oas3.0.yaml#/$defs/Identifier
         description: identifier for the collection or catalog; use identifier_type
           to provide information on identifier scheme and context for identifier
         x-jsonld-id: http://schema.org/identifier
-        allOf:
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifCatalogRecord/schema-oas3.0.yaml#/$defs/Identifier
     x-jsonld-id: http://schema.org/includedInDataCatalog
 required:
 - schema:about
@@ -797,5 +802,5 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifCatalogRecord
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.2'
-  dateOfLastChange: '2026-12-08'
+  dateOfLastChange: '2026-12-10'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

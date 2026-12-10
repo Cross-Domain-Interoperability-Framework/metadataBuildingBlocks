@@ -1,0 +1,60 @@
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
+@prefix cdif: <https://w3id.org/cdif/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema1: <http://schema.org/> .
+
+<https://example.org/dataset/vitalsWide> a schema1:Dataset ;
+    schema1:dateModified "2025-09-01" ;
+    schema1:distribution [ a cdi:PhysicalDataSet,
+                schema1:DataDownload ;
+            schema1:contentUrl "https://example.org/downloads/vitals.csv" ;
+            schema1:encodingFormat "text/csv" ;
+            schema1:name "vitals.csv" ;
+            cdif:isStructuredBy <https://example.org/struct/vitalsWide>,
+                <https://example.org/structure/second> ] ;
+    schema1:identifier "https://doi.org/10.1234/vitals-wide-2025" ;
+    schema1:license "https://creativecommons.org/licenses/by/4.0/" ;
+    schema1:name "Patient vitals (wide table)" ;
+    schema1:subjectOf <https://example.org/dataset/vitalsWide/metadata> ;
+    schema1:variableMeasured <https://example.org/var/patientId>,
+        <https://example.org/var/systolicBP> .
+
+<https://example.org/dataset/vitalsWide/metadata> a schema1:Dataset ;
+    dcterms:conformsTo <https://w3id.org/cdif/core/2.0>,
+        <https://w3id.org/cdif/data_description/2.0>,
+        <https://w3id.org/cdif/data_structure/2.0>,
+        <https://w3id.org/cdif/discovery/2.0> ;
+    schema1:about <https://example.org/dataset/vitalsWide> ;
+    schema1:additionalType dcat:CatalogRecord .
+
+<https://example.org/struct/vitalsWide> a cdi:WideDataStructure ;
+    cdif:hasDataStructureComponent <https://example.org/struct/vitalsWide/comp/patientId>,
+        <https://example.org/struct/vitalsWide/comp/systolicBP> .
+
+<https://example.org/struct/vitalsWide/comp/patientId> a cdi:IdentifierComponent ;
+    cdif:isDefinedByVariable <https://example.org/struct/vitalsWide/rv/patientId> .
+
+<https://example.org/struct/vitalsWide/comp/systolicBP> a cdi:MeasureComponent ;
+    cdif:isDefinedByVariable <https://example.org/struct/vitalsWide/rv/systolicBP> .
+
+<https://example.org/var/patientId> a cdi:InstanceVariable,
+        schema1:PropertyValue ;
+    schema1:name "patient_id" ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/patientId> .
+
+<https://example.org/var/systolicBP> a cdi:InstanceVariable,
+        schema1:PropertyValue ;
+    schema1:name "systolic_bp" ;
+    cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/systolicBP> .
+
+<https://example.org/struct/vitalsWide/rv/patientId> a cdi:RepresentedVariable ;
+    cdif:definition "Pseudonymous patient identifier." ;
+    cdif:hasIntendedDataType "xsd:string" ;
+    cdif:name "patient_id" .
+
+<https://example.org/struct/vitalsWide/rv/systolicBP> a cdi:RepresentedVariable ;
+    cdif:hasIntendedDataType "xsd:decimal" ;
+    cdif:name "systolic_blood_pressure" ;
+    cdif:simpleUnitOfMeasure "mmHg" .
+

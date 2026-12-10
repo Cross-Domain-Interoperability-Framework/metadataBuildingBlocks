@@ -13,7 +13,7 @@ Schema defining properties for documenting a quality measuremenet associated wit
 
 Defines a set of properties for use describing a data quality measurement for the schema.org implementation of the [Cross Domain Interoperability Framework](https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/schemaorgimplementation.html#implementation-of-metadata-content-items) (CDIF) discovery profile.
 
-A quality measurement pairs the measure that was applied (`dqv:isMeasurementOf`) with the result it produced (`dqv:value`). The measure may be named as a string, referenced by IRI, or given as a `schema:DefinedTerm` from a quality-measure vocabulary such as ISO 19157. The result is a string or a number: a number carries a quantity such as a distance or a percentage, a string a categorical outcome such as pass or fail. A Defined Term belongs on the measure, not the result; a categorical outcome taken from a controlled vocabulary is a quality annotation (`oa:hasBody`).
+A quality measurement pairs the measure that was applied (`dqv:isMeasurementOf`) with the result it produced (`dqv:value`). The measure may be named as a string, referenced by IRI, or given as a `schema:DefinedTerm` from a quality-measure vocabulary such as ISO 19157. The result (`dqv:value`) is a string, or a `schema:DefinedTerm` for a result taken from a vocabulary. It is not a number.
 
 ## Examples
 
@@ -80,72 +80,6 @@ Example quality measure
 
 ```
 
-
-### Quality measure with a numeric result.
-A quality measure whose result is a number rather than a string or a Defined Term — here the
-positional accuracy of the example above, reported as a distance instead of a pass/fail term.
-#### json
-```json
-{
-  "@type": [
-    "dqv:QualityMeasurement"
-  ],
-  "dqv:isMeasurementOf": {
-    "@type": [
-      "schema:DefinedTerm"
-    ],
-    "schema:name": "Positional Accuracy",
-    "schema:identifier": "https://standards.iso.org/iso/19157/qualityMeasure/28",
-    "schema:inDefinedTermSet": "https://standards.iso.org/iso/19157",
-    "schema:termCode": "DQ_AbsoluteExternalPositionalAccuracy"
-  },
-  "dqv:value": 2.5
-}
-
-```
-
-#### jsonld
-```jsonld
-{
-  "@context": [
-    {
-      "schema": "http://schema.org/"
-    },
-    "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/qualityProperties/qualityMeasure/context.jsonld"
-  ],
-  "@type": [
-    "dqv:QualityMeasurement"
-  ],
-  "dqv:isMeasurementOf": {
-    "@type": [
-      "schema:DefinedTerm"
-    ],
-    "schema:name": "Positional Accuracy",
-    "schema:identifier": "https://standards.iso.org/iso/19157/qualityMeasure/28",
-    "schema:inDefinedTermSet": "https://standards.iso.org/iso/19157",
-    "schema:termCode": "DQ_AbsoluteExternalPositionalAccuracy"
-  },
-  "dqv:value": 2.5
-}
-```
-
-#### ttl
-```ttl
-@prefix ns1: <dqv:> .
-@prefix schema1: <http://schema.org/> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
-[] a ns1:QualityMeasurement ;
-    ns1:isMeasurementOf [ a schema1:DefinedTerm ;
-            schema1:identifier "https://standards.iso.org/iso/19157/qualityMeasure/28" ;
-            schema1:inDefinedTermSet "https://standards.iso.org/iso/19157" ;
-            schema1:name "Positional Accuracy" ;
-            schema1:termCode "DQ_AbsoluteExternalPositionalAccuracy" ] ;
-    ns1:value 2.5e+00 .
-
-
-```
-
 ## Schema
 
 ```yaml
@@ -169,12 +103,11 @@ properties:
       $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     - $ref: '#/$defs/DefinedTerm'
   dqv:value:
-    description: 'The reported result of the quality measure: a string, a number,
-      or a schema:DefinedTerm for a result taken from a vocabulary. The measure itself
-      is identified in dqv:isMeasurementOf.'
+    description: 'The reported result of the quality measure: a string, or a schema:DefinedTerm
+      for a result taken from a vocabulary. Not a number (review S49). The measure
+      itself is identified in dqv:isMeasurementOf.'
     anyOf:
     - type: string
-    - type: number
     - $ref: '#/$defs/DefinedTerm'
 required:
 - '@type'
@@ -189,7 +122,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.qualityProperties.qualityMeasure
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-08'
+  dateOfLastChange: '2026-12-10'
 
 ```
 
