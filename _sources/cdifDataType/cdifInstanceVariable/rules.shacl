@@ -191,3 +191,36 @@ cdifd:InstanceVariableRepresentedVariableExclusivityShape
         sh:message "cdif:definition is a RepresentedVariable property; when cdif:isDefinedByRepresentedVariable is set it must not be duplicated on the InstanceVariable." ]
     .
 
+
+# The RepresentedVariable an InstanceVariable instantiates must BE a RepresentedVariable.
+# The JSON Schema can only say "a sealed {@id} reference" (objectReference), so a link to
+# another InstanceVariable, a Concept or a component is invisible to it. This checks the
+# type the target carries IN THE SAME GRAPH.
+#   - Scoped by the SOURCE node's type (sh:targetClass cdi:InstanceVariable), not by the
+#     property: a cdi:DimensionComponent / MeasureComponent / ... uses the SAME property name
+#     (cdifDataStructureComponent) and legitimately names an InstanceVariable there, so a
+#     sh:targetObjectsOf target would condemn every component.
+#   - Only a target that has at least one rdf:type and none of them cdi:RepresentedVariable
+#     is reported. A bare {"@id": ...} reference to a RepresentedVariable defined elsewhere
+#     carries no type triple here, and SHACL cannot dereference it; that case says nothing,
+#     so the rule can only catch a mistake the record itself makes visible.
+#   - sh:Warning, as the first activation of a rule that has never run; sh:severity belongs
+#     on the NodeShape because it is ignored inside an sh:sparql constraint.
+cdifd:InstanceVariableDefinedByRepresentedVariableTypeShape
+    a sh:NodeShape ;
+    sh:targetClass cdi:InstanceVariable ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "cdif:isDefinedByRepresentedVariable on a cdi:InstanceVariable must point to a cdi:RepresentedVariable; the target is typed otherwise (for example as another cdi:InstanceVariable)." ;
+        sh:select """
+            PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+            PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/>
+            PREFIX cdif: <https://w3id.org/cdif/>
+            SELECT $this ?value
+            WHERE {
+                $this cdif:isDefinedByRepresentedVariable ?value .
+                ?value rdf:type ?someType .
+                FILTER NOT EXISTS { ?value rdf:type cdi:RepresentedVariable }
+            }""" ;
+    ] .
