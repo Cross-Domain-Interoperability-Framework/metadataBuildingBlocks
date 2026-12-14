@@ -286,9 +286,16 @@
         "cdif:displayLabel": {
           "type": "array",
           "items": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/LanguageTaggedValue"
+              }
+            ]
           },
-          "description": "Human-readable label(s) for display. CDIF simplification (plain string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified to a plain string is in the cdif namespace."
+          "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
         }
       }
     }
@@ -306,6 +313,26 @@
       },
       "required": [
         "@id"
+      ],
+      "additionalProperties": false
+    },
+    "LanguageTaggedValue": {
+      "type": "object",
+      "description": "An RDF literal value with a language tag, serialized as a JSON-LD value object.",
+      "properties": {
+        "@value": {
+          "type": "string",
+          "description": "The text content."
+        },
+        "@language": {
+          "type": "string",
+          "description": "BCP 47 language tag (e.g. en, en-GB, zh-Hant-TW).",
+          "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
+        }
+      },
+      "required": [
+        "@value",
+        "@language"
       ],
       "additionalProperties": false
     },
@@ -722,26 +749,6 @@
         "skos:definition",
         "skos:inScheme"
       ]
-    },
-    "LanguageTaggedValue": {
-      "type": "object",
-      "description": "An RDF literal value with a language tag, serialized as a JSON-LD value object.",
-      "properties": {
-        "@value": {
-          "type": "string",
-          "description": "The text content."
-        },
-        "@language": {
-          "type": "string",
-          "description": "BCP 47 language tag (e.g. en, en-GB, zh-Hant-TW).",
-          "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
-        }
-      },
-      "required": [
-        "@value",
-        "@language"
-      ],
-      "additionalProperties": false
     }
   }
 }

@@ -404,10 +404,17 @@
               "cdif:displayLabel": {
                 "type": "array",
                 "items": {
-                  "type": "string"
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "$ref": "#/$defs/LanguageTaggedValue"
+                    }
+                  ]
                 },
                 "minItems": 1,
-                "description": "Human-readable display label(s) for the domain (an array since 2026-12-01, review F8). Repeat for labels with different content, for example, labels with differing length limitations."
+                "description": "Human-readable display label(s) for the domain (an array since 2026-12-01, review F8). Repeat for labels with different content, for example, labels with differing length limitations. Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14)."
               },
               "cdif:recommendedDataType": {
                 "type": "array",
@@ -960,10 +967,17 @@
             "cdif:displayLabel": {
               "type": "array",
               "items": {
-                "type": "string"
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/LanguageTaggedValue"
+                  }
+                ]
               },
               "minItems": 1,
-              "description": "Human-readable display label(s) for the domain. An array, as on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable, UnitType); this site and the sentinel domain's were the only plain strings until 2026-12-01 (review F8). The RDF is unchanged: a string and a one-item array give the same triple."
+              "description": "Human-readable display label(s) for the domain. An array, as on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable, UnitType); this site and the sentinel domain's were the only plain strings until 2026-12-01 (review F8). The RDF is unchanged: a string and a one-item array give the same triple. Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14)."
             },
             "cdif:recommendedDataType": {
               "type": "array",
@@ -1177,10 +1191,17 @@
             "cdif:displayLabel": {
               "type": "array",
               "items": {
-                "type": "string"
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/LanguageTaggedValue"
+                  }
+                ]
               },
               "minItems": 1,
-              "description": "A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations."
+              "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). Repeat for labels with different content, for example, labels with differing length limitations."
             },
             "cdif:externalDefinition": {
               "description": "A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used.",
@@ -1299,39 +1320,15 @@
               ],
               "description": "Identifier for objects requiring short- or long-lasting referencing and management."
             },
-            "cdif:name": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "minItems": 1
-                }
-              ],
-              "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
+            "schema:name": {
+              "type": "string",
+              "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14; use cdif:displayLabel for further or language-tagged labels."
             },
             "cdif:usesConcept": {
-              "description": "Specifies the concept(s) that this variable expresses or aligns with.",
+              "description": "Specifies the concept(s) that this unit type expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Until 2026-12-14 a string and a DefinedTerm were rejected here.",
               "type": "array",
               "items": {
-                "anyOf": [
-                  {
-                    "title": "SKOS Concept",
-                    "description": "JSON Schema for a SKOS Concept in JSON-LD form. A unit of thought within a concept scheme. Supports labels (prefLabel, altLabel, hiddenLabel), notations, hierarchical relations (broader/narrower), associative relations (related), cross-scheme mapping properties, scheme membership, and documentary notes. Based on the W3C SKOS Reference (https://www.w3.org/TR/skos-reference/).",
-                    "allOf": [
-                      {
-                        "$ref": "#/$defs/Concept"
-                      }
-                    ]
-                  },
-                  {
-                    "$ref": "#/$defs/ObjectReference"
-                  }
-                ]
+                "$ref": "#/$defs/cdifConceptOrTermOrString"
               },
               "minItems": 1
             }
@@ -1356,10 +1353,17 @@
     "cdif:displayLabel": {
       "type": "array",
       "items": {
-        "type": "string"
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "$ref": "#/$defs/LanguageTaggedValue"
+          }
+        ]
       },
       "minItems": 1,
-      "description": "A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations."
+      "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). Repeat for labels with different content, for example, labels with differing length limitations."
     },
     "cdif:externalDefinition": {
       "description": "A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used.",
@@ -1478,39 +1482,15 @@
       ],
       "description": "Identifier for objects requiring short- or long-lasting referencing and management."
     },
-    "cdif:name": {
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "minItems": 1
-        }
-      ],
-      "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
+    "schema:name": {
+      "type": "string",
+      "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14; use cdif:displayLabel for further or language-tagged labels."
     },
     "cdif:usesConcept": {
-      "description": "Specifies the concept(s) that this variable expresses or aligns with.",
+      "description": "Specifies the concept(s) that this variable expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on an InstanceVariable. Until 2026-12-14 a string and a DefinedTerm were rejected here.",
       "type": "array",
       "items": {
-        "anyOf": [
-          {
-            "title": "SKOS Concept",
-            "description": "JSON Schema for a SKOS Concept in JSON-LD form. A unit of thought within a concept scheme. Supports labels (prefLabel, altLabel, hiddenLabel), notations, hierarchical relations (broader/narrower), associative relations (related), cross-scheme mapping properties, scheme membership, and documentary notes. Based on the W3C SKOS Reference (https://www.w3.org/TR/skos-reference/).",
-            "allOf": [
-              {
-                "$ref": "#/$defs/Concept"
-              }
-            ]
-          },
-          {
-            "$ref": "#/$defs/ObjectReference"
-          }
-        ]
+        "$ref": "#/$defs/cdifConceptOrTermOrString"
       },
       "minItems": 1
     }
@@ -1693,6 +1673,26 @@
           ]
         }
       ]
+    },
+    "LanguageTaggedValue": {
+      "type": "object",
+      "description": "An RDF literal value with a language tag, serialized as a JSON-LD value object.",
+      "properties": {
+        "@value": {
+          "type": "string",
+          "description": "The text content."
+        },
+        "@language": {
+          "type": "string",
+          "description": "BCP 47 language tag (e.g. en, en-GB, zh-Hant-TW).",
+          "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
+        }
+      },
+      "required": [
+        "@value",
+        "@language"
+      ],
+      "additionalProperties": false
     },
     "Concept": {
       "type": "object",
@@ -2107,26 +2107,6 @@
         "skos:definition",
         "skos:inScheme"
       ]
-    },
-    "LanguageTaggedValue": {
-      "type": "object",
-      "description": "An RDF literal value with a language tag, serialized as a JSON-LD value object.",
-      "properties": {
-        "@value": {
-          "type": "string",
-          "description": "The text content."
-        },
-        "@language": {
-          "type": "string",
-          "description": "BCP 47 language tag (e.g. en, en-GB, zh-Hant-TW).",
-          "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8})*$"
-        }
-      },
-      "required": [
-        "@value",
-        "@language"
-      ],
-      "additionalProperties": false
     },
     "creatorAgent": {
       "description": "One creator, a Person, an Organization or an @id reference.",

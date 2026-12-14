@@ -1182,10 +1182,10 @@
                                   ]
                                 },
                                 "schema:category": {
-                                  "description": "Instrument type classification(s) from a controlled vocabulary.",
+                                  "description": "Instrument type classification(s) from a controlled vocabulary, each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (DefinedTerm only until 2026-12-14).",
                                   "type": "array",
                                   "items": {
-                                    "$ref": "#/$defs/DefinedTerm"
+                                    "$ref": "#/$defs/propertyID_item"
                                   }
                                 },
                                 "schema:owner": {
@@ -1257,28 +1257,8 @@
                                         "minItems": 1
                                       },
                                       "schema:linkRelationship": {
-                                        "title": "CDIF Concept-or-Term-or-String",
-                                        "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for.",
-                                        "anyOf": [
-                                          {
-                                            "type": "string"
-                                          },
-                                          {
-                                            "description": "A SKOS concept identified by URI, a schema:DefinedTerm, or an inline cdif:Concept. Shared shape used wherever a CDIF property carries either a controlled-vocabulary reference or an inline concept definition.",
-                                            "anyOf": [
-                                              {
-                                                "$ref": "#/$defs/ObjectReference",
-                                                "description": "reference to a skos concept for the data type"
-                                              },
-                                              {
-                                                "$ref": "#/$defs/DefinedTerm"
-                                              },
-                                              {
-                                                "$ref": "#/$defs/Concept"
-                                              }
-                                            ]
-                                          }
-                                        ]
+                                        "$ref": "#/$defs/propertyID_item",
+                                        "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for."
                                       },
                                       "schema:target": {
                                         "type": "object",
@@ -2544,17 +2524,7 @@
             "items": {
               "anyOf": [
                 {
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "$ref": "#/$defs/ObjectReference"
-                    },
-                    {
-                      "$ref": "#/$defs/DefinedTerm"
-                    }
-                  ]
+                  "$ref": "#/$defs/propertyID_item"
                 },
                 {
                   "enum": [
@@ -2677,17 +2647,7 @@
         "schema:propertyID": {
           "type": "array",
           "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/ObjectReference"
-              },
-              {
-                "$ref": "#/$defs/DefinedTerm"
-              }
-            ]
+            "$ref": "#/$defs/propertyID_item"
           },
           "minItems": 1,
           "description": "identifier or name for the property concept quantified by the values in this variable slot. Multiple values can specify the property at different levels of granularity."
@@ -2712,14 +2672,7 @@
           ]
         },
         "schema:unitCode": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/DefinedTerm"
-            }
-          ]
+          "$ref": "#/$defs/propertyID_item"
         },
         "schema:unitText": {
           "type": "string"
@@ -2728,6 +2681,30 @@
       "required": [
         "schema:name",
         "schema:value"
+      ]
+    },
+    "propertyID_item": {
+      "title": "CDIF Concept-or-Term-or-String",
+      "description": "Shared shape for a CDIF property that carries either a controlled-vocabulary value or a bare string label. Wraps cdifConceptOrTerm (SKOS-concept @id-ref, schema:DefinedTerm, or inline cdif:Concept) with a plain-string alternative used for legacy or single-word labels not yet bound to a vocabulary.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "description": "A SKOS concept identified by URI, a schema:DefinedTerm, or an inline cdif:Concept. Shared shape used wherever a CDIF property carries either a controlled-vocabulary reference or an inline concept definition.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ObjectReference",
+              "description": "reference to a skos concept for the data type"
+            },
+            {
+              "$ref": "#/$defs/DefinedTerm"
+            },
+            {
+              "$ref": "#/$defs/Concept"
+            }
+          ]
+        }
       ]
     },
     "DefinedTerm": {
@@ -3070,28 +3047,7 @@
           "minItems": 1
         },
         "schema:roleName": {
-          "title": "CDIF Concept-or-Term-or-String",
-          "description": "Shared shape for a CDIF property that carries either a controlled-vocabulary value or a bare string label. Wraps cdifConceptOrTerm (SKOS-concept @id-ref, schema:DefinedTerm, or inline cdif:Concept) with a plain-string alternative used for legacy or single-word labels not yet bound to a vocabulary.",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "description": "A SKOS concept identified by URI, a schema:DefinedTerm, or an inline cdif:Concept. Shared shape used wherever a CDIF property carries either a controlled-vocabulary reference or an inline concept definition.",
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/ObjectReference",
-                  "description": "reference to a skos concept for the data type"
-                },
-                {
-                  "$ref": "#/$defs/DefinedTerm"
-                },
-                {
-                  "$ref": "#/$defs/Concept"
-                }
-              ]
-            }
-          ]
+          "$ref": "#/$defs/propertyID_item"
         },
         "schema:contributor": {
           "$ref": "#/$defs/RoleFiller"
@@ -4000,10 +3956,10 @@
                 ]
               },
               "schema:category": {
-                "description": "Instrument type classification(s) from a controlled vocabulary.",
+                "description": "Instrument type classification(s) from a controlled vocabulary, each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (DefinedTerm only until 2026-12-14).",
                 "type": "array",
                 "items": {
-                  "$ref": "#/$defs/DefinedTerm"
+                  "$ref": "#/$defs/propertyID_item"
                 }
               },
               "schema:owner": {
@@ -4075,28 +4031,8 @@
                       "minItems": 1
                     },
                     "schema:linkRelationship": {
-                      "title": "CDIF Concept-or-Term-or-String",
-                      "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for.",
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "description": "A SKOS concept identified by URI, a schema:DefinedTerm, or an inline cdif:Concept. Shared shape used wherever a CDIF property carries either a controlled-vocabulary reference or an inline concept definition.",
-                          "anyOf": [
-                            {
-                              "$ref": "#/$defs/ObjectReference",
-                              "description": "reference to a skos concept for the data type"
-                            },
-                            {
-                              "$ref": "#/$defs/DefinedTerm"
-                            },
-                            {
-                              "$ref": "#/$defs/Concept"
-                            }
-                          ]
-                        }
-                      ]
+                      "$ref": "#/$defs/propertyID_item",
+                      "description": "How the target relates to the subject, as a controlled-vocabulary value or a plain string label. Required: a typed link whose relationship is unstated carries no more information than a bare URL, which is what schemaorgProperties/labeledLink is for."
                     },
                     "schema:target": {
                       "type": "object",

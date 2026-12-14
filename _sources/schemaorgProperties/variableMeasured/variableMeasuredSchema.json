@@ -45,37 +45,17 @@
         "schema:propertyID": {
             "type": "array",
             "items": {
-                "anyOf": [
-                    {
-                        "type": "string"
-                    },
-                    {
-                        "$ref": "../../cdifDataType/objectReference/objectReferenceSchema.json"
-                    },
-                    {
-                        "$ref": "#/$defs/DefinedTerm"
-                    }
-                ]
+                "$ref": "../../cdifDataType/cdifConceptOrTermOrString/cdifConceptOrTermOrStringSchema.json"
             },
-            "description": "identifier or name for the property concept"
+            "description": "identifier or name for the property concept. Each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14)."
         },
         "schema:unitText": {
             "type": "string",
             "description": "Unit of measurement as text. On a variable typed both schema:PropertyValue and cdi:InstanceVariable, schema:unitText / schema:unitCode are the unit properties, and cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable, or an InstanceVariable that is not also a PropertyValue, uses simpleUnitOfMeasure instead (review F3)."
         },
         "schema:unitCode": {
-            "anyOf": [
-                {
-                    "type": "string"
-                },
-                {
-                    "$ref": "../../cdifDataType/objectReference/objectReferenceSchema.json"
-                },
-                {
-                    "$ref": "#/$defs/DefinedTerm"
-                }
-            ],
-            "description": "URI or code identifying the unit of measure"
+            "$ref": "../../cdifDataType/cdifConceptOrTermOrString/cdifConceptOrTermOrStringSchema.json",
+            "description": "URI or code identifying the unit of measure. A string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14)."
         },
         "schema:minValue": {
             "type": "number",
@@ -103,9 +83,6 @@
         "schema:name"
     ],
     "$defs": {
-        "DefinedTerm": {
-            "$ref": "../definedTerm/definedTermSchema.json"
-        },
         "Reference": {
             "$ref": "../labeledLink/labeledLinkSchema.json"
         }
