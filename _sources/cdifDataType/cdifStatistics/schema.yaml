@@ -4,13 +4,14 @@ title: CDIF Statistics
 description: >-
   CDIF profile of the DDI-CDI Statistics / CategoryStatistics /
   StatisticsCollection classes (2026-03 model). A Statistics node carries one or
-  more Statistic value objects; CategoryStatistics carries per-category results;
-  a StatisticsCollection groups Statistics nodes. The root validates any of the
+  more Statistic value objects; a CategoryStatistics is a Statistics for one
+  category, with every Statistics property plus cdif:for; a StatisticsCollection
+  groups Statistics and CategoryStatistics nodes. The root validates any of the
   three. CDIF divergences from canonical DDI-CDI: properties valued by
   InternationalString / LabelForDisplay / ObjectName are simplified to plain
   strings and carried under the cdif: namespace (cdif:descriptiveText,
-  cdif:definition, cdif:displayLabel; a name is schema:name); the polymorphic cdi:has association is
-  split into target-specific cdif:has_* keys; cdif:appliesTo and cdif:indexedBy
+  cdif:definition, cdif:displayLabel; a name is schema:name); the polymorphic cdi:has association
+  from a StatisticsCollection is carried as cdif:hasStatistics; cdif:appliesTo and cdif:indexedBy
   are CDIF additions (not present in the canonical model) that link statistics
   to the InstanceVariable(s) they describe.
 type: object
@@ -57,7 +58,9 @@ $defs:
     title: Statistics
     description: >-
       A named bundle of one or more Statistic value objects for an instance
-      variable, optionally weighted, optionally broken down by Category.
+      variable, optionally weighted. A per-category result is a
+      CategoryStatistics, a sibling of this node in the same
+      StatisticsCollection, not a property of it.
     type: object
     properties:
       '@id':
@@ -105,14 +108,14 @@ $defs:
         items:
           $ref: ../objectReference/schema.yaml
         minItems: 1
+      # Removed 2026-12-14: a CategoryStatistics is a member of the collection's
+      # cdif:hasStatistics, not a property of a Statistics. Rejected rather than
+      # left undeclared, because the class is open and a record that still nests
+      # it would pass with those nodes unchecked. Spelled {not: {}} rather than
+      # `false` so the error path names the property (see
+      # cdifDataStructureComponent).
       'cdif:hasCategoryStatistics':
-        type: array
-        description: >-
-          CategoryStatistics entries breaking this Statistics bundle down by
-          Category. cdif: namespaced and target-suffixed because the DDI-CDI
-          cdi:has association is polymorphic.
-        items:
-          $ref: '#/$defs/CategoryStatistics'
+        not: {}
     required:
     - '@type'
     - 'cdif:statistic'
@@ -120,7 +123,8 @@ $defs:
     title: CategoryStatistics
     description: >-
       Statistics for a specific Category of an instance variable within a data
-      set.
+      set. A specialization of Statistics: it carries every Statistics property
+      and adds cdif:for, the category the values are for.
     type: object
     properties:
       '@id':
@@ -135,7 +139,7 @@ $defs:
         minItems: 1
       'cdif:for':
         description: >-
-          The category this CategoryStatistics is for: a string, a defined term,
+          The category this CategoryStatistics is for- a string, a defined term,
           a skos:Concept, or an @id reference to one.
         $ref: '#/$defs/cdifConceptOrTermOrString'
       'cdif:typeOfStatistic':
@@ -153,6 +157,17 @@ $defs:
           The InstanceVariable whose values were used as weights, as an @id
           reference to a variable declared in schema:variableMeasured.
         $ref: ../objectReference/schema.yaml
+      'cdif:appliesTo':
+        type: array
+        description: >-
+          CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this
+          CategoryStatistics summarizes. As on Statistics, used only inside a
+          StatisticsCollection that indexes more than one variable.
+        items:
+          $ref: ../objectReference/schema.yaml
+        minItems: 1
+      'cdif:hasCategoryStatistics':
+        not: {}
     required:
     - '@type'
     - 'cdif:for'
@@ -160,9 +175,10 @@ $defs:
   StatisticsCollection:
     title: StatisticsCollection
     description: >-
-      Groups one or more Statistics nodes for an instance variable. A typical
-      use is a dataset-level collection holding row-count / mean / stddev
-      Statistics for each measured variable.
+      Groups one or more Statistics or CategoryStatistics nodes for an instance
+      variable. A typical use is a collection holding count / mean / stddev
+      Statistics for a variable, with a CategoryStatistics for each category of
+      its values.
     type: object
     properties:
       '@id':
@@ -183,12 +199,13 @@ $defs:
       'cdif:hasStatistics':
         type: array
         description: >-
-          Statistics nodes carried by this collection (inline or @id-ref).
-          cdif: namespaced and target-suffixed because the DDI-CDI cdi:has
-          association is polymorphic.
+          Statistics and CategoryStatistics nodes carried by this collection
+          (inline or @id-ref). cdif: namespaced and target-suffixed because the
+          DDI-CDI cdi:has association is polymorphic.
         items:
           anyOf:
           - $ref: '#/$defs/Statistics'
+          - $ref: '#/$defs/CategoryStatistics'
           - $ref: ../objectReference/schema.yaml
         minItems: 1
       'cdif:indexedBy':

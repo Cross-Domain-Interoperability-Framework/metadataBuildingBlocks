@@ -23,7 +23,8 @@ cdifd:cdifStatisticsShape
     .
 
 # ------------------------------------------------------------
-# cdi:StatisticsCollection — must group at least one Statistics.
+# cdi:StatisticsCollection — must group at least one Statistics or
+# CategoryStatistics.
 # ------------------------------------------------------------
 
 cdifd:cdifStatisticsCollectionShape
@@ -34,7 +35,7 @@ cdifd:cdifStatisticsCollectionShape
         sh:path cdif:hasStatistics ;
         sh:minCount 1 ;
         sh:severity sh:Violation ;
-        sh:message "A cdi:StatisticsCollection must reference at least one cdi:Statistics node via cdif:hasStatistics." ;
+        sh:message "A cdi:StatisticsCollection must reference at least one cdi:Statistics or cdi:CategoryStatistics node via cdif:hasStatistics." ;
     ] ;
     .
 
@@ -59,5 +60,25 @@ cdifd:cdifCategoryStatisticShape
         sh:minCount 1 ;
         sh:severity sh:Violation ;
         sh:message "A cdi:CategoryStatistics must carry at least one cdif:statistic entry." ;
+    ] ;
+    .
+
+# ------------------------------------------------------------
+# cdif:hasCategoryStatistics was removed on 2026-12-14. A
+# CategoryStatistics is a member of the collection's
+# cdif:hasStatistics, beside the Statistics it used to hang from.
+# The target only finds nodes that still carry the property; the
+# constraint then rejects every one of them.
+# ------------------------------------------------------------
+
+cdifd:cdifNoNestedCategoryStatisticsShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf cdif:hasCategoryStatistics ;
+
+    sh:property [
+        sh:path cdif:hasCategoryStatistics ;
+        sh:maxCount 0 ;
+        sh:severity sh:Violation ;
+        sh:message "cdif:hasCategoryStatistics is no longer a property of cdi:Statistics. Put each cdi:CategoryStatistics in the cdif:hasStatistics array of the cdi:StatisticsCollection, beside the Statistics." ;
     ] ;
     .
