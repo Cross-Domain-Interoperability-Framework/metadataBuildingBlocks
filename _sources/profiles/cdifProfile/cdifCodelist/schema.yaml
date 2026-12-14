@@ -8,13 +8,18 @@ description: >-
   skos:ConceptScheme and skos:Concept. Each concept (CdifCodelistConcept) must
   have a resolvable @id, skos:inScheme, skos:prefLabel, and skos:notation.
   Hierarchical concepts must declare both skos:narrower (for JSON tree traversal)
-  and skos:broader (for upward navigation) where hierarchy exists. CDIF metadata
-  properties (schema:identifier, schema:dateModified, schema:license or
-  schema:conditionsOfAccess) take precedence over the equivalent dcterms
-  properties from the base skos:ConceptScheme.
+  and skos:broader (for upward navigation) where hierarchy exists. The
+  properties a codelist shares with cdifCore (schema:identifier,
+  schema:dateModified, schema:url, schema:license or schema:conditionsOfAccess,
+  and the schema:subjectOf catalog record) are optional here; where given they
+  take precedence over the equivalent dcterms properties from the base
+  skos:ConceptScheme. A codelist published as a CDIF resource document composes
+  this module with cdifCore, which is what requires them.
 # The codelist itself is $defs/Codelist, so cdifEnumerationDomain can embed it in a
-# variable's value domain. The root adds what only a standalone codelist document
-# needs: a catalog record (schema:subjectOf) declaring codelist/2.0 (review K5).
+# variable's value domain. The cdifCore properties are not required by this module
+# (decided 2026-12-14): cdifCore requires them of a document that composes both, and
+# conformance.shacl reports their absence at Info severity. A catalog record that is
+# given must still declare codelist/2.0 (review K5).
 allOf:
 - $ref: '#/$defs/Codelist'
 # @context belongs to the document, so it is declared here rather than in $defs/Codelist:
@@ -60,8 +65,6 @@ properties:
         const: "https://www.wikidata.org/entity/"
     required:
     - skos
-required:
-- 'schema:subjectOf'
 $defs:
   Codelist:
     type: object
@@ -193,7 +196,7 @@ $defs:
       'schema:subjectOf':
         description: >-
           Catalog record describing this codelist as CDIF-conformant metadata.
-          Must declare conformance to the cdifCodelist profile via
+          Optional; cdifCore requires it of a CDIF resource document. Where given, it must declare conformance to the cdifCodelist profile via
           dcterms:conformsTo and be typed as schema:Dataset with
           schema:additionalType including dcat:CatalogRecord.
         type: object
@@ -242,17 +245,10 @@ $defs:
         - '@type'
         - 'schema:additionalType'
         - 'dcterms:conformsTo'
-    anyOf:
-    - required:
-      - 'schema:license'
-    - required:
-      - 'schema:conditionsOfAccess'
     required:
     - '@id'
     - '@type'
     - 'skos:prefLabel'
-    - 'schema:identifier'
-    - 'schema:dateModified'
     - 'skos:hasTopConcept'
   CdifCodelistConcept:
     description: A SKOS Concept constrained for CDIF codelist use. Must be typed

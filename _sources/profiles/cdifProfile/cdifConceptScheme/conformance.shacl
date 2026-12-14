@@ -3,6 +3,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix schema: <http://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 # Profile-conformance advisory. Kept out of rules.shacl deliberately: this file
 # is collected only when THIS block is the validation target, while rules.shacl
@@ -31,3 +32,45 @@ cdifd:CDIFConceptSchemeConformsToShape a sh:NodeShape ;
                     ?resource a skos:ConceptScheme .
                 }
             """ ] .
+
+# cdifCore properties on a standalone concept scheme (decided 2026-12-14). The schema does not
+# require the properties cdifCore requires of a resource (schema:name,
+# schema:identifier, schema:dateModified, the schema:subjectOf catalog record, a
+# licence or access conditions, a landing page or a distribution): a document that
+# composes this module with cdifCore gets them from cdifCore. Their absence is
+# reported here at Info severity, one finding per property. In this file, so it
+# applies only when this block is the validation target: a concept scheme embedded in
+# another record is not a standalone object and is not told to carry them.
+cdifd:CDIFConceptSchemeCoreInfoShape a sh:NodeShape ;
+    sh:targetClass skos:ConceptScheme ;
+    sh:property
+        [ a sh:PropertyShape ;
+            sh:path schema:name ;
+            sh:minCount 1 ;
+            sh:severity sh:Info ;
+            sh:message "If the semantic resource is a stand alone object, the cdifCore properties should be specified: schema:name is not given." ] ,
+        [ a sh:PropertyShape ;
+            sh:path schema:identifier ;
+            sh:minCount 1 ;
+            sh:severity sh:Info ;
+            sh:message "If the semantic resource is a stand alone object, the cdifCore properties should be specified: schema:identifier is not given." ] ,
+        [ a sh:PropertyShape ;
+            sh:path schema:dateModified ;
+            sh:minCount 1 ;
+            sh:severity sh:Info ;
+            sh:message "If the semantic resource is a stand alone object, the cdifCore properties should be specified: schema:dateModified is not given." ] ,
+        [ a sh:PropertyShape ;
+            sh:path schema:subjectOf ;
+            sh:minCount 1 ;
+            sh:severity sh:Info ;
+            sh:message "If the semantic resource is a stand alone object, the cdifCore properties should be specified: schema:subjectOf, the catalog record, is not given." ] ,
+        [ a sh:PropertyShape ;
+            sh:path [ sh:alternativePath ( schema:license schema:conditionsOfAccess ) ] ;
+            sh:minCount 1 ;
+            sh:severity sh:Info ;
+            sh:message "If the semantic resource is a stand alone object, the cdifCore properties should be specified: neither schema:license nor schema:conditionsOfAccess is given." ] ,
+        [ a sh:PropertyShape ;
+            sh:path [ sh:alternativePath ( schema:url schema:distribution ) ] ;
+            sh:minCount 1 ;
+            sh:severity sh:Info ;
+            sh:message "If the semantic resource is a stand alone object, the cdifCore properties should be specified: neither schema:url nor schema:distribution is given." ] .

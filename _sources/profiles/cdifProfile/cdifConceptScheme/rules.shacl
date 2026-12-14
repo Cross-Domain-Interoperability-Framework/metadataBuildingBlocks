@@ -99,15 +99,8 @@ cdifd:catalogRecordAdditionalTypeIRIShape
     ] .
 
 # ------------------------------------------------------------
-# A licence or access conditions on a concept scheme, as on a codelist and a Dataset
-# (decided 2026-12-14). A separate node shape, so the message describes this failure only.
+# A licence or access conditions, and the other properties a concept scheme shares with
+# cdifCore, are not required here (decided 2026-12-14, replacing the same day's licence
+# Violation): conformance.shacl reports their absence on a standalone concept scheme at
+# Info severity.
 # ------------------------------------------------------------
-cdifd:CDIFConceptSchemeAccessShape a sh:NodeShape ;
-    sh:targetClass skos:ConceptScheme ;
-    sh:or ( [ a sh:PropertyShape ;
-                sh:path schema:license ;
-                sh:minCount 1 ]
-            [ a sh:PropertyShape ;
-                sh:path schema:conditionsOfAccess ;
-                sh:minCount 1 ] ) ;
-    sh:message "Either schema:license or schema:conditionsOfAccess must be provided." .

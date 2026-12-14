@@ -9,14 +9,16 @@
 
 # Codelist as a whole (skos:ConceptScheme constrained for CDIF use).
 # Derived from CDIFCodelistProfileStructuredSchema.json required properties.
+# The properties a codelist shares with cdifCore (schema:identifier,
+# schema:dateModified, a licence or access conditions, the catalog record) are not
+# required here (decided 2026-12-14): the schema leaves them optional, and
+# conformance.shacl reports their absence on a standalone codelist at Info severity.
+# A schema:dateModified that is given is still checked for its form below.
 cdifd:CDIFCodelistShape a sh:NodeShape ;
     sh:targetClass skos:ConceptScheme ;
     sh:nodeKind sh:IRI ;
     sh:message "A CDIF codelist must have a resolvable IRI as @id." ;
-    sh:property [ a sh:PropertyShape ;
-            sh:minCount 1 ;
-            sh:message "schema:identifier is required on a CDIF codelist (string or PropertyValue)." ;
-            sh:path schema:identifier ] ,
+    sh:property
         # SKOS integrity condition S14, as for concepts (prefLabelUniqueLangShape).
         [ a sh:PropertyShape ;
             sh:uniqueLang true ;
@@ -24,31 +26,15 @@ cdifd:CDIFCodelistShape a sh:NodeShape ;
             sh:path skos:prefLabel ] ,
         [ a sh:PropertyShape ;
             sh:datatype xsd:string ;
-            sh:minCount 1 ;
             sh:maxCount 1 ;
             sh:pattern "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9](\\.[0-9]+)?)?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?)?)?)?$" ;
-            sh:message "schema:dateModified is required, as an ISO 8601 date: YYYY, YYYY-MM, YYYY-MM-DD or a date-time." ;
+            sh:message "schema:dateModified must be one ISO 8601 date: YYYY, YYYY-MM, YYYY-MM-DD or a date-time." ;
             sh:path schema:dateModified ] ,
         [ a sh:PropertyShape ;
             sh:class skos:Concept ;
             sh:minCount 1 ;
             sh:message "A codelist must declare at least one skos:hasTopConcept." ;
             sh:path skos:hasTopConcept ] .
-
-# License or conditions of access on a codelist. A separate node shape (review
-# SH-1.4-multiMsg): until 2026-12-02 this sh:or sat on CDIFCodelistShape beside its
-# sh:nodeKind, and the shape carried both messages, so a codelist with a blank-node
-# @id was also told it lacked a licence, and one lacking a licence was told its @id
-# was not an IRI.
-cdifd:CDIFCodelistAccessShape a sh:NodeShape ;
-    sh:targetClass skos:ConceptScheme ;
-    sh:or ( [ a sh:PropertyShape ;
-                sh:path schema:license ;
-                sh:minCount 1 ]
-            [ a sh:PropertyShape ;
-                sh:path schema:conditionsOfAccess ;
-                sh:minCount 1 ] ) ;
-    sh:message "Either schema:license or schema:conditionsOfAccess must be provided." .
 
 # Concept inside a CDIF codelist (CdifCodelistConcept).
 # Required properties per the JSON schema's $defs/CdifCodelistConcept.
