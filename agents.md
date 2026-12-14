@@ -334,6 +334,7 @@ Decisions of 2026-12-14 on the cases the three lines do not settle (the maintain
 
 Left as they are on purpose: closed `enum` lists (`cdif:role`, `schema:httpMethod`, ...), registry tokens written as bare strings (language tags, character sets), the identifier-scheme `schema:propertyID` (string or `@id` reference), the ODRL terms, and the Bioschemas sample transcription.
 - **Target-suffixed names.** The DDI-CDI role names `has`, `uses`, `isDefinedBy`, `isDescribedBy` are polymorphic, so CDIF names the target (`cdif:hasStatistics`, `cdif:usesConcept`, `cdif:isDefinedByDescriptorVariable`, `cdif:isDescribedByStatisticsCollection`).
+- **Statistics.** An InstanceVariable points at 0..1 `cdi:StatisticsCollection` with `cdif:isDescribedByStatisticsCollection`. The collection's `cdif:hasStatistics` holds `cdi:Statistics` and `cdi:CategoryStatistics` nodes (or `@id` references) side by side. A CategoryStatistics is a Statistics for one category: every Statistics property plus the required `cdif:for` (`cdifConceptOrTermOrString`). `cdif:hasCategoryStatistics` on a Statistics was removed on 2026-12-14; the classes are open, so an old record that still nests it passes the schema with its category statistics unchecked.
 - **ControlledVocabularyEntry as skos:Concept.** Concept-typed slots such as `cdif:typeOfStatistic` and `cdif:semantic` accept an `@id` reference, a `schema:DefinedTerm` or an inline `skos:Concept`.
 
 ## Data Description vs Data Structure profiles
