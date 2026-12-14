@@ -62,3 +62,23 @@ cdifd:cdifCategoryStatisticShape
         sh:message "A cdi:CategoryStatistics must carry at least one cdif:statistic entry." ;
     ] ;
     .
+
+# ------------------------------------------------------------
+# cdif:hasCategoryStatistics was removed on 2026-12-14. A
+# CategoryStatistics is a member of the collection's
+# cdif:hasStatistics, beside the Statistics it used to hang from.
+# The target only finds nodes that still carry the property; the
+# constraint then rejects every one of them.
+# ------------------------------------------------------------
+
+cdifd:cdifNoNestedCategoryStatisticsShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf cdif:hasCategoryStatistics ;
+
+    sh:property [
+        sh:path cdif:hasCategoryStatistics ;
+        sh:maxCount 0 ;
+        sh:severity sh:Violation ;
+        sh:message "cdif:hasCategoryStatistics is no longer a property of cdi:Statistics. Put each cdi:CategoryStatistics in the cdif:hasStatistics array of the cdi:StatisticsCollection, beside the Statistics." ;
+    ] ;
+    .

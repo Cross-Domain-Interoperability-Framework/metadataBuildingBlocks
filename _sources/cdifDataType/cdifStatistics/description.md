@@ -5,7 +5,7 @@ CDIF profile of the DDI-CDI **Statistics**, **CategoryStatistics**, and **Statis
 ## CDIF divergences from canonical DDI-CDI
 
 - Properties valued by `InternationalString` / `LabelForDisplay` / `ObjectName` in DDI-CDI are simplified to plain strings and carried under the `cdif:` namespace — here, on `cdi:Category`: `cdif:descriptiveText`, `cdif:definition`, `cdif:displayLabel`.
-- The polymorphic `cdi:has` association from a `StatisticsCollection` is carried as `cdif:hasStatistics`; its members are `Statistics` and `CategoryStatistics` nodes. A `Statistics` has no link to its per-category results: they are its siblings in the collection.
+- The polymorphic `cdi:has` association from a `StatisticsCollection` is carried as `cdif:hasStatistics`; its members are `Statistics` and `CategoryStatistics` nodes. A `Statistics` has no link to its per-category results: they are its siblings in the collection. `cdif:hasCategoryStatistics`, which used to nest them under a `Statistics`, was removed on 2026-12-14 and is now rejected by the schema and by SHACL.
 - `cdif:appliesTo` and `cdif:indexedBy` are CDIF additions — they link statistics to the `InstanceVariable`(s) they describe and are **not** present in the canonical DDI-CDI model.
 
 ## Classes
