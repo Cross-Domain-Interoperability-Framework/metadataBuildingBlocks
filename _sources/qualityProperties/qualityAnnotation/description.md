@@ -7,7 +7,7 @@ A quality annotation is a *narrative or categorical* quality statement — a sta
 `dqv:QualityAnnotation` is a subclass of the [Web Annotation](https://www.w3.org/TR/annotation-model/) `oa:Annotation`, so this building block follows the DQV pattern rather than inventing new terms:
 
 - **`oa:hasBody`** *(required)* — the content of the annotation: a free-text statement, a `schema:DefinedTerm` for a categorical outcome (a certification level, a pass/fail rating from a controlled vocabulary), or an `@id` reference to a separate body resource.
-- **`oa:motivatedBy`** *(recommended)* — why the annotation was made. For quality annotations this is normally the DQV instance `dqv:qualityAssessment`; any motivation IRI or Defined Term is accepted.
+- **`oa:motivatedBy`** *(recommended)* — why the annotation was made. For quality annotations this is normally the DQV instance `dqv:qualityAssessment`; an array; any motivation string, IRI, Defined Term or `skos:Concept` is accepted as an item.
 - **`oa:hasTarget`** *(optional)* — the resource the annotation is about. When omitted, the annotation is about the resource that carries it (typically the `schema:Dataset`).
 
 The annotation is attached to the described resource with `dqv:hasQualityAnnotation`.

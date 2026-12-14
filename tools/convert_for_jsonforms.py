@@ -506,7 +506,7 @@ def simplify_anyof_creator_items(items_schema: dict) -> dict:
                 "enum": ["schema:Person", "schema:Organization"],
             },
             "schema:name": {"type": "string"},
-            "schema:alternateName": {"type": "string"},
+            "schema:alternateName": {"type": "array", "items": {"type": "string"}},
             "schema:identifier": {
                 "type": "string",
                 "description": "ORCID or other identifier",
@@ -740,8 +740,9 @@ def simplify_anyof_distribution_items_cdif(schema: dict) -> dict:
             },
         },
         "schema:serviceType": {
-            "type": "string",
-            "description": "Type of service, e.g. OGC:WMS, OPeNDAP (WebAPI)",
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Type(s) of service, e.g. OGC:WMS, OPeNDAP (WebAPI)",
         },
         "schema:documentation": {
             "type": "string",
@@ -1179,6 +1180,24 @@ def apply_anyof_simplifications(schema: Any, path: str = "") -> Any:
                 result[k] = {
                     "type": "string",
                     "description": v.get("description", "Type of service"),
+                }
+                continue
+
+            # schema:serviceType as an array of the vocabulary union (webAPI, since
+            # 2026-12-14) -> array of strings
+            if k == "schema:serviceType" and isinstance(v, dict) and v.get("type") == "array":
+                result[k] = {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": v.get("description", "Type of service"),
+                }
+                continue
+
+            # spdx:algorithm as the vocabulary union (since 2026-12-14) -> string
+            if k == "spdx:algorithm" and isinstance(v, dict) and "anyOf" in v:
+                result[k] = {
+                    "type": "string",
+                    "description": v.get("description", "Checksum algorithm"),
                 }
                 continue
 

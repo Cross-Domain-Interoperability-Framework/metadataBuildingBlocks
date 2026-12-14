@@ -9,7 +9,7 @@ This BB is an alternative to [`schemaorgProperties/webAPI`](../../schemaorgPrope
 - **@type** — must include `schema:WebAPI`
 - **schema:name** — API title (OAS `info.title`)
 - **schema:description** — API description (OAS `info.description`)
-- **schema:serviceType** — kind of service (string, IRI, or `schema:DefinedTerm`); the service-type identifier is expected to identify versions and so subsumes OAS `info.version`
+- **schema:serviceType** — kind(s) of service: an array, each item a string, an IRI, a `schema:DefinedTerm` or a `skos:Concept`; the service-type identifier is expected to identify versions and so subsumes OAS `info.version`
 - **schema:termsOfService** — access privileges required to use the API; maps OAS `info.termsOfService`
 - **schema:documentation** — link to a machine-actionable service description, typically the canonical OpenAPI document
 - **spdx:license** — SPDX license identifier expression for the API itself, per OAS License Object. Use `schema:license` at the parent resource level for licensing of the data.

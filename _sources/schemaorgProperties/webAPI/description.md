@@ -5,7 +5,7 @@ Documents a web service API endpoint using the schema.org WebAPI pattern. Specif
 ### Defined properties
 
 - **@type** — must include schema:WebAPI
-- **schema:serviceType** — kind of service (string, DefinedTerm, or resolvable identifier)
+- **schema:serviceType** — kind(s) of service: an array, each item a string, a DefinedTerm, a `skos:Concept` or a resolvable identifier
 - **schema:termsOfService** — description of access privileges required (string or cdif:Reference)
 - **schema:documentation** — machine-actionable description of the service (e.g. OpenAPI, OGC Capabilities documents)
 - **schema:potentialAction** — actions that can be invoked via the API

@@ -49,10 +49,12 @@ properties:
       cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable, or an InstanceVariable
       that is not also a PropertyValue, uses simpleUnitOfMeasure instead (review F3).
   schema:unitCode:
-    $ref: ../../cdifDataType/cdifConceptOrTermOrString/schema.yaml
-    description: URI or code identifying the unit of measure. A string, an @id reference, a
-      schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union
-      since 2026-12-14).
+    description: URI or code identifying the unit of measure, as a string or a schema:DefinedTerm.
+      An @id reference or a skos:Concept is not accepted here (decided 2026-12-14); put a
+      unit IRI in the string.
+    anyOf:
+    - type: string
+    - $ref: ../definedTerm/schema.yaml
   schema:minValue:
     type: number
     description: minimum numeric value in the dataset

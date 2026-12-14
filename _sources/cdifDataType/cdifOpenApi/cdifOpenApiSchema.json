@@ -23,8 +23,12 @@
             "description": "description of the API. Maps OpenAPI info.description. May use CommonMark."
         },
         "schema:serviceType": {
-            "description": "identifier for the kind of service, expected to identify the service type and version. For interoperability, ideally a resolvable identifier; otherwise a string from a vocabulary shared between provider and consumer. Subsumes OpenAPI info.version when the service-type identifier includes versioning.",
-            "$ref": "#/$defs/cdifConceptOrTermOrString"
+            "description": "identifier(s) for the kind of service, expected to identify the service type and version. An array, as in schemaorgProperties/webAPI (since 2026-12-14); each item is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. For interoperability, ideally a resolvable identifier; otherwise a string from a vocabulary shared between provider and consumer. Subsumes OpenAPI info.version when the service-type identifier includes versioning.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "$ref": "#/$defs/cdifConceptOrTermOrString"
+            }
         },
         "schema:termsOfService": {
             "description": "Description of access privileges required to use the API (e.g. registration, licensing, payments). Maps OpenAPI info.termsOfService. Note that access constraints applying to all distributions of the resource should be specified at the resource level.",
@@ -309,8 +313,12 @@
             "description": "an OpenAPI Media Type Object; describes the structure of one media-type representation in a request body or response.",
             "properties": {
                 "schema:encodingFormat": {
-                    "type": "string",
-                    "description": "registered MIME type for this representation (e.g. application/json, text/csv). Replaces OpenAPI's media-type map key."
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "registered MIME type(s) for this representation (e.g. application/json, text/csv), as an array of strings since 2026-12-14. Replaces OpenAPI's media-type map key."
                 },
                 "oas:schema": {
                     "description": "schema describing the structure of the payload. May reference an external JSON Schema or XML Schema document via oas:$ref. For tabular outputs, the referenced schema may align with InstanceVariable definitions in cdifInstanceVariable.",

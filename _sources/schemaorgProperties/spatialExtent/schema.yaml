@@ -31,22 +31,30 @@ properties:
       # belongs in the DefinedTerm branch.
       $ref: '../../cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue'
   'schema:name':
-    description: A place name for the location, either as a string or a DefinedTerm from a gazetteer.
-    anyOf:
-    - type: string
-    - $ref: '#/$defs/DefinedTerm'
+    description: A place name for the location. A place is a thing in the world, so the name
+      may be a string or a vocabulary value, such as a gazetteer entry (a schema:DefinedTerm,
+      an inline skos:Concept or an @id reference; the shared cdifConceptOrTermOrString union
+      since 2026-12-14). Other names go in schema:alternateName, other identifiers in
+      schema:sameAs.
+    $ref: ../../cdifDataType/cdifConceptOrTermOrString/schema.yaml
   'schema:identifier':
     description: Formal identifier for this place (e.g. ROR identifier for a facility).
     anyOf:
     - type: string
     - $ref: '#/$defs/Identifier'
   'schema:alternateName':
-    description: Alternate or abbreviated name(s) for this place.
+    description: Alternate or abbreviated name(s) for this place, as plain strings. An
+      alternate identifier goes in schema:sameAs.
+    type: array
+    items:
+      type: string
+  'schema:sameAs':
+    description: other identifiers for the place, e.g. its entries in other gazetteers
     type: array
     items:
       anyOf:
       - type: string
-      - $ref: '#/$defs/DefinedTerm'
+      - $ref: ../../cdifDataType/objectReference/schema.yaml
   'schema:geo':
     description: Either a bounding box or a point location.
     anyOf:
@@ -198,7 +206,5 @@ anyOf:
 - required:
   - 'geosparql:hasGeometry'
 $defs:
-  DefinedTerm:
-    $ref: ../definedTerm/schema.yaml
   Identifier:
     $ref: ../identifier/schema.yaml

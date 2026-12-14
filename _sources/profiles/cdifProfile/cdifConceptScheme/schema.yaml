@@ -124,22 +124,21 @@ properties:
       - '@list'
       additionalProperties: false
   'schema:license':
-    description: License for the concept scheme. One value or an array.
-    anyOf:
-    - type: string
-    - $ref: ../../../cdifDataType/objectReference/schema.yaml
-    - type: array
-      items:
-        anyOf:
-        - type: string
-        - $ref: ../../../cdifDataType/objectReference/schema.yaml
+    description: License for the concept scheme. An array; each item a string, an @id reference or a labeled link (as on a Dataset).
+    type: array
+    items:
+      anyOf:
+      - type: string
+      - $ref: ../../../cdifDataType/objectReference/schema.yaml
+      - $ref: ../../../schemaorgProperties/labeledLink/schema.yaml
   'schema:conditionsOfAccess':
-    description: Text statement of access conditions for the concept scheme. One value or an array.
-    anyOf:
-    - type: string
-    - type: array
-      items:
-        type: string
+    description: Access conditions for the concept scheme. An array; each item a text statement, an @id reference or a labeled link (as on a Dataset).
+    type: array
+    items:
+      anyOf:
+      - type: string
+      - $ref: ../../../cdifDataType/objectReference/schema.yaml
+      - $ref: ../../../schemaorgProperties/labeledLink/schema.yaml
   'schema:subjectOf':
     description: >-
       Catalog record describing this concept scheme as CDIF-conformant
@@ -199,6 +198,12 @@ required:
 - 'skos:definition'
 - 'skos:hasTopConcept'
 - 'schema:subjectOf'
+# A licence or access conditions, as a codelist and a Dataset require (decided 2026-12-14).
+anyOf:
+- required:
+  - 'schema:license'
+- required:
+  - 'schema:conditionsOfAccess'
 $defs:
   cdifConcept:
     type: object

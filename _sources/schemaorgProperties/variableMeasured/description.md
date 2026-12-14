@@ -12,7 +12,7 @@ Schema.org PropertyValue for describing variables in a dataset. Used as values f
 - **schema:propertyID** — identifier or name for the property concept being quantified (string, URI reference, or DefinedTerm)
 - **schema:measurementTechnique** — text description of measurement method (string, URI reference, or DefinedTerm)
 - **schema:unitText** — string identifying unit of measurement
-- **schema:unitCode** — HTTP URI identifying unit of measure from vocabulary (recommends QUDT)
+- **schema:unitCode** — unit of measure from a vocabulary (recommends QUDT), as an HTTP URI string or a `schema:DefinedTerm`
 - **schema:minValue** — minimum numeric value in dataset
 - **schema:maxValue** — maximum numeric value in dataset
 - **schema:url** — URL to resource useful for interpreting the variable

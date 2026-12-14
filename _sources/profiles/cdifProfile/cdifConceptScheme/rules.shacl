@@ -97,3 +97,17 @@ cdifd:catalogRecordAdditionalTypeIRIShape
         sh:severity sh:Violation ;
         sh:message "Every schema:additionalType of a catalog record must be an IRI reference, written {\"@id\": ...}."
     ] .
+
+# ------------------------------------------------------------
+# A licence or access conditions on a concept scheme, as on a codelist and a Dataset
+# (decided 2026-12-14). A separate node shape, so the message describes this failure only.
+# ------------------------------------------------------------
+cdifd:CDIFConceptSchemeAccessShape a sh:NodeShape ;
+    sh:targetClass skos:ConceptScheme ;
+    sh:or ( [ a sh:PropertyShape ;
+                sh:path schema:license ;
+                sh:minCount 1 ]
+            [ a sh:PropertyShape ;
+                sh:path schema:conditionsOfAccess ;
+                sh:minCount 1 ] ) ;
+    sh:message "Either schema:license or schema:conditionsOfAccess must be provided." .
