@@ -245,7 +245,8 @@
             "type": "object",
             "properties": {
               "spdx:algorithm": {
-                "type": "string"
+                "type": "string",
+                "description": "The algorithm that produced the checksum, e.g. SHA256. One value: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept."
               },
               "spdx:checksumValue": {
                 "type": "string",
@@ -273,8 +274,11 @@
             ]
           },
           "schema:serviceType": {
-            "type": "string",
-            "description": "specify the kind of service. Ideally this should be a resolvable identifier. Currently there is no widely adopted registry for serviceType identifiers, in large part because services might be defined at different levels of granularity, and classifications might focus on function, data formats, thematic content, security, or other aspects of the service definition. For interoperability, there must be an external arrangement between data providers and consumers on the strings that will be used to specify service types."
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "specify the kind of service. An array since 2026-12-14; each item is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Ideally this should be a resolvable identifier. Currently there is no widely adopted registry for serviceType identifiers, in large part because services might be defined at different levels of granularity, and classifications might focus on function, data formats, thematic content, security, or other aspects of the service definition. For interoperability, there must be an external arrangement between data providers and consumers on the strings that will be used to specify service types."
           },
           "schema:documentation": {
             "type": "string",
@@ -709,8 +713,11 @@
                 "format": "uri"
               },
               "schema:encodingFormat": {
-                "type": "string",
-                "description": "registered MIME types are expected"
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "registered MIME types are expected; an array of strings since 2026-12-14"
               }
             },
             "required": [
@@ -764,7 +771,10 @@
                     "type": "string"
                   },
                   "schema:alternateName": {
-                    "type": "string"
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
                   },
                   "schema:identifier": {
                     "type": "string",
@@ -846,23 +856,16 @@
                     "description": "identifier for person, recommend ORCID"
                   },
                   "schema:alternateName": {
-                    "description": "other labels by which the person might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        }
-                      }
-                    ]
+                    "description": "other labels by which the person might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
                   },
                   "schema:affiliation": {
                     "type": "object",
                     "properties": {
-                      "$ref": "#/$defs/Shared_d6f157fd"
+                      "$ref": "#/$defs/Shared_cd2a534d"
                     },
                     "description": "if affiliation is present, value must be a schema:Organization.",
                     "required": [
@@ -926,7 +929,7 @@
               {
                 "type": "object",
                 "properties": {
-                  "$ref": "#/$defs/Shared_d6f157fd"
+                  "$ref": "#/$defs/Shared_cd2a534d"
                 },
                 "required": [
                   "@type"
@@ -1468,25 +1471,21 @@
             ]
           },
           "dqv:isMeasurementOf": {
+            "description": "specify the quality measure that is reported. An array since 2026-12-14; each item is a name, an ID ref, a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString union)",
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Shared_d8604bc1"
+            }
+          },
+          "dqv:value": {
             "title": "CDIF Concept-or-Term-or-String",
-            "description": "specify the quality measure that is reported, by name, with an ID ref, or as a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14)",
+            "description": "The reported result of the quality measure: a string, or an @id reference, a schema:DefinedTerm or an inline skos:Concept for a result taken from a vocabulary (the shared cdifConceptOrTermOrString union since 2026-12-14). Not a number (review S49). The measure itself is identified in dqv:isMeasurementOf.",
             "anyOf": [
               {
                 "type": "string"
               },
               {
                 "$ref": "#/$defs/Shared_326bc324"
-              }
-            ]
-          },
-          "dqv:value": {
-            "description": "The reported result of the quality measure: a string, or a schema:DefinedTerm for a result taken from a vocabulary. Not a number (review S49). The measure itself is identified in dqv:isMeasurementOf.",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/Shared_81b94743"
               }
             ]
           }
@@ -2218,7 +2217,7 @@
         ]
       }
     },
-    "Shared_d6f157fd": {
+    "Shared_cd2a534d": {
       "@id": {
         "type": "string"
       },
@@ -2246,18 +2245,11 @@
         "description": "string label for organization that is meaningful for human users"
       },
       "schema:alternateName": {
-        "description": "other labels by which the organization might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
-        "anyOf": [
-          {
-            "type": "string"
-          },
-          {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        ]
+        "description": "other labels by which the organization might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
       },
       "schema:description": {
         "type": "string",
