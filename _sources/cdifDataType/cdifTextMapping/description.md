@@ -7,7 +7,7 @@ properties from DDI-CDI `TextMapping`:
 - `cdif:length` — column width for fixed-width text
 - `cdif:defaultDecimalSeparator`
 - `cdif:defaultDigitGroupSeparator`
-- `cdif:displayLabel` (cdif: — LabelForDisplay simplified to a plain string)
+- `cdif:displayLabel` (cdif: — LabelForDisplay simplified to an array of plain or language-tagged strings)
 
 Used as the item type for `cdif:hasPhysicalMapping` on a distribution typed
 `cdi:TabularTextDataSet`. The base `cdifPhysicalMapping` carries the

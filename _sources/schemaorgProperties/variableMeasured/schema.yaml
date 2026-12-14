@@ -38,11 +38,10 @@ properties:
   schema:propertyID:
     type: array
     items:
-      anyOf:
-      - type: string
-      - $ref: ../../cdifDataType/objectReference/schema.yaml
-      - $ref: '#/$defs/DefinedTerm'
-    description: identifier or name for the property concept
+      $ref: ../../cdifDataType/cdifConceptOrTermOrString/schema.yaml
+    description: identifier or name for the property concept. Each a string, an @id reference,
+      a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString
+      union since 2026-12-14).
   schema:unitText:
     type: string
     description: Unit of measurement as text. On a variable typed both schema:PropertyValue and
@@ -50,11 +49,10 @@ properties:
       cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable, or an InstanceVariable
       that is not also a PropertyValue, uses simpleUnitOfMeasure instead (review F3).
   schema:unitCode:
-    anyOf:
-    - type: string
-    - $ref: ../../cdifDataType/objectReference/schema.yaml
-    - $ref: '#/$defs/DefinedTerm'
-    description: URI or code identifying the unit of measure
+    $ref: ../../cdifDataType/cdifConceptOrTermOrString/schema.yaml
+    description: URI or code identifying the unit of measure. A string, an @id reference, a
+      schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union
+      since 2026-12-14).
   schema:minValue:
     type: number
     description: minimum numeric value in the dataset
@@ -71,7 +69,5 @@ required:
 - '@type'
 - schema:name
 $defs:
-  DefinedTerm:
-    $ref: ../definedTerm/schema.yaml
   Reference:
     $ref: ../labeledLink/schema.yaml

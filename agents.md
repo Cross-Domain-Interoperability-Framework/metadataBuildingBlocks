@@ -252,7 +252,7 @@ item is an `{@id}` reference, or a description in place whose
 - The domain type (`xas:beamline`, `xas:source`, …) sits alongside the kind
   term, not instead of it.
 
-`schema:identifier` on an instrument is an **array** slot, as is `cdif:name`.
+`schema:identifier` on an instrument is an **array** slot. (`cdif:name` was one too until 2026-12-14, when it was replaced by a single-string `schema:name`; see *Names, labels and vocabulary values* below.)
 
 Diagnosing a miss is awkward: the top-level error is the unhelpful "not valid
 under any of the given schemas" plus a dump of the whole document. Walk
@@ -312,7 +312,17 @@ Building blocks that add properties to `schema:distribution` items must use part
 **Converting existing records.** `python tools/rename_cdif_properties.py <files or folders>` rewrites 1.1 and pre-rename names in place (`--check` only reports). The table in that script is the whole mapping. Two names are more than a spelling change: a data structure component's `cdif:isDefinedBy_Variable` is now `cdif:isDefinedByRepresentedVariable`, the same property an InstanceVariable uses (D03), and a foreign key's `cdif:references_PrimaryKey` is now `cdif:references` (D04). Because of the first, a SHACL rule that means "what a component points at" must select by the subject, not by `sh:targetObjectsOf`.
 
 Value shapes that are unchanged by the rename:
-- **InternationalString / LabelForDisplay / ObjectName simplification.** Where the DDI-CDI property is valued by one of those structured-string datatypes, CDIF uses a plain string (`cdif:name`, `cdif:displayLabel`, `cdif:definition`, `cdif:descriptiveText`).
+- **InternationalString / LabelForDisplay / ObjectName simplification.** Where the DDI-CDI property is valued by one of those structured-string datatypes, CDIF uses a plain string (`cdif:definition`, `cdif:descriptiveText`), or for `cdif:displayLabel` an array of plain or language-tagged strings. A DDI-CDI `name` (ObjectName) is `schema:name`, one plain string.
+
+### Names, labels and vocabulary values
+
+Three value kinds, applied to every class (review of 2026-12-13, workbook rows C10 and C11):
+
+- **`schema:name`** when one English-language name as a plain string is enough. This is the name on every class, DDI-derived ones included: `cdi:RepresentedVariable`, `cdi:UnitType`, `cdi:DescriptorVariable` (required), `cdi:MeasureComponent`, `cdi:DimensionGroup`, `cdif:EnumerationDomain` and `cdi:InstanceVariable`. **`cdif:name` no longer exists** (it was `string | array of string` on five of those classes until 2026-12-14). A record that still writes it validates, because the classes are open, and gets a SHACL Warning that `schema:name` is missing on a RepresentedVariable or UnitType; on a DescriptorVariable it fails the schema.
+- **`cdif:displayLabel`** when a label may be localized or more than one is needed: always an array, each item a plain string or a language-tagged value (`{"@value": ..., "@language": ...}`, the `LanguageTaggedValue` in `skosProperties/skosConcept`). Declared on RepresentedVariable, UnitType, InstanceVariable, TextMapping and both value domains. SHACL accepts `xsd:string` or `rdf:langString`.
+- **`cdifConceptOrTermOrString`** (`$ref` it, do not spell the union out by hand) when a value from a controlled vocabulary is expected: a string, an `@id` reference, a `schema:DefinedTerm` or an inline `skos:Concept`. A hand-written `string | reference | DefinedTerm` copy silently drops the concept branch; seven of them were replaced on 2026-12-14. The matching SHACL `sh:or` list needs `[sh:class skos:Concept]` beside `[sh:nodeKind sh:IRI]`, `[sh:datatype xsd:string]` and `[sh:class schema:DefinedTerm]`, or an inline concept with no `@id` passes the schema and is reported by SHACL.
+
+Left as they are on purpose: closed `enum` lists (`cdif:role`, `schema:httpMethod`, ...), registry tokens written as bare strings (media types, language tags, character sets), `schema:name` on a `schema:Place` (string or DefinedTerm, for gazetteer places), and the Bioschemas and NIAID transcriptions.
 - **Target-suffixed names.** The DDI-CDI role names `has`, `uses`, `isDefinedBy`, `isDescribedBy` are polymorphic, so CDIF names the target (`cdif:hasStatistics`, `cdif:usesConcept`, `cdif:isDefinedByDescriptorVariable`, `cdif:isDescribedByStatisticsCollection`).
 - **ControlledVocabularyEntry as skos:Concept.** Concept-typed slots such as `cdif:typeOfStatistic` and `cdif:semantic` accept an `@id` reference, a `schema:DefinedTerm` or an inline `skos:Concept`.
 

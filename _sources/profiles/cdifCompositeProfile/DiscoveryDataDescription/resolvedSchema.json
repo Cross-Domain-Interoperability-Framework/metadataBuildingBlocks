@@ -413,14 +413,7 @@
                     "minItems": 1
                   },
                   "schema:serviceType": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "$ref": "#/$defs/DefinedTerm"
-                      }
-                    ],
+                    "$ref": "#/$defs/cdifConceptOrTermOrString",
                     "description": "specify the kind of service. Ideally this should be a resolvable identifier. Currently there is no widely adopted registry for serviceType identifiers, in large part because services might be defined at different levels of granularity, and classifications might focus on function, data formats, thematic content, security, or other aspects of the service definition. For interoperability, there must be an external arrangement between data providers and consumers on the strings that will be used to specify service types."
                   },
                   "schema:termsOfService": {
@@ -745,9 +738,16 @@
                                     "cdif:displayLabel": {
                                       "type": "array",
                                       "items": {
-                                        "type": "string"
+                                        "anyOf": [
+                                          {
+                                            "type": "string"
+                                          },
+                                          {
+                                            "$ref": "#/$defs/LanguageTaggedValue"
+                                          }
+                                        ]
                                       },
-                                      "description": "Human-readable label(s) for display. CDIF simplification (plain string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified to a plain string is in the cdif namespace."
+                                      "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
                                     }
                                   }
                                 }
@@ -1058,9 +1058,16 @@
                                               "cdif:displayLabel": {
                                                 "type": "array",
                                                 "items": {
-                                                  "type": "string"
+                                                  "anyOf": [
+                                                    {
+                                                      "type": "string"
+                                                    },
+                                                    {
+                                                      "$ref": "#/$defs/LanguageTaggedValue"
+                                                    }
+                                                  ]
                                                 },
-                                                "description": "Human-readable label(s) for display. CDIF simplification (plain string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified to a plain string is in the cdif namespace."
+                                                "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
                                               }
                                             }
                                           }
@@ -1760,6 +1767,21 @@
                     "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). Which unit property to use -- a variable typed both schema:PropertyValue and cdi:InstanceVariable (the usual schema:variableMeasured item) states its unit with schema:unitText / schema:unitCode, and this property may also appear, since the model is open-world; a cdi:InstanceVariable that is not also a schema:PropertyValue uses this property (review F3).",
                     "type": "string"
                   },
+                  "cdif:displayLabel": {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "$ref": "#/$defs/LanguageTaggedValue"
+                        }
+                      ]
+                    },
+                    "minItems": 1,
+                    "description": "Human-readable display label(s) for the variable, for when the one plain-string schema:name is not enough: each a plain string or a language-tagged value ({\"@value\", \"@language\"}). The same property as a RepresentedVariable's cdif:displayLabel. Declared here since 2026-12-14; until then examples carried it and nothing validated it. A variable's name is schema:name, not cdif:name."
+                  },
                   "cdif:usesConcept": {
                     "type": "array",
                     "items": {
@@ -1907,19 +1929,8 @@
                     ]
                   },
                   "cdif:describedUnitOfMeasure": {
-                    "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure). For a plain-string unit, use cdif:simpleUnitOfMeasure instead.",
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/ObjectReference",
-                        "description": "reference to a skos concept for the data type"
-                      },
-                      {
-                        "$ref": "#/$defs/DefinedTerm"
-                      },
-                      {
-                        "$ref": "#/$defs/Concept"
-                      }
-                    ]
+                    "$ref": "#/$defs/cdifConceptOrTermOrString",
+                    "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure): a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable. A string is accepted since 2026-12-14; cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary behind it."
                   },
                   "cdif:qualifies": {
                     "$ref": "#/$defs/ObjectReference",
@@ -2357,10 +2368,17 @@
                             "cdif:displayLabel": {
                               "type": "array",
                               "items": {
-                                "type": "string"
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "$ref": "#/$defs/LanguageTaggedValue"
+                                  }
+                                ]
                               },
                               "minItems": 1,
-                              "description": "Human-readable display label(s) for the domain (an array since 2026-12-01, review F8). Repeat for labels with different content, for example, labels with differing length limitations."
+                              "description": "Human-readable display label(s) for the domain (an array since 2026-12-01, review F8). Repeat for labels with different content, for example, labels with differing length limitations. Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14)."
                             },
                             "cdif:recommendedDataType": {
                               "type": "array",
@@ -2912,10 +2930,17 @@
                           "cdif:displayLabel": {
                             "type": "array",
                             "items": {
-                              "type": "string"
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "$ref": "#/$defs/LanguageTaggedValue"
+                                }
+                              ]
                             },
                             "minItems": 1,
-                            "description": "Human-readable display label(s) for the domain. An array, as on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable, UnitType); this site and the sentinel domain's were the only plain strings until 2026-12-01 (review F8). The RDF is unchanged: a string and a one-item array give the same triple."
+                            "description": "Human-readable display label(s) for the domain. An array, as on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable, UnitType); this site and the sentinel domain's were the only plain strings until 2026-12-01 (review F8). The RDF is unchanged: a string and a one-item array give the same triple. Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14)."
                           },
                           "cdif:recommendedDataType": {
                             "type": "array",
@@ -3546,19 +3571,8 @@
             "minItems": 1
           },
           "dqv:isMeasurementOf": {
-            "description": "specify the quality measure that is reported, by name, with an ID ref, or as a Defined Term",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/ObjectReference",
-                "description": "a resolvable reference to a representation of a quality measure"
-              },
-              {
-                "$ref": "#/$defs/DefinedTerm"
-              }
-            ]
+            "$ref": "#/$defs/cdifConceptOrTermOrString",
+            "description": "specify the quality measure that is reported, by name, with an ID ref, or as a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14)"
           },
           "dqv:value": {
             "description": "The reported result of the quality measure: a string, or a schema:DefinedTerm for a result taken from a vocabulary. Not a number (review S49). The measure itself is identified in dqv:isMeasurementOf.",
@@ -3660,7 +3674,7 @@
         "anyOf": [
           {
             "title": "CDIF Statistics",
-            "description": "CDIF profile of the DDI-CDI Statistics / CategoryStatistics / StatisticsCollection classes (2026-03 model). A Statistics node carries one or more Statistic value objects; CategoryStatistics carries per-category results; a StatisticsCollection groups Statistics nodes. The root validates any of the three. CDIF divergences from canonical DDI-CDI: properties valued by InternationalString / LabelForDisplay / ObjectName are simplified to plain strings and carried under the cdif: namespace (cdif:name, cdif:descriptiveText, cdif:definition, cdif:displayLabel); the polymorphic cdi:has association is split into target-specific cdif:has_* keys; cdif:appliesTo and cdif:indexedBy are CDIF additions (not present in the canonical model) that link statistics to the InstanceVariable(s) they describe.",
+            "description": "CDIF profile of the DDI-CDI Statistics / CategoryStatistics / StatisticsCollection classes (2026-03 model). A Statistics node carries one or more Statistic value objects; CategoryStatistics carries per-category results; a StatisticsCollection groups Statistics nodes. The root validates any of the three. CDIF divergences from canonical DDI-CDI: properties valued by InternationalString / LabelForDisplay / ObjectName are simplified to plain strings and carried under the cdif: namespace (cdif:descriptiveText, cdif:definition, cdif:displayLabel; a name is schema:name); the polymorphic cdi:has association is split into target-specific cdif:has_* keys; cdif:appliesTo and cdif:indexedBy are CDIF additions (not present in the canonical model) that link statistics to the InstanceVariable(s) they describe.",
             "type": "object",
             "anyOf": [
               {
@@ -4574,37 +4588,17 @@
         "schema:propertyID": {
           "type": "array",
           "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/ObjectReference"
-              },
-              {
-                "$ref": "#/$defs/DefinedTerm"
-              }
-            ]
+            "$ref": "#/$defs/cdifConceptOrTermOrString"
           },
-          "description": "identifier or name for the property concept"
+          "description": "identifier or name for the property concept. Each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14)."
         },
         "schema:unitText": {
           "type": "string",
           "description": "Unit of measurement as text. On a variable typed both schema:PropertyValue and cdi:InstanceVariable, schema:unitText / schema:unitCode are the unit properties, and cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable, or an InstanceVariable that is not also a PropertyValue, uses simpleUnitOfMeasure instead (review F3)."
         },
         "schema:unitCode": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/ObjectReference"
-            },
-            {
-              "$ref": "#/$defs/DefinedTerm"
-            }
-          ],
-          "description": "URI or code identifying the unit of measure"
+          "$ref": "#/$defs/cdifConceptOrTermOrString",
+          "description": "URI or code identifying the unit of measure. A string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14)."
         },
         "schema:minValue": {
           "type": "number",

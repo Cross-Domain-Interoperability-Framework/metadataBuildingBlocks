@@ -33,6 +33,21 @@
             "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). Which unit property to use -- a variable typed both schema:PropertyValue and cdi:InstanceVariable (the usual schema:variableMeasured item) states its unit with schema:unitText / schema:unitCode, and this property may also appear, since the model is open-world; a cdi:InstanceVariable that is not also a schema:PropertyValue uses this property (review F3).",
             "type": "string"
         },
+        "cdif:displayLabel": {
+            "type": "array",
+            "items": {
+                "anyOf": [
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "$ref": "../../skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue"
+                    }
+                ]
+            },
+            "minItems": 1,
+            "description": "Human-readable display label(s) for the variable, for when the one plain-string schema:name is not enough: each a plain string or a language-tagged value ({\"@value\", \"@language\"}). The same property as a RepresentedVariable's cdif:displayLabel. Declared here since 2026-12-14; until then examples carried it and nothing validated it. A variable's name is schema:name, not cdif:name."
+        },
         "cdif:usesConcept": {
             "type": "array",
             "items": {
@@ -78,8 +93,8 @@
             ]
         },
         "cdif:describedUnitOfMeasure": {
-            "$ref": "#/$defs/cdifConceptOrTerm",
-            "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure). For a plain-string unit, use cdif:simpleUnitOfMeasure instead."
+            "$ref": "#/$defs/cdifConceptOrTermOrString",
+            "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure): a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable. A string is accepted since 2026-12-14; cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary behind it."
         },
         "cdif:qualifies": {
             "description": "Reference to the instance variable, defined for this dataset, that this attribute variable qualifies. For Data Description records with no data structure; within a structure, the cdi:AttributeComponent's cdif:qualifies governs, and this should agree with it (review G5).",
@@ -137,9 +152,6 @@
     "$defs": {
         "cdifConceptOrTermOrString": {
             "$ref": "../cdifConceptOrTermOrString/cdifConceptOrTermOrStringSchema.json"
-        },
-        "cdifConceptOrTerm": {
-            "$ref": "../cdifConceptOrTerm/cdifConceptOrTermSchema.json"
         }
     }
 }

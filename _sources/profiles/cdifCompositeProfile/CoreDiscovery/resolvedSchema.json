@@ -411,14 +411,7 @@
                 "minItems": 1
               },
               "schema:serviceType": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "$ref": "#/$defs/DefinedTerm"
-                  }
-                ],
+                "$ref": "#/$defs/cdifConceptOrTermOrString",
                 "description": "specify the kind of service. Ideally this should be a resolvable identifier. Currently there is no widely adopted registry for serviceType identifiers, in large part because services might be defined at different levels of granularity, and classifications might focus on function, data formats, thematic content, security, or other aspects of the service definition. For interoperability, there must be an external arrangement between data providers and consumers on the strings that will be used to specify service types."
               },
               "schema:termsOfService": {
@@ -1276,37 +1269,17 @@
           "schema:propertyID": {
             "type": "array",
             "items": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "$ref": "#/$defs/ObjectReference"
-                },
-                {
-                  "$ref": "#/$defs/DefinedTerm"
-                }
-              ]
+              "$ref": "#/$defs/cdifConceptOrTermOrString"
             },
-            "description": "identifier or name for the property concept"
+            "description": "identifier or name for the property concept. Each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14)."
           },
           "schema:unitText": {
             "type": "string",
             "description": "Unit of measurement as text. On a variable typed both schema:PropertyValue and cdi:InstanceVariable, schema:unitText / schema:unitCode are the unit properties, and cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable, or an InstanceVariable that is not also a PropertyValue, uses simpleUnitOfMeasure instead (review F3)."
           },
           "schema:unitCode": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/ObjectReference"
-              },
-              {
-                "$ref": "#/$defs/DefinedTerm"
-              }
-            ],
-            "description": "URI or code identifying the unit of measure"
+            "$ref": "#/$defs/cdifConceptOrTermOrString",
+            "description": "URI or code identifying the unit of measure. A string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14)."
           },
           "schema:minValue": {
             "type": "number",
@@ -1784,19 +1757,8 @@
             "minItems": 1
           },
           "dqv:isMeasurementOf": {
-            "description": "specify the quality measure that is reported, by name, with an ID ref, or as a Defined Term",
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/$defs/ObjectReference",
-                "description": "a resolvable reference to a representation of a quality measure"
-              },
-              {
-                "$ref": "#/$defs/DefinedTerm"
-              }
-            ]
+            "$ref": "#/$defs/cdifConceptOrTermOrString",
+            "description": "specify the quality measure that is reported, by name, with an ID ref, or as a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14)"
           },
           "dqv:value": {
             "description": "The reported result of the quality measure: a string, or a schema:DefinedTerm for a result taken from a vocabulary. Not a number (review S49). The measure itself is identified in dqv:isMeasurementOf.",

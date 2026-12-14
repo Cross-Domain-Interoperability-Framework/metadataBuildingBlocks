@@ -4,7 +4,7 @@ CDIF profile of the DDI-CDI **Statistics**, **CategoryStatistics**, and **Statis
 
 ## CDIF divergences from canonical DDI-CDI
 
-- Properties valued by `InternationalString` / `LabelForDisplay` / `ObjectName` in DDI-CDI are simplified to plain strings and carried under the `cdif:` namespace — here, on `cdi:Category`: `cdif:name`, `cdif:descriptiveText`, `cdif:definition`, `cdif:displayLabel`.
+- Properties valued by `InternationalString` / `LabelForDisplay` / `ObjectName` in DDI-CDI are simplified to plain strings and carried under the `cdif:` namespace — here, on `cdi:Category`: `cdif:descriptiveText`, `cdif:definition`, `cdif:displayLabel`.
 - The polymorphic `cdi:has` association is split into target-specific keys: `cdif:hasCategoryStatistics` (on `Statistics`) and `cdif:hasStatistics` (on `StatisticsCollection`).
 - `cdif:appliesTo` and `cdif:indexedBy` are CDIF additions — they link statistics to the `InstanceVariable`(s) they describe and are **not** present in the canonical DDI-CDI model.
 
@@ -52,7 +52,7 @@ Groups multiple `Statistics` nodes for an instance variable. Properties:
 
 ### `cdi:Category`
 
-Minimal Category shape used as a `CategoryStatistics` target, carrying the `cdif:`-namespaced simplified string properties (`cdif:name`, `cdif:descriptiveText`, `cdif:definition`, `cdif:displayLabel`). Full category modelling lives in `cdifEnumerationDomain` / SKOS Concept.
+Minimal Category shape used as a `CategoryStatistics` target, carrying the `cdif:`-namespaced simplified string properties (`cdif:descriptiveText`, `cdif:definition`, `cdif:displayLabel`). Full category modelling lives in `cdifEnumerationDomain` / SKOS Concept.
 
 ## Usage
 

@@ -2,6 +2,7 @@
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
 @prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
 @prefix cdi:    <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif:   <https://w3id.org/cdif/> .
 @prefix cdifd:  <https://cdif.org/validation/0.1/shacl#> .
@@ -20,10 +21,17 @@ cdifd:cdifRepresentedVariable_RepresentedVariableShape
 	sh:targetClass cdi:RepresentedVariable ;
 
 	sh:property [
-		sh:path cdif:name ;
+		sh:path schema:name ;
 		sh:minCount 1 ;
 		sh:severity sh:Warning ;
-		sh:message "A cdi:RepresentedVariable should carry at least one cdif:name: a plain string. CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
+		sh:message "A cdi:RepresentedVariable should carry a schema:name: one plain string (cdif:name until 2026-12-14). CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
+	] ;
+	sh:property [
+		sh:path schema:name ;
+		sh:datatype xsd:string ;
+		sh:maxCount 1 ;
+		sh:severity sh:Warning ;
+		sh:message "A cdi:RepresentedVariable's schema:name, if given, must be one plain string; the JSON Schema rejects anything else. Further or language-tagged labels go in cdif:displayLabel." ;
 	] ;
 
 	# Was cdif:isDefinedBy_Concept with no constraint component, which made it
@@ -51,9 +59,16 @@ cdifd:cdifRepresentedVariable_UnitTypeShape
 	sh:targetClass cdi:UnitType ;
 
 	sh:property [
-		sh:path cdif:name ;
+		sh:path schema:name ;
 		sh:minCount 1 ;
 		sh:severity sh:Warning ;
-		sh:message "A cdi:UnitType should carry at least one cdif:name: a plain string. CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
+		sh:message "A cdi:UnitType should carry a schema:name: one plain string (cdif:name until 2026-12-14). CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
+	] ;
+	sh:property [
+		sh:path schema:name ;
+		sh:datatype xsd:string ;
+		sh:maxCount 1 ;
+		sh:severity sh:Warning ;
+		sh:message "A cdi:UnitType's schema:name, if given, must be one plain string; the JSON Schema rejects anything else. Further or language-tagged labels go in cdif:displayLabel." ;
 	] ;
 	.

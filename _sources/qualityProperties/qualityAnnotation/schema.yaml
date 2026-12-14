@@ -29,13 +29,10 @@ properties:
   'oa:motivatedBy':
     description: >-
       why the annotation was made; for quality annotations this is normally the
-      instance dqv:qualityAssessment, but any motivation IRI or Defined Term is
-      allowed
-    anyOf:
-    - type: string
-    - description: "a resolvable reference to an oa:Motivation"
-      $ref: ../../cdifDataType/objectReference/schema.yaml
-    - $ref: '#/$defs/DefinedTerm'
+      instance dqv:qualityAssessment, but any motivation string, IRI, Defined Term or
+      inline skos:Concept is allowed (the shared cdifConceptOrTermOrString union since
+      2026-12-14)
+    $ref: ../../cdifDataType/cdifConceptOrTermOrString/schema.yaml
   'oa:hasTarget':
     description: "the resource the annotation is about; if omitted, the annotation is about the resource that carries it (e.g. the Dataset)"
     $ref: ../../cdifDataType/objectReference/schema.yaml

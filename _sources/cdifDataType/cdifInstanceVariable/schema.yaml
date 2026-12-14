@@ -43,6 +43,19 @@ properties:
       and this property may also appear, since the model is open-world; a cdi:InstanceVariable
       that is not also a schema:PropertyValue uses this property (review F3).
     type: string
+  'cdif:displayLabel':
+    type: array
+    items:
+      anyOf:
+      - type: string
+      - $ref: ../../skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue
+    minItems: 1
+    description: >-
+      Human-readable display label(s) for the variable, for when the one plain-string
+      schema:name is not enough: each a plain string or a language-tagged value
+      ({"@value", "@language"}). The same property as a RepresentedVariable's
+      cdif:displayLabel. Declared here since 2026-12-14; until then examples carried it
+      and nothing validated it. A variable's name is schema:name, not cdif:name.
   'cdif:usesConcept':
     type: array
     items:
@@ -99,11 +112,13 @@ properties:
     - $ref: '../../cdifDataType/cdifStatistics/schema.yaml#/$defs/StatisticsCollection'
     - $ref: ../objectReference/schema.yaml
   'cdif:describedUnitOfMeasure':
-    $ref: '#/$defs/cdifConceptOrTerm'
+    $ref: '#/$defs/cdifConceptOrTermOrString'
     description: >-
       The unit in which the data values are measured, expressed as a controlled-vocabulary
-      entry (RepresentedVariable.describedUnitOfMeasure). For a plain-string unit, use
-      cdif:simpleUnitOfMeasure instead.
+      entry (RepresentedVariable.describedUnitOfMeasure): a string, an @id reference, a
+      schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable. A string
+      is accepted since 2026-12-14; cdif:simpleUnitOfMeasure remains the property for a
+      unit with no vocabulary behind it.
   'cdif:qualifies':
     description: >-
       Reference to the instance variable, defined for this dataset, that this attribute
@@ -135,7 +150,7 @@ allOf:
 # cdif:isDefinedByRepresentedVariable, those properties are defined once on the
 # RepresentedVariable and MUST NOT be duplicated here, so a copy cannot diverge.
 # Only the represented-variable-level *semantic* properties are forbidden;
-# instance-level identity/labels (cdif:name, cdif:displayLabel,
+# instance-level identity/labels (schema:name, cdif:displayLabel,
 # cdif:descriptiveText, schema:identifier, cdif:simpleUnitOfMeasure) remain allowed.
 - if:
     required:
@@ -158,5 +173,3 @@ allOf:
 $defs:
   cdifConceptOrTermOrString:
     $ref: ../cdifConceptOrTermOrString/schema.yaml
-  cdifConceptOrTerm:
-    $ref: ../cdifConceptOrTerm/schema.yaml

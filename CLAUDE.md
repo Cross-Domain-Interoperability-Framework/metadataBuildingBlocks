@@ -1411,6 +1411,7 @@ repos, `w3id.org`, `cdifbook`, `cdifnexmetadata` or the `cdif-umlmodel` mirror.
   `FrameAndValidate -v` compare it against what the record declares and **fail an
   over-claim**. Only the six detectable profiles are compared, and both halves are read
   from the source document — framing drops evidence below `schema:distribution`.
+- **`cdif:name` became `schema:name` on 2026-12-14, and every emitter of it is downstream.** One plain string, on RepresentedVariable, UnitType, DescriptorVariable, MeasureComponent and DimensionGroup; `agents.md` (*Names, labels and vocabulary values*) has the rule. Not yet followed when this was written: `FrameAndValidate.py` in `CDIF/validation` (`cdif:name` in `ARRAY_PROPERTIES` and `STRUCTURE_ARRAY_KEYS`), `cdifnexmetadata/emit.py`, `converters/DDI-CDI/extract_represented_variables.py`, `converters/croissant/ConvertToCroissant.py`, the release repos' examples and `XAS-CDIF`. An old record does not fail loudly: the classes are open, so `cdif:name` on a RepresentedVariable passes the schema and only draws a SHACL Warning that `schema:name` is absent. Only a DescriptorVariable, where the name is required, fails.
 - **Renaming a property breaks emitters, not just schemas.** `cdif:isDefinedBy_RepresentedVariable`
   → `cdif:isDefinedBy_Variable` reached the release SHACL the same day and `cdifnexmetadata` did
   not, so every document it produced failed a rule that had not existed that morning — and its own

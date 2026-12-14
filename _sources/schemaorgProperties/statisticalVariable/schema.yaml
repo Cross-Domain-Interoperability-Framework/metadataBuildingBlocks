@@ -30,10 +30,10 @@ properties:
       skos:Concept, the shared cdifConceptOrTermOrString union used for the dataset-level
       property; until 2026-12-01 this hand-written anyOf omitted skos:Concept (review K6).
   schema:statType:
-    anyOf:
-    - type: string
-    - $ref: ../../cdifDataType/objectReference/schema.yaml
-    - $ref: '#/$defs/DefinedTerm'
+    $ref: ../../cdifDataType/cdifConceptOrTermOrString/schema.yaml
+    description: The kind of statistic (mean, median, count ...). A string, an @id reference,
+      a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString
+      union since 2026-12-14).
   schema:measuredProperty:
     type: object
     properties:
@@ -48,14 +48,13 @@ properties:
           const: schema:Property
         minItems: 1
       schema:name:
-        anyOf:
-        - type: string
-        - $ref: ../../cdifDataType/objectReference/schema.yaml
-        - $ref: '#/$defs/DefinedTerm'
+        type: string
+        description: >-
+          Name of the measured property: one plain string. Until 2026-12-14 an @id reference
+          or a schema:DefinedTerm was also accepted here; a property taken from a vocabulary
+          is identified by this node's @id, and the node may also be typed schema:DefinedTerm
+          and carry schema:termCode and schema:inDefinedTermSet.
 required:
 - '@type'
 - schema:name
 - schema:measuredProperty
-$defs:
-  DefinedTerm:
-    $ref: ../definedTerm/schema.yaml

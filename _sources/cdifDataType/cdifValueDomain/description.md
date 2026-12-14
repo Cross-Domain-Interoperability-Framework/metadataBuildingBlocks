@@ -20,7 +20,7 @@ Each subclass carries the same shape:
 | `@id` | string | Optional IRI for the domain node |
 | `cdif:takesValuesFrom` | anyOf | Inline [cdifEnumerationDomain](../cdifEnumerationDomain/) or `{@id}` reference. The *extensional* specification: the values are the members of a codelist |
 | `cdif:isDescribedBy` | anyOf | Inline `cdi:ValueAndConceptDescription` (see below) or `{@id}` reference. The *intensional* specification: ranges, patterns, classification level, expressions |
-| `cdif:displayLabel` | string | Short human-readable label (multilingual via repeat) |
+| `cdif:displayLabel` | array | Short human-readable label(s), each a plain string or a language-tagged value (`{"@value", "@language"}`) |
 | `cdif:recommendedDataType` | array | One or more `xsd:` type tokens (e.g. `xsd:decimal`, `xsd:date`) drawn from the enum in `$defs/xsdDataType` |
 
 `@type` is required, plus **at least one of** `cdif:takesValuesFrom` or `cdif:recommendedDataType` — a value domain that pins neither an enumeration nor a recommended data type is not informative. Note that `cdif:isDescribedBy` does **not** satisfy that choice on its own.

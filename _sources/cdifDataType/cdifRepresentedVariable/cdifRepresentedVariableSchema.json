@@ -81,10 +81,17 @@
         "cdif:displayLabel": {
             "type": "array",
             "items": {
-                "type": "string"
+                "anyOf": [
+                    {
+                        "type": "string"
+                    },
+                    {
+                        "$ref": "../../skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue"
+                    }
+                ]
             },
             "minItems": 1,
-            "description": "A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations."
+            "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). Repeat for labels with different content, for example, labels with differing length limitations."
         },
         "cdif:externalDefinition": {
             "$ref": "#/$defs/Reference",
@@ -101,33 +108,15 @@
             ],
             "description": "Identifier for objects requiring short- or long-lasting referencing and management."
         },
-        "cdif:name": {
-            "anyOf": [
-                {
-                    "type": "string"
-                },
-                {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    },
-                    "minItems": 1
-                }
-            ],
-            "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
+        "schema:name": {
+            "type": "string",
+            "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14; use cdif:displayLabel for further or language-tagged labels."
         },
         "cdif:usesConcept": {
-            "description": "Specifies the concept(s) that this variable expresses or aligns with.",
+            "description": "Specifies the concept(s) that this variable expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on an InstanceVariable. Until 2026-12-14 a string and a DefinedTerm were rejected here.",
             "type": "array",
             "items": {
-                "anyOf": [
-                    {
-                        "$ref": "../../skosProperties/skosConcept/skosConceptSchema.json"
-                    },
-                    {
-                        "$ref": "../objectReference/objectReferenceSchema.json"
-                    }
-                ]
+                "$ref": "#/$defs/cdifConceptOrTermOrString"
             },
             "minItems": 1
         }
@@ -174,10 +163,17 @@
                 "cdif:displayLabel": {
                     "type": "array",
                     "items": {
-                        "type": "string"
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "$ref": "../../skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue"
+                            }
+                        ]
                     },
                     "minItems": 1,
-                    "description": "A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations."
+                    "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). Repeat for labels with different content, for example, labels with differing length limitations."
                 },
                 "cdif:externalDefinition": {
                     "$ref": "#/$defs/Reference",
@@ -194,33 +190,15 @@
                     ],
                     "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                 },
-                "cdif:name": {
-                    "anyOf": [
-                        {
-                            "type": "string"
-                        },
-                        {
-                            "type": "array",
-                            "items": {
-                                "type": "string"
-                            },
-                            "minItems": 1
-                        }
-                    ],
-                    "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage."
+                "schema:name": {
+                    "type": "string",
+                    "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14; use cdif:displayLabel for further or language-tagged labels."
                 },
                 "cdif:usesConcept": {
-                    "description": "Specifies the concept(s) that this variable expresses or aligns with.",
+                    "description": "Specifies the concept(s) that this unit type expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Until 2026-12-14 a string and a DefinedTerm were rejected here.",
                     "type": "array",
                     "items": {
-                        "anyOf": [
-                            {
-                                "$ref": "../../skosProperties/skosConcept/skosConceptSchema.json"
-                            },
-                            {
-                                "$ref": "../objectReference/objectReferenceSchema.json"
-                            }
-                        ]
+                        "$ref": "#/$defs/cdifConceptOrTermOrString"
                     },
                     "minItems": 1
                 }

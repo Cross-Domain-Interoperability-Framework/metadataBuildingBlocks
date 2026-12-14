@@ -90,10 +90,12 @@ properties:
     - '@type'
     - schema:name
   'schema:category':
-    description: Instrument type classification(s) from a controlled vocabulary.
+    description: Instrument type classification(s) from a controlled vocabulary, each a string,
+      an @id reference, a schema:DefinedTerm or an inline skos:Concept (DefinedTerm only until
+      2026-12-14).
     type: array
     items:
-      $ref: '#/$defs/DefinedTerm'
+      $ref: ../../cdifDataType/cdifConceptOrTermOrString/schema.yaml
   'schema:owner':
     description: Organization that owns this instrument.
     $ref: '#/$defs/Organization'
@@ -179,8 +181,6 @@ $defs:
     $ref: ../organization/schema.yaml
   Person:
     $ref: ../person/schema.yaml
-  DefinedTerm:
-    $ref: ../definedTerm/schema.yaml
   AgentInRole:
     $ref: ../agentInRole/schema.yaml
   AdditionalProperty:

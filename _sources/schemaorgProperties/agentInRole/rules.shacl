@@ -1,6 +1,7 @@
 @prefix rdf:         <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:        <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh:          <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd:         <http://www.w3.org/2001/XMLSchema#> .
 @prefix schema:      <http://schema.org/>.
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
@@ -42,9 +43,13 @@ cdifd:roleNameProperty
     a sh:PropertyShape ;
     sh:path schema:roleName;
 	sh:minCount 1 ;
+    # An IRI node and a skos:Concept are accepted since 2026-12-14: the JSON Schema's
+    # cdifConceptOrTermOrString takes both, and this list rejected them at Violation.
     sh:or ( 
 		[sh:datatype xsd:string]
-		[sh:class schema:DefinedTerm] ) ;
+		[sh:nodeKind sh:IRI]
+		[sh:class schema:DefinedTerm]
+		[sh:class skos:Concept] ) ;
     sh:message "a Role must provide a roleName, ideally the value is a term from a controlled vocabulary or an IRI for a role concept. For terms from a vocabulary, recommend using schema:DefinedTerm" 
     .
     
