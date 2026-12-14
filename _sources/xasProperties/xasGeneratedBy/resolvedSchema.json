@@ -262,7 +262,7 @@
                           },
                           "schema:target": {
                             "type": "object",
-                            "description": "The entry point being linked to. Deliberately not sealed: real targets also carry schema:httpMethod, schema:urlTemplate, schema:contentType and domain-specific properties, and JSON-LD is open-world.",
+                            "description": "The entry point being linked to. It gives a schema:url, a schema:name, or both: a target that is known only by a description, such as a cited work with no web address, carries the name alone. Deliberately not sealed: real targets also carry schema:httpMethod, schema:urlTemplate, schema:contentType and domain-specific properties, and JSON-LD is open-world.",
                             "properties": {
                               "@type": {
                                 "default": [
@@ -278,7 +278,8 @@
                                 "minItems": 1
                               },
                               "schema:name": {
-                                "type": "string"
+                                "type": "string",
+                                "minLength": 1
                               },
                               "schema:url": {
                                 "type": "string",
@@ -293,8 +294,19 @@
                               }
                             },
                             "required": [
-                              "@type",
-                              "schema:url"
+                              "@type"
+                            ],
+                            "anyOf": [
+                              {
+                                "required": [
+                                  "schema:url"
+                                ]
+                              },
+                              {
+                                "required": [
+                                  "schema:name"
+                                ]
+                              }
                             ]
                           }
                         },
@@ -1115,7 +1127,7 @@
                             },
                             "schema:target": {
                               "type": "object",
-                              "description": "The entry point being linked to. Deliberately not sealed: real targets also carry schema:httpMethod, schema:urlTemplate, schema:contentType and domain-specific properties, and JSON-LD is open-world.",
+                              "description": "The entry point being linked to. It gives a schema:url, a schema:name, or both: a target that is known only by a description, such as a cited work with no web address, carries the name alone. Deliberately not sealed: real targets also carry schema:httpMethod, schema:urlTemplate, schema:contentType and domain-specific properties, and JSON-LD is open-world.",
                               "properties": {
                                 "@type": {
                                   "default": [
@@ -1131,7 +1143,8 @@
                                   "minItems": 1
                                 },
                                 "schema:name": {
-                                  "type": "string"
+                                  "type": "string",
+                                  "minLength": 1
                                 },
                                 "schema:url": {
                                   "type": "string",
@@ -1146,8 +1159,19 @@
                                 }
                               },
                               "required": [
-                                "@type",
-                                "schema:url"
+                                "@type"
+                              ],
+                              "anyOf": [
+                                {
+                                  "required": [
+                                    "schema:url"
+                                  ]
+                                },
+                                {
+                                  "required": [
+                                    "schema:name"
+                                  ]
+                                }
                               ]
                             }
                           },
@@ -3337,7 +3361,7 @@
                               },
                               "schema:target": {
                                 "type": "object",
-                                "description": "The entry point being linked to. Deliberately not sealed: real targets also carry schema:httpMethod, schema:urlTemplate, schema:contentType and domain-specific properties, and JSON-LD is open-world.",
+                                "description": "The entry point being linked to. It gives a schema:url, a schema:name, or both: a target that is known only by a description, such as a cited work with no web address, carries the name alone. Deliberately not sealed: real targets also carry schema:httpMethod, schema:urlTemplate, schema:contentType and domain-specific properties, and JSON-LD is open-world.",
                                 "properties": {
                                   "@type": {
                                     "default": [
@@ -3353,7 +3377,8 @@
                                     "minItems": 1
                                   },
                                   "schema:name": {
-                                    "type": "string"
+                                    "type": "string",
+                                    "minLength": 1
                                   },
                                   "schema:url": {
                                     "type": "string",
@@ -3368,8 +3393,19 @@
                                   }
                                 },
                                 "required": [
-                                  "@type",
-                                  "schema:url"
+                                  "@type"
+                                ],
+                                "anyOf": [
+                                  {
+                                    "required": [
+                                      "schema:url"
+                                    ]
+                                  },
+                                  {
+                                    "required": [
+                                      "schema:name"
+                                    ]
+                                  }
                                 ]
                               }
                             },
