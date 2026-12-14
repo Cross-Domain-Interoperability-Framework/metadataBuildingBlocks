@@ -37,11 +37,19 @@ cdifd:temporalCoverageObjectProperty
 	.
 
 # A property shape with no target never runs: nothing referenced the shape above
-# until this one. The target is the values' subjects, so it applies wherever
-# temporalCoverage is used, not only on a Dataset.
+# until this one.
+#
+# The target is schema:Dataset, the type every CDIF resource must carry, and not
+# every subject of schema:temporalCoverage (which it was until 2026-12-14). This
+# block defines the temporal coverage of a dataset; the JSON Schema applies it
+# there and nowhere else. Selecting every subject also judged nodes that merely
+# reuse the schema.org property with their own value type: a NIAID sample
+# (nde:Sample) carries nde:TemporalInterval values, and each was reported as
+# "must declare @type time:ProperInterval". Neither property shape has a
+# minCount, so a Dataset without temporalCoverage is not affected.
 cdifd:temporalCoverageNode
 	a sh:NodeShape ;
-	sh:targetSubjectsOf schema:temporalCoverage ;
+	sh:targetClass schema:Dataset ;
 	sh:property cdifd:temporalExtentProperty ;
 	sh:property cdifd:temporalCoverageObjectProperty ;
 	.

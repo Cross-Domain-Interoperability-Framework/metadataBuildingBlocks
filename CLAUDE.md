@@ -507,7 +507,10 @@ their refs are resolved over the network at their build time, not ours.
   artifacts is not a review of `main`.** Settled 2026-11-27, working Achim's 1.1 SHACL report.
   `cdifd:temporalExtentProperty` was a `sh:PropertyShape` with no target and no referrer, so a
   `temporalCoverage` of `"garbage"` conformed. It is now reached by `cdifd:temporalCoverageNode`
-  (`sh:targetSubjectsOf schema:temporalCoverage`) at **`sh:Warning`**, chosen so activating a
+  (`sh:targetClass schema:Dataset` since 2026-12-14; it was `sh:targetSubjectsOf
+  schema:temporalCoverage`, which also judged NIAID samples, whose `schema:temporalCoverage`
+  values are `nde:TemporalInterval`, and reported each as not a `time:ProperInterval`: 37
+  Violations over four records, none of them on a dataset) at **`sh:Warning`**, chosen so activating a
   never-run rule cannot fail a record that passed before; its interval regex was also regrouped
   (`2020/2021junk` and `anything..` matched) and year-only dates admitted, since the message
   promised `YYYY`. The contact-point e-mail pattern was case-sensitive and unanchored (it flagged
