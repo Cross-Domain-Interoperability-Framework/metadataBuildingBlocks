@@ -9,7 +9,7 @@ Defines a set of properties for use describing a DataDownload as a distribution 
 - **schema:name** — name of the download
 - **schema:contentUrl** — URL to the downloadable content
 - **schema:encodingFormat** — MIME type with extension indicating serialization scheme
-- **spdx:checksum** — checksum value calculated from content representation (spdx:Checksum with algorithm and checksumValue)
+- **spdx:checksum** — checksum value calculated from content representation (spdx:Checksum with one algorithm, as a string or a vocabulary term, and checksumValue)
 - **schema:provider** — party who maintains this distribution option
 
 ### Dependencies

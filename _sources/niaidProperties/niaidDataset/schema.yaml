@@ -56,7 +56,7 @@ properties:
     $ref: '#/$defs/terms'
   schema:keywords:
     description: NIAID's annotations on keyword terms, such as the dataset's EDAM topic categories.
-    $ref: '#/$defs/termsOrText'
+    $ref: '#/$defs/terms'
   schema:infectiousAgent:
     description: Infectious agents the dataset is about.
     $ref: '#/$defs/terms'
@@ -65,7 +65,7 @@ properties:
     $ref: '#/$defs/terms'
   schema:measurementTechnique:
     description: NIAID's annotations on the measurement techniques CDIF discovery describes.
-    $ref: '#/$defs/termsOrText'
+    $ref: '#/$defs/terms'
   schema:variableMeasured:
     description: NIAID's annotations on the variables CDIF discovery describes.
     $ref: '#/$defs/termsOrText'
@@ -124,7 +124,7 @@ properties:
     $ref: ../../bioschemasProperties/bioschemasSample/schema.yaml#/$defs/texts
   cdifniaid:assayformat:
     description: The assay format, as the portal gives it.
-    $ref: ../../bioschemasProperties/bioschemasSample/schema.yaml#/$defs/texts
+    $ref: '#/$defs/terms'
   cdifniaid:publication:
     description: PubMed identifiers of publications about the dataset.
     anyOf:
@@ -145,13 +145,34 @@ $defs:
     anyOf:
     - $ref: '#/$defs/reference'
     - $ref: ../niaidDataCatalog/schema.yaml
-  terms:
-    description: NIAID's annotated terms; each must be a schema:DefinedTerm.
-    anyOf:
-    - $ref: ../niaidDefinedTerm/schema.yaml
-    - type: array
-      items:
+  term:
+    description: >-
+      One vocabulary value: a string, an @id reference, a schema:DefinedTerm or an inline
+      skos:Concept (CDIF's cdifConceptOrTermOrString). An object carrying one of NIAID's
+      term annotations must also be a NIAID defined term.
+    allOf:
+    - $ref: ../../cdifDataType/cdifConceptOrTermOrString/schema.yaml
+    - if:
+        type: object
+        anyOf:
+        - required:
+          - nde:isCurated
+        - required:
+          - nde:originalName
+        - required:
+          - nde:curatedBy
+        - required:
+          - cdifniaid:commonName
+      then:
         $ref: ../niaidDefinedTerm/schema.yaml
+  terms:
+    description: >-
+      An array of vocabulary values (decided 2026-12-14). Until then a single value was
+      also accepted, and nde:species, schema:infectiousAgent and schema:healthCondition
+      accepted NIAID defined terms only.
+    type: array
+    items:
+      $ref: '#/$defs/term'
   annotated:
     description: >-
       An object carrying one of NIAID's term annotations, which must then be a
@@ -247,7 +268,7 @@ $defs:
     - type: object
       properties:
         nde:cellType:
-          $ref: ../../bioschemasProperties/bioschemasSample/schema.yaml#/$defs/termsOrText
+          $ref: '#/$defs/terms'
         nde:associatedGenotype:
           $ref: ../../bioschemasProperties/bioschemasSample/schema.yaml#/$defs/termsOrText
         nde:species:

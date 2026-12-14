@@ -1490,86 +1490,7 @@
               "description": "reference to a skos concept for the data type"
             },
             {
-              "description": "schema.org Defined Term schema.\n\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:DefinedTerm is represented by a single attribute of that class type.\nThe JSON Schema implementation permits the property value to be EITHER a\nplain string (interpreted as schema:name or schema:termCode in the default\nvocabulary) OR a full schema:DefinedTerm object (with explicit @type, name,\nidentifier, termCode, inDefinedTermSet). Consumers should accept either form.\n\nNote that this differs from the cdif Concept policy: a Concept (skos:Concept)\nin CDIF profiles MUST be a controlled-vocabulary entry (object form or\n@id-reference) — plain strings are not permitted for Concept-typed values\nbecause vocabulary identity cannot be recovered from an unscoped label.\n",
-              "type": "object",
-              "properties": {
-                "@type": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "contains": {
-                    "const": "schema:DefinedTerm"
-                  },
-                  "minItems": 1
-                },
-                "schema:name": {
-                  "type": "string",
-                  "description": "text label for the term that is useful to human user"
-                },
-                "schema:identifier": {
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "$ref": "#/$defs/Identifier"
-                    }
-                  ]
-                },
-                "schema:inDefinedTermSet": {
-                  "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "$ref": "#/$defs/ObjectReference"
-                    }
-                  ]
-                },
-                "schema:termCode": {
-                  "type": "string",
-                  "description": "A representative code for this keyword in the controlled vocabulary. Analogous to skos:Notation"
-                },
-                "schema:about": {
-                  "description": "What this term is about, or the part it plays in the record, as EITHER a plain string OR an object reference ({\"@id\": \"<uri>\"}). schema.org lists schema:DefinedTerm in the domain of schema:about. In CDIF records it marks where a keyword came from when that is not the dataset's own description: for example 'DCATtheme' for a keyword taken from dcat:theme, or 'portal level value' for one that describes the source portal and not the dataset.",
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "$ref": "#/$defs/ObjectReference"
-                    }
-                  ]
-                }
-              },
-              "allOf": [
-                {
-                  "required": [
-                    "@type"
-                  ]
-                },
-                {
-                  "anyOf": [
-                    {
-                      "required": [
-                        "schema:name"
-                      ]
-                    },
-                    {
-                      "required": [
-                        "schema:identifier"
-                      ]
-                    },
-                    {
-                      "required": [
-                        "schema:termCode"
-                      ]
-                    }
-                  ]
-                }
-              ]
+              "$ref": "#/$defs/DefinedTerm"
             },
             {
               "$ref": "#/$defs/Concept"
@@ -1592,6 +1513,88 @@
         "@id"
       ],
       "additionalProperties": false
+    },
+    "DefinedTerm": {
+      "description": "schema.org Defined Term schema.\n\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:DefinedTerm is represented by a single attribute of that class type.\nThe JSON Schema implementation permits the property value to be EITHER a\nplain string (interpreted as schema:name or schema:termCode in the default\nvocabulary) OR a full schema:DefinedTerm object (with explicit @type, name,\nidentifier, termCode, inDefinedTermSet). Consumers should accept either form.\n\nNote that this differs from the cdif Concept policy: a Concept (skos:Concept)\nin CDIF profiles MUST be a controlled-vocabulary entry (object form or\n@id-reference) — plain strings are not permitted for Concept-typed values\nbecause vocabulary identity cannot be recovered from an unscoped label.\n",
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "contains": {
+            "const": "schema:DefinedTerm"
+          },
+          "minItems": 1
+        },
+        "schema:name": {
+          "type": "string",
+          "description": "text label for the term that is useful to human user"
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/Identifier"
+            }
+          ]
+        },
+        "schema:inDefinedTermSet": {
+          "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/ObjectReference"
+            }
+          ]
+        },
+        "schema:termCode": {
+          "type": "string",
+          "description": "A representative code for this keyword in the controlled vocabulary. Analogous to skos:Notation"
+        },
+        "schema:about": {
+          "description": "What this term is about, or the part it plays in the record, as EITHER a plain string OR an object reference ({\"@id\": \"<uri>\"}). schema.org lists schema:DefinedTerm in the domain of schema:about. In CDIF records it marks where a keyword came from when that is not the dataset's own description: for example 'DCATtheme' for a keyword taken from dcat:theme, or 'portal level value' for one that describes the source portal and not the dataset.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/ObjectReference"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "required": [
+            "@type"
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "schema:name"
+              ]
+            },
+            {
+              "required": [
+                "schema:identifier"
+              ]
+            },
+            {
+              "required": [
+                "schema:termCode"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "Identifier": {
       "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
@@ -2557,8 +2560,11 @@
                   ]
                 },
                 "cdif:describedUnitOfMeasure": {
-                  "$ref": "#/$defs/cdifConceptOrTermOrString",
-                  "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure): a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable. A string is accepted since 2026-12-14; cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary behind it."
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/cdifConceptOrTermOrString"
+                  },
+                  "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure). An array since 2026-12-14; each item is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary behind it."
                 },
                 "cdif:qualifies": {
                   "$ref": "#/$defs/ObjectReference",
@@ -2626,8 +2632,15 @@
                       "description": "Unit of measurement as text. On a variable typed both schema:PropertyValue and cdi:InstanceVariable, schema:unitText / schema:unitCode are the unit properties, and cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable, or an InstanceVariable that is not also a PropertyValue, uses simpleUnitOfMeasure instead (review F3)."
                     },
                     "schema:unitCode": {
-                      "$ref": "#/$defs/cdifConceptOrTermOrString",
-                      "description": "URI or code identifying the unit of measure. A string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14)."
+                      "description": "URI or code identifying the unit of measure, as a string or a schema:DefinedTerm. An @id reference or a skos:Concept is not accepted here (decided 2026-12-14); put a unit IRI in the string.",
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "$ref": "#/$defs/DefinedTerm"
+                        }
+                      ]
                     },
                     "schema:minValue": {
                       "type": "number",
@@ -3243,42 +3256,38 @@
           ]
         },
         "schema:license": {
-          "description": "License for the codelist. One value or an array.",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "#/$defs/ObjectReference"
-            },
-            {
-              "type": "array",
-              "items": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "$ref": "#/$defs/ObjectReference"
-                  }
-                ]
+          "description": "License for the codelist. An array; each item a string, an @id reference or a labeled link (as on a Dataset).",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ObjectReference"
+              },
+              {
+                "$ref": "#/$defs/Reference"
               }
-            }
-          ]
+            ]
+          }
         },
         "schema:conditionsOfAccess": {
-          "description": "Text statement of access conditions for the codelist. One value or an array.",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "array",
-              "items": {
+          "description": "Access conditions for the codelist. An array; each item a text statement, an @id reference or a labeled link (as on a Dataset).",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
                 "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ObjectReference"
+              },
+              {
+                "$ref": "#/$defs/Reference"
               }
-            }
-          ]
+            ]
+          }
         },
         "skos:prefLabel": {
           "description": "Preferred lexical label for the concept scheme. Required. A single\nstring, a single language-tagged value, or an array of language-tagged\nvalues.\n\n**Uniqueness rule.** Each language should appear at most once in the\nset of prefLabel values. Two prefLabel values with duplicate `@language`\ntags are non-conformant. Consumers may reject or arbitrarily pick one.\n\n**Multilinguality.** For codelists intended for multilingual use,\nsupply an array of language-tagged values — one per supported locale.\nWhen a bare string is supplied (no `@language` tag), consumers treat\nit as untagged and MAY infer the language from the enclosing document's\n`@context` or from `schema:inLanguage` on the codelist itself.\n\n**Relationship to skos:altLabel.** Alternate labels (acronyms,\nspelling variants, obsolete names) go on `skos:altLabel`, NOT on\n`prefLabel`. A concept scheme has exactly one preferred label per\nlanguage.\n",
@@ -3600,18 +3609,11 @@
               ]
             },
             "schema:alternateName": {
-              "description": "other labels by which the person might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                }
-              ]
+              "description": "other labels by which the person might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             },
             "schema:affiliation": {
               "type": "object",
@@ -3656,86 +3658,7 @@
                         "$ref": "#/$defs/ObjectReference"
                       },
                       {
-                        "description": "schema.org Defined Term schema.\n\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:DefinedTerm is represented by a single attribute of that class type.\nThe JSON Schema implementation permits the property value to be EITHER a\nplain string (interpreted as schema:name or schema:termCode in the default\nvocabulary) OR a full schema:DefinedTerm object (with explicit @type, name,\nidentifier, termCode, inDefinedTermSet). Consumers should accept either form.\n\nNote that this differs from the cdif Concept policy: a Concept (skos:Concept)\nin CDIF profiles MUST be a controlled-vocabulary entry (object form or\n@id-reference) — plain strings are not permitted for Concept-typed values\nbecause vocabulary identity cannot be recovered from an unscoped label.\n",
-                        "type": "object",
-                        "properties": {
-                          "@type": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            },
-                            "contains": {
-                              "const": "schema:DefinedTerm"
-                            },
-                            "minItems": 1
-                          },
-                          "schema:name": {
-                            "type": "string",
-                            "description": "text label for the term that is useful to human user"
-                          },
-                          "schema:identifier": {
-                            "anyOf": [
-                              {
-                                "type": "string"
-                              },
-                              {
-                                "$ref": "#/$defs/Identifier"
-                              }
-                            ]
-                          },
-                          "schema:inDefinedTermSet": {
-                            "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
-                            "anyOf": [
-                              {
-                                "type": "string"
-                              },
-                              {
-                                "$ref": "#/$defs/ObjectReference"
-                              }
-                            ]
-                          },
-                          "schema:termCode": {
-                            "type": "string",
-                            "description": "A representative code for this keyword in the controlled vocabulary. Analogous to skos:Notation"
-                          },
-                          "schema:about": {
-                            "description": "What this term is about, or the part it plays in the record, as EITHER a plain string OR an object reference ({\"@id\": \"<uri>\"}). schema.org lists schema:DefinedTerm in the domain of schema:about. In CDIF records it marks where a keyword came from when that is not the dataset's own description: for example 'DCATtheme' for a keyword taken from dcat:theme, or 'portal level value' for one that describes the source portal and not the dataset.",
-                            "anyOf": [
-                              {
-                                "type": "string"
-                              },
-                              {
-                                "$ref": "#/$defs/ObjectReference"
-                              }
-                            ]
-                          }
-                        },
-                        "allOf": [
-                          {
-                            "required": [
-                              "@type"
-                            ]
-                          },
-                          {
-                            "anyOf": [
-                              {
-                                "required": [
-                                  "schema:name"
-                                ]
-                              },
-                              {
-                                "required": [
-                                  "schema:identifier"
-                                ]
-                              },
-                              {
-                                "required": [
-                                  "schema:termCode"
-                                ]
-                              }
-                            ]
-                          }
-                        ]
+                        "$ref": "#/$defs/DefinedTerm"
                       },
                       {
                         "allOf": [
@@ -3758,18 +3681,11 @@
                   "description": "string label for organization that is meaningful for human users"
                 },
                 "schema:alternateName": {
-                  "description": "other labels by which the organization might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
-                    }
-                  ]
+                  "description": "other labels by which the organization might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
                 },
                 "schema:description": {
                   "type": "string",
@@ -3946,86 +3862,7 @@
                     "$ref": "#/$defs/ObjectReference"
                   },
                   {
-                    "description": "schema.org Defined Term schema.\n\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:DefinedTerm is represented by a single attribute of that class type.\nThe JSON Schema implementation permits the property value to be EITHER a\nplain string (interpreted as schema:name or schema:termCode in the default\nvocabulary) OR a full schema:DefinedTerm object (with explicit @type, name,\nidentifier, termCode, inDefinedTermSet). Consumers should accept either form.\n\nNote that this differs from the cdif Concept policy: a Concept (skos:Concept)\nin CDIF profiles MUST be a controlled-vocabulary entry (object form or\n@id-reference) — plain strings are not permitted for Concept-typed values\nbecause vocabulary identity cannot be recovered from an unscoped label.\n",
-                    "type": "object",
-                    "properties": {
-                      "@type": {
-                        "type": "array",
-                        "items": {
-                          "type": "string"
-                        },
-                        "contains": {
-                          "const": "schema:DefinedTerm"
-                        },
-                        "minItems": 1
-                      },
-                      "schema:name": {
-                        "type": "string",
-                        "description": "text label for the term that is useful to human user"
-                      },
-                      "schema:identifier": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "$ref": "#/$defs/Identifier"
-                          }
-                        ]
-                      },
-                      "schema:inDefinedTermSet": {
-                        "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "$ref": "#/$defs/ObjectReference"
-                          }
-                        ]
-                      },
-                      "schema:termCode": {
-                        "type": "string",
-                        "description": "A representative code for this keyword in the controlled vocabulary. Analogous to skos:Notation"
-                      },
-                      "schema:about": {
-                        "description": "What this term is about, or the part it plays in the record, as EITHER a plain string OR an object reference ({\"@id\": \"<uri>\"}). schema.org lists schema:DefinedTerm in the domain of schema:about. In CDIF records it marks where a keyword came from when that is not the dataset's own description: for example 'DCATtheme' for a keyword taken from dcat:theme, or 'portal level value' for one that describes the source portal and not the dataset.",
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "$ref": "#/$defs/ObjectReference"
-                          }
-                        ]
-                      }
-                    },
-                    "allOf": [
-                      {
-                        "required": [
-                          "@type"
-                        ]
-                      },
-                      {
-                        "anyOf": [
-                          {
-                            "required": [
-                              "schema:name"
-                            ]
-                          },
-                          {
-                            "required": [
-                              "schema:identifier"
-                            ]
-                          },
-                          {
-                            "required": [
-                              "schema:termCode"
-                            ]
-                          }
-                        ]
-                      }
-                    ]
+                    "$ref": "#/$defs/DefinedTerm"
                   },
                   {
                     "allOf": [
@@ -4048,18 +3885,11 @@
               "description": "string label for organization that is meaningful for human users"
             },
             "schema:alternateName": {
-              "description": "other labels by which the organization might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                }
-              ]
+              "description": "other labels by which the organization might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             },
             "schema:description": {
               "type": "string",

@@ -93,8 +93,11 @@
             ]
         },
         "cdif:describedUnitOfMeasure": {
-            "$ref": "#/$defs/cdifConceptOrTermOrString",
-            "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure): a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable. A string is accepted since 2026-12-14; cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary behind it."
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/cdifConceptOrTermOrString"
+            },
+            "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure). An array since 2026-12-14; each item is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary behind it."
         },
         "cdif:qualifies": {
             "description": "Reference to the instance variable, defined for this dataset, that this attribute variable qualifies. For Data Description records with no data structure; within a structure, the cdi:AttributeComponent's cdif:qualifies governs, and this should agree with it (review G5).",

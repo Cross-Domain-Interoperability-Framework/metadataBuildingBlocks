@@ -211,8 +211,11 @@
                     "description": "The protocol type or intended use as an ontology term or text"
                 },
                 "schema:measurementMethod": {
-                    "type": "string",
-                    "description": "The analytical method implemented by this protocol"
+                    "type": "array",
+                    "items": {
+                        "$ref": "../../cdifDataType/cdifConceptOrTermOrString/cdifConceptOrTermOrStringSchema.json"
+                    },
+                    "description": "The analytical method(s) implemented by this protocol; each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept"
                 },
                 "schema:object": {
                     "description": "Expected input parameters (FormalParameter references)",
@@ -386,31 +389,11 @@
                     "description": "Version identifier"
                 },
                 "schema:programmingLanguage": {
-                    "description": "Language or engine for the workflow",
-                    "anyOf": [
-                        {
-                            "type": "string"
-                        },
-                        {
-                            "type": "object",
-                            "properties": {
-                                "@type": {
-                                    "type": "array",
-                                    "items": {
-                                        "type": "string"
-                                    },
-                                    "minItems": 1
-                                },
-                                "schema:name": {
-                                    "type": "string"
-                                },
-                                "schema:url": {
-                                    "type": "string",
-                                    "format": "uri"
-                                }
-                            }
-                        }
-                    ]
+                    "description": "Language(s) or engine(s) for the workflow; each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept",
+                    "type": "array",
+                    "items": {
+                        "$ref": "../../cdifDataType/cdifConceptOrTermOrString/cdifConceptOrTermOrStringSchema.json"
+                    }
                 },
                 "schema:object": {
                     "description": "Input FormalParameters",
@@ -581,15 +564,11 @@
                     "description": "Unit of measurement (e.g. degrees C, mL/min, mg)"
                 },
                 "schema:propertyID": {
-                    "description": "Link to the FormalParameter definition this value realizes",
-                    "anyOf": [
-                        {
-                            "type": "string"
-                        },
-                        {
-                            "$ref": "../../cdifDataType/objectReference/objectReferenceSchema.json"
-                        }
-                    ]
+                    "description": "Link to the FormalParameter definition this value realizes; each item a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept",
+                    "type": "array",
+                    "items": {
+                        "$ref": "../../cdifDataType/cdifConceptOrTermOrString/cdifConceptOrTermOrStringSchema.json"
+                    }
                 }
             },
             "required": [

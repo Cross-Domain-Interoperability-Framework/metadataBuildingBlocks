@@ -5,6 +5,7 @@
 @prefix schema:      <http://schema.org/>.
 @prefix dcterms: <http://purl.org/dc/terms/>.
 @prefix spdx: <http://spdx.org/rdf/terms#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
 
 
@@ -133,14 +134,28 @@ cdifd:checksumNode
     sh:targetObjectsOf spdx:checksum ;
     sh:class spdx:Checksum ;
     sh:message "an spdx:checksum value must be typed spdx:Checksum." ;
-    sh:property cdifd:checksumAlgorithmProperty , cdifd:checksumValueProperty .
+    sh:property cdifd:checksumAlgorithmProperty , cdifd:checksumAlgorithmValueProperty ,
+        cdifd:checksumValueProperty .
 
+# Presence and value are separate shapes, so each message describes its own failure.
+# One algorithm per checksum; its value is the shared vocabulary union (decided 2026-12-14).
 cdifd:checksumAlgorithmProperty
     a sh:PropertyShape ;
     sh:path spdx:algorithm ;
     sh:minCount 1 ;
-    sh:datatype xsd:string ;
-    sh:message "an spdx:Checksum must give its spdx:algorithm as a string, e.g. SHA256." .
+    sh:maxCount 1 ;
+    sh:message "an spdx:Checksum must give exactly one spdx:algorithm, e.g. SHA256." .
+
+cdifd:checksumAlgorithmValueProperty
+    a sh:PropertyShape ;
+    sh:path spdx:algorithm ;
+    sh:or (
+        [ sh:datatype xsd:string ]
+        [ sh:nodeKind sh:IRI ]
+        [ sh:class schema:DefinedTerm ]
+        [ sh:class skos:Concept ]
+    ) ;
+    sh:message "spdx:algorithm must be a string, an IRI, a schema:DefinedTerm or a skos:Concept." .
 
 cdifd:checksumValueProperty
     a sh:PropertyShape ;

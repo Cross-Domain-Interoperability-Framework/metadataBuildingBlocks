@@ -49,13 +49,26 @@
       }
     },
     "schema:name": {
-      "description": "A place name for the location, either as a string or a DefinedTerm from a gazetteer.",
+      "title": "CDIF Concept-or-Term-or-String",
+      "description": "A place name for the location. A place is a thing in the world, so the name may be a string or a vocabulary value, such as a gazetteer entry (a schema:DefinedTerm, an inline skos:Concept or an @id reference; the shared cdifConceptOrTermOrString union since 2026-12-14). Other names go in schema:alternateName, other identifiers in schema:sameAs.",
       "anyOf": [
         {
           "type": "string"
         },
         {
-          "$ref": "#/$defs/DefinedTerm"
+          "description": "A SKOS concept identified by URI, a schema:DefinedTerm, or an inline cdif:Concept. Shared shape used wherever a CDIF property carries either a controlled-vocabulary reference or an inline concept definition.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ObjectReference",
+              "description": "reference to a skos concept for the data type"
+            },
+            {
+              "$ref": "#/$defs/DefinedTerm"
+            },
+            {
+              "$ref": "#/$defs/Concept"
+            }
+          ]
         }
       ]
     },
@@ -125,7 +138,14 @@
       ]
     },
     "schema:alternateName": {
-      "description": "Alternate or abbreviated name(s) for this place.",
+      "description": "Alternate or abbreviated name(s) for this place, as plain strings. An alternate identifier goes in schema:sameAs.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "schema:sameAs": {
+      "description": "other identifiers for the place, e.g. its entries in other gazetteers",
       "type": "array",
       "items": {
         "anyOf": [
@@ -133,7 +153,7 @@
             "type": "string"
           },
           {
-            "$ref": "#/$defs/DefinedTerm"
+            "$ref": "#/$defs/ObjectReference"
           }
         ]
       }
@@ -412,26 +432,12 @@
                 ]
               },
               "schema:unitCode": {
-                "title": "CDIF Concept-or-Term-or-String",
-                "description": "Shared shape for a CDIF property that carries either a controlled-vocabulary value or a bare string label. Wraps cdifConceptOrTerm (SKOS-concept @id-ref, schema:DefinedTerm, or inline cdif:Concept) with a plain-string alternative used for legacy or single-word labels not yet bound to a vocabulary.",
                 "anyOf": [
                   {
                     "type": "string"
                   },
                   {
-                    "description": "A SKOS concept identified by URI, a schema:DefinedTerm, or an inline cdif:Concept. Shared shape used wherever a CDIF property carries either a controlled-vocabulary reference or an inline concept definition.",
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/ObjectReference",
-                        "description": "reference to a skos concept for the data type"
-                      },
-                      {
-                        "$ref": "#/$defs/DefinedTerm"
-                      },
-                      {
-                        "$ref": "#/$defs/Concept"
-                      }
-                    ]
+                    "$ref": "#/$defs/DefinedTerm"
                   }
                 ]
               },
@@ -454,6 +460,21 @@
     }
   ],
   "$defs": {
+    "ObjectReference": {
+      "title": "Object Reference",
+      "description": "A reference to a node defined elsewhere, by its @id.",
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "description": "resolvable @id of the referenced node"
+        }
+      },
+      "required": [
+        "@id"
+      ],
+      "additionalProperties": false
+    },
     "DefinedTerm": {
       "description": "schema.org Defined Term schema.\n\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:DefinedTerm is represented by a single attribute of that class type.\nThe JSON Schema implementation permits the property value to be EITHER a\nplain string (interpreted as schema:name or schema:termCode in the default\nvocabulary) OR a full schema:DefinedTerm object (with explicit @type, name,\nidentifier, termCode, inDefinedTermSet). Consumers should accept either form.\n\nNote that this differs from the cdif Concept policy: a Concept (skos:Concept)\nin CDIF profiles MUST be a controlled-vocabulary entry (object form or\n@id-reference) — plain strings are not permitted for Concept-typed values\nbecause vocabulary identity cannot be recovered from an unscoped label.\n",
       "type": "object",
@@ -589,21 +610,6 @@
           ]
         }
       ]
-    },
-    "ObjectReference": {
-      "title": "Object Reference",
-      "description": "A reference to a node defined elsewhere, by its @id.",
-      "type": "object",
-      "properties": {
-        "@id": {
-          "type": "string",
-          "description": "resolvable @id of the referenced node"
-        }
-      },
-      "required": [
-        "@id"
-      ],
-      "additionalProperties": false
     },
     "Concept": {
       "type": "object",

@@ -33,12 +33,15 @@ cdifd:qualityMeasurementNode
 			sh:message "a dataquality measurement must report a result value";
 			sh:minCount 1;
 		] ;
-	# A string, or a schema:DefinedTerm for a result taken from a vocabulary. Not a number (review S49).
+	# A string, or an IRI, a schema:DefinedTerm or a skos:Concept for a result taken from a
+	# vocabulary (the shared union since 2026-12-14). Not a number (review S49).
 	sh:property 
 		[sh:path dqv:value;
 			sh:or ( 
          	[sh:datatype xsd:string]
-         	[sh:class schema:DefinedTerm] ) ;
-			sh:message "dqv:value must be a string or a schema:DefinedTerm.";
+         	[sh:nodeKind sh:IRI]
+         	[sh:class schema:DefinedTerm]
+         	[sh:class skos:Concept] ) ;
+			sh:message "dqv:value must be a string, an IRI, a schema:DefinedTerm or a skos:Concept.";
 		]  
 			.

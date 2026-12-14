@@ -254,15 +254,8 @@
                         }
                       },
                       "schema:name": {
-                        "description": "A place name for the location, either as a string or a DefinedTerm from a gazetteer.",
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "$ref": "#/$defs/DefinedTerm"
-                          }
-                        ]
+                        "$ref": "#/$defs/propertyID_item",
+                        "description": "A place name for the location. A place is a thing in the world, so the name may be a string or a vocabulary value, such as a gazetteer entry (a schema:DefinedTerm, an inline skos:Concept or an @id reference; the shared cdifConceptOrTermOrString union since 2026-12-14). Other names go in schema:alternateName, other identifiers in schema:sameAs."
                       },
                       "schema:identifier": {
                         "description": "Formal identifier for this place (e.g. ROR identifier for a facility).",
@@ -276,7 +269,14 @@
                         ]
                       },
                       "schema:alternateName": {
-                        "description": "Alternate or abbreviated name(s) for this place.",
+                        "description": "Alternate or abbreviated name(s) for this place, as plain strings. An alternate identifier goes in schema:sameAs.",
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "schema:sameAs": {
+                        "description": "other identifiers for the place, e.g. its entries in other gazetteers",
                         "type": "array",
                         "items": {
                           "anyOf": [
@@ -284,7 +284,7 @@
                               "type": "string"
                             },
                             {
-                              "$ref": "#/$defs/DefinedTerm"
+                              "$ref": "#/$defs/ObjectReference"
                             }
                           ]
                         }
@@ -735,15 +735,8 @@
                                 }
                               },
                               "schema:name": {
-                                "description": "A place name for the location, either as a string or a DefinedTerm from a gazetteer.",
-                                "anyOf": [
-                                  {
-                                    "type": "string"
-                                  },
-                                  {
-                                    "$ref": "#/$defs/DefinedTerm"
-                                  }
-                                ]
+                                "$ref": "#/$defs/propertyID_item",
+                                "description": "A place name for the location. A place is a thing in the world, so the name may be a string or a vocabulary value, such as a gazetteer entry (a schema:DefinedTerm, an inline skos:Concept or an @id reference; the shared cdifConceptOrTermOrString union since 2026-12-14). Other names go in schema:alternateName, other identifiers in schema:sameAs."
                               },
                               "schema:identifier": {
                                 "description": "Formal identifier for this place (e.g. ROR identifier for a facility).",
@@ -757,7 +750,14 @@
                                 ]
                               },
                               "schema:alternateName": {
-                                "description": "Alternate or abbreviated name(s) for this place.",
+                                "description": "Alternate or abbreviated name(s) for this place, as plain strings. An alternate identifier goes in schema:sameAs.",
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "schema:sameAs": {
+                                "description": "other identifiers for the place, e.g. its entries in other gazetteers",
                                 "type": "array",
                                 "items": {
                                   "anyOf": [
@@ -765,7 +765,7 @@
                                       "type": "string"
                                     },
                                     {
-                                      "$ref": "#/$defs/DefinedTerm"
+                                      "$ref": "#/$defs/ObjectReference"
                                     }
                                   ]
                                 }
@@ -1113,14 +1113,7 @@
                                   "description": "Alternate name(s), e.g. specific make/model designation, common abbreviation.",
                                   "type": "array",
                                   "items": {
-                                    "anyOf": [
-                                      {
-                                        "type": "string"
-                                      },
-                                      {
-                                        "$ref": "#/$defs/ObjectReference"
-                                      }
-                                    ]
+                                    "type": "string"
                                   }
                                 },
                                 "schema:identifier": {
@@ -1285,8 +1278,11 @@
                                             "format": "uri"
                                           },
                                           "schema:encodingFormat": {
-                                            "type": "string",
-                                            "description": "registered MIME types are expected"
+                                            "type": "array",
+                                            "items": {
+                                              "type": "string"
+                                            },
+                                            "description": "registered MIME types are expected; an array of strings since 2026-12-14"
                                           }
                                         },
                                         "required": [
@@ -1511,15 +1507,8 @@
                             }
                           },
                           "schema:name": {
-                            "description": "A place name for the location, either as a string or a DefinedTerm from a gazetteer.",
-                            "anyOf": [
-                              {
-                                "type": "string"
-                              },
-                              {
-                                "$ref": "#/$defs/DefinedTerm"
-                              }
-                            ]
+                            "$ref": "#/$defs/propertyID_item",
+                            "description": "A place name for the location. A place is a thing in the world, so the name may be a string or a vocabulary value, such as a gazetteer entry (a schema:DefinedTerm, an inline skos:Concept or an @id reference; the shared cdifConceptOrTermOrString union since 2026-12-14). Other names go in schema:alternateName, other identifiers in schema:sameAs."
                           },
                           "schema:identifier": {
                             "description": "Formal identifier for this place (e.g. ROR identifier for a facility).",
@@ -1533,7 +1522,14 @@
                             ]
                           },
                           "schema:alternateName": {
-                            "description": "Alternate or abbreviated name(s) for this place.",
+                            "description": "Alternate or abbreviated name(s) for this place, as plain strings. An alternate identifier goes in schema:sameAs.",
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "schema:sameAs": {
+                            "description": "other identifiers for the place, e.g. its entries in other gazetteers",
                             "type": "array",
                             "items": {
                               "anyOf": [
@@ -1541,7 +1537,7 @@
                                   "type": "string"
                                 },
                                 {
-                                  "$ref": "#/$defs/DefinedTerm"
+                                  "$ref": "#/$defs/ObjectReference"
                                 }
                               ]
                             }
@@ -2312,7 +2308,8 @@
                 "minItems": 1
               },
               "spdx:algorithm": {
-                "type": "string"
+                "$ref": "#/$defs/propertyID_item",
+                "description": "The algorithm that produced the checksum, e.g. SHA256. One value: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept."
               },
               "spdx:checksumValue": {
                 "type": "string",
@@ -2468,7 +2465,7 @@
       ],
       "minItems": 2,
       "items": {
-        "$ref": "#/$defs/DefinedTerm"
+        "$ref": "#/$defs/propertyID_item"
       },
       "contains": {
         "type": "object",
@@ -2672,7 +2669,14 @@
           ]
         },
         "schema:unitCode": {
-          "$ref": "#/$defs/propertyID_item"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/DefinedTerm"
+            }
+          ]
         },
         "schema:unitText": {
           "type": "string"
@@ -2831,18 +2835,11 @@
           "description": "string label for organization that is meaningful for human users"
         },
         "schema:alternateName": {
-          "description": "other labels by which the organization might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          ]
+          "description": "other labels by which the organization might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "schema:description": {
           "type": "string",
@@ -2933,18 +2930,11 @@
           ]
         },
         "schema:alternateName": {
-          "description": "other labels by which the person might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          ]
+          "description": "other labels by which the person might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "schema:affiliation": {
           "$ref": "#/$defs/Organization",
@@ -3887,14 +3877,7 @@
                 "description": "Alternate name(s), e.g. specific make/model designation, common abbreviation.",
                 "type": "array",
                 "items": {
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "$ref": "#/$defs/ObjectReference"
-                    }
-                  ]
+                  "type": "string"
                 }
               },
               "schema:identifier": {
@@ -4059,8 +4042,11 @@
                           "format": "uri"
                         },
                         "schema:encodingFormat": {
-                          "type": "string",
-                          "description": "registered MIME types are expected"
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "registered MIME types are expected; an array of strings since 2026-12-14"
                         }
                       },
                       "required": [

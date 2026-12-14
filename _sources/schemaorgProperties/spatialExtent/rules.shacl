@@ -3,6 +3,7 @@
 @prefix sh:          <http://www.w3.org/ns/shacl#> .
 @prefix xsd:         <http://www.w3.org/2001/XMLSchema#> .
 @prefix schema:      <http://schema.org/>.
+@prefix skos:        <http://www.w3.org/2004/02/skos/core#> .
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
 @prefix geosparql:   <http://www.opengis.net/ont/geosparql#> .
 @prefix sf:          <http://www.opengis.net/ont/sf#> .
@@ -30,9 +31,13 @@ cdifd:spatialPlaceShape
         [
             sh:property [
                 sh:path schema:name ;
+                # The shared vocabulary union (decided 2026-12-14): a string, a
+                # DefinedTerm, an IRI reference or an inline skos:Concept.
                 sh:or (
                     [ sh:datatype xsd:string ]
                     [ sh:node cdifd:spatialExtentDefinedTermShape ]
+                    [ sh:nodeKind sh:IRI ]
+                    [ sh:class skos:Concept ]
                 ) ;
                 sh:minCount 1 ;
             ]

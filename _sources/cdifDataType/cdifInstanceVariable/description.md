@@ -25,7 +25,7 @@ The schema carries **all `InstanceVariable`-own and `RepresentedVariable`-own pr
 **RepresentedVariable-own:**
 
 - **cdif:hasIntendedDataType** — intended data type, independent of physical representation
-- **cdif:describedUnitOfMeasure** — unit of measure as a controlled-vocabulary entry
+- **cdif:describedUnitOfMeasure** — unit of measure as controlled-vocabulary entries (an array)
 - **cdif:simpleUnitOfMeasure** — unit of measure as a plain string / URI / DefinedTerm
 - **cdif:takesSentinelValuesFrom** — sentinel (missing / not-applicable) value domain(s) — `cdifValueDomain`
 - **cdif:takesSubstantiveValuesFrom** — substantive value domain — `cdifValueDomain`
