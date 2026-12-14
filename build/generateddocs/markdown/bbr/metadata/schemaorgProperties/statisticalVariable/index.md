@@ -105,13 +105,10 @@ alternateName, measuredProperty (with DefinedTerm name), statType
   "schema:alternateName": ["Annual Mean SAT", "Mean Surface Temperature"],
   "schema:measuredProperty": {
     "@id": "https://www.wikidata.org/entity/Q11466",
-    "@type": ["schema:Property"],
-    "schema:name": {
-      "@type": ["schema:DefinedTerm"],
-      "schema:name": "Surface Air Temperature",
-      "schema:termCode": "SAT",
-      "schema:inDefinedTermSet": "https://vocab.nerc.ac.uk/collection/P07/current/"
-    }
+    "@type": ["schema:Property", "schema:DefinedTerm"],
+    "schema:name": "Surface Air Temperature",
+    "schema:termCode": "SAT",
+    "schema:inDefinedTermSet": "https://vocab.nerc.ac.uk/collection/P07/current/"
   },
   "schema:statType": {
     "@type": ["schema:DefinedTerm"],
@@ -155,16 +152,12 @@ alternateName, measuredProperty (with DefinedTerm name), statType
   "schema:measuredProperty": {
     "@id": "https://www.wikidata.org/entity/Q11466",
     "@type": [
-      "schema:Property"
+      "schema:Property",
+      "schema:DefinedTerm"
     ],
-    "schema:name": {
-      "@type": [
-        "schema:DefinedTerm"
-      ],
-      "schema:name": "Surface Air Temperature",
-      "schema:termCode": "SAT",
-      "schema:inDefinedTermSet": "https://vocab.nerc.ac.uk/collection/P07/current/"
-    }
+    "schema:name": "Surface Air Temperature",
+    "schema:termCode": "SAT",
+    "schema:inDefinedTermSet": "https://vocab.nerc.ac.uk/collection/P07/current/"
   },
   "schema:statType": {
     "@type": [
@@ -205,11 +198,11 @@ ex:StatVarComplete_001 a schema1:StatisticalVariable ;
             schema1:name "Arithmetic Mean" ;
             schema1:termCode "mean" ] .
 
-<https://www.wikidata.org/entity/Q11466> a schema1:Property ;
-    schema1:name [ a schema1:DefinedTerm ;
-            schema1:inDefinedTermSet "https://vocab.nerc.ac.uk/collection/P07/current/" ;
-            schema1:name "Surface Air Temperature" ;
-            schema1:termCode "SAT" ] .
+<https://www.wikidata.org/entity/Q11466> a schema1:DefinedTerm,
+        schema1:Property ;
+    schema1:inDefinedTermSet "https://vocab.nerc.ac.uk/collection/P07/current/" ;
+    schema1:name "Surface Air Temperature" ;
+    schema1:termCode "SAT" .
 
 
 ```
@@ -249,10 +242,10 @@ properties:
       cdifConceptOrTermOrString union used for the dataset-level property; until 2026-12-01
       this hand-written anyOf omitted skos:Concept (review K6).
   schema:statType:
-    anyOf:
-    - type: string
-    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-    - $ref: '#/$defs/DefinedTerm'
+    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+    description: The kind of statistic (mean, median, count ...). A string, an @id
+      reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString
+      union since 2026-12-14).
   schema:measuredProperty:
     type: object
     properties:
@@ -267,22 +260,20 @@ properties:
           const: schema:Property
         minItems: 1
       schema:name:
-        anyOf:
-        - type: string
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-        - $ref: '#/$defs/DefinedTerm'
+        type: string
+        description: 'Name of the measured property: one plain string. Until 2026-12-14
+          an @id reference or a schema:DefinedTerm was also accepted here; a property
+          taken from a vocabulary is identified by this node''s @id, and the node
+          may also be typed schema:DefinedTerm and carry schema:termCode and schema:inDefinedTermSet.'
 required:
 - '@type'
 - schema:name
 - schema:measuredProperty
-$defs:
-  DefinedTerm:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml
 x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.statisticalVariable
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

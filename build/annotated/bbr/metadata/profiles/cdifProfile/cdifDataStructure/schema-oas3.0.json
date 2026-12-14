@@ -148,21 +148,9 @@
                   },
                   "minItems": 1
                 },
-                "cdif:name": {
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      },
-                      "minItems": 1
-                    }
-                  ],
-                  "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage.",
-                  "x-jsonld-id": "https://w3id.org/cdif/name"
+                "schema:name": {
+                  "type": "string",
+                  "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14."
                 }
               },
               "required": [
@@ -349,7 +337,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-11"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -770,10 +758,17 @@
         "cdif:displayLabel": {
           "type": "array",
           "items": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept/$defs/LanguageTaggedValue"
+              }
+            ]
           },
           "minItems": 1,
-          "description": "A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations.",
+          "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). Repeat for labels with different content, for example, labels with differing length limitations.",
           "x-jsonld-id": "https://w3id.org/cdif/displayLabel"
         },
         "cdif:externalDefinition": {
@@ -796,34 +791,15 @@
           ],
           "description": "Identifier for objects requiring short- or long-lasting referencing and management."
         },
-        "cdif:name": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "minItems": 1
-            }
-          ],
-          "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage.",
-          "x-jsonld-id": "https://w3id.org/cdif/name"
+        "schema:name": {
+          "type": "string",
+          "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14; use cdif:displayLabel for further or language-tagged labels."
         },
         "cdif:usesConcept": {
-          "description": "Specifies the concept(s) that this variable expresses or aligns with.",
+          "description": "Specifies the concept(s) that this variable expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on an InstanceVariable. Until 2026-12-14 a string and a DefinedTerm were rejected here.",
           "type": "array",
           "items": {
-            "anyOf": [
-              {
-                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept"
-              },
-              {
-                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference_1"
-              }
-            ]
+            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable/$defs/cdifConceptOrTermOrString"
           },
           "minItems": 1,
           "x-jsonld-id": "https://w3id.org/cdif/usesConcept"
@@ -875,10 +851,17 @@
             "cdif:displayLabel": {
               "type": "array",
               "items": {
-                "type": "string"
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept/$defs/LanguageTaggedValue"
+                  }
+                ]
               },
               "minItems": 1,
-              "description": "A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations.",
+              "description": "A human-readable display label for the object, for when the one plain-string schema:name is not enough. Supports the use of multiple languages: each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). Repeat for labels with different content, for example, labels with differing length limitations.",
               "x-jsonld-id": "https://w3id.org/cdif/displayLabel"
             },
             "cdif:externalDefinition": {
@@ -901,34 +884,15 @@
               ],
               "description": "Identifier for objects requiring short- or long-lasting referencing and management."
             },
-            "cdif:name": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "minItems": 1
-                }
-              ],
-              "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage.",
-              "x-jsonld-id": "https://w3id.org/cdif/name"
+            "schema:name": {
+              "type": "string",
+              "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14; use cdif:displayLabel for further or language-tagged labels."
             },
             "cdif:usesConcept": {
-              "description": "Specifies the concept(s) that this variable expresses or aligns with.",
+              "description": "Specifies the concept(s) that this unit type expresses or aligns with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Until 2026-12-14 a string and a DefinedTerm were rejected here.",
               "type": "array",
               "items": {
-                "anyOf": [
-                  {
-                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept"
-                  },
-                  {
-                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference_1"
-                  }
-                ]
+                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable/$defs/cdifConceptOrTermOrString"
               },
               "minItems": 1,
               "x-jsonld-id": "https://w3id.org/cdif/usesConcept"
@@ -947,7 +911,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-10"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifRepresentedVariable/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -994,6 +958,22 @@
           "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). Which unit property to use -- a variable typed both schema:PropertyValue and cdi:InstanceVariable (the usual schema:variableMeasured item) states its unit with schema:unitText / schema:unitCode, and this property may also appear, since the model is open-world; a cdi:InstanceVariable that is not also a schema:PropertyValue uses this property (review F3).",
           "type": "string",
           "x-jsonld-id": "https://w3id.org/cdif/simpleUnitOfMeasure"
+        },
+        "cdif:displayLabel": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept/$defs/LanguageTaggedValue"
+              }
+            ]
+          },
+          "minItems": 1,
+          "description": "Human-readable display label(s) for the variable, for when the one plain-string schema:name is not enough: each a plain string or a language-tagged value ({\"@value\", \"@language\"}). The same property as a RepresentedVariable's cdif:displayLabel. Declared here since 2026-12-14; until then examples carried it and nothing validated it. A variable's name is schema:name, not cdif:name.",
+          "x-jsonld-id": "https://w3id.org/cdif/displayLabel"
         },
         "cdif:usesConcept": {
           "type": "array",
@@ -1054,11 +1034,11 @@
           "x-jsonld-id": "https://w3id.org/cdif/isDescribedByStatisticsCollection"
         },
         "cdif:describedUnitOfMeasure": {
-          "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure). For a plain-string unit, use cdif:simpleUnitOfMeasure instead.",
+          "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure): a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable. A string is accepted since 2026-12-14; cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary behind it.",
           "x-jsonld-id": "https://w3id.org/cdif/describedUnitOfMeasure",
           "allOf": [
             {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifInstanceVariable/$defs/cdifConceptOrTerm"
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifInstanceVariable/$defs/cdifConceptOrTermOrString"
             }
           ]
         },
@@ -1152,9 +1132,6 @@
       "$defs": {
         "cdifConceptOrTermOrString": {
           "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString"
-        },
-        "cdifConceptOrTerm": {
-          "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTerm"
         }
       },
       "x-jsonld-prefixes": {
@@ -1171,7 +1148,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifInstanceVariable",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.2",
-        "dateOfLastChange": "2026-12-11"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifInstanceVariable/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -1229,27 +1206,16 @@
             }
           ]
         },
-        "cdif:name": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "minItems": 1
-            }
-          ],
-          "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage.",
-          "x-jsonld-id": "https://w3id.org/cdif/name"
+        "schema:name": {
+          "type": "string",
+          "description": "Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. Was cdif:name (a string or an array) until 2026-12-14.",
+          "x-jsonld-id": "http://schema.org/name"
         }
       },
       "required": [
         "@type",
         "cdif:hasValuesFrom",
-        "cdif:name"
+        "schema:name"
       ],
       "$defs": {
         "DescriptorValueDomain": {
@@ -1324,7 +1290,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifDescriptorVariable",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-10"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDescriptorVariable/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -1969,10 +1935,17 @@
             "cdif:displayLabel": {
               "type": "array",
               "items": {
-                "type": "string"
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept/$defs/LanguageTaggedValue"
+                  }
+                ]
               },
               "minItems": 1,
-              "description": "Human-readable display label(s) for the domain. An array, as on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable, UnitType); this site and the sentinel domain's were the only plain strings until 2026-12-01 (review F8). The RDF is unchanged: a string and a one-item array give the same triple.",
+              "description": "Human-readable display label(s) for the domain. An array, as on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable, UnitType); this site and the sentinel domain's were the only plain strings until 2026-12-01 (review F8). The RDF is unchanged: a string and a one-item array give the same triple. Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14).",
               "x-jsonld-id": "https://w3id.org/cdif/displayLabel"
             },
             "cdif:recommendedDataType": {
@@ -2057,10 +2030,17 @@
             "cdif:displayLabel": {
               "type": "array",
               "items": {
-                "type": "string"
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept/$defs/LanguageTaggedValue"
+                  }
+                ]
               },
               "minItems": 1,
-              "description": "Human-readable display label(s) for the domain (an array since 2026-12-01, review F8). Repeat for labels with different content, for example, labels with differing length limitations.",
+              "description": "Human-readable display label(s) for the domain (an array since 2026-12-01, review F8). Repeat for labels with different content, for example, labels with differing length limitations. Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14).",
               "x-jsonld-id": "https://w3id.org/cdif/displayLabel"
             },
             "cdif:recommendedDataType": {
@@ -2265,7 +2245,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifValueDomain",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-10"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifValueDomain/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -2413,7 +2393,7 @@
     },
     "cdif.bbr.metadata.cdifDataType.cdifStatistics": {
       "title": "CDIF Statistics",
-      "description": "CDIF profile of the DDI-CDI Statistics / CategoryStatistics / StatisticsCollection classes (2026-03 model). A Statistics node carries one or more Statistic value objects; CategoryStatistics carries per-category results; a StatisticsCollection groups Statistics nodes. The root validates any of the three. CDIF divergences from canonical DDI-CDI: properties valued by InternationalString / LabelForDisplay / ObjectName are simplified to plain strings and carried under the cdif: namespace (cdif:name, cdif:descriptiveText, cdif:definition, cdif:displayLabel); the polymorphic cdi:has association is split into target-specific cdif:has_* keys; cdif:appliesTo and cdif:indexedBy are CDIF additions (not present in the canonical model) that link statistics to the InstanceVariable(s) they describe.",
+      "description": "CDIF profile of the DDI-CDI Statistics / CategoryStatistics / StatisticsCollection classes (2026-03 model). A Statistics node carries one or more Statistic value objects; CategoryStatistics carries per-category results; a StatisticsCollection groups Statistics nodes. The root validates any of the three. CDIF divergences from canonical DDI-CDI: properties valued by InternationalString / LabelForDisplay / ObjectName are simplified to plain strings and carried under the cdif: namespace (cdif:descriptiveText, cdif:definition, cdif:displayLabel; a name is schema:name); the polymorphic cdi:has association is split into target-specific cdif:has_* keys; cdif:appliesTo and cdif:indexedBy are CDIF additions (not present in the canonical model) that link statistics to the InstanceVariable(s) they describe.",
       "type": "object",
       "anyOf": [
         {
@@ -2687,7 +2667,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifStatistics",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-09"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifStatistics/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -2750,19 +2730,9 @@
         "schema:propertyID": {
           "type": "array",
           "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference_1"
-              },
-              {
-                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.variableMeasured/$defs/DefinedTerm"
-              }
-            ]
+            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString"
           },
-          "description": "identifier or name for the property concept",
+          "description": "identifier or name for the property concept. Each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14).",
           "x-jsonld-id": "http://schema.org/propertyID"
         },
         "schema:unitText": {
@@ -2771,19 +2741,13 @@
           "x-jsonld-id": "http://schema.org/unitText"
         },
         "schema:unitCode": {
-          "anyOf": [
+          "description": "URI or code identifying the unit of measure. A string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14).",
+          "x-jsonld-id": "http://schema.org/unitCode",
+          "allOf": [
             {
-              "type": "string"
-            },
-            {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference_1"
-            },
-            {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.variableMeasured/$defs/DefinedTerm"
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString"
             }
-          ],
-          "description": "URI or code identifying the unit of measure",
-          "x-jsonld-id": "http://schema.org/unitCode"
+          ]
         },
         "schema:minValue": {
           "type": "number",
@@ -2814,9 +2778,6 @@
         "schema:name"
       ],
       "$defs": {
-        "DefinedTerm": {
-          "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.definedTerm"
-        },
         "Reference": {
           "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.labeledLink"
         }
@@ -2828,7 +2789,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.variableMeasured",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-09"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/variableMeasured/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -4528,21 +4489,9 @@
             }
           ]
         },
-        "cdif:name": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "minItems": 1
-            }
-          ],
-          "description": "Human-understandable name of the group.",
-          "x-jsonld-id": "https://w3id.org/cdif/name"
+        "schema:name": {
+          "type": "string",
+          "description": "Human-understandable name of the group: one plain string. Was cdif:name (a string or an array) until 2026-12-14."
         },
         "cdif:hasDimensionComponent": {
           "type": "array",
@@ -4668,7 +4617,7 @@
     "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-11"
+    "dateOfLastChange": "2026-12-14"
   },
   "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
 }

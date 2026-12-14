@@ -434,7 +434,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifCore
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-10'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCore/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery:
@@ -559,7 +559,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-10'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription:
@@ -876,7 +876,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-11'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure:
@@ -1289,15 +1289,10 @@ x-defs:
             anyOf:
             - type: string
             - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.identifier
-          cdif:name:
-            anyOf:
-            - type: string
-            - type: array
-              items:
-                type: string
-              minItems: 1
-            description: Human-understandable name of the group.
-            x-jsonld-id: https://w3id.org/cdif/name
+          schema:name:
+            type: string
+            description: 'Human-understandable name of the group: one plain string.
+              Was cdif:name (a string or an array) until 2026-12-14.'
           cdif:hasDimensionComponent:
             type: array
             description: The dimension components in this group, inline or by @id.
@@ -1404,7 +1399,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-11'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.xasProperties.xasCore:
@@ -1816,7 +1811,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.xasProperties.xasCore
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '1.2'
-      dateOfLastChange: '2026-12-09'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasCore/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.xasProperties.xasOptional:
@@ -1998,7 +1993,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.xasProperties.xasOptional
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '1.2'
-      dateOfLastChange: '2026-12-11'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasOptional/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString:
@@ -2583,9 +2578,6 @@ x-defs:
           - schema:WebAPI
         minItems: 1
       schema:serviceType:
-        anyOf:
-        - type: string
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.webAPI/$defs/DefinedTerm
         description: specify the kind of service. Ideally this should be a resolvable
           identifier. Currently there is no widely adopted registry for serviceType
           identifiers, in large part because services might be defined at different
@@ -2595,6 +2587,8 @@ x-defs:
           providers and consumers on the strings that will be used to specify service
           types.
         x-jsonld-id: http://schema.org/serviceType
+        allOf:
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
       schema:termsOfService:
         description: Description of access privileges required to use the API, e.g.
           registration, licensing, payments. Note that access constraints applying
@@ -2640,8 +2634,6 @@ x-defs:
     $defs:
       Reference:
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.labeledLink
-      DefinedTerm:
-        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.definedTerm
       Action:
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.action
     x-jsonld-prefixes:
@@ -2650,7 +2642,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.webAPI
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/webAPI/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.person:
@@ -2902,7 +2894,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.agentInRole
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/agentInRole/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.monetaryGrant:
@@ -3237,11 +3229,10 @@ x-defs:
       schema:propertyID:
         type: array
         items:
-          anyOf:
-          - type: string
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.variableMeasured/$defs/DefinedTerm
-        description: identifier or name for the property concept
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
+        description: identifier or name for the property concept. Each a string, an
+          @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared
+          cdifConceptOrTermOrString union since 2026-12-14).
         x-jsonld-id: http://schema.org/propertyID
       schema:unitText:
         type: string
@@ -3252,12 +3243,12 @@ x-defs:
           instead (review F3).
         x-jsonld-id: http://schema.org/unitText
       schema:unitCode:
-        anyOf:
-        - type: string
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.variableMeasured/$defs/DefinedTerm
-        description: URI or code identifying the unit of measure
+        description: URI or code identifying the unit of measure. A string, an @id
+          reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString
+          union since 2026-12-14).
         x-jsonld-id: http://schema.org/unitCode
+        allOf:
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
       schema:minValue:
         type: number
         description: minimum numeric value in the dataset
@@ -3277,8 +3268,6 @@ x-defs:
     - '@type'
     - schema:name
     $defs:
-      DefinedTerm:
-        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.definedTerm
       Reference:
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.labeledLink
     x-jsonld-prefixes:
@@ -3287,7 +3276,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.variableMeasured
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-09'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/variableMeasured/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.spatialExtent:
@@ -3746,13 +3735,10 @@ x-defs:
         minItems: 1
       dqv:isMeasurementOf:
         description: specify the quality measure that is reported, by name, with an
-          ID ref, or as a Defined Term
-        anyOf:
-        - type: string
-        - description: a resolvable reference to a representation of a quality measure
-          allOf:
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.qualityProperties.qualityMeasure/$defs/DefinedTerm
+          ID ref, or as a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString
+          union since 2026-12-14)
+        allOf:
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
       dqv:value:
         description: 'The reported result of the quality measure: a string, or a schema:DefinedTerm
           for a result taken from a vocabulary. Not a number (review S49). The measure
@@ -3773,7 +3759,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.qualityProperties.qualityMeasure
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-10'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/qualityProperties/qualityMeasure/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifKey:
@@ -3870,10 +3856,10 @@ x-defs:
       groups Statistics nodes. The root validates any of the three. CDIF divergences
       from canonical DDI-CDI: properties valued by InternationalString / LabelForDisplay
       / ObjectName are simplified to plain strings and carried under the cdif: namespace
-      (cdif:name, cdif:descriptiveText, cdif:definition, cdif:displayLabel); the polymorphic
-      cdi:has association is split into target-specific cdif:has_* keys; cdif:appliesTo
-      and cdif:indexedBy are CDIF additions (not present in the canonical model) that
-      link statistics to the InstanceVariable(s) they describe.'
+      (cdif:descriptiveText, cdif:definition, cdif:displayLabel; a name is schema:name);
+      the polymorphic cdi:has association is split into target-specific cdif:has_*
+      keys; cdif:appliesTo and cdif:indexedBy are CDIF additions (not present in the
+      canonical model) that link statistics to the InstanceVariable(s) they describe.'
     type: object
     anyOf:
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifStatistics/$defs/Statistics
@@ -4095,7 +4081,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifStatistics
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-09'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifStatistics/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifInstanceVariable:
@@ -4152,6 +4138,19 @@ x-defs:
           also a schema:PropertyValue uses this property (review F3).
         type: string
         x-jsonld-id: https://w3id.org/cdif/simpleUnitOfMeasure
+      cdif:displayLabel:
+        type: array
+        items:
+          anyOf:
+          - type: string
+          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept/$defs/LanguageTaggedValue
+        minItems: 1
+        description: 'Human-readable display label(s) for the variable, for when the
+          one plain-string schema:name is not enough: each a plain string or a language-tagged
+          value ({"@value", "@language"}). The same property as a RepresentedVariable''s
+          cdif:displayLabel. Declared here since 2026-12-14; until then examples carried
+          it and nothing validated it. A variable''s name is schema:name, not cdif:name.'
+        x-jsonld-id: https://w3id.org/cdif/displayLabel
       cdif:usesConcept:
         type: array
         items:
@@ -4211,12 +4210,14 @@ x-defs:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
         x-jsonld-id: https://w3id.org/cdif/isDescribedByStatisticsCollection
       cdif:describedUnitOfMeasure:
-        description: The unit in which the data values are measured, expressed as
-          a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure).
-          For a plain-string unit, use cdif:simpleUnitOfMeasure instead.
+        description: 'The unit in which the data values are measured, expressed as
+          a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure):
+          a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept,
+          as on a RepresentedVariable. A string is accepted since 2026-12-14; cdif:simpleUnitOfMeasure
+          remains the property for a unit with no vocabulary behind it.'
         x-jsonld-id: https://w3id.org/cdif/describedUnitOfMeasure
         allOf:
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifInstanceVariable/$defs/cdifConceptOrTerm
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifInstanceVariable/$defs/cdifConceptOrTermOrString
       cdif:qualifies:
         description: Reference to the instance variable, defined for this dataset,
           that this attribute variable qualifies. For Data Description records with
@@ -4277,8 +4278,6 @@ x-defs:
     $defs:
       cdifConceptOrTermOrString:
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
-      cdifConceptOrTerm:
-        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTerm
     x-jsonld-prefixes:
       cdif: https://w3id.org/cdif/
       schema: http://schema.org/
@@ -4292,7 +4291,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifInstanceVariable
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.2'
-      dateOfLastChange: '2026-12-11'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifInstanceVariable/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifValueDomain:
@@ -4333,13 +4332,17 @@ x-defs:
           cdif:displayLabel:
             type: array
             items:
-              type: string
+              anyOf:
+              - type: string
+              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept/$defs/LanguageTaggedValue
             minItems: 1
             description: 'Human-readable display label(s) for the domain. An array,
               as on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable,
               UnitType); this site and the sentinel domain''s were the only plain
               strings until 2026-12-01 (review F8). The RDF is unchanged: a string
-              and a one-item array give the same triple.'
+              and a one-item array give the same triple. Each label is a plain string
+              or a language-tagged value ({"@value", "@language"}, accepted since
+              2026-12-14).'
             x-jsonld-id: https://w3id.org/cdif/displayLabel
           cdif:recommendedDataType:
             type: array
@@ -4394,11 +4397,15 @@ x-defs:
           cdif:displayLabel:
             type: array
             items:
-              type: string
+              anyOf:
+              - type: string
+              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept/$defs/LanguageTaggedValue
             minItems: 1
             description: Human-readable display label(s) for the domain (an array
               since 2026-12-01, review F8). Repeat for labels with different content,
-              for example, labels with differing length limitations.
+              for example, labels with differing length limitations. Each label is
+              a plain string or a language-tagged value ({"@value", "@language"},
+              accepted since 2026-12-14).
             x-jsonld-id: https://w3id.org/cdif/displayLabel
           cdif:recommendedDataType:
             type: array
@@ -4579,7 +4586,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifValueDomain
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-10'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifValueDomain/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifPhysicalMapping:
@@ -4732,11 +4739,14 @@ x-defs:
         cdif:displayLabel:
           type: array
           items:
-            type: string
-          description: Human-readable label(s) for display. CDIF simplification (plain
-            string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay.
-            Per the cdi/cdif namespace policy a structured-string type simplified
-            to a plain string is in the cdif namespace.
+            anyOf:
+            - type: string
+            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept/$defs/LanguageTaggedValue
+          description: Human-readable label(s) for display, each a plain string or
+            a language-tagged value ({"@value", "@language"}, accepted since 2026-12-14).
+            CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type
+            is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string
+            type simplified in this way is in the cdif namespace.
           x-jsonld-id: https://w3id.org/cdif/displayLabel
     x-jsonld-prefixes:
       schema: http://schema.org/
@@ -4746,7 +4756,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifTextMapping
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-09'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTextMapping/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifLocatorMapping:
@@ -5057,17 +5067,12 @@ x-defs:
                 enum:
                 - cdi:MeasureComponent
               minItems: 1
-            cdif:name:
-              anyOf:
-              - type: string
-              - type: array
-                items:
-                  type: string
-                minItems: 1
-              description: Human understandable name (linguistic signifier, word,
-                phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles,
-                and have context provided to specify usage.
-              x-jsonld-id: https://w3id.org/cdif/name
+            schema:name:
+              type: string
+              description: 'Human understandable name (linguistic signifier, word,
+                phrase, or mnemonic): one plain string. May follow ISO/IEC 11179-5
+                naming principles, and have context provided to specify usage. Was
+                cdif:name (a string or an array) until 2026-12-14.'
           required:
           - '@type'
       AttributeComponent:
@@ -5202,7 +5207,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-11'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifProvActivity:
@@ -5755,7 +5760,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifProvActivity
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifProvActivity/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.additionalProperty:
@@ -5792,10 +5797,9 @@ x-defs:
         - type: object
         x-jsonld-id: http://schema.org/value
       schema:unitCode:
-        anyOf:
-        - type: string
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.additionalProperty/$defs/DefinedTerm
         x-jsonld-id: http://schema.org/unitCode
+        allOf:
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
       schema:unitText:
         type: string
         x-jsonld-id: http://schema.org/unitText
@@ -5803,13 +5807,8 @@ x-defs:
     - schema:name
     - schema:value
     $defs:
-      DefinedTerm:
-        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.definedTerm
       propertyID_item:
-        anyOf:
-        - type: string
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.additionalProperty/$defs/DefinedTerm
+        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
     x-jsonld-prefixes:
       schema: http://schema.org/
       nxs: https://manual.nexusformat.org/classes/
@@ -5817,7 +5816,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.additionalProperty
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/additionalProperty/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.xasProperties.xasGeneratedBy:
@@ -5971,7 +5970,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.xasProperties.xasGeneratedBy
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '1.0'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasGeneratedBy/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.definedTerm:
@@ -6129,7 +6128,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.xasProperties.xasSample
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '1.0'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasSample/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.skosProperties.skosConcept:
@@ -6739,11 +6738,15 @@ x-defs:
       cdif:displayLabel:
         type: array
         items:
-          type: string
+          anyOf:
+          - type: string
+          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept/$defs/LanguageTaggedValue
         minItems: 1
-        description: A human-readable display label for the object. Supports the use
-          of multiple languages. Repeat for labels with different content, for example,
-          labels with differing length limitations.
+        description: 'A human-readable display label for the object, for when the
+          one plain-string schema:name is not enough. Supports the use of multiple
+          languages: each label is a plain string or a language-tagged value ({"@value",
+          "@language"}, accepted since 2026-12-14). Repeat for labels with different
+          content, for example, labels with differing length limitations.'
         x-jsonld-id: https://w3id.org/cdif/displayLabel
       cdif:externalDefinition:
         description: A reference to an external definition of a concept (that is,
@@ -6760,25 +6763,21 @@ x-defs:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.identifier
         description: Identifier for objects requiring short- or long-lasting referencing
           and management.
-      cdif:name:
-        anyOf:
-        - type: string
-        - type: array
-          items:
-            type: string
-          minItems: 1
-        description: Human understandable name (linguistic signifier, word, phrase,
-          or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context
-          provided to specify usage.
-        x-jsonld-id: https://w3id.org/cdif/name
+      schema:name:
+        type: string
+        description: 'Human understandable name (linguistic signifier, word, phrase,
+          or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles,
+          and have context provided to specify usage. Was cdif:name (a string or an
+          array) until 2026-12-14; use cdif:displayLabel for further or language-tagged
+          labels.'
       cdif:usesConcept:
-        description: Specifies the concept(s) that this variable expresses or aligns
-          with.
+        description: 'Specifies the concept(s) that this variable expresses or aligns
+          with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept,
+          as on an InstanceVariable. Until 2026-12-14 a string and a DefinedTerm were
+          rejected here.'
         type: array
         items:
-          anyOf:
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable/$defs/cdifConceptOrTermOrString
         minItems: 1
         x-jsonld-id: https://w3id.org/cdif/usesConcept
     required:
@@ -6819,11 +6818,16 @@ x-defs:
           cdif:displayLabel:
             type: array
             items:
-              type: string
+              anyOf:
+              - type: string
+              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept/$defs/LanguageTaggedValue
             minItems: 1
-            description: A human-readable display label for the object. Supports the
-              use of multiple languages. Repeat for labels with different content,
-              for example, labels with differing length limitations.
+            description: 'A human-readable display label for the object, for when
+              the one plain-string schema:name is not enough. Supports the use of
+              multiple languages: each label is a plain string or a language-tagged
+              value ({"@value", "@language"}, accepted since 2026-12-14). Repeat for
+              labels with different content, for example, labels with differing length
+              limitations.'
             x-jsonld-id: https://w3id.org/cdif/displayLabel
           cdif:externalDefinition:
             description: A reference to an external definition of a concept (that
@@ -6841,25 +6845,21 @@ x-defs:
             - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.identifier
             description: Identifier for objects requiring short- or long-lasting referencing
               and management.
-          cdif:name:
-            anyOf:
-            - type: string
-            - type: array
-              items:
-                type: string
-              minItems: 1
-            description: Human understandable name (linguistic signifier, word, phrase,
-              or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have
-              context provided to specify usage.
-            x-jsonld-id: https://w3id.org/cdif/name
+          schema:name:
+            type: string
+            description: 'Human understandable name (linguistic signifier, word, phrase,
+              or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles,
+              and have context provided to specify usage. Was cdif:name (a string
+              or an array) until 2026-12-14; use cdif:displayLabel for further or
+              language-tagged labels.'
           cdif:usesConcept:
-            description: Specifies the concept(s) that this variable expresses or
-              aligns with.
+            description: 'Specifies the concept(s) that this unit type expresses or
+              aligns with: a string, an @id reference, a schema:DefinedTerm or an
+              inline skos:Concept. Until 2026-12-14 a string and a DefinedTerm were
+              rejected here.'
             type: array
             items:
-              anyOf:
-              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept
-              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+              $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable/$defs/cdifConceptOrTermOrString
             minItems: 1
             x-jsonld-id: https://w3id.org/cdif/usesConcept
         required:
@@ -6871,7 +6871,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-10'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifRepresentedVariable/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifDescriptorVariable:
@@ -6901,21 +6901,17 @@ x-defs:
         x-jsonld-id: https://w3id.org/cdif/hasValuesFrom
         allOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifDescriptorVariable/$defs/DescriptorValueDomain
-      cdif:name:
-        anyOf:
-        - type: string
-        - type: array
-          items:
-            type: string
-          minItems: 1
-        description: Human understandable name (linguistic signifier, word, phrase,
-          or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context
-          provided to specify usage.
-        x-jsonld-id: https://w3id.org/cdif/name
+      schema:name:
+        type: string
+        description: 'Human understandable name (linguistic signifier, word, phrase,
+          or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles,
+          and have context provided to specify usage. Was cdif:name (a string or an
+          array) until 2026-12-14.'
+        x-jsonld-id: http://schema.org/name
     required:
     - '@type'
     - cdif:hasValuesFrom
-    - cdif:name
+    - schema:name
     $defs:
       DescriptorValueDomain:
         type: object
@@ -6970,7 +6966,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifDescriptorVariable
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-10'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDescriptorVariable/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.instrument:
@@ -7079,10 +7075,12 @@ x-defs:
         - schema:name
         x-jsonld-id: http://schema.org/model
       schema:category:
-        description: Instrument type classification(s) from a controlled vocabulary.
+        description: Instrument type classification(s) from a controlled vocabulary,
+          each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept
+          (DefinedTerm only until 2026-12-14).
         type: array
         items:
-          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.instrument/$defs/DefinedTerm
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
         x-jsonld-id: http://schema.org/category
       schema:owner:
         description: Organization that owns this instrument.
@@ -7181,8 +7179,6 @@ x-defs:
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.organization
       Person:
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.person
-      DefinedTerm:
-        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.definedTerm
       AgentInRole:
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.agentInRole
       AdditionalProperty:
@@ -7356,7 +7352,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.instrument
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.2'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/instrument/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.xasProperties.xasFacility:
@@ -7430,7 +7426,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.xasProperties.xasFacility
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '1.0'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasFacility/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.xasProperties.xasInstrument:
@@ -7470,7 +7466,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.xasProperties.xasInstrument
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '1.0'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasInstrument/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.actionResult:
@@ -8018,5 +8014,5 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.xasDocument
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.2'
-  dateOfLastChange: '2026-12-11'
+  dateOfLastChange: '2026-12-14'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

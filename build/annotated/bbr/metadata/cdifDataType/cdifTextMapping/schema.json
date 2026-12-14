@@ -38,9 +38,16 @@
         "cdif:displayLabel": {
           "type": "array",
           "items": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.json#/$defs/LanguageTaggedValue"
+              }
+            ]
           },
-          "description": "Human-readable label(s) for display. CDIF simplification (plain string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified to a plain string is in the cdif namespace.",
+          "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace.",
           "x-jsonld-id": "https://w3id.org/cdif/displayLabel"
         }
       }
@@ -55,6 +62,6 @@
     "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifTextMapping",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-09"
+    "dateOfLastChange": "2026-12-14"
   }
 }

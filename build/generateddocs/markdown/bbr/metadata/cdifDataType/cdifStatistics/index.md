@@ -15,7 +15,7 @@ CDIF profile of the DDI-CDI **Statistics**, **CategoryStatistics**, and **Statis
 
 ## CDIF divergences from canonical DDI-CDI
 
-- Properties valued by `InternationalString` / `LabelForDisplay` / `ObjectName` in DDI-CDI are simplified to plain strings and carried under the `cdif:` namespace — here, on `cdi:Category`: `cdif:name`, `cdif:descriptiveText`, `cdif:definition`, `cdif:displayLabel`.
+- Properties valued by `InternationalString` / `LabelForDisplay` / `ObjectName` in DDI-CDI are simplified to plain strings and carried under the `cdif:` namespace — here, on `cdi:Category`: `cdif:descriptiveText`, `cdif:definition`, `cdif:displayLabel`.
 - The polymorphic `cdi:has` association is split into target-specific keys: `cdif:hasCategoryStatistics` (on `Statistics`) and `cdif:hasStatistics` (on `StatisticsCollection`).
 - `cdif:appliesTo` and `cdif:indexedBy` are CDIF additions — they link statistics to the `InstanceVariable`(s) they describe and are **not** present in the canonical DDI-CDI model.
 
@@ -63,7 +63,7 @@ Groups multiple `Statistics` nodes for an instance variable. Properties:
 
 ### `cdi:Category`
 
-Minimal Category shape used as a `CategoryStatistics` target, carrying the `cdif:`-namespaced simplified string properties (`cdif:name`, `cdif:descriptiveText`, `cdif:definition`, `cdif:displayLabel`). Full category modelling lives in `cdifEnumerationDomain` / SKOS Concept.
+Minimal Category shape used as a `CategoryStatistics` target, carrying the `cdif:`-namespaced simplified string properties (`cdif:descriptiveText`, `cdif:definition`, `cdif:displayLabel`). Full category modelling lives in `cdifEnumerationDomain` / SKOS Concept.
 
 ## Usage
 
@@ -399,13 +399,13 @@ Total), and cdif:hasCategoryStatistics carrying surface / deep breakdowns.
                     schema1:name "Mean" ;
                     schema1:termCode "mean" ] ] ;
     cdif:hasWeight ex:var-sample-weight ;
-    cdif:statistic [ cdif:computationBase "ValidOnly" ;
-            cdif:content 1.243e+01 ;
-            cdif:isWeighted true ;
-            cdif:typeOfNumericValue "double" ],
-        [ cdif:computationBase "Total" ;
+    cdif:statistic [ cdif:computationBase "Total" ;
             cdif:content 1.21e+01 ;
             cdif:isWeighted false ;
+            cdif:typeOfNumericValue "double" ],
+        [ cdif:computationBase "ValidOnly" ;
+            cdif:content 1.243e+01 ;
+            cdif:isWeighted true ;
             cdif:typeOfNumericValue "double" ] ;
     cdif:typeOfStatistic [ a schema1:DefinedTerm ;
             schema1:identifier "https://example.org/vocab/stat-types/mean" ;
@@ -578,11 +578,11 @@ description: 'CDIF profile of the DDI-CDI Statistics / CategoryStatistics / Stat
   CategoryStatistics carries per-category results; a StatisticsCollection groups Statistics
   nodes. The root validates any of the three. CDIF divergences from canonical DDI-CDI:
   properties valued by InternationalString / LabelForDisplay / ObjectName are simplified
-  to plain strings and carried under the cdif: namespace (cdif:name, cdif:descriptiveText,
-  cdif:definition, cdif:displayLabel); the polymorphic cdi:has association is split
-  into target-specific cdif:has_* keys; cdif:appliesTo and cdif:indexedBy are CDIF
-  additions (not present in the canonical model) that link statistics to the InstanceVariable(s)
-  they describe.'
+  to plain strings and carried under the cdif: namespace (cdif:descriptiveText, cdif:definition,
+  cdif:displayLabel; a name is schema:name); the polymorphic cdi:has association is
+  split into target-specific cdif:has_* keys; cdif:appliesTo and cdif:indexedBy are
+  CDIF additions (not present in the canonical model) that link statistics to the
+  InstanceVariable(s) they describe.'
 type: object
 anyOf:
 - $ref: '#/$defs/Statistics'
@@ -795,7 +795,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifStatistics
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-09'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

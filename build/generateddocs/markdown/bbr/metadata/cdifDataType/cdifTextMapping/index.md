@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.cdifDataType.cdifTextMapping` *v0.1*
 
-Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with cdif:length, cdif:defaultDecimalSeparator, cdif:defaultDigitGroupSeparator, and cdif:displayLabel (cdif: because LabelForDisplay is simplified to a plain string). DDI-CDI TextMapping (a specialization of PhysicalMapping).
+Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with cdif:length, cdif:defaultDecimalSeparator, cdif:defaultDigitGroupSeparator, and cdif:displayLabel (cdif: because LabelForDisplay is simplified to plain or language-tagged strings). DDI-CDI TextMapping (a specialization of PhysicalMapping).
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -18,7 +18,7 @@ properties from DDI-CDI `TextMapping`:
 - `cdif:length` — column width for fixed-width text
 - `cdif:defaultDecimalSeparator`
 - `cdif:defaultDigitGroupSeparator`
-- `cdif:displayLabel` (cdif: — LabelForDisplay simplified to a plain string)
+- `cdif:displayLabel` (cdif: — LabelForDisplay simplified to an array of plain or language-tagged strings)
 
 Used as the item type for `cdif:hasPhysicalMapping` on a distribution typed
 `cdi:TabularTextDataSet`. The base `cdifPhysicalMapping` carries the
@@ -63,11 +63,14 @@ allOf:
     cdif:displayLabel:
       type: array
       items:
-        type: string
-      description: Human-readable label(s) for display. CDIF simplification (plain
-        string) of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay.
-        Per the cdi/cdif namespace policy a structured-string type simplified to a
-        plain string is in the cdif namespace.
+        anyOf:
+        - type: string
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue
+      description: Human-readable label(s) for display, each a plain string or a language-tagged
+        value ({"@value", "@language"}, accepted since 2026-12-14). CDIF simplification
+        of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay.
+        Per the cdi/cdif namespace policy a structured-string type simplified in this
+        way is in the cdif namespace.
       x-jsonld-id: https://w3id.org/cdif/displayLabel
 x-jsonld-prefixes:
   schema: http://schema.org/
@@ -77,7 +80,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifTextMapping
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-09'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

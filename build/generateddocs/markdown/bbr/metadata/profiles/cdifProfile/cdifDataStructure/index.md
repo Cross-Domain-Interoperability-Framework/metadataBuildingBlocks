@@ -17,6 +17,7 @@ record.
 ```json
 {
   "@context": {
+    "schema": "http://schema.org/",
     "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "ex": "https://example.org/"
@@ -36,9 +37,7 @@ record.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/observations/rv/observationId",
-        "cdif:name": [
-          "observation_id"
-        ],
+        "schema:name": "observation_id",
         "cdif:hasIntendedDataType": "xsd:string"
       }
     },
@@ -52,9 +51,7 @@ record.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/observations/rv/observationValue",
-        "cdif:name": [
-          "observation_value"
-        ],
+        "schema:name": "observation_value",
         "cdif:hasIntendedDataType": "xsd:decimal"
       }
     }
@@ -72,6 +69,7 @@ record.
     },
     "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/context.jsonld",
     {
+      "schema": "http://schema.org/",
       "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "cdif": "https://w3id.org/cdif/",
       "ex": "https://example.org/"
@@ -92,9 +90,7 @@ record.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/observations/rv/observationId",
-        "cdif:name": [
-          "observation_id"
-        ],
+        "schema:name": "observation_id",
         "cdif:hasIntendedDataType": "xsd:string"
       }
     },
@@ -108,9 +104,7 @@ record.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/observations/rv/observationValue",
-        "cdif:name": [
-          "observation_value"
-        ],
+        "schema:name": "observation_value",
         "cdif:hasIntendedDataType": "xsd:decimal"
       }
     }
@@ -122,6 +116,7 @@ record.
 ```ttl
 @prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
+@prefix schema1: <http://schema.org/> .
 
 <https://example.org/struct/observations> a cdi:WideDataStructure ;
     cdif:hasDataStructureComponent <https://example.org/struct/observations/comp/observationId>,
@@ -134,12 +129,12 @@ record.
     cdif:isDefinedByRepresentedVariable <https://example.org/struct/observations/rv/observationValue> .
 
 <https://example.org/struct/observations/rv/observationId> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:string" ;
-    cdif:name "observation_id" .
+    schema1:name "observation_id" ;
+    cdif:hasIntendedDataType "xsd:string" .
 
 <https://example.org/struct/observations/rv/observationValue> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "observation_value" .
+    schema1:name "observation_value" ;
+    cdif:hasIntendedDataType "xsd:decimal" .
 
 
 ```
@@ -179,9 +174,7 @@ ComponentPosition wrapper.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/vitalsLong/rv/patientId",
-        "cdif:name": [
-          "patient_id"
-        ],
+        "schema:name": "patient_id",
         "cdif:hasIntendedDataType": "xsd:string"
       }
     },
@@ -195,9 +188,7 @@ ComponentPosition wrapper.
           "cdi:DescriptorVariable"
         ],
         "@id": "ex:struct/vitalsLong/dv/measureName",
-        "cdif:name": [
-          "measure_name"
-        ],
+        "schema:name": "measure_name",
         "cdif:hasValuesFrom": {
           "@type": [
             "cdi:DescriptorValueDomain"
@@ -233,9 +224,7 @@ ComponentPosition wrapper.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/vitalsLong/rv/measureValue",
-        "cdif:name": [
-          "measure_value"
-        ],
+        "schema:name": "measure_value",
         "cdif:hasIntendedDataType": "xsd:decimal"
       }
     },
@@ -254,9 +243,7 @@ ComponentPosition wrapper.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/vitalsLong/rv/observedAt",
-        "cdif:name": [
-          "observed_at"
-        ],
+        "schema:name": "observed_at",
         "cdif:hasIntendedDataType": "xsd:dateTime"
       }
     }
@@ -309,9 +296,7 @@ ComponentPosition wrapper.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/vitalsLong/rv/patientId",
-        "cdif:name": [
-          "patient_id"
-        ],
+        "schema:name": "patient_id",
         "cdif:hasIntendedDataType": "xsd:string"
       }
     },
@@ -325,9 +310,7 @@ ComponentPosition wrapper.
           "cdi:DescriptorVariable"
         ],
         "@id": "ex:struct/vitalsLong/dv/measureName",
-        "cdif:name": [
-          "measure_name"
-        ],
+        "schema:name": "measure_name",
         "cdif:hasValuesFrom": {
           "@type": [
             "cdi:DescriptorValueDomain"
@@ -363,9 +346,7 @@ ComponentPosition wrapper.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/vitalsLong/rv/measureValue",
-        "cdif:name": [
-          "measure_value"
-        ],
+        "schema:name": "measure_value",
         "cdif:hasIntendedDataType": "xsd:decimal"
       }
     },
@@ -384,9 +365,7 @@ ComponentPosition wrapper.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/vitalsLong/rv/observedAt",
-        "cdif:name": [
-          "observed_at"
-        ],
+        "schema:name": "observed_at",
         "cdif:hasIntendedDataType": "xsd:dateTime"
       }
     }
@@ -433,6 +412,7 @@ ComponentPosition wrapper.
 ```ttl
 @prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
+@prefix schema1: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/struct/vitalsLong> a cdi:LongDataStructure ;
@@ -454,8 +434,8 @@ ComponentPosition wrapper.
     cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/patientId> .
 
 <https://example.org/struct/vitalsLong/dv/measureName> a cdi:DescriptorVariable ;
-    cdif:hasValuesFrom <https://example.org/struct/vitalsLong/vd/measureName> ;
-    cdif:name "measure_name" .
+    schema1:name "measure_name" ;
+    cdif:hasValuesFrom <https://example.org/struct/vitalsLong/vd/measureName> .
 
 <https://example.org/struct/vitalsLong/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
@@ -469,22 +449,22 @@ ComponentPosition wrapper.
             cdif:value 1 ] .
 
 <https://example.org/struct/vitalsLong/rv/measureValue> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "measure_value" .
+    schema1:name "measure_value" ;
+    cdif:hasIntendedDataType "xsd:decimal" .
 
 <https://example.org/struct/vitalsLong/rv/observedAt> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:dateTime" ;
-    cdif:name "observed_at" .
+    schema1:name "observed_at" ;
+    cdif:hasIntendedDataType "xsd:dateTime" .
 
 <https://example.org/struct/vitalsLong/rv/patientId> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:string" ;
-    cdif:name "patient_id" .
+    schema1:name "patient_id" ;
+    cdif:hasIntendedDataType "xsd:string" .
 
 <https://example.org/struct/vitalsLong/vd/measureName> a cdi:DescriptorValueDomain ;
-    cdif:takesValuesFrom [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/systolicBP> ;
-            cdif:value "systolic_bp" ],
-        [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/heartRate> ;
-            cdif:value "heart_rate" ] .
+    cdif:takesValuesFrom [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/heartRate> ;
+            cdif:value "heart_rate" ],
+        [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/systolicBP> ;
+            cdif:value "systolic_bp" ] .
 
 <https://example.org/struct/vitalsLong/comp/measureValue> a cdi:VariableValueComponent ;
     cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/measureValue> .
@@ -526,9 +506,7 @@ each cell in the cube.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/salesCube/rv/country",
-        "cdif:name": [
-          "country"
-        ],
+        "schema:name": "country",
         "cdif:hasIntendedDataType": "xsd:string"
       }
     },
@@ -542,9 +520,7 @@ each cell in the cube.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/salesCube/rv/quarter",
-        "cdif:name": [
-          "quarter"
-        ],
+        "schema:name": "quarter",
         "cdif:hasIntendedDataType": "xsd:gYearMonth"
       }
     },
@@ -558,9 +534,7 @@ each cell in the cube.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/salesCube/rv/productCategory",
-        "cdif:name": [
-          "product_category"
-        ],
+        "schema:name": "product_category",
         "cdif:hasIntendedDataType": "xsd:string"
       }
     },
@@ -574,9 +548,7 @@ each cell in the cube.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/salesCube/rv/salesAmount",
-        "cdif:name": [
-          "sales_amount"
-        ],
+        "schema:name": "sales_amount",
         "cdif:simpleUnitOfMeasure": "USD",
         "cdif:hasIntendedDataType": "xsd:decimal"
       },
@@ -610,9 +582,7 @@ each cell in the cube.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/salesCube/rv/currency",
-        "cdif:name": [
-          "currency"
-        ],
+        "schema:name": "currency",
         "cdif:hasIntendedDataType": "xsd:string"
       }
     }
@@ -690,9 +660,7 @@ each cell in the cube.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/salesCube/rv/country",
-        "cdif:name": [
-          "country"
-        ],
+        "schema:name": "country",
         "cdif:hasIntendedDataType": "xsd:string"
       }
     },
@@ -706,9 +674,7 @@ each cell in the cube.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/salesCube/rv/quarter",
-        "cdif:name": [
-          "quarter"
-        ],
+        "schema:name": "quarter",
         "cdif:hasIntendedDataType": "xsd:gYearMonth"
       }
     },
@@ -722,9 +688,7 @@ each cell in the cube.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/salesCube/rv/productCategory",
-        "cdif:name": [
-          "product_category"
-        ],
+        "schema:name": "product_category",
         "cdif:hasIntendedDataType": "xsd:string"
       }
     },
@@ -738,9 +702,7 @@ each cell in the cube.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/salesCube/rv/salesAmount",
-        "cdif:name": [
-          "sales_amount"
-        ],
+        "schema:name": "sales_amount",
         "cdif:simpleUnitOfMeasure": "USD",
         "cdif:hasIntendedDataType": "xsd:decimal"
       },
@@ -774,9 +736,7 @@ each cell in the cube.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/salesCube/rv/currency",
-        "cdif:name": [
-          "currency"
-        ],
+        "schema:name": "currency",
         "cdif:hasIntendedDataType": "xsd:string"
       }
     }
@@ -823,6 +783,7 @@ each cell in the cube.
 ```ttl
 @prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
+@prefix schema1: <http://schema.org/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -849,34 +810,34 @@ each cell in the cube.
 
 <https://example.org/struct/salesCube/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
+            cdif:indexes <https://example.org/var/country> ;
+            cdif:value 1 ],
+        [ a cdi:ComponentPosition ;
             cdif:indexes <https://example.org/var/productCategory> ;
             cdif:value 3 ],
         [ a cdi:ComponentPosition ;
             cdif:indexes <https://example.org/var/quarter> ;
-            cdif:value 2 ],
-        [ a cdi:ComponentPosition ;
-            cdif:indexes <https://example.org/var/country> ;
-            cdif:value 1 ] .
+            cdif:value 2 ] .
 
 <https://example.org/struct/salesCube/rv/country> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:string" ;
-    cdif:name "country" .
+    schema1:name "country" ;
+    cdif:hasIntendedDataType "xsd:string" .
 
 <https://example.org/struct/salesCube/rv/currency> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:string" ;
-    cdif:name "currency" .
+    schema1:name "currency" ;
+    cdif:hasIntendedDataType "xsd:string" .
 
 <https://example.org/struct/salesCube/rv/productCategory> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:string" ;
-    cdif:name "product_category" .
+    schema1:name "product_category" ;
+    cdif:hasIntendedDataType "xsd:string" .
 
 <https://example.org/struct/salesCube/rv/quarter> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:gYearMonth" ;
-    cdif:name "quarter" .
+    schema1:name "quarter" ;
+    cdif:hasIntendedDataType "xsd:gYearMonth" .
 
 <https://example.org/struct/salesCube/rv/salesAmount> a cdi:RepresentedVariable ;
+    schema1:name "sales_amount" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "sales_amount" ;
     cdif:simpleUnitOfMeasure "USD" .
 
 <https://example.org/vocab/measure/monetary-total> a skos:Concept ;
@@ -925,9 +886,7 @@ array — wide-format rows are uniquely identified by patientId alone.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/vitalsWide/rv/patientId",
-        "cdif:name": [
-          "patient_id"
-        ],
+        "schema:name": "patient_id",
         "cdif:hasIntendedDataType": "xsd:string"
       }
     },
@@ -941,9 +900,7 @@ array — wide-format rows are uniquely identified by patientId alone.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/vitalsWide/rv/systolicBP",
-        "cdif:name": [
-          "systolic_bp"
-        ],
+        "schema:name": "systolic_bp",
         "cdif:simpleUnitOfMeasure": "mmHg",
         "cdif:hasIntendedDataType": "xsd:integer"
       }
@@ -958,9 +915,7 @@ array — wide-format rows are uniquely identified by patientId alone.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/vitalsWide/rv/diastolicBP",
-        "cdif:name": [
-          "diastolic_bp"
-        ],
+        "schema:name": "diastolic_bp",
         "cdif:simpleUnitOfMeasure": "mmHg",
         "cdif:hasIntendedDataType": "xsd:integer"
       }
@@ -975,9 +930,7 @@ array — wide-format rows are uniquely identified by patientId alone.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/vitalsWide/rv/heartRate",
-        "cdif:name": [
-          "heart_rate"
-        ],
+        "schema:name": "heart_rate",
         "cdif:simpleUnitOfMeasure": "bpm",
         "cdif:hasIntendedDataType": "xsd:integer"
       }
@@ -992,9 +945,7 @@ array — wide-format rows are uniquely identified by patientId alone.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/vitalsWide/rv/observedAt",
-        "cdif:name": [
-          "observed_at"
-        ],
+        "schema:name": "observed_at",
         "cdif:hasIntendedDataType": "xsd:dateTime"
       }
     }
@@ -1053,9 +1004,7 @@ array — wide-format rows are uniquely identified by patientId alone.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/vitalsWide/rv/patientId",
-        "cdif:name": [
-          "patient_id"
-        ],
+        "schema:name": "patient_id",
         "cdif:hasIntendedDataType": "xsd:string"
       }
     },
@@ -1069,9 +1018,7 @@ array — wide-format rows are uniquely identified by patientId alone.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/vitalsWide/rv/systolicBP",
-        "cdif:name": [
-          "systolic_bp"
-        ],
+        "schema:name": "systolic_bp",
         "cdif:simpleUnitOfMeasure": "mmHg",
         "cdif:hasIntendedDataType": "xsd:integer"
       }
@@ -1086,9 +1033,7 @@ array — wide-format rows are uniquely identified by patientId alone.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/vitalsWide/rv/diastolicBP",
-        "cdif:name": [
-          "diastolic_bp"
-        ],
+        "schema:name": "diastolic_bp",
         "cdif:simpleUnitOfMeasure": "mmHg",
         "cdif:hasIntendedDataType": "xsd:integer"
       }
@@ -1103,9 +1048,7 @@ array — wide-format rows are uniquely identified by patientId alone.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/vitalsWide/rv/heartRate",
-        "cdif:name": [
-          "heart_rate"
-        ],
+        "schema:name": "heart_rate",
         "cdif:simpleUnitOfMeasure": "bpm",
         "cdif:hasIntendedDataType": "xsd:integer"
       }
@@ -1120,9 +1063,7 @@ array — wide-format rows are uniquely identified by patientId alone.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/vitalsWide/rv/observedAt",
-        "cdif:name": [
-          "observed_at"
-        ],
+        "schema:name": "observed_at",
         "cdif:hasIntendedDataType": "xsd:dateTime"
       }
     }
@@ -1151,6 +1092,7 @@ array — wide-format rows are uniquely identified by patientId alone.
 ```ttl
 @prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
+@prefix schema1: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/struct/vitalsWide> a cdi:WideDataStructure ;
@@ -1182,26 +1124,26 @@ array — wide-format rows are uniquely identified by patientId alone.
             cdif:value 1 ] .
 
 <https://example.org/struct/vitalsWide/rv/diastolicBP> a cdi:RepresentedVariable ;
+    schema1:name "diastolic_bp" ;
     cdif:hasIntendedDataType "xsd:integer" ;
-    cdif:name "diastolic_bp" ;
     cdif:simpleUnitOfMeasure "mmHg" .
 
 <https://example.org/struct/vitalsWide/rv/heartRate> a cdi:RepresentedVariable ;
+    schema1:name "heart_rate" ;
     cdif:hasIntendedDataType "xsd:integer" ;
-    cdif:name "heart_rate" ;
     cdif:simpleUnitOfMeasure "bpm" .
 
 <https://example.org/struct/vitalsWide/rv/observedAt> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:dateTime" ;
-    cdif:name "observed_at" .
+    schema1:name "observed_at" ;
+    cdif:hasIntendedDataType "xsd:dateTime" .
 
 <https://example.org/struct/vitalsWide/rv/patientId> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:string" ;
-    cdif:name "patient_id" .
+    schema1:name "patient_id" ;
+    cdif:hasIntendedDataType "xsd:string" .
 
 <https://example.org/struct/vitalsWide/rv/systolicBP> a cdi:RepresentedVariable ;
+    schema1:name "systolic_bp" ;
     cdif:hasIntendedDataType "xsd:integer" ;
-    cdif:name "systolic_bp" ;
     cdif:simpleUnitOfMeasure "mmHg" .
 
 
@@ -1222,6 +1164,7 @@ constraint had never been shown to accept a valid case.
 ```json
 {
   "@context": {
+    "schema": "http://schema.org/",
     "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "ex": "https://example.org/"
@@ -1241,9 +1184,7 @@ constraint had never been shown to accept a valid case.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/measurements/rv/siteId",
-        "cdif:name": [
-          "site_id"
-        ],
+        "schema:name": "site_id",
         "cdif:hasIntendedDataType": "xsd:string"
       }
     },
@@ -1257,9 +1198,7 @@ constraint had never been shown to accept a valid case.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/measurements/rv/temperature",
-        "cdif:name": [
-          "temperature_c"
-        ],
+        "schema:name": "temperature_c",
         "cdif:hasIntendedDataType": "xsd:decimal"
       }
     }
@@ -1301,6 +1240,7 @@ constraint had never been shown to accept a valid case.
     },
     "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/context.jsonld",
     {
+      "schema": "http://schema.org/",
       "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "cdif": "https://w3id.org/cdif/",
       "ex": "https://example.org/"
@@ -1321,9 +1261,7 @@ constraint had never been shown to accept a valid case.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/measurements/rv/siteId",
-        "cdif:name": [
-          "site_id"
-        ],
+        "schema:name": "site_id",
         "cdif:hasIntendedDataType": "xsd:string"
       }
     },
@@ -1337,9 +1275,7 @@ constraint had never been shown to accept a valid case.
           "cdi:RepresentedVariable"
         ],
         "@id": "ex:struct/measurements/rv/temperature",
-        "cdif:name": [
-          "temperature_c"
-        ],
+        "schema:name": "temperature_c",
         "cdif:hasIntendedDataType": "xsd:decimal"
       }
     }
@@ -1374,6 +1310,7 @@ constraint had never been shown to accept a valid case.
 ```ttl
 @prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
+@prefix schema1: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/struct/measurements> a cdi:WideDataStructure ;
@@ -1396,12 +1333,12 @@ constraint had never been shown to accept a valid case.
     cdif:value 1 .
 
 <https://example.org/struct/measurements/rv/temperature> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "temperature_c" .
+    schema1:name "temperature_c" ;
+    cdif:hasIntendedDataType "xsd:decimal" .
 
 <https://example.org/struct/measurements/rv/siteId> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:string" ;
-    cdif:name "site_id" .
+    schema1:name "site_id" ;
+    cdif:hasIntendedDataType "xsd:string" .
 
 
 ```
@@ -1785,15 +1722,10 @@ $defs:
         anyOf:
         - type: string
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
-      cdif:name:
-        anyOf:
-        - type: string
-        - type: array
-          items:
-            type: string
-          minItems: 1
-        description: Human-understandable name of the group.
-        x-jsonld-id: https://w3id.org/cdif/name
+      schema:name:
+        type: string
+        description: 'Human-understandable name of the group: one plain string. Was
+          cdif:name (a string or an array) until 2026-12-14.'
       cdif:hasDimensionComponent:
         type: array
         description: The dimension components in this group, inline or by @id.
@@ -1892,7 +1824,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-11'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

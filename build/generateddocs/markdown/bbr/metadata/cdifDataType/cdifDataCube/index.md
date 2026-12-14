@@ -168,14 +168,14 @@ use cdif:locator HDF5-style paths for each variable.
 
 [] a cdi:StructuredDataSet ;
     cdif:hasPhysicalMapping [ cdif:format "float64" ;
-            cdif:formatsInstanceVariable ex:var-temperature ;
-            cdif:index 0 ;
-            cdif:locator "/temperature[*][*]" ;
-            cdif:physicalDataType "Numeric" ],
-        [ cdif:format "float64" ;
             cdif:formatsInstanceVariable ex:var-pressure ;
             cdif:index 1 ;
             cdif:locator "/pressure[*][*]" ;
+            cdif:physicalDataType "Numeric" ],
+        [ cdif:format "float64" ;
+            cdif:formatsInstanceVariable ex:var-temperature ;
+            cdif:index 0 ;
+            cdif:locator "/temperature[*][*]" ;
             cdif:physicalDataType "Numeric" ] .
 
 
@@ -242,7 +242,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifDataCube
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-09'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

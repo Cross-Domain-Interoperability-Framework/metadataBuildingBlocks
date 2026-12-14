@@ -1,5 +1,6 @@
 @prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
+@prefix schema1: <http://schema.org/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -13,7 +14,7 @@
     cdif:usesDimensionGroup <https://example.org/dimensionGroup/1> .
 
 <https://example.org/dimensionGroup/1> a cdi:DimensionGroup ;
-    cdif:name "Record dimensions" .
+    schema1:name "Record dimensions" .
 
 <https://example.org/struct/salesCube/comp/country> a cdi:DimensionComponent ;
     cdif:isDefinedByRepresentedVariable <https://example.org/struct/salesCube/rv/country> .
@@ -30,34 +31,34 @@
 
 <https://example.org/struct/salesCube/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
+            cdif:indexes <https://example.org/var/country> ;
+            cdif:value 1 ],
+        [ a cdi:ComponentPosition ;
             cdif:indexes <https://example.org/var/productCategory> ;
             cdif:value 3 ],
         [ a cdi:ComponentPosition ;
             cdif:indexes <https://example.org/var/quarter> ;
-            cdif:value 2 ],
-        [ a cdi:ComponentPosition ;
-            cdif:indexes <https://example.org/var/country> ;
-            cdif:value 1 ] .
+            cdif:value 2 ] .
 
 <https://example.org/struct/salesCube/rv/country> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:string" ;
-    cdif:name "country" .
+    schema1:name "country" ;
+    cdif:hasIntendedDataType "xsd:string" .
 
 <https://example.org/struct/salesCube/rv/currency> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:string" ;
-    cdif:name "currency" .
+    schema1:name "currency" ;
+    cdif:hasIntendedDataType "xsd:string" .
 
 <https://example.org/struct/salesCube/rv/productCategory> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:string" ;
-    cdif:name "product_category" .
+    schema1:name "product_category" ;
+    cdif:hasIntendedDataType "xsd:string" .
 
 <https://example.org/struct/salesCube/rv/quarter> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:gYearMonth" ;
-    cdif:name "quarter" .
+    schema1:name "quarter" ;
+    cdif:hasIntendedDataType "xsd:gYearMonth" .
 
 <https://example.org/struct/salesCube/rv/salesAmount> a cdi:RepresentedVariable ;
+    schema1:name "sales_amount" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "sales_amount" ;
     cdif:simpleUnitOfMeasure "USD" .
 
 <https://example.org/vocab/measure/monetary-total> a skos:Concept ;

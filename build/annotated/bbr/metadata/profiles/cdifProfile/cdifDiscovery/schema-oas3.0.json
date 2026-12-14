@@ -134,19 +134,9 @@
         "schema:propertyID": {
           "type": "array",
           "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
-              },
-              {
-                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.variableMeasured/$defs/DefinedTerm"
-              }
-            ]
+            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString_1"
           },
-          "description": "identifier or name for the property concept",
+          "description": "identifier or name for the property concept. Each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14).",
           "x-jsonld-id": "http://schema.org/propertyID"
         },
         "schema:unitText": {
@@ -155,19 +145,13 @@
           "x-jsonld-id": "http://schema.org/unitText"
         },
         "schema:unitCode": {
-          "anyOf": [
+          "description": "URI or code identifying the unit of measure. A string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14).",
+          "x-jsonld-id": "http://schema.org/unitCode",
+          "allOf": [
             {
-              "type": "string"
-            },
-            {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
-            },
-            {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.variableMeasured/$defs/DefinedTerm"
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString_1"
             }
-          ],
-          "description": "URI or code identifying the unit of measure",
-          "x-jsonld-id": "http://schema.org/unitCode"
+          ]
         },
         "schema:minValue": {
           "type": "number",
@@ -198,9 +182,6 @@
         "schema:name"
       ],
       "$defs": {
-        "DefinedTerm": {
-          "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.definedTerm"
-        },
         "Reference": {
           "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.labeledLink"
         }
@@ -212,7 +193,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.variableMeasured",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-09"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/variableMeasured/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -870,21 +851,10 @@
           "minItems": 1
         },
         "dqv:isMeasurementOf": {
-          "description": "specify the quality measure that is reported, by name, with an ID ref, or as a Defined Term",
-          "anyOf": [
+          "description": "specify the quality measure that is reported, by name, with an ID ref, or as a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14)",
+          "allOf": [
             {
-              "type": "string"
-            },
-            {
-              "description": "a resolvable reference to a representation of a quality measure",
-              "allOf": [
-                {
-                  "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
-                }
-              ]
-            },
-            {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.qualityProperties.qualityMeasure/$defs/DefinedTerm"
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDiscovery/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString_1"
             }
           ]
         },
@@ -917,7 +887,7 @@
         "itemIdentifier": "cdif.bbr.metadata.qualityProperties.qualityMeasure",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-10"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/qualityProperties/qualityMeasure/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -2001,7 +1971,7 @@
     "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifDiscovery",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-10"
+    "dateOfLastChange": "2026-12-14"
   },
   "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
 }

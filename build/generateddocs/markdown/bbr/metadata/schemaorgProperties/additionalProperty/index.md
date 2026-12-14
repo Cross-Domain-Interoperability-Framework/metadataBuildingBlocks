@@ -264,9 +264,7 @@ properties:
     - type: object
     x-jsonld-id: http://schema.org/value
   schema:unitCode:
-    anyOf:
-    - type: string
-    - $ref: '#/$defs/DefinedTerm'
+    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
     x-jsonld-id: http://schema.org/unitCode
   schema:unitText:
     type: string
@@ -275,13 +273,8 @@ required:
 - schema:name
 - schema:value
 $defs:
-  DefinedTerm:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml
   propertyID_item:
-    anyOf:
-    - type: string
-    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-    - $ref: '#/$defs/DefinedTerm'
+    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
 x-jsonld-prefixes:
   schema: http://schema.org/
   nxs: https://manual.nexusformat.org/classes/
@@ -289,7 +282,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.additionalProperty
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-14'
 
 ```
 
@@ -305,6 +298,7 @@ Links to the schema:
 {
   "@context": {
     "schema": "http://schema.org/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
     "nxs": "https://manual.nexusformat.org/classes/",
     "@version": 1.1
   }

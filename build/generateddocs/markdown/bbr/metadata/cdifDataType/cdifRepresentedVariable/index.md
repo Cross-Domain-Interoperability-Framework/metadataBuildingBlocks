@@ -28,9 +28,7 @@ the cdifRepresentedVariable SHACL advisory recommends.
     "cdi:RepresentedVariable"
   ],
   "@id": "ex:rv/systolicBP",
-  "cdif:name": [
-    "systolic_bp"
-  ],
+  "schema:name": "systolic_bp",
   "cdif:simpleUnitOfMeasure": "mmHg",
   "cdif:definition": "Systolic blood pressure of the patient at the time of measurement.",
   "cdif:usesConcept": [
@@ -65,9 +63,7 @@ the cdifRepresentedVariable SHACL advisory recommends.
     "cdi:RepresentedVariable"
   ],
   "@id": "ex:rv/systolicBP",
-  "cdif:name": [
-    "systolic_bp"
-  ],
+  "schema:name": "systolic_bp",
   "cdif:simpleUnitOfMeasure": "mmHg",
   "cdif:definition": "Systolic blood pressure of the patient at the time of measurement.",
   "cdif:usesConcept": [
@@ -82,10 +78,11 @@ the cdifRepresentedVariable SHACL advisory recommends.
 ```ttl
 @prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
+@prefix schema1: <http://schema.org/> .
 
 <https://example.org/rv/systolicBP> a cdi:RepresentedVariable ;
+    schema1:name "systolic_bp" ;
     cdif:definition "Systolic blood pressure of the patient at the time of measurement." ;
-    cdif:name "systolic_bp" ;
     cdif:simpleUnitOfMeasure "mmHg" ;
     cdif:usesConcept <http://loinc.org/rdf/8480-6> .
 
@@ -174,11 +171,15 @@ properties:
   cdif:displayLabel:
     type: array
     items:
-      type: string
+      anyOf:
+      - type: string
+      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue
     minItems: 1
-    description: A human-readable display label for the object. Supports the use of
-      multiple languages. Repeat for labels with different content, for example, labels
-      with differing length limitations.
+    description: 'A human-readable display label for the object, for when the one
+      plain-string schema:name is not enough. Supports the use of multiple languages:
+      each label is a plain string or a language-tagged value ({"@value", "@language"},
+      accepted since 2026-12-14). Repeat for labels with different content, for example,
+      labels with differing length limitations.'
     x-jsonld-id: https://w3id.org/cdif/displayLabel
   cdif:externalDefinition:
     $ref: '#/$defs/Reference'
@@ -194,24 +195,20 @@ properties:
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
     description: Identifier for objects requiring short- or long-lasting referencing
       and management.
-  cdif:name:
-    anyOf:
-    - type: string
-    - type: array
-      items:
-        type: string
-      minItems: 1
-    description: Human understandable name (linguistic signifier, word, phrase, or
-      mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided
-      to specify usage.
-    x-jsonld-id: https://w3id.org/cdif/name
+  schema:name:
+    type: string
+    description: 'Human understandable name (linguistic signifier, word, phrase, or
+      mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and
+      have context provided to specify usage. Was cdif:name (a string or an array)
+      until 2026-12-14; use cdif:displayLabel for further or language-tagged labels.'
   cdif:usesConcept:
-    description: Specifies the concept(s) that this variable expresses or aligns with.
+    description: 'Specifies the concept(s) that this variable expresses or aligns
+      with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept,
+      as on an InstanceVariable. Until 2026-12-14 a string and a DefinedTerm were
+      rejected here.'
     type: array
     items:
-      anyOf:
-      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml
-      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+      $ref: '#/$defs/cdifConceptOrTermOrString'
     minItems: 1
     x-jsonld-id: https://w3id.org/cdif/usesConcept
 required:
@@ -251,11 +248,15 @@ $defs:
       cdif:displayLabel:
         type: array
         items:
-          type: string
+          anyOf:
+          - type: string
+          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue
         minItems: 1
-        description: A human-readable display label for the object. Supports the use
-          of multiple languages. Repeat for labels with different content, for example,
-          labels with differing length limitations.
+        description: 'A human-readable display label for the object, for when the
+          one plain-string schema:name is not enough. Supports the use of multiple
+          languages: each label is a plain string or a language-tagged value ({"@value",
+          "@language"}, accepted since 2026-12-14). Repeat for labels with different
+          content, for example, labels with differing length limitations.'
         x-jsonld-id: https://w3id.org/cdif/displayLabel
       cdif:externalDefinition:
         $ref: '#/$defs/Reference'
@@ -271,25 +272,20 @@ $defs:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
         description: Identifier for objects requiring short- or long-lasting referencing
           and management.
-      cdif:name:
-        anyOf:
-        - type: string
-        - type: array
-          items:
-            type: string
-          minItems: 1
-        description: Human understandable name (linguistic signifier, word, phrase,
-          or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context
-          provided to specify usage.
-        x-jsonld-id: https://w3id.org/cdif/name
+      schema:name:
+        type: string
+        description: 'Human understandable name (linguistic signifier, word, phrase,
+          or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles,
+          and have context provided to specify usage. Was cdif:name (a string or an
+          array) until 2026-12-14; use cdif:displayLabel for further or language-tagged
+          labels.'
       cdif:usesConcept:
-        description: Specifies the concept(s) that this variable expresses or aligns
-          with.
+        description: 'Specifies the concept(s) that this unit type expresses or aligns
+          with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept.
+          Until 2026-12-14 a string and a DefinedTerm were rejected here.'
         type: array
         items:
-          anyOf:
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+          $ref: '#/$defs/cdifConceptOrTermOrString'
         minItems: 1
         x-jsonld-id: https://w3id.org/cdif/usesConcept
     required:
@@ -301,7 +297,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-10'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

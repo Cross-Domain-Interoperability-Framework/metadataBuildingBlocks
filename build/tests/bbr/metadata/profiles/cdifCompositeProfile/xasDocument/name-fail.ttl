@@ -12,15 +12,15 @@
     schema1:contributor [ a schema1:Role ;
             schema1:contributor [ a schema1:Person ;
                     schema1:name "Richards, Steve" ] ;
+            schema1:roleName "Author" ],
+        [ a schema1:Role ;
+            schema1:contributor [ a schema1:Person ;
+                    schema1:name "Richards, Steve" ] ;
             schema1:roleName "Creator" ],
         [ a schema1:Role ;
             schema1:contributor [ a schema1:Organization ;
                     schema1:name "APS" ] ;
-            schema1:roleName "Facility" ],
-        [ a schema1:Role ;
-            schema1:contributor [ a schema1:Person ;
-                    schema1:name "Richards, Steve" ] ;
-            schema1:roleName "Author" ] ;
+            schema1:roleName "Facility" ] ;
     schema1:dateModified "2026-06-24" ;
     schema1:description "Se_Na2SeO4_rt_01.xdi" ;
     schema1:distribution [ a cdi:PhysicalDataSet,
@@ -41,14 +41,14 @@
                     cdif:minimumLength 15 ;
                     cdif:physicalDataType "decimal" ],
                 [ cdif:format "decimal" ;
-                    cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_3> ;
-                    cdif:index 3 ;
+                    cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_2> ;
+                    cdif:index 2 ;
                     cdif:maximumLength 15 ;
                     cdif:minimumLength 15 ;
                     cdif:physicalDataType "decimal" ],
                 [ cdif:format "decimal" ;
-                    cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_2> ;
-                    cdif:index 2 ;
+                    cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_3> ;
+                    cdif:index 3 ;
                     cdif:maximumLength 15 ;
                     cdif:minimumLength 15 ;
                     cdif:physicalDataType "decimal" ],
@@ -64,9 +64,6 @@
             cdif:skipInitialSpace true ] ;
     schema1:identifier "http://localhost:8080/citation?persistentId=perma:DV/BYSPHH" ;
     schema1:keywords [ a schema1:DefinedTerm ;
-            schema1:inDefinedTermSet "https://data.crossref.org/reports/schemes.html" ;
-            schema1:name "Earth and Environmental Sciences" ],
-        [ a schema1:DefinedTerm ;
             schema1:about "element.edge" ;
             schema1:inDefinedTermSet "https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/dictionary.md" ;
             schema1:name "K-edge" ;
@@ -76,16 +73,19 @@
             schema1:identifier "http://sweetontology.net/matrElement/Selenium" ;
             schema1:inDefinedTermSet "http://sweetontology.net/matrElement" ;
             schema1:name "Selenium" ;
-            schema1:termCode "Se" ] ;
+            schema1:termCode "Se" ],
+        [ a schema1:DefinedTerm ;
+            schema1:inDefinedTermSet "https://data.crossref.org/reports/schemes.html" ;
+            schema1:name "Earth and Environmental Sciences" ] ;
     schema1:license "http://creativecommons.org/publicdomain/zero/1.0" ;
     schema1:measurementTechnique [ a schema1:DefinedTerm ;
-            schema1:inDefinedTermSet "nxs:Field/NXxas/ENTRY/DATA/mode" ;
-            schema1:name "Transmission" ],
-        [ a schema1:DefinedTerm ;
             schema1:identifier "http://purl.org/pan-science/PaNET/PaNET01196" ;
             schema1:inDefinedTermSet "http://purl.org/pan-science/PaNET/PaNET.owl" ;
             schema1:name "X-Ray Absorption Spectroscopy" ;
-            schema1:termCode "XAS" ] ;
+            schema1:termCode "XAS" ],
+        [ a schema1:DefinedTerm ;
+            schema1:inDefinedTermSet "nxs:Field/NXxas/ENTRY/DATA/mode" ;
+            schema1:name "Transmission" ] ;
     schema1:name 42 ;
     schema1:sameAs "https://github.com/CDIF-4-XAS/XAS-CDIF/blob/main/exampleData/Se_Na2SeO4_rt_01.xdi" ;
     schema1:subjectOf <https://example.org/dataset/DV/BYSPHH/metadata> ;
@@ -125,16 +125,16 @@
     cdif:isDefinedByRepresentedVariable <https://example.org/struct/DV/BYSPHH/rv/Column_4> .
 
 <https://example.org/struct/DV/BYSPHH/rv/Column_1> a cdi:RepresentedVariable ;
-    cdif:name "energy" .
+    schema1:name "energy" .
 
 <https://example.org/struct/DV/BYSPHH/rv/Column_2> a cdi:RepresentedVariable ;
-    cdif:name "time" .
+    schema1:name "time" .
 
 <https://example.org/struct/DV/BYSPHH/rv/Column_3> a cdi:RepresentedVariable ;
-    cdif:name "i0" .
+    schema1:name "i0" .
 
 <https://example.org/struct/DV/BYSPHH/rv/Column_4> a cdi:RepresentedVariable ;
-    cdif:name "itrans" .
+    schema1:name "itrans" .
 
 xas:provevent a schema1:Action,
         prov:Activity ;
@@ -173,14 +173,14 @@ xas:provevent a schema1:Action,
                             schema1:propertyID xas:monochromatortype ;
                             schema1:value "Si" ],
                         [ a schema1:PropertyValue ;
-                            schema1:name "reflection plane" ;
-                            schema1:propertyID xas:reflectionplane ;
-                            schema1:value "1,1,1" ],
-                        [ a schema1:PropertyValue ;
                             schema1:name "d-spacing" ;
                             schema1:propertyID xas:dspacing ;
                             schema1:unitText "Angstrom" ;
-                            schema1:value "3.13550" ] ;
+                            schema1:value "3.13550" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "reflection plane" ;
+                            schema1:propertyID xas:reflectionplane ;
+                            schema1:value "1,1,1" ] ;
                     schema1:additionalType xas:xraymonochromator,
                         wd:Q3099911 ;
                     schema1:identifier "xas:Mono/Si 111" ;
@@ -189,13 +189,13 @@ xas:provevent a schema1:Action,
                         schema1:Thing,
                         prov:Entity ;
                     schema1:additionalProperty [ a schema1:PropertyValue ;
-                            schema1:name "X-ray source" ;
-                            schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-type-field> ;
-                            schema1:value "Synchrotron X-ray Source" ],
-                        [ a schema1:PropertyValue ;
                             schema1:name "Probe" ;
                             schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-probe-field> ;
-                            schema1:value "x-ray" ] ;
+                            schema1:value "x-ray" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "X-ray source" ;
+                            schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-type-field> ;
+                            schema1:value "Synchrotron X-ray Source" ] ;
                     schema1:additionalType xas:source,
                         wd:Q3099911 ;
                     schema1:name "APS bending magnet source" ] ],

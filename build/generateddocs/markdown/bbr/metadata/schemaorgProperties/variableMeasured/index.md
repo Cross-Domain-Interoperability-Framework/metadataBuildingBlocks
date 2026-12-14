@@ -358,11 +358,10 @@ properties:
   schema:propertyID:
     type: array
     items:
-      anyOf:
-      - type: string
-      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-      - $ref: '#/$defs/DefinedTerm'
-    description: identifier or name for the property concept
+      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+    description: identifier or name for the property concept. Each a string, an @id
+      reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString
+      union since 2026-12-14).
     x-jsonld-id: http://schema.org/propertyID
   schema:unitText:
     type: string
@@ -372,11 +371,10 @@ properties:
       that is not also a PropertyValue, uses simpleUnitOfMeasure instead (review F3).
     x-jsonld-id: http://schema.org/unitText
   schema:unitCode:
-    anyOf:
-    - type: string
-    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-    - $ref: '#/$defs/DefinedTerm'
-    description: URI or code identifying the unit of measure
+    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+    description: URI or code identifying the unit of measure. A string, an @id reference,
+      a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString
+      union since 2026-12-14).
     x-jsonld-id: http://schema.org/unitCode
   schema:minValue:
     type: number
@@ -397,8 +395,6 @@ required:
 - '@type'
 - schema:name
 $defs:
-  DefinedTerm:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml
   Reference:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/labeledLink/schema.yaml
 x-jsonld-prefixes:
@@ -407,7 +403,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.variableMeasured
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-09'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

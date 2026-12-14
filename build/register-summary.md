@@ -146,24 +146,6 @@ W3C ODRL 2.2 Asset (the resource a rule applies to, identified by IRI, optionall
 
 Shared union shape for a controlled-vocabulary value: a SKOS concept referenced by '@id', a schema:DefinedTerm node, or an inline cdif:Concept. Replaces the duplicate 'cdifConceptOrTerm' $defs that previously appeared in cdifInstanceVariable, cdifRepresentedVariable, cdifDataStructureComponent, cdifReference, cdifPhysicalMapping, cdifStatistics, cdifOpenApi, cdifCore, and cdifDiscovery.
 
-### `cdif.bbr.metadata.qualityProperties.qualityAnnotation` — Quality annotation properties
-
-**Type:** schema
-
-Schema defining properties for a narrative or categorical data quality annotation associated with a resource -- a compliance statement, a rating, or a quality certificate, as distinct from a quantitative quality measurement. Defines properties: @type, oa:hasBody, oa:motivatedBy, oa:hasTarget. Uses building blocks: definedTerm (schemaorgProperties).
-
-### `cdif.bbr.metadata.qualityProperties.qualityMeasure` — Simple quality measurement properties
-
-**Type:** schema
-
-Schema defining properties for documenting a quality measuremenet associated with a resource. Defines properties: @type, dqv:isMeasurementOf, dqv:value. Uses building blocks: definedTerm (schemaorgProperties).
-
-### `cdif.bbr.metadata.schemaorgProperties.additionalProperty` — schema additionalProperty properties
-
-**Type:** schema
-
-Schema for a schema:PropertyValue used to specify a property of an element that is not defined in the JSON schema. Defines properties: @type, schema:propertyID, schema:name, schema:value. Uses building blocks: definedTerm (schemaorgProperties).
-
 ### `cdif.bbr.metadata.schemaorgProperties.definedTermSet` — Defined Term Set
 
 **Type:** schema
@@ -193,6 +175,24 @@ Base physical mapping: metadata to document the physical serialization of a vari
 **Type:** schema
 
 Profile of DDI-CDI Statistics, StatisticsCollection, Statistic, CategoryStatistics, and Category. A Statistics node bundles one or more Statistic value objects (mean, count, median, etc.) optionally weighted by an InstanceVariable and optionally broken down by Category via CategoryStatistics. A StatisticsCollection groups multiple Statistics nodes and records the InstanceVariables they index. Composes building block: cdifInstanceVariable (cdifDataType).
+
+### `cdif.bbr.metadata.qualityProperties.qualityAnnotation` — Quality annotation properties
+
+**Type:** schema
+
+Schema defining properties for a narrative or categorical data quality annotation associated with a resource -- a compliance statement, a rating, or a quality certificate, as distinct from a quantitative quality measurement. Defines properties: @type, oa:hasBody, oa:motivatedBy, oa:hasTarget. Uses building blocks: definedTerm (schemaorgProperties).
+
+### `cdif.bbr.metadata.qualityProperties.qualityMeasure` — Simple quality measurement properties
+
+**Type:** schema
+
+Schema defining properties for documenting a quality measuremenet associated with a resource. Defines properties: @type, dqv:isMeasurementOf, dqv:value. Uses building blocks: definedTerm (schemaorgProperties).
+
+### `cdif.bbr.metadata.schemaorgProperties.additionalProperty` — schema additionalProperty properties
+
+**Type:** schema
+
+Schema for a schema:PropertyValue used to specify a property of an element that is not defined in the JSON schema. Defines properties: @type, schema:propertyID, schema:name, schema:value. Uses building blocks: definedTerm (schemaorgProperties).
 
 ### `cdif.bbr.metadata.schemaorgProperties.labeledLink` — Labeled Link
 
@@ -224,12 +224,6 @@ Schema defining properties for documenting the spatial extent of a resource; bas
 
 Schema defining properties for schema.org/StatisticalVariable. Defines a variable that represents a statistical measure. Properties: @type, @id, schema:name, schema:description, schema:alternateName, schema:measurementTechnique, schema:statType, schema:measuredProperty. Uses building blocks: definedTerm (schemaorgProperties).
 
-### `cdif.bbr.metadata.xasProperties.xasSample` — Material Sample for x-ray absorption study
-
-**Type:** schema
-
-Schema defining properties for documenting a material sample that is the schema:object (target) of an XAS analysis (replacing the deprecated schema:mainEntity, per the Ocean Info Hub recommendation). Defines properties: @type, schema:additionalType, schema:name, schema:identifier, schema:description, schema:additionalProperty. Uses building blocks: identifier (schemaorgProperties), additionalProperty (schemaorgProperties).
-
 ### `cdif.bbr.metadata.cdifDataType.cdifLocatorMapping` — CDIF LocatorMapping building block
 
 **Type:** schema
@@ -240,7 +234,13 @@ Locates a variable's value(s) within a structured (hierarchical) dataset such as
 
 **Type:** schema
 
-Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with cdif:length, cdif:defaultDecimalSeparator, cdif:defaultDigitGroupSeparator, and cdif:displayLabel (cdif: because LabelForDisplay is simplified to a plain string). DDI-CDI TextMapping (a specialization of PhysicalMapping).
+Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with cdif:length, cdif:defaultDecimalSeparator, cdif:defaultDigitGroupSeparator, and cdif:displayLabel (cdif: because LabelForDisplay is simplified to plain or language-tagged strings). DDI-CDI TextMapping (a specialization of PhysicalMapping).
+
+### `cdif.bbr.metadata.xasProperties.xasSample` — Material Sample for x-ray absorption study
+
+**Type:** schema
+
+Schema defining properties for documenting a material sample that is the schema:object (target) of an XAS analysis (replacing the deprecated schema:mainEntity, per the Ocean Info Hub recommendation). Defines properties: @type, schema:additionalType, schema:name, schema:identifier, schema:description, schema:additionalProperty. Uses building blocks: identifier (schemaorgProperties), additionalProperty (schemaorgProperties).
 
 ### `cdif.bbr.metadata.cdifDataType.cdifOpenApi` — CDIF OpenAPI WebAPI distribution
 

@@ -36,6 +36,22 @@
       "type": "string",
       "x-jsonld-id": "https://w3id.org/cdif/simpleUnitOfMeasure"
     },
+    "cdif:displayLabel": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.json#/$defs/LanguageTaggedValue"
+          }
+        ]
+      },
+      "minItems": 1,
+      "description": "Human-readable display label(s) for the variable, for when the one plain-string schema:name is not enough: each a plain string or a language-tagged value ({\"@value\", \"@language\"}). The same property as a RepresentedVariable's cdif:displayLabel. Declared here since 2026-12-14; until then examples carried it and nothing validated it. A variable's name is schema:name, not cdif:name.",
+      "x-jsonld-id": "https://w3id.org/cdif/displayLabel"
+    },
     "cdif:usesConcept": {
       "type": "array",
       "items": {
@@ -87,8 +103,8 @@
       "x-jsonld-id": "https://w3id.org/cdif/isDescribedByStatisticsCollection"
     },
     "cdif:describedUnitOfMeasure": {
-      "$ref": "#/$defs/cdifConceptOrTerm",
-      "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure). For a plain-string unit, use cdif:simpleUnitOfMeasure instead.",
+      "$ref": "#/$defs/cdifConceptOrTermOrString",
+      "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure): a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable. A string is accepted since 2026-12-14; cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary behind it.",
       "x-jsonld-id": "https://w3id.org/cdif/describedUnitOfMeasure"
     },
     "cdif:qualifies": {
@@ -175,9 +191,6 @@
   "$defs": {
     "cdifConceptOrTermOrString": {
       "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.json"
-    },
-    "cdifConceptOrTerm": {
-      "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTerm/schema.json"
     }
   },
   "x-jsonld-prefixes": {
@@ -194,6 +207,6 @@
     "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifInstanceVariable",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.2",
-    "dateOfLastChange": "2026-12-11"
+    "dateOfLastChange": "2026-12-14"
   }
 }

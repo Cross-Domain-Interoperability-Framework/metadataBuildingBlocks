@@ -199,9 +199,7 @@ Example CDIF XAS metadata, not real values.
                 "cdi:RepresentedVariable"
               ],
               "@id": "#rv-energy",
-              "cdif:name": [
-                "monochromator energy"
-              ]
+              "schema:name": "monochromator energy"
             }
           },
           {
@@ -785,8 +783,7 @@ Example CDIF XAS metadata, not real values.
       "cdif:isDefinedByRepresentedVariable": {
         "@id": "#rv-energy"
       },
-      "cdif:name": "energy",
-      "cdif:displayLabel": "monochromator energy"
+      "cdif:displayLabel": ["monochromator energy"]
     },
     {
       "@id": "#i0",
@@ -796,7 +793,8 @@ Example CDIF XAS metadata, not real values.
       ],
       "schema:name": "i0 monitor intensity",
       "schema:alternateName": [
-        "Monitor intensity"
+        "Monitor intensity",
+        "i0"
       ],
       "schema:description": "The measured X-ray intensity before it interacts with the sample.",
       "schema:propertyID": [
@@ -809,8 +807,7 @@ Example CDIF XAS metadata, not real values.
       "cdif:usesConcept": [
         {"@id": "xas:incidentintensity"}
       ],
-      "cdif:name": "i0",
-      "cdif:displayLabel": "monitor intensity"
+      "cdif:displayLabel": ["monitor intensity"]
     },
     {
       "@id": "#itrans",
@@ -833,8 +830,7 @@ Example CDIF XAS metadata, not real values.
       "cdif:usesConcept": [
         {"@id": "xas:transmittedintensity"}
       ],
-      "cdif:name": "itrans",
-      "cdif:displayLabel": "transmission intensity"
+      "cdif:displayLabel": ["transmission intensity"]
     }
   ],
   "schema:relatedLink": [
@@ -1083,9 +1079,7 @@ Example CDIF XAS metadata, not real values.
                 "cdi:RepresentedVariable"
               ],
               "@id": "#rv-energy",
-              "cdif:name": [
-                "monochromator energy"
-              ]
+              "schema:name": "monochromator energy"
             }
           },
           {
@@ -1669,8 +1663,9 @@ Example CDIF XAS metadata, not real values.
       "cdif:isDefinedByRepresentedVariable": {
         "@id": "#rv-energy"
       },
-      "cdif:name": "energy",
-      "cdif:displayLabel": "monochromator energy"
+      "cdif:displayLabel": [
+        "monochromator energy"
+      ]
     },
     {
       "@id": "#i0",
@@ -1680,7 +1675,8 @@ Example CDIF XAS metadata, not real values.
       ],
       "schema:name": "i0 monitor intensity",
       "schema:alternateName": [
-        "Monitor intensity"
+        "Monitor intensity",
+        "i0"
       ],
       "schema:description": "The measured X-ray intensity before it interacts with the sample.",
       "schema:propertyID": [
@@ -1695,8 +1691,9 @@ Example CDIF XAS metadata, not real values.
           "@id": "xas:incidentintensity"
         }
       ],
-      "cdif:name": "i0",
-      "cdif:displayLabel": "monitor intensity"
+      "cdif:displayLabel": [
+        "monitor intensity"
+      ]
     },
     {
       "@id": "#itrans",
@@ -1721,8 +1718,9 @@ Example CDIF XAS metadata, not real values.
           "@id": "xas:transmittedintensity"
         }
       ],
-      "cdif:name": "itrans",
-      "cdif:displayLabel": "transmission intensity"
+      "cdif:displayLabel": [
+        "transmission intensity"
+      ]
     }
   ],
   "schema:relatedLink": [
@@ -1822,11 +1820,11 @@ xas:487y54 a schema1:Dataset,
             schema1:contributor <https://orcid.org/3547ulkj> ;
             schema1:roleName "dataCollector" ],
         [ a schema1:Role ;
-            schema1:contributor <https://ror.org/aps> ;
-            schema1:roleName "Facility" ],
-        [ a schema1:Role ;
             schema1:contributor <https://orcid.org/35735ul> ;
-            schema1:roleName "principleInvestigator" ] ;
+            schema1:roleName "principleInvestigator" ],
+        [ a schema1:Role ;
+            schema1:contributor <https://ror.org/aps> ;
+            schema1:roleName "Facility" ] ;
     schema1:creator ( <https://orcid.org/3547ulkj> ) ;
     schema1:dateModified "2025-06-22" ;
     schema1:description "Example metadata including all properties in the CDIF XAS profile" ;
@@ -1853,12 +1851,12 @@ xas:487y54 a schema1:Dataset,
             cdif:isStructuredBy [ a cdi:WideDataStructure ;
                     cdif:arrayBase 1 ;
                     cdif:commentPrefix "#" ;
-                    cdif:hasDataStructureComponent [ a cdi:MeasureComponent ;
-                            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#itrans> ],
-                        [ a cdi:IdentifierComponent ;
+                    cdif:hasDataStructureComponent [ a cdi:IdentifierComponent ;
                             cdif:isDefinedByRepresentedVariable <file:///github/workspace/#rv-energy> ],
                         [ a cdi:MeasureComponent ;
-                            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#i0> ] ;
+                            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#i0> ],
+                        [ a cdi:MeasureComponent ;
+                            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#itrans> ] ;
                     cdif:hasHeader true ;
                     cdif:headerRowCount 27 ;
                     cdif:isDelimited false ;
@@ -1902,6 +1900,22 @@ xas:487y54 a schema1:Dataset,
     prov:wasGeneratedBy [ a schema1:Action,
                 prov:Activity ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
+                    schema1:name "calibration method" ;
+                    schema1:propertyID xas:calibrationmethod ;
+                    schema1:url "http://protocols.io/link/to/calibrationMethod" ;
+                    schema1:value "description of calibration procedure" ],
+                [ a schema1:PropertyValue ;
+                    schema1:description "extrinsic properties of measurement environment--temperature, pressure, e-field, mag-field.  have to check magnetic_moment, electrochemical_potential" ;
+                    schema1:name "experiment environment-pressure" ;
+                    schema1:propertyID xas:pressure ;
+                    schema1:unitText "KPa" ;
+                    schema1:value "3567" ],
+                [ a schema1:PropertyValue ;
+                    schema1:name "Absorption edge" ;
+                    schema1:propertyID xas:edgeenergy ;
+                    schema1:unitText "eV" ;
+                    schema1:value "12658.0" ],
+                [ a schema1:PropertyValue ;
                     schema1:name "Installed Options" ;
                     schema1:propertyID xas:installedoptions ;
                     schema1:value "Description of extra equipment installed on the base instrument(?)" ],
@@ -1909,23 +1923,7 @@ xas:487y54 a schema1:Dataset,
                     schema1:name "Instrument configuration" ;
                     schema1:propertyID xas:experimentdocumentation ;
                     schema1:url "http://protocols.io/link/to/calibrationMethod" ;
-                    schema1:value "description of instrument configuration" ],
-                [ a schema1:PropertyValue ;
-                    schema1:name "calibration method" ;
-                    schema1:propertyID xas:calibrationmethod ;
-                    schema1:url "http://protocols.io/link/to/calibrationMethod" ;
-                    schema1:value "description of calibration procedure" ],
-                [ a schema1:PropertyValue ;
-                    schema1:name "Absorption edge" ;
-                    schema1:propertyID xas:edgeenergy ;
-                    schema1:unitText "eV" ;
-                    schema1:value "12658.0" ],
-                [ a schema1:PropertyValue ;
-                    schema1:description "extrinsic properties of measurement environment--temperature, pressure, e-field, mag-field.  have to check magnetic_moment, electrochemical_potential" ;
-                    schema1:name "experiment environment-pressure" ;
-                    schema1:propertyID xas:pressure ;
-                    schema1:unitText "KPa" ;
-                    schema1:value "3567" ] ;
+                    schema1:value "description of instrument configuration" ] ;
             schema1:additionalType xas:analysisevent ;
             schema1:endTime "2008-04-10T22:14:37" ;
             schema1:identifier "20241111_DSC_NU_OREX-803224-0_1" ;
@@ -1933,66 +1931,13 @@ xas:487y54 a schema1:Dataset,
                         schema1:Thing,
                         prov:Entity ;
                     schema1:additionalProperty [ a schema1:PropertyValue ;
-                            schema1:name "focusing" ;
-                            schema1:propertyID xas:focusing ;
-                            schema1:value "???" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "harmonic_rejection" ;
-                            schema1:propertyID xas:harmonicrejection ;
-                            schema1:value "Rh-coated mirror, detuned" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "collimation technique" ;
-                            schema1:propertyID xas:collimation ;
-                            schema1:value "none" ] ;
-                    schema1:additionalType <https://manual.nexusformat.org/classes/base_classes/NXinstrument.html>,
-                        wd:Q3099911 ;
-                    schema1:identifier "should have a registry with URIs" ;
-                    schema1:name "13-BM-D" ],
-                [ a schema1:Product,
-                        schema1:Thing,
-                        prov:Entity ;
-                    schema1:additionalProperty [ a schema1:PropertyValue ;
-                            schema1:name "d-spacing" ;
-                            schema1:propertyID xas:dspacing ;
-                            schema1:unitText "Angstrom" ;
-                            schema1:value "3.13550" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "reflection plane (hkl)" ;
-                            schema1:propertyID xas:reflectionplane ;
-                            schema1:value "1,1,1" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "chemical formula" ;
-                            schema1:propertyID xas:monochromatorchemicalformula ;
-                            schema1:value "Si" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "crystal type" ;
-                            schema1:propertyID xas:monochromatortype ;
-                            schema1:value "Si" ] ;
-                    schema1:additionalType xas:xraymonochromator,
-                        wd:Q3099911 ;
-                    schema1:name "Si 111" ],
-                [ a schema1:Product,
-                        schema1:Thing,
-                        prov:Entity ;
-                    schema1:additionalProperty [ a schema1:PropertyValue ;
-                            schema1:name "x-ray source" ;
-                            schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-type-field> ;
-                            schema1:value "Synchrotron X-ray Source" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "Probe" ;
-                            schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-probe-field> ;
-                            schema1:value "x-ray" ] ;
-                    schema1:additionalType xas:source,
-                        wd:Q3099911 ;
-                    schema1:identifier "should have a registry with URIs" ;
-                    schema1:name "source, made up for this example" ],
-                [ a schema1:Product,
-                        schema1:Thing,
-                        prov:Entity ;
-                    schema1:additionalProperty [ a schema1:PropertyValue ;
                             schema1:name "monitor mode" ;
                             schema1:propertyID xas:monitormode ;
                             schema1:value "monitor" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "monitor preset" ;
+                            schema1:propertyID xas:monitorpreset ;
+                            schema1:value "N.A." ],
                         [ a schema1:PropertyValue ;
                             schema1:alternateName "incident flux measurement method" ;
                             schema1:name "detector mode i0" ;
@@ -2002,18 +1947,76 @@ xas:487y54 a schema1:Dataset,
                             schema1:alternateName "transmitted flux measurement method" ;
                             schema1:name "detector mode it" ;
                             schema1:propertyID xas:detectorit ;
-                            schema1:value "10cm  N2" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "monitor preset" ;
-                            schema1:propertyID xas:monitorpreset ;
-                            schema1:value "N.A." ] ;
+                            schema1:value "10cm  N2" ] ;
                     schema1:additionalType xas:xraymonitor,
                         wd:Q3099911 ;
-                    schema1:name "x-ray intensity monitor" ] ;
+                    schema1:name "x-ray intensity monitor" ],
+                [ a schema1:Product,
+                        schema1:Thing,
+                        prov:Entity ;
+                    schema1:additionalProperty [ a schema1:PropertyValue ;
+                            schema1:name "chemical formula" ;
+                            schema1:propertyID xas:monochromatorchemicalformula ;
+                            schema1:value "Si" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "crystal type" ;
+                            schema1:propertyID xas:monochromatortype ;
+                            schema1:value "Si" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "d-spacing" ;
+                            schema1:propertyID xas:dspacing ;
+                            schema1:unitText "Angstrom" ;
+                            schema1:value "3.13550" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "reflection plane (hkl)" ;
+                            schema1:propertyID xas:reflectionplane ;
+                            schema1:value "1,1,1" ] ;
+                    schema1:additionalType xas:xraymonochromator,
+                        wd:Q3099911 ;
+                    schema1:name "Si 111" ],
+                [ a schema1:Product,
+                        schema1:Thing,
+                        prov:Entity ;
+                    schema1:additionalProperty [ a schema1:PropertyValue ;
+                            schema1:name "collimation technique" ;
+                            schema1:propertyID xas:collimation ;
+                            schema1:value "none" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "focusing" ;
+                            schema1:propertyID xas:focusing ;
+                            schema1:value "???" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "harmonic_rejection" ;
+                            schema1:propertyID xas:harmonicrejection ;
+                            schema1:value "Rh-coated mirror, detuned" ] ;
+                    schema1:additionalType <https://manual.nexusformat.org/classes/base_classes/NXinstrument.html>,
+                        wd:Q3099911 ;
+                    schema1:identifier "should have a registry with URIs" ;
+                    schema1:name "13-BM-D" ],
+                [ a schema1:Product,
+                        schema1:Thing,
+                        prov:Entity ;
+                    schema1:additionalProperty [ a schema1:PropertyValue ;
+                            schema1:name "Probe" ;
+                            schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-probe-field> ;
+                            schema1:value "x-ray" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "x-ray source" ;
+                            schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-type-field> ;
+                            schema1:value "Synchrotron X-ray Source" ] ;
+                    schema1:additionalType xas:source,
+                        wd:Q3099911 ;
+                    schema1:identifier "should have a registry with URIs" ;
+                    schema1:name "source, made up for this example" ] ;
             schema1:location ex:xasfacility_37yht ;
             schema1:object [ a schema1:Product,
                         schema1:Thing ;
                     schema1:additionalProperty [ a schema1:PropertyValue ;
+                            schema1:name "Porosity" ;
+                            schema1:propertyID xas:porosity ;
+                            schema1:unitText "percent" ;
+                            schema1:value "27" ],
+                        [ a schema1:PropertyValue ;
                             schema1:name "Stoichiometry" ;
                             schema1:propertyID xas:samplechemicalcomposition ;
                             schema1:value "Na2SeO4" ],
@@ -2022,23 +2025,9 @@ xas:487y54 a schema1:Dataset,
                             schema1:propertyID xas:pointgroup ;
                             schema1:value "mm2" ],
                         [ a schema1:PropertyValue ;
-                            schema1:name "Porosity" ;
-                            schema1:propertyID xas:porosity ;
-                            schema1:unitText "percent" ;
-                            schema1:value "27" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "sample mass" ;
-                            schema1:propertyID xas:samplemass ;
-                            schema1:unitText "mg" ;
-                            schema1:value "10" ],
-                        [ a schema1:PropertyValue ;
                             schema1:name "material state" ;
                             schema1:propertyID xas:samplematerial ;
                             schema1:value "solid metal foil" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "Crystal unit cell dimensions" ;
-                            schema1:propertyID xas:sampleunitcell ;
-                            schema1:value "cubic; Z = 4; a = 5.46; V = 162.77" ],
                         [ a schema1:PropertyValue ;
                             schema1:name "parent sample identifier" ;
                             schema1:propertyID xas:parentsample ;
@@ -2046,7 +2035,16 @@ xas:487y54 a schema1:Dataset,
                         [ a schema1:PropertyValue ;
                             schema1:name "samaple preparation method" ;
                             schema1:propertyID xas:samplepreparation ;
-                            schema1:value "powder on tape, 6 layers" ] ;
+                            schema1:value "powder on tape, 6 layers" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "sample mass" ;
+                            schema1:propertyID xas:samplemass ;
+                            schema1:unitText "mg" ;
+                            schema1:value "10" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "Crystal unit cell dimensions" ;
+                            schema1:propertyID xas:sampleunitcell ;
+                            schema1:value "cubic; Z = 4; a = 5.46; V = 162.77" ] ;
                     schema1:additionalType <https://w3id.org/isample/vocabulary/materialsampleobjecttype/materialsample>,
                         "MaterialSample" ;
                     schema1:description "physical properties of sample: ph, eh, volume, porosity, density, concentration, resistivity, viscosity, crystal structure, opacity from xdi list..." ;
@@ -2061,14 +2059,14 @@ ex:xasfacility_37yht a schema1:Place ;
             schema1:unitText "Amps" ;
             schema1:value "120" ],
         [ a schema1:PropertyValue ;
-            schema1:name "X-ray Source" ;
-            schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-type-field> ;
-            schema1:value "APS bending magnet" ],
-        [ a schema1:PropertyValue ;
             schema1:name "Facility energy" ;
             schema1:propertyID xas:facilityenergy ;
             schema1:unitText "GeV" ;
-            schema1:value "7.00" ] ;
+            schema1:value "7.00" ],
+        [ a schema1:PropertyValue ;
+            schema1:name "X-ray Source" ;
+            schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-type-field> ;
+            schema1:value "APS bending magnet" ] ;
     schema1:additionalType xas:facility ;
     schema1:identifier "https://ror.org/aps" ;
     schema1:name "APS" .
@@ -2108,12 +2106,11 @@ xas:ja51-pz63 a schema1:Dataset ;
     schema1:unitText "eV" ;
     cdif:displayLabel "monochromator energy" ;
     cdif:isDefinedByRepresentedVariable <file:///github/workspace/#rv-energy> ;
-    cdif:name "energy" ;
     cdif:physicalDataType "xsd:decimal" ;
     cdif:simpleUnitOfMeasure "eV" .
 
 <file:///github/workspace/#rv-energy> a cdi:RepresentedVariable ;
-    cdif:name "monochromator energy" .
+    schema1:name "monochromator energy" .
 
 <https://ada.org/person/3479> a schema1:Person ;
     schema1:contactPoint [ a schema1:ContactPoint ;
@@ -2128,13 +2125,13 @@ xas:ja51-pz63 a schema1:Dataset ;
 
 <file:///github/workspace/#i0> a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    schema1:alternateName "Monitor intensity" ;
+    schema1:alternateName "Monitor intensity",
+        "i0" ;
     schema1:description "The measured X-ray intensity before it interacts with the sample." ;
     schema1:name "i0 monitor intensity" ;
     schema1:propertyID xas:incidentintensity ;
     schema1:unitText "counts" ;
     cdif:displayLabel "monitor intensity" ;
-    cdif:name "i0" ;
     cdif:physicalDataType "xsd:decimal" ;
     cdif:usesConcept xas:incidentintensity .
 
@@ -2146,7 +2143,6 @@ xas:ja51-pz63 a schema1:Dataset ;
     schema1:propertyID xas:transmittedintensity ;
     schema1:unitText "counts" ;
     cdif:displayLabel "transmission intensity" ;
-    cdif:name "itrans" ;
     cdif:physicalDataType "xsd:decimal" ;
     cdif:usesConcept xas:transmittedintensity .
 
@@ -3188,8 +3184,7 @@ Metadata for an example XAS dataset.
       "cdif:usesConcept": [
         {"@id": "xas:monochromatorenergy"}
       ],
-      "cdif:name": "energy",
-      "cdif:displayLabel": "monochromator energy"
+      "cdif:displayLabel": ["monochromator energy"]
     },
     {
       "@id": "xas:incidentintensity",
@@ -3199,7 +3194,8 @@ Metadata for an example XAS dataset.
       ],
       "schema:name": "i0 monitory intensity",
       "schema:alternateName": [
-        "Monitor intensity"
+        "Monitor intensity",
+        "i0"
       ],
       "schema:description": "missing, definition of what this variable is about (maybe even an iAdopt description)",
       "schema:propertyID": [
@@ -3213,8 +3209,7 @@ Metadata for an example XAS dataset.
       "cdif:usesConcept": [
         {"@id": "xas:incidentintensity"}
       ],
-      "cdif:name": "i0",
-      "cdif:displayLabel": "monitor intensity"
+      "cdif:displayLabel": ["monitor intensity"]
     },
     {
       "@id": "xas:transmittedintensity",
@@ -3238,8 +3233,7 @@ Metadata for an example XAS dataset.
       "cdif:usesConcept": [
         {"@id": "xas:transmittedintensity"}
       ],
-      "cdif:name": "itrans",
-      "cdif:displayLabel": "transmission intensity"
+      "cdif:displayLabel": ["transmission intensity"]
     }
   ],
   "schema:relatedLink": [
@@ -4356,8 +4350,9 @@ Metadata for an example XAS dataset.
           "@id": "xas:monochromatorenergy"
         }
       ],
-      "cdif:name": "energy",
-      "cdif:displayLabel": "monochromator energy"
+      "cdif:displayLabel": [
+        "monochromator energy"
+      ]
     },
     {
       "@id": "xas:incidentintensity",
@@ -4367,7 +4362,8 @@ Metadata for an example XAS dataset.
       ],
       "schema:name": "i0 monitory intensity",
       "schema:alternateName": [
-        "Monitor intensity"
+        "Monitor intensity",
+        "i0"
       ],
       "schema:description": "missing, definition of what this variable is about (maybe even an iAdopt description)",
       "schema:propertyID": [
@@ -4383,8 +4379,9 @@ Metadata for an example XAS dataset.
           "@id": "xas:incidentintensity"
         }
       ],
-      "cdif:name": "i0",
-      "cdif:displayLabel": "monitor intensity"
+      "cdif:displayLabel": [
+        "monitor intensity"
+      ]
     },
     {
       "@id": "xas:transmittedintensity",
@@ -4410,8 +4407,9 @@ Metadata for an example XAS dataset.
           "@id": "xas:transmittedintensity"
         }
       ],
-      "cdif:name": "itrans",
-      "cdif:displayLabel": "transmission intensity"
+      "cdif:displayLabel": [
+        "transmission intensity"
+      ]
     }
   ],
   "schema:relatedLink": [
@@ -4505,19 +4503,19 @@ Metadata for an example XAS dataset.
 
 ex:xasfacility_37yht a schema1:Place ;
     schema1:additionalProperty [ a schema1:PropertyValue ;
-            schema1:name "X-ray Source" ;
-            schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-type-field> ;
-            schema1:value "APS bending magnet" ],
+            schema1:name "Facility current" ;
+            schema1:propertyID xas:facilitycurrent ;
+            schema1:unitText "Amps" ;
+            schema1:value "120" ],
         [ a schema1:PropertyValue ;
             schema1:name "Facility energy" ;
             schema1:propertyID xas:facilityenergy ;
             schema1:unitText "GeV" ;
             schema1:value "7.00" ],
         [ a schema1:PropertyValue ;
-            schema1:name "Facility current" ;
-            schema1:propertyID xas:facilitycurrent ;
-            schema1:unitText "Amps" ;
-            schema1:value "120" ] ;
+            schema1:name "X-ray Source" ;
+            schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-type-field> ;
+            schema1:value "APS bending magnet" ] ;
     schema1:additionalType xas:facility ;
     schema1:identifier "https://ror.org/aps" ;
     schema1:name "APS" .
@@ -4537,14 +4535,14 @@ ex:xasfacility_37yht a schema1:Place ;
 xas:487y54123 a schema1:Dataset,
         schema1:Product ;
     schema1:contributor [ a schema1:Role ;
-            schema1:contributor <https://ror.org/aps> ;
-            schema1:roleName "Facility" ],
-        [ a schema1:Role ;
             schema1:contributor <https://orcid.org/3547ulkj> ;
             schema1:roleName "dataCollector" ],
         [ a schema1:Role ;
             schema1:contributor <https://orcid.org/35735ul> ;
-            schema1:roleName "principleInvestigator" ] ;
+            schema1:roleName "principleInvestigator" ],
+        [ a schema1:Role ;
+            schema1:contributor <https://ror.org/aps> ;
+            schema1:roleName "Facility" ] ;
     schema1:creator ( <https://orcid.org/3547ulkj> ) ;
     schema1:dateModified "2025-06-22" ;
     schema1:datePublished "2025-06-22" ;
@@ -4557,8 +4555,8 @@ xas:487y54123 a schema1:Dataset,
             schema1:encodingFormat "text/plain" ;
             schema1:name "XDI data file for Se K-edge XAS" ;
             cdif:hasPhysicalMapping [ cdif:format "decimal" ;
-                    cdif:formatsInstanceVariable xas:transmittedintensity ;
-                    cdif:index 1 ;
+                    cdif:formatsInstanceVariable xas:incidentintensity ;
+                    cdif:index 2 ;
                     cdif:isRequired true ;
                     cdif:physicalDataType "float64" ],
                 [ cdif:format "decimal" ;
@@ -4567,8 +4565,8 @@ xas:487y54123 a schema1:Dataset,
                     cdif:isRequired true ;
                     cdif:physicalDataType "float64" ],
                 [ cdif:format "decimal" ;
-                    cdif:formatsInstanceVariable xas:incidentintensity ;
-                    cdif:index 2 ;
+                    cdif:formatsInstanceVariable xas:transmittedintensity ;
+                    cdif:index 1 ;
                     cdif:isRequired true ;
                     cdif:physicalDataType "float64" ] ;
             cdif:isFixedWidth true ;
@@ -4588,14 +4586,14 @@ xas:487y54123 a schema1:Dataset,
             schema1:termCode "Se" ] ;
     schema1:license "https://creativecommons.org/publicdomain/zero/1.0/" ;
     schema1:measurementTechnique [ a schema1:DefinedTerm ;
-            schema1:identifier "xas:transmissionMode" ;
-            schema1:inDefinedTermSet "nxs:Field/NXxas/ENTRY/DATA/mode" ;
-            schema1:name "Transmission" ],
-        [ a schema1:DefinedTerm ;
             schema1:identifier "http://purl.org/pan-science/PaNET/PaNET01196" ;
             schema1:inDefinedTermSet "http://purl.org/pan-science/PaNET/PaNET.owl" ;
             schema1:name "X-Ray Absorption Spectroscopy" ;
-            schema1:termCode "XAS" ] ;
+            schema1:termCode "XAS" ],
+        [ a schema1:DefinedTerm ;
+            schema1:identifier "xas:transmissionMode" ;
+            schema1:inDefinedTermSet "nxs:Field/NXxas/ENTRY/DATA/mode" ;
+            schema1:name "Transmission" ] ;
     schema1:name "X-ray absorption spectra for K edge, Iron metal, XDI CDIF example" ;
     schema1:relatedLink [ a schema1:LinkRole ;
             schema1:linkRelationship "projectProposal" ;
@@ -4611,30 +4609,30 @@ xas:487y54123 a schema1:Dataset,
     prov:wasGeneratedBy [ a schema1:Action,
                 prov:Activity ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
-                    schema1:name "Installed Options" ;
-                    schema1:propertyID xas:installedoptions ;
-                    schema1:value "Description of extra equipment installed on the base instrument(?)" ],
+                    schema1:name "Instrument configuration" ;
+                    schema1:propertyID xas:experimentdocumentation ;
+                    schema1:url "http://protocols.io/link/to/calibrationMethod" ;
+                    schema1:value "description of instrument configuration" ],
                 [ a schema1:PropertyValue ;
                     schema1:name "calibration method" ;
                     schema1:propertyID xas:calibrationmethod ;
                     schema1:url "http://protocols.io/link/to/calibrationMethod" ;
                     schema1:value "description of calibration procedure" ],
                 [ a schema1:PropertyValue ;
-                    schema1:name "Instrument configuration" ;
-                    schema1:propertyID xas:experimentdocumentation ;
-                    schema1:url "http://protocols.io/link/to/calibrationMethod" ;
-                    schema1:value "description of instrument configuration" ],
+                    schema1:description "extrinsic properties of measurement environment--temperature, pressure, e-field, mag-field.  have to check magnetic_moment, electrochemical_potential" ;
+                    schema1:name "experiment environment-pressure" ;
+                    schema1:propertyID xas:pressure ;
+                    schema1:unitText "KPa" ;
+                    schema1:value 3567 ],
                 [ a schema1:PropertyValue ;
                     schema1:name "Absorption edge" ;
                     schema1:propertyID xas:edgeenergy ;
                     schema1:unitText "eV" ;
                     schema1:value "12658.0" ],
                 [ a schema1:PropertyValue ;
-                    schema1:description "extrinsic properties of measurement environment--temperature, pressure, e-field, mag-field.  have to check magnetic_moment, electrochemical_potential" ;
-                    schema1:name "experiment environment-pressure" ;
-                    schema1:propertyID xas:pressure ;
-                    schema1:unitText "KPa" ;
-                    schema1:value 3567 ] ;
+                    schema1:name "Installed Options" ;
+                    schema1:propertyID xas:installedoptions ;
+                    schema1:value "Description of extra equipment installed on the base instrument(?)" ] ;
             schema1:additionalType xas:analysisevent ;
             schema1:endTime "2008-04-10T22:14:37" ;
             schema1:identifier "20241111_DSC_NU_OREX-803224-0_1" ;
@@ -4642,18 +4640,69 @@ xas:487y54123 a schema1:Dataset,
                         schema1:Thing,
                         prov:Entity ;
                     schema1:additionalProperty [ a schema1:PropertyValue ;
-                            schema1:name "monitor preset" ;
-                            schema1:propertyID xas:monitorpreset ;
-                            schema1:value "N.A." ],
+                            schema1:name "beam spot size" ;
+                            schema1:propertyID xas:spotsize ;
+                            schema1:unitText "um" ;
+                            schema1:value "500 x 500" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "beamline website" ;
+                            schema1:propertyID xas:website ;
+                            schema1:value "https://www.aps.anl.gov/Beamlines/Directory/13-BM-D" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "collimation technique" ;
+                            schema1:propertyID xas:collimation ;
+                            schema1:value "none" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "detector" ;
+                            schema1:propertyID xas:detectortype ;
+                            schema1:value "Vortex ME4 silicon drift detector" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "energy range" ;
+                            schema1:propertyID xas:energyrange ;
+                            schema1:unitText "keV" ;
+                            schema1:value "4.5 - 27" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "focusing" ;
+                            schema1:propertyID xas:focusing ;
+                            schema1:value "???" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "harmonic_rejection" ;
+                            schema1:propertyID xas:harmonicrejection ;
+                            schema1:value "Rh-coated mirror, detuned" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "photon flux" ;
+                            schema1:propertyID xas:flux ;
+                            schema1:unitText "photons/s" ;
+                            schema1:value "1e11" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "scan mode" ;
+                            schema1:propertyID xas:scanmode ;
+                            schema1:value "step" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:description "delta_E/E" ;
+                            schema1:name "energy resolution" ;
+                            schema1:propertyID xas:energyresolution ;
+                            schema1:value "1e-4" ] ;
+                    schema1:additionalType <https://manual.nexusformat.org/classes/base_classes/NXinstrument.html>,
+                        wd:Q3099911 ;
+                    schema1:identifier "should have a registry with URIs" ;
+                    schema1:name "13-BM-D" ],
+                [ a schema1:Product,
+                        schema1:Thing,
+                        prov:Entity ;
+                    schema1:additionalProperty [ a schema1:PropertyValue ;
+                            schema1:alternateName "incident flux measurement method" ;
+                            schema1:name "detector mode i0" ;
+                            schema1:propertyID xas:detectori0 ;
+                            schema1:value "10cm  N2" ],
                         [ a schema1:PropertyValue ;
                             schema1:name "monitor mode" ;
                             schema1:propertyID xas:monitormode ;
                             schema1:value "monitor" ],
                         [ a schema1:PropertyValue ;
-                            schema1:alternateName "incident flux measurement method" ;
-                            schema1:name "detector mode i0" ;
-                            schema1:propertyID xas:detectori0 ;
-                            schema1:value "10cm  N2" ],
+                            schema1:name "monitor preset" ;
+                            schema1:propertyID xas:monitorpreset ;
+                            schema1:value "N.A." ],
                         [ a schema1:PropertyValue ;
                             schema1:alternateName "transmitted flux measurement method" ;
                             schema1:name "detector mode it" ;
@@ -4666,75 +4715,13 @@ xas:487y54123 a schema1:Dataset,
                         schema1:Thing,
                         prov:Entity ;
                     schema1:additionalProperty [ a schema1:PropertyValue ;
-                            schema1:name "scan mode" ;
-                            schema1:propertyID xas:scanmode ;
-                            schema1:value "step" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "detector" ;
-                            schema1:propertyID xas:detectortype ;
-                            schema1:value "Vortex ME4 silicon drift detector" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "collimation technique" ;
-                            schema1:propertyID xas:collimation ;
-                            schema1:value "none" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "focusing" ;
-                            schema1:propertyID xas:focusing ;
-                            schema1:value "???" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "beamline website" ;
-                            schema1:propertyID xas:website ;
-                            schema1:value "https://www.aps.anl.gov/Beamlines/Directory/13-BM-D" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "beam spot size" ;
-                            schema1:propertyID xas:spotsize ;
-                            schema1:unitText "um" ;
-                            schema1:value "500 x 500" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:description "delta_E/E" ;
-                            schema1:name "energy resolution" ;
-                            schema1:propertyID xas:energyresolution ;
-                            schema1:value "1e-4" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "harmonic_rejection" ;
-                            schema1:propertyID xas:harmonicrejection ;
-                            schema1:value "Rh-coated mirror, detuned" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "energy range" ;
-                            schema1:propertyID xas:energyrange ;
-                            schema1:unitText "keV" ;
-                            schema1:value "4.5 - 27" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "photon flux" ;
-                            schema1:propertyID xas:flux ;
-                            schema1:unitText "photons/s" ;
-                            schema1:value "1e11" ] ;
-                    schema1:additionalType <https://manual.nexusformat.org/classes/base_classes/NXinstrument.html>,
-                        wd:Q3099911 ;
-                    schema1:identifier "should have a registry with URIs" ;
-                    schema1:name "13-BM-D" ],
-                [ a schema1:Product,
-                        schema1:Thing,
-                        prov:Entity ;
-                    schema1:additionalProperty [ a schema1:PropertyValue ;
-                            schema1:name "x-ray source" ;
-                            schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-type-field> ;
-                            schema1:value "Synchrotron X-ray Source" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "Probe" ;
-                            schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-probe-field> ;
-                            schema1:value "x-ray" ] ;
-                    schema1:additionalType xas:source,
-                        wd:Q3099911 ;
-                    schema1:identifier "should have a registry with URIs" ;
-                    schema1:name "source, made up for this example" ],
-                [ a schema1:Product,
-                        schema1:Thing,
-                        prov:Entity ;
-                    schema1:additionalProperty [ a schema1:PropertyValue ;
                             schema1:name "chemical formula" ;
                             schema1:propertyID xas:monochromatorchemicalformula ;
                             schema1:value "Si" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "crystal type" ;
+                            schema1:propertyID xas:monochromatortype ;
+                            schema1:value "missing" ],
                         [ a schema1:PropertyValue ;
                             schema1:name "d-spacing" ;
                             schema1:propertyID xas:dspacing ;
@@ -4743,64 +4730,46 @@ xas:487y54123 a schema1:Dataset,
                         [ a schema1:PropertyValue ;
                             schema1:name "reflection plane (hkl)" ;
                             schema1:propertyID xas:reflectionplane ;
-                            schema1:value "1,1,1" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "crystal type" ;
-                            schema1:propertyID xas:monochromatortype ;
-                            schema1:value "missing" ] ;
+                            schema1:value "1,1,1" ] ;
                     schema1:additionalType xas:xraymonochromator,
                         wd:Q3099911 ;
-                    schema1:name "Si 111" ] ;
+                    schema1:name "Si 111" ],
+                [ a schema1:Product,
+                        schema1:Thing,
+                        prov:Entity ;
+                    schema1:additionalProperty [ a schema1:PropertyValue ;
+                            schema1:name "Probe" ;
+                            schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-probe-field> ;
+                            schema1:value "x-ray" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "x-ray source" ;
+                            schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-type-field> ;
+                            schema1:value "Synchrotron X-ray Source" ] ;
+                    schema1:additionalType xas:source,
+                        wd:Q3099911 ;
+                    schema1:identifier "should have a registry with URIs" ;
+                    schema1:name "source, made up for this example" ] ;
             schema1:location ex:xasfacility_37yht ;
             schema1:object [ a schema1:Product,
                         schema1:Thing ;
                     schema1:additionalProperty [ a schema1:PropertyValue ;
-                            schema1:name "material state" ;
-                            schema1:propertyID xas:samplematerial ;
-                            schema1:value "solid metal foil" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "Crystal unit cell dimensions" ;
-                            schema1:propertyID xas:sampleunitcell ;
-                            schema1:value "cubic; Z = 4; a = 5.46; V = 162.77" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "pH (acidity)" ;
-                            schema1:propertyID xas:ph ;
-                            schema1:value "7.4" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "parent sample identifier" ;
-                            schema1:propertyID xas:parentsample ;
-                            schema1:value "igsn:10.3476/342573" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "samaple preparation method" ;
-                            schema1:propertyID xas:samplepreparation ;
-                            schema1:value "powder on tape, 6 layers" ],
+                            schema1:name "Porosity" ;
+                            schema1:propertyID xas:porosity ;
+                            schema1:unitText "percent" ;
+                            schema1:value 27 ],
                         [ a schema1:PropertyValue ;
                             schema1:name "Stoichiometry" ;
                             schema1:propertyID xas:samplechemicalcomposition ;
                             schema1:value "Na2SeO4" ],
                         [ a schema1:PropertyValue ;
-                            schema1:name "pressure" ;
-                            schema1:propertyID xas:pressure ;
-                            schema1:unitText "Pa" ;
-                            schema1:value "1.013e5" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "resistivity" ;
-                            schema1:propertyID xas:resistivity ;
-                            schema1:unitText "ohm cm" ;
-                            schema1:value "1e6" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "sample preparation (XDI Sample.prep)" ;
-                            schema1:propertyID xas:samplepreparation ;
-                            schema1:value "ground powder pressed to 6-layer tape mount" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "crystal structure" ;
-                            schema1:propertyID xas:samplecrystalstructure ;
-                            schema1:value "cubic" ],
-                        [ a schema1:PropertyValue ;
                             schema1:name "concentration" ;
                             schema1:propertyID xas:concentration ;
                             schema1:unitText "mol/L" ;
                             schema1:value "0.05" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "crystal structure" ;
+                            schema1:propertyID xas:samplecrystalstructure ;
+                            schema1:value "cubic" ],
                         [ a schema1:PropertyValue ;
                             schema1:name "crystallographic point group" ;
                             schema1:propertyID xas:pointgroup ;
@@ -4810,40 +4779,6 @@ xas:487y54123 a schema1:Dataset,
                             schema1:propertyID xas:density ;
                             schema1:unitText "g/cm^3" ;
                             schema1:value "2.20" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "magnetic moment" ;
-                            schema1:propertyID xas:magneticmoment ;
-                            schema1:unitText "Bohr magneton" ;
-                            schema1:value "0" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "viscosity" ;
-                            schema1:propertyID xas:viscosity ;
-                            schema1:value "not applicable (solid)" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "Porosity" ;
-                            schema1:propertyID xas:porosity ;
-                            schema1:unitText "percent" ;
-                            schema1:value 27 ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "sample mass" ;
-                            schema1:propertyID xas:samplemass ;
-                            schema1:unitText "mg" ;
-                            schema1:value "10" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "temperature" ;
-                            schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsample.html#nxsample-temperature-field> ;
-                            schema1:unitText "K" ;
-                            schema1:value "298" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "volume" ;
-                            schema1:propertyID xas:volume ;
-                            schema1:unitText "cm^3" ;
-                            schema1:value "0.005" ],
-                        [ a schema1:PropertyValue ;
-                            schema1:name "magnetic field" ;
-                            schema1:propertyID xas:magneticfield ;
-                            schema1:unitText "T" ;
-                            schema1:value "0" ],
                         [ a schema1:PropertyValue ;
                             schema1:name "electric field" ;
                             schema1:propertyID xas:electricfield ;
@@ -4855,14 +4790,77 @@ xas:487y54123 a schema1:Dataset,
                             schema1:unitText "V" ;
                             schema1:value "0" ],
                         [ a schema1:PropertyValue ;
+                            schema1:name "magnetic field" ;
+                            schema1:propertyID xas:magneticfield ;
+                            schema1:unitText "T" ;
+                            schema1:value "0" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "magnetic moment" ;
+                            schema1:propertyID xas:magneticmoment ;
+                            schema1:unitText "Bohr magneton" ;
+                            schema1:value "0" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "material state" ;
+                            schema1:propertyID xas:samplematerial ;
+                            schema1:value "solid metal foil" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "opacity" ;
+                            schema1:propertyID xas:opacity ;
+                            schema1:value "opaque" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "pH (acidity)" ;
+                            schema1:propertyID xas:ph ;
+                            schema1:value "7.4" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "parent sample identifier" ;
+                            schema1:propertyID xas:parentsample ;
+                            schema1:value "igsn:10.3476/342573" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "pressure" ;
+                            schema1:propertyID xas:pressure ;
+                            schema1:unitText "Pa" ;
+                            schema1:value "1.013e5" ],
+                        [ a schema1:PropertyValue ;
                             schema1:name "redox potential (Eh)" ;
                             schema1:propertyID xas:eh ;
                             schema1:unitText "V" ;
                             schema1:value "0.35" ],
                         [ a schema1:PropertyValue ;
-                            schema1:name "opacity" ;
-                            schema1:propertyID xas:opacity ;
-                            schema1:value "opaque" ] ;
+                            schema1:name "resistivity" ;
+                            schema1:propertyID xas:resistivity ;
+                            schema1:unitText "ohm cm" ;
+                            schema1:value "1e6" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "samaple preparation method" ;
+                            schema1:propertyID xas:samplepreparation ;
+                            schema1:value "powder on tape, 6 layers" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "sample mass" ;
+                            schema1:propertyID xas:samplemass ;
+                            schema1:unitText "mg" ;
+                            schema1:value "10" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "sample preparation (XDI Sample.prep)" ;
+                            schema1:propertyID xas:samplepreparation ;
+                            schema1:value "ground powder pressed to 6-layer tape mount" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "temperature" ;
+                            schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsample.html#nxsample-temperature-field> ;
+                            schema1:unitText "K" ;
+                            schema1:value "298" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "viscosity" ;
+                            schema1:propertyID xas:viscosity ;
+                            schema1:value "not applicable (solid)" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "volume" ;
+                            schema1:propertyID xas:volume ;
+                            schema1:unitText "cm^3" ;
+                            schema1:value "0.005" ],
+                        [ a schema1:PropertyValue ;
+                            schema1:name "Crystal unit cell dimensions" ;
+                            schema1:propertyID xas:sampleunitcell ;
+                            schema1:value "cubic; Z = 4; a = 5.46; V = 162.77" ] ;
                     schema1:additionalType <https://w3id.org/isample/vocabulary/materialsampleobjecttype/materialsample>,
                         "MaterialSample" ;
                     schema1:description "physical properties of sample: ph, eh, volume, porosity, density, concentration, resistivity, viscosity, crystal structure, opacity from xdi list..." ;
@@ -4883,10 +4881,10 @@ xas:ja51-pz63 a schema1:Dataset ;
     schema1:description "metadata about documentation for se_na2so4" .
 
 xas:xdiWideStructure a cdi:WideDataStructure ;
-    cdif:hasDataStructureComponent [ a cdi:MeasureComponent ;
-            cdif:isDefinedByRepresentedVariable xas:incidentintensity ],
-        [ a cdi:IdentifierComponent ;
+    cdif:hasDataStructureComponent [ a cdi:IdentifierComponent ;
             cdif:isDefinedByRepresentedVariable xas:monochromatorenergy ],
+        [ a cdi:MeasureComponent ;
+            cdif:isDefinedByRepresentedVariable xas:incidentintensity ],
         [ a cdi:MeasureComponent ;
             cdif:isDefinedByRepresentedVariable xas:transmittedintensity ] .
 
@@ -4897,14 +4895,14 @@ xas:xdiWideStructure a cdi:WideDataStructure ;
 
 xas:incidentintensity a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    schema1:alternateName "Monitor intensity" ;
+    schema1:alternateName "Monitor intensity",
+        "i0" ;
     schema1:description "missing, definition of what this variable is about (maybe even an iAdopt description)" ;
     schema1:name "i0 monitory intensity" ;
     schema1:propertyID xas:incidentintensity ;
     schema1:unitText "counts" ;
     cdif:displayLabel "monitor intensity" ;
     cdif:identifier "should be URI from nexusFormat organization" ;
-    cdif:name "i0" ;
     cdif:physicalDataType "xsd:decimal" ;
     cdif:usesConcept xas:incidentintensity .
 
@@ -4917,7 +4915,6 @@ xas:monochromatorenergy a cdi:InstanceVariable,
     schema1:unitText "eV" ;
     cdif:displayLabel "monochromator energy" ;
     cdif:identifier "should be URI from nexusFormat organization" ;
-    cdif:name "energy" ;
     cdif:physicalDataType "xsd:decimal" ;
     cdif:simpleUnitOfMeasure "eV" ;
     cdif:usesConcept xas:monochromatorenergy .
@@ -4931,7 +4928,6 @@ xas:transmittedintensity a cdi:InstanceVariable,
     schema1:unitText "counts" ;
     cdif:displayLabel "transmission intensity" ;
     cdif:identifier "should be URI from nexusFormat organization" ;
-    cdif:name "itrans" ;
     cdif:physicalDataType "xsd:decimal" ;
     cdif:usesConcept xas:transmittedintensity .
 
@@ -5037,9 +5033,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/DV/BYSPHH/rv/Column_1",
-              "cdif:name": [
-                "energy"
-              ]
+              "schema:name": "energy"
             }
           },
           {
@@ -5052,9 +5046,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/DV/BYSPHH/rv/Column_2",
-              "cdif:name": [
-                "time"
-              ]
+              "schema:name": "time"
             }
           },
           {
@@ -5067,9 +5059,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/DV/BYSPHH/rv/Column_3",
-              "cdif:name": [
-                "i0"
-              ]
+              "schema:name": "i0"
             }
           },
           {
@@ -5082,9 +5072,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/DV/BYSPHH/rv/Column_4",
-              "cdif:name": [
-                "itrans"
-              ]
+              "schema:name": "itrans"
             }
           }
         ]
@@ -5680,9 +5668,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/DV/BYSPHH/rv/Column_1",
-              "cdif:name": [
-                "energy"
-              ]
+              "schema:name": "energy"
             }
           },
           {
@@ -5695,9 +5681,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/DV/BYSPHH/rv/Column_2",
-              "cdif:name": [
-                "time"
-              ]
+              "schema:name": "time"
             }
           },
           {
@@ -5710,9 +5694,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/DV/BYSPHH/rv/Column_3",
-              "cdif:name": [
-                "i0"
-              ]
+              "schema:name": "i0"
             }
           },
           {
@@ -5725,9 +5707,7 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/DV/BYSPHH/rv/Column_4",
-              "cdif:name": [
-                "itrans"
-              ]
+              "schema:name": "itrans"
             }
           }
         ]
@@ -6233,11 +6213,11 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
     schema1:contributor [ a schema1:Role ;
             schema1:contributor [ a schema1:Person ;
                     schema1:name "Richards, Steve" ] ;
-            schema1:roleName "Creator" ],
+            schema1:roleName "Author" ],
         [ a schema1:Role ;
             schema1:contributor [ a schema1:Person ;
                     schema1:name "Richards, Steve" ] ;
-            schema1:roleName "Author" ],
+            schema1:roleName "Creator" ],
         [ a schema1:Role ;
             schema1:contributor [ a schema1:Organization ;
                     schema1:name "APS" ] ;
@@ -6262,14 +6242,14 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
                     cdif:minimumLength 15 ;
                     cdif:physicalDataType "decimal" ],
                 [ cdif:format "decimal" ;
-                    cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_3> ;
-                    cdif:index 3 ;
+                    cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_2> ;
+                    cdif:index 2 ;
                     cdif:maximumLength 15 ;
                     cdif:minimumLength 15 ;
                     cdif:physicalDataType "decimal" ],
                 [ cdif:format "decimal" ;
-                    cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_2> ;
-                    cdif:index 2 ;
+                    cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_3> ;
+                    cdif:index 3 ;
                     cdif:maximumLength 15 ;
                     cdif:minimumLength 15 ;
                     cdif:physicalDataType "decimal" ],
@@ -6285,9 +6265,6 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
             cdif:skipInitialSpace true ] ;
     schema1:identifier "http://localhost:8080/citation?persistentId=perma:DV/BYSPHH" ;
     schema1:keywords [ a schema1:DefinedTerm ;
-            schema1:inDefinedTermSet "https://data.crossref.org/reports/schemes.html" ;
-            schema1:name "Earth and Environmental Sciences" ],
-        [ a schema1:DefinedTerm ;
             schema1:about "element.edge" ;
             schema1:inDefinedTermSet "https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/dictionary.md" ;
             schema1:name "K-edge" ;
@@ -6297,16 +6274,19 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
             schema1:identifier "http://sweetontology.net/matrElement/Selenium" ;
             schema1:inDefinedTermSet "http://sweetontology.net/matrElement" ;
             schema1:name "Selenium" ;
-            schema1:termCode "Se" ] ;
+            schema1:termCode "Se" ],
+        [ a schema1:DefinedTerm ;
+            schema1:inDefinedTermSet "https://data.crossref.org/reports/schemes.html" ;
+            schema1:name "Earth and Environmental Sciences" ] ;
     schema1:license "http://creativecommons.org/publicdomain/zero/1.0" ;
     schema1:measurementTechnique [ a schema1:DefinedTerm ;
-            schema1:inDefinedTermSet "nxs:Field/NXxas/ENTRY/DATA/mode" ;
-            schema1:name "Transmission" ],
-        [ a schema1:DefinedTerm ;
             schema1:identifier "http://purl.org/pan-science/PaNET/PaNET01196" ;
             schema1:inDefinedTermSet "http://purl.org/pan-science/PaNET/PaNET.owl" ;
             schema1:name "X-Ray Absorption Spectroscopy" ;
-            schema1:termCode "XAS" ] ;
+            schema1:termCode "XAS" ],
+        [ a schema1:DefinedTerm ;
+            schema1:inDefinedTermSet "nxs:Field/NXxas/ENTRY/DATA/mode" ;
+            schema1:name "Transmission" ] ;
     schema1:name "Se_Na2SeO4_rt_01" ;
     schema1:sameAs "https://github.com/CDIF-4-XAS/XAS-CDIF/blob/main/exampleData/Se_Na2SeO4_rt_01.xdi" ;
     schema1:subjectOf <https://example.org/dataset/DV/BYSPHH/metadata> ;
@@ -6346,16 +6326,16 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
     cdif:isDefinedByRepresentedVariable <https://example.org/struct/DV/BYSPHH/rv/Column_4> .
 
 <https://example.org/struct/DV/BYSPHH/rv/Column_1> a cdi:RepresentedVariable ;
-    cdif:name "energy" .
+    schema1:name "energy" .
 
 <https://example.org/struct/DV/BYSPHH/rv/Column_2> a cdi:RepresentedVariable ;
-    cdif:name "time" .
+    schema1:name "time" .
 
 <https://example.org/struct/DV/BYSPHH/rv/Column_3> a cdi:RepresentedVariable ;
-    cdif:name "i0" .
+    schema1:name "i0" .
 
 <https://example.org/struct/DV/BYSPHH/rv/Column_4> a cdi:RepresentedVariable ;
-    cdif:name "itrans" .
+    schema1:name "itrans" .
 
 xas:provevent a schema1:Action,
         prov:Activity ;
@@ -6389,36 +6369,36 @@ xas:provevent a schema1:Action,
                 schema1:Thing,
                 prov:Entity ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
-                    schema1:name "X-ray source" ;
-                    schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-type-field> ;
-                    schema1:value "Synchrotron X-ray Source" ],
-                [ a schema1:PropertyValue ;
-                    schema1:name "Probe" ;
-                    schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-probe-field> ;
-                    schema1:value "x-ray" ] ;
-            schema1:additionalType xas:source,
-                wd:Q3099911 ;
-            schema1:name "APS bending magnet source" ],
-        [ a schema1:Product,
-                schema1:Thing,
-                prov:Entity ;
-            schema1:additionalProperty [ a schema1:PropertyValue ;
                     schema1:name "crystal type" ;
                     schema1:propertyID xas:monochromatortype ;
                     schema1:value "Si" ],
                 [ a schema1:PropertyValue ;
-                    schema1:name "reflection plane" ;
-                    schema1:propertyID xas:reflectionplane ;
-                    schema1:value "1,1,1" ],
-                [ a schema1:PropertyValue ;
                     schema1:name "d-spacing" ;
                     schema1:propertyID xas:dspacing ;
                     schema1:unitText "Angstrom" ;
-                    schema1:value "3.13550" ] ;
+                    schema1:value "3.13550" ],
+                [ a schema1:PropertyValue ;
+                    schema1:name "reflection plane" ;
+                    schema1:propertyID xas:reflectionplane ;
+                    schema1:value "1,1,1" ] ;
             schema1:additionalType xas:xraymonochromator,
                 wd:Q3099911 ;
             schema1:identifier "xas:Mono/Si 111" ;
             schema1:name "Si 111" ],
+        [ a schema1:Product,
+                schema1:Thing,
+                prov:Entity ;
+            schema1:additionalProperty [ a schema1:PropertyValue ;
+                    schema1:name "Probe" ;
+                    schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-probe-field> ;
+                    schema1:value "x-ray" ],
+                [ a schema1:PropertyValue ;
+                    schema1:name "X-ray source" ;
+                    schema1:propertyID <https://manual.nexusformat.org/classes/base_classes/NXsource.html#nxsource-type-field> ;
+                    schema1:value "Synchrotron X-ray Source" ] ;
+            schema1:additionalType xas:source,
+                wd:Q3099911 ;
+            schema1:name "APS bending magnet source" ],
         [ a schema1:Product,
                 schema1:Thing,
                 prov:Entity ;
@@ -6512,7 +6492,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.xasDocument
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.2'
-  dateOfLastChange: '2026-12-11'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

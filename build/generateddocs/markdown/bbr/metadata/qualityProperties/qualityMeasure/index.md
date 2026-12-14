@@ -96,12 +96,9 @@ properties:
     minItems: 1
   dqv:isMeasurementOf:
     description: specify the quality measure that is reported, by name, with an ID
-      ref, or as a Defined Term
-    anyOf:
-    - type: string
-    - description: a resolvable reference to a representation of a quality measure
-      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-    - $ref: '#/$defs/DefinedTerm'
+      ref, or as a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString
+      union since 2026-12-14)
+    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
   dqv:value:
     description: 'The reported result of the quality measure: a string, or a schema:DefinedTerm
       for a result taken from a vocabulary. Not a number (review S49). The measure
@@ -122,7 +119,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.qualityProperties.qualityMeasure
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-10'
+  dateOfLastChange: '2026-12-14'
 
 ```
 
@@ -138,6 +135,7 @@ Links to the schema:
 {
   "@context": {
     "schema": "http://schema.org/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
     "@version": 1.1
   }
 }

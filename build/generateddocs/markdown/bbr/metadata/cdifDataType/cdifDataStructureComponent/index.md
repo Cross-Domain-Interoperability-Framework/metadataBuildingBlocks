@@ -35,9 +35,7 @@ anyOf offers six component types and this example covers one of them.
       "cdi:RepresentedVariable"
     ],
     "@id": "ex:struct/vitalsWide/rv/systolicBP",
-    "cdif:name": [
-      "systolic_bp"
-    ],
+    "schema:name": "systolic_bp",
     "cdif:simpleUnitOfMeasure": "mmHg",
     "cdif:hasIntendedDataType": "xsd:integer"
   }
@@ -72,9 +70,7 @@ anyOf offers six component types and this example covers one of them.
       "cdi:RepresentedVariable"
     ],
     "@id": "ex:struct/vitalsWide/rv/systolicBP",
-    "cdif:name": [
-      "systolic_bp"
-    ],
+    "schema:name": "systolic_bp",
     "cdif:simpleUnitOfMeasure": "mmHg",
     "cdif:hasIntendedDataType": "xsd:integer"
   }
@@ -85,13 +81,14 @@ anyOf offers six component types and this example covers one of them.
 ```ttl
 @prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
+@prefix schema1: <http://schema.org/> .
 
 <https://example.org/struct/vitalsWide/comp/systolicBP> a cdi:MeasureComponent ;
     cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/systolicBP> .
 
 <https://example.org/struct/vitalsWide/rv/systolicBP> a cdi:RepresentedVariable ;
+    schema1:name "systolic_bp" ;
     cdif:hasIntendedDataType "xsd:integer" ;
-    cdif:name "systolic_bp" ;
     cdif:simpleUnitOfMeasure "mmHg" .
 
 
@@ -181,17 +178,12 @@ $defs:
           contains:
             const: cdi:MeasureComponent
           minItems: 1
-        cdif:name:
-          anyOf:
-          - type: string
-          - type: array
-            items:
-              type: string
-            minItems: 1
-          description: Human understandable name (linguistic signifier, word, phrase,
-            or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context
-            provided to specify usage.
-          x-jsonld-id: https://w3id.org/cdif/name
+        schema:name:
+          type: string
+          description: 'Human understandable name (linguistic signifier, word, phrase,
+            or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles,
+            and have context provided to specify usage. Was cdif:name (a string or
+            an array) until 2026-12-14.'
       required:
       - '@type'
   AttributeComponent:
@@ -318,7 +310,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-11'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

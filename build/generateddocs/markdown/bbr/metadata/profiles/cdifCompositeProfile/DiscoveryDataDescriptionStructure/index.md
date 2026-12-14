@@ -134,9 +134,7 @@ elsewhere. The conformsTo array carries the three required URIs
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/vitalsWide/rv/patientId",
-              "cdif:name": [
-                "patient_id"
-              ],
+              "schema:name": "patient_id",
               "cdif:definition": "Pseudonymous patient identifier.",
               "cdif:hasIntendedDataType": "xsd:string"
             }
@@ -151,9 +149,7 @@ elsewhere. The conformsTo array carries the three required URIs
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/vitalsWide/rv/systolicBP",
-              "cdif:name": [
-                "systolic_blood_pressure"
-              ],
+              "schema:name": "systolic_blood_pressure",
               "cdif:simpleUnitOfMeasure": "mmHg",
               "cdif:hasIntendedDataType": "xsd:decimal"
             }
@@ -277,9 +273,7 @@ elsewhere. The conformsTo array carries the three required URIs
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/vitalsWide/rv/patientId",
-              "cdif:name": [
-                "patient_id"
-              ],
+              "schema:name": "patient_id",
               "cdif:definition": "Pseudonymous patient identifier.",
               "cdif:hasIntendedDataType": "xsd:string"
             }
@@ -294,9 +288,7 @@ elsewhere. The conformsTo array carries the three required URIs
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/vitalsWide/rv/systolicBP",
-              "cdif:name": [
-                "systolic_blood_pressure"
-              ],
+              "schema:name": "systolic_blood_pressure",
               "cdif:simpleUnitOfMeasure": "mmHg",
               "cdif:hasIntendedDataType": "xsd:decimal"
             }
@@ -388,13 +380,13 @@ elsewhere. The conformsTo array carries the three required URIs
     cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsWide/rv/systolicBP> .
 
 <https://example.org/struct/vitalsWide/rv/patientId> a cdi:RepresentedVariable ;
+    schema1:name "patient_id" ;
     cdif:definition "Pseudonymous patient identifier." ;
-    cdif:hasIntendedDataType "xsd:string" ;
-    cdif:name "patient_id" .
+    cdif:hasIntendedDataType "xsd:string" .
 
 <https://example.org/struct/vitalsWide/rv/systolicBP> a cdi:RepresentedVariable ;
+    schema1:name "systolic_blood_pressure" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "systolic_blood_pressure" ;
     cdif:simpleUnitOfMeasure "mmHg" .
 
 
@@ -800,9 +792,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/vitalsLong/rv/patientId",
-              "cdif:name": [
-                "patient_id"
-              ],
+              "schema:name": "patient_id",
               "cdif:definition": "Pseudonymous patient identifier.",
               "cdif:hasIntendedDataType": "xsd:string"
             }
@@ -817,9 +807,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "cdi:DescriptorVariable"
               ],
               "@id": "ex:struct/vitalsLong/dv/measureName",
-              "cdif:name": [
-                "measure_name"
-              ],
+              "schema:name": "measure_name",
               "cdif:hasValuesFrom": {
                 "@type": [
                   "cdi:DescriptorValueDomain"
@@ -833,9 +821,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                         "cdi:RepresentedVariable"
                       ],
                       "@id": "ex:struct/vitalsLong/rv/systolicBP",
-                      "cdif:name": [
-                        "systolic_blood_pressure"
-                      ],
+                      "schema:name": "systolic_blood_pressure",
                       "cdif:simpleUnitOfMeasure": "mmHg",
                       "cdif:hasIntendedDataType": "xsd:decimal"
                     }
@@ -847,9 +833,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                         "cdi:RepresentedVariable"
                       ],
                       "@id": "ex:struct/vitalsLong/rv/diastolicBP",
-                      "cdif:name": [
-                        "diastolic_blood_pressure"
-                      ],
+                      "schema:name": "diastolic_blood_pressure",
                       "cdif:simpleUnitOfMeasure": "mmHg",
                       "cdif:hasIntendedDataType": "xsd:decimal"
                     }
@@ -861,9 +845,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                         "cdi:RepresentedVariable"
                       ],
                       "@id": "ex:struct/vitalsLong/rv/heartRate",
-                      "cdif:name": [
-                        "heart_rate"
-                      ],
+                      "schema:name": "heart_rate",
                       "cdif:simpleUnitOfMeasure": "bpm",
                       "cdif:hasIntendedDataType": "xsd:decimal"
                     }
@@ -875,9 +857,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                         "cdi:RepresentedVariable"
                       ],
                       "@id": "ex:struct/vitalsLong/rv/temperatureC",
-                      "cdif:name": [
-                        "body_temperature_celsius"
-                      ],
+                      "schema:name": "body_temperature_celsius",
                       "cdif:simpleUnitOfMeasure": "Cel",
                       "cdif:hasIntendedDataType": "xsd:decimal"
                     }
@@ -899,9 +879,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/vitalsLong/rv/measureValue",
-              "cdif:name": [
-                "measure_value"
-              ],
+              "schema:name": "measure_value",
               "cdif:definition": "Numeric value of the vital sign named by measure_name.",
               "cdif:hasIntendedDataType": "xsd:decimal"
             }
@@ -921,9 +899,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/vitalsLong/rv/observedAt",
-              "cdif:name": [
-                "observed_at"
-              ],
+              "schema:name": "observed_at",
               "cdif:definition": "Timestamp of the observation; qualifies measure_value.",
               "cdif:hasIntendedDataType": "xsd:dateTime"
             }
@@ -1570,9 +1546,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/vitalsLong/rv/patientId",
-              "cdif:name": [
-                "patient_id"
-              ],
+              "schema:name": "patient_id",
               "cdif:definition": "Pseudonymous patient identifier.",
               "cdif:hasIntendedDataType": "xsd:string"
             }
@@ -1587,9 +1561,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "cdi:DescriptorVariable"
               ],
               "@id": "ex:struct/vitalsLong/dv/measureName",
-              "cdif:name": [
-                "measure_name"
-              ],
+              "schema:name": "measure_name",
               "cdif:hasValuesFrom": {
                 "@type": [
                   "cdi:DescriptorValueDomain"
@@ -1603,9 +1575,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                         "cdi:RepresentedVariable"
                       ],
                       "@id": "ex:struct/vitalsLong/rv/systolicBP",
-                      "cdif:name": [
-                        "systolic_blood_pressure"
-                      ],
+                      "schema:name": "systolic_blood_pressure",
                       "cdif:simpleUnitOfMeasure": "mmHg",
                       "cdif:hasIntendedDataType": "xsd:decimal"
                     }
@@ -1617,9 +1587,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                         "cdi:RepresentedVariable"
                       ],
                       "@id": "ex:struct/vitalsLong/rv/diastolicBP",
-                      "cdif:name": [
-                        "diastolic_blood_pressure"
-                      ],
+                      "schema:name": "diastolic_blood_pressure",
                       "cdif:simpleUnitOfMeasure": "mmHg",
                       "cdif:hasIntendedDataType": "xsd:decimal"
                     }
@@ -1631,9 +1599,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                         "cdi:RepresentedVariable"
                       ],
                       "@id": "ex:struct/vitalsLong/rv/heartRate",
-                      "cdif:name": [
-                        "heart_rate"
-                      ],
+                      "schema:name": "heart_rate",
                       "cdif:simpleUnitOfMeasure": "bpm",
                       "cdif:hasIntendedDataType": "xsd:decimal"
                     }
@@ -1645,9 +1611,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                         "cdi:RepresentedVariable"
                       ],
                       "@id": "ex:struct/vitalsLong/rv/temperatureC",
-                      "cdif:name": [
-                        "body_temperature_celsius"
-                      ],
+                      "schema:name": "body_temperature_celsius",
                       "cdif:simpleUnitOfMeasure": "Cel",
                       "cdif:hasIntendedDataType": "xsd:decimal"
                     }
@@ -1669,9 +1633,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/vitalsLong/rv/measureValue",
-              "cdif:name": [
-                "measure_value"
-              ],
+              "schema:name": "measure_value",
               "cdif:definition": "Numeric value of the vital sign named by measure_name.",
               "cdif:hasIntendedDataType": "xsd:decimal"
             }
@@ -1691,9 +1653,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                 "cdi:RepresentedVariable"
               ],
               "@id": "ex:struct/vitalsLong/rv/observedAt",
-              "cdif:name": [
-                "observed_at"
-              ],
+              "schema:name": "observed_at",
               "cdif:definition": "Timestamp of the observation; qualifies measure_value.",
               "cdif:hasIntendedDataType": "xsd:dateTime"
             }
@@ -1973,7 +1933,36 @@ optional Attribute) and its own cdif:PrimaryKey.
     schema1:dateModified "2025-09-15" ;
     schema1:datePublished "2025-10-01" ;
     schema1:description "Time-series of vital sign measurements (heart rate, systolic BP, diastolic BP, temperature) in long format: one row per observation with a descriptor column naming the measure and a reference column holding the value." ;
-    schema1:distribution [ a schema1:WebAPI ;
+    schema1:distribution [ a cdi:PhysicalDataSet,
+                cdi:TabularTextDataSet,
+                schema1:DataDownload ;
+            schema1:contentSize "2.4 MB" ;
+            schema1:contentUrl "https://example.org/downloads/vitals-long.csv" ;
+            schema1:encodingFormat "text/csv" ;
+            schema1:name "vitals-long.csv" ;
+            cdif:characterSet "UTF-8" ;
+            cdif:delimiter "," ;
+            cdif:hasHeader true ;
+            cdif:hasPhysicalMapping [ cdif:format "ISO8601" ;
+                    cdif:formatsInstanceVariable <https://example.org/var/observedAt> ;
+                    cdif:index 3 ;
+                    cdif:physicalDataType "dateTime" ],
+                [ cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable <https://example.org/var/measureValue> ;
+                    cdif:index 2 ;
+                    cdif:physicalDataType "decimal" ],
+                [ cdif:format "string" ;
+                    cdif:formatsInstanceVariable <https://example.org/var/measureName> ;
+                    cdif:index 1 ;
+                    cdif:physicalDataType "string" ],
+                [ cdif:format "string" ;
+                    cdif:formatsInstanceVariable <https://example.org/var/patientId> ;
+                    cdif:index 0 ;
+                    cdif:physicalDataType "string" ] ;
+            cdif:headerRowCount 1 ;
+            cdif:isDelimited true ;
+            cdif:isStructuredBy <https://example.org/struct/vitalsLong> ],
+        [ a schema1:WebAPI ;
             schema1:documentation [ a schema1:CreativeWork,
                         dcat:Relationship ;
                     schema1:name "OpenAPI specification for vitals service" ;
@@ -1982,6 +1971,10 @@ optional Attribute) and its own cdif:PrimaryKey.
             schema1:potentialAction [ a schema1:Action ;
                     schema1:name "Query vitals as long-format CSV" ;
                     schema1:query-input [ a schema1:PropertyValueSpecification ;
+                            schema1:description "Maximum number of observations to return (default 100)." ;
+                            schema1:valueName "limit" ;
+                            schema1:valueRequired false ],
+                        [ a schema1:PropertyValueSpecification ;
                             schema1:description "Response format token (csv only for this example)." ;
                             schema1:valueName "format" ;
                             schema1:valuePattern "csv" ;
@@ -1989,10 +1982,6 @@ optional Attribute) and its own cdif:PrimaryKey.
                         [ a schema1:PropertyValueSpecification ;
                             schema1:description "Starting index for pagination." ;
                             schema1:valueName "offset" ;
-                            schema1:valueRequired false ],
-                        [ a schema1:PropertyValueSpecification ;
-                            schema1:description "Maximum number of observations to return (default 100)." ;
-                            schema1:valueName "limit" ;
                             schema1:valueRequired false ] ;
                     schema1:result [ a cdi:PhysicalDataSet,
                                 cdi:TabularTextDataSet,
@@ -2032,36 +2021,7 @@ optional Attribute) and its own cdif:PrimaryKey.
                     schema1:identifier "https://www.ogc.org/standard/ogcapi-features/" ;
                     schema1:name "OGC API - Features" ;
                     schema1:termCode "ogcapi-features" ] ;
-            schema1:termsOfService "Open access, no authentication required." ],
-        [ a cdi:PhysicalDataSet,
-                cdi:TabularTextDataSet,
-                schema1:DataDownload ;
-            schema1:contentSize "2.4 MB" ;
-            schema1:contentUrl "https://example.org/downloads/vitals-long.csv" ;
-            schema1:encodingFormat "text/csv" ;
-            schema1:name "vitals-long.csv" ;
-            cdif:characterSet "UTF-8" ;
-            cdif:delimiter "," ;
-            cdif:hasHeader true ;
-            cdif:hasPhysicalMapping [ cdif:format "ISO8601" ;
-                    cdif:formatsInstanceVariable <https://example.org/var/observedAt> ;
-                    cdif:index 3 ;
-                    cdif:physicalDataType "dateTime" ],
-                [ cdif:format "decimal" ;
-                    cdif:formatsInstanceVariable <https://example.org/var/measureValue> ;
-                    cdif:index 2 ;
-                    cdif:physicalDataType "decimal" ],
-                [ cdif:format "string" ;
-                    cdif:formatsInstanceVariable <https://example.org/var/measureName> ;
-                    cdif:index 1 ;
-                    cdif:physicalDataType "string" ],
-                [ cdif:format "string" ;
-                    cdif:formatsInstanceVariable <https://example.org/var/patientId> ;
-                    cdif:index 0 ;
-                    cdif:physicalDataType "string" ] ;
-            cdif:headerRowCount 1 ;
-            cdif:isDelimited true ;
-            cdif:isStructuredBy <https://example.org/struct/vitalsLong> ] ;
+            schema1:termsOfService "Open access, no authentication required." ] ;
     schema1:funding <https://example.org/grant/nih-R01-XXXX> ;
     schema1:identifier "https://doi.org/10.1234/vitals-long-2025" ;
     schema1:inLanguage "en" ;
@@ -2156,8 +2116,8 @@ optional Attribute) and its own cdif:PrimaryKey.
     cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/patientId> .
 
 <https://example.org/struct/vitalsLong/dv/measureName> a cdi:DescriptorVariable ;
-    cdif:hasValuesFrom <https://example.org/struct/vitalsLong/vd/measureName> ;
-    cdif:name "measure_name" .
+    schema1:name "measure_name" ;
+    cdif:hasValuesFrom <https://example.org/struct/vitalsLong/vd/measureName> .
 
 <https://example.org/struct/vitalsLong/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
@@ -2171,34 +2131,34 @@ optional Attribute) and its own cdif:PrimaryKey.
             cdif:value 1 ] .
 
 <https://example.org/struct/vitalsLong/rv/diastolicBP> a cdi:RepresentedVariable ;
+    schema1:name "diastolic_blood_pressure" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "diastolic_blood_pressure" ;
     cdif:simpleUnitOfMeasure "mmHg" .
 
 <https://example.org/struct/vitalsLong/rv/heartRate> a cdi:RepresentedVariable ;
+    schema1:name "heart_rate" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "heart_rate" ;
     cdif:simpleUnitOfMeasure "bpm" .
 
 <https://example.org/struct/vitalsLong/rv/systolicBP> a cdi:RepresentedVariable ;
+    schema1:name "systolic_blood_pressure" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "systolic_blood_pressure" ;
     cdif:simpleUnitOfMeasure "mmHg" .
 
 <https://example.org/struct/vitalsLong/rv/temperatureC> a cdi:RepresentedVariable ;
+    schema1:name "body_temperature_celsius" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "body_temperature_celsius" ;
     cdif:simpleUnitOfMeasure "Cel" .
 
 <https://example.org/struct/vitalsLong/vd/measureName> a cdi:DescriptorValueDomain ;
-    cdif:takesValuesFrom [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/systolicBP> ;
-            cdif:value "systolic_bp" ],
+    cdif:takesValuesFrom [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/diastolicBP> ;
+            cdif:value "diastolic_bp" ],
         [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/heartRate> ;
             cdif:value "heart_rate" ],
+        [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/systolicBP> ;
+            cdif:value "systolic_bp" ],
         [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/temperatureC> ;
-            cdif:value "temp_c" ],
-        [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/diastolicBP> ;
-            cdif:value "diastolic_bp" ] .
+            cdif:value "temp_c" ] .
 
 <https://orcid.org/0000-0001-8898-3457> a schema1:Person ;
     schema1:identifier [ a schema1:PropertyValue ;
@@ -2231,19 +2191,19 @@ optional Attribute) and its own cdif:PrimaryKey.
     cdif:hasPrimaryKey <https://example.org/struct/vitalsLong/pk> .
 
 <https://example.org/struct/vitalsLong/rv/measureValue> a cdi:RepresentedVariable ;
+    schema1:name "measure_value" ;
     cdif:definition "Numeric value of the vital sign named by measure_name." ;
-    cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "measure_value" .
+    cdif:hasIntendedDataType "xsd:decimal" .
 
 <https://example.org/struct/vitalsLong/rv/observedAt> a cdi:RepresentedVariable ;
+    schema1:name "observed_at" ;
     cdif:definition "Timestamp of the observation; qualifies measure_value." ;
-    cdif:hasIntendedDataType "xsd:dateTime" ;
-    cdif:name "observed_at" .
+    cdif:hasIntendedDataType "xsd:dateTime" .
 
 <https://example.org/struct/vitalsLong/rv/patientId> a cdi:RepresentedVariable ;
+    schema1:name "patient_id" ;
     cdif:definition "Pseudonymous patient identifier." ;
-    cdif:hasIntendedDataType "xsd:string" ;
-    cdif:name "patient_id" .
+    cdif:hasIntendedDataType "xsd:string" .
 
 <https://ror.org/0171mag52> a schema1:Organization ;
     schema1:identifier [ a schema1:PropertyValue ;
@@ -2305,7 +2265,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.DiscoveryDataDescriptionStructure
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-11'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

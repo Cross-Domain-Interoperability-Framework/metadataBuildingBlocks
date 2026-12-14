@@ -1,5 +1,6 @@
 @prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
+@prefix schema1: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/struct/vitalsLong> a cdi:LongDataStructure ;
@@ -21,8 +22,8 @@
     cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/patientId> .
 
 <https://example.org/struct/vitalsLong/dv/measureName> a cdi:DescriptorVariable ;
-    cdif:hasValuesFrom <https://example.org/struct/vitalsLong/vd/measureName> ;
-    cdif:name "measure_name" .
+    schema1:name "measure_name" ;
+    cdif:hasValuesFrom <https://example.org/struct/vitalsLong/vd/measureName> .
 
 <https://example.org/struct/vitalsLong/pk> a cdif:PrimaryKey ;
     cdif:isComposedOf [ a cdi:ComponentPosition ;
@@ -36,22 +37,22 @@
             cdif:value 1 ] .
 
 <https://example.org/struct/vitalsLong/rv/measureValue> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "measure_value" .
+    schema1:name "measure_value" ;
+    cdif:hasIntendedDataType "xsd:decimal" .
 
 <https://example.org/struct/vitalsLong/rv/observedAt> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:dateTime" ;
-    cdif:name "observed_at" .
+    schema1:name "observed_at" ;
+    cdif:hasIntendedDataType "xsd:dateTime" .
 
 <https://example.org/struct/vitalsLong/rv/patientId> a cdi:RepresentedVariable ;
-    cdif:hasIntendedDataType "xsd:string" ;
-    cdif:name "patient_id" .
+    schema1:name "patient_id" ;
+    cdif:hasIntendedDataType "xsd:string" .
 
 <https://example.org/struct/vitalsLong/vd/measureName> a cdi:DescriptorValueDomain ;
-    cdif:takesValuesFrom [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/systolicBP> ;
-            cdif:value "systolic_bp" ],
-        [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/heartRate> ;
-            cdif:value "heart_rate" ] .
+    cdif:takesValuesFrom [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/heartRate> ;
+            cdif:value "heart_rate" ],
+        [ cdif:isDefinedBy <https://example.org/struct/vitalsLong/rv/systolicBP> ;
+            cdif:value "systolic_bp" ] .
 
 <https://example.org/struct/vitalsLong/comp/measureValue> a cdi:VariableValueComponent ;
     cdif:isDefinedByRepresentedVariable <https://example.org/struct/vitalsLong/rv/measureValue> .

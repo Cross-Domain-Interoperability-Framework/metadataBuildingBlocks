@@ -31,7 +31,7 @@ Each subclass carries the same shape:
 | `@id` | string | Optional IRI for the domain node |
 | `cdif:takesValuesFrom` | anyOf | Inline [cdifEnumerationDomain](../cdifEnumerationDomain/) or `{@id}` reference. The *extensional* specification: the values are the members of a codelist |
 | `cdif:isDescribedBy` | anyOf | Inline `cdi:ValueAndConceptDescription` (see below) or `{@id}` reference. The *intensional* specification: ranges, patterns, classification level, expressions |
-| `cdif:displayLabel` | string | Short human-readable label (multilingual via repeat) |
+| `cdif:displayLabel` | array | Short human-readable label(s), each a plain string or a language-tagged value (`{"@value", "@language"}`) |
 | `cdif:recommendedDataType` | array | One or more `xsd:` type tokens (e.g. `xsd:decimal`, `xsd:date`) drawn from the enum in `$defs/xsdDataType` |
 
 `@type` is required, plus **at least one of** `cdif:takesValuesFrom` or `cdif:recommendedDataType` — a value domain that pins neither an enumeration nor a recommended data type is not informative. Note that `cdif:isDescribedBy` does **not** satisfy that choice on its own.
@@ -959,13 +959,16 @@ $defs:
       cdif:displayLabel:
         type: array
         items:
-          type: string
+          anyOf:
+          - type: string
+          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue
         minItems: 1
         description: 'Human-readable display label(s) for the domain. An array, as
           on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable,
           UnitType); this site and the sentinel domain''s were the only plain strings
           until 2026-12-01 (review F8). The RDF is unchanged: a string and a one-item
-          array give the same triple.'
+          array give the same triple. Each label is a plain string or a language-tagged
+          value ({"@value", "@language"}, accepted since 2026-12-14).'
         x-jsonld-id: https://w3id.org/cdif/displayLabel
       cdif:recommendedDataType:
         type: array
@@ -1014,11 +1017,14 @@ $defs:
       cdif:displayLabel:
         type: array
         items:
-          type: string
+          anyOf:
+          - type: string
+          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue
         minItems: 1
         description: Human-readable display label(s) for the domain (an array since
           2026-12-01, review F8). Repeat for labels with different content, for example,
-          labels with differing length limitations.
+          labels with differing length limitations. Each label is a plain string or
+          a language-tagged value ({"@value", "@language"}, accepted since 2026-12-14).
         x-jsonld-id: https://w3id.org/cdif/displayLabel
       cdif:recommendedDataType:
         type: array
@@ -1194,7 +1200,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifValueDomain
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-10'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

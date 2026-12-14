@@ -101,8 +101,7 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
       "cdif:usesConcept": [
         {"@id": "xas:monochromatorenergy"}
       ],
-      "cdif:name": "energy",
-      "cdif:displayLabel": "monochromator energy"
+      "cdif:displayLabel": ["monochromator energy"]
     },
     {
       "@id": "xas:incidentintensity",
@@ -112,7 +111,8 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
       ],
       "schema:name": "i0 monitory intensity",
       "schema:alternateName": [
-        "Monitor intensity"
+        "Monitor intensity",
+        "i0"
       ],
       "schema:description": "missing, definition of what this variable is about (maybe even an iAdopt description)",
       "schema:propertyID": [
@@ -126,8 +126,7 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
       "cdif:usesConcept": [
         {"@id": "xas:incidentintensity"}
       ],
-      "cdif:name": "i0",
-      "cdif:displayLabel": "monitor intensity"
+      "cdif:displayLabel": ["monitor intensity"]
     }
   ],
   "schema:subjectOf": {
@@ -209,8 +208,9 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
           "@id": "xas:monochromatorenergy"
         }
       ],
-      "cdif:name": "energy",
-      "cdif:displayLabel": "monochromator energy"
+      "cdif:displayLabel": [
+        "monochromator energy"
+      ]
     },
     {
       "@id": "xas:incidentintensity",
@@ -220,7 +220,8 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
       ],
       "schema:name": "i0 monitory intensity",
       "schema:alternateName": [
-        "Monitor intensity"
+        "Monitor intensity",
+        "i0"
       ],
       "schema:description": "missing, definition of what this variable is about (maybe even an iAdopt description)",
       "schema:propertyID": [
@@ -236,8 +237,9 @@ XAS dataset with NXsource and NXmonochromator instrument components, XAS measure
           "@id": "xas:incidentintensity"
         }
       ],
-      "cdif:name": "i0",
-      "cdif:displayLabel": "monitor intensity"
+      "cdif:displayLabel": [
+        "monitor intensity"
+      ]
     }
   ],
   "schema:subjectOf": {
@@ -278,14 +280,14 @@ xas:exampleOptionalFieldsRecord a schema1:Dataset ;
 
 xas:incidentintensity a cdi:InstanceVariable,
         schema1:PropertyValue ;
-    schema1:alternateName "Monitor intensity" ;
+    schema1:alternateName "Monitor intensity",
+        "i0" ;
     schema1:description "missing, definition of what this variable is about (maybe even an iAdopt description)" ;
     schema1:identifier "should be URI from nexusFormat organization" ;
     schema1:name "i0 monitory intensity" ;
     schema1:propertyID xas:incidentintensity ;
     schema1:unitText "counts" ;
     cdif:displayLabel "monitor intensity" ;
-    cdif:name "i0" ;
     cdif:physicalDataType "xsd:decimal" ;
     cdif:usesConcept xas:incidentintensity .
 
@@ -298,7 +300,6 @@ xas:monochromatorenergy a cdi:InstanceVariable,
     schema1:propertyID xas:monochromatorenergy ;
     schema1:unitText "eV" ;
     cdif:displayLabel "monochromator energy" ;
-    cdif:name "energy" ;
     cdif:physicalDataType "xsd:decimal" ;
     cdif:simpleUnitOfMeasure "eV" ;
     cdif:usesConcept xas:monochromatorenergy .
@@ -484,7 +485,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.xasProperties.xasOptional
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.2'
-  dateOfLastChange: '2026-12-11'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

@@ -8,6 +8,478 @@
       "source": {
         "type": "TEST_RESOURCE",
         "requireFail": true,
+        "filename": "_sources/cdifDataType/cdifInstanceVariable/tests/displayLabel-fail.json",
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifInstanceVariable/tests/displayLabel-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using displayLabel-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "displayLabel-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD displayLabel-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "displayLabel-fail.ttl",
+              "size": 6,
+              "isError": false,
+              "message": "Output Turtle displayLabel-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "'Air temperature' is not of type 'array'",
+              "isError": true,
+              "message": "ValidationError: 'Air temperature' is not of type 'array'\n\nFailed validating 'type' in schema['properties']['cdif:displayLabel']:\n    {'type': 'array',\n     'items': {'anyOf': [{'type': 'string'},\n                         {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue'}]},\n     'minItems': 1,\n     'description': 'Human-readable display label(s) for the variable, for '\n                    'when the one plain-string schema:name is not enough: '\n                    'each a plain string or a language-tagged value '\n                    '({\"@value\", \"@language\"}). The same property as a '\n                    \"RepresentedVariable's cdif:displayLabel. Declared \"\n                    'here since 2026-12-14; until then examples carried it '\n                    \"and nothing validated it. A variable's name is \"\n                    'schema:name, not cdif:name.',\n     'x-jsonld-id': 'https://w3id.org/cdif/displayLabel'}\n\nOn instance['cdif:displayLabel']:\n    'Air temperature'"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/cdifDataType/cdifInstanceVariable/rules.shacl",
+              "graph": "@prefix cdif: <https://w3id.org/cdif/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <https://example.org/var/temperature> ;\n            sh:resultMessage \"cdif:physicalDataType is recommended (optional) on a cdi:InstanceVariable; none is given.\" ;\n            sh:resultPath cdif:physicalDataType ;\n            sh:resultSeverity sh:Warning ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"cdif:physicalDataType is recommended (optional) on a cdi:InstanceVariable; none is given.\" ;\n                    sh:minCount 1 ;\n                    sh:path cdif:physicalDataType ;\n                    sh:severity sh:Warning ] ] .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/cdifDataType/cdifInstanceVariable/rules.shacl: 1 warning"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Warning",
+              "focusNode": "https://example.org/var/temperature",
+              "resultPath": "cdif:physicalDataType",
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+              "sourceShape": null,
+              "sourceShapeDescription": "cdifd:CDIFxasInstanceVariableShape/sh:property (path cdif:physicalDataType)",
+              "value": null,
+              "resultMessage": "cdif:physicalDataType is recommended (optional) on a cdi:InstanceVariable; none is given.",
+              "shaclFile": "_sources/cdifDataType/cdifInstanceVariable/rules.shacl",
+              "isError": false,
+              "severity": "warning",
+              "message": "Warning (sh:MinCountConstraintComponent):\n  Source shape: cdifd:CDIFxasInstanceVariableShape/sh:property (path cdif:physicalDataType)\n  Focus node: <https://example.org/var/temperature>\n  Result path: cdif:physicalDataType\n  Message: cdif:physicalDataType is recommended (optional) on a cdi:InstanceVariable; none is given."
+            },
+            {
+              "shaclFile": "_sources/cdifDataType/cdifInstanceVariable/rules.shacl",
+              "focusNodes": {
+                "_:cb55cfb2cab056f59bx0": {
+                  "nodes": []
+                },
+                "_:cb55cfb2cab056f59bx1": {
+                  "nodes": []
+                },
+                "_:cb55cfb2cab056f59bx2": {
+                  "nodes": []
+                },
+                "cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFxasInstanceVariableShape": {
+                  "nodes": [
+                    "<https://example.org/var/temperature>"
+                  ]
+                },
+                "cdifd:InstanceVariableDefinedByRepresentedVariableTypeShape": {
+                  "nodes": [
+                    "<https://example.org/var/temperature>"
+                  ]
+                },
+                "cdifd:InstanceVariableRepresentedVariableExclusivityShape": {
+                  "nodes": []
+                },
+                "cdifd:QualifiesCoherenceShape": {
+                  "nodes": []
+                },
+                "cdifd:QualifiesNotAllowedWithoutAttributeShape": {
+                  "nodes": []
+                },
+                "cdifd:QualifiesRequiredForAttributeShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/cdifDataType/cdifInstanceVariable/rules.shacl:\n - Shape _:cb55cfb2cab056f59bx0: *none*\n - Shape _:cb55cfb2cab056f59bx1: *none*\n - Shape _:cb55cfb2cab056f59bx2: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape: <https://example.org/var/temperature>\n - Shape cdifd:InstanceVariableDefinedByRepresentedVariableTypeShape: <https://example.org/var/temperature>\n - Shape cdifd:InstanceVariableRepresentedVariableExclusivityShape: *none*\n - Shape cdifd:QualifiesCoherenceShape: *none*\n - Shape cdifd:QualifiesNotAllowedWithoutAttributeShape: *none*\n - Shape cdifd:QualifiesRequiredForAttributeShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
+              "focusNodes": {
+                "_:cbdda60e0f4ba24324x0": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x10": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x12": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x1": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x2": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x3": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x5": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x7": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x9": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:cbdda60e0f4ba24324x0: *none*\n - Shape _:cbdda60e0f4ba24324x10: *none*\n - Shape _:cbdda60e0f4ba24324x12: *none*\n - Shape _:cbdda60e0f4ba24324x1: *none*\n - Shape _:cbdda60e0f4ba24324x2: *none*\n - Shape _:cbdda60e0f4ba24324x3: *none*\n - Shape _:cbdda60e0f4ba24324x5: *none*\n - Shape _:cbdda60e0f4ba24324x7: *none*\n - Shape _:cbdda60e0f4ba24324x9: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/identifier/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
+              "focusNodes": {
+                "_:cb79bfa50ec4f98ec2x0": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x12": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x14": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x16": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x1": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x28": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x29": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x4": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x5": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x6": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x7": {
+                  "nodes": []
+                },
+                "cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:AdditionalTypeUriShouldBeIRIShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape": {
+                  "nodes": []
+                },
+                "cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:PropertyIDUriShouldBeIRIShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb79bfa50ec4f98ec2x0: *none*\n - Shape _:cb79bfa50ec4f98ec2x12: *none*\n - Shape _:cb79bfa50ec4f98ec2x14: *none*\n - Shape _:cb79bfa50ec4f98ec2x16: *none*\n - Shape _:cb79bfa50ec4f98ec2x1: *none*\n - Shape _:cb79bfa50ec4f98ec2x28: *none*\n - Shape _:cb79bfa50ec4f98ec2x29: *none*\n - Shape _:cb79bfa50ec4f98ec2x4: *none*\n - Shape _:cb79bfa50ec4f98ec2x5: *none*\n - Shape _:cb79bfa50ec4f98ec2x6: *none*\n - Shape _:cb79bfa50ec4f98ec2x7: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "focusNodes": {
+                "_:cbe1526ea59371c7e7x0": {
+                  "nodes": []
+                },
+                "cdifd:ConceptShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ConceptShape": {
+                  "nodes": []
+                },
+                "cdifd:conceptBroaderNotSelfShape": {
+                  "nodes": []
+                },
+                "cdifd:prefLabelUniqueLangShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:cbe1526ea59371c7e7x0: *none*\n - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:ConceptShape: *none*\n - Shape cdifd:conceptBroaderNotSelfShape: *none*\n - Shape cdifd:prefLabelUniqueLangShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/cdifDataType/cdifStatistics/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/cdifDataType/cdifStatistics/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/cdifDataType/cdifStatistics/rules.shacl",
+              "focusNodes": {
+                "cdifd:cdifCategoryStatisticShape": {
+                  "nodes": []
+                },
+                "cdifd:cdifStatisticsCollectionShape": {
+                  "nodes": []
+                },
+                "cdifd:cdifStatisticsShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/cdifDataType/cdifStatistics/rules.shacl:\n - Shape cdifd:cdifCategoryStatisticShape: *none*\n - Shape cdifd:cdifStatisticsCollectionShape: *none*\n - Shape cdifd:cdifStatisticsShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/variableMeasured/rules.shacl",
+              "graph": "@prefix schema1: <http://schema.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <https://example.org/var/temperature> ;\n            sh:resultMessage \"a variable should carry a schema:propertyID identifying the concept it measures.\" ;\n            sh:resultPath schema1:propertyID ;\n            sh:resultSeverity sh:Warning ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"a variable should carry a schema:propertyID identifying the concept it measures.\" ;\n                    sh:minCount 1 ;\n                    sh:path schema1:propertyID ;\n                    sh:severity sh:Warning ] ],\n        [ a sh:ValidationResult ;\n            sh:focusNode <https://example.org/var/temperature> ;\n            sh:resultMessage \"a variableMeasured should have a text description explaining the variable\" ;\n            sh:resultPath schema1:description ;\n            sh:resultSeverity sh:Info ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"a variableMeasured should have a text description explaining the variable\" ;\n                    sh:minCount 1 ;\n                    sh:minLength 10 ;\n                    sh:path schema1:description ;\n                    sh:severity sh:Info ] ] .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/variableMeasured/rules.shacl: 1 warning, 1 info"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Warning",
+              "focusNode": "https://example.org/var/temperature",
+              "resultPath": "schema1:propertyID",
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+              "sourceShape": null,
+              "sourceShapeDescription": "cdifd:CDIFVariableMeasuredShape/sh:property (path schema1:propertyID)",
+              "value": null,
+              "resultMessage": "a variable should carry a schema:propertyID identifying the concept it measures.",
+              "shaclFile": "_sources/schemaorgProperties/variableMeasured/rules.shacl",
+              "isError": false,
+              "severity": "warning",
+              "message": "Warning (sh:MinCountConstraintComponent):\n  Source shape: cdifd:CDIFVariableMeasuredShape/sh:property (path schema1:propertyID)\n  Focus node: <https://example.org/var/temperature>\n  Result path: schema1:propertyID\n  Message: a variable should carry a schema:propertyID identifying the concept it measures."
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Info",
+              "focusNode": "https://example.org/var/temperature",
+              "resultPath": "schema1:description",
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+              "sourceShape": null,
+              "sourceShapeDescription": "cdifd:CDIFVariableMeasuredShape/sh:property (path schema1:description)",
+              "value": null,
+              "resultMessage": "a variableMeasured should have a text description explaining the variable",
+              "shaclFile": "_sources/schemaorgProperties/variableMeasured/rules.shacl",
+              "isError": false,
+              "severity": "info",
+              "message": "Info (sh:MinCountConstraintComponent):\n  Source shape: cdifd:CDIFVariableMeasuredShape/sh:property (path schema1:description)\n  Focus node: <https://example.org/var/temperature>\n  Result path: schema1:description\n  Message: a variableMeasured should have a text description explaining the variable"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/variableMeasured/rules.shacl",
+              "focusNodes": {
+                "_:cb7530be1240866a16x0": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x10": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x11": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x12": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x15": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x16": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x17": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x18": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x1": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x20": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x21": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x22": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x23": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x2": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x3": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x4": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x5": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x6": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x9": {
+                  "nodes": []
+                },
+                "cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFVariableMeasuredShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/variableMeasured/rules.shacl:\n - Shape _:cb7530be1240866a16x0: *none*\n - Shape _:cb7530be1240866a16x10: *none*\n - Shape _:cb7530be1240866a16x11: *none*\n - Shape _:cb7530be1240866a16x12: *none*\n - Shape _:cb7530be1240866a16x15: *none*\n - Shape _:cb7530be1240866a16x16: *none*\n - Shape _:cb7530be1240866a16x17: *none*\n - Shape _:cb7530be1240866a16x18: *none*\n - Shape _:cb7530be1240866a16x1: *none*\n - Shape _:cb7530be1240866a16x20: *none*\n - Shape _:cb7530be1240866a16x21: *none*\n - Shape _:cb7530be1240866a16x22: *none*\n - Shape _:cb7530be1240866a16x23: *none*\n - Shape _:cb7530be1240866a16x2: *none*\n - Shape _:cb7530be1240866a16x3: *none*\n - Shape _:cb7530be1240866a16x4: *none*\n - Shape _:cb7530be1240866a16x5: *none*\n - Shape _:cb7530be1240866a16x6: *none*\n - Shape _:cb7530be1240866a16x9: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/labeledLink/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/labeledLink/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/labeledLink/rules.shacl",
+              "focusNodes": {
+                "_:cbb95d443b7c594d31x0": {
+                  "nodes": []
+                },
+                "_:cbb95d443b7c594d31x1": {
+                  "nodes": []
+                },
+                "_:cbb95d443b7c594d31x3": {
+                  "nodes": []
+                },
+                "_:cbb95d443b7c594d31x4": {
+                  "nodes": []
+                },
+                "_:cbb95d443b7c594d31x5": {
+                  "nodes": []
+                },
+                "cdifd:CDIFLabeledLinkShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFLabeledLinkUrlValueShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFRelationShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:\n - Shape _:cbb95d443b7c594d31x0: *none*\n - Shape _:cbb95d443b7c594d31x1: *none*\n - Shape _:cbb95d443b7c594d31x3: *none*\n - Shape _:cbb95d443b7c594d31x4: *none*\n - Shape _:cbb95d443b7c594d31x5: *none*\n - Shape cdifd:CDIFLabeledLinkShape: *none*\n - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape: *none*\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
         "filename": "_sources/cdifDataType/cdifInstanceVariable/tests/role-fail.json",
         "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/cdifDataType/cdifInstanceVariable/tests/role-fail.json",
         "language": "json"
@@ -49,7 +521,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "role-fail.ttl",
-              "size": 17,
+              "size": 16,
               "isError": false,
               "message": "Output Turtle role-fail.ttl created"
             }
@@ -98,13 +570,13 @@
             {
               "shaclFile": "_sources/cdifDataType/cdifInstanceVariable/rules.shacl",
               "focusNodes": {
-                "_:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427": {
+                "_:cb55cfb2cab056f59bx0": {
                   "nodes": []
                 },
-                "_:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e": {
+                "_:cb55cfb2cab056f59bx1": {
                   "nodes": []
                 },
-                "_:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e": {
+                "_:cb55cfb2cab056f59bx2": {
                   "nodes": []
                 },
                 "cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first": {
@@ -134,7 +606,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/cdifDataType/cdifInstanceVariable/rules.shacl:\n - Shape _:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427: *none*\n - Shape _:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e: *none*\n - Shape _:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape: xas:monochromatorEnergy\n - Shape cdifd:InstanceVariableDefinedByRepresentedVariableTypeShape: xas:monochromatorEnergy\n - Shape cdifd:InstanceVariableRepresentedVariableExclusivityShape: *none*\n - Shape cdifd:QualifiesCoherenceShape: *none*\n - Shape cdifd:QualifiesNotAllowedWithoutAttributeShape: *none*\n - Shape cdifd:QualifiesRequiredForAttributeShape: *none*\n"
+              "message": "Focus nodes for _sources/cdifDataType/cdifInstanceVariable/rules.shacl:\n - Shape _:cb55cfb2cab056f59bx0: *none*\n - Shape _:cb55cfb2cab056f59bx1: *none*\n - Shape _:cb55cfb2cab056f59bx2: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape: xas:monochromatorEnergy\n - Shape cdifd:InstanceVariableDefinedByRepresentedVariableTypeShape: xas:monochromatorEnergy\n - Shape cdifd:InstanceVariableRepresentedVariableExclusivityShape: *none*\n - Shape cdifd:QualifiesCoherenceShape: *none*\n - Shape cdifd:QualifiesNotAllowedWithoutAttributeShape: *none*\n - Shape cdifd:QualifiesRequiredForAttributeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -146,31 +618,31 @@
             {
               "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
               "focusNodes": {
-                "_:cb1285e86bf2ed9a72086ac4f353339a72abe0c59efa9ab89d3c54da6423e3dac77": {
+                "_:cbdda60e0f4ba24324x0": {
                   "nodes": []
                 },
-                "_:cb139418ea72111e8e1ac1b43e25195f3fb304b92ffab1ecad48b27ec84caefbc7e": {
+                "_:cbdda60e0f4ba24324x10": {
                   "nodes": []
                 },
-                "_:cb153df3d4cb9879a432c545dd62eb4ea91c0eb54801fff393b767796b20dcaf56e": {
+                "_:cbdda60e0f4ba24324x12": {
                   "nodes": []
                 },
-                "_:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94": {
+                "_:cbdda60e0f4ba24324x1": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cbdda60e0f4ba24324x2": {
                   "nodes": []
                 },
-                "_:cb1a88c984ef62571e1db07199f4873b192117ae855ac0ecc65b8768d6d368d590d": {
+                "_:cbdda60e0f4ba24324x3": {
                   "nodes": []
                 },
-                "_:cb22a4c98d9e0b02eafd39331c6b4b8ed5c1f42cdd3bff95b005e5fe5de25d2bc6": {
+                "_:cbdda60e0f4ba24324x5": {
                   "nodes": []
                 },
-                "_:cb8e4156f582d3d228947db38d8c7e06d3eb26b76940d30c6849e2a7486ea4631a": {
+                "_:cbdda60e0f4ba24324x7": {
                   "nodes": []
                 },
-                "_:cbfac25052f08e734626f5f0c8f961d98bf6e095ebd71878d58defc9cf60568d30": {
+                "_:cbdda60e0f4ba24324x9": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
@@ -187,7 +659,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:cb1285e86bf2ed9a72086ac4f353339a72abe0c59efa9ab89d3c54da6423e3dac77: *none*\n - Shape _:cb139418ea72111e8e1ac1b43e25195f3fb304b92ffab1ecad48b27ec84caefbc7e: *none*\n - Shape _:cb153df3d4cb9879a432c545dd62eb4ea91c0eb54801fff393b767796b20dcaf56e: *none*\n - Shape _:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1a88c984ef62571e1db07199f4873b192117ae855ac0ecc65b8768d6d368d590d: *none*\n - Shape _:cb22a4c98d9e0b02eafd39331c6b4b8ed5c1f42cdd3bff95b005e5fe5de25d2bc6: *none*\n - Shape _:cb8e4156f582d3d228947db38d8c7e06d3eb26b76940d30c6849e2a7486ea4631a: *none*\n - Shape _:cbfac25052f08e734626f5f0c8f961d98bf6e095ebd71878d58defc9cf60568d30: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:cbdda60e0f4ba24324x0: *none*\n - Shape _:cbdda60e0f4ba24324x10: *none*\n - Shape _:cbdda60e0f4ba24324x12: *none*\n - Shape _:cbdda60e0f4ba24324x1: *none*\n - Shape _:cbdda60e0f4ba24324x2: *none*\n - Shape _:cbdda60e0f4ba24324x3: *none*\n - Shape _:cbdda60e0f4ba24324x5: *none*\n - Shape _:cbdda60e0f4ba24324x7: *none*\n - Shape _:cbdda60e0f4ba24324x9: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -199,37 +671,37 @@
             {
               "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
               "focusNodes": {
-                "_:cb13078030a88dc4c1fa658a27f4131275abef27b1f5d9d36c9dc4fe964d410c2b9": {
+                "_:cb79bfa50ec4f98ec2x0": {
                   "nodes": []
                 },
-                "_:cb14cc30b1c01d3c973e289172cb27dbfa0751773fb97572c9eb9945b649f6c5837": {
+                "_:cb79bfa50ec4f98ec2x12": {
                   "nodes": []
                 },
-                "_:cb158f9d94ad6b2a3e22b77885455c592c1c89dad4e38a5ed629ac5a54c97348a6e": {
+                "_:cb79bfa50ec4f98ec2x14": {
                   "nodes": []
                 },
-                "_:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d": {
+                "_:cb79bfa50ec4f98ec2x16": {
                   "nodes": []
                 },
-                "_:cb1881c8c91c344e7198d8d67cd870a0813e962ff854c0bc8dac3beeea343eef9fd": {
+                "_:cb79bfa50ec4f98ec2x1": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cb79bfa50ec4f98ec2x28": {
                   "nodes": []
                 },
-                "_:cb1b727f1c4274dea05e2afcfe146557529247a54019eff4ffaee488b00c5e788ec": {
+                "_:cb79bfa50ec4f98ec2x29": {
                   "nodes": []
                 },
-                "_:cb1fd303ade1349fad93973ee5598decc46fb8accafd5226124a63b8c037d63fcf6": {
+                "_:cb79bfa50ec4f98ec2x4": {
                   "nodes": []
                 },
-                "_:cb8177a0ee5595e99e53f8d676180c274daa6c453f3f6123e35cc1e0f099a3851c": {
+                "_:cb79bfa50ec4f98ec2x5": {
                   "nodes": []
                 },
-                "_:cb954fcd2d2bd0e534f4fd9102eb100ff2f617e2530282a409355ee265bcb1a6c3": {
+                "_:cb79bfa50ec4f98ec2x6": {
                   "nodes": []
                 },
-                "_:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe": {
+                "_:cb79bfa50ec4f98ec2x7": {
                   "nodes": []
                 },
                 "cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first": {
@@ -272,7 +744,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb13078030a88dc4c1fa658a27f4131275abef27b1f5d9d36c9dc4fe964d410c2b9: *none*\n - Shape _:cb14cc30b1c01d3c973e289172cb27dbfa0751773fb97572c9eb9945b649f6c5837: *none*\n - Shape _:cb158f9d94ad6b2a3e22b77885455c592c1c89dad4e38a5ed629ac5a54c97348a6e: *none*\n - Shape _:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d: *none*\n - Shape _:cb1881c8c91c344e7198d8d67cd870a0813e962ff854c0bc8dac3beeea343eef9fd: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1b727f1c4274dea05e2afcfe146557529247a54019eff4ffaee488b00c5e788ec: *none*\n - Shape _:cb1fd303ade1349fad93973ee5598decc46fb8accafd5226124a63b8c037d63fcf6: *none*\n - Shape _:cb8177a0ee5595e99e53f8d676180c274daa6c453f3f6123e35cc1e0f099a3851c: *none*\n - Shape _:cb954fcd2d2bd0e534f4fd9102eb100ff2f617e2530282a409355ee265bcb1a6c3: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: xas:monochromatorEnergyConcept\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb79bfa50ec4f98ec2x0: *none*\n - Shape _:cb79bfa50ec4f98ec2x12: *none*\n - Shape _:cb79bfa50ec4f98ec2x14: *none*\n - Shape _:cb79bfa50ec4f98ec2x16: *none*\n - Shape _:cb79bfa50ec4f98ec2x1: *none*\n - Shape _:cb79bfa50ec4f98ec2x28: *none*\n - Shape _:cb79bfa50ec4f98ec2x29: *none*\n - Shape _:cb79bfa50ec4f98ec2x4: *none*\n - Shape _:cb79bfa50ec4f98ec2x5: *none*\n - Shape _:cb79bfa50ec4f98ec2x6: *none*\n - Shape _:cb79bfa50ec4f98ec2x7: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: xas:monochromatorEnergyConcept\n"
             },
             {
               "op": "shacl-report",
@@ -284,7 +756,7 @@
             {
               "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
               "focusNodes": {
-                "_:cb7cc158bc22eae6daae97393eb467fa1bb437e8a3775a123fff8e946338f6cfc2": {
+                "_:cbe1526ea59371c7e7x0": {
                   "nodes": []
                 },
                 "cdifd:ConceptShape/sh:property/sh:or/rdf:first": {
@@ -301,7 +773,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:cb7cc158bc22eae6daae97393eb467fa1bb437e8a3775a123fff8e946338f6cfc2: *none*\n - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:ConceptShape: *none*\n - Shape cdifd:conceptBroaderNotSelfShape: *none*\n - Shape cdifd:prefLabelUniqueLangShape: *none*\n"
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:cbe1526ea59371c7e7x0: *none*\n - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:ConceptShape: *none*\n - Shape cdifd:conceptBroaderNotSelfShape: *none*\n - Shape cdifd:prefLabelUniqueLangShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -336,55 +808,61 @@
             {
               "shaclFile": "_sources/schemaorgProperties/variableMeasured/rules.shacl",
               "focusNodes": {
-                "_:cb11617b6d91da58c07671dfb741d69bf120281cdf48ed78a48401df9a98606e61c": {
+                "_:cb7530be1240866a16x0": {
                   "nodes": []
                 },
-                "_:cb12c66a0155f14df0d20a9bf8d67fd2dfdeaac07faead41580398336b21402dc72": {
+                "_:cb7530be1240866a16x10": {
                   "nodes": []
                 },
-                "_:cb13bcd9b3accf6b82159babd52e9d91b9c7a85e1330e8012bfcad585405a2f749e": {
+                "_:cb7530be1240866a16x11": {
                   "nodes": []
                 },
-                "_:cb15323dd835c6bacd37be085e74279cde516018557fa1fd575f2b3559824222d6b": {
+                "_:cb7530be1240866a16x12": {
                   "nodes": []
                 },
-                "_:cb15666788007d3a8cec240265878b366a1ef4b03c99af6d87e86ce83cb53641522": {
+                "_:cb7530be1240866a16x15": {
                   "nodes": []
                 },
-                "_:cb1647fb6c1c99652df64430ffd71f32bab5b1262c391f38dab406f718ab8574a93": {
+                "_:cb7530be1240866a16x16": {
                   "nodes": []
                 },
-                "_:cb1691d3bce3ca0242fd5b52c3f1fa2f7b15b017cc0b1157c33facabd32297a21dc": {
+                "_:cb7530be1240866a16x17": {
                   "nodes": []
                 },
-                "_:cb198fa12e5079632e26da37700fe7714d5542252f971649e7d5cba52f2cae47eb6": {
+                "_:cb7530be1240866a16x18": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cb7530be1240866a16x1": {
                   "nodes": []
                 },
-                "_:cb1ab5ad520d4b51dd8ec3d416457cee02e471947f870e4b592c69a983a287850a9": {
+                "_:cb7530be1240866a16x20": {
                   "nodes": []
                 },
-                "_:cb1f2554716cc77e08f7f6563374b7a34894fec1bd197156e47b717f9c87e2c69b8": {
+                "_:cb7530be1240866a16x21": {
                   "nodes": []
                 },
-                "_:cb23cb56cefac847d5707eaa7c5daca9055f873e3e4baf6524ffc75465caa6e007c": {
+                "_:cb7530be1240866a16x22": {
                   "nodes": []
                 },
-                "_:cb28064fe44cfe07775313230fb2c60ea3301d3ca754f3963fdb411df8504784ca9": {
+                "_:cb7530be1240866a16x23": {
                   "nodes": []
                 },
-                "_:cbcb7d9b6a2f5fb4b70de589723bb4ed05b33d0ba1000f3e38e54975f8de7e8597": {
+                "_:cb7530be1240866a16x2": {
                   "nodes": []
                 },
-                "_:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe": {
+                "_:cb7530be1240866a16x3": {
                   "nodes": []
                 },
-                "_:cbdbfc41f93f21e08faf55d9afb37747eda91cbb26173ab908d8985b3bb34788c3": {
+                "_:cb7530be1240866a16x4": {
                   "nodes": []
                 },
-                "_:cbe949ab72dd430dc7833f85b1bd059c81971a8258ddecd2e8410252af63365edd": {
+                "_:cb7530be1240866a16x5": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x6": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x9": {
                   "nodes": []
                 },
                 "cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first": {
@@ -395,7 +873,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/variableMeasured/rules.shacl:\n - Shape _:cb11617b6d91da58c07671dfb741d69bf120281cdf48ed78a48401df9a98606e61c: *none*\n - Shape _:cb12c66a0155f14df0d20a9bf8d67fd2dfdeaac07faead41580398336b21402dc72: *none*\n - Shape _:cb13bcd9b3accf6b82159babd52e9d91b9c7a85e1330e8012bfcad585405a2f749e: *none*\n - Shape _:cb15323dd835c6bacd37be085e74279cde516018557fa1fd575f2b3559824222d6b: *none*\n - Shape _:cb15666788007d3a8cec240265878b366a1ef4b03c99af6d87e86ce83cb53641522: *none*\n - Shape _:cb1647fb6c1c99652df64430ffd71f32bab5b1262c391f38dab406f718ab8574a93: *none*\n - Shape _:cb1691d3bce3ca0242fd5b52c3f1fa2f7b15b017cc0b1157c33facabd32297a21dc: *none*\n - Shape _:cb198fa12e5079632e26da37700fe7714d5542252f971649e7d5cba52f2cae47eb6: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1ab5ad520d4b51dd8ec3d416457cee02e471947f870e4b592c69a983a287850a9: *none*\n - Shape _:cb1f2554716cc77e08f7f6563374b7a34894fec1bd197156e47b717f9c87e2c69b8: *none*\n - Shape _:cb23cb56cefac847d5707eaa7c5daca9055f873e3e4baf6524ffc75465caa6e007c: *none*\n - Shape _:cb28064fe44cfe07775313230fb2c60ea3301d3ca754f3963fdb411df8504784ca9: *none*\n - Shape _:cbcb7d9b6a2f5fb4b70de589723bb4ed05b33d0ba1000f3e38e54975f8de7e8597: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape _:cbdbfc41f93f21e08faf55d9afb37747eda91cbb26173ab908d8985b3bb34788c3: *none*\n - Shape _:cbe949ab72dd430dc7833f85b1bd059c81971a8258ddecd2e8410252af63365edd: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/variableMeasured/rules.shacl:\n - Shape _:cb7530be1240866a16x0: *none*\n - Shape _:cb7530be1240866a16x10: *none*\n - Shape _:cb7530be1240866a16x11: *none*\n - Shape _:cb7530be1240866a16x12: *none*\n - Shape _:cb7530be1240866a16x15: *none*\n - Shape _:cb7530be1240866a16x16: *none*\n - Shape _:cb7530be1240866a16x17: *none*\n - Shape _:cb7530be1240866a16x18: *none*\n - Shape _:cb7530be1240866a16x1: *none*\n - Shape _:cb7530be1240866a16x20: *none*\n - Shape _:cb7530be1240866a16x21: *none*\n - Shape _:cb7530be1240866a16x22: *none*\n - Shape _:cb7530be1240866a16x23: *none*\n - Shape _:cb7530be1240866a16x2: *none*\n - Shape _:cb7530be1240866a16x3: *none*\n - Shape _:cb7530be1240866a16x4: *none*\n - Shape _:cb7530be1240866a16x5: *none*\n - Shape _:cb7530be1240866a16x6: *none*\n - Shape _:cb7530be1240866a16x9: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -407,19 +885,19 @@
             {
               "shaclFile": "_sources/schemaorgProperties/labeledLink/rules.shacl",
               "focusNodes": {
-                "_:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94": {
+                "_:cbb95d443b7c594d31x0": {
                   "nodes": []
                 },
-                "_:cb2299819ed0eb58e0d0f8e2b4e630593f2f7ab0cd99e0b4fe9f5f3ffd538b983dd": {
+                "_:cbb95d443b7c594d31x1": {
                   "nodes": []
                 },
-                "_:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427": {
+                "_:cbb95d443b7c594d31x3": {
                   "nodes": []
                 },
-                "_:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e": {
+                "_:cbb95d443b7c594d31x4": {
                   "nodes": []
                 },
-                "_:cbae1adc53ca0896bf94111afdd8851f0f1e3ab2b11827002645fa71483eb01a38": {
+                "_:cbb95d443b7c594d31x5": {
                   "nodes": []
                 },
                 "cdifd:CDIFLabeledLinkShape": {
@@ -436,7 +914,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:\n - Shape _:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94: *none*\n - Shape _:cb2299819ed0eb58e0d0f8e2b4e630593f2f7ab0cd99e0b4fe9f5f3ffd538b983dd: *none*\n - Shape _:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427: *none*\n - Shape _:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e: *none*\n - Shape _:cbae1adc53ca0896bf94111afdd8851f0f1e3ab2b11827002645fa71483eb01a38: *none*\n - Shape cdifd:CDIFLabeledLinkShape: *none*\n - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:\n - Shape _:cbb95d443b7c594d31x0: *none*\n - Shape _:cbb95d443b7c594d31x1: *none*\n - Shape _:cbb95d443b7c594d31x3: *none*\n - Shape _:cbb95d443b7c594d31x4: *none*\n - Shape _:cbb95d443b7c594d31x5: *none*\n - Shape cdifd:CDIFLabeledLinkShape: *none*\n - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape: *none*\n"
             }
           ]
         }
@@ -487,7 +965,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "simpleUnitOfMeasure-fail.ttl",
-              "size": 17,
+              "size": 16,
               "isError": false,
               "message": "Output Turtle simpleUnitOfMeasure-fail.ttl created"
             }
@@ -536,13 +1014,13 @@
             {
               "shaclFile": "_sources/cdifDataType/cdifInstanceVariable/rules.shacl",
               "focusNodes": {
-                "_:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427": {
+                "_:cb55cfb2cab056f59bx0": {
                   "nodes": []
                 },
-                "_:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e": {
+                "_:cb55cfb2cab056f59bx1": {
                   "nodes": []
                 },
-                "_:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e": {
+                "_:cb55cfb2cab056f59bx2": {
                   "nodes": []
                 },
                 "cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first": {
@@ -572,7 +1050,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/cdifDataType/cdifInstanceVariable/rules.shacl:\n - Shape _:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427: *none*\n - Shape _:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e: *none*\n - Shape _:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape: xas:monochromatorEnergy\n - Shape cdifd:InstanceVariableDefinedByRepresentedVariableTypeShape: xas:monochromatorEnergy\n - Shape cdifd:InstanceVariableRepresentedVariableExclusivityShape: *none*\n - Shape cdifd:QualifiesCoherenceShape: *none*\n - Shape cdifd:QualifiesNotAllowedWithoutAttributeShape: *none*\n - Shape cdifd:QualifiesRequiredForAttributeShape: *none*\n"
+              "message": "Focus nodes for _sources/cdifDataType/cdifInstanceVariable/rules.shacl:\n - Shape _:cb55cfb2cab056f59bx0: *none*\n - Shape _:cb55cfb2cab056f59bx1: *none*\n - Shape _:cb55cfb2cab056f59bx2: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape: xas:monochromatorEnergy\n - Shape cdifd:InstanceVariableDefinedByRepresentedVariableTypeShape: xas:monochromatorEnergy\n - Shape cdifd:InstanceVariableRepresentedVariableExclusivityShape: *none*\n - Shape cdifd:QualifiesCoherenceShape: *none*\n - Shape cdifd:QualifiesNotAllowedWithoutAttributeShape: *none*\n - Shape cdifd:QualifiesRequiredForAttributeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -584,31 +1062,31 @@
             {
               "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
               "focusNodes": {
-                "_:cb1285e86bf2ed9a72086ac4f353339a72abe0c59efa9ab89d3c54da6423e3dac77": {
+                "_:cbdda60e0f4ba24324x0": {
                   "nodes": []
                 },
-                "_:cb139418ea72111e8e1ac1b43e25195f3fb304b92ffab1ecad48b27ec84caefbc7e": {
+                "_:cbdda60e0f4ba24324x10": {
                   "nodes": []
                 },
-                "_:cb153df3d4cb9879a432c545dd62eb4ea91c0eb54801fff393b767796b20dcaf56e": {
+                "_:cbdda60e0f4ba24324x12": {
                   "nodes": []
                 },
-                "_:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94": {
+                "_:cbdda60e0f4ba24324x1": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cbdda60e0f4ba24324x2": {
                   "nodes": []
                 },
-                "_:cb1a88c984ef62571e1db07199f4873b192117ae855ac0ecc65b8768d6d368d590d": {
+                "_:cbdda60e0f4ba24324x3": {
                   "nodes": []
                 },
-                "_:cb22a4c98d9e0b02eafd39331c6b4b8ed5c1f42cdd3bff95b005e5fe5de25d2bc6": {
+                "_:cbdda60e0f4ba24324x5": {
                   "nodes": []
                 },
-                "_:cb8e4156f582d3d228947db38d8c7e06d3eb26b76940d30c6849e2a7486ea4631a": {
+                "_:cbdda60e0f4ba24324x7": {
                   "nodes": []
                 },
-                "_:cbfac25052f08e734626f5f0c8f961d98bf6e095ebd71878d58defc9cf60568d30": {
+                "_:cbdda60e0f4ba24324x9": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
@@ -625,7 +1103,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:cb1285e86bf2ed9a72086ac4f353339a72abe0c59efa9ab89d3c54da6423e3dac77: *none*\n - Shape _:cb139418ea72111e8e1ac1b43e25195f3fb304b92ffab1ecad48b27ec84caefbc7e: *none*\n - Shape _:cb153df3d4cb9879a432c545dd62eb4ea91c0eb54801fff393b767796b20dcaf56e: *none*\n - Shape _:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1a88c984ef62571e1db07199f4873b192117ae855ac0ecc65b8768d6d368d590d: *none*\n - Shape _:cb22a4c98d9e0b02eafd39331c6b4b8ed5c1f42cdd3bff95b005e5fe5de25d2bc6: *none*\n - Shape _:cb8e4156f582d3d228947db38d8c7e06d3eb26b76940d30c6849e2a7486ea4631a: *none*\n - Shape _:cbfac25052f08e734626f5f0c8f961d98bf6e095ebd71878d58defc9cf60568d30: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:cbdda60e0f4ba24324x0: *none*\n - Shape _:cbdda60e0f4ba24324x10: *none*\n - Shape _:cbdda60e0f4ba24324x12: *none*\n - Shape _:cbdda60e0f4ba24324x1: *none*\n - Shape _:cbdda60e0f4ba24324x2: *none*\n - Shape _:cbdda60e0f4ba24324x3: *none*\n - Shape _:cbdda60e0f4ba24324x5: *none*\n - Shape _:cbdda60e0f4ba24324x7: *none*\n - Shape _:cbdda60e0f4ba24324x9: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -637,37 +1115,37 @@
             {
               "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
               "focusNodes": {
-                "_:cb13078030a88dc4c1fa658a27f4131275abef27b1f5d9d36c9dc4fe964d410c2b9": {
+                "_:cb79bfa50ec4f98ec2x0": {
                   "nodes": []
                 },
-                "_:cb14cc30b1c01d3c973e289172cb27dbfa0751773fb97572c9eb9945b649f6c5837": {
+                "_:cb79bfa50ec4f98ec2x12": {
                   "nodes": []
                 },
-                "_:cb158f9d94ad6b2a3e22b77885455c592c1c89dad4e38a5ed629ac5a54c97348a6e": {
+                "_:cb79bfa50ec4f98ec2x14": {
                   "nodes": []
                 },
-                "_:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d": {
+                "_:cb79bfa50ec4f98ec2x16": {
                   "nodes": []
                 },
-                "_:cb1881c8c91c344e7198d8d67cd870a0813e962ff854c0bc8dac3beeea343eef9fd": {
+                "_:cb79bfa50ec4f98ec2x1": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cb79bfa50ec4f98ec2x28": {
                   "nodes": []
                 },
-                "_:cb1b727f1c4274dea05e2afcfe146557529247a54019eff4ffaee488b00c5e788ec": {
+                "_:cb79bfa50ec4f98ec2x29": {
                   "nodes": []
                 },
-                "_:cb1fd303ade1349fad93973ee5598decc46fb8accafd5226124a63b8c037d63fcf6": {
+                "_:cb79bfa50ec4f98ec2x4": {
                   "nodes": []
                 },
-                "_:cb8177a0ee5595e99e53f8d676180c274daa6c453f3f6123e35cc1e0f099a3851c": {
+                "_:cb79bfa50ec4f98ec2x5": {
                   "nodes": []
                 },
-                "_:cb954fcd2d2bd0e534f4fd9102eb100ff2f617e2530282a409355ee265bcb1a6c3": {
+                "_:cb79bfa50ec4f98ec2x6": {
                   "nodes": []
                 },
-                "_:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe": {
+                "_:cb79bfa50ec4f98ec2x7": {
                   "nodes": []
                 },
                 "cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first": {
@@ -710,7 +1188,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb13078030a88dc4c1fa658a27f4131275abef27b1f5d9d36c9dc4fe964d410c2b9: *none*\n - Shape _:cb14cc30b1c01d3c973e289172cb27dbfa0751773fb97572c9eb9945b649f6c5837: *none*\n - Shape _:cb158f9d94ad6b2a3e22b77885455c592c1c89dad4e38a5ed629ac5a54c97348a6e: *none*\n - Shape _:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d: *none*\n - Shape _:cb1881c8c91c344e7198d8d67cd870a0813e962ff854c0bc8dac3beeea343eef9fd: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1b727f1c4274dea05e2afcfe146557529247a54019eff4ffaee488b00c5e788ec: *none*\n - Shape _:cb1fd303ade1349fad93973ee5598decc46fb8accafd5226124a63b8c037d63fcf6: *none*\n - Shape _:cb8177a0ee5595e99e53f8d676180c274daa6c453f3f6123e35cc1e0f099a3851c: *none*\n - Shape _:cb954fcd2d2bd0e534f4fd9102eb100ff2f617e2530282a409355ee265bcb1a6c3: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: xas:monochromatorEnergyConcept\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb79bfa50ec4f98ec2x0: *none*\n - Shape _:cb79bfa50ec4f98ec2x12: *none*\n - Shape _:cb79bfa50ec4f98ec2x14: *none*\n - Shape _:cb79bfa50ec4f98ec2x16: *none*\n - Shape _:cb79bfa50ec4f98ec2x1: *none*\n - Shape _:cb79bfa50ec4f98ec2x28: *none*\n - Shape _:cb79bfa50ec4f98ec2x29: *none*\n - Shape _:cb79bfa50ec4f98ec2x4: *none*\n - Shape _:cb79bfa50ec4f98ec2x5: *none*\n - Shape _:cb79bfa50ec4f98ec2x6: *none*\n - Shape _:cb79bfa50ec4f98ec2x7: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: xas:monochromatorEnergyConcept\n"
             },
             {
               "op": "shacl-report",
@@ -722,7 +1200,7 @@
             {
               "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
               "focusNodes": {
-                "_:cb7cc158bc22eae6daae97393eb467fa1bb437e8a3775a123fff8e946338f6cfc2": {
+                "_:cbe1526ea59371c7e7x0": {
                   "nodes": []
                 },
                 "cdifd:ConceptShape/sh:property/sh:or/rdf:first": {
@@ -739,7 +1217,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:cb7cc158bc22eae6daae97393eb467fa1bb437e8a3775a123fff8e946338f6cfc2: *none*\n - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:ConceptShape: *none*\n - Shape cdifd:conceptBroaderNotSelfShape: *none*\n - Shape cdifd:prefLabelUniqueLangShape: *none*\n"
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:cbe1526ea59371c7e7x0: *none*\n - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:ConceptShape: *none*\n - Shape cdifd:conceptBroaderNotSelfShape: *none*\n - Shape cdifd:prefLabelUniqueLangShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -774,55 +1252,61 @@
             {
               "shaclFile": "_sources/schemaorgProperties/variableMeasured/rules.shacl",
               "focusNodes": {
-                "_:cb11617b6d91da58c07671dfb741d69bf120281cdf48ed78a48401df9a98606e61c": {
+                "_:cb7530be1240866a16x0": {
                   "nodes": []
                 },
-                "_:cb12c66a0155f14df0d20a9bf8d67fd2dfdeaac07faead41580398336b21402dc72": {
+                "_:cb7530be1240866a16x10": {
                   "nodes": []
                 },
-                "_:cb13bcd9b3accf6b82159babd52e9d91b9c7a85e1330e8012bfcad585405a2f749e": {
+                "_:cb7530be1240866a16x11": {
                   "nodes": []
                 },
-                "_:cb15323dd835c6bacd37be085e74279cde516018557fa1fd575f2b3559824222d6b": {
+                "_:cb7530be1240866a16x12": {
                   "nodes": []
                 },
-                "_:cb15666788007d3a8cec240265878b366a1ef4b03c99af6d87e86ce83cb53641522": {
+                "_:cb7530be1240866a16x15": {
                   "nodes": []
                 },
-                "_:cb1647fb6c1c99652df64430ffd71f32bab5b1262c391f38dab406f718ab8574a93": {
+                "_:cb7530be1240866a16x16": {
                   "nodes": []
                 },
-                "_:cb1691d3bce3ca0242fd5b52c3f1fa2f7b15b017cc0b1157c33facabd32297a21dc": {
+                "_:cb7530be1240866a16x17": {
                   "nodes": []
                 },
-                "_:cb198fa12e5079632e26da37700fe7714d5542252f971649e7d5cba52f2cae47eb6": {
+                "_:cb7530be1240866a16x18": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cb7530be1240866a16x1": {
                   "nodes": []
                 },
-                "_:cb1ab5ad520d4b51dd8ec3d416457cee02e471947f870e4b592c69a983a287850a9": {
+                "_:cb7530be1240866a16x20": {
                   "nodes": []
                 },
-                "_:cb1f2554716cc77e08f7f6563374b7a34894fec1bd197156e47b717f9c87e2c69b8": {
+                "_:cb7530be1240866a16x21": {
                   "nodes": []
                 },
-                "_:cb23cb56cefac847d5707eaa7c5daca9055f873e3e4baf6524ffc75465caa6e007c": {
+                "_:cb7530be1240866a16x22": {
                   "nodes": []
                 },
-                "_:cb28064fe44cfe07775313230fb2c60ea3301d3ca754f3963fdb411df8504784ca9": {
+                "_:cb7530be1240866a16x23": {
                   "nodes": []
                 },
-                "_:cbcb7d9b6a2f5fb4b70de589723bb4ed05b33d0ba1000f3e38e54975f8de7e8597": {
+                "_:cb7530be1240866a16x2": {
                   "nodes": []
                 },
-                "_:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe": {
+                "_:cb7530be1240866a16x3": {
                   "nodes": []
                 },
-                "_:cbdbfc41f93f21e08faf55d9afb37747eda91cbb26173ab908d8985b3bb34788c3": {
+                "_:cb7530be1240866a16x4": {
                   "nodes": []
                 },
-                "_:cbe949ab72dd430dc7833f85b1bd059c81971a8258ddecd2e8410252af63365edd": {
+                "_:cb7530be1240866a16x5": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x6": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x9": {
                   "nodes": []
                 },
                 "cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first": {
@@ -833,7 +1317,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/variableMeasured/rules.shacl:\n - Shape _:cb11617b6d91da58c07671dfb741d69bf120281cdf48ed78a48401df9a98606e61c: *none*\n - Shape _:cb12c66a0155f14df0d20a9bf8d67fd2dfdeaac07faead41580398336b21402dc72: *none*\n - Shape _:cb13bcd9b3accf6b82159babd52e9d91b9c7a85e1330e8012bfcad585405a2f749e: *none*\n - Shape _:cb15323dd835c6bacd37be085e74279cde516018557fa1fd575f2b3559824222d6b: *none*\n - Shape _:cb15666788007d3a8cec240265878b366a1ef4b03c99af6d87e86ce83cb53641522: *none*\n - Shape _:cb1647fb6c1c99652df64430ffd71f32bab5b1262c391f38dab406f718ab8574a93: *none*\n - Shape _:cb1691d3bce3ca0242fd5b52c3f1fa2f7b15b017cc0b1157c33facabd32297a21dc: *none*\n - Shape _:cb198fa12e5079632e26da37700fe7714d5542252f971649e7d5cba52f2cae47eb6: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1ab5ad520d4b51dd8ec3d416457cee02e471947f870e4b592c69a983a287850a9: *none*\n - Shape _:cb1f2554716cc77e08f7f6563374b7a34894fec1bd197156e47b717f9c87e2c69b8: *none*\n - Shape _:cb23cb56cefac847d5707eaa7c5daca9055f873e3e4baf6524ffc75465caa6e007c: *none*\n - Shape _:cb28064fe44cfe07775313230fb2c60ea3301d3ca754f3963fdb411df8504784ca9: *none*\n - Shape _:cbcb7d9b6a2f5fb4b70de589723bb4ed05b33d0ba1000f3e38e54975f8de7e8597: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape _:cbdbfc41f93f21e08faf55d9afb37747eda91cbb26173ab908d8985b3bb34788c3: *none*\n - Shape _:cbe949ab72dd430dc7833f85b1bd059c81971a8258ddecd2e8410252af63365edd: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/variableMeasured/rules.shacl:\n - Shape _:cb7530be1240866a16x0: *none*\n - Shape _:cb7530be1240866a16x10: *none*\n - Shape _:cb7530be1240866a16x11: *none*\n - Shape _:cb7530be1240866a16x12: *none*\n - Shape _:cb7530be1240866a16x15: *none*\n - Shape _:cb7530be1240866a16x16: *none*\n - Shape _:cb7530be1240866a16x17: *none*\n - Shape _:cb7530be1240866a16x18: *none*\n - Shape _:cb7530be1240866a16x1: *none*\n - Shape _:cb7530be1240866a16x20: *none*\n - Shape _:cb7530be1240866a16x21: *none*\n - Shape _:cb7530be1240866a16x22: *none*\n - Shape _:cb7530be1240866a16x23: *none*\n - Shape _:cb7530be1240866a16x2: *none*\n - Shape _:cb7530be1240866a16x3: *none*\n - Shape _:cb7530be1240866a16x4: *none*\n - Shape _:cb7530be1240866a16x5: *none*\n - Shape _:cb7530be1240866a16x6: *none*\n - Shape _:cb7530be1240866a16x9: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -845,19 +1329,19 @@
             {
               "shaclFile": "_sources/schemaorgProperties/labeledLink/rules.shacl",
               "focusNodes": {
-                "_:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94": {
+                "_:cbb95d443b7c594d31x0": {
                   "nodes": []
                 },
-                "_:cb2299819ed0eb58e0d0f8e2b4e630593f2f7ab0cd99e0b4fe9f5f3ffd538b983dd": {
+                "_:cbb95d443b7c594d31x1": {
                   "nodes": []
                 },
-                "_:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427": {
+                "_:cbb95d443b7c594d31x3": {
                   "nodes": []
                 },
-                "_:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e": {
+                "_:cbb95d443b7c594d31x4": {
                   "nodes": []
                 },
-                "_:cbae1adc53ca0896bf94111afdd8851f0f1e3ab2b11827002645fa71483eb01a38": {
+                "_:cbb95d443b7c594d31x5": {
                   "nodes": []
                 },
                 "cdifd:CDIFLabeledLinkShape": {
@@ -874,7 +1358,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:\n - Shape _:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94: *none*\n - Shape _:cb2299819ed0eb58e0d0f8e2b4e630593f2f7ab0cd99e0b4fe9f5f3ffd538b983dd: *none*\n - Shape _:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427: *none*\n - Shape _:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e: *none*\n - Shape _:cbae1adc53ca0896bf94111afdd8851f0f1e3ab2b11827002645fa71483eb01a38: *none*\n - Shape cdifd:CDIFLabeledLinkShape: *none*\n - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:\n - Shape _:cbb95d443b7c594d31x0: *none*\n - Shape _:cbb95d443b7c594d31x1: *none*\n - Shape _:cbb95d443b7c594d31x3: *none*\n - Shape _:cbb95d443b7c594d31x4: *none*\n - Shape _:cbb95d443b7c594d31x5: *none*\n - Shape cdifd:CDIFLabeledLinkShape: *none*\n - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape: *none*\n"
             }
           ]
         }
@@ -916,7 +1400,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_1_1.ttl",
-              "size": 6,
+              "size": 5,
               "isError": false,
               "message": "Output Turtle example_1_1.ttl created"
             }
@@ -963,13 +1447,13 @@
             {
               "shaclFile": "_sources/cdifDataType/cdifInstanceVariable/rules.shacl",
               "focusNodes": {
-                "_:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427": {
+                "_:cb55cfb2cab056f59bx0": {
                   "nodes": []
                 },
-                "_:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e": {
+                "_:cb55cfb2cab056f59bx1": {
                   "nodes": []
                 },
-                "_:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e": {
+                "_:cb55cfb2cab056f59bx2": {
                   "nodes": []
                 },
                 "cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first": {
@@ -999,7 +1483,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/cdifDataType/cdifInstanceVariable/rules.shacl:\n - Shape _:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427: *none*\n - Shape _:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e: *none*\n - Shape _:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape: <https://example.org/var/temperature>\n - Shape cdifd:InstanceVariableDefinedByRepresentedVariableTypeShape: <https://example.org/var/temperature>\n - Shape cdifd:InstanceVariableRepresentedVariableExclusivityShape: *none*\n - Shape cdifd:QualifiesCoherenceShape: *none*\n - Shape cdifd:QualifiesNotAllowedWithoutAttributeShape: *none*\n - Shape cdifd:QualifiesRequiredForAttributeShape: *none*\n"
+              "message": "Focus nodes for _sources/cdifDataType/cdifInstanceVariable/rules.shacl:\n - Shape _:cb55cfb2cab056f59bx0: *none*\n - Shape _:cb55cfb2cab056f59bx1: *none*\n - Shape _:cb55cfb2cab056f59bx2: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape: <https://example.org/var/temperature>\n - Shape cdifd:InstanceVariableDefinedByRepresentedVariableTypeShape: <https://example.org/var/temperature>\n - Shape cdifd:InstanceVariableRepresentedVariableExclusivityShape: *none*\n - Shape cdifd:QualifiesCoherenceShape: *none*\n - Shape cdifd:QualifiesNotAllowedWithoutAttributeShape: *none*\n - Shape cdifd:QualifiesRequiredForAttributeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1011,31 +1495,31 @@
             {
               "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
               "focusNodes": {
-                "_:cb1285e86bf2ed9a72086ac4f353339a72abe0c59efa9ab89d3c54da6423e3dac77": {
+                "_:cbdda60e0f4ba24324x0": {
                   "nodes": []
                 },
-                "_:cb139418ea72111e8e1ac1b43e25195f3fb304b92ffab1ecad48b27ec84caefbc7e": {
+                "_:cbdda60e0f4ba24324x10": {
                   "nodes": []
                 },
-                "_:cb153df3d4cb9879a432c545dd62eb4ea91c0eb54801fff393b767796b20dcaf56e": {
+                "_:cbdda60e0f4ba24324x12": {
                   "nodes": []
                 },
-                "_:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94": {
+                "_:cbdda60e0f4ba24324x1": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cbdda60e0f4ba24324x2": {
                   "nodes": []
                 },
-                "_:cb1a88c984ef62571e1db07199f4873b192117ae855ac0ecc65b8768d6d368d590d": {
+                "_:cbdda60e0f4ba24324x3": {
                   "nodes": []
                 },
-                "_:cb22a4c98d9e0b02eafd39331c6b4b8ed5c1f42cdd3bff95b005e5fe5de25d2bc6": {
+                "_:cbdda60e0f4ba24324x5": {
                   "nodes": []
                 },
-                "_:cb8e4156f582d3d228947db38d8c7e06d3eb26b76940d30c6849e2a7486ea4631a": {
+                "_:cbdda60e0f4ba24324x7": {
                   "nodes": []
                 },
-                "_:cbfac25052f08e734626f5f0c8f961d98bf6e095ebd71878d58defc9cf60568d30": {
+                "_:cbdda60e0f4ba24324x9": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
@@ -1052,7 +1536,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:cb1285e86bf2ed9a72086ac4f353339a72abe0c59efa9ab89d3c54da6423e3dac77: *none*\n - Shape _:cb139418ea72111e8e1ac1b43e25195f3fb304b92ffab1ecad48b27ec84caefbc7e: *none*\n - Shape _:cb153df3d4cb9879a432c545dd62eb4ea91c0eb54801fff393b767796b20dcaf56e: *none*\n - Shape _:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1a88c984ef62571e1db07199f4873b192117ae855ac0ecc65b8768d6d368d590d: *none*\n - Shape _:cb22a4c98d9e0b02eafd39331c6b4b8ed5c1f42cdd3bff95b005e5fe5de25d2bc6: *none*\n - Shape _:cb8e4156f582d3d228947db38d8c7e06d3eb26b76940d30c6849e2a7486ea4631a: *none*\n - Shape _:cbfac25052f08e734626f5f0c8f961d98bf6e095ebd71878d58defc9cf60568d30: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:cbdda60e0f4ba24324x0: *none*\n - Shape _:cbdda60e0f4ba24324x10: *none*\n - Shape _:cbdda60e0f4ba24324x12: *none*\n - Shape _:cbdda60e0f4ba24324x1: *none*\n - Shape _:cbdda60e0f4ba24324x2: *none*\n - Shape _:cbdda60e0f4ba24324x3: *none*\n - Shape _:cbdda60e0f4ba24324x5: *none*\n - Shape _:cbdda60e0f4ba24324x7: *none*\n - Shape _:cbdda60e0f4ba24324x9: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1064,37 +1548,37 @@
             {
               "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
               "focusNodes": {
-                "_:cb13078030a88dc4c1fa658a27f4131275abef27b1f5d9d36c9dc4fe964d410c2b9": {
+                "_:cb79bfa50ec4f98ec2x0": {
                   "nodes": []
                 },
-                "_:cb14cc30b1c01d3c973e289172cb27dbfa0751773fb97572c9eb9945b649f6c5837": {
+                "_:cb79bfa50ec4f98ec2x12": {
                   "nodes": []
                 },
-                "_:cb158f9d94ad6b2a3e22b77885455c592c1c89dad4e38a5ed629ac5a54c97348a6e": {
+                "_:cb79bfa50ec4f98ec2x14": {
                   "nodes": []
                 },
-                "_:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d": {
+                "_:cb79bfa50ec4f98ec2x16": {
                   "nodes": []
                 },
-                "_:cb1881c8c91c344e7198d8d67cd870a0813e962ff854c0bc8dac3beeea343eef9fd": {
+                "_:cb79bfa50ec4f98ec2x1": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cb79bfa50ec4f98ec2x28": {
                   "nodes": []
                 },
-                "_:cb1b727f1c4274dea05e2afcfe146557529247a54019eff4ffaee488b00c5e788ec": {
+                "_:cb79bfa50ec4f98ec2x29": {
                   "nodes": []
                 },
-                "_:cb1fd303ade1349fad93973ee5598decc46fb8accafd5226124a63b8c037d63fcf6": {
+                "_:cb79bfa50ec4f98ec2x4": {
                   "nodes": []
                 },
-                "_:cb8177a0ee5595e99e53f8d676180c274daa6c453f3f6123e35cc1e0f099a3851c": {
+                "_:cb79bfa50ec4f98ec2x5": {
                   "nodes": []
                 },
-                "_:cb954fcd2d2bd0e534f4fd9102eb100ff2f617e2530282a409355ee265bcb1a6c3": {
+                "_:cb79bfa50ec4f98ec2x6": {
                   "nodes": []
                 },
-                "_:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe": {
+                "_:cb79bfa50ec4f98ec2x7": {
                   "nodes": []
                 },
                 "cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first": {
@@ -1135,7 +1619,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb13078030a88dc4c1fa658a27f4131275abef27b1f5d9d36c9dc4fe964d410c2b9: *none*\n - Shape _:cb14cc30b1c01d3c973e289172cb27dbfa0751773fb97572c9eb9945b649f6c5837: *none*\n - Shape _:cb158f9d94ad6b2a3e22b77885455c592c1c89dad4e38a5ed629ac5a54c97348a6e: *none*\n - Shape _:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d: *none*\n - Shape _:cb1881c8c91c344e7198d8d67cd870a0813e962ff854c0bc8dac3beeea343eef9fd: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1b727f1c4274dea05e2afcfe146557529247a54019eff4ffaee488b00c5e788ec: *none*\n - Shape _:cb1fd303ade1349fad93973ee5598decc46fb8accafd5226124a63b8c037d63fcf6: *none*\n - Shape _:cb8177a0ee5595e99e53f8d676180c274daa6c453f3f6123e35cc1e0f099a3851c: *none*\n - Shape _:cb954fcd2d2bd0e534f4fd9102eb100ff2f617e2530282a409355ee265bcb1a6c3: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb79bfa50ec4f98ec2x0: *none*\n - Shape _:cb79bfa50ec4f98ec2x12: *none*\n - Shape _:cb79bfa50ec4f98ec2x14: *none*\n - Shape _:cb79bfa50ec4f98ec2x16: *none*\n - Shape _:cb79bfa50ec4f98ec2x1: *none*\n - Shape _:cb79bfa50ec4f98ec2x28: *none*\n - Shape _:cb79bfa50ec4f98ec2x29: *none*\n - Shape _:cb79bfa50ec4f98ec2x4: *none*\n - Shape _:cb79bfa50ec4f98ec2x5: *none*\n - Shape _:cb79bfa50ec4f98ec2x6: *none*\n - Shape _:cb79bfa50ec4f98ec2x7: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1147,7 +1631,7 @@
             {
               "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
               "focusNodes": {
-                "_:cb7cc158bc22eae6daae97393eb467fa1bb437e8a3775a123fff8e946338f6cfc2": {
+                "_:cbe1526ea59371c7e7x0": {
                   "nodes": []
                 },
                 "cdifd:ConceptShape/sh:property/sh:or/rdf:first": {
@@ -1164,7 +1648,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:cb7cc158bc22eae6daae97393eb467fa1bb437e8a3775a123fff8e946338f6cfc2: *none*\n - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:ConceptShape: *none*\n - Shape cdifd:conceptBroaderNotSelfShape: *none*\n - Shape cdifd:prefLabelUniqueLangShape: *none*\n"
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:cbe1526ea59371c7e7x0: *none*\n - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:ConceptShape: *none*\n - Shape cdifd:conceptBroaderNotSelfShape: *none*\n - Shape cdifd:prefLabelUniqueLangShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1192,7 +1676,7 @@
             {
               "op": "shacl-report",
               "shaclFile": "_sources/schemaorgProperties/variableMeasured/rules.shacl",
-              "graph": "@prefix schema1: <http://schema.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <https://example.org/var/temperature> ;\n            sh:resultMessage \"a variableMeasured should have a text description explaining the variable\" ;\n            sh:resultPath schema1:description ;\n            sh:resultSeverity sh:Info ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"a variableMeasured should have a text description explaining the variable\" ;\n                    sh:minCount 1 ;\n                    sh:minLength 10 ;\n                    sh:path schema1:description ;\n                    sh:severity sh:Info ] ],\n        [ a sh:ValidationResult ;\n            sh:focusNode <https://example.org/var/temperature> ;\n            sh:resultMessage \"a variable should carry a schema:propertyID identifying the concept it measures.\" ;\n            sh:resultPath schema1:propertyID ;\n            sh:resultSeverity sh:Warning ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"a variable should carry a schema:propertyID identifying the concept it measures.\" ;\n                    sh:minCount 1 ;\n                    sh:path schema1:propertyID ;\n                    sh:severity sh:Warning ] ] .\n\n",
+              "graph": "@prefix schema1: <http://schema.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <https://example.org/var/temperature> ;\n            sh:resultMessage \"a variable should carry a schema:propertyID identifying the concept it measures.\" ;\n            sh:resultPath schema1:propertyID ;\n            sh:resultSeverity sh:Warning ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"a variable should carry a schema:propertyID identifying the concept it measures.\" ;\n                    sh:minCount 1 ;\n                    sh:path schema1:propertyID ;\n                    sh:severity sh:Warning ] ],\n        [ a sh:ValidationResult ;\n            sh:focusNode <https://example.org/var/temperature> ;\n            sh:resultMessage \"a variableMeasured should have a text description explaining the variable\" ;\n            sh:resultPath schema1:description ;\n            sh:resultSeverity sh:Info ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"a variableMeasured should have a text description explaining the variable\" ;\n                    sh:minCount 1 ;\n                    sh:minLength 10 ;\n                    sh:path schema1:description ;\n                    sh:severity sh:Info ] ] .\n\n",
               "isError": false,
               "message": "Validation result for _sources/schemaorgProperties/variableMeasured/rules.shacl: 1 warning, 1 info"
             },
@@ -1229,55 +1713,61 @@
             {
               "shaclFile": "_sources/schemaorgProperties/variableMeasured/rules.shacl",
               "focusNodes": {
-                "_:cb11617b6d91da58c07671dfb741d69bf120281cdf48ed78a48401df9a98606e61c": {
+                "_:cb7530be1240866a16x0": {
                   "nodes": []
                 },
-                "_:cb12c66a0155f14df0d20a9bf8d67fd2dfdeaac07faead41580398336b21402dc72": {
+                "_:cb7530be1240866a16x10": {
                   "nodes": []
                 },
-                "_:cb13bcd9b3accf6b82159babd52e9d91b9c7a85e1330e8012bfcad585405a2f749e": {
+                "_:cb7530be1240866a16x11": {
                   "nodes": []
                 },
-                "_:cb15323dd835c6bacd37be085e74279cde516018557fa1fd575f2b3559824222d6b": {
+                "_:cb7530be1240866a16x12": {
                   "nodes": []
                 },
-                "_:cb15666788007d3a8cec240265878b366a1ef4b03c99af6d87e86ce83cb53641522": {
+                "_:cb7530be1240866a16x15": {
                   "nodes": []
                 },
-                "_:cb1647fb6c1c99652df64430ffd71f32bab5b1262c391f38dab406f718ab8574a93": {
+                "_:cb7530be1240866a16x16": {
                   "nodes": []
                 },
-                "_:cb1691d3bce3ca0242fd5b52c3f1fa2f7b15b017cc0b1157c33facabd32297a21dc": {
+                "_:cb7530be1240866a16x17": {
                   "nodes": []
                 },
-                "_:cb198fa12e5079632e26da37700fe7714d5542252f971649e7d5cba52f2cae47eb6": {
+                "_:cb7530be1240866a16x18": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cb7530be1240866a16x1": {
                   "nodes": []
                 },
-                "_:cb1ab5ad520d4b51dd8ec3d416457cee02e471947f870e4b592c69a983a287850a9": {
+                "_:cb7530be1240866a16x20": {
                   "nodes": []
                 },
-                "_:cb1f2554716cc77e08f7f6563374b7a34894fec1bd197156e47b717f9c87e2c69b8": {
+                "_:cb7530be1240866a16x21": {
                   "nodes": []
                 },
-                "_:cb23cb56cefac847d5707eaa7c5daca9055f873e3e4baf6524ffc75465caa6e007c": {
+                "_:cb7530be1240866a16x22": {
                   "nodes": []
                 },
-                "_:cb28064fe44cfe07775313230fb2c60ea3301d3ca754f3963fdb411df8504784ca9": {
+                "_:cb7530be1240866a16x23": {
                   "nodes": []
                 },
-                "_:cbcb7d9b6a2f5fb4b70de589723bb4ed05b33d0ba1000f3e38e54975f8de7e8597": {
+                "_:cb7530be1240866a16x2": {
                   "nodes": []
                 },
-                "_:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe": {
+                "_:cb7530be1240866a16x3": {
                   "nodes": []
                 },
-                "_:cbdbfc41f93f21e08faf55d9afb37747eda91cbb26173ab908d8985b3bb34788c3": {
+                "_:cb7530be1240866a16x4": {
                   "nodes": []
                 },
-                "_:cbe949ab72dd430dc7833f85b1bd059c81971a8258ddecd2e8410252af63365edd": {
+                "_:cb7530be1240866a16x5": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x6": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x9": {
                   "nodes": []
                 },
                 "cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first": {
@@ -1288,7 +1778,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/variableMeasured/rules.shacl:\n - Shape _:cb11617b6d91da58c07671dfb741d69bf120281cdf48ed78a48401df9a98606e61c: *none*\n - Shape _:cb12c66a0155f14df0d20a9bf8d67fd2dfdeaac07faead41580398336b21402dc72: *none*\n - Shape _:cb13bcd9b3accf6b82159babd52e9d91b9c7a85e1330e8012bfcad585405a2f749e: *none*\n - Shape _:cb15323dd835c6bacd37be085e74279cde516018557fa1fd575f2b3559824222d6b: *none*\n - Shape _:cb15666788007d3a8cec240265878b366a1ef4b03c99af6d87e86ce83cb53641522: *none*\n - Shape _:cb1647fb6c1c99652df64430ffd71f32bab5b1262c391f38dab406f718ab8574a93: *none*\n - Shape _:cb1691d3bce3ca0242fd5b52c3f1fa2f7b15b017cc0b1157c33facabd32297a21dc: *none*\n - Shape _:cb198fa12e5079632e26da37700fe7714d5542252f971649e7d5cba52f2cae47eb6: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1ab5ad520d4b51dd8ec3d416457cee02e471947f870e4b592c69a983a287850a9: *none*\n - Shape _:cb1f2554716cc77e08f7f6563374b7a34894fec1bd197156e47b717f9c87e2c69b8: *none*\n - Shape _:cb23cb56cefac847d5707eaa7c5daca9055f873e3e4baf6524ffc75465caa6e007c: *none*\n - Shape _:cb28064fe44cfe07775313230fb2c60ea3301d3ca754f3963fdb411df8504784ca9: *none*\n - Shape _:cbcb7d9b6a2f5fb4b70de589723bb4ed05b33d0ba1000f3e38e54975f8de7e8597: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape _:cbdbfc41f93f21e08faf55d9afb37747eda91cbb26173ab908d8985b3bb34788c3: *none*\n - Shape _:cbe949ab72dd430dc7833f85b1bd059c81971a8258ddecd2e8410252af63365edd: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/variableMeasured/rules.shacl:\n - Shape _:cb7530be1240866a16x0: *none*\n - Shape _:cb7530be1240866a16x10: *none*\n - Shape _:cb7530be1240866a16x11: *none*\n - Shape _:cb7530be1240866a16x12: *none*\n - Shape _:cb7530be1240866a16x15: *none*\n - Shape _:cb7530be1240866a16x16: *none*\n - Shape _:cb7530be1240866a16x17: *none*\n - Shape _:cb7530be1240866a16x18: *none*\n - Shape _:cb7530be1240866a16x1: *none*\n - Shape _:cb7530be1240866a16x20: *none*\n - Shape _:cb7530be1240866a16x21: *none*\n - Shape _:cb7530be1240866a16x22: *none*\n - Shape _:cb7530be1240866a16x23: *none*\n - Shape _:cb7530be1240866a16x2: *none*\n - Shape _:cb7530be1240866a16x3: *none*\n - Shape _:cb7530be1240866a16x4: *none*\n - Shape _:cb7530be1240866a16x5: *none*\n - Shape _:cb7530be1240866a16x6: *none*\n - Shape _:cb7530be1240866a16x9: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1300,19 +1790,19 @@
             {
               "shaclFile": "_sources/schemaorgProperties/labeledLink/rules.shacl",
               "focusNodes": {
-                "_:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94": {
+                "_:cbb95d443b7c594d31x0": {
                   "nodes": []
                 },
-                "_:cb2299819ed0eb58e0d0f8e2b4e630593f2f7ab0cd99e0b4fe9f5f3ffd538b983dd": {
+                "_:cbb95d443b7c594d31x1": {
                   "nodes": []
                 },
-                "_:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427": {
+                "_:cbb95d443b7c594d31x3": {
                   "nodes": []
                 },
-                "_:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e": {
+                "_:cbb95d443b7c594d31x4": {
                   "nodes": []
                 },
-                "_:cbae1adc53ca0896bf94111afdd8851f0f1e3ab2b11827002645fa71483eb01a38": {
+                "_:cbb95d443b7c594d31x5": {
                   "nodes": []
                 },
                 "cdifd:CDIFLabeledLinkShape": {
@@ -1329,7 +1819,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:\n - Shape _:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94: *none*\n - Shape _:cb2299819ed0eb58e0d0f8e2b4e630593f2f7ab0cd99e0b4fe9f5f3ffd538b983dd: *none*\n - Shape _:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427: *none*\n - Shape _:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e: *none*\n - Shape _:cbae1adc53ca0896bf94111afdd8851f0f1e3ab2b11827002645fa71483eb01a38: *none*\n - Shape cdifd:CDIFLabeledLinkShape: *none*\n - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:\n - Shape _:cbb95d443b7c594d31x0: *none*\n - Shape _:cbb95d443b7c594d31x1: *none*\n - Shape _:cbb95d443b7c594d31x3: *none*\n - Shape _:cbb95d443b7c594d31x4: *none*\n - Shape _:cbb95d443b7c594d31x5: *none*\n - Shape cdifd:CDIFLabeledLinkShape: *none*\n - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape: *none*\n"
             }
           ]
         }
@@ -1371,7 +1861,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_2_1.ttl",
-              "size": 17,
+              "size": 16,
               "isError": false,
               "message": "Output Turtle example_2_1.ttl created"
             }
@@ -1418,13 +1908,13 @@
             {
               "shaclFile": "_sources/cdifDataType/cdifInstanceVariable/rules.shacl",
               "focusNodes": {
-                "_:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427": {
+                "_:cb55cfb2cab056f59bx0": {
                   "nodes": []
                 },
-                "_:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e": {
+                "_:cb55cfb2cab056f59bx1": {
                   "nodes": []
                 },
-                "_:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e": {
+                "_:cb55cfb2cab056f59bx2": {
                   "nodes": []
                 },
                 "cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first": {
@@ -1454,7 +1944,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/cdifDataType/cdifInstanceVariable/rules.shacl:\n - Shape _:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427: *none*\n - Shape _:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e: *none*\n - Shape _:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape: xas:monochromatorEnergy\n - Shape cdifd:InstanceVariableDefinedByRepresentedVariableTypeShape: xas:monochromatorEnergy\n - Shape cdifd:InstanceVariableRepresentedVariableExclusivityShape: *none*\n - Shape cdifd:QualifiesCoherenceShape: *none*\n - Shape cdifd:QualifiesNotAllowedWithoutAttributeShape: *none*\n - Shape cdifd:QualifiesRequiredForAttributeShape: *none*\n"
+              "message": "Focus nodes for _sources/cdifDataType/cdifInstanceVariable/rules.shacl:\n - Shape _:cb55cfb2cab056f59bx0: *none*\n - Shape _:cb55cfb2cab056f59bx1: *none*\n - Shape _:cb55cfb2cab056f59bx2: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape: xas:monochromatorEnergy\n - Shape cdifd:InstanceVariableDefinedByRepresentedVariableTypeShape: xas:monochromatorEnergy\n - Shape cdifd:InstanceVariableRepresentedVariableExclusivityShape: *none*\n - Shape cdifd:QualifiesCoherenceShape: *none*\n - Shape cdifd:QualifiesNotAllowedWithoutAttributeShape: *none*\n - Shape cdifd:QualifiesRequiredForAttributeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1466,31 +1956,31 @@
             {
               "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
               "focusNodes": {
-                "_:cb1285e86bf2ed9a72086ac4f353339a72abe0c59efa9ab89d3c54da6423e3dac77": {
+                "_:cbdda60e0f4ba24324x0": {
                   "nodes": []
                 },
-                "_:cb139418ea72111e8e1ac1b43e25195f3fb304b92ffab1ecad48b27ec84caefbc7e": {
+                "_:cbdda60e0f4ba24324x10": {
                   "nodes": []
                 },
-                "_:cb153df3d4cb9879a432c545dd62eb4ea91c0eb54801fff393b767796b20dcaf56e": {
+                "_:cbdda60e0f4ba24324x12": {
                   "nodes": []
                 },
-                "_:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94": {
+                "_:cbdda60e0f4ba24324x1": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cbdda60e0f4ba24324x2": {
                   "nodes": []
                 },
-                "_:cb1a88c984ef62571e1db07199f4873b192117ae855ac0ecc65b8768d6d368d590d": {
+                "_:cbdda60e0f4ba24324x3": {
                   "nodes": []
                 },
-                "_:cb22a4c98d9e0b02eafd39331c6b4b8ed5c1f42cdd3bff95b005e5fe5de25d2bc6": {
+                "_:cbdda60e0f4ba24324x5": {
                   "nodes": []
                 },
-                "_:cb8e4156f582d3d228947db38d8c7e06d3eb26b76940d30c6849e2a7486ea4631a": {
+                "_:cbdda60e0f4ba24324x7": {
                   "nodes": []
                 },
-                "_:cbfac25052f08e734626f5f0c8f961d98bf6e095ebd71878d58defc9cf60568d30": {
+                "_:cbdda60e0f4ba24324x9": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
@@ -1507,7 +1997,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:cb1285e86bf2ed9a72086ac4f353339a72abe0c59efa9ab89d3c54da6423e3dac77: *none*\n - Shape _:cb139418ea72111e8e1ac1b43e25195f3fb304b92ffab1ecad48b27ec84caefbc7e: *none*\n - Shape _:cb153df3d4cb9879a432c545dd62eb4ea91c0eb54801fff393b767796b20dcaf56e: *none*\n - Shape _:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1a88c984ef62571e1db07199f4873b192117ae855ac0ecc65b8768d6d368d590d: *none*\n - Shape _:cb22a4c98d9e0b02eafd39331c6b4b8ed5c1f42cdd3bff95b005e5fe5de25d2bc6: *none*\n - Shape _:cb8e4156f582d3d228947db38d8c7e06d3eb26b76940d30c6849e2a7486ea4631a: *none*\n - Shape _:cbfac25052f08e734626f5f0c8f961d98bf6e095ebd71878d58defc9cf60568d30: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:cbdda60e0f4ba24324x0: *none*\n - Shape _:cbdda60e0f4ba24324x10: *none*\n - Shape _:cbdda60e0f4ba24324x12: *none*\n - Shape _:cbdda60e0f4ba24324x1: *none*\n - Shape _:cbdda60e0f4ba24324x2: *none*\n - Shape _:cbdda60e0f4ba24324x3: *none*\n - Shape _:cbdda60e0f4ba24324x5: *none*\n - Shape _:cbdda60e0f4ba24324x7: *none*\n - Shape _:cbdda60e0f4ba24324x9: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1519,37 +2009,37 @@
             {
               "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
               "focusNodes": {
-                "_:cb13078030a88dc4c1fa658a27f4131275abef27b1f5d9d36c9dc4fe964d410c2b9": {
+                "_:cb79bfa50ec4f98ec2x0": {
                   "nodes": []
                 },
-                "_:cb14cc30b1c01d3c973e289172cb27dbfa0751773fb97572c9eb9945b649f6c5837": {
+                "_:cb79bfa50ec4f98ec2x12": {
                   "nodes": []
                 },
-                "_:cb158f9d94ad6b2a3e22b77885455c592c1c89dad4e38a5ed629ac5a54c97348a6e": {
+                "_:cb79bfa50ec4f98ec2x14": {
                   "nodes": []
                 },
-                "_:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d": {
+                "_:cb79bfa50ec4f98ec2x16": {
                   "nodes": []
                 },
-                "_:cb1881c8c91c344e7198d8d67cd870a0813e962ff854c0bc8dac3beeea343eef9fd": {
+                "_:cb79bfa50ec4f98ec2x1": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cb79bfa50ec4f98ec2x28": {
                   "nodes": []
                 },
-                "_:cb1b727f1c4274dea05e2afcfe146557529247a54019eff4ffaee488b00c5e788ec": {
+                "_:cb79bfa50ec4f98ec2x29": {
                   "nodes": []
                 },
-                "_:cb1fd303ade1349fad93973ee5598decc46fb8accafd5226124a63b8c037d63fcf6": {
+                "_:cb79bfa50ec4f98ec2x4": {
                   "nodes": []
                 },
-                "_:cb8177a0ee5595e99e53f8d676180c274daa6c453f3f6123e35cc1e0f099a3851c": {
+                "_:cb79bfa50ec4f98ec2x5": {
                   "nodes": []
                 },
-                "_:cb954fcd2d2bd0e534f4fd9102eb100ff2f617e2530282a409355ee265bcb1a6c3": {
+                "_:cb79bfa50ec4f98ec2x6": {
                   "nodes": []
                 },
-                "_:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe": {
+                "_:cb79bfa50ec4f98ec2x7": {
                   "nodes": []
                 },
                 "cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first": {
@@ -1592,7 +2082,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb13078030a88dc4c1fa658a27f4131275abef27b1f5d9d36c9dc4fe964d410c2b9: *none*\n - Shape _:cb14cc30b1c01d3c973e289172cb27dbfa0751773fb97572c9eb9945b649f6c5837: *none*\n - Shape _:cb158f9d94ad6b2a3e22b77885455c592c1c89dad4e38a5ed629ac5a54c97348a6e: *none*\n - Shape _:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d: *none*\n - Shape _:cb1881c8c91c344e7198d8d67cd870a0813e962ff854c0bc8dac3beeea343eef9fd: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1b727f1c4274dea05e2afcfe146557529247a54019eff4ffaee488b00c5e788ec: *none*\n - Shape _:cb1fd303ade1349fad93973ee5598decc46fb8accafd5226124a63b8c037d63fcf6: *none*\n - Shape _:cb8177a0ee5595e99e53f8d676180c274daa6c453f3f6123e35cc1e0f099a3851c: *none*\n - Shape _:cb954fcd2d2bd0e534f4fd9102eb100ff2f617e2530282a409355ee265bcb1a6c3: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: xas:monochromatorEnergyConcept\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb79bfa50ec4f98ec2x0: *none*\n - Shape _:cb79bfa50ec4f98ec2x12: *none*\n - Shape _:cb79bfa50ec4f98ec2x14: *none*\n - Shape _:cb79bfa50ec4f98ec2x16: *none*\n - Shape _:cb79bfa50ec4f98ec2x1: *none*\n - Shape _:cb79bfa50ec4f98ec2x28: *none*\n - Shape _:cb79bfa50ec4f98ec2x29: *none*\n - Shape _:cb79bfa50ec4f98ec2x4: *none*\n - Shape _:cb79bfa50ec4f98ec2x5: *none*\n - Shape _:cb79bfa50ec4f98ec2x6: *none*\n - Shape _:cb79bfa50ec4f98ec2x7: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: xas:monochromatorEnergyConcept\n"
             },
             {
               "op": "shacl-report",
@@ -1604,7 +2094,7 @@
             {
               "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
               "focusNodes": {
-                "_:cb7cc158bc22eae6daae97393eb467fa1bb437e8a3775a123fff8e946338f6cfc2": {
+                "_:cbe1526ea59371c7e7x0": {
                   "nodes": []
                 },
                 "cdifd:ConceptShape/sh:property/sh:or/rdf:first": {
@@ -1621,7 +2111,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:cb7cc158bc22eae6daae97393eb467fa1bb437e8a3775a123fff8e946338f6cfc2: *none*\n - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:ConceptShape: *none*\n - Shape cdifd:conceptBroaderNotSelfShape: *none*\n - Shape cdifd:prefLabelUniqueLangShape: *none*\n"
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:cbe1526ea59371c7e7x0: *none*\n - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:ConceptShape: *none*\n - Shape cdifd:conceptBroaderNotSelfShape: *none*\n - Shape cdifd:prefLabelUniqueLangShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1656,55 +2146,61 @@
             {
               "shaclFile": "_sources/schemaorgProperties/variableMeasured/rules.shacl",
               "focusNodes": {
-                "_:cb11617b6d91da58c07671dfb741d69bf120281cdf48ed78a48401df9a98606e61c": {
+                "_:cb7530be1240866a16x0": {
                   "nodes": []
                 },
-                "_:cb12c66a0155f14df0d20a9bf8d67fd2dfdeaac07faead41580398336b21402dc72": {
+                "_:cb7530be1240866a16x10": {
                   "nodes": []
                 },
-                "_:cb13bcd9b3accf6b82159babd52e9d91b9c7a85e1330e8012bfcad585405a2f749e": {
+                "_:cb7530be1240866a16x11": {
                   "nodes": []
                 },
-                "_:cb15323dd835c6bacd37be085e74279cde516018557fa1fd575f2b3559824222d6b": {
+                "_:cb7530be1240866a16x12": {
                   "nodes": []
                 },
-                "_:cb15666788007d3a8cec240265878b366a1ef4b03c99af6d87e86ce83cb53641522": {
+                "_:cb7530be1240866a16x15": {
                   "nodes": []
                 },
-                "_:cb1647fb6c1c99652df64430ffd71f32bab5b1262c391f38dab406f718ab8574a93": {
+                "_:cb7530be1240866a16x16": {
                   "nodes": []
                 },
-                "_:cb1691d3bce3ca0242fd5b52c3f1fa2f7b15b017cc0b1157c33facabd32297a21dc": {
+                "_:cb7530be1240866a16x17": {
                   "nodes": []
                 },
-                "_:cb198fa12e5079632e26da37700fe7714d5542252f971649e7d5cba52f2cae47eb6": {
+                "_:cb7530be1240866a16x18": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cb7530be1240866a16x1": {
                   "nodes": []
                 },
-                "_:cb1ab5ad520d4b51dd8ec3d416457cee02e471947f870e4b592c69a983a287850a9": {
+                "_:cb7530be1240866a16x20": {
                   "nodes": []
                 },
-                "_:cb1f2554716cc77e08f7f6563374b7a34894fec1bd197156e47b717f9c87e2c69b8": {
+                "_:cb7530be1240866a16x21": {
                   "nodes": []
                 },
-                "_:cb23cb56cefac847d5707eaa7c5daca9055f873e3e4baf6524ffc75465caa6e007c": {
+                "_:cb7530be1240866a16x22": {
                   "nodes": []
                 },
-                "_:cb28064fe44cfe07775313230fb2c60ea3301d3ca754f3963fdb411df8504784ca9": {
+                "_:cb7530be1240866a16x23": {
                   "nodes": []
                 },
-                "_:cbcb7d9b6a2f5fb4b70de589723bb4ed05b33d0ba1000f3e38e54975f8de7e8597": {
+                "_:cb7530be1240866a16x2": {
                   "nodes": []
                 },
-                "_:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe": {
+                "_:cb7530be1240866a16x3": {
                   "nodes": []
                 },
-                "_:cbdbfc41f93f21e08faf55d9afb37747eda91cbb26173ab908d8985b3bb34788c3": {
+                "_:cb7530be1240866a16x4": {
                   "nodes": []
                 },
-                "_:cbe949ab72dd430dc7833f85b1bd059c81971a8258ddecd2e8410252af63365edd": {
+                "_:cb7530be1240866a16x5": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x6": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x9": {
                   "nodes": []
                 },
                 "cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first": {
@@ -1715,7 +2211,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/variableMeasured/rules.shacl:\n - Shape _:cb11617b6d91da58c07671dfb741d69bf120281cdf48ed78a48401df9a98606e61c: *none*\n - Shape _:cb12c66a0155f14df0d20a9bf8d67fd2dfdeaac07faead41580398336b21402dc72: *none*\n - Shape _:cb13bcd9b3accf6b82159babd52e9d91b9c7a85e1330e8012bfcad585405a2f749e: *none*\n - Shape _:cb15323dd835c6bacd37be085e74279cde516018557fa1fd575f2b3559824222d6b: *none*\n - Shape _:cb15666788007d3a8cec240265878b366a1ef4b03c99af6d87e86ce83cb53641522: *none*\n - Shape _:cb1647fb6c1c99652df64430ffd71f32bab5b1262c391f38dab406f718ab8574a93: *none*\n - Shape _:cb1691d3bce3ca0242fd5b52c3f1fa2f7b15b017cc0b1157c33facabd32297a21dc: *none*\n - Shape _:cb198fa12e5079632e26da37700fe7714d5542252f971649e7d5cba52f2cae47eb6: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1ab5ad520d4b51dd8ec3d416457cee02e471947f870e4b592c69a983a287850a9: *none*\n - Shape _:cb1f2554716cc77e08f7f6563374b7a34894fec1bd197156e47b717f9c87e2c69b8: *none*\n - Shape _:cb23cb56cefac847d5707eaa7c5daca9055f873e3e4baf6524ffc75465caa6e007c: *none*\n - Shape _:cb28064fe44cfe07775313230fb2c60ea3301d3ca754f3963fdb411df8504784ca9: *none*\n - Shape _:cbcb7d9b6a2f5fb4b70de589723bb4ed05b33d0ba1000f3e38e54975f8de7e8597: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape _:cbdbfc41f93f21e08faf55d9afb37747eda91cbb26173ab908d8985b3bb34788c3: *none*\n - Shape _:cbe949ab72dd430dc7833f85b1bd059c81971a8258ddecd2e8410252af63365edd: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/variableMeasured/rules.shacl:\n - Shape _:cb7530be1240866a16x0: *none*\n - Shape _:cb7530be1240866a16x10: *none*\n - Shape _:cb7530be1240866a16x11: *none*\n - Shape _:cb7530be1240866a16x12: *none*\n - Shape _:cb7530be1240866a16x15: *none*\n - Shape _:cb7530be1240866a16x16: *none*\n - Shape _:cb7530be1240866a16x17: *none*\n - Shape _:cb7530be1240866a16x18: *none*\n - Shape _:cb7530be1240866a16x1: *none*\n - Shape _:cb7530be1240866a16x20: *none*\n - Shape _:cb7530be1240866a16x21: *none*\n - Shape _:cb7530be1240866a16x22: *none*\n - Shape _:cb7530be1240866a16x23: *none*\n - Shape _:cb7530be1240866a16x2: *none*\n - Shape _:cb7530be1240866a16x3: *none*\n - Shape _:cb7530be1240866a16x4: *none*\n - Shape _:cb7530be1240866a16x5: *none*\n - Shape _:cb7530be1240866a16x6: *none*\n - Shape _:cb7530be1240866a16x9: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1727,19 +2223,19 @@
             {
               "shaclFile": "_sources/schemaorgProperties/labeledLink/rules.shacl",
               "focusNodes": {
-                "_:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94": {
+                "_:cbb95d443b7c594d31x0": {
                   "nodes": []
                 },
-                "_:cb2299819ed0eb58e0d0f8e2b4e630593f2f7ab0cd99e0b4fe9f5f3ffd538b983dd": {
+                "_:cbb95d443b7c594d31x1": {
                   "nodes": []
                 },
-                "_:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427": {
+                "_:cbb95d443b7c594d31x3": {
                   "nodes": []
                 },
-                "_:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e": {
+                "_:cbb95d443b7c594d31x4": {
                   "nodes": []
                 },
-                "_:cbae1adc53ca0896bf94111afdd8851f0f1e3ab2b11827002645fa71483eb01a38": {
+                "_:cbb95d443b7c594d31x5": {
                   "nodes": []
                 },
                 "cdifd:CDIFLabeledLinkShape": {
@@ -1756,7 +2252,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:\n - Shape _:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94: *none*\n - Shape _:cb2299819ed0eb58e0d0f8e2b4e630593f2f7ab0cd99e0b4fe9f5f3ffd538b983dd: *none*\n - Shape _:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427: *none*\n - Shape _:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e: *none*\n - Shape _:cbae1adc53ca0896bf94111afdd8851f0f1e3ab2b11827002645fa71483eb01a38: *none*\n - Shape cdifd:CDIFLabeledLinkShape: *none*\n - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:\n - Shape _:cbb95d443b7c594d31x0: *none*\n - Shape _:cbb95d443b7c594d31x1: *none*\n - Shape _:cbb95d443b7c594d31x3: *none*\n - Shape _:cbb95d443b7c594d31x4: *none*\n - Shape _:cbb95d443b7c594d31x5: *none*\n - Shape cdifd:CDIFLabeledLinkShape: *none*\n - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape: *none*\n"
             }
           ]
         }
@@ -1798,7 +2294,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_3_1.ttl",
-              "size": 102,
+              "size": 101,
               "isError": false,
               "message": "Output Turtle example_3_1.ttl created"
             }
@@ -1830,13 +2326,13 @@
             {
               "shaclFile": "_sources/cdifDataType/cdifInstanceVariable/rules.shacl",
               "focusNodes": {
-                "_:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427": {
+                "_:cb55cfb2cab056f59bx0": {
                   "nodes": []
                 },
-                "_:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e": {
+                "_:cb55cfb2cab056f59bx1": {
                   "nodes": []
                 },
-                "_:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e": {
+                "_:cb55cfb2cab056f59bx2": {
                   "nodes": []
                 },
                 "cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first": {
@@ -1866,7 +2362,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/cdifDataType/cdifInstanceVariable/rules.shacl:\n - Shape _:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427: *none*\n - Shape _:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e: *none*\n - Shape _:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape: <https://example.org/mics/mwi2019/var/HH14>\n - Shape cdifd:InstanceVariableDefinedByRepresentedVariableTypeShape: <https://example.org/mics/mwi2019/var/HH14>\n - Shape cdifd:InstanceVariableRepresentedVariableExclusivityShape: *none*\n - Shape cdifd:QualifiesCoherenceShape: *none*\n - Shape cdifd:QualifiesNotAllowedWithoutAttributeShape: *none*\n - Shape cdifd:QualifiesRequiredForAttributeShape: *none*\n"
+              "message": "Focus nodes for _sources/cdifDataType/cdifInstanceVariable/rules.shacl:\n - Shape _:cb55cfb2cab056f59bx0: *none*\n - Shape _:cb55cfb2cab056f59bx1: *none*\n - Shape _:cb55cfb2cab056f59bx2: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape: <https://example.org/mics/mwi2019/var/HH14>\n - Shape cdifd:InstanceVariableDefinedByRepresentedVariableTypeShape: <https://example.org/mics/mwi2019/var/HH14>\n - Shape cdifd:InstanceVariableRepresentedVariableExclusivityShape: *none*\n - Shape cdifd:QualifiesCoherenceShape: *none*\n - Shape cdifd:QualifiesNotAllowedWithoutAttributeShape: *none*\n - Shape cdifd:QualifiesRequiredForAttributeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1878,31 +2374,31 @@
             {
               "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
               "focusNodes": {
-                "_:cb1285e86bf2ed9a72086ac4f353339a72abe0c59efa9ab89d3c54da6423e3dac77": {
+                "_:cbdda60e0f4ba24324x0": {
                   "nodes": []
                 },
-                "_:cb139418ea72111e8e1ac1b43e25195f3fb304b92ffab1ecad48b27ec84caefbc7e": {
+                "_:cbdda60e0f4ba24324x10": {
                   "nodes": []
                 },
-                "_:cb153df3d4cb9879a432c545dd62eb4ea91c0eb54801fff393b767796b20dcaf56e": {
+                "_:cbdda60e0f4ba24324x12": {
                   "nodes": []
                 },
-                "_:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94": {
+                "_:cbdda60e0f4ba24324x1": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cbdda60e0f4ba24324x2": {
                   "nodes": []
                 },
-                "_:cb1a88c984ef62571e1db07199f4873b192117ae855ac0ecc65b8768d6d368d590d": {
+                "_:cbdda60e0f4ba24324x3": {
                   "nodes": []
                 },
-                "_:cb22a4c98d9e0b02eafd39331c6b4b8ed5c1f42cdd3bff95b005e5fe5de25d2bc6": {
+                "_:cbdda60e0f4ba24324x5": {
                   "nodes": []
                 },
-                "_:cb8e4156f582d3d228947db38d8c7e06d3eb26b76940d30c6849e2a7486ea4631a": {
+                "_:cbdda60e0f4ba24324x7": {
                   "nodes": []
                 },
-                "_:cbfac25052f08e734626f5f0c8f961d98bf6e095ebd71878d58defc9cf60568d30": {
+                "_:cbdda60e0f4ba24324x9": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
@@ -1919,7 +2415,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:cb1285e86bf2ed9a72086ac4f353339a72abe0c59efa9ab89d3c54da6423e3dac77: *none*\n - Shape _:cb139418ea72111e8e1ac1b43e25195f3fb304b92ffab1ecad48b27ec84caefbc7e: *none*\n - Shape _:cb153df3d4cb9879a432c545dd62eb4ea91c0eb54801fff393b767796b20dcaf56e: *none*\n - Shape _:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1a88c984ef62571e1db07199f4873b192117ae855ac0ecc65b8768d6d368d590d: *none*\n - Shape _:cb22a4c98d9e0b02eafd39331c6b4b8ed5c1f42cdd3bff95b005e5fe5de25d2bc6: *none*\n - Shape _:cb8e4156f582d3d228947db38d8c7e06d3eb26b76940d30c6849e2a7486ea4631a: *none*\n - Shape _:cbfac25052f08e734626f5f0c8f961d98bf6e095ebd71878d58defc9cf60568d30: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:cbdda60e0f4ba24324x0: *none*\n - Shape _:cbdda60e0f4ba24324x10: *none*\n - Shape _:cbdda60e0f4ba24324x12: *none*\n - Shape _:cbdda60e0f4ba24324x1: *none*\n - Shape _:cbdda60e0f4ba24324x2: *none*\n - Shape _:cbdda60e0f4ba24324x3: *none*\n - Shape _:cbdda60e0f4ba24324x5: *none*\n - Shape _:cbdda60e0f4ba24324x7: *none*\n - Shape _:cbdda60e0f4ba24324x9: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1931,37 +2427,37 @@
             {
               "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
               "focusNodes": {
-                "_:cb13078030a88dc4c1fa658a27f4131275abef27b1f5d9d36c9dc4fe964d410c2b9": {
+                "_:cb79bfa50ec4f98ec2x0": {
                   "nodes": []
                 },
-                "_:cb14cc30b1c01d3c973e289172cb27dbfa0751773fb97572c9eb9945b649f6c5837": {
+                "_:cb79bfa50ec4f98ec2x12": {
                   "nodes": []
                 },
-                "_:cb158f9d94ad6b2a3e22b77885455c592c1c89dad4e38a5ed629ac5a54c97348a6e": {
+                "_:cb79bfa50ec4f98ec2x14": {
                   "nodes": []
                 },
-                "_:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d": {
+                "_:cb79bfa50ec4f98ec2x16": {
                   "nodes": []
                 },
-                "_:cb1881c8c91c344e7198d8d67cd870a0813e962ff854c0bc8dac3beeea343eef9fd": {
+                "_:cb79bfa50ec4f98ec2x1": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cb79bfa50ec4f98ec2x28": {
                   "nodes": []
                 },
-                "_:cb1b727f1c4274dea05e2afcfe146557529247a54019eff4ffaee488b00c5e788ec": {
+                "_:cb79bfa50ec4f98ec2x29": {
                   "nodes": []
                 },
-                "_:cb1fd303ade1349fad93973ee5598decc46fb8accafd5226124a63b8c037d63fcf6": {
+                "_:cb79bfa50ec4f98ec2x4": {
                   "nodes": []
                 },
-                "_:cb8177a0ee5595e99e53f8d676180c274daa6c453f3f6123e35cc1e0f099a3851c": {
+                "_:cb79bfa50ec4f98ec2x5": {
                   "nodes": []
                 },
-                "_:cb954fcd2d2bd0e534f4fd9102eb100ff2f617e2530282a409355ee265bcb1a6c3": {
+                "_:cb79bfa50ec4f98ec2x6": {
                   "nodes": []
                 },
-                "_:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe": {
+                "_:cb79bfa50ec4f98ec2x7": {
                   "nodes": []
                 },
                 "cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first": {
@@ -2002,7 +2498,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb13078030a88dc4c1fa658a27f4131275abef27b1f5d9d36c9dc4fe964d410c2b9: *none*\n - Shape _:cb14cc30b1c01d3c973e289172cb27dbfa0751773fb97572c9eb9945b649f6c5837: *none*\n - Shape _:cb158f9d94ad6b2a3e22b77885455c592c1c89dad4e38a5ed629ac5a54c97348a6e: *none*\n - Shape _:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d: *none*\n - Shape _:cb1881c8c91c344e7198d8d67cd870a0813e962ff854c0bc8dac3beeea343eef9fd: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1b727f1c4274dea05e2afcfe146557529247a54019eff4ffaee488b00c5e788ec: *none*\n - Shape _:cb1fd303ade1349fad93973ee5598decc46fb8accafd5226124a63b8c037d63fcf6: *none*\n - Shape _:cb8177a0ee5595e99e53f8d676180c274daa6c453f3f6123e35cc1e0f099a3851c: *none*\n - Shape _:cb954fcd2d2bd0e534f4fd9102eb100ff2f617e2530282a409355ee265bcb1a6c3: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb79bfa50ec4f98ec2x0: *none*\n - Shape _:cb79bfa50ec4f98ec2x12: *none*\n - Shape _:cb79bfa50ec4f98ec2x14: *none*\n - Shape _:cb79bfa50ec4f98ec2x16: *none*\n - Shape _:cb79bfa50ec4f98ec2x1: *none*\n - Shape _:cb79bfa50ec4f98ec2x28: *none*\n - Shape _:cb79bfa50ec4f98ec2x29: *none*\n - Shape _:cb79bfa50ec4f98ec2x4: *none*\n - Shape _:cb79bfa50ec4f98ec2x5: *none*\n - Shape _:cb79bfa50ec4f98ec2x6: *none*\n - Shape _:cb79bfa50ec4f98ec2x7: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -2014,7 +2510,7 @@
             {
               "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
               "focusNodes": {
-                "_:cb7cc158bc22eae6daae97393eb467fa1bb437e8a3775a123fff8e946338f6cfc2": {
+                "_:cbe1526ea59371c7e7x0": {
                   "nodes": []
                 },
                 "cdifd:ConceptShape/sh:property/sh:or/rdf:first": {
@@ -2031,7 +2527,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:cb7cc158bc22eae6daae97393eb467fa1bb437e8a3775a123fff8e946338f6cfc2: *none*\n - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:ConceptShape: *none*\n - Shape cdifd:conceptBroaderNotSelfShape: *none*\n - Shape cdifd:prefLabelUniqueLangShape: *none*\n"
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:cbe1526ea59371c7e7x0: *none*\n - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:ConceptShape: *none*\n - Shape cdifd:conceptBroaderNotSelfShape: *none*\n - Shape cdifd:prefLabelUniqueLangShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -2094,55 +2590,61 @@
             {
               "shaclFile": "_sources/schemaorgProperties/variableMeasured/rules.shacl",
               "focusNodes": {
-                "_:cb11617b6d91da58c07671dfb741d69bf120281cdf48ed78a48401df9a98606e61c": {
+                "_:cb7530be1240866a16x0": {
                   "nodes": []
                 },
-                "_:cb12c66a0155f14df0d20a9bf8d67fd2dfdeaac07faead41580398336b21402dc72": {
+                "_:cb7530be1240866a16x10": {
                   "nodes": []
                 },
-                "_:cb13bcd9b3accf6b82159babd52e9d91b9c7a85e1330e8012bfcad585405a2f749e": {
+                "_:cb7530be1240866a16x11": {
                   "nodes": []
                 },
-                "_:cb15323dd835c6bacd37be085e74279cde516018557fa1fd575f2b3559824222d6b": {
+                "_:cb7530be1240866a16x12": {
                   "nodes": []
                 },
-                "_:cb15666788007d3a8cec240265878b366a1ef4b03c99af6d87e86ce83cb53641522": {
+                "_:cb7530be1240866a16x15": {
                   "nodes": []
                 },
-                "_:cb1647fb6c1c99652df64430ffd71f32bab5b1262c391f38dab406f718ab8574a93": {
+                "_:cb7530be1240866a16x16": {
                   "nodes": []
                 },
-                "_:cb1691d3bce3ca0242fd5b52c3f1fa2f7b15b017cc0b1157c33facabd32297a21dc": {
+                "_:cb7530be1240866a16x17": {
                   "nodes": []
                 },
-                "_:cb198fa12e5079632e26da37700fe7714d5542252f971649e7d5cba52f2cae47eb6": {
+                "_:cb7530be1240866a16x18": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cb7530be1240866a16x1": {
                   "nodes": []
                 },
-                "_:cb1ab5ad520d4b51dd8ec3d416457cee02e471947f870e4b592c69a983a287850a9": {
+                "_:cb7530be1240866a16x20": {
                   "nodes": []
                 },
-                "_:cb1f2554716cc77e08f7f6563374b7a34894fec1bd197156e47b717f9c87e2c69b8": {
+                "_:cb7530be1240866a16x21": {
                   "nodes": []
                 },
-                "_:cb23cb56cefac847d5707eaa7c5daca9055f873e3e4baf6524ffc75465caa6e007c": {
+                "_:cb7530be1240866a16x22": {
                   "nodes": []
                 },
-                "_:cb28064fe44cfe07775313230fb2c60ea3301d3ca754f3963fdb411df8504784ca9": {
+                "_:cb7530be1240866a16x23": {
                   "nodes": []
                 },
-                "_:cbcb7d9b6a2f5fb4b70de589723bb4ed05b33d0ba1000f3e38e54975f8de7e8597": {
+                "_:cb7530be1240866a16x2": {
                   "nodes": []
                 },
-                "_:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe": {
+                "_:cb7530be1240866a16x3": {
                   "nodes": []
                 },
-                "_:cbdbfc41f93f21e08faf55d9afb37747eda91cbb26173ab908d8985b3bb34788c3": {
+                "_:cb7530be1240866a16x4": {
                   "nodes": []
                 },
-                "_:cbe949ab72dd430dc7833f85b1bd059c81971a8258ddecd2e8410252af63365edd": {
+                "_:cb7530be1240866a16x5": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x6": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x9": {
                   "nodes": []
                 },
                 "cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first": {
@@ -2153,7 +2655,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/variableMeasured/rules.shacl:\n - Shape _:cb11617b6d91da58c07671dfb741d69bf120281cdf48ed78a48401df9a98606e61c: *none*\n - Shape _:cb12c66a0155f14df0d20a9bf8d67fd2dfdeaac07faead41580398336b21402dc72: *none*\n - Shape _:cb13bcd9b3accf6b82159babd52e9d91b9c7a85e1330e8012bfcad585405a2f749e: *none*\n - Shape _:cb15323dd835c6bacd37be085e74279cde516018557fa1fd575f2b3559824222d6b: *none*\n - Shape _:cb15666788007d3a8cec240265878b366a1ef4b03c99af6d87e86ce83cb53641522: *none*\n - Shape _:cb1647fb6c1c99652df64430ffd71f32bab5b1262c391f38dab406f718ab8574a93: *none*\n - Shape _:cb1691d3bce3ca0242fd5b52c3f1fa2f7b15b017cc0b1157c33facabd32297a21dc: *none*\n - Shape _:cb198fa12e5079632e26da37700fe7714d5542252f971649e7d5cba52f2cae47eb6: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1ab5ad520d4b51dd8ec3d416457cee02e471947f870e4b592c69a983a287850a9: *none*\n - Shape _:cb1f2554716cc77e08f7f6563374b7a34894fec1bd197156e47b717f9c87e2c69b8: *none*\n - Shape _:cb23cb56cefac847d5707eaa7c5daca9055f873e3e4baf6524ffc75465caa6e007c: *none*\n - Shape _:cb28064fe44cfe07775313230fb2c60ea3301d3ca754f3963fdb411df8504784ca9: *none*\n - Shape _:cbcb7d9b6a2f5fb4b70de589723bb4ed05b33d0ba1000f3e38e54975f8de7e8597: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape _:cbdbfc41f93f21e08faf55d9afb37747eda91cbb26173ab908d8985b3bb34788c3: *none*\n - Shape _:cbe949ab72dd430dc7833f85b1bd059c81971a8258ddecd2e8410252af63365edd: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/variableMeasured/rules.shacl:\n - Shape _:cb7530be1240866a16x0: *none*\n - Shape _:cb7530be1240866a16x10: *none*\n - Shape _:cb7530be1240866a16x11: *none*\n - Shape _:cb7530be1240866a16x12: *none*\n - Shape _:cb7530be1240866a16x15: *none*\n - Shape _:cb7530be1240866a16x16: *none*\n - Shape _:cb7530be1240866a16x17: *none*\n - Shape _:cb7530be1240866a16x18: *none*\n - Shape _:cb7530be1240866a16x1: *none*\n - Shape _:cb7530be1240866a16x20: *none*\n - Shape _:cb7530be1240866a16x21: *none*\n - Shape _:cb7530be1240866a16x22: *none*\n - Shape _:cb7530be1240866a16x23: *none*\n - Shape _:cb7530be1240866a16x2: *none*\n - Shape _:cb7530be1240866a16x3: *none*\n - Shape _:cb7530be1240866a16x4: *none*\n - Shape _:cb7530be1240866a16x5: *none*\n - Shape _:cb7530be1240866a16x6: *none*\n - Shape _:cb7530be1240866a16x9: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -2165,19 +2667,19 @@
             {
               "shaclFile": "_sources/schemaorgProperties/labeledLink/rules.shacl",
               "focusNodes": {
-                "_:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94": {
+                "_:cbb95d443b7c594d31x0": {
                   "nodes": []
                 },
-                "_:cb2299819ed0eb58e0d0f8e2b4e630593f2f7ab0cd99e0b4fe9f5f3ffd538b983dd": {
+                "_:cbb95d443b7c594d31x1": {
                   "nodes": []
                 },
-                "_:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427": {
+                "_:cbb95d443b7c594d31x3": {
                   "nodes": []
                 },
-                "_:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e": {
+                "_:cbb95d443b7c594d31x4": {
                   "nodes": []
                 },
-                "_:cbae1adc53ca0896bf94111afdd8851f0f1e3ab2b11827002645fa71483eb01a38": {
+                "_:cbb95d443b7c594d31x5": {
                   "nodes": []
                 },
                 "cdifd:CDIFLabeledLinkShape": {
@@ -2194,7 +2696,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:\n - Shape _:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94: *none*\n - Shape _:cb2299819ed0eb58e0d0f8e2b4e630593f2f7ab0cd99e0b4fe9f5f3ffd538b983dd: *none*\n - Shape _:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427: *none*\n - Shape _:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e: *none*\n - Shape _:cbae1adc53ca0896bf94111afdd8851f0f1e3ab2b11827002645fa71483eb01a38: *none*\n - Shape cdifd:CDIFLabeledLinkShape: *none*\n - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:\n - Shape _:cbb95d443b7c594d31x0: *none*\n - Shape _:cbb95d443b7c594d31x1: *none*\n - Shape _:cbb95d443b7c594d31x3: *none*\n - Shape _:cbb95d443b7c594d31x4: *none*\n - Shape _:cbb95d443b7c594d31x5: *none*\n - Shape cdifd:CDIFLabeledLinkShape: *none*\n - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape: *none*\n"
             }
           ]
         }
@@ -2236,7 +2738,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_4_1.ttl",
-              "size": 67,
+              "size": 66,
               "isError": false,
               "message": "Output Turtle example_4_1.ttl created"
             }
@@ -2268,13 +2770,13 @@
             {
               "shaclFile": "_sources/cdifDataType/cdifInstanceVariable/rules.shacl",
               "focusNodes": {
-                "_:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427": {
+                "_:cb55cfb2cab056f59bx0": {
                   "nodes": []
                 },
-                "_:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e": {
+                "_:cb55cfb2cab056f59bx1": {
                   "nodes": []
                 },
-                "_:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e": {
+                "_:cb55cfb2cab056f59bx2": {
                   "nodes": []
                 },
                 "cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first": {
@@ -2304,7 +2806,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/cdifDataType/cdifInstanceVariable/rules.shacl:\n - Shape _:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427: *none*\n - Shape _:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e: *none*\n - Shape _:cbfbd790c8adec9e9a794a8432f85ae785a275f4390c3d50052d18fc0577d5775e: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape: <https://example.org/mics/mwi2019/var/HH6>\n - Shape cdifd:InstanceVariableDefinedByRepresentedVariableTypeShape: <https://example.org/mics/mwi2019/var/HH6>\n - Shape cdifd:InstanceVariableRepresentedVariableExclusivityShape: *none*\n - Shape cdifd:QualifiesCoherenceShape: *none*\n - Shape cdifd:QualifiesNotAllowedWithoutAttributeShape: *none*\n - Shape cdifd:QualifiesRequiredForAttributeShape: *none*\n"
+              "message": "Focus nodes for _sources/cdifDataType/cdifInstanceVariable/rules.shacl:\n - Shape _:cb55cfb2cab056f59bx0: *none*\n - Shape _:cb55cfb2cab056f59bx1: *none*\n - Shape _:cb55cfb2cab056f59bx2: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFxasInstanceVariableShape: <https://example.org/mics/mwi2019/var/HH6>\n - Shape cdifd:InstanceVariableDefinedByRepresentedVariableTypeShape: <https://example.org/mics/mwi2019/var/HH6>\n - Shape cdifd:InstanceVariableRepresentedVariableExclusivityShape: *none*\n - Shape cdifd:QualifiesCoherenceShape: *none*\n - Shape cdifd:QualifiesNotAllowedWithoutAttributeShape: *none*\n - Shape cdifd:QualifiesRequiredForAttributeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -2316,31 +2818,31 @@
             {
               "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
               "focusNodes": {
-                "_:cb1285e86bf2ed9a72086ac4f353339a72abe0c59efa9ab89d3c54da6423e3dac77": {
+                "_:cbdda60e0f4ba24324x0": {
                   "nodes": []
                 },
-                "_:cb139418ea72111e8e1ac1b43e25195f3fb304b92ffab1ecad48b27ec84caefbc7e": {
+                "_:cbdda60e0f4ba24324x10": {
                   "nodes": []
                 },
-                "_:cb153df3d4cb9879a432c545dd62eb4ea91c0eb54801fff393b767796b20dcaf56e": {
+                "_:cbdda60e0f4ba24324x12": {
                   "nodes": []
                 },
-                "_:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94": {
+                "_:cbdda60e0f4ba24324x1": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cbdda60e0f4ba24324x2": {
                   "nodes": []
                 },
-                "_:cb1a88c984ef62571e1db07199f4873b192117ae855ac0ecc65b8768d6d368d590d": {
+                "_:cbdda60e0f4ba24324x3": {
                   "nodes": []
                 },
-                "_:cb22a4c98d9e0b02eafd39331c6b4b8ed5c1f42cdd3bff95b005e5fe5de25d2bc6": {
+                "_:cbdda60e0f4ba24324x5": {
                   "nodes": []
                 },
-                "_:cb8e4156f582d3d228947db38d8c7e06d3eb26b76940d30c6849e2a7486ea4631a": {
+                "_:cbdda60e0f4ba24324x7": {
                   "nodes": []
                 },
-                "_:cbfac25052f08e734626f5f0c8f961d98bf6e095ebd71878d58defc9cf60568d30": {
+                "_:cbdda60e0f4ba24324x9": {
                   "nodes": []
                 },
                 "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
@@ -2357,7 +2859,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:cb1285e86bf2ed9a72086ac4f353339a72abe0c59efa9ab89d3c54da6423e3dac77: *none*\n - Shape _:cb139418ea72111e8e1ac1b43e25195f3fb304b92ffab1ecad48b27ec84caefbc7e: *none*\n - Shape _:cb153df3d4cb9879a432c545dd62eb4ea91c0eb54801fff393b767796b20dcaf56e: *none*\n - Shape _:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1a88c984ef62571e1db07199f4873b192117ae855ac0ecc65b8768d6d368d590d: *none*\n - Shape _:cb22a4c98d9e0b02eafd39331c6b4b8ed5c1f42cdd3bff95b005e5fe5de25d2bc6: *none*\n - Shape _:cb8e4156f582d3d228947db38d8c7e06d3eb26b76940d30c6849e2a7486ea4631a: *none*\n - Shape _:cbfac25052f08e734626f5f0c8f961d98bf6e095ebd71878d58defc9cf60568d30: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:cbdda60e0f4ba24324x0: *none*\n - Shape _:cbdda60e0f4ba24324x10: *none*\n - Shape _:cbdda60e0f4ba24324x12: *none*\n - Shape _:cbdda60e0f4ba24324x1: *none*\n - Shape _:cbdda60e0f4ba24324x2: *none*\n - Shape _:cbdda60e0f4ba24324x3: *none*\n - Shape _:cbdda60e0f4ba24324x5: *none*\n - Shape _:cbdda60e0f4ba24324x7: *none*\n - Shape _:cbdda60e0f4ba24324x9: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -2369,37 +2871,37 @@
             {
               "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
               "focusNodes": {
-                "_:cb13078030a88dc4c1fa658a27f4131275abef27b1f5d9d36c9dc4fe964d410c2b9": {
+                "_:cb79bfa50ec4f98ec2x0": {
                   "nodes": []
                 },
-                "_:cb14cc30b1c01d3c973e289172cb27dbfa0751773fb97572c9eb9945b649f6c5837": {
+                "_:cb79bfa50ec4f98ec2x12": {
                   "nodes": []
                 },
-                "_:cb158f9d94ad6b2a3e22b77885455c592c1c89dad4e38a5ed629ac5a54c97348a6e": {
+                "_:cb79bfa50ec4f98ec2x14": {
                   "nodes": []
                 },
-                "_:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d": {
+                "_:cb79bfa50ec4f98ec2x16": {
                   "nodes": []
                 },
-                "_:cb1881c8c91c344e7198d8d67cd870a0813e962ff854c0bc8dac3beeea343eef9fd": {
+                "_:cb79bfa50ec4f98ec2x1": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cb79bfa50ec4f98ec2x28": {
                   "nodes": []
                 },
-                "_:cb1b727f1c4274dea05e2afcfe146557529247a54019eff4ffaee488b00c5e788ec": {
+                "_:cb79bfa50ec4f98ec2x29": {
                   "nodes": []
                 },
-                "_:cb1fd303ade1349fad93973ee5598decc46fb8accafd5226124a63b8c037d63fcf6": {
+                "_:cb79bfa50ec4f98ec2x4": {
                   "nodes": []
                 },
-                "_:cb8177a0ee5595e99e53f8d676180c274daa6c453f3f6123e35cc1e0f099a3851c": {
+                "_:cb79bfa50ec4f98ec2x5": {
                   "nodes": []
                 },
-                "_:cb954fcd2d2bd0e534f4fd9102eb100ff2f617e2530282a409355ee265bcb1a6c3": {
+                "_:cb79bfa50ec4f98ec2x6": {
                   "nodes": []
                 },
-                "_:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe": {
+                "_:cb79bfa50ec4f98ec2x7": {
                   "nodes": []
                 },
                 "cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first": {
@@ -2440,7 +2942,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb13078030a88dc4c1fa658a27f4131275abef27b1f5d9d36c9dc4fe964d410c2b9: *none*\n - Shape _:cb14cc30b1c01d3c973e289172cb27dbfa0751773fb97572c9eb9945b649f6c5837: *none*\n - Shape _:cb158f9d94ad6b2a3e22b77885455c592c1c89dad4e38a5ed629ac5a54c97348a6e: *none*\n - Shape _:cb1811a0437b5accb7293e794c881cc23fdba0785d9510e80be5600d67b86bc0d9d: *none*\n - Shape _:cb1881c8c91c344e7198d8d67cd870a0813e962ff854c0bc8dac3beeea343eef9fd: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1b727f1c4274dea05e2afcfe146557529247a54019eff4ffaee488b00c5e788ec: *none*\n - Shape _:cb1fd303ade1349fad93973ee5598decc46fb8accafd5226124a63b8c037d63fcf6: *none*\n - Shape _:cb8177a0ee5595e99e53f8d676180c274daa6c453f3f6123e35cc1e0f099a3851c: *none*\n - Shape _:cb954fcd2d2bd0e534f4fd9102eb100ff2f617e2530282a409355ee265bcb1a6c3: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb79bfa50ec4f98ec2x0: *none*\n - Shape _:cb79bfa50ec4f98ec2x12: *none*\n - Shape _:cb79bfa50ec4f98ec2x14: *none*\n - Shape _:cb79bfa50ec4f98ec2x16: *none*\n - Shape _:cb79bfa50ec4f98ec2x1: *none*\n - Shape _:cb79bfa50ec4f98ec2x28: *none*\n - Shape _:cb79bfa50ec4f98ec2x29: *none*\n - Shape _:cb79bfa50ec4f98ec2x4: *none*\n - Shape _:cb79bfa50ec4f98ec2x5: *none*\n - Shape _:cb79bfa50ec4f98ec2x6: *none*\n - Shape _:cb79bfa50ec4f98ec2x7: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -2452,7 +2954,7 @@
             {
               "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
               "focusNodes": {
-                "_:cb7cc158bc22eae6daae97393eb467fa1bb437e8a3775a123fff8e946338f6cfc2": {
+                "_:cbe1526ea59371c7e7x0": {
                   "nodes": []
                 },
                 "cdifd:ConceptShape/sh:property/sh:or/rdf:first": {
@@ -2469,7 +2971,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:cb7cc158bc22eae6daae97393eb467fa1bb437e8a3775a123fff8e946338f6cfc2: *none*\n - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:ConceptShape: *none*\n - Shape cdifd:conceptBroaderNotSelfShape: *none*\n - Shape cdifd:prefLabelUniqueLangShape: *none*\n"
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:cbe1526ea59371c7e7x0: *none*\n - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:ConceptShape: *none*\n - Shape cdifd:conceptBroaderNotSelfShape: *none*\n - Shape cdifd:prefLabelUniqueLangShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -2529,55 +3031,61 @@
             {
               "shaclFile": "_sources/schemaorgProperties/variableMeasured/rules.shacl",
               "focusNodes": {
-                "_:cb11617b6d91da58c07671dfb741d69bf120281cdf48ed78a48401df9a98606e61c": {
+                "_:cb7530be1240866a16x0": {
                   "nodes": []
                 },
-                "_:cb12c66a0155f14df0d20a9bf8d67fd2dfdeaac07faead41580398336b21402dc72": {
+                "_:cb7530be1240866a16x10": {
                   "nodes": []
                 },
-                "_:cb13bcd9b3accf6b82159babd52e9d91b9c7a85e1330e8012bfcad585405a2f749e": {
+                "_:cb7530be1240866a16x11": {
                   "nodes": []
                 },
-                "_:cb15323dd835c6bacd37be085e74279cde516018557fa1fd575f2b3559824222d6b": {
+                "_:cb7530be1240866a16x12": {
                   "nodes": []
                 },
-                "_:cb15666788007d3a8cec240265878b366a1ef4b03c99af6d87e86ce83cb53641522": {
+                "_:cb7530be1240866a16x15": {
                   "nodes": []
                 },
-                "_:cb1647fb6c1c99652df64430ffd71f32bab5b1262c391f38dab406f718ab8574a93": {
+                "_:cb7530be1240866a16x16": {
                   "nodes": []
                 },
-                "_:cb1691d3bce3ca0242fd5b52c3f1fa2f7b15b017cc0b1157c33facabd32297a21dc": {
+                "_:cb7530be1240866a16x17": {
                   "nodes": []
                 },
-                "_:cb198fa12e5079632e26da37700fe7714d5542252f971649e7d5cba52f2cae47eb6": {
+                "_:cb7530be1240866a16x18": {
                   "nodes": []
                 },
-                "_:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2": {
+                "_:cb7530be1240866a16x1": {
                   "nodes": []
                 },
-                "_:cb1ab5ad520d4b51dd8ec3d416457cee02e471947f870e4b592c69a983a287850a9": {
+                "_:cb7530be1240866a16x20": {
                   "nodes": []
                 },
-                "_:cb1f2554716cc77e08f7f6563374b7a34894fec1bd197156e47b717f9c87e2c69b8": {
+                "_:cb7530be1240866a16x21": {
                   "nodes": []
                 },
-                "_:cb23cb56cefac847d5707eaa7c5daca9055f873e3e4baf6524ffc75465caa6e007c": {
+                "_:cb7530be1240866a16x22": {
                   "nodes": []
                 },
-                "_:cb28064fe44cfe07775313230fb2c60ea3301d3ca754f3963fdb411df8504784ca9": {
+                "_:cb7530be1240866a16x23": {
                   "nodes": []
                 },
-                "_:cbcb7d9b6a2f5fb4b70de589723bb4ed05b33d0ba1000f3e38e54975f8de7e8597": {
+                "_:cb7530be1240866a16x2": {
                   "nodes": []
                 },
-                "_:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe": {
+                "_:cb7530be1240866a16x3": {
                   "nodes": []
                 },
-                "_:cbdbfc41f93f21e08faf55d9afb37747eda91cbb26173ab908d8985b3bb34788c3": {
+                "_:cb7530be1240866a16x4": {
                   "nodes": []
                 },
-                "_:cbe949ab72dd430dc7833f85b1bd059c81971a8258ddecd2e8410252af63365edd": {
+                "_:cb7530be1240866a16x5": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x6": {
+                  "nodes": []
+                },
+                "_:cb7530be1240866a16x9": {
                   "nodes": []
                 },
                 "cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first": {
@@ -2588,7 +3096,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/variableMeasured/rules.shacl:\n - Shape _:cb11617b6d91da58c07671dfb741d69bf120281cdf48ed78a48401df9a98606e61c: *none*\n - Shape _:cb12c66a0155f14df0d20a9bf8d67fd2dfdeaac07faead41580398336b21402dc72: *none*\n - Shape _:cb13bcd9b3accf6b82159babd52e9d91b9c7a85e1330e8012bfcad585405a2f749e: *none*\n - Shape _:cb15323dd835c6bacd37be085e74279cde516018557fa1fd575f2b3559824222d6b: *none*\n - Shape _:cb15666788007d3a8cec240265878b366a1ef4b03c99af6d87e86ce83cb53641522: *none*\n - Shape _:cb1647fb6c1c99652df64430ffd71f32bab5b1262c391f38dab406f718ab8574a93: *none*\n - Shape _:cb1691d3bce3ca0242fd5b52c3f1fa2f7b15b017cc0b1157c33facabd32297a21dc: *none*\n - Shape _:cb198fa12e5079632e26da37700fe7714d5542252f971649e7d5cba52f2cae47eb6: *none*\n - Shape _:cb19efdf2e5f2eaabfd3b01ecbb6cb744c3bdbb74199aedc6b4b548721a88fab3e2: *none*\n - Shape _:cb1ab5ad520d4b51dd8ec3d416457cee02e471947f870e4b592c69a983a287850a9: *none*\n - Shape _:cb1f2554716cc77e08f7f6563374b7a34894fec1bd197156e47b717f9c87e2c69b8: *none*\n - Shape _:cb23cb56cefac847d5707eaa7c5daca9055f873e3e4baf6524ffc75465caa6e007c: *none*\n - Shape _:cb28064fe44cfe07775313230fb2c60ea3301d3ca754f3963fdb411df8504784ca9: *none*\n - Shape _:cbcb7d9b6a2f5fb4b70de589723bb4ed05b33d0ba1000f3e38e54975f8de7e8597: *none*\n - Shape _:cbd0e0cb9ad976662dd9021e8fd10f5cdea49809851b2361c1db7da9c5c9098fbe: *none*\n - Shape _:cbdbfc41f93f21e08faf55d9afb37747eda91cbb26173ab908d8985b3bb34788c3: *none*\n - Shape _:cbe949ab72dd430dc7833f85b1bd059c81971a8258ddecd2e8410252af63365edd: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/variableMeasured/rules.shacl:\n - Shape _:cb7530be1240866a16x0: *none*\n - Shape _:cb7530be1240866a16x10: *none*\n - Shape _:cb7530be1240866a16x11: *none*\n - Shape _:cb7530be1240866a16x12: *none*\n - Shape _:cb7530be1240866a16x15: *none*\n - Shape _:cb7530be1240866a16x16: *none*\n - Shape _:cb7530be1240866a16x17: *none*\n - Shape _:cb7530be1240866a16x18: *none*\n - Shape _:cb7530be1240866a16x1: *none*\n - Shape _:cb7530be1240866a16x20: *none*\n - Shape _:cb7530be1240866a16x21: *none*\n - Shape _:cb7530be1240866a16x22: *none*\n - Shape _:cb7530be1240866a16x23: *none*\n - Shape _:cb7530be1240866a16x2: *none*\n - Shape _:cb7530be1240866a16x3: *none*\n - Shape _:cb7530be1240866a16x4: *none*\n - Shape _:cb7530be1240866a16x5: *none*\n - Shape _:cb7530be1240866a16x6: *none*\n - Shape _:cb7530be1240866a16x9: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFVariableMeasuredShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -2600,19 +3108,19 @@
             {
               "shaclFile": "_sources/schemaorgProperties/labeledLink/rules.shacl",
               "focusNodes": {
-                "_:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94": {
+                "_:cbb95d443b7c594d31x0": {
                   "nodes": []
                 },
-                "_:cb2299819ed0eb58e0d0f8e2b4e630593f2f7ab0cd99e0b4fe9f5f3ffd538b983dd": {
+                "_:cbb95d443b7c594d31x1": {
                   "nodes": []
                 },
-                "_:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427": {
+                "_:cbb95d443b7c594d31x3": {
                   "nodes": []
                 },
-                "_:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e": {
+                "_:cbb95d443b7c594d31x4": {
                   "nodes": []
                 },
-                "_:cbae1adc53ca0896bf94111afdd8851f0f1e3ab2b11827002645fa71483eb01a38": {
+                "_:cbb95d443b7c594d31x5": {
                   "nodes": []
                 },
                 "cdifd:CDIFLabeledLinkShape": {
@@ -2629,7 +3137,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:\n - Shape _:cb160862c190d446d05ba6f160e94ddc3799b67e98f43f3264e083fadecc7b03a94: *none*\n - Shape _:cb2299819ed0eb58e0d0f8e2b4e630593f2f7ab0cd99e0b4fe9f5f3ffd538b983dd: *none*\n - Shape _:cb413f32d4d73ba7469530b1f6f4f12ff6eb0959ab35a43b71a7ee354df1a2f427: *none*\n - Shape _:cb8816761f39630cfd83793ea25f2150a911a6ef05d6e7c0488a049f6de833662e: *none*\n - Shape _:cbae1adc53ca0896bf94111afdd8851f0f1e3ab2b11827002645fa71483eb01a38: *none*\n - Shape cdifd:CDIFLabeledLinkShape: *none*\n - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:\n - Shape _:cbb95d443b7c594d31x0: *none*\n - Shape _:cbb95d443b7c594d31x1: *none*\n - Shape _:cbb95d443b7c594d31x3: *none*\n - Shape _:cbb95d443b7c594d31x4: *none*\n - Shape _:cbb95d443b7c594d31x5: *none*\n - Shape cdifd:CDIFLabeledLinkShape: *none*\n - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFRelationShape: *none*\n"
             }
           ]
         }
@@ -2639,8 +3147,8 @@
   "globalErrors": {},
   "hasWarnings": true,
   "counts": {
-    "total": 6,
-    "passed": 6,
+    "total": 7,
+    "passed": 7,
     "failed": 0
   }
 }

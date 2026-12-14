@@ -201,13 +201,10 @@ properties:
     x-jsonld-id: http://www.w3.org/ns/oa#hasBody
   oa:motivatedBy:
     description: why the annotation was made; for quality annotations this is normally
-      the instance dqv:qualityAssessment, but any motivation IRI or Defined Term is
-      allowed
-    anyOf:
-    - type: string
-    - description: a resolvable reference to an oa:Motivation
-      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-    - $ref: '#/$defs/DefinedTerm'
+      the instance dqv:qualityAssessment, but any motivation string, IRI, Defined
+      Term or inline skos:Concept is allowed (the shared cdifConceptOrTermOrString
+      union since 2026-12-14)
+    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
     x-jsonld-id: http://www.w3.org/ns/oa#motivatedBy
   oa:hasTarget:
     description: the resource the annotation is about; if omitted, the annotation
@@ -231,7 +228,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.qualityProperties.qualityAnnotation
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-14'
 
 ```
 
@@ -249,6 +246,7 @@ Links to the schema:
     "schema": "http://schema.org/",
     "dqv": "http://www.w3.org/ns/dqv#",
     "oa": "http://www.w3.org/ns/oa#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
     "@version": 1.1
   }
 }

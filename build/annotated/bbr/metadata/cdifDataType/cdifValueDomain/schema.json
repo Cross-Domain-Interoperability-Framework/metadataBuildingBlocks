@@ -44,10 +44,17 @@
         "cdif:displayLabel": {
           "type": "array",
           "items": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.json#/$defs/LanguageTaggedValue"
+              }
+            ]
           },
           "minItems": 1,
-          "description": "Human-readable display label(s) for the domain. An array, as on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable, UnitType); this site and the sentinel domain's were the only plain strings until 2026-12-01 (review F8). The RDF is unchanged: a string and a one-item array give the same triple.",
+          "description": "Human-readable display label(s) for the domain. An array, as on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable, UnitType); this site and the sentinel domain's were the only plain strings until 2026-12-01 (review F8). The RDF is unchanged: a string and a one-item array give the same triple. Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14).",
           "x-jsonld-id": "https://w3id.org/cdif/displayLabel"
         },
         "cdif:recommendedDataType": {
@@ -122,10 +129,17 @@
         "cdif:displayLabel": {
           "type": "array",
           "items": {
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.json#/$defs/LanguageTaggedValue"
+              }
+            ]
           },
           "minItems": 1,
-          "description": "Human-readable display label(s) for the domain (an array since 2026-12-01, review F8). Repeat for labels with different content, for example, labels with differing length limitations.",
+          "description": "Human-readable display label(s) for the domain (an array since 2026-12-01, review F8). Repeat for labels with different content, for example, labels with differing length limitations. Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14).",
           "x-jsonld-id": "https://w3id.org/cdif/displayLabel"
         },
         "cdif:recommendedDataType": {
@@ -324,6 +338,6 @@
     "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifValueDomain",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-10"
+    "dateOfLastChange": "2026-12-14"
   }
 }

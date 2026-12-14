@@ -31,7 +31,7 @@ A `cdi:DescriptorVariable` carries:
 | `@type` | required | Must include `cdi:DescriptorVariable`. |
 | `@id` | recommended | Identifier for the variable node. |
 | `cdif:hasValuesFrom` | **required** | A `cdi:DescriptorValueDomain` enumerating the descriptor codes (see below). |
-| `cdif:name` | **required** | Array of plain strings. CDIF flattens DDI-CDI's `dt-ObjectName` wrapper. |
+| `schema:name` | **required** | One plain string (`cdif:name`, a string or an array, until 2026-12-14). CDIF flattens DDI-CDI's `dt-ObjectName` wrapper. |
 
 The **`cdi:DescriptorValueDomain`** has a required `cdif:takesValuesFrom` array of descriptor entries. Each entry pairs:
 
@@ -59,13 +59,14 @@ cdif:takesValuesFrom array).
 ```json
 {
   "@context": {
+    "schema": "http://schema.org/",
     "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "cdif": "https://w3id.org/cdif/",
     "ex": "https://example.org/"
   },
   "@type": ["cdi:DescriptorVariable"],
   "@id": "ex:dv/measureName",
-  "cdif:name": ["measureName"],
+  "schema:name": "measureName",
   "cdif:hasValuesFrom": {
     "@type": ["cdi:DescriptorValueDomain"],
     "cdif:takesValuesFrom": [
@@ -89,6 +90,7 @@ cdif:takesValuesFrom array).
     },
     "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDescriptorVariable/context.jsonld",
     {
+      "schema": "http://schema.org/",
       "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
       "cdif": "https://w3id.org/cdif/",
       "ex": "https://example.org/"
@@ -98,9 +100,7 @@ cdif:takesValuesFrom array).
     "cdi:DescriptorVariable"
   ],
   "@id": "ex:dv/measureName",
-  "cdif:name": [
-    "measureName"
-  ],
+  "schema:name": "measureName",
   "cdif:hasValuesFrom": {
     "@type": [
       "cdi:DescriptorValueDomain"
@@ -121,12 +121,13 @@ cdif:takesValuesFrom array).
 ```ttl
 @prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
+@prefix schema1: <http://schema.org/> .
 
 <https://example.org/dv/measureName> a cdi:DescriptorVariable ;
+    schema1:name "measureName" ;
     cdif:hasValuesFrom [ a cdi:DescriptorValueDomain ;
             cdif:takesValuesFrom [ cdif:isDefinedBy <https://example.org/rv/temperature> ;
-                    cdif:value "temp" ] ] ;
-    cdif:name "measureName" .
+                    cdif:value "temp" ] ] .
 
 
 ```
@@ -136,8 +137,8 @@ cdif:takesValuesFrom array).
 A measure_name descriptor variable with a 4-entry DescriptorValueDomain
 enumerating the codes that can appear in the descriptor column of a
 long-format vitals table — each code paired (via cdif:isDefinedBy) with the
-@id of the InstanceVariable it names. Demonstrates cdif:name (an array of
-plain strings -- CDIF flattens DDI-CDI's dt-ObjectName wrapper) and a non-trivial code → variable
+@id of the InstanceVariable it names. Demonstrates schema:name (one
+plain string -- CDIF flattens DDI-CDI's dt-ObjectName wrapper) and a non-trivial code → variable
 mapping.
 #### json
 ```json
@@ -153,9 +154,7 @@ mapping.
     "cdi:DescriptorVariable"
   ],
   "@id": "ex:dv/measureName",
-  "cdif:name": [
-    "measure_name"
-  ],
+  "schema:name": "measure_name",
   "cdif:hasValuesFrom": {
     "@type": [
       "cdi:DescriptorValueDomain"
@@ -169,9 +168,7 @@ mapping.
             "cdi:RepresentedVariable"
           ],
           "@id": "ex:rv/systolicBP",
-          "cdif:name": [
-            "systolic_blood_pressure"
-          ],
+          "schema:name": "systolic_blood_pressure",
           "cdif:simpleUnitOfMeasure": "mmHg",
           "cdif:hasIntendedDataType": "xsd:decimal"
         }
@@ -183,9 +180,7 @@ mapping.
             "cdi:RepresentedVariable"
           ],
           "@id": "ex:rv/diastolicBP",
-          "cdif:name": [
-            "diastolic_blood_pressure"
-          ],
+          "schema:name": "diastolic_blood_pressure",
           "cdif:simpleUnitOfMeasure": "mmHg",
           "cdif:hasIntendedDataType": "xsd:decimal"
         }
@@ -230,9 +225,7 @@ mapping.
     "cdi:DescriptorVariable"
   ],
   "@id": "ex:dv/measureName",
-  "cdif:name": [
-    "measure_name"
-  ],
+  "schema:name": "measure_name",
   "cdif:hasValuesFrom": {
     "@type": [
       "cdi:DescriptorValueDomain"
@@ -246,9 +239,7 @@ mapping.
             "cdi:RepresentedVariable"
           ],
           "@id": "ex:rv/systolicBP",
-          "cdif:name": [
-            "systolic_blood_pressure"
-          ],
+          "schema:name": "systolic_blood_pressure",
           "cdif:simpleUnitOfMeasure": "mmHg",
           "cdif:hasIntendedDataType": "xsd:decimal"
         }
@@ -260,9 +251,7 @@ mapping.
             "cdi:RepresentedVariable"
           ],
           "@id": "ex:rv/diastolicBP",
-          "cdif:name": [
-            "diastolic_blood_pressure"
-          ],
+          "schema:name": "diastolic_blood_pressure",
           "cdif:simpleUnitOfMeasure": "mmHg",
           "cdif:hasIntendedDataType": "xsd:decimal"
         }
@@ -288,30 +277,31 @@ mapping.
 ```ttl
 @prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
+@prefix schema1: <http://schema.org/> .
 
 <https://example.org/dv/measureName> a cdi:DescriptorVariable ;
-    cdif:hasValuesFrom <https://example.org/vd/measureName> ;
-    cdif:name "measure_name" .
+    schema1:name "measure_name" ;
+    cdif:hasValuesFrom <https://example.org/vd/measureName> .
 
 <https://example.org/rv/diastolicBP> a cdi:RepresentedVariable ;
+    schema1:name "diastolic_blood_pressure" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "diastolic_blood_pressure" ;
     cdif:simpleUnitOfMeasure "mmHg" .
 
 <https://example.org/rv/systolicBP> a cdi:RepresentedVariable ;
+    schema1:name "systolic_blood_pressure" ;
     cdif:hasIntendedDataType "xsd:decimal" ;
-    cdif:name "systolic_blood_pressure" ;
     cdif:simpleUnitOfMeasure "mmHg" .
 
 <https://example.org/vd/measureName> a cdi:DescriptorValueDomain ;
-    cdif:takesValuesFrom [ cdif:isDefinedBy <https://example.org/rv/temperatureC> ;
-            cdif:value "temp_c" ],
-        [ cdif:isDefinedBy <https://example.org/rv/systolicBP> ;
-            cdif:value "systolic_bp" ],
-        [ cdif:isDefinedBy <https://example.org/rv/diastolicBP> ;
+    cdif:takesValuesFrom [ cdif:isDefinedBy <https://example.org/rv/diastolicBP> ;
             cdif:value "diastolic_bp" ],
         [ cdif:isDefinedBy <https://example.org/rv/heartRate> ;
-            cdif:value "heart_rate" ] .
+            cdif:value "heart_rate" ],
+        [ cdif:isDefinedBy <https://example.org/rv/systolicBP> ;
+            cdif:value "systolic_bp" ],
+        [ cdif:isDefinedBy <https://example.org/rv/temperatureC> ;
+            cdif:value "temp_c" ] .
 
 
 ```
@@ -344,21 +334,17 @@ properties:
       that the code names.
     $ref: '#/$defs/DescriptorValueDomain'
     x-jsonld-id: https://w3id.org/cdif/hasValuesFrom
-  cdif:name:
-    anyOf:
-    - type: string
-    - type: array
-      items:
-        type: string
-      minItems: 1
-    description: Human understandable name (linguistic signifier, word, phrase, or
-      mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided
-      to specify usage.
-    x-jsonld-id: https://w3id.org/cdif/name
+  schema:name:
+    type: string
+    description: 'Human understandable name (linguistic signifier, word, phrase, or
+      mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles, and
+      have context provided to specify usage. Was cdif:name (a string or an array)
+      until 2026-12-14.'
+    x-jsonld-id: http://schema.org/name
 required:
 - '@type'
 - cdif:hasValuesFrom
-- cdif:name
+- schema:name
 $defs:
   DescriptorValueDomain:
     type: object
@@ -411,7 +397,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifDescriptorVariable
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-10'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

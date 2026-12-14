@@ -61,7 +61,7 @@ When a dataset's distribution carries `cdif:isStructuredBy` (CDIF **Data Structu
 
 ### Minimal CDIF Instance Variable
 Single schema:PropertyValue + cdi:InstanceVariable node carrying
-@type, @id, schema:name, cdif:name, cdif:definition and
+@type, @id, schema:name, cdif:definition and
 cdif:takesSubstantiveValuesFrom.
 
 Nothing here is required by the model. Canonical ddicdiInstanceVariable
@@ -76,8 +76,9 @@ required list: @type, cdi:name, cdi:definition,
 cdif:takesSubstantiveValuesFrom" and attributed it to a
 CdifInstanceVariableNode shape. Four things were wrong: there is no such
 required list to inherit, no shape of that name exists in any rules.shacl,
-and the prefixes were stale -- the example carries cdif:name and
-cdif:definition, not cdi:. It also omitted schema:name, which the example
+and the prefixes were stale -- the example carried cdif:name and
+cdif:definition, not cdi: (cdif:name was itself dropped for schema:name on
+2026-12-14). It also omitted schema:name, which the example
 does carry. The one shape that does target cdi:InstanceVariable here is
 cdifd:CDIFxasInstanceVariableShape, and it constrains the FORM of
 cdif:physicalDataType rather than requiring any property.
@@ -96,9 +97,6 @@ cdif:physicalDataType rather than requiring any property.
   ],
   "@id": "ex:var/temperature",
   "schema:name": "temperature",
-  "cdif:name": [
-    "temperature"
-  ],
   "cdif:definition": "Air temperature measurement.",
   "cdif:takesSubstantiveValuesFrom": {
     "@id": "ex:value-domain/decimal"
@@ -129,9 +127,6 @@ cdif:physicalDataType rather than requiring any property.
   ],
   "@id": "ex:var/temperature",
   "schema:name": "temperature",
-  "cdif:name": [
-    "temperature"
-  ],
   "cdif:definition": "Air temperature measurement.",
   "cdif:takesSubstantiveValuesFrom": {
     "@id": "ex:value-domain/decimal"
@@ -149,7 +144,6 @@ cdif:physicalDataType rather than requiring any property.
         schema1:PropertyValue ;
     schema1:name "temperature" ;
     cdif:definition "Air temperature measurement." ;
-    cdif:name "temperature" ;
     cdif:takesSubstantiveValuesFrom <https://example.org/value-domain/decimal> .
 
 
@@ -191,9 +185,6 @@ them via schema:variableMeasured.
   ],
   "schema:unitText": "eV",
   "schema:identifier": "https://w3id.org/cdif/xas/monochromatorEnergy",
-  "cdif:name": [
-    "energy"
-  ],
   "cdif:displayLabel": [
     "Monochromator energy"
   ],
@@ -252,9 +243,6 @@ them via schema:variableMeasured.
   ],
   "schema:unitText": "eV",
   "schema:identifier": "https://w3id.org/cdif/xas/monochromatorEnergy",
-  "cdif:name": [
-    "energy"
-  ],
   "cdif:displayLabel": [
     "Monochromator energy"
   ],
@@ -294,7 +282,6 @@ xas:monochromatorEnergy a cdi:InstanceVariable,
     schema1:unitText "eV" ;
     cdif:definition "Incident photon energy selected by the monochromator during the XAS scan." ;
     cdif:displayLabel "Monochromator energy" ;
-    cdif:name "energy" ;
     cdif:physicalDataType "xsd:decimal" ;
     cdif:qualifies ex:temperatureVariable ;
     cdif:role "Attribute" ;
@@ -335,9 +322,6 @@ referencing the code-list concept).
   ],
   "schema:name": "HH14",
   "schema:description": "Language of the household questionnaire. Categorical variable from the MWI 2019 MICS household record; source DDI Codebook variable HH14. The value domains reference a shared skos:ConceptScheme code list by @id; in a full document that code list is a sibling @graph node (see the cdifCodelist profile). This InstanceVariable declares the value domains directly because it does NOT defer to a RepresentedVariable via cdif:isDefinedByRepresentedVariable.",
-  "cdif:name": [
-    "HH14"
-  ],
   "cdif:displayLabel": [
     "Language of the Questionnaire"
   ],
@@ -576,9 +560,6 @@ referencing the code-list concept).
   ],
   "schema:name": "HH14",
   "schema:description": "Language of the household questionnaire. Categorical variable from the MWI 2019 MICS household record; source DDI Codebook variable HH14. The value domains reference a shared skos:ConceptScheme code list by @id; in a full document that code list is a sibling @graph node (see the cdifCodelist profile). This InstanceVariable declares the value domains directly because it does NOT defer to a RepresentedVariable via cdif:isDefinedByRepresentedVariable.",
-  "cdif:name": [
-    "HH14"
-  ],
   "cdif:displayLabel": [
     "Language of the Questionnaire"
   ],
@@ -803,7 +784,6 @@ referencing the code-list concept).
     cdif:definition "The language in which the household questionnaire was administered." ;
     cdif:displayLabel "Language of the Questionnaire" ;
     cdif:isDescribedByStatisticsCollection <https://example.org/mics/mwi2019/var/HH14/statistics> ;
-    cdif:name "HH14" ;
     cdif:physicalDataType "xsd:integer" ;
     cdif:role "Measure" ;
     cdif:takesSentinelValuesFrom <https://example.org/mics/mwi2019/var/HH14/valueDomain/sentinel> ;
@@ -825,14 +805,14 @@ referencing the code-list concept).
     cdif:indexedBy <https://example.org/mics/mwi2019/var/HH14> .
 
 <https://example.org/mics/mwi2019/var/HH14/statistics/count> a cdi:Statistics ;
-    cdif:statistic [ cdif:computationBase "ValidOnly" ;
-            cdif:content 25419 ;
-            cdif:typeOfNumericValue "decimal" ],
-        [ cdif:computationBase "MissingOnly" ;
+    cdif:statistic [ cdif:computationBase "MissingOnly" ;
             cdif:content 1463 ;
             cdif:typeOfNumericValue "decimal" ],
         [ cdif:computationBase "Total" ;
             cdif:content 26882 ;
+            cdif:typeOfNumericValue "decimal" ],
+        [ cdif:computationBase "ValidOnly" ;
+            cdif:content 25419 ;
             cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "count" .
 
@@ -850,15 +830,15 @@ referencing the code-list concept).
                     cdif:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
-            cdif:for <https://example.org/mics/mwi2019/codelist/HH14-language/4> ;
-            cdif:statistic [ cdif:computationBase "ValidOnly" ;
-                    cdif:content 75 ;
-                    cdif:typeOfNumericValue "decimal" ] ;
-            cdif:typeOfStatistic "frequency" ],
-        [ a cdi:CategoryStatistics ;
             cdif:for <https://example.org/mics/mwi2019/codelist/HH14-language/3> ;
             cdif:statistic [ cdif:computationBase "ValidOnly" ;
                     cdif:content 3739 ;
+                    cdif:typeOfNumericValue "decimal" ] ;
+            cdif:typeOfStatistic "frequency" ],
+        [ a cdi:CategoryStatistics ;
+            cdif:for <https://example.org/mics/mwi2019/codelist/HH14-language/4> ;
+            cdif:statistic [ cdif:computationBase "ValidOnly" ;
+                    cdif:content 75 ;
                     cdif:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ],
         [ a cdi:CategoryStatistics ;
@@ -922,9 +902,6 @@ valid count (26882).
   ],
   "schema:name": "HH6",
   "schema:description": "Area (urban/rural) of the household. Categorical variable from the MWI 2019 MICS household record; source DDI Codebook variable HH6. Every case is valid (no missing category), so there is a substantive value domain but no sentinel value domain. The value domain references a shared skos:ConceptScheme code list by @id (a sibling @graph node in a full document).",
-  "cdif:name": [
-    "HH6"
-  ],
   "cdif:displayLabel": [
     "Area"
   ],
@@ -1090,9 +1067,6 @@ valid count (26882).
   ],
   "schema:name": "HH6",
   "schema:description": "Area (urban/rural) of the household. Categorical variable from the MWI 2019 MICS household record; source DDI Codebook variable HH6. Every case is valid (no missing category), so there is a substantive value domain but no sentinel value domain. The value domain references a shared skos:ConceptScheme code list by @id (a sibling @graph node in a full document).",
-  "cdif:name": [
-    "HH6"
-  ],
   "cdif:displayLabel": [
     "Area"
   ],
@@ -1243,7 +1217,6 @@ valid count (26882).
     cdif:definition "Whether the household is located in an urban or rural area." ;
     cdif:displayLabel "Area" ;
     cdif:isDescribedByStatisticsCollection <https://example.org/mics/mwi2019/var/HH6/statistics> ;
-    cdif:name "HH6" ;
     cdif:physicalDataType "xsd:integer" ;
     cdif:role "Measure" ;
     cdif:takesSubstantiveValuesFrom <https://example.org/mics/mwi2019/var/HH6/valueDomain/substantive> .
@@ -1260,25 +1233,25 @@ valid count (26882).
     cdif:indexedBy <https://example.org/mics/mwi2019/var/HH6> .
 
 <https://example.org/mics/mwi2019/var/HH6/statistics/count> a cdi:Statistics ;
-    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+    cdif:statistic [ cdif:computationBase "Total" ;
             cdif:content 26882 ;
             cdif:typeOfNumericValue "decimal" ],
-        [ cdif:computationBase "Total" ;
+        [ cdif:computationBase "ValidOnly" ;
             cdif:content 26882 ;
             cdif:typeOfNumericValue "decimal" ] ;
     cdif:typeOfStatistic "count" .
 
 <https://example.org/mics/mwi2019/var/HH6/statistics/frequencies> a cdi:Statistics ;
     cdif:hasCategoryStatistics [ a cdi:CategoryStatistics ;
-            cdif:for <https://example.org/mics/mwi2019/codelist/HH6-area/2> ;
-            cdif:statistic [ cdif:computationBase "ValidOnly" ;
-                    cdif:content 22946 ;
-                    cdif:typeOfNumericValue "decimal" ] ;
-            cdif:typeOfStatistic "frequency" ],
-        [ a cdi:CategoryStatistics ;
             cdif:for <https://example.org/mics/mwi2019/codelist/HH6-area/1> ;
             cdif:statistic [ cdif:computationBase "ValidOnly" ;
                     cdif:content 3936 ;
+                    cdif:typeOfNumericValue "decimal" ] ;
+            cdif:typeOfStatistic "frequency" ],
+        [ a cdi:CategoryStatistics ;
+            cdif:for <https://example.org/mics/mwi2019/codelist/HH6-area/2> ;
+            cdif:statistic [ cdif:computationBase "ValidOnly" ;
+                    cdif:content 22946 ;
                     cdif:typeOfNumericValue "decimal" ] ;
             cdif:typeOfStatistic "frequency" ] ;
     cdif:statistic [ cdif:computationBase "Total" ;
@@ -1360,6 +1333,19 @@ properties:
       (review F3).
     type: string
     x-jsonld-id: https://w3id.org/cdif/simpleUnitOfMeasure
+  cdif:displayLabel:
+    type: array
+    items:
+      anyOf:
+      - type: string
+      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue
+    minItems: 1
+    description: 'Human-readable display label(s) for the variable, for when the one
+      plain-string schema:name is not enough: each a plain string or a language-tagged
+      value ({"@value", "@language"}). The same property as a RepresentedVariable''s
+      cdif:displayLabel. Declared here since 2026-12-14; until then examples carried
+      it and nothing validated it. A variable''s name is schema:name, not cdif:name.'
+    x-jsonld-id: https://w3id.org/cdif/displayLabel
   cdif:usesConcept:
     type: array
     items:
@@ -1415,10 +1401,12 @@ properties:
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     x-jsonld-id: https://w3id.org/cdif/isDescribedByStatisticsCollection
   cdif:describedUnitOfMeasure:
-    $ref: '#/$defs/cdifConceptOrTerm'
-    description: The unit in which the data values are measured, expressed as a controlled-vocabulary
-      entry (RepresentedVariable.describedUnitOfMeasure). For a plain-string unit,
-      use cdif:simpleUnitOfMeasure instead.
+    $ref: '#/$defs/cdifConceptOrTermOrString'
+    description: 'The unit in which the data values are measured, expressed as a controlled-vocabulary
+      entry (RepresentedVariable.describedUnitOfMeasure): a string, an @id reference,
+      a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable.
+      A string is accepted since 2026-12-14; cdif:simpleUnitOfMeasure remains the
+      property for a unit with no vocabulary behind it.'
     x-jsonld-id: https://w3id.org/cdif/describedUnitOfMeasure
   cdif:qualifies:
     description: Reference to the instance variable, defined for this dataset, that
@@ -1478,8 +1466,6 @@ allOf:
 $defs:
   cdifConceptOrTermOrString:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
-  cdifConceptOrTerm:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTerm/schema.yaml
 x-jsonld-prefixes:
   cdif: https://w3id.org/cdif/
   schema: http://schema.org/
@@ -1493,7 +1479,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifInstanceVariable
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.2'
-  dateOfLastChange: '2026-12-11'
+  dateOfLastChange: '2026-12-14'
 
 ```
 
