@@ -42,12 +42,12 @@ class "ComponentPosition" as ComponentPosition #FCF3CF
 class "Statistics" as Statistics #FCF3CF
 class "CategoryStatistics" as CategoryStatistics #FCF3CF
 class "StatisticsCollection" as StatisticsCollection #FCF3CF
-class "Category" as Category #FCF3CF
 AbstractMapping <|-- PhysicalMapping
 AbstractMapping <|-- TextMapping
 AbstractMapping <|-- LocatorMapping
 AbstractDataSet <|-- TabularTextDataSet
 AbstractDataSet <|-- StructuredDataSet
+Statistics <|-- CategoryStatistics
 Dataset --> "0..*" ProvActivity : wasGeneratedBy
 Dataset --> "1" CatalogRecord : subjectOf
 Dataset --> "0..*" DefinedTerm : keywords
@@ -70,7 +70,7 @@ InstanceVariable --> "0..1" DefinedTerm : hasIntendedDataType
 InstanceVariable --> "0..1" CdifConceptOrTerm : describedUnitOfMeasure
 InstanceVariable --> "0..*" CdifConceptOrTerm : function
 InstanceVariable --> "0..*" InstanceVariable : qualifies
-InstanceVariable --> "0..*" StatisticsCollection : isDescribedBy
+InstanceVariable --> "0..1" StatisticsCollection : isDescribedBy
 InstanceVariable --> "0..*" DefinedTerm : source
 InstanceVariable --> "0..*" DefinedTerm : measurementTechnique
 SubstantiveValueDomain --> "0..1" EnumerationDomain : takesValuesFrom
@@ -83,10 +83,7 @@ PrimaryKey *-- "1..*" ComponentPosition : isComposedOf
 ComponentPosition --> "1" InstanceVariable : indexes
 Statistics --> "0..*" InstanceVariable : appliesTo
 Statistics --> "0..1" InstanceVariable : hasWeight
-Statistics *-- "0..*" CategoryStatistics : has
-Statistics *-- "0..*" Statistics : has
-CategoryStatistics *-- "1..*" Statistics : isComposedOf
-CategoryStatistics --> "1" Category : for
+CategoryStatistics --> "1" CdifConceptOrTermOrString : for
 StatisticsCollection *-- "1..*" Statistics : has
 StatisticsCollection --> "0..*" InstanceVariable : indexedBy
 

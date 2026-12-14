@@ -23,15 +23,13 @@ class "Statistics" as Statistics #FEFECE {
   +isWeighted : boolean [0..1]
   +computationBase : string [0..1]
 }
+class "CategoryStatistics" as CategoryStatistics #D5F5E3
+Statistics <|-- CategoryStatistics
 class "Dataset" as Dataset #EEEEEE
 Dataset *-- "0..*" Statistics : statistics
 class "InstanceVariable" as InstanceVariable #EEEEEE
 Statistics --> "0..*" InstanceVariable : appliesTo
 Statistics --> "0..1" InstanceVariable : hasWeight
-class "CategoryStatistics" as CategoryStatistics #EEEEEE
-Statistics *-- "0..*" CategoryStatistics : has
-Statistics *-- "0..*" Statistics : has
-CategoryStatistics *-- "1..*" Statistics : isComposedOf
 class "StatisticsCollection" as StatisticsCollection #EEEEEE
 StatisticsCollection *-- "1..*" Statistics : has
 class "XsdAnyUri" as XsdAnyUri <<dataType>> #FAE5D3
