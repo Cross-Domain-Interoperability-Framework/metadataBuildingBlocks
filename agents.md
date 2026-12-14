@@ -473,13 +473,13 @@ Whether a declaration is *correct* is checked where the evidence is, by `detect_
 | `cdifCore` | `https://w3id.org/cdif/core/2.0` | `sh:hasValue` on existing `metadataProfileProperty` |
 | `cdifDiscovery` | `https://w3id.org/cdif/discovery/2.0` | `CDIFDiscoveryConformsToShape` |
 | `cdifDataDescription` | `https://w3id.org/cdif/data_description/2.0` (**conditional** — non-empty `schema:variableMeasured`; see below) | `CDIFDataDescriptionConformsToShape` |
-| `cdifDataStructure` | `https://w3id.org/cdif/data_structure/2.0` | `CDIFDataStructureConformsToShape` |
-| `cdifManifest` | `https://w3id.org/cdif/manifest/2.0` | `CDIFManifestConformsToShape` |
-| `cdifProvenance` | `https://w3id.org/cdif/provenance/1.0` | `CDIFProvenanceConformsToShape` |
+| `cdifDataStructure` | `https://w3id.org/cdif/data_structure/2.0` (**conditional** — a distribution with `cdif:isStructuredBy`; see below) | `CDIFDataStructureConformsToShape` |
+| `cdifManifest` | `https://w3id.org/cdif/manifest/2.0` (**conditional** — `schema:hasPart` on the dataset or a distribution; see below) | `CDIFManifestConformsToShape` |
+| `cdifProvenance` | `https://w3id.org/cdif/provenance/1.0` (**conditional** — a `cdifProvActivity`-form activity; see below) | `CDIFProvenanceConformsToShape` |
 | `cdifAccess` | `https://w3id.org/cdif/access/1.0` (draft) | `CDIFAccessConformsToShape` (in `conformance.shacl`) |
 | `cdifCodelist` | `https://w3id.org/cdif/codelist/2.0` | `CDIFCodelistConformsToShape` (in `conformance.shacl`) |
 | `cdifConceptScheme` | `https://w3id.org/cdif/conceptscheme/2.0` | `CDIFConceptSchemeConformsToShape` (in `conformance.shacl`) |
-| `xasCore` | `https://w3id.org/cdif/xasCore/1.2` | `XasCoreConformsToShape` (XAS mandatory tier) |
+| `xasCore` | `https://w3id.org/cdif/xasCore/1.2` (**conditional** — an XAS analysis event or the PaNET XAS technique; see below) | `XasCoreConformsToShape` (XAS mandatory tier) |
 | `xasOptional` | *(none — no conformance claim; see below)* | *(none)* |
 | `niaidDataset` (`cdifNIAID`) | `https://w3id.org/cdif/niaid/1.0` (draft, not minted) | `CDIFNIAIDConformsToShape` |
 
@@ -492,6 +492,29 @@ dataset profile. Copy the query from `cdifDiscovery/rules.shacl` for a new profi
 date there were four variants: some required the `subjectOf` link, so a record linked only by
 `about` was never advised; two selected any `subjectOf` object with no marker check; and
 `xasCore`'s had no `sh:severity`, so it reported as a Violation.
+
+**Five of those targets then add a "uses the profile" condition** (data description earlier; data
+structure, manifest, provenance and `xasCore` on 2026-12-14). The shared target selects every
+dataset's catalog record, so without a condition a dataset that does not use a profile is told to
+declare it -- and a declaration without the content is an over-claim to `detect_conformance`, so
+such a record cannot satisfy both. `geochemBuildingBlocks` had declared `data_structure/2.0` on 74
+records with no structure to get past the rule. The conditions, each on the dataset the catalog
+record describes:
+
+| Shape | Selects a dataset that has |
+|---|---|
+| `CDIFDataDescriptionConformsToShape` | `schema:variableMeasured` |
+| `CDIFDataStructureConformsToShape` | a distribution carrying `cdif:isStructuredBy`: on itself, on a `schema:hasPart` part, or on the `schema:result` of a `schema:potentialAction` |
+| `CDIFManifestConformsToShape` | `schema:hasPart`, on the dataset or on a distribution |
+| `CDIFProvenanceConformsToShape` | a `prov:wasGeneratedBy` activity typed `prov:Activity` and `schema:Action` with `schema:instrument`, `schema:object` or `schema:actionProcess` |
+| `XasCoreConformsToShape` | a `prov:wasGeneratedBy` activity classified `xas:analysisevent`, or a `schema:measurementTechnique` naming PaNET01196 |
+
+The manifest and provenance conditions are the presence tests `detect_conformance` uses. **Only
+SHACL changed.** The JSON Schemas of `cdifManifest`, `cdifProvenance` and `cdifDataStructure` still
+pin their URI on any record validated against a composite that includes them, so a `cdifComplete`
+record must still declare all of them. A condition reads a property name, so renaming one of those
+properties silences its rule: `DiscoveryDataDescriptionStructure/tests/conformsTo-fail.json` is the
+guard for the data structure one, and the other three have none.
 
 **URI convention:** Conformance URIs must NOT have a trailing `/` character.
 

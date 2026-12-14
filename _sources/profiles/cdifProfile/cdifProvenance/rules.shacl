@@ -52,17 +52,32 @@ cdifd:CDIFProvenanceShape
 	] ;
 	.
 
+# Narrowed 2026-12-14 to a dataset that USES the profile: it has a
+# prov:wasGeneratedBy activity typed both prov:Activity and schema:Action that
+# carries schema:instrument, schema:object or schema:actionProcess. That is the
+# cdifProvActivity form, and the presence test detect_conformance uses for
+# provenance; the minimal prov:Activity with prov:used belongs to cdifCore and
+# does not select. Until then the target was every dataset's catalog record, so a
+# dataset with no such activity was told to declare a profile it does not use.
+# The JSON Schema still pins the URI for a record validated against a composite
+# that includes this module.
 cdifd:CDIFProvenanceConformsToShape a sh:NodeShape ;
     sh:target [
       a sh:SPARQLTarget ;
         sh:select  """
             PREFIX schema: <http://schema.org/>
             PREFIX dcat: <http://www.w3.org/ns/dcat#>
+            PREFIX prov: <http://www.w3.org/ns/prov#>
             SELECT DISTINCT ?this WHERE {
                 ?this a schema:Dataset ;
                       schema:additionalType dcat:CatalogRecord .
                 { ?this schema:about ?resource } UNION { ?resource schema:subjectOf ?this }
                 ?resource a schema:Dataset .
+                ?resource prov:wasGeneratedBy ?activity .
+                ?activity a prov:Activity, schema:Action .
+                { ?activity schema:instrument ?used }
+                UNION { ?activity schema:object ?used }
+                UNION { ?activity schema:actionProcess ?used }
             }
         """;
     ] ;
