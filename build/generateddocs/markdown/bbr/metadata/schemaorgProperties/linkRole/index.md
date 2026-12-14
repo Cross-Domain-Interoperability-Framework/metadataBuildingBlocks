@@ -27,6 +27,12 @@ That division is why this block does not replace `labeledLink`. In the corpus,
 `schema:license` and `schema:conditionsOfAccess` appear 36 times as plain strings
 or `CreativeWork`s and never as a `LinkRole`.
 
+## A target without a web address
+
+`schema:target` gives a `schema:url`, a `schema:name`, or both. A name alone is
+for a target that has no address to give, such as a cited work known only by its
+bibliographic description. A target with neither says nothing and is rejected.
+
 ## History
 
 Until 2026-09-23 this shape was defined inline inside the `cdifCore` profile, so
@@ -221,6 +227,69 @@ described EntryPoint target.
 
 ```
 
+
+### Link role whose target has no web address.
+A cited work known only by its bibliographic description. The target gives a
+schema:name and no schema:url; one of the two is required.
+#### json
+```json
+{
+  "@context": {
+    "schema": "http://schema.org/",
+    "ex": "https://example.org/"
+  },
+  "@type": [
+    "schema:LinkRole"
+  ],
+  "schema:linkRelationship": "schema:citation",
+  "schema:target": {
+    "@type": [
+      "schema:EntryPoint"
+    ],
+    "schema:name": "Ravel B. and Newville M. (2005) ATHENA, ARTEMIS, HEPHAESTUS: data analysis for X-ray absorption spectroscopy using IFEFFIT. J. Synchrotron Rad. 12, 537-541"
+  }
+}
+
+```
+
+#### jsonld
+```jsonld
+{
+  "@context": [
+    {
+      "schema": "http://schema.org/"
+    },
+    "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/linkRole/context.jsonld",
+    {
+      "schema": "http://schema.org/",
+      "ex": "https://example.org/"
+    }
+  ],
+  "@type": [
+    "schema:LinkRole"
+  ],
+  "schema:linkRelationship": "schema:citation",
+  "schema:target": {
+    "@type": [
+      "schema:EntryPoint"
+    ],
+    "schema:name": "Ravel B. and Newville M. (2005) ATHENA, ARTEMIS, HEPHAESTUS: data analysis for X-ray absorption spectroscopy using IFEFFIT. J. Synchrotron Rad. 12, 537-541"
+  }
+}
+```
+
+#### ttl
+```ttl
+@prefix schema1: <http://schema.org/> .
+
+[] a schema1:LinkRole ;
+    schema1:linkRelationship "schema:citation" ;
+    schema1:target [ a schema1:EntryPoint ;
+            schema1:name "Ravel B. and Newville M. (2005) ATHENA, ARTEMIS, HEPHAESTUS: data analysis for X-ray absorption spectroscopy using IFEFFIT. J. Synchrotron Rad. 12, 537-541" ] .
+
+
+```
+
 ## Schema
 
 ```yaml
@@ -259,7 +328,9 @@ properties:
     x-jsonld-id: http://schema.org/linkRelationship
   schema:target:
     type: object
-    description: 'The entry point being linked to. Deliberately not sealed: real targets
+    description: 'The entry point being linked to. It gives a schema:url, a schema:name,
+      or both: a target that is known only by a description, such as a cited work
+      with no web address, carries the name alone. Deliberately not sealed: real targets
       also carry schema:httpMethod, schema:urlTemplate, schema:contentType and domain-specific
       properties, and JSON-LD is open-world.'
     properties:
@@ -274,6 +345,7 @@ properties:
         minItems: 1
       schema:name:
         type: string
+        minLength: 1
         x-jsonld-id: http://schema.org/name
       schema:url:
         type: string
@@ -288,7 +360,11 @@ properties:
         x-jsonld-id: http://schema.org/encodingFormat
     required:
     - '@type'
-    - schema:url
+    anyOf:
+    - required:
+      - schema:url
+    - required:
+      - schema:name
     x-jsonld-id: http://schema.org/target
 required:
 - '@type'

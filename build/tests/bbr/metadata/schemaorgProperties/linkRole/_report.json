@@ -83,6 +83,9 @@
             {
               "shaclFile": "_sources/schemaorgProperties/linkRole/rules.shacl",
               "focusNodes": {
+                "_:cb4061451fcf3b305ax0": {
+                  "nodes": []
+                },
                 "cdifd:CDIFEntryPointShape/sh:or/rdf:first": {
                   "nodes": []
                 },
@@ -99,12 +102,18 @@
                     "_:cb1093f58f59d708a7x1"
                   ]
                 },
+                "cdifd:linkRoleTargetUrlShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:linkRoleTargetUrlShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
                 "cdifd:linkRoleTargetUrlShape": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/linkRole/rules.shacl:\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape: _:cb1093f58f59d708a7x0\n - Shape cdifd:CDIFLinkRoleShape: _:cb1093f58f59d708a7x1\n - Shape cdifd:linkRoleTargetUrlShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/linkRole/rules.shacl:\n - Shape _:cb4061451fcf3b305ax0: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape: _:cb1093f58f59d708a7x0\n - Shape cdifd:CDIFLinkRoleShape: _:cb1093f58f59d708a7x1\n - Shape cdifd:linkRoleTargetUrlShape/sh:or/rdf:first: *none*\n - Shape cdifd:linkRoleTargetUrlShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:linkRoleTargetUrlShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -336,7 +345,7 @@
               "exception": "ValidationError",
               "errorMessage": "42 is not of type 'object'",
               "isError": true,
-              "message": "ValidationError: 42 is not of type 'object'\n\nFailed validating 'type' in schema['properties']['schema:target']:\n    {'type': 'object',\n     'description': 'The entry point being linked to. Deliberately not '\n                    'sealed: real targets also carry schema:httpMethod, '\n                    'schema:urlTemplate, schema:contentType and '\n                    'domain-specific properties, and JSON-LD is '\n                    'open-world.',\n     'properties': {'@type': {'default': ['schema:EntryPoint'],\n                              'type': 'array',\n                              'items': {'type': 'string'},\n                              'contains': {'const': 'schema:EntryPoint'},\n                              'minItems': 1},\n                    'schema:name': {'type': 'string',\n                                    'x-jsonld-id': 'http://schema.org/name'},\n                    'schema:url': {'type': 'string',\n                                   'format': 'uri',\n                                   'x-jsonld-id': 'http://schema.org/url'},\n                    'schema:encodingFormat': {'type': 'array',\n                                              'items': {'type': 'string'},\n                                              'description': 'registered '\n                                                             'MIME types '\n                                                             'are '\n                                                             'expected; an '\n                                                             'array of '\n                                                             'strings '\n                                                             'since '\n                                                             '2026-12-14',\n                                              'x-jsonld-id': 'http://schema.org/encodingFormat'}},\n     'required': ['@type', 'schema:url'],\n     'x-jsonld-id': 'http://schema.org/target'}\n\nOn instance['schema:target']:\n    42"
+              "message": "ValidationError: 42 is not of type 'object'\n\nFailed validating 'type' in schema['properties']['schema:target']:\n    {'type': 'object',\n     'description': 'The entry point being linked to. It gives a '\n                    'schema:url, a schema:name, or both: a target that is '\n                    'known only by a description, such as a cited work '\n                    'with no web address, carries the name alone. '\n                    'Deliberately not sealed: real targets also carry '\n                    'schema:httpMethod, schema:urlTemplate, '\n                    'schema:contentType and domain-specific properties, '\n                    'and JSON-LD is open-world.',\n     'properties': {'@type': {'default': ['schema:EntryPoint'],\n                              'type': 'array',\n                              'items': {'type': 'string'},\n                              'contains': {'const': 'schema:EntryPoint'},\n                              'minItems': 1},\n                    'schema:name': {'type': 'string',\n                                    'minLength': 1,\n                                    'x-jsonld-id': 'http://schema.org/name'},\n                    'schema:url': {'type': 'string',\n                                   'format': 'uri',\n                                   'x-jsonld-id': 'http://schema.org/url'},\n                    'schema:encodingFormat': {'type': 'array',\n                                              'items': {'type': 'string'},\n                                              'description': 'registered '\n                                                             'MIME types '\n                                                             'are '\n                                                             'expected; an '\n                                                             'array of '\n                                                             'strings '\n                                                             'since '\n                                                             '2026-12-14',\n                                              'x-jsonld-id': 'http://schema.org/encodingFormat'}},\n     'required': ['@type'],\n     'anyOf': [{'required': ['schema:url']}, {'required': ['schema:name']}],\n     'x-jsonld-id': 'http://schema.org/target'}\n\nOn instance['schema:target']:\n    42"
             }
           ]
         },
@@ -347,7 +356,7 @@
             {
               "op": "shacl-report",
               "shaclFile": "_sources/schemaorgProperties/linkRole/rules.shacl",
-              "graph": "@prefix schema1: <http://schema.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode 42 ;\n            sh:resultMessage \"The schema:target of a schema:LinkRole must give its schema:url.\" ;\n            sh:resultPath schema1:url ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"The schema:target of a schema:LinkRole must give its schema:url.\" ;\n                    sh:minCount 1 ;\n                    sh:path schema1:url ] ],\n        [ a sh:ValidationResult ;\n            sh:focusNode [ a schema1:LinkRole ;\n                    schema1:linkRelationship \"canonical version\" ;\n                    schema1:target 42 ] ;\n            sh:resultMessage \"The schema:target of a schema:LinkRole must be a schema:EntryPoint.\" ;\n            sh:resultPath schema1:target ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:ClassConstraintComponent ;\n            sh:sourceShape [ a sh:PropertyShape ;\n                    sh:class schema1:EntryPoint ;\n                    sh:message \"The schema:target of a schema:LinkRole must be a schema:EntryPoint.\" ;\n                    sh:path schema1:target ] ;\n            sh:value 42 ] .\n\n",
+              "graph": "@prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .\n@prefix schema1: <http://schema.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode 42 ;\n            sh:resultMessage \"The schema:target of a schema:LinkRole must give a schema:url or a non-empty schema:name.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:OrConstraintComponent ;\n            sh:sourceShape cdifd:linkRoleTargetUrlShape ;\n            sh:value 42 ],\n        [ a sh:ValidationResult ;\n            sh:focusNode [ a schema1:LinkRole ;\n                    schema1:linkRelationship \"canonical version\" ;\n                    schema1:target 42 ] ;\n            sh:resultMessage \"The schema:target of a schema:LinkRole must be a schema:EntryPoint.\" ;\n            sh:resultPath schema1:target ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:ClassConstraintComponent ;\n            sh:sourceShape [ a sh:PropertyShape ;\n                    sh:class schema1:EntryPoint ;\n                    sh:message \"The schema:target of a schema:LinkRole must be a schema:EntryPoint.\" ;\n                    sh:path schema1:target ] ;\n            sh:value 42 ] .\n\n",
               "isError": false,
               "message": "Validation result for _sources/schemaorgProperties/linkRole/rules.shacl: 2 violations"
             },
@@ -370,20 +379,23 @@
               "op": "shacl-result",
               "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
               "focusNode": "42",
-              "resultPath": "schema1:url",
-              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
-              "sourceShape": null,
-              "sourceShapeDescription": "cdifd:linkRoleTargetUrlShape/sh:property (path schema1:url)",
-              "value": null,
-              "resultMessage": "The schema:target of a schema:LinkRole must give its schema:url.",
+              "resultPath": null,
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#OrConstraintComponent",
+              "sourceShape": "https://cdif.org/validation/0.1/shacl#linkRoleTargetUrlShape",
+              "sourceShapeDescription": "cdifd:linkRoleTargetUrlShape",
+              "value": "\"42\"^^xsd:integer",
+              "resultMessage": "The schema:target of a schema:LinkRole must give a schema:url or a non-empty schema:name.",
               "shaclFile": "_sources/schemaorgProperties/linkRole/rules.shacl",
               "isError": true,
               "severity": "error",
-              "message": "Violation (sh:MinCountConstraintComponent):\n  Source shape: cdifd:linkRoleTargetUrlShape/sh:property (path schema1:url)\n  Focus node: 42\n  Result path: schema1:url\n  Message: The schema:target of a schema:LinkRole must give its schema:url."
+              "message": "Violation (sh:OrConstraintComponent):\n  Source shape: cdifd:linkRoleTargetUrlShape\n  Focus node: 42\n  Value: \"42\"^^xsd:integer\n  Message: The schema:target of a schema:LinkRole must give a schema:url or a non-empty schema:name."
             },
             {
               "shaclFile": "_sources/schemaorgProperties/linkRole/rules.shacl",
               "focusNodes": {
+                "_:cb4061451fcf3b305ax0": {
+                  "nodes": []
+                },
                 "cdifd:CDIFEntryPointShape/sh:or/rdf:first": {
                   "nodes": []
                 },
@@ -398,12 +410,18 @@
                     "_:cb49a43467d647e961x0"
                   ]
                 },
+                "cdifd:linkRoleTargetUrlShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:linkRoleTargetUrlShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
                 "cdifd:linkRoleTargetUrlShape": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/linkRole/rules.shacl:\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape: *none*\n - Shape cdifd:CDIFLinkRoleShape: _:cb49a43467d647e961x0\n - Shape cdifd:linkRoleTargetUrlShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/linkRole/rules.shacl:\n - Shape _:cb4061451fcf3b305ax0: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape: *none*\n - Shape cdifd:CDIFLinkRoleShape: _:cb49a43467d647e961x0\n - Shape cdifd:linkRoleTargetUrlShape/sh:or/rdf:first: *none*\n - Shape cdifd:linkRoleTargetUrlShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:linkRoleTargetUrlShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -619,7 +637,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "url-fail.ttl",
-              "size": 6,
+              "size": 5,
               "isError": false,
               "message": "Output Turtle url-fail.ttl created"
             }
@@ -633,9 +651,9 @@
               "op": "validation",
               "result": false,
               "exception": "ValidationError",
-              "errorMessage": "'schema:url' is a required property",
+              "errorMessage": "{'@type': ['schema:EntryPoint'], 'schema:encodingFormat': ['text/html']} is not valid under any of the given schemas",
               "isError": true,
-              "message": "ValidationError: 'schema:url' is a required property\n\nFailed validating 'required' in schema['properties']['schema:target']:\n    {'type': 'object',\n     'description': 'The entry point being linked to. Deliberately not '\n                    'sealed: real targets also carry schema:httpMethod, '\n                    'schema:urlTemplate, schema:contentType and '\n                    'domain-specific properties, and JSON-LD is '\n                    'open-world.',\n     'properties': {'@type': {'default': ['schema:EntryPoint'],\n                              'type': 'array',\n                              'items': {'type': 'string'},\n                              'contains': {'const': 'schema:EntryPoint'},\n                              'minItems': 1},\n                    'schema:name': {'type': 'string',\n                                    'x-jsonld-id': 'http://schema.org/name'},\n                    'schema:url': {'type': 'string',\n                                   'format': 'uri',\n                                   'x-jsonld-id': 'http://schema.org/url'},\n                    'schema:encodingFormat': {'type': 'array',\n                                              'items': {'type': 'string'},\n                                              'description': 'registered '\n                                                             'MIME types '\n                                                             'are '\n                                                             'expected; an '\n                                                             'array of '\n                                                             'strings '\n                                                             'since '\n                                                             '2026-12-14',\n                                              'x-jsonld-id': 'http://schema.org/encodingFormat'}},\n     'required': ['@type', 'schema:url'],\n     'x-jsonld-id': 'http://schema.org/target'}\n\nOn instance['schema:target']:\n    {'@type': ['schema:EntryPoint'],\n     'schema:name': 'Landing page for the published version of record',\n     'schema:encodingFormat': ['text/html']}"
+              "message": "ValidationError: {'@type': ['schema:EntryPoint'], 'schema:encodingFormat': ['text/html']} is not valid under any of the given schemas\n\nFailed validating 'anyOf' in schema['properties']['schema:target']:\n    {'type': 'object',\n     'description': 'The entry point being linked to. It gives a '\n                    'schema:url, a schema:name, or both: a target that is '\n                    'known only by a description, such as a cited work '\n                    'with no web address, carries the name alone. '\n                    'Deliberately not sealed: real targets also carry '\n                    'schema:httpMethod, schema:urlTemplate, '\n                    'schema:contentType and domain-specific properties, '\n                    'and JSON-LD is open-world.',\n     'properties': {'@type': {'default': ['schema:EntryPoint'],\n                              'type': 'array',\n                              'items': {'type': 'string'},\n                              'contains': {'const': 'schema:EntryPoint'},\n                              'minItems': 1},\n                    'schema:name': {'type': 'string',\n                                    'minLength': 1,\n                                    'x-jsonld-id': 'http://schema.org/name'},\n                    'schema:url': {'type': 'string',\n                                   'format': 'uri',\n                                   'x-jsonld-id': 'http://schema.org/url'},\n                    'schema:encodingFormat': {'type': 'array',\n                                              'items': {'type': 'string'},\n                                              'description': 'registered '\n                                                             'MIME types '\n                                                             'are '\n                                                             'expected; an '\n                                                             'array of '\n                                                             'strings '\n                                                             'since '\n                                                             '2026-12-14',\n                                              'x-jsonld-id': 'http://schema.org/encodingFormat'}},\n     'required': ['@type'],\n     'anyOf': [{'required': ['schema:url']}, {'required': ['schema:name']}],\n     'x-jsonld-id': 'http://schema.org/target'}\n\nOn instance['schema:target']:\n    {'@type': ['schema:EntryPoint'], 'schema:encodingFormat': ['text/html']}"
             }
           ]
         },
@@ -646,43 +664,46 @@
             {
               "op": "shacl-report",
               "shaclFile": "_sources/schemaorgProperties/linkRole/rules.shacl",
-              "graph": "@prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .\n@prefix schema1: <http://schema.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode _:cb1f82c0e6aa8ed4f9x0 ;\n            sh:resultMessage \"A schema:EntryPoint must say where it points: schema:url for a fixed address, or schema:urlTemplate for a parameterised one.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:OrConstraintComponent ;\n            sh:sourceShape cdifd:CDIFEntryPointShape ;\n            sh:value _:cb1f82c0e6aa8ed4f9x0 ],\n        [ a sh:ValidationResult ;\n            sh:focusNode _:cb1f82c0e6aa8ed4f9x0 ;\n            sh:resultMessage \"The schema:target of a schema:LinkRole must give its schema:url.\" ;\n            sh:resultPath schema1:url ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;\n            sh:sourceShape [ sh:message \"The schema:target of a schema:LinkRole must give its schema:url.\" ;\n                    sh:minCount 1 ;\n                    sh:path schema1:url ] ] .\n\n_:cb1f82c0e6aa8ed4f9x0 a schema1:EntryPoint ;\n    schema1:encodingFormat \"text/html\" ;\n    schema1:name \"Landing page for the published version of record\" .\n\n",
+              "graph": "@prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .\n@prefix schema1: <http://schema.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode _:cb7b0155edbc46aa93x0 ;\n            sh:resultMessage \"A schema:EntryPoint must say what it points to: schema:url for a fixed address, schema:urlTemplate for a parameterised one, or at least a non-empty schema:name describing the target.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:OrConstraintComponent ;\n            sh:sourceShape cdifd:CDIFEntryPointShape ;\n            sh:value _:cb7b0155edbc46aa93x0 ],\n        [ a sh:ValidationResult ;\n            sh:focusNode _:cb7b0155edbc46aa93x0 ;\n            sh:resultMessage \"The schema:target of a schema:LinkRole must give a schema:url or a non-empty schema:name.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraintComponent sh:OrConstraintComponent ;\n            sh:sourceShape cdifd:linkRoleTargetUrlShape ;\n            sh:value _:cb7b0155edbc46aa93x0 ] .\n\n_:cb7b0155edbc46aa93x0 a schema1:EntryPoint ;\n    schema1:encodingFormat \"text/html\" .\n\n",
               "isError": false,
               "message": "Validation result for _sources/schemaorgProperties/linkRole/rules.shacl: 2 violations"
             },
             {
               "op": "shacl-result",
               "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "cb8ed88d71b861ea09x0",
-              "resultPath": "schema1:url",
-              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
-              "sourceShape": null,
-              "sourceShapeDescription": "cdifd:linkRoleTargetUrlShape/sh:property (path schema1:url)",
-              "value": null,
-              "resultMessage": "The schema:target of a schema:LinkRole must give its schema:url.",
-              "shaclFile": "_sources/schemaorgProperties/linkRole/rules.shacl",
-              "isError": true,
-              "severity": "error",
-              "message": "Violation (sh:MinCountConstraintComponent):\n  Source shape: cdifd:linkRoleTargetUrlShape/sh:property (path schema1:url)\n  Focus node: _:cb8ed88d71b861ea09x0\n  Result path: schema1:url\n  Message: The schema:target of a schema:LinkRole must give its schema:url."
-            },
-            {
-              "op": "shacl-result",
-              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "cb8ed88d71b861ea09x0",
+              "focusNode": "cb349bfedfd2c906d6x0",
               "resultPath": null,
               "sourceConstraintComponent": "http://www.w3.org/ns/shacl#OrConstraintComponent",
               "sourceShape": "https://cdif.org/validation/0.1/shacl#CDIFEntryPointShape",
               "sourceShapeDescription": "cdifd:CDIFEntryPointShape",
-              "value": "_:cb8ed88d71b861ea09x0",
-              "resultMessage": "A schema:EntryPoint must say where it points: schema:url for a fixed address, or schema:urlTemplate for a parameterised one.",
+              "value": "_:cb349bfedfd2c906d6x0",
+              "resultMessage": "A schema:EntryPoint must say what it points to: schema:url for a fixed address, schema:urlTemplate for a parameterised one, or at least a non-empty schema:name describing the target.",
               "shaclFile": "_sources/schemaorgProperties/linkRole/rules.shacl",
               "isError": true,
               "severity": "error",
-              "message": "Violation (sh:OrConstraintComponent):\n  Source shape: cdifd:CDIFEntryPointShape\n  Focus node: _:cb8ed88d71b861ea09x0\n  Value: _:cb8ed88d71b861ea09x0\n  Message: A schema:EntryPoint must say where it points: schema:url for a fixed address, or schema:urlTemplate for a parameterised one."
+              "message": "Violation (sh:OrConstraintComponent):\n  Source shape: cdifd:CDIFEntryPointShape\n  Focus node: _:cb349bfedfd2c906d6x0\n  Value: _:cb349bfedfd2c906d6x0\n  Message: A schema:EntryPoint must say what it points to: schema:url for a fixed address, schema:urlTemplate for a parameterised one, or at least a non-empty schema:name describing the target."
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "cb349bfedfd2c906d6x0",
+              "resultPath": null,
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#OrConstraintComponent",
+              "sourceShape": "https://cdif.org/validation/0.1/shacl#linkRoleTargetUrlShape",
+              "sourceShapeDescription": "cdifd:linkRoleTargetUrlShape",
+              "value": "_:cb349bfedfd2c906d6x0",
+              "resultMessage": "The schema:target of a schema:LinkRole must give a schema:url or a non-empty schema:name.",
+              "shaclFile": "_sources/schemaorgProperties/linkRole/rules.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:OrConstraintComponent):\n  Source shape: cdifd:linkRoleTargetUrlShape\n  Focus node: _:cb349bfedfd2c906d6x0\n  Value: _:cb349bfedfd2c906d6x0\n  Message: The schema:target of a schema:LinkRole must give a schema:url or a non-empty schema:name."
             },
             {
               "shaclFile": "_sources/schemaorgProperties/linkRole/rules.shacl",
               "focusNodes": {
+                "_:cb4061451fcf3b305ax0": {
+                  "nodes": []
+                },
                 "cdifd:CDIFEntryPointShape/sh:or/rdf:first": {
                   "nodes": []
                 },
@@ -691,20 +712,26 @@
                 },
                 "cdifd:CDIFEntryPointShape": {
                   "nodes": [
-                    "_:cb8ed88d71b861ea09x0"
+                    "_:cb349bfedfd2c906d6x0"
                   ]
                 },
                 "cdifd:CDIFLinkRoleShape": {
                   "nodes": [
-                    "_:cb8ed88d71b861ea09x1"
+                    "_:cb349bfedfd2c906d6x1"
                   ]
+                },
+                "cdifd:linkRoleTargetUrlShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:linkRoleTargetUrlShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
                 },
                 "cdifd:linkRoleTargetUrlShape": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/linkRole/rules.shacl:\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape: _:cb8ed88d71b861ea09x0\n - Shape cdifd:CDIFLinkRoleShape: _:cb8ed88d71b861ea09x1\n - Shape cdifd:linkRoleTargetUrlShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/linkRole/rules.shacl:\n - Shape _:cb4061451fcf3b305ax0: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape: _:cb349bfedfd2c906d6x0\n - Shape cdifd:CDIFLinkRoleShape: _:cb349bfedfd2c906d6x1\n - Shape cdifd:linkRoleTargetUrlShape/sh:or/rdf:first: *none*\n - Shape cdifd:linkRoleTargetUrlShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:linkRoleTargetUrlShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -943,6 +970,9 @@
             {
               "shaclFile": "_sources/schemaorgProperties/linkRole/rules.shacl",
               "focusNodes": {
+                "_:cb4061451fcf3b305ax0": {
+                  "nodes": []
+                },
                 "cdifd:CDIFEntryPointShape/sh:or/rdf:first": {
                   "nodes": []
                 },
@@ -959,12 +989,18 @@
                     "_:cb1093f58f59d708a7x1"
                   ]
                 },
+                "cdifd:linkRoleTargetUrlShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:linkRoleTargetUrlShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
                 "cdifd:linkRoleTargetUrlShape": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/linkRole/rules.shacl:\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape: _:cb1093f58f59d708a7x0\n - Shape cdifd:CDIFLinkRoleShape: _:cb1093f58f59d708a7x1\n - Shape cdifd:linkRoleTargetUrlShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/linkRole/rules.shacl:\n - Shape _:cb4061451fcf3b305ax0: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape: _:cb1093f58f59d708a7x0\n - Shape cdifd:CDIFLinkRoleShape: _:cb1093f58f59d708a7x1\n - Shape cdifd:linkRoleTargetUrlShape/sh:or/rdf:first: *none*\n - Shape cdifd:linkRoleTargetUrlShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:linkRoleTargetUrlShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1203,6 +1239,9 @@
             {
               "shaclFile": "_sources/schemaorgProperties/linkRole/rules.shacl",
               "focusNodes": {
+                "_:cb4061451fcf3b305ax0": {
+                  "nodes": []
+                },
                 "cdifd:CDIFEntryPointShape/sh:or/rdf:first": {
                   "nodes": []
                 },
@@ -1219,12 +1258,18 @@
                     "_:cb241891a3b3927dc6x1"
                   ]
                 },
+                "cdifd:linkRoleTargetUrlShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:linkRoleTargetUrlShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
                 "cdifd:linkRoleTargetUrlShape": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/linkRole/rules.shacl:\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape: _:cb241891a3b3927dc6x0\n - Shape cdifd:CDIFLinkRoleShape: _:cb241891a3b3927dc6x1\n - Shape cdifd:linkRoleTargetUrlShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/linkRole/rules.shacl:\n - Shape _:cb4061451fcf3b305ax0: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape: _:cb241891a3b3927dc6x0\n - Shape cdifd:CDIFLinkRoleShape: _:cb241891a3b3927dc6x1\n - Shape cdifd:linkRoleTargetUrlShape/sh:or/rdf:first: *none*\n - Shape cdifd:linkRoleTargetUrlShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:linkRoleTargetUrlShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1400,13 +1445,282 @@
           ]
         }
       ]
+    },
+    {
+      "source": {
+        "type": "EXAMPLE",
+        "requireFail": false,
+        "filename": "build/tests/bbr/metadata/schemaorgProperties/linkRole/example_3_1.json",
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/tests/bbr/metadata/schemaorgProperties/linkRole/example_3_1.json",
+        "exampleIndex": 3,
+        "snippetIndex": 1,
+        "language": "application/json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using exampleLinkRoleNameOnly.json from examples"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "example_3_1.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD example_3_1.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "example_3_1.ttl",
+              "size": 5,
+              "isError": false,
+              "message": "Output Turtle example_3_1.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": true,
+              "isError": false,
+              "message": "Validation passed"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/linkRole/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/linkRole/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/linkRole/rules.shacl",
+              "focusNodes": {
+                "_:cb4061451fcf3b305ax0": {
+                  "nodes": []
+                },
+                "cdifd:CDIFEntryPointShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFEntryPointShape": {
+                  "nodes": [
+                    "_:cba9f3f3039a86a422x0"
+                  ]
+                },
+                "cdifd:CDIFLinkRoleShape": {
+                  "nodes": [
+                    "_:cba9f3f3039a86a422x1"
+                  ]
+                },
+                "cdifd:linkRoleTargetUrlShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:linkRoleTargetUrlShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:linkRoleTargetUrlShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/linkRole/rules.shacl:\n - Shape _:cb4061451fcf3b305ax0: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFEntryPointShape: _:cba9f3f3039a86a422x0\n - Shape cdifd:CDIFLinkRoleShape: _:cba9f3f3039a86a422x1\n - Shape cdifd:linkRoleTargetUrlShape/sh:or/rdf:first: *none*\n - Shape cdifd:linkRoleTargetUrlShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:linkRoleTargetUrlShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
+              "focusNodes": {
+                "_:cbdda60e0f4ba24324x0": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x10": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x12": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x1": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x2": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x3": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x5": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x7": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x9": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:cbdda60e0f4ba24324x0: *none*\n - Shape _:cbdda60e0f4ba24324x10: *none*\n - Shape _:cbdda60e0f4ba24324x12: *none*\n - Shape _:cbdda60e0f4ba24324x1: *none*\n - Shape _:cbdda60e0f4ba24324x2: *none*\n - Shape _:cbdda60e0f4ba24324x3: *none*\n - Shape _:cbdda60e0f4ba24324x5: *none*\n - Shape _:cbdda60e0f4ba24324x7: *none*\n - Shape _:cbdda60e0f4ba24324x9: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/identifier/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
+              "focusNodes": {
+                "_:cb79bfa50ec4f98ec2x0": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x12": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x14": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x16": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x1": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x28": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x29": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x4": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x5": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x6": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x7": {
+                  "nodes": []
+                },
+                "cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:AdditionalTypeUriShouldBeIRIShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape": {
+                  "nodes": []
+                },
+                "cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:PropertyIDUriShouldBeIRIShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb79bfa50ec4f98ec2x0: *none*\n - Shape _:cb79bfa50ec4f98ec2x12: *none*\n - Shape _:cb79bfa50ec4f98ec2x14: *none*\n - Shape _:cb79bfa50ec4f98ec2x16: *none*\n - Shape _:cb79bfa50ec4f98ec2x1: *none*\n - Shape _:cb79bfa50ec4f98ec2x28: *none*\n - Shape _:cb79bfa50ec4f98ec2x29: *none*\n - Shape _:cb79bfa50ec4f98ec2x4: *none*\n - Shape _:cb79bfa50ec4f98ec2x5: *none*\n - Shape _:cb79bfa50ec4f98ec2x6: *none*\n - Shape _:cb79bfa50ec4f98ec2x7: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "focusNodes": {
+                "_:cbe1526ea59371c7e7x0": {
+                  "nodes": []
+                },
+                "cdifd:ConceptShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ConceptShape": {
+                  "nodes": []
+                },
+                "cdifd:conceptBroaderNotSelfShape": {
+                  "nodes": []
+                },
+                "cdifd:prefLabelUniqueLangShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:cbe1526ea59371c7e7x0: *none*\n - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:ConceptShape: *none*\n - Shape cdifd:conceptBroaderNotSelfShape: *none*\n - Shape cdifd:prefLabelUniqueLangShape: *none*\n"
+            }
+          ]
+        }
+      ]
     }
   ],
   "globalErrors": {},
   "hasWarnings": false,
   "counts": {
-    "total": 5,
-    "passed": 5,
+    "total": 6,
+    "passed": 6,
     "failed": 0
   }
 }

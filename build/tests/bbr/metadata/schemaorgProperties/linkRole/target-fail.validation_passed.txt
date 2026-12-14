@@ -17,17 +17,21 @@ ValidationError: 42 is not of type 'object'
 
 Failed validating 'type' in schema['properties']['schema:target']:
     {'type': 'object',
-     'description': 'The entry point being linked to. Deliberately not '
-                    'sealed: real targets also carry schema:httpMethod, '
-                    'schema:urlTemplate, schema:contentType and '
-                    'domain-specific properties, and JSON-LD is '
-                    'open-world.',
+     'description': 'The entry point being linked to. It gives a '
+                    'schema:url, a schema:name, or both: a target that is '
+                    'known only by a description, such as a cited work '
+                    'with no web address, carries the name alone. '
+                    'Deliberately not sealed: real targets also carry '
+                    'schema:httpMethod, schema:urlTemplate, '
+                    'schema:contentType and domain-specific properties, '
+                    'and JSON-LD is open-world.',
      'properties': {'@type': {'default': ['schema:EntryPoint'],
                               'type': 'array',
                               'items': {'type': 'string'},
                               'contains': {'const': 'schema:EntryPoint'},
                               'minItems': 1},
                     'schema:name': {'type': 'string',
+                                    'minLength': 1,
                                     'x-jsonld-id': 'http://schema.org/name'},
                     'schema:url': {'type': 'string',
                                    'format': 'uri',
@@ -43,7 +47,8 @@ Failed validating 'type' in schema['properties']['schema:target']:
                                                              'since '
                                                              '2026-12-14',
                                               'x-jsonld-id': 'http://schema.org/encodingFormat'}},
-     'required': ['@type', 'schema:url'],
+     'required': ['@type'],
+     'anyOf': [{'required': ['schema:url']}, {'required': ['schema:name']}],
      'x-jsonld-id': 'http://schema.org/target'}
 
 On instance['schema:target']:
@@ -62,16 +67,19 @@ Violation (sh:ClassConstraintComponent):
   Message: The schema:target of a schema:LinkRole must be a schema:EntryPoint.
 
 ** Validation error **
-Violation (sh:MinCountConstraintComponent):
-  Source shape: cdifd:linkRoleTargetUrlShape/sh:property (path schema1:url)
+Violation (sh:OrConstraintComponent):
+  Source shape: cdifd:linkRoleTargetUrlShape
   Focus node: 42
-  Result path: schema1:url
-  Message: The schema:target of a schema:LinkRole must give its schema:url.
+  Value: "42"^^xsd:integer
+  Message: The schema:target of a schema:LinkRole must give a schema:url or a non-empty schema:name.
 Focus nodes for _sources/schemaorgProperties/linkRole/rules.shacl:
+ - Shape _:cb4061451fcf3b305ax0: *none*
  - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:first: *none*
  - Shape cdifd:CDIFEntryPointShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape cdifd:CDIFEntryPointShape: *none*
  - Shape cdifd:CDIFLinkRoleShape: _:cb49a43467d647e961x0
+ - Shape cdifd:linkRoleTargetUrlShape/sh:or/rdf:first: *none*
+ - Shape cdifd:linkRoleTargetUrlShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape cdifd:linkRoleTargetUrlShape: *none*
 
 Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results

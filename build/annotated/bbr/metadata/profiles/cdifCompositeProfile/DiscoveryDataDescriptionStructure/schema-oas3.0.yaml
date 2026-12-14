@@ -1488,7 +1488,9 @@ x-defs:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.linkRole/$defs/cdifConceptOrTermOrString
       schema:target:
         type: object
-        description: 'The entry point being linked to. Deliberately not sealed: real
+        description: 'The entry point being linked to. It gives a schema:url, a schema:name,
+          or both: a target that is known only by a description, such as a cited work
+          with no web address, carries the name alone. Deliberately not sealed: real
           targets also carry schema:httpMethod, schema:urlTemplate, schema:contentType
           and domain-specific properties, and JSON-LD is open-world.'
         properties:
@@ -1504,6 +1506,7 @@ x-defs:
             minItems: 1
           schema:name:
             type: string
+            minLength: 1
             x-jsonld-id: http://schema.org/name
           schema:url:
             type: string
@@ -1518,7 +1521,11 @@ x-defs:
             x-jsonld-id: http://schema.org/encodingFormat
         required:
         - '@type'
-        - schema:url
+        anyOf:
+        - required:
+          - schema:url
+        - required:
+          - schema:name
         x-jsonld-id: http://schema.org/target
     required:
     - '@type'
