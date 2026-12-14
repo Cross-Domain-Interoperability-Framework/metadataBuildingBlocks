@@ -13,7 +13,7 @@ Schema defining properties for documenting a quality measuremenet associated wit
 
 Defines a set of properties for use describing a data quality measurement for the schema.org implementation of the [Cross Domain Interoperability Framework](https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/schemaorgimplementation.html#implementation-of-metadata-content-items) (CDIF) discovery profile.
 
-A quality measurement pairs the measure that was applied (`dqv:isMeasurementOf`) with the result it produced (`dqv:value`). The measure may be named as a string, referenced by IRI, or given as a `schema:DefinedTerm` from a quality-measure vocabulary such as ISO 19157. The result (`dqv:value`) is a string, or a `schema:DefinedTerm` for a result taken from a vocabulary. It is not a number.
+A quality measurement pairs the measure that was applied (`dqv:isMeasurementOf`) with the result it produced (`dqv:value`). The measure is an array; each item may be a name string, an IRI reference, a `schema:DefinedTerm` or a `skos:Concept` from a quality-measure vocabulary such as ISO 19157. The result (`dqv:value`) is one value: a string, or an IRI reference, a `schema:DefinedTerm` or a `skos:Concept` for a result taken from a vocabulary. It is not a number.
 
 ## Examples
 
@@ -25,7 +25,7 @@ Example quality measure
   "@type": [
     "dqv:QualityMeasurement"
   ],
-  "dqv:isMeasurementOf": {
+  "dqv:isMeasurementOf": [{
     "@type": [
       "schema:DefinedTerm"
     ],
@@ -33,7 +33,7 @@ Example quality measure
     "schema:identifier": "https://standards.iso.org/iso/19157/qualityMeasure/28",
     "schema:inDefinedTermSet": "https://standards.iso.org/iso/19157",
     "schema:termCode": "DQ_AbsoluteExternalPositionalAccuracy"
-  },
+  }],
   "dqv:value": "Pass"
 }
 
@@ -51,15 +51,17 @@ Example quality measure
   "@type": [
     "dqv:QualityMeasurement"
   ],
-  "dqv:isMeasurementOf": {
-    "@type": [
-      "schema:DefinedTerm"
-    ],
-    "schema:name": "Positional Accuracy",
-    "schema:identifier": "https://standards.iso.org/iso/19157/qualityMeasure/28",
-    "schema:inDefinedTermSet": "https://standards.iso.org/iso/19157",
-    "schema:termCode": "DQ_AbsoluteExternalPositionalAccuracy"
-  },
+  "dqv:isMeasurementOf": [
+    {
+      "@type": [
+        "schema:DefinedTerm"
+      ],
+      "schema:name": "Positional Accuracy",
+      "schema:identifier": "https://standards.iso.org/iso/19157/qualityMeasure/28",
+      "schema:inDefinedTermSet": "https://standards.iso.org/iso/19157",
+      "schema:termCode": "DQ_AbsoluteExternalPositionalAccuracy"
+    }
+  ],
   "dqv:value": "Pass"
 }
 ```
@@ -95,24 +97,23 @@ properties:
       const: dqv:QualityMeasurement
     minItems: 1
   dqv:isMeasurementOf:
-    description: specify the quality measure that is reported, by name, with an ID
-      ref, or as a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString
-      union since 2026-12-14)
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+    description: specify the quality measure that is reported. An array since 2026-12-14;
+      each item is a name, an ID ref, a Defined Term or an inline skos:Concept (the
+      shared cdifConceptOrTermOrString union)
+    type: array
+    minItems: 1
+    items:
+      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
   dqv:value:
-    description: 'The reported result of the quality measure: a string, or a schema:DefinedTerm
-      for a result taken from a vocabulary. Not a number (review S49). The measure
-      itself is identified in dqv:isMeasurementOf.'
-    anyOf:
-    - type: string
-    - $ref: '#/$defs/DefinedTerm'
+    description: 'The reported result of the quality measure: a string, or an @id
+      reference, a schema:DefinedTerm or an inline skos:Concept for a result taken
+      from a vocabulary (the shared cdifConceptOrTermOrString union since 2026-12-14).
+      Not a number (review S49). The measure itself is identified in dqv:isMeasurementOf.'
+    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
 required:
 - '@type'
 - dqv:isMeasurementOf
 - dqv:value
-$defs:
-  DefinedTerm:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml
 x-jsonld-prefixes:
   schema: http://schema.org/
 x-bblocks-metadata:

@@ -13,16 +13,16 @@ Output Turtle license-fail.ttl created
 === JSON Schema ===
 
 ** Validation error **
-ValidationError: 42 is not valid under any of the given schemas
+ValidationError: 42 is not of type 'array'
 
-Failed validating 'anyOf' in schema['properties']['schema:license']:
-    {'description': 'License for the concept scheme. One value or an '
-                    'array.',
-     'anyOf': [{'type': 'string'},
-               {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
-               {'type': 'array',
-                'items': {'anyOf': [{'type': 'string'},
-                                    {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}]}}]}
+Failed validating 'type' in schema['properties']['schema:license']:
+    {'description': 'License for the concept scheme. An array; each item a '
+                    'string, an @id reference or a labeled link (as on a '
+                    'Dataset).',
+     'type': 'array',
+     'items': {'anyOf': [{'type': 'string'},
+                         {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                         {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/labeledLink/schema.yaml'}]}}
 
 On instance['schema:license']:
     42
@@ -31,17 +31,25 @@ On instance['schema:license']:
 === SHACL ===
 Validation result for _sources/profiles/cdifProfile/cdifConceptScheme/rules.shacl: no results
 Focus nodes for _sources/profiles/cdifProfile/cdifConceptScheme/rules.shacl:
+ - Shape cdifd:CDIFConceptSchemeAccessShape: ex:datatypeScheme
  - Shape cdifd:CDIFConceptSchemeShape: ex:datatypeScheme
  - Shape cdifd:catalogRecordAdditionalTypeIRIShape: *none*
  - Shape cdifd:catalogRecordNotAClassShape/sh:not: *none*
  - Shape cdifd:catalogRecordNotAClassShape: *none*
  - Shape cdifd:conceptSchemeConceptShape: ex:date,ex:float,ex:integer,ex:numeric,ex:text
 
-Validation result for _sources/schemaorgProperties/organization/rules.shacl: no results
-Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:
- - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*
- - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*
- - Shape cdifd:CDIFOrganizationShape: ex:datatypeScheme/schema1:creator/rdf:first
+Validation result for _sources/schemaorgProperties/labeledLink/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:
+ - Shape _:cbb95d443b7c594d31x0: *none*
+ - Shape _:cbb95d443b7c594d31x1: *none*
+ - Shape _:cbb95d443b7c594d31x3: *none*
+ - Shape _:cbb95d443b7c594d31x4: *none*
+ - Shape _:cbb95d443b7c594d31x5: *none*
+ - Shape cdifd:CDIFLabeledLinkShape: *none*
+ - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*
+ - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFRelationShape: *none*
 
 Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:
@@ -93,6 +101,12 @@ Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:
  - Shape cdifd:ConceptShape: ex:date,ex:float,ex:integer,ex:numeric,ex:text
  - Shape cdifd:conceptBroaderNotSelfShape: ex:date,ex:float,ex:integer,ex:numeric,ex:text
  - Shape cdifd:prefLabelUniqueLangShape: ex:date,ex:float,ex:integer,ex:numeric,ex:text
+
+Validation result for _sources/schemaorgProperties/organization/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:
+ - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFOrganizationShape: ex:datatypeScheme/schema1:creator/rdf:first
 
 Validation result for _sources/schemaorgProperties/person/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/person/rules.shacl:

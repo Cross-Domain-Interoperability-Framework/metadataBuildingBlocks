@@ -134,7 +134,7 @@ In **Markdown** format.
         "@type": [
           "schema:EntryPoint"
         ],
-        "schema:encodingFormat": "gompgHAN",
+        "schema:encodingFormat": ["gompgHAN"],
         "schema:name": "oAuxEutsTEiB",
         "schema:url": "http://example.com/resource?foo=bar#fragment"
       }
@@ -148,7 +148,7 @@ In **Markdown** format.
         "@type": [
           "schema:EntryPoint"
         ],
-        "schema:encodingFormat": "FNoslhw",
+        "schema:encodingFormat": ["FNoslhw"],
         "schema:name": "atsDYJxuhHpivqLmw",
         "schema:url": "http://example.com/resource?foo=bar#fragment"
       }
@@ -205,7 +205,7 @@ In **Markdown** format.
           "schema:Organization"
         ],
         "schema:name": "AEbcNvM",
-        "schema:alternateName": "MwsoNGVEp",
+        "schema:alternateName": ["MwsoNGVEp"],
         "schema:affiliation": {
           "@id": "ex:xblzSwEYJKBPpkK",
           "@type": [
@@ -218,7 +218,7 @@ In **Markdown** format.
             {"@id": "schema:Project"}
           ],
           "schema:name": "mDjEBamofgiqGBqfQGfe",
-          "schema:alternateName": "TrAuXgjTOCmJVTaf",
+          "schema:alternateName": ["TrAuXgjTOCmJVTaf"],
           "schema:description": "wwcOQoCbUe",
           "schema:identifier": {
             "@type": [
@@ -280,7 +280,7 @@ In **Markdown** format.
           "schema:Person"
         ],
         "schema:name": "Joe B. Test",
-        "schema:alternateName": "Test, J. B.",
+        "schema:alternateName": ["Test, J. B."],
         "schema:affiliation": {
           "@type": [
             "schema:Organization"
@@ -330,7 +330,7 @@ In **Markdown** format.
       "university"
     ],
     "schema:name": "University of Arizona",
-    "schema:alternateName": "UAz",
+    "schema:alternateName": ["UAz"],
     "schema:description": "University in Tucson, Arizona",
     "schema:identifier": {
       "@type": [
@@ -465,7 +465,7 @@ In **Markdown** format.
             "schema:Person"
           ],
           "schema:name": "Walker, Longin",
-          "schema:alternateName": "LWH",
+          "schema:alternateName": ["LWH"],
           "schema:affiliation": {
             "@id": "ex:corzCgjNrGcH",
             "@type": [
@@ -475,7 +475,7 @@ In **Markdown** format.
               {"@id": "schema:NGO"}
             ],
             "schema:name": "Some Data Repository",
-            "schema:alternateName": "leJqYoxQIH",
+            "schema:alternateName": ["leJqYoxQIH"],
             "schema:description": "vRzzUAmtNWLgZcgNIC",
             "schema:identifier": {
               "@type": [
@@ -539,7 +539,7 @@ In **Markdown** format.
             "schema:Organization"
           ],
           "schema:name": "SdeMvoPFxEaJOvQy",
-          "schema:alternateName": "WFcslOjvGZY",
+          "schema:alternateName": ["WFcslOjvGZY"],
           "schema:description": "ztcLdOAkQTKSPLZ",
           "schema:identifier": {
             "@type": [
@@ -656,7 +656,7 @@ In **Markdown** format.
         "schema:Person"
       ],
       "schema:name": "Joe Test",
-      "schema:alternateName": "Test, Joe",
+      "schema:alternateName": ["Test, Joe"],
       "schema:affiliation": {
         "@id": "ex:maintainerAffiliation_3456",
         "@type": [
@@ -780,7 +780,9 @@ In **Markdown** format.
         "@type": [
           "schema:EntryPoint"
         ],
-        "schema:encodingFormat": "gompgHAN",
+        "schema:encodingFormat": [
+          "gompgHAN"
+        ],
         "schema:name": "oAuxEutsTEiB",
         "schema:url": "http://example.com/resource?foo=bar#fragment"
       }
@@ -794,7 +796,9 @@ In **Markdown** format.
         "@type": [
           "schema:EntryPoint"
         ],
-        "schema:encodingFormat": "FNoslhw",
+        "schema:encodingFormat": [
+          "FNoslhw"
+        ],
         "schema:name": "atsDYJxuhHpivqLmw",
         "schema:url": "http://example.com/resource?foo=bar#fragment"
       }
@@ -851,7 +855,9 @@ In **Markdown** format.
           "schema:Organization"
         ],
         "schema:name": "AEbcNvM",
-        "schema:alternateName": "MwsoNGVEp",
+        "schema:alternateName": [
+          "MwsoNGVEp"
+        ],
         "schema:affiliation": {
           "@id": "ex:xblzSwEYJKBPpkK",
           "@type": [
@@ -872,7 +878,9 @@ In **Markdown** format.
             }
           ],
           "schema:name": "mDjEBamofgiqGBqfQGfe",
-          "schema:alternateName": "TrAuXgjTOCmJVTaf",
+          "schema:alternateName": [
+            "TrAuXgjTOCmJVTaf"
+          ],
           "schema:description": "wwcOQoCbUe",
           "schema:identifier": {
             "@type": [
@@ -934,7 +942,9 @@ In **Markdown** format.
           "schema:Person"
         ],
         "schema:name": "Joe B. Test",
-        "schema:alternateName": "Test, J. B.",
+        "schema:alternateName": [
+          "Test, J. B."
+        ],
         "schema:affiliation": {
           "@type": [
             "schema:Organization"
@@ -986,7 +996,9 @@ In **Markdown** format.
       "university"
     ],
     "schema:name": "University of Arizona",
-    "schema:alternateName": "UAz",
+    "schema:alternateName": [
+      "UAz"
+    ],
     "schema:description": "University in Tucson, Arizona",
     "schema:identifier": {
       "@type": [
@@ -1121,7 +1133,9 @@ In **Markdown** format.
             "schema:Person"
           ],
           "schema:name": "Walker, Longin",
-          "schema:alternateName": "LWH",
+          "schema:alternateName": [
+            "LWH"
+          ],
           "schema:affiliation": {
             "@id": "ex:corzCgjNrGcH",
             "@type": [
@@ -1133,7 +1147,9 @@ In **Markdown** format.
               }
             ],
             "schema:name": "Some Data Repository",
-            "schema:alternateName": "leJqYoxQIH",
+            "schema:alternateName": [
+              "leJqYoxQIH"
+            ],
             "schema:description": "vRzzUAmtNWLgZcgNIC",
             "schema:identifier": {
               "@type": [
@@ -1197,7 +1213,9 @@ In **Markdown** format.
             "schema:Organization"
           ],
           "schema:name": "SdeMvoPFxEaJOvQy",
-          "schema:alternateName": "WFcslOjvGZY",
+          "schema:alternateName": [
+            "WFcslOjvGZY"
+          ],
           "schema:description": "ztcLdOAkQTKSPLZ",
           "schema:identifier": {
             "@type": [
@@ -1314,7 +1332,9 @@ In **Markdown** format.
         "schema:Person"
       ],
       "schema:name": "Joe Test",
-      "schema:alternateName": "Test, Joe",
+      "schema:alternateName": [
+        "Test, Joe"
+      ],
       "schema:affiliation": {
         "@id": "ex:maintainerAffiliation_3456",
         "@type": [
@@ -1987,7 +2007,7 @@ complete CatalogRecord metadata.
           "schema:Person"
         ],
         "schema:name": "Yashayaev, Igor",
-        "schema:alternateName": "I. Yashayaev",
+        "schema:alternateName": ["I. Yashayaev"],
         "schema:description": "Physical oceanographer specializing in Labrador Sea deep convection",
         "schema:identifier": {
           "@id": "ex:yashayaevOrcid",
@@ -2054,7 +2074,7 @@ complete CatalogRecord metadata.
           "schema:Organization"
         ],
         "schema:name": "Bedford Institute of Oceanography",
-        "schema:alternateName": "BIO"
+        "schema:alternateName": ["BIO"]
       }
     ]
   },
@@ -2195,7 +2215,7 @@ complete CatalogRecord metadata.
         "schema:name": "NADW Cruise Reports",
         "schema:description": "Annual cruise reports with station maps and instrument calibration details",
         "schema:url": "https://example.org/docs/nadw-cruise-reports",
-        "schema:encodingFormat": "text/html",
+        "schema:encodingFormat": ["text/html"],
         "schema:httpMethod": "GET",
         "schema:contentType": "text/html",
         "schema:urlTemplate": "https://example.org/docs/nadw-cruise-reports/{year}"
@@ -2212,7 +2232,7 @@ complete CatalogRecord metadata.
         ],
         "schema:name": "OPeNDAP access",
         "schema:url": "https://example.org/opendap/nadw-ctd",
-        "schema:encodingFormat": "application/x-netcdf"
+        "schema:encodingFormat": ["application/x-netcdf"]
       }
     }
   ],
@@ -2244,9 +2264,7 @@ complete CatalogRecord metadata.
         }
       ],
       "schema:unitText": "degrees Celsius",
-      "schema:unitCode": {
-        "@id": "http://qudt.org/vocab/unit/DEG_C"
-      },
+      "schema:unitCode": "http://qudt.org/vocab/unit/DEG_C",
       "schema:minValue": -1.8,
       "schema:maxValue": 12.5,
       "schema:measurementTechnique": "SBE 911plus CTD with dual temperature sensors",
@@ -2382,7 +2400,7 @@ complete CatalogRecord metadata.
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": {
+      "dqv:isMeasurementOf": [{
         "@type": [
           "schema:DefinedTerm"
         ],
@@ -2390,14 +2408,14 @@ complete CatalogRecord metadata.
         "schema:identifier": "https://vocab.nerc.ac.uk/collection/P01/current/TEMPACCR/",
         "schema:inDefinedTermSet": "https://vocab.nerc.ac.uk/collection/P01/current/",
         "schema:termCode": "TEMPACCR"
-      },
+      }],
       "dqv:value": "±0.001°C (ITS-90)"
     },
     {
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": "Completeness",
+      "dqv:isMeasurementOf": ["Completeness"],
       "dqv:value": "Complete"
     }
   ],
@@ -2601,7 +2619,9 @@ complete CatalogRecord metadata.
           "schema:Person"
         ],
         "schema:name": "Yashayaev, Igor",
-        "schema:alternateName": "I. Yashayaev",
+        "schema:alternateName": [
+          "I. Yashayaev"
+        ],
         "schema:description": "Physical oceanographer specializing in Labrador Sea deep convection",
         "schema:identifier": {
           "@id": "ex:yashayaevOrcid",
@@ -2668,7 +2688,9 @@ complete CatalogRecord metadata.
           "schema:Organization"
         ],
         "schema:name": "Bedford Institute of Oceanography",
-        "schema:alternateName": "BIO"
+        "schema:alternateName": [
+          "BIO"
+        ]
       }
     ]
   },
@@ -2809,7 +2831,9 @@ complete CatalogRecord metadata.
         "schema:name": "NADW Cruise Reports",
         "schema:description": "Annual cruise reports with station maps and instrument calibration details",
         "schema:url": "https://example.org/docs/nadw-cruise-reports",
-        "schema:encodingFormat": "text/html",
+        "schema:encodingFormat": [
+          "text/html"
+        ],
         "schema:httpMethod": "GET",
         "schema:contentType": "text/html",
         "schema:urlTemplate": "https://example.org/docs/nadw-cruise-reports/{year}"
@@ -2826,7 +2850,9 @@ complete CatalogRecord metadata.
         ],
         "schema:name": "OPeNDAP access",
         "schema:url": "https://example.org/opendap/nadw-ctd",
-        "schema:encodingFormat": "application/x-netcdf"
+        "schema:encodingFormat": [
+          "application/x-netcdf"
+        ]
       }
     }
   ],
@@ -2858,9 +2884,7 @@ complete CatalogRecord metadata.
         }
       ],
       "schema:unitText": "degrees Celsius",
-      "schema:unitCode": {
-        "@id": "http://qudt.org/vocab/unit/DEG_C"
-      },
+      "schema:unitCode": "http://qudt.org/vocab/unit/DEG_C",
       "schema:minValue": -1.8,
       "schema:maxValue": 12.5,
       "schema:measurementTechnique": "SBE 911plus CTD with dual temperature sensors",
@@ -2996,22 +3020,26 @@ complete CatalogRecord metadata.
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": {
-        "@type": [
-          "schema:DefinedTerm"
-        ],
-        "schema:name": "Temperature sensor accuracy",
-        "schema:identifier": "https://vocab.nerc.ac.uk/collection/P01/current/TEMPACCR/",
-        "schema:inDefinedTermSet": "https://vocab.nerc.ac.uk/collection/P01/current/",
-        "schema:termCode": "TEMPACCR"
-      },
+      "dqv:isMeasurementOf": [
+        {
+          "@type": [
+            "schema:DefinedTerm"
+          ],
+          "schema:name": "Temperature sensor accuracy",
+          "schema:identifier": "https://vocab.nerc.ac.uk/collection/P01/current/TEMPACCR/",
+          "schema:inDefinedTermSet": "https://vocab.nerc.ac.uk/collection/P01/current/",
+          "schema:termCode": "TEMPACCR"
+        }
+      ],
       "dqv:value": "\u00b10.001\u00b0C (ITS-90)"
     },
     {
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": "Completeness",
+      "dqv:isMeasurementOf": [
+        "Completeness"
+      ],
       "dqv:value": "Complete"
     }
   ],
@@ -3311,7 +3339,7 @@ ex:varTemperature a schema1:PropertyValue ;
             schema1:inDefinedTermSet "https://vocab.nerc.ac.uk/collection/P01/current/" ;
             schema1:name "Sea water temperature" ;
             schema1:termCode "TEMPPR01" ] ;
-    schema1:unitCode <http://qudt.org/vocab/unit/DEG_C> ;
+    schema1:unitCode "http://qudt.org/vocab/unit/DEG_C" ;
     schema1:unitText "degrees Celsius" ;
     schema1:url "https://example.org/variables/sea-water-temp" .
 

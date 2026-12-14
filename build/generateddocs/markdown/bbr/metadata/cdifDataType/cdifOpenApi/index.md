@@ -20,7 +20,7 @@ This BB is an alternative to [`schemaorgProperties/webAPI`](../../schemaorgPrope
 - **@type** — must include `schema:WebAPI`
 - **schema:name** — API title (OAS `info.title`)
 - **schema:description** — API description (OAS `info.description`)
-- **schema:serviceType** — kind of service (string, IRI, or `schema:DefinedTerm`); the service-type identifier is expected to identify versions and so subsumes OAS `info.version`
+- **schema:serviceType** — kind(s) of service: an array, each item a string, an IRI, a `schema:DefinedTerm` or a `skos:Concept`; the service-type identifier is expected to identify versions and so subsumes OAS `info.version`
 - **schema:termsOfService** — access privileges required to use the API; maps OAS `info.termsOfService`
 - **schema:documentation** — link to a machine-actionable service description, typically the canonical OpenAPI document
 - **spdx:license** — SPDX license identifier expression for the API itself, per OAS License Object. Use `schema:license` at the parent resource level for licensing of the data.
@@ -68,11 +68,11 @@ oas:code/schema:description/oas:content).
   },
   "@type": ["schema:WebAPI"],
   "@id": "ex:api/minimal",
-  "schema:serviceType": {
+  "schema:serviceType": [{
     "@type": ["schema:DefinedTerm"],
     "schema:name": "Minimal data service v1",
     "schema:termCode": "minimal-api/v1"
-  },
+  }],
   "schema:termsOfService": ["https://example.org/api/terms"],
   "schema:potentialAction": [
     {
@@ -88,7 +88,7 @@ oas:code/schema:description/oas:content).
             "schema:description": "Successful response.",
             "oas:content": [
               {
-                "schema:encodingFormat": "application/json"
+                "schema:encodingFormat": ["application/json"]
               }
             ]
           }
@@ -119,13 +119,15 @@ oas:code/schema:description/oas:content).
     "schema:WebAPI"
   ],
   "@id": "ex:api/minimal",
-  "schema:serviceType": {
-    "@type": [
-      "schema:DefinedTerm"
-    ],
-    "schema:name": "Minimal data service v1",
-    "schema:termCode": "minimal-api/v1"
-  },
+  "schema:serviceType": [
+    {
+      "@type": [
+        "schema:DefinedTerm"
+      ],
+      "schema:name": "Minimal data service v1",
+      "schema:termCode": "minimal-api/v1"
+    }
+  ],
   "schema:termsOfService": [
     "https://example.org/api/terms"
   ],
@@ -149,7 +151,9 @@ oas:code/schema:description/oas:content).
             "schema:description": "Successful response.",
             "oas:content": [
               {
-                "schema:encodingFormat": "application/json"
+                "schema:encodingFormat": [
+                  "application/json"
+                ]
               }
             ]
           }
@@ -203,12 +207,12 @@ response media types, and a POST create operation with a request body.
   "@type": ["schema:WebAPI"],
   "schema:name": "Geochemistry Data Service",
   "schema:description": "OpenAPI 3.1 service providing search and submission over a global geochemical reference database with major and trace element data from 50,000+ samples.",
-  "schema:serviceType": {
+  "schema:serviceType": [{
     "@type": ["schema:DefinedTerm"],
     "schema:name": "Geochemistry Query API v2",
     "schema:termCode": "geochem-api/v2",
     "schema:inDefinedTermSet": "https://geochem.example.org/serviceType/"
-  },
+  }],
   "schema:termsOfService": [
     {
       "@type": ["schema:CreativeWork", "dcat:Relationship"],
@@ -296,14 +300,14 @@ response media types, and a POST create operation with a request body.
             "schema:description": "Tabular geochemical analysis results matching the query.",
             "oas:content": [
               {
-                "schema:encodingFormat": "application/json",
+                "schema:encodingFormat": ["application/json"],
                 "oas:schema": {
                   "oas:type": "object",
                   "oas:$ref": "https://geochem.example.org/api/v2/schemas/analysisResult.json"
                 }
               },
               {
-                "schema:encodingFormat": "text/csv",
+                "schema:encodingFormat": ["text/csv"],
                 "oas:schema": {
                   "oas:type": "string",
                   "oas:$ref": "https://geochem.example.org/api/v2/schemas/analysisResult.csv-frictionless.json"
@@ -316,7 +320,7 @@ response media types, and a POST create operation with a request body.
             "schema:description": "Invalid query parameter (e.g. malformed bbox).",
             "oas:content": [
               {
-                "schema:encodingFormat": "application/json",
+                "schema:encodingFormat": ["application/json"],
                 "oas:schema": {
                   "oas:type": "object"
                 }
@@ -340,7 +344,7 @@ response media types, and a POST create operation with a request body.
           "oas:required": true,
           "oas:content": [
             {
-              "schema:encodingFormat": "application/json",
+              "schema:encodingFormat": ["application/json"],
               "oas:schema": {
                 "oas:type": "object",
                 "oas:$ref": "https://geochem.example.org/api/v2/schemas/analysisSubmission.json"
@@ -354,7 +358,7 @@ response media types, and a POST create operation with a request body.
             "schema:description": "Analysis accepted; response payload contains the assigned identifier.",
             "oas:content": [
               {
-                "schema:encodingFormat": "application/json",
+                "schema:encodingFormat": ["application/json"],
                 "oas:schema": {
                   "oas:type": "object"
                 }
@@ -366,7 +370,7 @@ response media types, and a POST create operation with a request body.
             "schema:description": "Authentication required.",
             "oas:content": [
               {
-                "schema:encodingFormat": "application/json",
+                "schema:encodingFormat": ["application/json"],
                 "oas:schema": {
                   "oas:type": "object"
                 }
@@ -407,14 +411,16 @@ response media types, and a POST create operation with a request body.
   ],
   "schema:name": "Geochemistry Data Service",
   "schema:description": "OpenAPI 3.1 service providing search and submission over a global geochemical reference database with major and trace element data from 50,000+ samples.",
-  "schema:serviceType": {
-    "@type": [
-      "schema:DefinedTerm"
-    ],
-    "schema:name": "Geochemistry Query API v2",
-    "schema:termCode": "geochem-api/v2",
-    "schema:inDefinedTermSet": "https://geochem.example.org/serviceType/"
-  },
+  "schema:serviceType": [
+    {
+      "@type": [
+        "schema:DefinedTerm"
+      ],
+      "schema:name": "Geochemistry Query API v2",
+      "schema:termCode": "geochem-api/v2",
+      "schema:inDefinedTermSet": "https://geochem.example.org/serviceType/"
+    }
+  ],
   "schema:termsOfService": [
     {
       "@type": [
@@ -517,14 +523,18 @@ response media types, and a POST create operation with a request body.
             "schema:description": "Tabular geochemical analysis results matching the query.",
             "oas:content": [
               {
-                "schema:encodingFormat": "application/json",
+                "schema:encodingFormat": [
+                  "application/json"
+                ],
                 "oas:schema": {
                   "oas:type": "object",
                   "oas:$ref": "https://geochem.example.org/api/v2/schemas/analysisResult.json"
                 }
               },
               {
-                "schema:encodingFormat": "text/csv",
+                "schema:encodingFormat": [
+                  "text/csv"
+                ],
                 "oas:schema": {
                   "oas:type": "string",
                   "oas:$ref": "https://geochem.example.org/api/v2/schemas/analysisResult.csv-frictionless.json"
@@ -537,7 +547,9 @@ response media types, and a POST create operation with a request body.
             "schema:description": "Invalid query parameter (e.g. malformed bbox).",
             "oas:content": [
               {
-                "schema:encodingFormat": "application/json",
+                "schema:encodingFormat": [
+                  "application/json"
+                ],
                 "oas:schema": {
                   "oas:type": "object"
                 }
@@ -567,7 +579,9 @@ response media types, and a POST create operation with a request body.
           "oas:required": true,
           "oas:content": [
             {
-              "schema:encodingFormat": "application/json",
+              "schema:encodingFormat": [
+                "application/json"
+              ],
               "oas:schema": {
                 "oas:type": "object",
                 "oas:$ref": "https://geochem.example.org/api/v2/schemas/analysisSubmission.json"
@@ -581,7 +595,9 @@ response media types, and a POST create operation with a request body.
             "schema:description": "Analysis accepted; response payload contains the assigned identifier.",
             "oas:content": [
               {
-                "schema:encodingFormat": "application/json",
+                "schema:encodingFormat": [
+                  "application/json"
+                ],
                 "oas:schema": {
                   "oas:type": "object"
                 }
@@ -593,7 +609,9 @@ response media types, and a POST create operation with a request body.
             "schema:description": "Authentication required.",
             "oas:content": [
               {
-                "schema:encodingFormat": "application/json",
+                "schema:encodingFormat": [
+                  "application/json"
+                ],
                 "oas:schema": {
                   "oas:type": "object"
                 }
@@ -749,11 +767,16 @@ properties:
     description: description of the API. Maps OpenAPI info.description. May use CommonMark.
     x-jsonld-id: http://schema.org/description
   schema:serviceType:
-    description: identifier for the kind of service, expected to identify the service
-      type and version. For interoperability, ideally a resolvable identifier; otherwise
-      a string from a vocabulary shared between provider and consumer. Subsumes OpenAPI
-      info.version when the service-type identifier includes versioning.
-    $ref: '#/$defs/cdifConceptOrTermOrString'
+    description: identifier(s) for the kind of service, expected to identify the service
+      type and version. An array, as in schemaorgProperties/webAPI (since 2026-12-14);
+      each item is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept.
+      For interoperability, ideally a resolvable identifier; otherwise a string from
+      a vocabulary shared between provider and consumer. Subsumes OpenAPI info.version
+      when the service-type identifier includes versioning.
+    type: array
+    minItems: 1
+    items:
+      $ref: '#/$defs/cdifConceptOrTermOrString'
     x-jsonld-id: http://schema.org/serviceType
   schema:termsOfService:
     description: Description of access privileges required to use the API (e.g. registration,
@@ -1007,9 +1030,13 @@ $defs:
       representation in a request body or response.
     properties:
       schema:encodingFormat:
-        type: string
-        description: registered MIME type for this representation (e.g. application/json,
-          text/csv). Replaces OpenAPI's media-type map key.
+        type: array
+        minItems: 1
+        items:
+          type: string
+        description: registered MIME type(s) for this representation (e.g. application/json,
+          text/csv), as an array of strings since 2026-12-14. Replaces OpenAPI's media-type
+          map key.
         x-jsonld-id: http://schema.org/encodingFormat
       oas:schema:
         description: schema describing the structure of the payload. May reference
@@ -1071,7 +1098,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifOpenApi
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-08'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

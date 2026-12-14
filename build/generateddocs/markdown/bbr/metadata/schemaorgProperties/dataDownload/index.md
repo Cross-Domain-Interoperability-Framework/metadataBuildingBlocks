@@ -20,7 +20,7 @@ Defines a set of properties for use describing a DataDownload as a distribution 
 - **schema:name** — name of the download
 - **schema:contentUrl** — URL to the downloadable content
 - **schema:encodingFormat** — MIME type with extension indicating serialization scheme
-- **spdx:checksum** — checksum value calculated from content representation (spdx:Checksum with algorithm and checksumValue)
+- **spdx:checksum** — checksum value calculated from content representation (spdx:Checksum with one algorithm, as a string or a vocabulary term, and checksumValue)
 - **schema:provider** — party who maintains this distribution option
 
 ### Dependencies
@@ -64,7 +64,7 @@ Defintion of properties to describe file-based distribution of a resource on the
         "schema:Person"
       ],
       "schema:name": "Severus Data",
-      "schema:alternateName": "the datameister",
+      "schema:alternateName": ["the datameister"],
       "schema:affiliation": {
         "@id": "https://ror.org/347237",
         "@type": [
@@ -143,7 +143,9 @@ Defintion of properties to describe file-based distribution of a resource on the
         "schema:Person"
       ],
       "schema:name": "Severus Data",
-      "schema:alternateName": "the datameister",
+      "schema:alternateName": [
+        "the datameister"
+      ],
       "schema:affiliation": {
         "@id": "https://ror.org/347237",
         "@type": [
@@ -588,7 +590,9 @@ properties:
           const: spdx:Checksum
         minItems: 1
       spdx:algorithm:
-        type: string
+        description: 'The algorithm that produced the checksum, e.g. SHA256. One value:
+          a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept.'
+        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
       spdx:checksumValue:
         type: string
         pattern: ^[0-9a-fA-F]+$
@@ -642,7 +646,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.dataDownload
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-08'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

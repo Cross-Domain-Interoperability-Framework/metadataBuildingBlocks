@@ -77,19 +77,22 @@ Failed validating 'required' in schema:
                                                                    'skos:Concept '
                                                                    '(review '
                                                                    'K6).'},
-                    'schema:statType': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml',
+                    'schema:statType': {'type': 'array',
+                                        'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml'},
                                         'description': 'The kind of '
                                                        'statistic (mean, '
                                                        'median, count '
-                                                       '...). A string, an '
-                                                       '@id reference, a '
+                                                       '...). An array '
+                                                       'since 2026-12-14; '
+                                                       'each item is a '
+                                                       'string, an @id '
+                                                       'reference, a '
                                                        'schema:DefinedTerm '
                                                        'or an inline '
                                                        'skos:Concept (the '
                                                        'shared '
                                                        'cdifConceptOrTermOrString '
-                                                       'union since '
-                                                       '2026-12-14).'},
+                                                       'union).'},
                     'schema:measuredProperty': {'type': 'object',
                                                 'properties': {'@id': {'type': 'string',
                                                                        'description': 'reference '
@@ -164,7 +167,7 @@ On instance:
      '@type': ['schema:StatisticalVariable'],
      'schema:description': 'Median annual household income in US dollars, '
                            'estimated from survey data.',
-     'schema:statType': 'Median',
+     'schema:statType': ['Median'],
      'schema:measuredProperty': {'@type': ['schema:Property'],
                                  'schema:name': 'household income'},
      'schema:measurementTechnique': 'American Community Survey 5-year '

@@ -146,7 +146,7 @@ quality measurements.
           "schema:Person"
         ],
         "schema:name": "Smith, Jane",
-        "schema:alternateName": "J. Smith",
+        "schema:alternateName": ["J. Smith"],
         "schema:description": "Geochemistry researcher specializing in trace element analysis and environmental mineralogy",
         "schema:affiliation": {
           "@id": "https://ror.org/03m2x1q45",
@@ -180,7 +180,7 @@ quality measurements.
       "schema:Organization"
     ],
     "schema:name": "IEDA-",
-    "schema:alternateName": "Interdisciplinary Earth Data Alliance",
+    "schema:alternateName": ["Interdisciplinary Earth Data Alliance"],
     "schema:description": "An NSF-supported data facility for geochemistry and related disciplines",
     "schema:identifier": {
       "@type": [
@@ -362,7 +362,7 @@ quality measurements.
         ],
         "schema:name": "Regional geology map of the Great Basin",
         "schema:url": "https://example.org/maps/great-basin-geology",
-        "schema:encodingFormat": "image/png"
+        "schema:encodingFormat": ["image/png"]
       }
     }
   ],
@@ -780,7 +780,7 @@ quality measurements.
       "@type": [
         "schema:WebAPI"
       ],
-      "schema:serviceType": {
+      "schema:serviceType": [{
         "@type": [
           "schema:DefinedTerm"
         ],
@@ -797,7 +797,7 @@ quality measurements.
         },
         "schema:inDefinedTermSet": "https://www.ogc.org/standards",
         "schema:termCode": "ogcapi-features"
-      },
+      }],
       "schema:termsOfService": ["Open access, no authentication required"],
       "schema:documentation": {
         "@type": [
@@ -1181,21 +1181,21 @@ quality measurements.
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": {
+      "dqv:isMeasurementOf": [{
         "@type": [
           "schema:DefinedTerm"
         ],
         "schema:name": "Completeness",
         "schema:inDefinedTermSet": "https://www.w3.org/TR/vocab-dqv/",
         "schema:termCode": "completeness"
-      },
+      }],
       "dqv:value": "98.5% of planned sample sites successfully analyzed"
     },
     {
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": "Analytical precision (2-sigma RSD on NIST SRM 2711a replicates)",
+      "dqv:isMeasurementOf": ["Analytical precision (2-sigma RSD on NIST SRM 2711a replicates)"],
       "dqv:value": "High-"
     }
   ],
@@ -1365,7 +1365,9 @@ quality measurements.
           "schema:Person"
         ],
         "schema:name": "Smith, Jane",
-        "schema:alternateName": "J. Smith",
+        "schema:alternateName": [
+          "J. Smith"
+        ],
         "schema:description": "Geochemistry researcher specializing in trace element analysis and environmental mineralogy",
         "schema:affiliation": {
           "@id": "https://ror.org/03m2x1q45",
@@ -1399,7 +1401,9 @@ quality measurements.
       "schema:Organization"
     ],
     "schema:name": "IEDA-",
-    "schema:alternateName": "Interdisciplinary Earth Data Alliance",
+    "schema:alternateName": [
+      "Interdisciplinary Earth Data Alliance"
+    ],
     "schema:description": "An NSF-supported data facility for geochemistry and related disciplines",
     "schema:identifier": {
       "@type": [
@@ -1581,7 +1585,9 @@ quality measurements.
         ],
         "schema:name": "Regional geology map of the Great Basin",
         "schema:url": "https://example.org/maps/great-basin-geology",
-        "schema:encodingFormat": "image/png"
+        "schema:encodingFormat": [
+          "image/png"
+        ]
       }
     }
   ],
@@ -1999,24 +2005,26 @@ quality measurements.
       "@type": [
         "schema:WebAPI"
       ],
-      "schema:serviceType": {
-        "@type": [
-          "schema:DefinedTerm"
-        ],
-        "schema:name": "OGC API - Features",
-        "schema:identifier": {
+      "schema:serviceType": [
+        {
           "@type": [
-            "schema:PropertyValue"
+            "schema:DefinedTerm"
           ],
-          "schema:propertyID": {
-            "@id": "https://www.ogc.org/standards"
+          "schema:name": "OGC API - Features",
+          "schema:identifier": {
+            "@type": [
+              "schema:PropertyValue"
+            ],
+            "schema:propertyID": {
+              "@id": "https://www.ogc.org/standards"
+            },
+            "schema:value": "ogcapi-features-1",
+            "schema:url": "https://www.ogc.org/standard/ogcapi-features/"
           },
-          "schema:value": "ogcapi-features-1",
-          "schema:url": "https://www.ogc.org/standard/ogcapi-features/"
-        },
-        "schema:inDefinedTermSet": "https://www.ogc.org/standards",
-        "schema:termCode": "ogcapi-features"
-      },
+          "schema:inDefinedTermSet": "https://www.ogc.org/standards",
+          "schema:termCode": "ogcapi-features"
+        }
+      ],
       "schema:termsOfService": [
         "Open access, no authentication required"
       ],
@@ -2402,21 +2410,25 @@ quality measurements.
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": {
-        "@type": [
-          "schema:DefinedTerm"
-        ],
-        "schema:name": "Completeness",
-        "schema:inDefinedTermSet": "https://www.w3.org/TR/vocab-dqv/",
-        "schema:termCode": "completeness"
-      },
+      "dqv:isMeasurementOf": [
+        {
+          "@type": [
+            "schema:DefinedTerm"
+          ],
+          "schema:name": "Completeness",
+          "schema:inDefinedTermSet": "https://www.w3.org/TR/vocab-dqv/",
+          "schema:termCode": "completeness"
+        }
+      ],
       "dqv:value": "98.5% of planned sample sites successfully analyzed"
     },
     {
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": "Analytical precision (2-sigma RSD on NIST SRM 2711a replicates)",
+      "dqv:isMeasurementOf": [
+        "Analytical precision (2-sigma RSD on NIST SRM 2711a replicates)"
+      ],
       "dqv:value": "High-"
     }
   ],

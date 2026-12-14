@@ -512,7 +512,7 @@ x-defs:
           topic categories.
         x-jsonld-id: http://schema.org/keywords
         allOf:
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.niaidProperties.niaidDataset/$defs/termsOrText
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.niaidProperties.niaidDataset/$defs/terms
       schema:infectiousAgent:
         description: Infectious agents the dataset is about.
         x-jsonld-id: http://schema.org/infectiousAgent
@@ -528,7 +528,7 @@ x-defs:
           describes.
         x-jsonld-id: http://schema.org/measurementTechnique
         allOf:
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.niaidProperties.niaidDataset/$defs/termsOrText
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.niaidProperties.niaidDataset/$defs/terms
       schema:variableMeasured:
         description: NIAID's annotations on the variables CDIF discovery describes.
         x-jsonld-id: http://schema.org/variableMeasured
@@ -607,7 +607,7 @@ x-defs:
         description: The assay format, as the portal gives it.
         x-jsonld-id: https://w3id.org/cdif/niaid/terms/assayformat
         allOf:
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.bioschemasProperties.bioschemasSample/$defs/texts
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.niaidProperties.niaidDataset/$defs/terms
       cdifniaid:publication:
         description: PubMed identifiers of publications about the dataset.
         anyOf:
@@ -629,13 +629,32 @@ x-defs:
         anyOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.niaidProperties.niaidDataset/$defs/reference
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.niaidProperties.niaidDataCatalog
-      terms:
-        description: NIAID's annotated terms; each must be a schema:DefinedTerm.
-        anyOf:
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.niaidProperties.niaidDefinedTerm
-        - type: array
-          items:
+      term:
+        description: 'One vocabulary value: a string, an @id reference, a schema:DefinedTerm
+          or an inline skos:Concept (CDIF''s cdifConceptOrTermOrString). An object
+          carrying one of NIAID''s term annotations must also be a NIAID defined term.'
+        allOf:
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
+        - if:
+            type: object
+            anyOf:
+            - required:
+              - nde:isCurated
+            - required:
+              - nde:originalName
+            - required:
+              - nde:curatedBy
+            - required:
+              - cdifniaid:commonName
+          then:
             $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.niaidProperties.niaidDefinedTerm
+      terms:
+        description: An array of vocabulary values (decided 2026-12-14). Until then
+          a single value was also accepted, and nde:species, schema:infectiousAgent
+          and schema:healthCondition accepted NIAID defined terms only.
+        type: array
+        items:
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.niaidProperties.niaidDataset/$defs/term
       annotated:
         description: An object carrying one of NIAID's term annotations, which must
           then be a NIAID defined term. Other objects are left to CDIF's own rules.
@@ -738,7 +757,7 @@ x-defs:
             nde:cellType:
               x-jsonld-id: https://discovery.biothings.io/ns/nde/cellType
               allOf:
-              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.bioschemasProperties.bioschemasSample/$defs/termsOrText
+              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.niaidProperties.niaidDataset/$defs/terms
             nde:associatedGenotype:
               x-jsonld-id: https://discovery.biothings.io/ns/nde/associatedGenotype
               allOf:
@@ -792,7 +811,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.niaidProperties.niaidDataset
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '1.0'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/niaidProperties/niaidDataset/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString:
@@ -903,8 +922,11 @@ x-defs:
             format: uri
             x-jsonld-id: http://schema.org/url
           schema:encodingFormat:
-            type: string
-            description: registered MIME types are expected
+            type: array
+            items:
+              type: string
+            description: registered MIME types are expected; an array of strings since
+              2026-12-14
             x-jsonld-id: http://schema.org/encodingFormat
         required:
         - '@type'
@@ -924,7 +946,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.linkRole
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/linkRole/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.labeledLink:
@@ -1298,7 +1320,11 @@ x-defs:
               - spdx:Checksum
             minItems: 1
           spdx:algorithm:
-            type: string
+            description: 'The algorithm that produced the checksum, e.g. SHA256. One
+              value: a string, an @id reference, a schema:DefinedTerm or an inline
+              skos:Concept.'
+            allOf:
+            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
           spdx:checksumValue:
             type: string
             pattern: ^[0-9a-fA-F]+$
@@ -1356,7 +1382,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.dataDownload
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/dataDownload/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.webAPI:
@@ -1377,17 +1403,20 @@ x-defs:
           - schema:WebAPI
         minItems: 1
       schema:serviceType:
-        description: specify the kind of service. Ideally this should be a resolvable
-          identifier. Currently there is no widely adopted registry for serviceType
-          identifiers, in large part because services might be defined at different
-          levels of granularity, and classifications might focus on function, data
-          formats, thematic content, security, or other aspects of the service definition.
-          For interoperability, there must be an external arrangement between data
-          providers and consumers on the strings that will be used to specify service
-          types.
+        type: array
+        minItems: 1
+        items:
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
+        description: specify the kind of service. An array since 2026-12-14; each
+          item is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept.
+          Ideally this should be a resolvable identifier. Currently there is no widely
+          adopted registry for serviceType identifiers, in large part because services
+          might be defined at different levels of granularity, and classifications
+          might focus on function, data formats, thematic content, security, or other
+          aspects of the service definition. For interoperability, there must be an
+          external arrangement between data providers and consumers on the strings
+          that will be used to specify service types.
         x-jsonld-id: http://schema.org/serviceType
-        allOf:
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
       schema:termsOfService:
         description: Description of access privileges required to use the API, e.g.
           registration, licensing, payments. Note that access constraints applying
@@ -1475,14 +1504,11 @@ x-defs:
         - type: string
         x-jsonld-id: http://schema.org/identifier
       schema:alternateName:
-        description: other labels by which the person might be known. A list when
-          there are several; a single label may be a plain string, as JSON-LD framing
-          writes a one-item list.
-        anyOf:
-        - type: string
-        - type: array
-          items:
-            type: string
+        description: other labels by which the person might be known, as an array
+          of strings. A single plain string was also accepted until 2026-12-14.
+        type: array
+        items:
+          type: string
         x-jsonld-id: http://schema.org/alternateName
       schema:affiliation:
         description: if affiliation is present, value must be a schema:Organization.
@@ -1544,7 +1570,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.person
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.organization:
@@ -1583,14 +1609,11 @@ x-defs:
         description: string label for organization that is meaningful for human users
         x-jsonld-id: http://schema.org/name
       schema:alternateName:
-        description: other labels by which the organization might be known. A list
-          when there are several; a single label may be a plain string, as JSON-LD
-          framing writes a one-item list.
-        anyOf:
-        - type: string
-        - type: array
-          items:
-            type: string
+        description: other labels by which the organization might be known, as an
+          array of strings. A single plain string was also accepted until 2026-12-14.
+        type: array
+        items:
+          type: string
         x-jsonld-id: http://schema.org/alternateName
       schema:description:
         type: string
@@ -1625,7 +1648,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.organization
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.agentInRole:
@@ -1758,7 +1781,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.monetaryGrant
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/monetaryGrant/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.provProperties.generatedBy:
@@ -1977,7 +2000,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifCatalogRecord
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.2'
-      dateOfLastChange: '2026-12-10'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifCatalogRecord/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.bioschemasProperties.bioschemasSample:
@@ -2491,7 +2514,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.niaidProperties.niaidMonetaryGrant
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '1.0'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/niaidProperties/niaidMonetaryGrant/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.niaidProperties.niaidPlace:

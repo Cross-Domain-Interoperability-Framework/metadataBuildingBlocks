@@ -264,7 +264,9 @@ properties:
     - type: object
     x-jsonld-id: http://schema.org/value
   schema:unitCode:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+    anyOf:
+    - type: string
+    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml
     x-jsonld-id: http://schema.org/unitCode
   schema:unitText:
     type: string

@@ -2504,7 +2504,7 @@
           ],
           "minItems": 2,
           "items": {
-            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.xasProperties.xasCore/$defs/DefinedTerm"
+            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString"
           },
           "contains": {
             "type": "object",
@@ -2612,9 +2612,6 @@
       "$defs": {
         "XasAnalysisEvent": {
           "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.xasProperties.xasGeneratedBy"
-        },
-        "DefinedTerm": {
-          "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.definedTerm"
         },
         "AdditionalProperty": {
           "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.additionalProperty"
@@ -3013,8 +3010,11 @@
               "x-jsonld-id": "http://schema.org/url"
             },
             "schema:encodingFormat": {
-              "type": "string",
-              "description": "registered MIME types are expected",
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "registered MIME types are expected; an array of strings since 2026-12-14",
               "x-jsonld-id": "http://schema.org/encodingFormat"
             }
           },
@@ -3043,7 +3043,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.linkRole",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-08"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/linkRole/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -3425,7 +3425,12 @@
               "minItems": 1
             },
             "spdx:algorithm": {
-              "type": "string"
+              "description": "The algorithm that produced the checksum, e.g. SHA256. One value: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept.",
+              "allOf": [
+                {
+                  "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString"
+                }
+              ]
             },
             "spdx:checksumValue": {
               "type": "string",
@@ -3518,7 +3523,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.dataDownload",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-08"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/dataDownload/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -3541,13 +3546,13 @@
           "minItems": 1
         },
         "schema:serviceType": {
-          "description": "specify the kind of service. Ideally this should be a resolvable identifier. Currently there is no widely adopted registry for serviceType identifiers, in large part because services might be defined at different levels of granularity, and classifications might focus on function, data formats, thematic content, security, or other aspects of the service definition. For interoperability, there must be an external arrangement between data providers and consumers on the strings that will be used to specify service types.",
-          "x-jsonld-id": "http://schema.org/serviceType",
-          "allOf": [
-            {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString"
-            }
-          ]
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString"
+          },
+          "description": "specify the kind of service. An array since 2026-12-14; each item is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Ideally this should be a resolvable identifier. Currently there is no widely adopted registry for serviceType identifiers, in large part because services might be defined at different levels of granularity, and classifications might focus on function, data formats, thematic content, security, or other aspects of the service definition. For interoperability, there must be an external arrangement between data providers and consumers on the strings that will be used to specify service types.",
+          "x-jsonld-id": "http://schema.org/serviceType"
         },
         "schema:termsOfService": {
           "description": "Description of access privileges required to use the API, e.g. registration, licensing, payments. Note that access constraints applying to all distributions of the resource should be specified in the access constraints for the resource description as a whole.",
@@ -3671,18 +3676,11 @@
           "x-jsonld-id": "http://schema.org/identifier"
         },
         "schema:alternateName": {
-          "description": "other labels by which the person might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          ],
+          "description": "other labels by which the person might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
           "x-jsonld-id": "http://schema.org/alternateName"
         },
         "schema:affiliation": {
@@ -3785,7 +3783,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.person",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-08"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -3836,18 +3834,11 @@
           "x-jsonld-id": "http://schema.org/name"
         },
         "schema:alternateName": {
-          "description": "other labels by which the organization might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          ],
+          "description": "other labels by which the organization might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
           "x-jsonld-id": "http://schema.org/alternateName"
         },
         "schema:description": {
@@ -3911,7 +3902,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.organization",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-08"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -4125,7 +4116,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.monetaryGrant",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-08"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/monetaryGrant/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -4404,7 +4395,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifCatalogRecord",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.2",
-        "dateOfLastChange": "2026-12-10"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifCatalogRecord/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -4478,13 +4469,16 @@
           "x-jsonld-id": "http://schema.org/unitText"
         },
         "schema:unitCode": {
-          "description": "URI or code identifying the unit of measure. A string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14).",
-          "x-jsonld-id": "http://schema.org/unitCode",
-          "allOf": [
+          "description": "URI or code identifying the unit of measure, as a string or a schema:DefinedTerm. An @id reference or a skos:Concept is not accepted here (decided 2026-12-14); put a unit IRI in the string.",
+          "anyOf": [
             {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString"
+              "type": "string"
+            },
+            {
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.definedTerm"
             }
-          ]
+          ],
+          "x-jsonld-id": "http://schema.org/unitCode"
         },
         "schema:minValue": {
           "type": "number",
@@ -4559,16 +4553,13 @@
           "x-jsonld-id": "http://schema.org/additionalType"
         },
         "schema:name": {
-          "description": "A place name for the location, either as a string or a DefinedTerm from a gazetteer.",
-          "anyOf": [
+          "description": "A place name for the location. A place is a thing in the world, so the name may be a string or a vocabulary value, such as a gazetteer entry (a schema:DefinedTerm, an inline skos:Concept or an @id reference; the shared cdifConceptOrTermOrString union since 2026-12-14). Other names go in schema:alternateName, other identifiers in schema:sameAs.",
+          "x-jsonld-id": "http://schema.org/name",
+          "allOf": [
             {
-              "type": "string"
-            },
-            {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.spatialExtent/$defs/DefinedTerm"
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString"
             }
-          ],
-          "x-jsonld-id": "http://schema.org/name"
+          ]
         },
         "schema:identifier": {
           "description": "Formal identifier for this place (e.g. ROR identifier for a facility).",
@@ -4583,7 +4574,15 @@
           "x-jsonld-id": "http://schema.org/identifier"
         },
         "schema:alternateName": {
-          "description": "Alternate or abbreviated name(s) for this place.",
+          "description": "Alternate or abbreviated name(s) for this place, as plain strings. An alternate identifier goes in schema:sameAs.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "x-jsonld-id": "http://schema.org/alternateName"
+        },
+        "schema:sameAs": {
+          "description": "other identifiers for the place, e.g. its entries in other gazetteers",
           "type": "array",
           "items": {
             "anyOf": [
@@ -4591,11 +4590,11 @@
                 "type": "string"
               },
               {
-                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.spatialExtent/$defs/DefinedTerm"
+                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
               }
             ]
           },
-          "x-jsonld-id": "http://schema.org/alternateName"
+          "x-jsonld-id": "http://schema.org/sameAs"
         },
         "schema:geo": {
           "description": "Either a bounding box or a point location.",
@@ -4793,9 +4792,6 @@
         }
       ],
       "$defs": {
-        "DefinedTerm": {
-          "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.definedTerm"
-        },
         "Identifier": {
           "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.identifier"
         }
@@ -4807,7 +4803,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.spatialExtent",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-08"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/spatialExtent/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -5184,21 +5180,18 @@
           "minItems": 1
         },
         "dqv:isMeasurementOf": {
-          "description": "specify the quality measure that is reported, by name, with an ID ref, or as a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14)",
+          "description": "specify the quality measure that is reported. An array since 2026-12-14; each item is a name, an ID ref, a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString union)",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString"
+          }
+        },
+        "dqv:value": {
+          "description": "The reported result of the quality measure: a string, or an @id reference, a schema:DefinedTerm or an inline skos:Concept for a result taken from a vocabulary (the shared cdifConceptOrTermOrString union since 2026-12-14). Not a number (review S49). The measure itself is identified in dqv:isMeasurementOf.",
           "allOf": [
             {
               "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString"
-            }
-          ]
-        },
-        "dqv:value": {
-          "description": "The reported result of the quality measure: a string, or a schema:DefinedTerm for a result taken from a vocabulary. Not a number (review S49). The measure itself is identified in dqv:isMeasurementOf.",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.qualityProperties.qualityMeasure/$defs/DefinedTerm"
             }
           ]
         }
@@ -5208,11 +5201,6 @@
         "dqv:isMeasurementOf",
         "dqv:value"
       ],
-      "$defs": {
-        "DefinedTerm": {
-          "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.definedTerm"
-        }
-      },
       "x-jsonld-prefixes": {
         "schema": "http://schema.org/"
       },
@@ -5713,7 +5701,7 @@
           "x-jsonld-id": "https://w3id.org/cdif/isDescribedByStatisticsCollection"
         },
         "cdif:describedUnitOfMeasure": {
-          "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure): a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable. A string is accepted since 2026-12-14; cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary behind it.",
+          "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure): one value, a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable. A string is accepted since 2026-12-14; cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary behind it.",
           "x-jsonld-id": "https://w3id.org/cdif/describedUnitOfMeasure",
           "allOf": [
             {
@@ -7825,12 +7813,15 @@
           "x-jsonld-id": "http://schema.org/value"
         },
         "schema:unitCode": {
-          "x-jsonld-id": "http://schema.org/unitCode",
-          "allOf": [
+          "anyOf": [
             {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString"
+              "type": "string"
+            },
+            {
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.definedTerm"
             }
-          ]
+          ],
+          "x-jsonld-id": "http://schema.org/unitCode"
         },
         "schema:unitText": {
           "type": "string",
@@ -8081,106 +8072,6 @@
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasGeneratedBy/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
     },
-    "cdif.bbr.metadata.schemaorgProperties.definedTerm": {
-      "description": "schema.org Defined Term schema.\n\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:DefinedTerm is represented by a single attribute of that class type.\nThe JSON Schema implementation permits the property value to be EITHER a\nplain string (interpreted as schema:name or schema:termCode in the default\nvocabulary) OR a full schema:DefinedTerm object (with explicit @type, name,\nidentifier, termCode, inDefinedTermSet). Consumers should accept either form.\n\nNote that this differs from the cdif Concept policy: a Concept (skos:Concept)\nin CDIF profiles MUST be a controlled-vocabulary entry (object form or\n@id-reference) \u2014 plain strings are not permitted for Concept-typed values\nbecause vocabulary identity cannot be recovered from an unscoped label.\n",
-      "type": "object",
-      "properties": {
-        "@type": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "contains": {
-            "enum": [
-              "schema:DefinedTerm"
-            ]
-          },
-          "minItems": 1
-        },
-        "schema:name": {
-          "type": "string",
-          "description": "text label for the term that is useful to human user",
-          "x-jsonld-id": "http://schema.org/name"
-        },
-        "schema:identifier": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.identifier"
-            }
-          ],
-          "x-jsonld-id": "http://schema.org/identifier"
-        },
-        "schema:inDefinedTermSet": {
-          "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
-            }
-          ],
-          "x-jsonld-id": "http://schema.org/inDefinedTermSet"
-        },
-        "schema:termCode": {
-          "type": "string",
-          "description": "A representative code for this keyword in the controlled vocabulary. Analogous to skos:Notation",
-          "x-jsonld-id": "http://schema.org/termCode"
-        },
-        "schema:about": {
-          "description": "What this term is about, or the part it plays in the record, as EITHER a plain string OR an object reference ({\"@id\": \"<uri>\"}). schema.org lists schema:DefinedTerm in the domain of schema:about. In CDIF records it marks where a keyword came from when that is not the dataset's own description: for example 'DCATtheme' for a keyword taken from dcat:theme, or 'portal level value' for one that describes the source portal and not the dataset.",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
-            }
-          ],
-          "x-jsonld-id": "http://schema.org/about"
-        }
-      },
-      "allOf": [
-        {
-          "required": [
-            "@type"
-          ]
-        },
-        {
-          "anyOf": [
-            {
-              "required": [
-                "schema:name"
-              ]
-            },
-            {
-              "required": [
-                "schema:identifier"
-              ]
-            },
-            {
-              "required": [
-                "schema:termCode"
-              ]
-            }
-          ]
-        }
-      ],
-      "x-jsonld-prefixes": {
-        "schema": "http://schema.org/"
-      },
-      "x-bblocks-metadata": {
-        "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.definedTerm",
-        "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
-        "version": "0.1",
-        "dateOfLastChange": "2026-12-03"
-      },
-      "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml",
-      "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
-    },
     "cdif.bbr.metadata.xasProperties.xasSample": {
       "title": "definitions for roles used in XAS profile",
       "type": "object",
@@ -8300,6 +8191,106 @@
         "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasSample/schema.yaml",
+      "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
+    },
+    "cdif.bbr.metadata.schemaorgProperties.definedTerm": {
+      "description": "schema.org Defined Term schema.\n\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:DefinedTerm is represented by a single attribute of that class type.\nThe JSON Schema implementation permits the property value to be EITHER a\nplain string (interpreted as schema:name or schema:termCode in the default\nvocabulary) OR a full schema:DefinedTerm object (with explicit @type, name,\nidentifier, termCode, inDefinedTermSet). Consumers should accept either form.\n\nNote that this differs from the cdif Concept policy: a Concept (skos:Concept)\nin CDIF profiles MUST be a controlled-vocabulary entry (object form or\n@id-reference) \u2014 plain strings are not permitted for Concept-typed values\nbecause vocabulary identity cannot be recovered from an unscoped label.\n",
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "contains": {
+            "enum": [
+              "schema:DefinedTerm"
+            ]
+          },
+          "minItems": 1
+        },
+        "schema:name": {
+          "type": "string",
+          "description": "text label for the term that is useful to human user",
+          "x-jsonld-id": "http://schema.org/name"
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.identifier"
+            }
+          ],
+          "x-jsonld-id": "http://schema.org/identifier"
+        },
+        "schema:inDefinedTermSet": {
+          "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
+            }
+          ],
+          "x-jsonld-id": "http://schema.org/inDefinedTermSet"
+        },
+        "schema:termCode": {
+          "type": "string",
+          "description": "A representative code for this keyword in the controlled vocabulary. Analogous to skos:Notation",
+          "x-jsonld-id": "http://schema.org/termCode"
+        },
+        "schema:about": {
+          "description": "What this term is about, or the part it plays in the record, as EITHER a plain string OR an object reference ({\"@id\": \"<uri>\"}). schema.org lists schema:DefinedTerm in the domain of schema:about. In CDIF records it marks where a keyword came from when that is not the dataset's own description: for example 'DCATtheme' for a keyword taken from dcat:theme, or 'portal level value' for one that describes the source portal and not the dataset.",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
+            }
+          ],
+          "x-jsonld-id": "http://schema.org/about"
+        }
+      },
+      "allOf": [
+        {
+          "required": [
+            "@type"
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "schema:name"
+              ]
+            },
+            {
+              "required": [
+                "schema:identifier"
+              ]
+            },
+            {
+              "required": [
+                "schema:termCode"
+              ]
+            }
+          ]
+        }
+      ],
+      "x-jsonld-prefixes": {
+        "schema": "http://schema.org/"
+      },
+      "x-bblocks-metadata": {
+        "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.definedTerm",
+        "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
+        "version": "0.1",
+        "dateOfLastChange": "2026-12-03"
+      },
+      "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
     },
     "cdif.bbr.metadata.skosProperties.skosConcept": {
@@ -9081,7 +9072,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifEnumerationDomain",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-10"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifEnumerationDomain/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -9533,14 +9524,7 @@
           "description": "Alternate name(s), e.g. specific make/model designation, common abbreviation.",
           "type": "array",
           "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
-              }
-            ]
+            "type": "string"
           },
           "x-jsonld-id": "http://schema.org/alternateName"
         },
@@ -10376,43 +10360,39 @@
               "x-jsonld-id": "http://schema.org/creator"
             },
             "schema:license": {
-              "description": "License for the codelist. One value or an array.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
-                },
-                {
-                  "type": "array",
-                  "items": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
-                      }
-                    ]
+              "description": "License for the codelist. An array; each item a string, an @id reference or a labeled link (as on a Dataset).",
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
+                  },
+                  {
+                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.labeledLink"
                   }
-                }
-              ],
+                ]
+              },
               "x-jsonld-id": "http://schema.org/license"
             },
             "schema:conditionsOfAccess": {
-              "description": "Text statement of access conditions for the codelist. One value or an array.",
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "array",
-                  "items": {
+              "description": "Access conditions for the codelist. An array; each item a text statement, an @id reference or a labeled link (as on a Dataset).",
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
                     "type": "string"
+                  },
+                  {
+                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
+                  },
+                  {
+                    "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/xasDocument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.labeledLink"
                   }
-                }
-              ],
+                ]
+              },
               "x-jsonld-id": "http://schema.org/conditionsOfAccess"
             },
             "skos:prefLabel": {
@@ -10816,7 +10796,7 @@
         "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-09"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCodelist/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"

@@ -38,7 +38,7 @@ In **Markdown** format.
       "schema:Organization"
     ],
     "schema:name": "University of Arizona",
-    "schema:alternateName": "UAz",
+    "schema:alternateName": ["UAz"],
     "schema:description": "University in Tucson, Arizona",
     "schema:identifier": {
       "@type": [
@@ -82,7 +82,9 @@ In **Markdown** format.
       "schema:Organization"
     ],
     "schema:name": "University of Arizona",
-    "schema:alternateName": "UAz",
+    "schema:alternateName": [
+      "UAz"
+    ],
     "schema:description": "University in Tucson, Arizona",
     "schema:identifier": {
       "@type": [
@@ -143,7 +145,7 @@ Example person in role instance.
       "schema:Person"
     ],
     "schema:name": "Joe B. Test",
-    "schema:alternateName": "Test, J. B.",
+    "schema:alternateName": ["Test, J. B."],
     "schema:affiliation": {
       "@type": [
         "schema:Organization"
@@ -199,7 +201,9 @@ Example person in role instance.
       "schema:Person"
     ],
     "schema:name": "Joe B. Test",
-    "schema:alternateName": "Test, J. B.",
+    "schema:alternateName": [
+      "Test, J. B."
+    ],
     "schema:affiliation": {
       "@type": [
         "schema:Organization"
@@ -288,7 +292,7 @@ Person properties including affiliation, contactPoint, sameAs).
     ],
     "schema:name": "Elena Volcanova",
     "schema:description": "Volcanologist and principal investigator for the Cascades Monitoring Network",
-    "schema:alternateName": "Volcanova, E.",
+    "schema:alternateName": ["Volcanova, E."],
     "schema:identifier": {
       "@type": [
         "schema:PropertyValue"
@@ -360,7 +364,9 @@ Person properties including affiliation, contactPoint, sameAs).
     ],
     "schema:name": "Elena Volcanova",
     "schema:description": "Volcanologist and principal investigator for the Cascades Monitoring Network",
-    "schema:alternateName": "Volcanova, E.",
+    "schema:alternateName": [
+      "Volcanova, E."
+    ],
     "schema:identifier": {
       "@type": [
         "schema:PropertyValue"

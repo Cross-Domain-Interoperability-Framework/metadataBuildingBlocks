@@ -1253,7 +1253,7 @@ properties:
       schema:inDefinedTermSet: http://purl.org/pan-science/PaNET/PaNET.owl
     minItems: 2
     items:
-      $ref: '#/$defs/DefinedTerm'
+      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
     contains:
       type: object
       properties:
@@ -1325,8 +1325,6 @@ properties:
 $defs:
   XasAnalysisEvent:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasGeneratedBy/schema.yaml
-  DefinedTerm:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml
   AdditionalProperty:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/additionalProperty/schema.yaml
   DataDownload:

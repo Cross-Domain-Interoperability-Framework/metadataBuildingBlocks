@@ -486,7 +486,7 @@ optional Attribute) and its own cdif:PrimaryKey.
         ],
         "schema:name": "Long-format encoding rationale",
         "schema:url": "https://example.org/docs/long-vs-wide.html",
-        "schema:encodingFormat": "text/html"
+        "schema:encodingFormat": ["text/html"]
       }
     }
   ],
@@ -947,14 +947,14 @@ optional Attribute) and its own cdif:PrimaryKey.
         "schema:WebAPI"
       ],
       "schema:name": "Vitals query API",
-      "schema:serviceType": {
+      "schema:serviceType": [{
         "@type": [
           "schema:DefinedTerm"
         ],
         "schema:name": "OGC API - Features",
         "schema:identifier": "https://www.ogc.org/standard/ogcapi-features/",
         "schema:termCode": "ogcapi-features"
-      },
+      }],
       "schema:termsOfService": ["Open access, no authentication required."],
       "schema:documentation": {
         "@type": [
@@ -1240,7 +1240,9 @@ optional Attribute) and its own cdif:PrimaryKey.
         ],
         "schema:name": "Long-format encoding rationale",
         "schema:url": "https://example.org/docs/long-vs-wide.html",
-        "schema:encodingFormat": "text/html"
+        "schema:encodingFormat": [
+          "text/html"
+        ]
       }
     }
   ],
@@ -1701,14 +1703,16 @@ optional Attribute) and its own cdif:PrimaryKey.
         "schema:WebAPI"
       ],
       "schema:name": "Vitals query API",
-      "schema:serviceType": {
-        "@type": [
-          "schema:DefinedTerm"
-        ],
-        "schema:name": "OGC API - Features",
-        "schema:identifier": "https://www.ogc.org/standard/ogcapi-features/",
-        "schema:termCode": "ogcapi-features"
-      },
+      "schema:serviceType": [
+        {
+          "@type": [
+            "schema:DefinedTerm"
+          ],
+          "schema:name": "OGC API - Features",
+          "schema:identifier": "https://www.ogc.org/standard/ogcapi-features/",
+          "schema:termCode": "ogcapi-features"
+        }
+      ],
       "schema:termsOfService": [
         "Open access, no authentication required."
       ],

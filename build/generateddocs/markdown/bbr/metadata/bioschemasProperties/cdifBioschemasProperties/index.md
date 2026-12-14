@@ -421,8 +421,11 @@ $defs:
         description: The protocol type or intended use as an ontology term or text
         x-jsonld-id: http://schema.org/intendedUse
       schema:measurementMethod:
-        type: string
-        description: The analytical method implemented by this protocol
+        type: array
+        items:
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+        description: The analytical method(s) implemented by this protocol; each a
+          string, an @id reference, a schema:DefinedTerm or an inline skos:Concept
         x-jsonld-id: http://schema.org/measurementMethod
       schema:object:
         description: Expected input parameters (FormalParameter references)
@@ -561,23 +564,11 @@ $defs:
         description: Version identifier
         x-jsonld-id: http://schema.org/version
       schema:programmingLanguage:
-        description: Language or engine for the workflow
-        anyOf:
-        - type: string
-        - type: object
-          properties:
-            '@type':
-              type: array
-              items:
-                type: string
-              minItems: 1
-            schema:name:
-              type: string
-              x-jsonld-id: http://schema.org/name
-            schema:url:
-              type: string
-              format: uri
-              x-jsonld-id: http://schema.org/url
+        description: Language(s) or engine(s) for the workflow; each a string, an
+          @id reference, a schema:DefinedTerm or an inline skos:Concept
+        type: array
+        items:
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
         x-jsonld-id: http://schema.org/programmingLanguage
       schema:object:
         description: Input FormalParameters
@@ -701,10 +692,11 @@ $defs:
         description: Unit of measurement (e.g. degrees C, mL/min, mg)
         x-jsonld-id: http://schema.org/unitText
       schema:propertyID:
-        description: Link to the FormalParameter definition this value realizes
-        anyOf:
-        - type: string
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+        description: Link to the FormalParameter definition this value realizes; each
+          item a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept
+        type: array
+        items:
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
         x-jsonld-id: http://schema.org/propertyID
     required:
     - '@type'
@@ -717,7 +709,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.bioschemasProperties.cdifBioschemasProperties
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

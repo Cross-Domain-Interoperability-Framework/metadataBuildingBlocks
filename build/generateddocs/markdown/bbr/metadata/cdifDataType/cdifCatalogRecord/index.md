@@ -137,7 +137,7 @@ and full metadata-about-metadata structure.
       "schema:Person"
     ],
     "schema:name": "Goodge, Alice",
-    "schema:alternateName": "Metadata curator",
+    "schema:alternateName": ["Metadata curator"],
     "schema:affiliation": {
       "@id": "https://ror.org/04jpmwt24",
       "@type": [
@@ -147,7 +147,7 @@ and full metadata-about-metadata structure.
         {"@id": "schema:Consortium"}
       ],
       "schema:name": "Big Wildlife Consortium",
-      "schema:alternateName": "BWC",
+      "schema:alternateName": ["BWC"],
       "schema:description": "Description of organizatioan BWC",
       "schema:identifier": {
         "@type": [
@@ -243,7 +243,9 @@ and full metadata-about-metadata structure.
       "schema:Person"
     ],
     "schema:name": "Goodge, Alice",
-    "schema:alternateName": "Metadata curator",
+    "schema:alternateName": [
+      "Metadata curator"
+    ],
     "schema:affiliation": {
       "@id": "https://ror.org/04jpmwt24",
       "@type": [
@@ -255,7 +257,9 @@ and full metadata-about-metadata structure.
         }
       ],
       "schema:name": "Big Wildlife Consortium",
-      "schema:alternateName": "BWC",
+      "schema:alternateName": [
+        "BWC"
+      ],
       "schema:description": "Description of organizatioan BWC",
       "schema:identifier": {
         "@type": [
@@ -495,7 +499,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifCatalogRecord
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.2'
-  dateOfLastChange: '2026-12-10'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

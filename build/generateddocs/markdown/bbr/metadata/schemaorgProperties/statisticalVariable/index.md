@@ -28,7 +28,7 @@ Example statistical variable defining a median household income measure.
   ],
   "schema:name": "Median Household Income",
   "schema:description": "Median annual household income in US dollars, estimated from survey data.",
-  "schema:statType": "Median",
+  "schema:statType": ["Median"],
   "schema:measuredProperty": {
     "@type": [
       "schema:Property"
@@ -59,7 +59,9 @@ Example statistical variable defining a median household income measure.
   ],
   "schema:name": "Median Household Income",
   "schema:description": "Median annual household income in US dollars, estimated from survey data.",
-  "schema:statType": "Median",
+  "schema:statType": [
+    "Median"
+  ],
   "schema:measuredProperty": {
     "@type": [
       "schema:Property"
@@ -110,12 +112,12 @@ alternateName, measuredProperty (with DefinedTerm name), statType
     "schema:termCode": "SAT",
     "schema:inDefinedTermSet": "https://vocab.nerc.ac.uk/collection/P07/current/"
   },
-  "schema:statType": {
+  "schema:statType": [{
     "@type": ["schema:DefinedTerm"],
     "schema:name": "Arithmetic Mean",
     "schema:termCode": "mean",
     "schema:inDefinedTermSet": "https://vocab.nerc.ac.uk/collection/S06/current/"
-  },
+  }],
   "schema:measurementTechnique": {
     "@type": ["schema:DefinedTerm"],
     "schema:name": "Automatic Weather Station",
@@ -159,14 +161,16 @@ alternateName, measuredProperty (with DefinedTerm name), statType
     "schema:termCode": "SAT",
     "schema:inDefinedTermSet": "https://vocab.nerc.ac.uk/collection/P07/current/"
   },
-  "schema:statType": {
-    "@type": [
-      "schema:DefinedTerm"
-    ],
-    "schema:name": "Arithmetic Mean",
-    "schema:termCode": "mean",
-    "schema:inDefinedTermSet": "https://vocab.nerc.ac.uk/collection/S06/current/"
-  },
+  "schema:statType": [
+    {
+      "@type": [
+        "schema:DefinedTerm"
+      ],
+      "schema:name": "Arithmetic Mean",
+      "schema:termCode": "mean",
+      "schema:inDefinedTermSet": "https://vocab.nerc.ac.uk/collection/S06/current/"
+    }
+  ],
   "schema:measurementTechnique": {
     "@type": [
       "schema:DefinedTerm"
@@ -242,10 +246,12 @@ properties:
       cdifConceptOrTermOrString union used for the dataset-level property; until 2026-12-01
       this hand-written anyOf omitted skos:Concept (review K6).
   schema:statType:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
-    description: The kind of statistic (mean, median, count ...). A string, an @id
-      reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString
-      union since 2026-12-14).
+    type: array
+    items:
+      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+    description: The kind of statistic (mean, median, count ...). An array since 2026-12-14;
+      each item is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept
+      (the shared cdifConceptOrTermOrString union).
   schema:measuredProperty:
     type: object
     properties:

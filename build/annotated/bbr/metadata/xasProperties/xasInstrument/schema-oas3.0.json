@@ -65,14 +65,7 @@
           "description": "Alternate name(s), e.g. specific make/model designation, common abbreviation.",
           "type": "array",
           "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasInstrument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference"
-              }
-            ]
+            "type": "string"
           },
           "x-jsonld-id": "http://schema.org/alternateName"
         },
@@ -755,18 +748,11 @@
           "x-jsonld-id": "http://schema.org/name"
         },
         "schema:alternateName": {
-          "description": "other labels by which the organization might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          ],
+          "description": "other labels by which the organization might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
           "x-jsonld-id": "http://schema.org/alternateName"
         },
         "schema:description": {
@@ -830,7 +816,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.organization",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-08"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -877,18 +863,11 @@
           "x-jsonld-id": "http://schema.org/identifier"
         },
         "schema:alternateName": {
-          "description": "other labels by which the person might be known. A list when there are several; a single label may be a plain string, as JSON-LD framing writes a one-item list.",
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          ],
+          "description": "other labels by which the person might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
           "x-jsonld-id": "http://schema.org/alternateName"
         },
         "schema:affiliation": {
@@ -991,7 +970,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.person",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-08"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -1153,12 +1132,15 @@
           "x-jsonld-id": "http://schema.org/value"
         },
         "schema:unitCode": {
-          "x-jsonld-id": "http://schema.org/unitCode",
-          "allOf": [
+          "anyOf": [
             {
-              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasInstrument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString_1"
+              "type": "string"
+            },
+            {
+              "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasInstrument/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.definedTerm"
             }
-          ]
+          ],
+          "x-jsonld-id": "http://schema.org/unitCode"
         },
         "schema:unitText": {
           "type": "string",
@@ -1385,8 +1367,11 @@
               "x-jsonld-id": "http://schema.org/url"
             },
             "schema:encodingFormat": {
-              "type": "string",
-              "description": "registered MIME types are expected",
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "registered MIME types are expected; an array of strings since 2026-12-14",
               "x-jsonld-id": "http://schema.org/encodingFormat"
             }
           },
@@ -1415,7 +1400,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.linkRole",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-08"
+        "dateOfLastChange": "2026-12-14"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/linkRole/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"

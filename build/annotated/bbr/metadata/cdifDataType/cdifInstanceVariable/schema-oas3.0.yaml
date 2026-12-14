@@ -587,12 +587,13 @@ x-defs:
           instead (review F3).
         x-jsonld-id: http://schema.org/unitText
       schema:unitCode:
-        description: URI or code identifying the unit of measure. A string, an @id
-          reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString
-          union since 2026-12-14).
+        description: URI or code identifying the unit of measure, as a string or a
+          schema:DefinedTerm. An @id reference or a skos:Concept is not accepted here
+          (decided 2026-12-14); put a unit IRI in the string.
+        anyOf:
+        - type: string
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifInstanceVariable/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.definedTerm
         x-jsonld-id: http://schema.org/unitCode
-        allOf:
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifInstanceVariable/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
       schema:minValue:
         type: number
         description: minimum numeric value in the dataset
@@ -1102,8 +1103,8 @@ properties:
     x-jsonld-id: https://w3id.org/cdif/isDescribedByStatisticsCollection
   cdif:describedUnitOfMeasure:
     description: 'The unit in which the data values are measured, expressed as a controlled-vocabulary
-      entry (RepresentedVariable.describedUnitOfMeasure): a string, an @id reference,
-      a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable.
+      entry (RepresentedVariable.describedUnitOfMeasure): one value, a string, an
+      @id reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable.
       A string is accepted since 2026-12-14; cdif:simpleUnitOfMeasure remains the
       property for a unit with no vocabulary behind it.'
     x-jsonld-id: https://w3id.org/cdif/describedUnitOfMeasure

@@ -102,14 +102,11 @@ x-defs:
         - type: string
         x-jsonld-id: http://schema.org/identifier
       schema:alternateName:
-        description: other labels by which the person might be known. A list when
-          there are several; a single label may be a plain string, as JSON-LD framing
-          writes a one-item list.
-        anyOf:
-        - type: string
-        - type: array
-          items:
-            type: string
+        description: other labels by which the person might be known, as an array
+          of strings. A single plain string was also accepted until 2026-12-14.
+        type: array
+        items:
+          type: string
         x-jsonld-id: http://schema.org/alternateName
       schema:affiliation:
         description: if affiliation is present, value must be a schema:Organization.
@@ -171,7 +168,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.person
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.organization:
@@ -210,14 +207,11 @@ x-defs:
         description: string label for organization that is meaningful for human users
         x-jsonld-id: http://schema.org/name
       schema:alternateName:
-        description: other labels by which the organization might be known. A list
-          when there are several; a single label may be a plain string, as JSON-LD
-          framing writes a one-item list.
-        anyOf:
-        - type: string
-        - type: array
-          items:
-            type: string
+        description: other labels by which the organization might be known, as an
+          array of strings. A single plain string was also accepted until 2026-12-14.
+        type: array
+        items:
+          type: string
         x-jsonld-id: http://schema.org/alternateName
       schema:description:
         type: string
@@ -252,7 +246,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.organization
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.agentInRole:
@@ -443,9 +437,7 @@ x-defs:
           abbreviation.
         type: array
         items:
-          anyOf:
-          - type: string
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifProvActivity/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+          type: string
         x-jsonld-id: http://schema.org/alternateName
       schema:identifier:
         description: Formal identifier(s) for this instrument. Use PropertyValue for
@@ -797,12 +789,14 @@ x-defs:
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifProvActivity/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString/$defs/additionalTypeValue
         x-jsonld-id: http://schema.org/additionalType
       schema:name:
-        description: A place name for the location, either as a string or a DefinedTerm
-          from a gazetteer.
-        anyOf:
-        - type: string
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifProvActivity/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.spatialExtent/$defs/DefinedTerm
+        description: A place name for the location. A place is a thing in the world,
+          so the name may be a string or a vocabulary value, such as a gazetteer entry
+          (a schema:DefinedTerm, an inline skos:Concept or an @id reference; the shared
+          cdifConceptOrTermOrString union since 2026-12-14). Other names go in schema:alternateName,
+          other identifiers in schema:sameAs.
         x-jsonld-id: http://schema.org/name
+        allOf:
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifProvActivity/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
       schema:identifier:
         description: Formal identifier for this place (e.g. ROR identifier for a facility).
         anyOf:
@@ -810,13 +804,20 @@ x-defs:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifProvActivity/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.spatialExtent/$defs/Identifier
         x-jsonld-id: http://schema.org/identifier
       schema:alternateName:
-        description: Alternate or abbreviated name(s) for this place.
+        description: Alternate or abbreviated name(s) for this place, as plain strings.
+          An alternate identifier goes in schema:sameAs.
+        type: array
+        items:
+          type: string
+        x-jsonld-id: http://schema.org/alternateName
+      schema:sameAs:
+        description: other identifiers for the place, e.g. its entries in other gazetteers
         type: array
         items:
           anyOf:
           - type: string
-          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifProvActivity/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.spatialExtent/$defs/DefinedTerm
-        x-jsonld-id: http://schema.org/alternateName
+          - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifProvActivity/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+        x-jsonld-id: http://schema.org/sameAs
       schema:geo:
         description: Either a bounding box or a point location.
         anyOf:
@@ -974,8 +975,6 @@ x-defs:
     - required:
       - geosparql:hasGeometry
     $defs:
-      DefinedTerm:
-        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifProvActivity/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.definedTerm
       Identifier:
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifProvActivity/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.identifier
     x-jsonld-prefixes:
@@ -984,7 +983,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.spatialExtent
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/spatialExtent/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.additionalProperty:
@@ -1021,9 +1020,10 @@ x-defs:
         - type: object
         x-jsonld-id: http://schema.org/value
       schema:unitCode:
+        anyOf:
+        - type: string
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifProvActivity/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.definedTerm
         x-jsonld-id: http://schema.org/unitCode
-        allOf:
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifProvActivity/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
       schema:unitText:
         type: string
         x-jsonld-id: http://schema.org/unitText
@@ -1300,8 +1300,11 @@ x-defs:
             format: uri
             x-jsonld-id: http://schema.org/url
           schema:encodingFormat:
-            type: string
-            description: registered MIME types are expected
+            type: array
+            items:
+              type: string
+            description: registered MIME types are expected; an array of strings since
+              2026-12-14
             x-jsonld-id: http://schema.org/encodingFormat
         required:
         - '@type'
@@ -1321,7 +1324,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.linkRole
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/linkRole/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.definedTerm:

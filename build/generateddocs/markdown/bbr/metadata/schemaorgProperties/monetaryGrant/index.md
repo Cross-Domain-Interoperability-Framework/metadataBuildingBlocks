@@ -124,7 +124,7 @@ award), and funder (inline Organization with additionalType, ROR identifier).
       {"@id": "schema:FundingAgency"}
     ],
     "schema:name": "National Science Foundation",
-    "schema:alternateName": "NSF",
+    "schema:alternateName": ["NSF"],
     "schema:identifier": {
       "@type": [
         "schema:PropertyValue"
@@ -178,7 +178,9 @@ award), and funder (inline Organization with additionalType, ROR identifier).
       }
     ],
     "schema:name": "National Science Foundation",
-    "schema:alternateName": "NSF",
+    "schema:alternateName": [
+      "NSF"
+    ],
     "schema:identifier": {
       "@type": [
         "schema:PropertyValue"
@@ -281,7 +283,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.monetaryGrant
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-08'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

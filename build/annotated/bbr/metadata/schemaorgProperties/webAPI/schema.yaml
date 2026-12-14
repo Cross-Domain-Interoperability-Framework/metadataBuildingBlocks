@@ -15,14 +15,19 @@ properties:
       const: schema:WebAPI
     minItems: 1
   schema:serviceType:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
-    description: specify the kind of service. Ideally this should be a resolvable
-      identifier. Currently there is no widely adopted registry for serviceType identifiers,
-      in large part because services might be defined at different levels of granularity,
-      and classifications might focus on function, data formats, thematic content,
-      security, or other aspects of the service definition. For interoperability,
-      there must be an external arrangement between data providers and consumers on
-      the strings that will be used to specify service types.
+    type: array
+    minItems: 1
+    items:
+      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+    description: specify the kind of service. An array since 2026-12-14; each item
+      is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept.
+      Ideally this should be a resolvable identifier. Currently there is no widely
+      adopted registry for serviceType identifiers, in large part because services
+      might be defined at different levels of granularity, and classifications might
+      focus on function, data formats, thematic content, security, or other aspects
+      of the service definition. For interoperability, there must be an external arrangement
+      between data providers and consumers on the strings that will be used to specify
+      service types.
     x-jsonld-id: http://schema.org/serviceType
   schema:termsOfService:
     description: Description of access privileges required to use the API, e.g. registration,

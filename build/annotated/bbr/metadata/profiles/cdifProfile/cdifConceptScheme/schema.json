@@ -177,42 +177,38 @@
       ]
     },
     "schema:license": {
-      "description": "License for the concept scheme. One value or an array.",
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.json"
-        },
-        {
-          "type": "array",
-          "items": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.json"
-              }
-            ]
+      "description": "License for the concept scheme. An array; each item a string, an @id reference or a labeled link (as on a Dataset).",
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.json"
+          },
+          {
+            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/labeledLink/schema.json"
           }
-        }
-      ]
+        ]
+      }
     },
     "schema:conditionsOfAccess": {
-      "description": "Text statement of access conditions for the concept scheme. One value or an array.",
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "type": "array",
-          "items": {
+      "description": "Access conditions for the concept scheme. An array; each item a text statement, an @id reference or a labeled link (as on a Dataset).",
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
             "type": "string"
+          },
+          {
+            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.json"
+          },
+          {
+            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/labeledLink/schema.json"
           }
-        }
-      ]
+        ]
+      }
     },
     "schema:subjectOf": {
       "description": "Catalog record describing this concept scheme as CDIF-conformant metadata. Must declare conformance to the cdifConceptScheme profile via dcterms:conformsTo and be typed as schema:Dataset with schema:additionalType including dcat:CatalogRecord.",
@@ -295,6 +291,18 @@
     "skos:definition",
     "skos:hasTopConcept",
     "schema:subjectOf"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "schema:license"
+      ]
+    },
+    {
+      "required": [
+        "schema:conditionsOfAccess"
+      ]
+    }
   ],
   "$defs": {
     "cdifConcept": {
@@ -520,6 +528,6 @@
     "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifConceptScheme",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-09"
+    "dateOfLastChange": "2026-12-14"
   }
 }

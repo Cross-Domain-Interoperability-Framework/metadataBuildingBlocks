@@ -6236,7 +6236,7 @@ Record lds-1224 from Library of Integrated Network-based Cellular Signatures (LI
   "schema:dateModified": "2017-09-19",
   "schema:datePublished": "2015-08-27",
   "nde:date": "2017-09-19",
-  "cdifniaid:assayformat": "Cell based",
+  "cdifniaid:assayformat": ["Cell based"],
   "schema:creator": {
     "@list": [
       {
@@ -6490,7 +6490,9 @@ Record lds-1224 from Library of Integrated Network-based Cellular Signatures (LI
   "schema:dateModified": "2017-09-19",
   "schema:datePublished": "2015-08-27",
   "nde:date": "2017-09-19",
-  "cdifniaid:assayformat": "Cell based",
+  "cdifniaid:assayformat": [
+    "Cell based"
+  ],
   "schema:creator": {
     "@list": [
       {
@@ -11117,7 +11119,7 @@ properties:
   schema:keywords:
     description: NIAID's annotations on keyword terms, such as the dataset's EDAM
       topic categories.
-    $ref: '#/$defs/termsOrText'
+    $ref: '#/$defs/terms'
     x-jsonld-id: http://schema.org/keywords
   schema:infectiousAgent:
     description: Infectious agents the dataset is about.
@@ -11130,7 +11132,7 @@ properties:
   schema:measurementTechnique:
     description: NIAID's annotations on the measurement techniques CDIF discovery
       describes.
-    $ref: '#/$defs/termsOrText'
+    $ref: '#/$defs/terms'
     x-jsonld-id: http://schema.org/measurementTechnique
   schema:variableMeasured:
     description: NIAID's annotations on the variables CDIF discovery describes.
@@ -11201,7 +11203,7 @@ properties:
     x-jsonld-id: https://bioschemas.org/alternateIdentifier
   cdifniaid:assayformat:
     description: The assay format, as the portal gives it.
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/bioschemasProperties/bioschemasSample/schema.yaml#/$defs/texts
+    $ref: '#/$defs/terms'
     x-jsonld-id: https://w3id.org/cdif/niaid/terms/assayformat
   cdifniaid:publication:
     description: PubMed identifiers of publications about the dataset.
@@ -11224,13 +11226,32 @@ $defs:
     anyOf:
     - $ref: '#/$defs/reference'
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/niaidProperties/niaidDataCatalog/schema.yaml
-  terms:
-    description: NIAID's annotated terms; each must be a schema:DefinedTerm.
-    anyOf:
-    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/niaidProperties/niaidDefinedTerm/schema.yaml
-    - type: array
-      items:
+  term:
+    description: 'One vocabulary value: a string, an @id reference, a schema:DefinedTerm
+      or an inline skos:Concept (CDIF''s cdifConceptOrTermOrString). An object carrying
+      one of NIAID''s term annotations must also be a NIAID defined term.'
+    allOf:
+    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+    - if:
+        type: object
+        anyOf:
+        - required:
+          - nde:isCurated
+        - required:
+          - nde:originalName
+        - required:
+          - nde:curatedBy
+        - required:
+          - cdifniaid:commonName
+      then:
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/niaidProperties/niaidDefinedTerm/schema.yaml
+  terms:
+    description: An array of vocabulary values (decided 2026-12-14). Until then a
+      single value was also accepted, and nde:species, schema:infectiousAgent and
+      schema:healthCondition accepted NIAID defined terms only.
+    type: array
+    items:
+      $ref: '#/$defs/term'
   annotated:
     description: An object carrying one of NIAID's term annotations, which must then
       be a NIAID defined term. Other objects are left to CDIF's own rules.
@@ -11328,7 +11349,7 @@ $defs:
     - type: object
       properties:
         nde:cellType:
-          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/bioschemasProperties/bioschemasSample/schema.yaml#/$defs/termsOrText
+          $ref: '#/$defs/terms'
           x-jsonld-id: https://discovery.biothings.io/ns/nde/cellType
         nde:associatedGenotype:
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/bioschemasProperties/bioschemasSample/schema.yaml#/$defs/termsOrText
@@ -11377,7 +11398,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.niaidProperties.niaidDataset
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.0'
-  dateOfLastChange: '2026-12-08'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

@@ -140,28 +140,38 @@ Failed validating 'required' in schema:
                                                   'required': ['@list'],
                                                   'additionalProperties': False}]},
                     'schema:license': {'description': 'License for the '
-                                                      'concept scheme. One '
-                                                      'value or an array.',
-                                       'anyOf': [{'type': 'string'},
-                                                 {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
-                                                 {'type': 'array',
-                                                  'items': {'anyOf': [{'type': 'string'},
-                                                                      {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}]}}]},
-                    'schema:conditionsOfAccess': {'description': 'Text '
-                                                                 'statement '
-                                                                 'of '
-                                                                 'access '
+                                                      'concept scheme. An '
+                                                      'array; each item a '
+                                                      'string, an @id '
+                                                      'reference or a '
+                                                      'labeled link (as on '
+                                                      'a Dataset).',
+                                       'type': 'array',
+                                       'items': {'anyOf': [{'type': 'string'},
+                                                           {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                           {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/labeledLink/schema.yaml'}]}},
+                    'schema:conditionsOfAccess': {'description': 'Access '
                                                                  'conditions '
                                                                  'for the '
                                                                  'concept '
                                                                  'scheme. '
-                                                                 'One '
-                                                                 'value or '
-                                                                 'an '
-                                                                 'array.',
-                                                  'anyOf': [{'type': 'string'},
-                                                            {'type': 'array',
-                                                             'items': {'type': 'string'}}]},
+                                                                 'An '
+                                                                 'array; '
+                                                                 'each '
+                                                                 'item a '
+                                                                 'text '
+                                                                 'statement, '
+                                                                 'an @id '
+                                                                 'reference '
+                                                                 'or a '
+                                                                 'labeled '
+                                                                 'link (as '
+                                                                 'on a '
+                                                                 'Dataset).',
+                                                  'type': 'array',
+                                                  'items': {'anyOf': [{'type': 'string'},
+                                                                      {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                                      {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/labeledLink/schema.yaml'}]}},
                     'schema:subjectOf': {'description': 'Catalog record '
                                                         'describing this '
                                                         'concept scheme as '
@@ -215,6 +225,8 @@ Failed validating 'required' in schema:
                   'skos:definition',
                   'skos:hasTopConcept',
                   'schema:subjectOf'],
+     'anyOf': [{'required': ['schema:license']},
+               {'required': ['schema:conditionsOfAccess']}],
      '$defs': {'cdifConcept': {'type': 'object',
                                'properties': {'@context': {'description': 'JSON-LD '
                                                                           'context '
@@ -434,7 +446,7 @@ Failed validating 'required' in schema:
      'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.profiles.cdifProfile.cdifConceptScheme',
                             'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',
                             'version': '0.1',
-                            'dateOfLastChange': '2026-12-09'},
+                            'dateOfLastChange': '2026-12-14'},
      '$id': 'file:///github/workspace/build/annotated/bbr/metadata/profiles/cdifProfile/cdifConceptScheme/schema.yaml'}
 
 On instance:
@@ -491,7 +503,7 @@ On instance:
 === End JSON Schema ===
 
 === SHACL ===
-Validation result for _sources/profiles/cdifProfile/cdifConceptScheme/rules.shacl: 1 violation
+Validation result for _sources/profiles/cdifProfile/cdifConceptScheme/rules.shacl: 2 violations
 
 ** Validation error **
 Violation (sh:MinCountConstraintComponent):
@@ -499,18 +511,33 @@ Violation (sh:MinCountConstraintComponent):
   Focus node: ex:datatypeScheme
   Result path: skos:definition
   Message: skos:definition is required on a CDIF concept scheme.
+
+** Validation error **
+Violation (sh:OrConstraintComponent):
+  Source shape: cdifd:CDIFConceptSchemeAccessShape
+  Focus node: ex:datatypeScheme
+  Value: ex:datatypeScheme
+  Message: Either schema:license or schema:conditionsOfAccess must be provided.
 Focus nodes for _sources/profiles/cdifProfile/cdifConceptScheme/rules.shacl:
+ - Shape cdifd:CDIFConceptSchemeAccessShape: ex:datatypeScheme
  - Shape cdifd:CDIFConceptSchemeShape: ex:datatypeScheme
  - Shape cdifd:catalogRecordAdditionalTypeIRIShape: *none*
  - Shape cdifd:catalogRecordNotAClassShape/sh:not: *none*
  - Shape cdifd:catalogRecordNotAClassShape: *none*
  - Shape cdifd:conceptSchemeConceptShape: ex:date,ex:float,ex:integer,ex:numeric,ex:text
 
-Validation result for _sources/schemaorgProperties/organization/rules.shacl: no results
-Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:
- - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*
- - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*
- - Shape cdifd:CDIFOrganizationShape: *none*
+Validation result for _sources/schemaorgProperties/labeledLink/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:
+ - Shape _:cbb95d443b7c594d31x0: *none*
+ - Shape _:cbb95d443b7c594d31x1: *none*
+ - Shape _:cbb95d443b7c594d31x3: *none*
+ - Shape _:cbb95d443b7c594d31x4: *none*
+ - Shape _:cbb95d443b7c594d31x5: *none*
+ - Shape cdifd:CDIFLabeledLinkShape: *none*
+ - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*
+ - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFRelationShape: *none*
 
 Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:
@@ -562,6 +589,12 @@ Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:
  - Shape cdifd:ConceptShape: ex:date,ex:float,ex:integer,ex:numeric,ex:text
  - Shape cdifd:conceptBroaderNotSelfShape: ex:date,ex:float,ex:integer,ex:numeric,ex:text
  - Shape cdifd:prefLabelUniqueLangShape: ex:date,ex:float,ex:integer,ex:numeric,ex:text
+
+Validation result for _sources/schemaorgProperties/organization/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:
+ - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFOrganizationShape: *none*
 
 Validation result for _sources/schemaorgProperties/person/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/person/rules.shacl:

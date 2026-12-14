@@ -192,33 +192,55 @@ Failed validating 'required' in schema:
                                                                              'for '
                                                                              'the '
                                                                              'codelist. '
-                                                                             'One '
-                                                                             'value '
-                                                                             'or '
+                                                                             'An '
+                                                                             'array; '
+                                                                             'each '
+                                                                             'item '
+                                                                             'a '
+                                                                             'string, '
                                                                              'an '
-                                                                             'array.',
-                                                              'anyOf': [{'type': 'string'},
-                                                                        {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
-                                                                        {'type': 'array',
-                                                                         'items': {'anyOf': [{'type': 'string'},
-                                                                                             {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}]}}],
+                                                                             '@id '
+                                                                             'reference '
+                                                                             'or '
+                                                                             'a '
+                                                                             'labeled '
+                                                                             'link '
+                                                                             '(as '
+                                                                             'on '
+                                                                             'a '
+                                                                             'Dataset).',
+                                                              'type': 'array',
+                                                              'items': {'anyOf': [{'type': 'string'},
+                                                                                  {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                                                  {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/labeledLink/schema.yaml'}]},
                                                               'x-jsonld-id': 'http://schema.org/license'},
-                                           'schema:conditionsOfAccess': {'description': 'Text '
-                                                                                        'statement '
-                                                                                        'of '
-                                                                                        'access '
+                                           'schema:conditionsOfAccess': {'description': 'Access '
                                                                                         'conditions '
                                                                                         'for '
                                                                                         'the '
                                                                                         'codelist. '
-                                                                                        'One '
-                                                                                        'value '
-                                                                                        'or '
+                                                                                        'An '
+                                                                                        'array; '
+                                                                                        'each '
+                                                                                        'item '
+                                                                                        'a '
+                                                                                        'text '
+                                                                                        'statement, '
                                                                                         'an '
-                                                                                        'array.',
-                                                                         'anyOf': [{'type': 'string'},
-                                                                                   {'type': 'array',
-                                                                                    'items': {'type': 'string'}}],
+                                                                                        '@id '
+                                                                                        'reference '
+                                                                                        'or '
+                                                                                        'a '
+                                                                                        'labeled '
+                                                                                        'link '
+                                                                                        '(as '
+                                                                                        'on '
+                                                                                        'a '
+                                                                                        'Dataset).',
+                                                                         'type': 'array',
+                                                                         'items': {'anyOf': [{'type': 'string'},
+                                                                                             {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                                                             {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/labeledLink/schema.yaml'}]},
                                                                          'x-jsonld-id': 'http://schema.org/conditionsOfAccess'},
                                            'skos:prefLabel': {'description': 'Preferred '
                                                                              'lexical '
@@ -805,7 +827,7 @@ Failed validating 'required' in schema:
      'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist',
                             'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',
                             'version': '0.1',
-                            'dateOfLastChange': '2026-12-09'},
+                            'dateOfLastChange': '2026-12-14'},
      '$id': 'file:///github/workspace/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCodelist/schema.yaml'}
 
 On instance:
@@ -886,11 +908,18 @@ Focus nodes for _sources/profiles/cdifProfile/cdifCodelist/rules.shacl:
  - Shape cdifd:catalogRecordNotAClassShape/sh:not: *none*
  - Shape cdifd:catalogRecordNotAClassShape: *none*
 
-Validation result for _sources/schemaorgProperties/organization/rules.shacl: no results
-Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:
- - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*
- - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*
- - Shape cdifd:CDIFOrganizationShape: *none*
+Validation result for _sources/schemaorgProperties/labeledLink/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:
+ - Shape _:cbb95d443b7c594d31x0: *none*
+ - Shape _:cbb95d443b7c594d31x1: *none*
+ - Shape _:cbb95d443b7c594d31x3: *none*
+ - Shape _:cbb95d443b7c594d31x4: *none*
+ - Shape _:cbb95d443b7c594d31x5: *none*
+ - Shape cdifd:CDIFLabeledLinkShape: *none*
+ - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*
+ - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFRelationShape: *none*
 
 Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:
@@ -949,6 +978,12 @@ Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:
  - Shape cdifd:ConceptShape: mat:earthmaterial,mat:material,mat:organicmaterial
  - Shape cdifd:conceptBroaderNotSelfShape: mat:earthmaterial,mat:material,mat:organicmaterial
  - Shape cdifd:prefLabelUniqueLangShape: mat:earthmaterial,mat:material,mat:organicmaterial
+
+Validation result for _sources/schemaorgProperties/organization/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:
+ - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFOrganizationShape: *none*
 
 Validation result for _sources/schemaorgProperties/person/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/person/rules.shacl:

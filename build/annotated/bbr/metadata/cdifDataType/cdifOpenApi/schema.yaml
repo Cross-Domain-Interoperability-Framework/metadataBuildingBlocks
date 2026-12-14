@@ -24,11 +24,16 @@ properties:
     description: description of the API. Maps OpenAPI info.description. May use CommonMark.
     x-jsonld-id: http://schema.org/description
   schema:serviceType:
-    description: identifier for the kind of service, expected to identify the service
-      type and version. For interoperability, ideally a resolvable identifier; otherwise
-      a string from a vocabulary shared between provider and consumer. Subsumes OpenAPI
-      info.version when the service-type identifier includes versioning.
-    $ref: '#/$defs/cdifConceptOrTermOrString'
+    description: identifier(s) for the kind of service, expected to identify the service
+      type and version. An array, as in schemaorgProperties/webAPI (since 2026-12-14);
+      each item is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept.
+      For interoperability, ideally a resolvable identifier; otherwise a string from
+      a vocabulary shared between provider and consumer. Subsumes OpenAPI info.version
+      when the service-type identifier includes versioning.
+    type: array
+    minItems: 1
+    items:
+      $ref: '#/$defs/cdifConceptOrTermOrString'
     x-jsonld-id: http://schema.org/serviceType
   schema:termsOfService:
     description: Description of access privileges required to use the API (e.g. registration,
@@ -282,9 +287,13 @@ $defs:
       representation in a request body or response.
     properties:
       schema:encodingFormat:
-        type: string
-        description: registered MIME type for this representation (e.g. application/json,
-          text/csv). Replaces OpenAPI's media-type map key.
+        type: array
+        minItems: 1
+        items:
+          type: string
+        description: registered MIME type(s) for this representation (e.g. application/json,
+          text/csv), as an array of strings since 2026-12-14. Replaces OpenAPI's media-type
+          map key.
         x-jsonld-id: http://schema.org/encodingFormat
       oas:schema:
         description: schema describing the structure of the payload. May reference
@@ -346,4 +355,4 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifOpenApi
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-08'
+  dateOfLastChange: '2026-12-14'

@@ -42,12 +42,24 @@ Failed validating 'required' in schema:
                                               'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue'},
                                               'x-jsonld-id': 'http://schema.org/additionalType'},
                     'schema:name': {'description': 'A place name for the '
-                                                   'location, either as a '
-                                                   'string or a '
-                                                   'DefinedTerm from a '
-                                                   'gazetteer.',
-                                    'anyOf': [{'type': 'string'},
-                                              {'$ref': '#/$defs/DefinedTerm'}],
+                                                   'location. A place is a '
+                                                   'thing in the world, so '
+                                                   'the name may be a '
+                                                   'string or a vocabulary '
+                                                   'value, such as a '
+                                                   'gazetteer entry (a '
+                                                   'schema:DefinedTerm, an '
+                                                   'inline skos:Concept or '
+                                                   'an @id reference; the '
+                                                   'shared '
+                                                   'cdifConceptOrTermOrString '
+                                                   'union since '
+                                                   '2026-12-14). Other '
+                                                   'names go in '
+                                                   'schema:alternateName, '
+                                                   'other identifiers in '
+                                                   'schema:sameAs.',
+                                    '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml',
                                     'x-jsonld-id': 'http://schema.org/name'},
                     'schema:identifier': {'description': 'Formal '
                                                          'identifier for '
@@ -60,11 +72,24 @@ Failed validating 'required' in schema:
                     'schema:alternateName': {'description': 'Alternate or '
                                                             'abbreviated '
                                                             'name(s) for '
-                                                            'this place.',
+                                                            'this place, '
+                                                            'as plain '
+                                                            'strings. An '
+                                                            'alternate '
+                                                            'identifier '
+                                                            'goes in '
+                                                            'schema:sameAs.',
                                              'type': 'array',
-                                             'items': {'anyOf': [{'type': 'string'},
-                                                                 {'$ref': '#/$defs/DefinedTerm'}]},
+                                             'items': {'type': 'string'},
                                              'x-jsonld-id': 'http://schema.org/alternateName'},
+                    'schema:sameAs': {'description': 'other identifiers '
+                                                     'for the place, e.g. '
+                                                     'its entries in other '
+                                                     'gazetteers',
+                                      'type': 'array',
+                                      'items': {'anyOf': [{'type': 'string'},
+                                                          {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}]},
+                                      'x-jsonld-id': 'http://schema.org/sameAs'},
                     'schema:geo': {'description': 'Either a bounding box '
                                                   'or a point location.',
                                    'anyOf': [{'type': 'object',
@@ -433,13 +458,12 @@ Failed validating 'required' in schema:
                {'required': ['schema:identifier']},
                {'required': ['schema:geo']},
                {'required': ['geosparql:hasGeometry']}],
-     '$defs': {'DefinedTerm': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml'},
-               'Identifier': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml'}},
+     '$defs': {'Identifier': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml'}},
      'x-jsonld-prefixes': {'schema': 'http://schema.org/'},
      'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.schemaorgProperties.spatialExtent',
                             'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',
                             'version': '0.1',
-                            'dateOfLastChange': '2026-12-08'},
+                            'dateOfLastChange': '2026-12-14'},
      '$id': 'file:///github/workspace/build/annotated/bbr/metadata/schemaorgProperties/spatialExtent/schema.yaml'}
 
 On instance:
@@ -459,23 +483,25 @@ On instance:
 === SHACL ===
 Validation result for _sources/schemaorgProperties/spatialExtent/rules.shacl: no results
 Focus nodes for _sources/schemaorgProperties/spatialExtent/rules.shacl:
- - Shape _:cb324c7356dbb357c3x0: *none*
- - Shape _:cb324c7356dbb357c3x10: *none*
- - Shape _:cb324c7356dbb357c3x11: *none*
- - Shape _:cb324c7356dbb357c3x12: *none*
- - Shape _:cb324c7356dbb357c3x13: *none*
- - Shape _:cb324c7356dbb357c3x14: *none*
- - Shape _:cb324c7356dbb357c3x15: *none*
- - Shape _:cb324c7356dbb357c3x17: *none*
- - Shape _:cb324c7356dbb357c3x18: *none*
- - Shape _:cb324c7356dbb357c3x19: *none*
- - Shape _:cb324c7356dbb357c3x1: *none*
- - Shape _:cb324c7356dbb357c3x23: *none*
- - Shape _:cb324c7356dbb357c3x2: *none*
- - Shape _:cb324c7356dbb357c3x3: *none*
- - Shape _:cb324c7356dbb357c3x6: *none*
- - Shape _:cb324c7356dbb357c3x7: *none*
- - Shape _:cb324c7356dbb357c3x9: *none*
+ - Shape _:cb2fc45785e8e48a22x0: *none*
+ - Shape _:cb2fc45785e8e48a22x10: *none*
+ - Shape _:cb2fc45785e8e48a22x11: *none*
+ - Shape _:cb2fc45785e8e48a22x12: *none*
+ - Shape _:cb2fc45785e8e48a22x13: *none*
+ - Shape _:cb2fc45785e8e48a22x14: *none*
+ - Shape _:cb2fc45785e8e48a22x15: *none*
+ - Shape _:cb2fc45785e8e48a22x16: *none*
+ - Shape _:cb2fc45785e8e48a22x17: *none*
+ - Shape _:cb2fc45785e8e48a22x19: *none*
+ - Shape _:cb2fc45785e8e48a22x1: *none*
+ - Shape _:cb2fc45785e8e48a22x20: *none*
+ - Shape _:cb2fc45785e8e48a22x21: *none*
+ - Shape _:cb2fc45785e8e48a22x25: *none*
+ - Shape _:cb2fc45785e8e48a22x2: *none*
+ - Shape _:cb2fc45785e8e48a22x3: *none*
+ - Shape _:cb2fc45785e8e48a22x4: *none*
+ - Shape _:cb2fc45785e8e48a22x7: *none*
+ - Shape _:cb2fc45785e8e48a22x8: *none*
  - Shape cdifd:definedTermValueShape/sh:property/sh:or/rdf:first: *none*
  - Shape cdifd:definedTermValueShape: *none*
  - Shape cdifd:geoCoordinatesNode/sh:property/sh:or/rdf:first: *none*

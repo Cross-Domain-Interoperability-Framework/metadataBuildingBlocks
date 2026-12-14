@@ -18,7 +18,7 @@ A quality annotation is a *narrative or categorical* quality statement — a sta
 `dqv:QualityAnnotation` is a subclass of the [Web Annotation](https://www.w3.org/TR/annotation-model/) `oa:Annotation`, so this building block follows the DQV pattern rather than inventing new terms:
 
 - **`oa:hasBody`** *(required)* — the content of the annotation: a free-text statement, a `schema:DefinedTerm` for a categorical outcome (a certification level, a pass/fail rating from a controlled vocabulary), or an `@id` reference to a separate body resource.
-- **`oa:motivatedBy`** *(recommended)* — why the annotation was made. For quality annotations this is normally the DQV instance `dqv:qualityAssessment`; any motivation IRI or Defined Term is accepted.
+- **`oa:motivatedBy`** *(recommended)* — why the annotation was made. For quality annotations this is normally the DQV instance `dqv:qualityAssessment`; an array; any motivation string, IRI, Defined Term or `skos:Concept` is accepted as an item.
 - **`oa:hasTarget`** *(optional)* — the resource the annotation is about. When omitted, the annotation is about the resource that carries it (typically the `schema:Dataset`).
 
 The annotation is attached to the described resource with `dqv:hasQualityAnnotation`.
@@ -39,9 +39,9 @@ The compliance statement is the annotation body; the motivation is dqv:qualityAs
     "dqv:QualityAnnotation"
   ],
   "schema:name": "ISO 19115 compliance statement",
-  "oa:motivatedBy": {
+  "oa:motivatedBy": [{
     "@id": "dqv:qualityAssessment"
-  },
+  }],
   "oa:hasBody": "Metadata for this dataset were prepared and validated against ISO 19115-1:2014. All mandatory elements are populated and the record passed the national profile conformance check on 2024-03-11.",
   "oa:hasTarget": {
     "@id": "https://example.org/dataset/soil-chem-2024"
@@ -65,9 +65,11 @@ The compliance statement is the annotation body; the motivation is dqv:qualityAs
     "dqv:QualityAnnotation"
   ],
   "schema:name": "ISO 19115 compliance statement",
-  "oa:motivatedBy": {
-    "@id": "dqv:qualityAssessment"
-  },
+  "oa:motivatedBy": [
+    {
+      "@id": "dqv:qualityAssessment"
+    }
+  ],
   "oa:hasBody": "Metadata for this dataset were prepared and validated against ISO 19115-1:2014. All mandatory elements are populated and the record passed the national profile conformance check on 2024-03-11.",
   "oa:hasTarget": {
     "@id": "https://example.org/dataset/soil-chem-2024"
@@ -102,9 +104,9 @@ narrative statement above.
     "dqv:QualityAnnotation"
   ],
   "schema:name": "Open Data certification",
-  "oa:motivatedBy": {
+  "oa:motivatedBy": [{
     "@id": "dqv:qualityAssessment"
-  },
+  }],
   "oa:hasBody": {
     "@type": [
       "schema:DefinedTerm"
@@ -135,9 +137,11 @@ narrative statement above.
     "dqv:QualityAnnotation"
   ],
   "schema:name": "Open Data certification",
-  "oa:motivatedBy": {
-    "@id": "dqv:qualityAssessment"
-  },
+  "oa:motivatedBy": [
+    {
+      "@id": "dqv:qualityAssessment"
+    }
+  ],
   "oa:hasBody": {
     "@type": [
       "schema:DefinedTerm"
@@ -201,10 +205,12 @@ properties:
     x-jsonld-id: http://www.w3.org/ns/oa#hasBody
   oa:motivatedBy:
     description: why the annotation was made; for quality annotations this is normally
-      the instance dqv:qualityAssessment, but any motivation string, IRI, Defined
-      Term or inline skos:Concept is allowed (the shared cdifConceptOrTermOrString
-      union since 2026-12-14)
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+      the instance dqv:qualityAssessment. An array since 2026-12-14; each item is
+      a motivation string, an IRI, a Defined Term or an inline skos:Concept (the shared
+      cdifConceptOrTermOrString union)
+    type: array
+    items:
+      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
     x-jsonld-id: http://www.w3.org/ns/oa#motivatedBy
   oa:hasTarget:
     description: the resource the annotation is about; if omitted, the annotation

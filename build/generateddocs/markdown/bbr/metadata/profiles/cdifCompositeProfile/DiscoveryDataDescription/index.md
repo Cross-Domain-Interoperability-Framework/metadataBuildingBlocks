@@ -103,7 +103,7 @@ physical mappings.
         "@type": [
           "schema:EntryPoint"
         ],
-        "schema:encodingFormat": "gompgHAN",
+        "schema:encodingFormat": ["gompgHAN"],
         "schema:name": "oAuxEutsTEiB",
         "schema:url": "http://example.com/resource?foo=bar#fragment"
       }
@@ -117,7 +117,7 @@ physical mappings.
         "@type": [
           "schema:EntryPoint"
         ],
-        "schema:encodingFormat": "FNoslhw",
+        "schema:encodingFormat": ["FNoslhw"],
         "schema:name": "atsDYJxuhHpivqLmw",
         "schema:url": "http://example.com/resource?foo=bar#fragment"
       }
@@ -172,7 +172,7 @@ physical mappings.
           "schema:Organization"
         ],
         "schema:name": "AEbcNvM",
-        "schema:alternateName": "MwsoNGVEp",
+        "schema:alternateName": ["MwsoNGVEp"],
         "schema:affiliation": {
           "@id": "ex:xblzSwEYJKBPpkK",
           "@type": [
@@ -185,7 +185,7 @@ physical mappings.
             {"@id": "schema:Project"}
           ],
           "schema:name": "mDjEBamofgiqGBqfQGfe",
-          "schema:alternateName": "TrAuXgjTOCmJVTaf",
+          "schema:alternateName": ["TrAuXgjTOCmJVTaf"],
           "schema:description": "wwcOQoCbUe",
           "schema:identifier": {
             "@type": [
@@ -247,7 +247,7 @@ physical mappings.
           "schema:Person"
         ],
         "schema:name": "Joe B. Test",
-        "schema:alternateName": "Test, J. B.",
+        "schema:alternateName": ["Test, J. B."],
         "schema:affiliation": {
           "@type": [
             "schema:Organization"
@@ -291,7 +291,7 @@ physical mappings.
       "university"
     ],
     "schema:name": "University of Arizona",
-    "schema:alternateName": "UAz",
+    "schema:alternateName": ["UAz"],
     "schema:description": "University in Tucson, Arizona",
     "schema:identifier": {
       "@type": [
@@ -427,7 +427,7 @@ physical mappings.
             "schema:Person"
           ],
           "schema:name": "Walker, Longin",
-          "schema:alternateName": "LWH",
+          "schema:alternateName": ["LWH"],
           "schema:affiliation": {
             "@id": "ex:corzCgjNrGcH",
             "@type": [
@@ -437,7 +437,7 @@ physical mappings.
               {"@id": "schema:NGO"}
             ],
             "schema:name": "Some Data Repository",
-            "schema:alternateName": "leJqYoxQIH",
+            "schema:alternateName": ["leJqYoxQIH"],
             "schema:description": "vRzzUAmtNWLgZcgNIC",
             "schema:identifier": {
               "@type": [
@@ -502,7 +502,7 @@ physical mappings.
             "schema:Organization"
           ],
           "schema:name": "SdeMvoPFxEaJOvQy",
-          "schema:alternateName": "WFcslOjvGZY",
+          "schema:alternateName": ["WFcslOjvGZY"],
           "schema:description": "ztcLdOAkQTKSPLZ",
           "schema:identifier": {
             "@type": [
@@ -659,7 +659,7 @@ physical mappings.
       "@type": [
         "schema:WebAPI"
       ],
-      "schema:serviceType": {
+      "schema:serviceType": [{
         "@type": [
           "schema:DefinedTerm"
         ],
@@ -676,7 +676,7 @@ physical mappings.
         },
         "schema:inDefinedTermSet": "https://www.ogc.org/standards",
         "schema:termCode": "ogcapi-features"
-      },
+      }],
       "schema:termsOfService": ["Open access, no authentication required"],
       "schema:documentation": {
         "@type": [
@@ -982,29 +982,29 @@ physical mappings.
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": "completeness",
+      "dqv:isMeasurementOf": ["completeness"],
       "dqv:value": "0.987"
     },
     {
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": {
+      "dqv:isMeasurementOf": [{
         "@id": "https://example.org/quality/temperatureAccuracy"
-      },
+      }],
       "dqv:value": "high accuracy"
     },
     {
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": {
+      "dqv:isMeasurementOf": [{
         "@type": [
           "schema:DefinedTerm"
         ],
         "schema:name": "QARTOD primary level pass rate",
         "schema:identifier": "https://example.org/quality/qartod-pass-rate"
-      },
+      }],
       "dqv:value": "0.96"
     }
   ],
@@ -1038,7 +1038,7 @@ physical mappings.
         "schema:Person"
       ],
       "schema:name": "Joe Test",
-      "schema:alternateName": "Test, Joe",
+      "schema:alternateName": ["Test, Joe"],
       "schema:affiliation": {
         "@id": "ex:maintainerAffiliation_3456",
         "@type": [
@@ -1173,7 +1173,9 @@ physical mappings.
         "@type": [
           "schema:EntryPoint"
         ],
-        "schema:encodingFormat": "gompgHAN",
+        "schema:encodingFormat": [
+          "gompgHAN"
+        ],
         "schema:name": "oAuxEutsTEiB",
         "schema:url": "http://example.com/resource?foo=bar#fragment"
       }
@@ -1187,7 +1189,9 @@ physical mappings.
         "@type": [
           "schema:EntryPoint"
         ],
-        "schema:encodingFormat": "FNoslhw",
+        "schema:encodingFormat": [
+          "FNoslhw"
+        ],
         "schema:name": "atsDYJxuhHpivqLmw",
         "schema:url": "http://example.com/resource?foo=bar#fragment"
       }
@@ -1242,7 +1246,9 @@ physical mappings.
           "schema:Organization"
         ],
         "schema:name": "AEbcNvM",
-        "schema:alternateName": "MwsoNGVEp",
+        "schema:alternateName": [
+          "MwsoNGVEp"
+        ],
         "schema:affiliation": {
           "@id": "ex:xblzSwEYJKBPpkK",
           "@type": [
@@ -1263,7 +1269,9 @@ physical mappings.
             }
           ],
           "schema:name": "mDjEBamofgiqGBqfQGfe",
-          "schema:alternateName": "TrAuXgjTOCmJVTaf",
+          "schema:alternateName": [
+            "TrAuXgjTOCmJVTaf"
+          ],
           "schema:description": "wwcOQoCbUe",
           "schema:identifier": {
             "@type": [
@@ -1325,7 +1333,9 @@ physical mappings.
           "schema:Person"
         ],
         "schema:name": "Joe B. Test",
-        "schema:alternateName": "Test, J. B.",
+        "schema:alternateName": [
+          "Test, J. B."
+        ],
         "schema:affiliation": {
           "@type": [
             "schema:Organization"
@@ -1371,7 +1381,9 @@ physical mappings.
       "university"
     ],
     "schema:name": "University of Arizona",
-    "schema:alternateName": "UAz",
+    "schema:alternateName": [
+      "UAz"
+    ],
     "schema:description": "University in Tucson, Arizona",
     "schema:identifier": {
       "@type": [
@@ -1507,7 +1519,9 @@ physical mappings.
             "schema:Person"
           ],
           "schema:name": "Walker, Longin",
-          "schema:alternateName": "LWH",
+          "schema:alternateName": [
+            "LWH"
+          ],
           "schema:affiliation": {
             "@id": "ex:corzCgjNrGcH",
             "@type": [
@@ -1519,7 +1533,9 @@ physical mappings.
               }
             ],
             "schema:name": "Some Data Repository",
-            "schema:alternateName": "leJqYoxQIH",
+            "schema:alternateName": [
+              "leJqYoxQIH"
+            ],
             "schema:description": "vRzzUAmtNWLgZcgNIC",
             "schema:identifier": {
               "@type": [
@@ -1584,7 +1600,9 @@ physical mappings.
             "schema:Organization"
           ],
           "schema:name": "SdeMvoPFxEaJOvQy",
-          "schema:alternateName": "WFcslOjvGZY",
+          "schema:alternateName": [
+            "WFcslOjvGZY"
+          ],
           "schema:description": "ztcLdOAkQTKSPLZ",
           "schema:identifier": {
             "@type": [
@@ -1745,24 +1763,26 @@ physical mappings.
       "@type": [
         "schema:WebAPI"
       ],
-      "schema:serviceType": {
-        "@type": [
-          "schema:DefinedTerm"
-        ],
-        "schema:name": "OGC API - Features",
-        "schema:identifier": {
+      "schema:serviceType": [
+        {
           "@type": [
-            "schema:PropertyValue"
+            "schema:DefinedTerm"
           ],
-          "schema:propertyID": {
-            "@id": "https://www.ogc.org/standards"
+          "schema:name": "OGC API - Features",
+          "schema:identifier": {
+            "@type": [
+              "schema:PropertyValue"
+            ],
+            "schema:propertyID": {
+              "@id": "https://www.ogc.org/standards"
+            },
+            "schema:value": "ogcapi-features-1",
+            "schema:url": "https://www.ogc.org/standard/ogcapi-features/"
           },
-          "schema:value": "ogcapi-features-1",
-          "schema:url": "https://www.ogc.org/standard/ogcapi-features/"
-        },
-        "schema:inDefinedTermSet": "https://www.ogc.org/standards",
-        "schema:termCode": "ogcapi-features"
-      },
+          "schema:inDefinedTermSet": "https://www.ogc.org/standards",
+          "schema:termCode": "ogcapi-features"
+        }
+      ],
       "schema:termsOfService": [
         "Open access, no authentication required"
       ],
@@ -2070,29 +2090,35 @@ physical mappings.
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": "completeness",
+      "dqv:isMeasurementOf": [
+        "completeness"
+      ],
       "dqv:value": "0.987"
     },
     {
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": {
-        "@id": "https://example.org/quality/temperatureAccuracy"
-      },
+      "dqv:isMeasurementOf": [
+        {
+          "@id": "https://example.org/quality/temperatureAccuracy"
+        }
+      ],
       "dqv:value": "high accuracy"
     },
     {
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": {
-        "@type": [
-          "schema:DefinedTerm"
-        ],
-        "schema:name": "QARTOD primary level pass rate",
-        "schema:identifier": "https://example.org/quality/qartod-pass-rate"
-      },
+      "dqv:isMeasurementOf": [
+        {
+          "@type": [
+            "schema:DefinedTerm"
+          ],
+          "schema:name": "QARTOD primary level pass rate",
+          "schema:identifier": "https://example.org/quality/qartod-pass-rate"
+        }
+      ],
       "dqv:value": "0.96"
     }
   ],
@@ -2126,7 +2152,9 @@ physical mappings.
         "schema:Person"
       ],
       "schema:name": "Joe Test",
-      "schema:alternateName": "Test, Joe",
+      "schema:alternateName": [
+        "Test, Joe"
+      ],
       "schema:affiliation": {
         "@id": "ex:maintainerAffiliation_3456",
         "@type": [
@@ -7171,7 +7199,7 @@ its own cdif:hasPhysicalMapping.
         ],
         "schema:name": "Station metadata sheet (USW00003103)",
         "schema:url": "https://www.ncei.noaa.gov/access/homr/file/USW00003103.station.html",
-        "schema:encodingFormat": "text/html"
+        "schema:encodingFormat": ["text/html"]
       }
     }
   ],
@@ -7361,9 +7389,9 @@ its own cdif:hasPhysicalMapping.
         "dqv:QualityMeasurement"
       ],
       "@id": "ex:qm/completeness-2024",
-      "dqv:isMeasurementOf": {
+      "dqv:isMeasurementOf": [{
         "@id": "ex:metric/temporalCompleteness"
-      },
+      }],
       "dqv:value": "0.998",
       "schema:description": "Fraction of expected daily observations present in 2024."
     }
@@ -8090,7 +8118,9 @@ its own cdif:hasPhysicalMapping.
         ],
         "schema:name": "Station metadata sheet (USW00003103)",
         "schema:url": "https://www.ncei.noaa.gov/access/homr/file/USW00003103.station.html",
-        "schema:encodingFormat": "text/html"
+        "schema:encodingFormat": [
+          "text/html"
+        ]
       }
     }
   ],
@@ -8280,9 +8310,11 @@ its own cdif:hasPhysicalMapping.
         "dqv:QualityMeasurement"
       ],
       "@id": "ex:qm/completeness-2024",
-      "dqv:isMeasurementOf": {
-        "@id": "ex:metric/temporalCompleteness"
-      },
+      "dqv:isMeasurementOf": [
+        {
+          "@id": "ex:metric/temporalCompleteness"
+        }
+      ],
       "dqv:value": "0.998",
       "schema:description": "Fraction of expected daily observations present in 2024."
     }

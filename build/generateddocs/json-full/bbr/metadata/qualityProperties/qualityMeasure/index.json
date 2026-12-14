@@ -39,8 +39,7 @@
     ]
   },
   "dependsOn": [
-    "cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString",
-    "cdif.bbr.metadata.schemaorgProperties.definedTerm"
+    "cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString"
   ],
   "license": {
     "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/LICENSE"
@@ -56,7 +55,7 @@
   "sourceFiles": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/qualityProperties/qualityMeasure/",
   "validationPassed": true,
   "testOutputs": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks/blob/main/build/tests/bbr/metadata/qualityProperties/qualityMeasure/",
-  "description": "## Quality measure properties\n\nDefines a set of properties for use describing a data quality measurement for the schema.org implementation of the [Cross Domain Interoperability Framework](https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/schemaorgimplementation.html#implementation-of-metadata-content-items) (CDIF) discovery profile.\n\nA quality measurement pairs the measure that was applied (`dqv:isMeasurementOf`) with the result it produced (`dqv:value`). The measure may be named as a string, referenced by IRI, or given as a `schema:DefinedTerm` from a quality-measure vocabulary such as ISO 19157. The result (`dqv:value`) is a string, or a `schema:DefinedTerm` for a result taken from a vocabulary. It is not a number.\n",
+  "description": "## Quality measure properties\n\nDefines a set of properties for use describing a data quality measurement for the schema.org implementation of the [Cross Domain Interoperability Framework](https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/schemaorgimplementation.html#implementation-of-metadata-content-items) (CDIF) discovery profile.\n\nA quality measurement pairs the measure that was applied (`dqv:isMeasurementOf`) with the result it produced (`dqv:value`). The measure is an array; each item may be a name string, an IRI reference, a `schema:DefinedTerm` or a `skos:Concept` from a quality-measure vocabulary such as ISO 19157. The result (`dqv:value`) is one value: a string, or an IRI reference, a `schema:DefinedTerm` or a `skos:Concept` for a result taken from a vocabulary. It is not a number.\n",
   "examples": [
     {
       "title": "Example quality measure.",
@@ -69,14 +68,14 @@
           "language": "json",
           "ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/qualityProperties/qualityMeasure/exampleQualityMeasure.json",
           "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/tests/bbr/metadata/qualityProperties/qualityMeasure/example_1_1.json",
-          "sizeBytes": 411,
-          "code": "{\n  \"@type\": [\n    \"dqv:QualityMeasurement\"\n  ],\n  \"dqv:isMeasurementOf\": {\n    \"@type\": [\n      \"schema:DefinedTerm\"\n    ],\n    \"schema:name\": \"Positional Accuracy\",\n    \"schema:identifier\": \"https://standards.iso.org/iso/19157/qualityMeasure/28\",\n    \"schema:inDefinedTermSet\": \"https://standards.iso.org/iso/19157\",\n    \"schema:termCode\": \"DQ_AbsoluteExternalPositionalAccuracy\"\n  },\n  \"dqv:value\": \"Pass\"\n}\n"
+          "sizeBytes": 413,
+          "code": "{\n  \"@type\": [\n    \"dqv:QualityMeasurement\"\n  ],\n  \"dqv:isMeasurementOf\": [{\n    \"@type\": [\n      \"schema:DefinedTerm\"\n    ],\n    \"schema:name\": \"Positional Accuracy\",\n    \"schema:identifier\": \"https://standards.iso.org/iso/19157/qualityMeasure/28\",\n    \"schema:inDefinedTermSet\": \"https://standards.iso.org/iso/19157\",\n    \"schema:termCode\": \"DQ_AbsoluteExternalPositionalAccuracy\"\n  }],\n  \"dqv:value\": \"Pass\"\n}\n"
         },
         {
           "language": "jsonld",
           "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/tests/bbr/metadata/qualityProperties/qualityMeasure/example_1_1.jsonld",
-          "sizeBytes": 645,
-          "code": "{\n  \"@context\": [\n    {\n      \"schema\": \"http://schema.org/\"\n    },\n    \"https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/qualityProperties/qualityMeasure/context.jsonld\"\n  ],\n  \"@type\": [\n    \"dqv:QualityMeasurement\"\n  ],\n  \"dqv:isMeasurementOf\": {\n    \"@type\": [\n      \"schema:DefinedTerm\"\n    ],\n    \"schema:name\": \"Positional Accuracy\",\n    \"schema:identifier\": \"https://standards.iso.org/iso/19157/qualityMeasure/28\",\n    \"schema:inDefinedTermSet\": \"https://standards.iso.org/iso/19157\",\n    \"schema:termCode\": \"DQ_AbsoluteExternalPositionalAccuracy\"\n  },\n  \"dqv:value\": \"Pass\"\n}"
+          "sizeBytes": 671,
+          "code": "{\n  \"@context\": [\n    {\n      \"schema\": \"http://schema.org/\"\n    },\n    \"https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/qualityProperties/qualityMeasure/context.jsonld\"\n  ],\n  \"@type\": [\n    \"dqv:QualityMeasurement\"\n  ],\n  \"dqv:isMeasurementOf\": [\n    {\n      \"@type\": [\n        \"schema:DefinedTerm\"\n      ],\n      \"schema:name\": \"Positional Accuracy\",\n      \"schema:identifier\": \"https://standards.iso.org/iso/19157/qualityMeasure/28\",\n      \"schema:inDefinedTermSet\": \"https://standards.iso.org/iso/19157\",\n      \"schema:termCode\": \"DQ_AbsoluteExternalPositionalAccuracy\"\n    }\n  ],\n  \"dqv:value\": \"Pass\"\n}"
         },
         {
           "language": "ttl",
@@ -87,7 +86,7 @@
       ]
     }
   ],
-  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: definitions for simple quality measure property\ntype: object\nproperties:\n  '@type':\n    type: array\n    items:\n      type: string\n    contains:\n      const: dqv:QualityMeasurement\n    minItems: 1\n  dqv:isMeasurementOf:\n    description: specify the quality measure that is reported, by name, with an ID\n      ref, or as a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString\n      union since 2026-12-14)\n    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml\n  dqv:value:\n    description: 'The reported result of the quality measure: a string, or a schema:DefinedTerm\n      for a result taken from a vocabulary. Not a number (review S49). The measure\n      itself is identified in dqv:isMeasurementOf.'\n    anyOf:\n    - type: string\n    - $ref: '#/$defs/DefinedTerm'\nrequired:\n- '@type'\n- dqv:isMeasurementOf\n- dqv:value\n$defs:\n  DefinedTerm:\n    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml\nx-jsonld-prefixes:\n  schema: http://schema.org/\nx-bblocks-metadata:\n  itemIdentifier: cdif.bbr.metadata.qualityProperties.qualityMeasure\n  register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-14'\n",
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: definitions for simple quality measure property\ntype: object\nproperties:\n  '@type':\n    type: array\n    items:\n      type: string\n    contains:\n      const: dqv:QualityMeasurement\n    minItems: 1\n  dqv:isMeasurementOf:\n    description: specify the quality measure that is reported. An array since 2026-12-14;\n      each item is a name, an ID ref, a Defined Term or an inline skos:Concept (the\n      shared cdifConceptOrTermOrString union)\n    type: array\n    minItems: 1\n    items:\n      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml\n  dqv:value:\n    description: 'The reported result of the quality measure: a string, or an @id\n      reference, a schema:DefinedTerm or an inline skos:Concept for a result taken\n      from a vocabulary (the shared cdifConceptOrTermOrString union since 2026-12-14).\n      Not a number (review S49). The measure itself is identified in dqv:isMeasurementOf.'\n    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml\nrequired:\n- '@type'\n- dqv:isMeasurementOf\n- dqv:value\nx-jsonld-prefixes:\n  schema: http://schema.org/\nx-bblocks-metadata:\n  itemIdentifier: cdif.bbr.metadata.qualityProperties.qualityMeasure\n  register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-14'\n",
   "gitRepository": "https://github.com/Cross-Domain-Interoperability-Framework/metadataBuildingBlocks",
   "gitPath": "_sources/qualityProperties/qualityMeasure"
 }

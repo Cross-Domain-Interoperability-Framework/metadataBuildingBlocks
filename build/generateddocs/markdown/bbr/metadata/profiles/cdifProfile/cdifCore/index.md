@@ -93,7 +93,7 @@ Example CDIF discovery instance with mandatory properties only.
         "schema:Person"
       ],
       "schema:name": "Goodge, Alice",
-      "schema:alternateName": "Metadata curator",
+      "schema:alternateName": ["Metadata curator"],
       "schema:contactPoint": {
         "@id": "ex:aContactPoint",
         "@type": [
@@ -182,7 +182,9 @@ Example CDIF discovery instance with mandatory properties only.
         "schema:Person"
       ],
       "schema:name": "Goodge, Alice",
-      "schema:alternateName": "Metadata curator",
+      "schema:alternateName": [
+        "Metadata curator"
+      ],
       "schema:contactPoint": {
         "@id": "ex:aContactPoint",
         "@type": [
@@ -511,7 +513,7 @@ CDIF core instance exercising every property allowed by the cdifCore schema.
         ],
         "schema:name": "User Guide",
         "schema:url": "https://example.org/docs/ocean-temp-guide.pdf",
-        "schema:encodingFormat": "application/pdf"
+        "schema:encodingFormat": ["application/pdf"]
       }
     }
   ],
@@ -549,7 +551,7 @@ CDIF core instance exercising every property allowed by the cdifCore schema.
           "schema:Person"
         ],
         "schema:name": "Marchand, Jean-Pierre",
-        "schema:alternateName": "JP Marchand",
+        "schema:alternateName": ["JP Marchand"],
         "schema:description": "Principal investigator for ocean observation program",
         "schema:affiliation": {
           "@type": [
@@ -585,7 +587,7 @@ CDIF core instance exercising every property allowed by the cdifCore schema.
           "schema:Organization"
         ],
         "schema:name": "Ocean Data Repository",
-        "schema:alternateName": "ODR",
+        "schema:alternateName": ["ODR"],
         "schema:description": "International consortium for ocean data management",
         "schema:identifier": {
           "@id": "ex:odrRor",
@@ -909,7 +911,9 @@ CDIF core instance exercising every property allowed by the cdifCore schema.
         ],
         "schema:name": "User Guide",
         "schema:url": "https://example.org/docs/ocean-temp-guide.pdf",
-        "schema:encodingFormat": "application/pdf"
+        "schema:encodingFormat": [
+          "application/pdf"
+        ]
       }
     }
   ],
@@ -947,7 +951,9 @@ CDIF core instance exercising every property allowed by the cdifCore schema.
           "schema:Person"
         ],
         "schema:name": "Marchand, Jean-Pierre",
-        "schema:alternateName": "JP Marchand",
+        "schema:alternateName": [
+          "JP Marchand"
+        ],
         "schema:description": "Principal investigator for ocean observation program",
         "schema:affiliation": {
           "@type": [
@@ -983,7 +989,9 @@ CDIF core instance exercising every property allowed by the cdifCore schema.
           "schema:Organization"
         ],
         "schema:name": "Ocean Data Repository",
-        "schema:alternateName": "ODR",
+        "schema:alternateName": [
+          "ODR"
+        ],
         "schema:description": "International consortium for ocean data management",
         "schema:identifier": {
           "@id": "ex:odrRor",

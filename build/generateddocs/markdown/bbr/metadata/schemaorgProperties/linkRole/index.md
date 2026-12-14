@@ -56,7 +56,7 @@ A typed link whose relationship is given as a plain string label.
     ],
     "schema:name": "Landing page for the published version of record",
     "schema:url": "https://example.org/datasets/soil-moisture-2026",
-    "schema:encodingFormat": "text/html"
+    "schema:encodingFormat": ["text/html"]
   }
 }
 
@@ -85,7 +85,9 @@ A typed link whose relationship is given as a plain string label.
     ],
     "schema:name": "Landing page for the published version of record",
     "schema:url": "https://example.org/datasets/soil-moisture-2026",
-    "schema:encodingFormat": "text/html"
+    "schema:encodingFormat": [
+      "text/html"
+    ]
   }
 }
 ```
@@ -143,7 +145,7 @@ described EntryPoint target.
     ],
     "schema:name": "Instrument handbook, revision 4",
     "schema:url": "https://example.org/docs/handbook-r4.pdf",
-    "schema:encodingFormat": "application/pdf"
+    "schema:encodingFormat": ["application/pdf"]
   }
 }
 
@@ -191,7 +193,9 @@ described EntryPoint target.
     ],
     "schema:name": "Instrument handbook, revision 4",
     "schema:url": "https://example.org/docs/handbook-r4.pdf",
-    "schema:encodingFormat": "application/pdf"
+    "schema:encodingFormat": [
+      "application/pdf"
+    ]
   }
 }
 ```
@@ -276,8 +280,11 @@ properties:
         format: uri
         x-jsonld-id: http://schema.org/url
       schema:encodingFormat:
-        type: string
-        description: registered MIME types are expected
+        type: array
+        items:
+          type: string
+        description: registered MIME types are expected; an array of strings since
+          2026-12-14
         x-jsonld-id: http://schema.org/encodingFormat
     required:
     - '@type'
@@ -297,7 +304,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.linkRole
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-08'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

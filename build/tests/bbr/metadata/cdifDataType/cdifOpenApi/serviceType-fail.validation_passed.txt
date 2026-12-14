@@ -44,13 +44,23 @@ Failed validating 'required' in schema:
                                                           'May use '
                                                           'CommonMark.',
                                            'x-jsonld-id': 'http://schema.org/description'},
-                    'schema:serviceType': {'description': 'identifier for '
-                                                          'the kind of '
+                    'schema:serviceType': {'description': 'identifier(s) '
+                                                          'for the kind of '
                                                           'service, '
                                                           'expected to '
                                                           'identify the '
                                                           'service type '
-                                                          'and version. '
+                                                          'and version. An '
+                                                          'array, as in '
+                                                          'schemaorgProperties/webAPI '
+                                                          '(since '
+                                                          '2026-12-14); '
+                                                          'each item is a '
+                                                          'string, an @id '
+                                                          'reference, a '
+                                                          'schema:DefinedTerm '
+                                                          'or an inline '
+                                                          'skos:Concept. '
                                                           'For '
                                                           'interoperability, '
                                                           'ideally a '
@@ -70,7 +80,9 @@ Failed validating 'required' in schema:
                                                           'identifier '
                                                           'includes '
                                                           'versioning.',
-                                           '$ref': '#/$defs/cdifConceptOrTermOrString',
+                                           'type': 'array',
+                                           'minItems': 1,
+                                           'items': {'$ref': '#/$defs/cdifConceptOrTermOrString'},
                                            'x-jsonld-id': 'http://schema.org/serviceType'},
                     'schema:termsOfService': {'description': 'Description '
                                                              'of access '
@@ -535,16 +547,25 @@ Failed validating 'required' in schema:
                                             'one media-type representation '
                                             'in a request body or '
                                             'response.',
-                             'properties': {'schema:encodingFormat': {'type': 'string',
+                             'properties': {'schema:encodingFormat': {'type': 'array',
+                                                                      'minItems': 1,
+                                                                      'items': {'type': 'string'},
                                                                       'description': 'registered '
                                                                                      'MIME '
-                                                                                     'type '
+                                                                                     'type(s) '
                                                                                      'for '
                                                                                      'this '
                                                                                      'representation '
                                                                                      '(e.g. '
                                                                                      'application/json, '
-                                                                                     'text/csv). '
+                                                                                     'text/csv), '
+                                                                                     'as '
+                                                                                     'an '
+                                                                                     'array '
+                                                                                     'of '
+                                                                                     'strings '
+                                                                                     'since '
+                                                                                     '2026-12-14. '
                                                                                      'Replaces '
                                                                                      "OpenAPI's "
                                                                                      'media-type '
@@ -662,7 +683,7 @@ Failed validating 'required' in schema:
      'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.cdifDataType.cdifOpenApi',
                             'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',
                             'version': '0.1',
-                            'dateOfLastChange': '2026-12-08'},
+                            'dateOfLastChange': '2026-12-14'},
      '$id': 'file:///github/workspace/build/annotated/bbr/metadata/cdifDataType/cdifOpenApi/schema.yaml'}
 
 On instance:
@@ -680,7 +701,7 @@ On instance:
                                                    'oas:response': [{'oas:code': '200',
                                                                      'schema:description': 'Successful '
                                                                                            'response.',
-                                                                     'oas:content': [{'schema:encodingFormat': 'application/json'}]}]}}]}
+                                                                     'oas:content': [{'schema:encodingFormat': ['application/json']}]}]}}]}
 === End JSON Schema ===
 
 === SHACL ===

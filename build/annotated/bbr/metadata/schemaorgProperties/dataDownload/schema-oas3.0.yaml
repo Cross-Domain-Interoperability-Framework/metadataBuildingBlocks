@@ -77,14 +77,11 @@ x-defs:
         - type: string
         x-jsonld-id: http://schema.org/identifier
       schema:alternateName:
-        description: other labels by which the person might be known. A list when
-          there are several; a single label may be a plain string, as JSON-LD framing
-          writes a one-item list.
-        anyOf:
-        - type: string
-        - type: array
-          items:
-            type: string
+        description: other labels by which the person might be known, as an array
+          of strings. A single plain string was also accepted until 2026-12-14.
+        type: array
+        items:
+          type: string
         x-jsonld-id: http://schema.org/alternateName
       schema:affiliation:
         description: if affiliation is present, value must be a schema:Organization.
@@ -146,7 +143,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.person
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.organization:
@@ -185,14 +182,11 @@ x-defs:
         description: string label for organization that is meaningful for human users
         x-jsonld-id: http://schema.org/name
       schema:alternateName:
-        description: other labels by which the organization might be known. A list
-          when there are several; a single label may be a plain string, as JSON-LD
-          framing writes a one-item list.
-        anyOf:
-        - type: string
-        - type: array
-          items:
-            type: string
+        description: other labels by which the organization might be known, as an
+          array of strings. A single plain string was also accepted until 2026-12-14.
+        type: array
+        items:
+          type: string
         x-jsonld-id: http://schema.org/alternateName
       schema:description:
         type: string
@@ -227,7 +221,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.organization
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifConceptOrTerm:
@@ -783,7 +777,10 @@ properties:
           - spdx:Checksum
         minItems: 1
       spdx:algorithm:
-        type: string
+        description: 'The algorithm that produced the checksum, e.g. SHA256. One value:
+          a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept.'
+        allOf:
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/dataDownload/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
       spdx:checksumValue:
         type: string
         pattern: ^[0-9a-fA-F]+$
@@ -840,5 +837,5 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.dataDownload
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-08'
+  dateOfLastChange: '2026-12-14'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

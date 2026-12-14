@@ -25,15 +25,8 @@
       "x-jsonld-id": "http://schema.org/additionalType"
     },
     "schema:name": {
-      "description": "A place name for the location, either as a string or a DefinedTerm from a gazetteer.",
-      "anyOf": [
-        {
-          "type": "string"
-        },
-        {
-          "$ref": "#/$defs/DefinedTerm"
-        }
-      ],
+      "description": "A place name for the location. A place is a thing in the world, so the name may be a string or a vocabulary value, such as a gazetteer entry (a schema:DefinedTerm, an inline skos:Concept or an @id reference; the shared cdifConceptOrTermOrString union since 2026-12-14). Other names go in schema:alternateName, other identifiers in schema:sameAs.",
+      "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.json",
       "x-jsonld-id": "http://schema.org/name"
     },
     "schema:identifier": {
@@ -49,7 +42,15 @@
       "x-jsonld-id": "http://schema.org/identifier"
     },
     "schema:alternateName": {
-      "description": "Alternate or abbreviated name(s) for this place.",
+      "description": "Alternate or abbreviated name(s) for this place, as plain strings. An alternate identifier goes in schema:sameAs.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "x-jsonld-id": "http://schema.org/alternateName"
+    },
+    "schema:sameAs": {
+      "description": "other identifiers for the place, e.g. its entries in other gazetteers",
       "type": "array",
       "items": {
         "anyOf": [
@@ -57,11 +58,11 @@
             "type": "string"
           },
           {
-            "$ref": "#/$defs/DefinedTerm"
+            "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.json"
           }
         ]
       },
-      "x-jsonld-id": "http://schema.org/alternateName"
+      "x-jsonld-id": "http://schema.org/sameAs"
     },
     "schema:geo": {
       "description": "Either a bounding box or a point location.",
@@ -249,9 +250,6 @@
     }
   ],
   "$defs": {
-    "DefinedTerm": {
-      "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.json"
-    },
     "Identifier": {
       "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.json"
     }
@@ -263,6 +261,6 @@
     "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.spatialExtent",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-08"
+    "dateOfLastChange": "2026-12-14"
   }
 }

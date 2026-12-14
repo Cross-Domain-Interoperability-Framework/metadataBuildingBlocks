@@ -23,7 +23,7 @@ Schema.org PropertyValue for describing variables in a dataset. Used as values f
 - **schema:propertyID** — identifier or name for the property concept being quantified (string, URI reference, or DefinedTerm)
 - **schema:measurementTechnique** — text description of measurement method (string, URI reference, or DefinedTerm)
 - **schema:unitText** — string identifying unit of measurement
-- **schema:unitCode** — HTTP URI identifying unit of measure from vocabulary (recommends QUDT)
+- **schema:unitCode** — unit of measure from a vocabulary (recommends QUDT), as an HTTP URI string or a `schema:DefinedTerm`
 - **schema:minValue** — minimum numeric value in dataset
 - **schema:maxValue** — maximum numeric value in dataset
 - **schema:url** — URL to resource useful for interpreting the variable
@@ -371,10 +371,12 @@ properties:
       that is not also a PropertyValue, uses simpleUnitOfMeasure instead (review F3).
     x-jsonld-id: http://schema.org/unitText
   schema:unitCode:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
-    description: URI or code identifying the unit of measure. A string, an @id reference,
-      a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString
-      union since 2026-12-14).
+    description: URI or code identifying the unit of measure, as a string or a schema:DefinedTerm.
+      An @id reference or a skos:Concept is not accepted here (decided 2026-12-14);
+      put a unit IRI in the string.
+    anyOf:
+    - type: string
+    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml
     x-jsonld-id: http://schema.org/unitCode
   schema:minValue:
     type: number

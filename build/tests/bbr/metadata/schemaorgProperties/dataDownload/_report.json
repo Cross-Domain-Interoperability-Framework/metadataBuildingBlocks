@@ -8,6 +8,387 @@
       "source": {
         "type": "TEST_RESOURCE",
         "requireFail": true,
+        "filename": "_sources/schemaorgProperties/dataDownload/tests/algorithm-fail.json",
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/dataDownload/tests/algorithm-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using algorithm-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "algorithm-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD algorithm-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "algorithm-fail.ttl",
+              "size": 27,
+              "isError": false,
+              "message": "Output Turtle algorithm-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "['SHA256'] is not valid under any of the given schemas",
+              "isError": true,
+              "message": "ValidationError: ['SHA256'] is not valid under any of the given schemas\n\nFailed validating 'anyOf' in schema[1]:\n    {'$schema': 'https://json-schema.org/draft/2020-12/schema',\n     'description': 'A SKOS concept identified by URI, a '\n                    'schema:DefinedTerm, or an inline cdif:Concept. Shared '\n                    'shape used wherever a CDIF property carries either a '\n                    'controlled-vocabulary reference or an inline concept '\n                    'definition.',\n     'anyOf': [{'description': 'reference to a skos concept for the data '\n                               'type',\n                '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},\n               {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml'},\n               {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml#/$defs/Concept'}],\n     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.cdifDataType.cdifConceptOrTerm',\n                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2026-12-03'}}\n\nOn instance:\n    ['SHA256']"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/dataDownload/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
+              "focusNodes": {
+                "_:cb990f253f70f6f9c1x0": {
+                  "nodes": []
+                },
+                "_:cb990f253f70f6f9c1x1": {
+                  "nodes": []
+                },
+                "cdifd:CDIFCollectionDownloadHasPartShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDataDownloadContentUrlValueShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDataDownloadShape": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:checksumNode": {
+                  "nodes": [
+                    "_:cb4a52e38475b69932x2"
+                  ]
+                },
+                "cdifd:dataDownloadConformsToRecommended": {
+                  "nodes": [
+                    "_:cb4a52e38475b69932x3"
+                  ]
+                },
+                "cdifd:pixelSizeValueShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape _:cb990f253f70f6f9c1x0: *none*\n - Shape _:cb990f253f70f6f9c1x1: *none*\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:checksumNode: _:cb4a52e38475b69932x2\n - Shape cdifd:dataDownloadConformsToRecommended: _:cb4a52e38475b69932x3\n - Shape cdifd:pixelSizeValueShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
+              "focusNodes": {
+                "_:cbdda60e0f4ba24324x0": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x10": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x12": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x1": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x2": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x3": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x5": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x7": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x9": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:cbdda60e0f4ba24324x0: *none*\n - Shape _:cbdda60e0f4ba24324x10: *none*\n - Shape _:cbdda60e0f4ba24324x12: *none*\n - Shape _:cbdda60e0f4ba24324x1: *none*\n - Shape _:cbdda60e0f4ba24324x2: *none*\n - Shape _:cbdda60e0f4ba24324x3: *none*\n - Shape _:cbdda60e0f4ba24324x5: *none*\n - Shape _:cbdda60e0f4ba24324x7: *none*\n - Shape _:cbdda60e0f4ba24324x9: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/identifier/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
+              "focusNodes": {
+                "_:cb79bfa50ec4f98ec2x0": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x12": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x14": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x16": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x1": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x28": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x29": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x4": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x5": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x6": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x7": {
+                  "nodes": []
+                },
+                "cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:AdditionalTypeUriShouldBeIRIShape": {
+                  "nodes": [
+                    "<https://ror.org/347237>/schema1:additionalType"
+                  ]
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape": {
+                  "nodes": []
+                },
+                "cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:PropertyIDUriShouldBeIRIShape": {
+                  "nodes": [
+                    "<https://registry.identifiers.org/registry/orcid>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb79bfa50ec4f98ec2x0: *none*\n - Shape _:cb79bfa50ec4f98ec2x12: *none*\n - Shape _:cb79bfa50ec4f98ec2x14: *none*\n - Shape _:cb79bfa50ec4f98ec2x16: *none*\n - Shape _:cb79bfa50ec4f98ec2x1: *none*\n - Shape _:cb79bfa50ec4f98ec2x28: *none*\n - Shape _:cb79bfa50ec4f98ec2x29: *none*\n - Shape _:cb79bfa50ec4f98ec2x4: *none*\n - Shape _:cb79bfa50ec4f98ec2x5: *none*\n - Shape _:cb79bfa50ec4f98ec2x6: *none*\n - Shape _:cb79bfa50ec4f98ec2x7: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: <https://ror.org/347237>/schema1:additionalType\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: <https://registry.identifiers.org/registry/orcid>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "focusNodes": {
+                "_:cbe1526ea59371c7e7x0": {
+                  "nodes": []
+                },
+                "cdifd:ConceptShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ConceptShape": {
+                  "nodes": []
+                },
+                "cdifd:conceptBroaderNotSelfShape": {
+                  "nodes": []
+                },
+                "cdifd:prefLabelUniqueLangShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:cbe1526ea59371c7e7x0: *none*\n - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:ConceptShape: *none*\n - Shape cdifd:conceptBroaderNotSelfShape: *none*\n - Shape cdifd:prefLabelUniqueLangShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/organization/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
+              "focusNodes": {
+                "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape": {
+                  "nodes": [
+                    "<https://ror.org/347237>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape: <https://ror.org/347237>\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/person/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/person/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/person/rules.shacl",
+              "focusNodes": {
+                "_:cb213ae4b22fa70c61x10": {
+                  "nodes": []
+                },
+                "_:cb213ae4b22fa70c61x5": {
+                  "nodes": []
+                },
+                "_:cb213ae4b22fa70c61x8": {
+                  "nodes": []
+                },
+                "cdifd:CDIFContactPointShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFContactPointShape": {
+                  "nodes": [
+                    "<https://orcid.org/3333-4444-5565>/schema1:contactPoint"
+                  ]
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape": {
+                  "nodes": [
+                    "<https://orcid.org/3333-4444-5565>"
+                  ]
+                },
+                "cdifd:affiliationProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:contactPointProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/person/rules.shacl:\n - Shape _:cb213ae4b22fa70c61x10: *none*\n - Shape _:cb213ae4b22fa70c61x5: *none*\n - Shape _:cb213ae4b22fa70c61x8: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape: <https://orcid.org/3333-4444-5565>/schema1:contactPoint\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape: <https://orcid.org/3333-4444-5565>\n - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape: *none*\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
         "filename": "_sources/schemaorgProperties/dataDownload/tests/checksum-fail.json",
         "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/dataDownload/tests/checksum-fail.json",
         "language": "json"
@@ -65,7 +446,7 @@
               "exception": "ValidationError",
               "errorMessage": "'spdx:checksumValue' is a required property",
               "isError": true,
-              "message": "ValidationError: 'spdx:checksumValue' is a required property\n\nFailed validating 'required' in schema['properties']['spdx:checksum']:\n    {'type': 'object',\n     'description': 'A string value calculated from the content of the '\n                    'resource representation, used to test if content has '\n                    'been modified. The checksum is a property of a '\n                    'particular distribution/DataDownload.',\n     'properties': {'@type': {'type': 'array',\n                              'items': {'type': 'string'},\n                              'contains': {'const': 'spdx:Checksum'},\n                              'minItems': 1},\n                    'spdx:algorithm': {'type': 'string'},\n                    'spdx:checksumValue': {'type': 'string',\n                                           'pattern': '^[0-9a-fA-F]+$',\n                                           'description': 'The checksum as '\n                                                          'hexadecimal '\n                                                          'digits.'}},\n     'required': ['@type', 'spdx:algorithm', 'spdx:checksumValue']}\n\nOn instance['spdx:checksum']:\n    {'@type': ['spdx:Checksum'], 'spdx:algorithm': 'MD5'}"
+              "message": "ValidationError: 'spdx:checksumValue' is a required property\n\nFailed validating 'required' in schema['properties']['spdx:checksum']:\n    {'type': 'object',\n     'description': 'A string value calculated from the content of the '\n                    'resource representation, used to test if content has '\n                    'been modified. The checksum is a property of a '\n                    'particular distribution/DataDownload.',\n     'properties': {'@type': {'type': 'array',\n                              'items': {'type': 'string'},\n                              'contains': {'const': 'spdx:Checksum'},\n                              'minItems': 1},\n                    'spdx:algorithm': {'description': 'The algorithm that '\n                                                      'produced the '\n                                                      'checksum, e.g. '\n                                                      'SHA256. One value: '\n                                                      'a string, an @id '\n                                                      'reference, a '\n                                                      'schema:DefinedTerm '\n                                                      'or an inline '\n                                                      'skos:Concept.',\n                                       '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml'},\n                    'spdx:checksumValue': {'type': 'string',\n                                           'pattern': '^[0-9a-fA-F]+$',\n                                           'description': 'The checksum as '\n                                                          'hexadecimal '\n                                                          'digits.'}},\n     'required': ['@type', 'spdx:algorithm', 'spdx:checksumValue']}\n\nOn instance['spdx:checksum']:\n    {'@type': ['spdx:Checksum'], 'spdx:algorithm': 'MD5'}"
             }
           ]
         },
@@ -98,6 +479,12 @@
             {
               "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
               "focusNodes": {
+                "_:cb990f253f70f6f9c1x0": {
+                  "nodes": []
+                },
+                "_:cb990f253f70f6f9c1x1": {
+                  "nodes": []
+                },
                 "cdifd:CDIFCollectionDownloadHasPartShape": {
                   "nodes": []
                 },
@@ -105,6 +492,12 @@
                   "nodes": []
                 },
                 "cdifd:CDIFDataDownloadShape": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:checksumNode": {
@@ -122,7 +515,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumNode: _:cb957b30fe4d756165x2\n - Shape cdifd:dataDownloadConformsToRecommended: _:cb957b30fe4d756165x3\n - Shape cdifd:pixelSizeValueShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape _:cb990f253f70f6f9c1x0: *none*\n - Shape _:cb990f253f70f6f9c1x1: *none*\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:checksumNode: _:cb957b30fe4d756165x2\n - Shape cdifd:dataDownloadConformsToRecommended: _:cb957b30fe4d756165x3\n - Shape cdifd:pixelSizeValueShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -482,6 +875,12 @@
             {
               "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
               "focusNodes": {
+                "_:cb990f253f70f6f9c1x0": {
+                  "nodes": []
+                },
+                "_:cb990f253f70f6f9c1x1": {
+                  "nodes": []
+                },
                 "cdifd:CDIFCollectionDownloadHasPartShape": {
                   "nodes": []
                 },
@@ -489,6 +888,12 @@
                   "nodes": []
                 },
                 "cdifd:CDIFDataDownloadShape": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:checksumNode": {
@@ -506,7 +911,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumNode: _:cbf8c50374d7b3d7e8x2\n - Shape cdifd:dataDownloadConformsToRecommended: _:cbf8c50374d7b3d7e8x3\n - Shape cdifd:pixelSizeValueShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape _:cb990f253f70f6f9c1x0: *none*\n - Shape _:cb990f253f70f6f9c1x1: *none*\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:checksumNode: _:cbf8c50374d7b3d7e8x2\n - Shape cdifd:dataDownloadConformsToRecommended: _:cbf8c50374d7b3d7e8x3\n - Shape cdifd:pixelSizeValueShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -833,7 +1238,7 @@
               "exception": "ValidationError",
               "errorMessage": "'schema:contentUrl' is a required property",
               "isError": true,
-              "message": "ValidationError: 'schema:contentUrl' is a required property\n\nFailed validating 'required' in schema['allOf'][0]['then']:\n    {'required': ['schema:contentUrl']}\n\nOn instance:\n    {'@context': {'schema': 'http://schema.org/',\n                  'ex': 'https://example.org/',\n                  'xsd': 'http://www.w3.org/2001/XMLSchema#',\n                  'dcterms': 'http://purl.org/dc/terms/',\n                  'spdx': 'http://spdx.org/rdf/terms#'},\n     '@type': ['schema:DataDownload'],\n     'schema:name': 'Water levels in Beartooth reservoir, 1992-2020',\n     'schema:encodingFormat': ['text/csv'],\n     'spdx:checksum': {'@type': ['spdx:Checksum'],\n                       'spdx:algorithm': 'MD5',\n                       'spdx:checksumValue': 'd41d8cd98f00b204e9800998ecf8427e'},\n     'schema:provider': [{'@id': 'https://orcid.org/3333-4444-5565',\n                          '@type': ['schema:Person'],\n                          'schema:name': 'Severus Data',\n                          'schema:alternateName': 'the datameister',\n                          'schema:affiliation': {'@id': 'https://ror.org/347237',\n                                                 '@type': ['schema:Organization'],\n                                                 'schema:additionalType': ['Data '\n                                                                           'repository'],\n                                                 'schema:name': 'Houndstooth '\n                                                                'Data '\n                                                                'Repository',\n                                                 'schema:identifier': 'https://ror.org/347237'},\n                          'schema:contactPoint': {'@type': ['schema:ContactPoint'],\n                                                  'schema:email': 'joe@email.org'},\n                          'schema:description': 'Earth Science Data '\n                                                'Custodian',\n                          'schema:identifier': {'@type': ['schema:PropertyValue'],\n                                                'schema:propertyID': {'@id': 'https://registry.identifiers.org/registry/orcid'},\n                                                'schema:value': '3333-4444-5565',\n                                                'schema:url': 'https://orcid.org/3333-4444-5565'}}],\n     'dcterms:conformsTo': [{'@id': 'http://www.opengis.net/def/nil/OGC/0/missing'}]}"
+              "message": "ValidationError: 'schema:contentUrl' is a required property\n\nFailed validating 'required' in schema['allOf'][0]['then']:\n    {'required': ['schema:contentUrl']}\n\nOn instance:\n    {'@context': {'schema': 'http://schema.org/',\n                  'ex': 'https://example.org/',\n                  'xsd': 'http://www.w3.org/2001/XMLSchema#',\n                  'dcterms': 'http://purl.org/dc/terms/',\n                  'spdx': 'http://spdx.org/rdf/terms#'},\n     '@type': ['schema:DataDownload'],\n     'schema:name': 'Water levels in Beartooth reservoir, 1992-2020',\n     'schema:encodingFormat': ['text/csv'],\n     'spdx:checksum': {'@type': ['spdx:Checksum'],\n                       'spdx:algorithm': 'MD5',\n                       'spdx:checksumValue': 'd41d8cd98f00b204e9800998ecf8427e'},\n     'schema:provider': [{'@id': 'https://orcid.org/3333-4444-5565',\n                          '@type': ['schema:Person'],\n                          'schema:name': 'Severus Data',\n                          'schema:alternateName': ['the datameister'],\n                          'schema:affiliation': {'@id': 'https://ror.org/347237',\n                                                 '@type': ['schema:Organization'],\n                                                 'schema:additionalType': ['Data '\n                                                                           'repository'],\n                                                 'schema:name': 'Houndstooth '\n                                                                'Data '\n                                                                'Repository',\n                                                 'schema:identifier': 'https://ror.org/347237'},\n                          'schema:contactPoint': {'@type': ['schema:ContactPoint'],\n                                                  'schema:email': 'joe@email.org'},\n                          'schema:description': 'Earth Science Data '\n                                                'Custodian',\n                          'schema:identifier': {'@type': ['schema:PropertyValue'],\n                                                'schema:propertyID': {'@id': 'https://registry.identifiers.org/registry/orcid'},\n                                                'schema:value': '3333-4444-5565',\n                                                'schema:url': 'https://orcid.org/3333-4444-5565'}}],\n     'dcterms:conformsTo': [{'@id': 'http://www.opengis.net/def/nil/OGC/0/missing'}]}"
             }
           ]
         },
@@ -866,6 +1271,12 @@
             {
               "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
               "focusNodes": {
+                "_:cb990f253f70f6f9c1x0": {
+                  "nodes": []
+                },
+                "_:cb990f253f70f6f9c1x1": {
+                  "nodes": []
+                },
                 "cdifd:CDIFCollectionDownloadHasPartShape": {
                   "nodes": []
                 },
@@ -873,6 +1284,12 @@
                   "nodes": []
                 },
                 "cdifd:CDIFDataDownloadShape": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:checksumNode": {
@@ -890,7 +1307,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumNode: _:cb4aefee14c4af63a5x2\n - Shape cdifd:dataDownloadConformsToRecommended: _:cb4aefee14c4af63a5x3\n - Shape cdifd:pixelSizeValueShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape _:cb990f253f70f6f9c1x0: *none*\n - Shape _:cb990f253f70f6f9c1x1: *none*\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:checksumNode: _:cb4aefee14c4af63a5x2\n - Shape cdifd:dataDownloadConformsToRecommended: _:cb4aefee14c4af63a5x3\n - Shape cdifd:pixelSizeValueShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1217,7 +1634,7 @@
               "exception": "ValidationError",
               "errorMessage": "'schema:hasPart' is a required property",
               "isError": true,
-              "message": "ValidationError: 'schema:hasPart' is a required property\n\nFailed validating 'required' in schema['allOf'][0]['else']:\n    {'required': ['schema:hasPart']}\n\nOn instance:\n    {'@context': {'schema': 'http://schema.org/',\n                  'ex': 'https://example.org/',\n                  'xsd': 'http://www.w3.org/2001/XMLSchema#',\n                  'dcterms': 'http://purl.org/dc/terms/',\n                  'spdx': 'http://spdx.org/rdf/terms#'},\n     '@type': ['schema:DataDownload', 'schema:Collection'],\n     'schema:name': 'Beartooth reservoir water levels, archive',\n     'schema:contentUrl': 'https://example.org/data/beartooth.zip',\n     'schema:encodingFormat': ['application/zip'],\n     'spdx:checksum': {'@type': ['spdx:Checksum'],\n                       'spdx:algorithm': 'MD5',\n                       'spdx:checksumValue': 'd41d8cd98f00b204e9800998ecf8427e'},\n     'schema:provider': [{'@id': 'https://orcid.org/3333-4444-5565',\n                          '@type': ['schema:Person'],\n                          'schema:name': 'Severus Data',\n                          'schema:alternateName': 'the datameister',\n                          'schema:affiliation': {'@id': 'https://ror.org/347237',\n                                                 '@type': ['schema:Organization'],\n                                                 'schema:additionalType': ['Data '\n                                                                           'repository'],\n                                                 'schema:name': 'Houndstooth '\n                                                                'Data '\n                                                                'Repository',\n                                                 'schema:identifier': 'https://ror.org/347237'},\n                          'schema:contactPoint': {'@type': ['schema:ContactPoint'],\n                                                  'schema:email': 'joe@email.org'},\n                          'schema:description': 'Earth Science Data '\n                                                'Custodian',\n                          'schema:identifier': {'@type': ['schema:PropertyValue'],\n                                                'schema:propertyID': {'@id': 'https://registry.identifiers.org/registry/orcid'},\n                                                'schema:value': '3333-4444-5565',\n                                                'schema:url': 'https://orcid.org/3333-4444-5565'}}],\n     'dcterms:conformsTo': [{'@id': 'http://www.opengis.net/def/nil/OGC/0/missing'}]}"
+              "message": "ValidationError: 'schema:hasPart' is a required property\n\nFailed validating 'required' in schema['allOf'][0]['else']:\n    {'required': ['schema:hasPart']}\n\nOn instance:\n    {'@context': {'schema': 'http://schema.org/',\n                  'ex': 'https://example.org/',\n                  'xsd': 'http://www.w3.org/2001/XMLSchema#',\n                  'dcterms': 'http://purl.org/dc/terms/',\n                  'spdx': 'http://spdx.org/rdf/terms#'},\n     '@type': ['schema:DataDownload', 'schema:Collection'],\n     'schema:name': 'Beartooth reservoir water levels, archive',\n     'schema:contentUrl': 'https://example.org/data/beartooth.zip',\n     'schema:encodingFormat': ['application/zip'],\n     'spdx:checksum': {'@type': ['spdx:Checksum'],\n                       'spdx:algorithm': 'MD5',\n                       'spdx:checksumValue': 'd41d8cd98f00b204e9800998ecf8427e'},\n     'schema:provider': [{'@id': 'https://orcid.org/3333-4444-5565',\n                          '@type': ['schema:Person'],\n                          'schema:name': 'Severus Data',\n                          'schema:alternateName': ['the datameister'],\n                          'schema:affiliation': {'@id': 'https://ror.org/347237',\n                                                 '@type': ['schema:Organization'],\n                                                 'schema:additionalType': ['Data '\n                                                                           'repository'],\n                                                 'schema:name': 'Houndstooth '\n                                                                'Data '\n                                                                'Repository',\n                                                 'schema:identifier': 'https://ror.org/347237'},\n                          'schema:contactPoint': {'@type': ['schema:ContactPoint'],\n                                                  'schema:email': 'joe@email.org'},\n                          'schema:description': 'Earth Science Data '\n                                                'Custodian',\n                          'schema:identifier': {'@type': ['schema:PropertyValue'],\n                                                'schema:propertyID': {'@id': 'https://registry.identifiers.org/registry/orcid'},\n                                                'schema:value': '3333-4444-5565',\n                                                'schema:url': 'https://orcid.org/3333-4444-5565'}}],\n     'dcterms:conformsTo': [{'@id': 'http://www.opengis.net/def/nil/OGC/0/missing'}]}"
             }
           ]
         },
@@ -1250,6 +1667,12 @@
             {
               "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
               "focusNodes": {
+                "_:cb990f253f70f6f9c1x0": {
+                  "nodes": []
+                },
+                "_:cb990f253f70f6f9c1x1": {
+                  "nodes": []
+                },
                 "cdifd:CDIFCollectionDownloadHasPartShape": {
                   "nodes": []
                 },
@@ -1257,6 +1680,12 @@
                   "nodes": []
                 },
                 "cdifd:CDIFDataDownloadShape": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:checksumNode": {
@@ -1274,7 +1703,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumNode: _:cbe2f7a47d54253e01x2\n - Shape cdifd:dataDownloadConformsToRecommended: _:cbe2f7a47d54253e01x3\n - Shape cdifd:pixelSizeValueShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape _:cb990f253f70f6f9c1x0: *none*\n - Shape _:cb990f253f70f6f9c1x1: *none*\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:checksumNode: _:cbe2f7a47d54253e01x2\n - Shape cdifd:dataDownloadConformsToRecommended: _:cbe2f7a47d54253e01x3\n - Shape cdifd:pixelSizeValueShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1619,6 +2048,12 @@
             {
               "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
               "focusNodes": {
+                "_:cb990f253f70f6f9c1x0": {
+                  "nodes": []
+                },
+                "_:cb990f253f70f6f9c1x1": {
+                  "nodes": []
+                },
                 "cdifd:CDIFCollectionDownloadHasPartShape": {
                   "nodes": []
                 },
@@ -1626,6 +2061,12 @@
                   "nodes": []
                 },
                 "cdifd:CDIFDataDownloadShape": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:checksumNode": {
@@ -1643,7 +2084,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumNode: _:cb0d8e30b20b7bdcb9x2\n - Shape cdifd:dataDownloadConformsToRecommended: _:cb0d8e30b20b7bdcb9x3\n - Shape cdifd:pixelSizeValueShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape _:cb990f253f70f6f9c1x0: *none*\n - Shape _:cb990f253f70f6f9c1x1: *none*\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:checksumNode: _:cb0d8e30b20b7bdcb9x2\n - Shape cdifd:dataDownloadConformsToRecommended: _:cb0d8e30b20b7bdcb9x3\n - Shape cdifd:pixelSizeValueShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -2003,6 +2444,12 @@
             {
               "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
               "focusNodes": {
+                "_:cb990f253f70f6f9c1x0": {
+                  "nodes": []
+                },
+                "_:cb990f253f70f6f9c1x1": {
+                  "nodes": []
+                },
                 "cdifd:CDIFCollectionDownloadHasPartShape": {
                   "nodes": []
                 },
@@ -2010,6 +2457,12 @@
                   "nodes": []
                 },
                 "cdifd:CDIFDataDownloadShape": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:checksumNode": {
@@ -2029,7 +2482,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumNode: _:cb5a5ed4f751da461bx3\n - Shape cdifd:dataDownloadConformsToRecommended: _:cb5a5ed4f751da461bx4\n - Shape cdifd:pixelSizeValueShape: _:cb5a5ed4f751da461bx2\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape _:cb990f253f70f6f9c1x0: *none*\n - Shape _:cb990f253f70f6f9c1x1: *none*\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:checksumNode: _:cb5a5ed4f751da461bx3\n - Shape cdifd:dataDownloadConformsToRecommended: _:cb5a5ed4f751da461bx4\n - Shape cdifd:pixelSizeValueShape: _:cb5a5ed4f751da461bx2\n"
             },
             {
               "op": "shacl-report",
@@ -2363,6 +2816,12 @@
             {
               "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
               "focusNodes": {
+                "_:cb990f253f70f6f9c1x0": {
+                  "nodes": []
+                },
+                "_:cb990f253f70f6f9c1x1": {
+                  "nodes": []
+                },
                 "cdifd:CDIFCollectionDownloadHasPartShape": {
                   "nodes": []
                 },
@@ -2370,6 +2829,12 @@
                   "nodes": []
                 },
                 "cdifd:CDIFDataDownloadShape": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:checksumNode": {
@@ -2387,7 +2852,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumNode: _:cb68df85d3a56c2a15x2\n - Shape cdifd:dataDownloadConformsToRecommended: _:cb68df85d3a56c2a15x3\n - Shape cdifd:pixelSizeValueShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape _:cb990f253f70f6f9c1x0: *none*\n - Shape _:cb990f253f70f6f9c1x1: *none*\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:checksumNode: _:cb68df85d3a56c2a15x2\n - Shape cdifd:dataDownloadConformsToRecommended: _:cb68df85d3a56c2a15x3\n - Shape cdifd:pixelSizeValueShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -2721,6 +3186,12 @@
             {
               "shaclFile": "_sources/schemaorgProperties/dataDownload/rules.shacl",
               "focusNodes": {
+                "_:cb990f253f70f6f9c1x0": {
+                  "nodes": []
+                },
+                "_:cb990f253f70f6f9c1x1": {
+                  "nodes": []
+                },
                 "cdifd:CDIFCollectionDownloadHasPartShape": {
                   "nodes": []
                 },
@@ -2728,6 +3199,12 @@
                   "nodes": []
                 },
                 "cdifd:CDIFDataDownloadShape": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "cdifd:checksumNode": {
@@ -2745,7 +3222,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumNode: ex:DataDownloadComplete_001/spdx:checksum\n - Shape cdifd:dataDownloadConformsToRecommended: ex:DataDownloadComplete_001\n - Shape cdifd:pixelSizeValueShape: *none*\n"
+              "message": "Focus nodes for _sources/schemaorgProperties/dataDownload/rules.shacl:\n - Shape _:cb990f253f70f6f9c1x0: *none*\n - Shape _:cb990f253f70f6f9c1x1: *none*\n - Shape cdifd:CDIFCollectionDownloadHasPartShape: *none*\n - Shape cdifd:CDIFDataDownloadContentUrlValueShape: *none*\n - Shape cdifd:CDIFDataDownloadShape: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:first: *none*\n - Shape cdifd:checksumAlgorithmValueProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:checksumNode: ex:DataDownloadComplete_001/spdx:checksum\n - Shape cdifd:dataDownloadConformsToRecommended: ex:DataDownloadComplete_001\n - Shape cdifd:pixelSizeValueShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -3015,8 +3492,8 @@
   "globalErrors": {},
   "hasWarnings": false,
   "counts": {
-    "total": 8,
-    "passed": 8,
+    "total": 9,
+    "passed": 9,
     "failed": 0
   }
 }

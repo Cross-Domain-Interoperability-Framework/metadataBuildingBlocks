@@ -16,7 +16,7 @@ Documents a web service API endpoint using the schema.org WebAPI pattern. Specif
 ### Defined properties
 
 - **@type** — must include schema:WebAPI
-- **schema:serviceType** — kind of service (string, DefinedTerm, or resolvable identifier)
+- **schema:serviceType** — kind(s) of service: an array, each item a string, a DefinedTerm, a `skos:Concept` or a resolvable identifier
 - **schema:termsOfService** — description of access privileges required (string or cdif:Reference)
 - **schema:documentation** — machine-actionable description of the service (e.g. OpenAPI, OGC Capabilities documents)
 - **schema:potentialAction** — actions that can be invoked via the API
@@ -49,7 +49,7 @@ Example distribution webAPI, based on schema.org Action
   "@type": [
     "schema:WebAPI"
   ],
-  "schema:serviceType": "OGC:WFS",
+  "schema:serviceType": ["OGC:WFS"],
   "schema:termsOfService": [
     {
       "@type": [
@@ -241,7 +241,9 @@ Example distribution webAPI, based on schema.org Action
   "@type": [
     "schema:WebAPI"
   ],
-  "schema:serviceType": "OGC:WFS",
+  "schema:serviceType": [
+    "OGC:WFS"
+  ],
   "schema:termsOfService": [
     {
       "@type": [
@@ -516,12 +518,12 @@ and contentType, result, object with encodingFormat-input, query-input).
   },
   "@id": "ex:WebAPIComplete_001",
   "@type": ["schema:WebAPI"],
-  "schema:serviceType": {
+  "schema:serviceType": [{
     "@type": ["schema:DefinedTerm"],
     "schema:name": "OGC Web Feature Service",
     "schema:termCode": "WFS",
     "schema:inDefinedTermSet": "https://www.opengis.net/def/serviceType/ogc/"
-  },
+  }],
   "schema:termsOfService": [
     {
       "@type": ["schema:CreativeWork", "dcat:Relationship"],
@@ -610,14 +612,16 @@ and contentType, result, object with encodingFormat-input, query-input).
   "@type": [
     "schema:WebAPI"
   ],
-  "schema:serviceType": {
-    "@type": [
-      "schema:DefinedTerm"
-    ],
-    "schema:name": "OGC Web Feature Service",
-    "schema:termCode": "WFS",
-    "schema:inDefinedTermSet": "https://www.opengis.net/def/serviceType/ogc/"
-  },
+  "schema:serviceType": [
+    {
+      "@type": [
+        "schema:DefinedTerm"
+      ],
+      "schema:name": "OGC Web Feature Service",
+      "schema:termCode": "WFS",
+      "schema:inDefinedTermSet": "https://www.opengis.net/def/serviceType/ogc/"
+    }
+  ],
   "schema:termsOfService": [
     {
       "@type": [
@@ -799,14 +803,19 @@ properties:
       const: schema:WebAPI
     minItems: 1
   schema:serviceType:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
-    description: specify the kind of service. Ideally this should be a resolvable
-      identifier. Currently there is no widely adopted registry for serviceType identifiers,
-      in large part because services might be defined at different levels of granularity,
-      and classifications might focus on function, data formats, thematic content,
-      security, or other aspects of the service definition. For interoperability,
-      there must be an external arrangement between data providers and consumers on
-      the strings that will be used to specify service types.
+    type: array
+    minItems: 1
+    items:
+      $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
+    description: specify the kind of service. An array since 2026-12-14; each item
+      is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept.
+      Ideally this should be a resolvable identifier. Currently there is no widely
+      adopted registry for serviceType identifiers, in large part because services
+      might be defined at different levels of granularity, and classifications might
+      focus on function, data formats, thematic content, security, or other aspects
+      of the service definition. For interoperability, there must be an external arrangement
+      between data providers and consumers on the strings that will be used to specify
+      service types.
     x-jsonld-id: http://schema.org/serviceType
   schema:termsOfService:
     description: Description of access privileges required to use the API, e.g. registration,

@@ -150,23 +150,23 @@ properties:
       - '@list'
       additionalProperties: false
   schema:license:
-    description: License for the concept scheme. One value or an array.
-    anyOf:
-    - type: string
-    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
-    - type: array
-      items:
-        anyOf:
-        - type: string
-        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+    description: License for the concept scheme. An array; each item a string, an
+      @id reference or a labeled link (as on a Dataset).
+    type: array
+    items:
+      anyOf:
+      - type: string
+      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/labeledLink/schema.yaml
   schema:conditionsOfAccess:
-    description: Text statement of access conditions for the concept scheme. One value
-      or an array.
-    anyOf:
-    - type: string
-    - type: array
-      items:
-        type: string
+    description: Access conditions for the concept scheme. An array; each item a text
+      statement, an @id reference or a labeled link (as on a Dataset).
+    type: array
+    items:
+      anyOf:
+      - type: string
+      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/labeledLink/schema.yaml
   schema:subjectOf:
     description: Catalog record describing this concept scheme as CDIF-conformant
       metadata. Must declare conformance to the cdifConceptScheme profile via dcterms:conformsTo
@@ -226,6 +226,11 @@ required:
 - skos:definition
 - skos:hasTopConcept
 - schema:subjectOf
+anyOf:
+- required:
+  - schema:license
+- required:
+  - schema:conditionsOfAccess
 $defs:
   cdifConcept:
     type: object
@@ -358,7 +363,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifConceptScheme
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-09'
+  dateOfLastChange: '2026-12-14'
 
 ```
 
@@ -375,6 +380,8 @@ Links to the schema:
   "@context": {
     "schema": "http://schema.org/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
     "@version": 1.1
   }
 }

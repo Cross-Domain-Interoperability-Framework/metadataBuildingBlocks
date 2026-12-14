@@ -843,7 +843,7 @@ Example CDIF XAS metadata, not real values.
         "@type": [
           "schema:EntryPoint"
         ],
-        "schema:encodingFormat": "text/html",
+        "schema:encodingFormat": ["text/html"],
         "schema:name": "name of the proposal",
         "schema:url": "https://example.org/locatorForProposalText",
         "schema:identifier": "identifier for proposal, could used text or schema:PropertyValue pattern"
@@ -1733,7 +1733,9 @@ Example CDIF XAS metadata, not real values.
         "@type": [
           "schema:EntryPoint"
         ],
-        "schema:encodingFormat": "text/html",
+        "schema:encodingFormat": [
+          "text/html"
+        ],
         "schema:name": "name of the proposal",
         "schema:url": "https://example.org/locatorForProposalText",
         "schema:identifier": "identifier for proposal, could used text or schema:PropertyValue pattern"
@@ -3246,7 +3248,7 @@ Metadata for an example XAS dataset.
         "@type": [
           "schema:EntryPoint"
         ],
-        "schema:encodingFormat": "text/html",
+        "schema:encodingFormat": ["text/html"],
         "schema:name": "name of the proposal",
         "schema:url": "https://example.org/locatorForProposalText",
         "schema:identifier": "identifier for proposal, could used text or schema:PropertyValue pattern"
@@ -4422,7 +4424,9 @@ Metadata for an example XAS dataset.
         "@type": [
           "schema:EntryPoint"
         ],
-        "schema:encodingFormat": "text/html",
+        "schema:encodingFormat": [
+          "text/html"
+        ],
         "schema:name": "name of the proposal",
         "schema:url": "https://example.org/locatorForProposalText",
         "schema:identifier": "identifier for proposal, could used text or schema:PropertyValue pattern"

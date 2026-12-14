@@ -927,7 +927,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifEnumerationDomain
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-10'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifEnumerationDomain/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.definedTerm:
@@ -1158,24 +1158,24 @@ x-defs:
               additionalProperties: false
             x-jsonld-id: http://schema.org/creator
           schema:license:
-            description: License for the codelist. One value or an array.
-            anyOf:
-            - type: string
-            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifRepresentedVariable/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
-            - type: array
-              items:
-                anyOf:
-                - type: string
-                - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifRepresentedVariable/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+            description: License for the codelist. An array; each item a string, an
+              @id reference or a labeled link (as on a Dataset).
+            type: array
+            items:
+              anyOf:
+              - type: string
+              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifRepresentedVariable/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifRepresentedVariable/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.labeledLink
             x-jsonld-id: http://schema.org/license
           schema:conditionsOfAccess:
-            description: Text statement of access conditions for the codelist. One
-              value or an array.
-            anyOf:
-            - type: string
-            - type: array
-              items:
-                type: string
+            description: Access conditions for the codelist. An array; each item a
+              text statement, an @id reference or a labeled link (as on a Dataset).
+            type: array
+            items:
+              anyOf:
+              - type: string
+              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifRepresentedVariable/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+              - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifRepresentedVariable/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.labeledLink
             x-jsonld-id: http://schema.org/conditionsOfAccess
           skos:prefLabel:
             description: "Preferred lexical label for the concept scheme. Required.
@@ -1465,7 +1465,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-09'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCodelist/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.person:
@@ -1499,14 +1499,11 @@ x-defs:
         - type: string
         x-jsonld-id: http://schema.org/identifier
       schema:alternateName:
-        description: other labels by which the person might be known. A list when
-          there are several; a single label may be a plain string, as JSON-LD framing
-          writes a one-item list.
-        anyOf:
-        - type: string
-        - type: array
-          items:
-            type: string
+        description: other labels by which the person might be known, as an array
+          of strings. A single plain string was also accepted until 2026-12-14.
+        type: array
+        items:
+          type: string
         x-jsonld-id: http://schema.org/alternateName
       schema:affiliation:
         description: if affiliation is present, value must be a schema:Organization.
@@ -1568,7 +1565,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.person
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.organization:
@@ -1607,14 +1604,11 @@ x-defs:
         description: string label for organization that is meaningful for human users
         x-jsonld-id: http://schema.org/name
       schema:alternateName:
-        description: other labels by which the organization might be known. A list
-          when there are several; a single label may be a plain string, as JSON-LD
-          framing writes a one-item list.
-        anyOf:
-        - type: string
-        - type: array
-          items:
-            type: string
+        description: other labels by which the organization might be known, as an
+          array of strings. A single plain string was also accepted until 2026-12-14.
+        type: array
+        items:
+          type: string
         x-jsonld-id: http://schema.org/alternateName
       schema:description:
         type: string
@@ -1649,7 +1643,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.organization
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-08'
+      dateOfLastChange: '2026-12-14'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
 title: DDI-CDI Represented Variable

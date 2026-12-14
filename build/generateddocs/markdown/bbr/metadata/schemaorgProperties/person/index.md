@@ -29,7 +29,7 @@ Example person instance.
     "schema:Person"
   ],
   "schema:name": "Joe Test",
-  "schema:alternateName": "Test, Joe",
+  "schema:alternateName": ["Test, Joe"],
   "schema:affiliation": {
     "@type": [
       "schema:Organization"
@@ -80,7 +80,9 @@ Example person instance.
     "schema:Person"
   ],
   "schema:name": "Joe Test",
-  "schema:alternateName": "Test, Joe",
+  "schema:alternateName": [
+    "Test, Joe"
+  ],
   "schema:affiliation": {
     "@type": [
       "schema:Organization"
@@ -319,14 +321,11 @@ properties:
     - type: string
     x-jsonld-id: http://schema.org/identifier
   schema:alternateName:
-    description: other labels by which the person might be known. A list when there
-      are several; a single label may be a plain string, as JSON-LD framing writes
-      a one-item list.
-    anyOf:
-    - type: string
-    - type: array
-      items:
-        type: string
+    description: other labels by which the person might be known, as an array of strings.
+      A single plain string was also accepted until 2026-12-14.
+    type: array
+    items:
+      type: string
     x-jsonld-id: http://schema.org/alternateName
   schema:affiliation:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml
@@ -386,7 +385,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.person
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-08'
+  dateOfLastChange: '2026-12-14'
 
 ```
 

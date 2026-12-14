@@ -31,10 +31,20 @@ Failed validating 'required' in schema:
                               'items': {'type': 'string'},
                               'contains': {'const': 'schema:WebAPI'},
                               'minItems': 1},
-                    'schema:serviceType': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml',
+                    'schema:serviceType': {'type': 'array',
+                                           'minItems': 1,
+                                           'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml'},
                                            'description': 'specify the '
                                                           'kind of '
-                                                          'service. '
+                                                          'service. An '
+                                                          'array since '
+                                                          '2026-12-14; '
+                                                          'each item is a '
+                                                          'string, an @id '
+                                                          'reference, a '
+                                                          'schema:DefinedTerm '
+                                                          'or an inline '
+                                                          'skos:Concept. '
                                                           'Ideally this '
                                                           'should be a '
                                                           'resolvable '
@@ -195,7 +205,7 @@ On instance:
                   'dcat': 'http://www.w3.org/ns/dcat#'},
      '@id': 'ex:exampleWebAPI_354btrh',
      '@type': ['schema:WebAPI'],
-     'schema:serviceType': 'OGC:WFS',
+     'schema:serviceType': ['OGC:WFS'],
      'schema:termsOfService': [{'@type': ['schema:CreativeWork',
                                           'dcat:Relationship'],
                                 'schema:name': 'Terms of Service for '

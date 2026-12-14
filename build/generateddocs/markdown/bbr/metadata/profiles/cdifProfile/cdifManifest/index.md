@@ -500,7 +500,7 @@ and an @id reference.
       "schema:distribution": [
         {
           "@type": ["schema:WebAPI"],
-          "schema:serviceType": "OGC API - Features",
+          "schema:serviceType": ["OGC API - Features"],
           "schema:termsOfService": ["Registration is required."],
           "schema:potentialAction": [
             {
@@ -617,7 +617,9 @@ and an @id reference.
           "@type": [
             "schema:WebAPI"
           ],
-          "schema:serviceType": "OGC API - Features",
+          "schema:serviceType": [
+            "OGC API - Features"
+          ],
           "schema:termsOfService": [
             "Registration is required."
           ],
@@ -1197,7 +1199,10 @@ $defs:
                 const: spdx:Checksum
               minItems: 1
             spdx:algorithm:
-              type: string
+              description: 'The algorithm that produced the checksum, e.g. SHA256.
+                One value: a string, an @id reference, a schema:DefinedTerm or an
+                inline skos:Concept.'
+              $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
             spdx:checksumValue:
               type: string
               pattern: ^[0-9a-fA-F]+$

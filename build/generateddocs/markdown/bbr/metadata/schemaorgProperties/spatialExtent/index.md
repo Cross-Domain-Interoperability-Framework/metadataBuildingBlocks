@@ -16,7 +16,8 @@ Defines a set of properties for use describing the spatial extent of a resource 
 ### Defined properties
 
 - **@type** — must be schema:Place
-- **schema:name** — place names or DefinedTerms with place name and URI
+- **schema:name** — a place name: a string, or a gazetteer entry as a DefinedTerm, a `skos:Concept` or an `@id` reference
+- **schema:alternateName** — other names, as plain strings; other identifiers go in **schema:sameAs**
 - **schema:geo** — point location (schema:GeoCoordinates with latitude/longitude), bounding box (schema:GeoShape with box), or curvilinear trace (schema:GeoShape with line)
 - **geosparql:hasGeometry** — geographic extent using WKT geometry. `@type` is one of sf:Point, sf:LineString, sf:Polygon, sf:MultiPoint, sf:MultiLineString, sf:MultiPolygon or sf:GeometryCollection; geosparql:asWKT is an array of WKT values, each with an optional coordinate reference system
 
@@ -147,34 +148,12 @@ Example place names spatial extent instance.
     "schema:inDefinedTermSet": "https://www.usgs.gov/us-board-on-geographic-names/domestic-names"
   },
   "schema:alternateName": [
-    {
-      "@type": [
-        "schema:DefinedTerm"
-      ],
-      "schema:name": "Socorro Peak",
-      "schema:identifier": {
-        "@type": [
-          "schema:PropertyValue"
-        ],
-        "schema:propertyID": "http uri",
-        "schema:url": "https://edits.nationalmap.gov/apps/gaz-domestic/public/gaz-record/11520"
-      },
-      "schema:inDefinedTermSet": "https://www.usgs.gov/us-board-on-geographic-names/domestic-names"
-    },
-    {
-      "@type": [
-        "schema:DefinedTerm"
-      ],
-      "schema:name": "Hidden Treasure Mine",
-      "schema:identifier": {
-        "@type": [
-          "schema:PropertyValue"
-        ],
-        "schema:propertyID": "http uri",
-        "schema:url": "https://www.mindat.org/loc-33505.html"
-      },
-      "schema:inDefinedTermSet": "https://www.mindat.org/"
-    }
+    "Socorro Peak",
+    "Hidden Treasure Mine"
+  ],
+  "schema:sameAs": [
+    "https://edits.nationalmap.gov/apps/gaz-domestic/public/gaz-record/11520",
+    "https://www.mindat.org/loc-33505.html"
   ]
 }
 
@@ -216,34 +195,12 @@ Example place names spatial extent instance.
     "schema:inDefinedTermSet": "https://www.usgs.gov/us-board-on-geographic-names/domestic-names"
   },
   "schema:alternateName": [
-    {
-      "@type": [
-        "schema:DefinedTerm"
-      ],
-      "schema:name": "Socorro Peak",
-      "schema:identifier": {
-        "@type": [
-          "schema:PropertyValue"
-        ],
-        "schema:propertyID": "http uri",
-        "schema:url": "https://edits.nationalmap.gov/apps/gaz-domestic/public/gaz-record/11520"
-      },
-      "schema:inDefinedTermSet": "https://www.usgs.gov/us-board-on-geographic-names/domestic-names"
-    },
-    {
-      "@type": [
-        "schema:DefinedTerm"
-      ],
-      "schema:name": "Hidden Treasure Mine",
-      "schema:identifier": {
-        "@type": [
-          "schema:PropertyValue"
-        ],
-        "schema:propertyID": "http uri",
-        "schema:url": "https://www.mindat.org/loc-33505.html"
-      },
-      "schema:inDefinedTermSet": "https://www.mindat.org/"
-    }
+    "Socorro Peak",
+    "Hidden Treasure Mine"
+  ],
+  "schema:sameAs": [
+    "https://edits.nationalmap.gov/apps/gaz-domestic/public/gaz-record/11520",
+    "https://www.mindat.org/loc-33505.html"
   ]
 }
 ```
@@ -254,24 +211,16 @@ Example place names spatial extent instance.
 @prefix schema1: <http://schema.org/> .
 
 ex:SpatialExtentPlaceName_45hwe6 a schema1:Place ;
-    schema1:alternateName [ a schema1:DefinedTerm ;
-            schema1:identifier [ a schema1:PropertyValue ;
-                    schema1:propertyID "http uri" ;
-                    schema1:url "https://www.mindat.org/loc-33505.html" ] ;
-            schema1:inDefinedTermSet "https://www.mindat.org/" ;
-            schema1:name "Hidden Treasure Mine" ],
-        [ a schema1:DefinedTerm ;
-            schema1:identifier [ a schema1:PropertyValue ;
-                    schema1:propertyID "http uri" ;
-                    schema1:url "https://edits.nationalmap.gov/apps/gaz-domestic/public/gaz-record/11520" ] ;
-            schema1:inDefinedTermSet "https://www.usgs.gov/us-board-on-geographic-names/domestic-names" ;
-            schema1:name "Socorro Peak" ] ;
+    schema1:alternateName "Hidden Treasure Mine",
+        "Socorro Peak" ;
     schema1:name [ a schema1:DefinedTerm ;
             schema1:identifier [ a schema1:PropertyValue ;
                     schema1:propertyID "http uri" ;
                     schema1:url "https://edits.nationalmap.gov/apps/gaz-domestic/public/gaz-record/5573" ] ;
             schema1:inDefinedTermSet "https://www.usgs.gov/us-board-on-geographic-names/domestic-names" ;
-            schema1:name "Harquahala Mountains" ] .
+            schema1:name "Harquahala Mountains" ] ;
+    schema1:sameAs "https://edits.nationalmap.gov/apps/gaz-domestic/public/gaz-record/11520",
+        "https://www.mindat.org/loc-33505.html" .
 
 
 ```
@@ -415,7 +364,7 @@ ex:SpatialExtentBox_my8 a schema1:Place ;
 
 ### Complete spatial extent example.
 Spatial extent instance exercising all properties: additionalType, name
-(string and DefinedTerm), identifier, alternateName, geo (bounding box),
+(string and DefinedTerm), identifier, alternateName (strings), geo (bounding box),
 and geosparql:hasGeometry with WKT polygon and CRS.
 #### json
 ```json
@@ -597,11 +546,12 @@ properties:
       $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue
     x-jsonld-id: http://schema.org/additionalType
   schema:name:
-    description: A place name for the location, either as a string or a DefinedTerm
-      from a gazetteer.
-    anyOf:
-    - type: string
-    - $ref: '#/$defs/DefinedTerm'
+    description: A place name for the location. A place is a thing in the world, so
+      the name may be a string or a vocabulary value, such as a gazetteer entry (a
+      schema:DefinedTerm, an inline skos:Concept or an @id reference; the shared cdifConceptOrTermOrString
+      union since 2026-12-14). Other names go in schema:alternateName, other identifiers
+      in schema:sameAs.
+    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
     x-jsonld-id: http://schema.org/name
   schema:identifier:
     description: Formal identifier for this place (e.g. ROR identifier for a facility).
@@ -610,13 +560,20 @@ properties:
     - $ref: '#/$defs/Identifier'
     x-jsonld-id: http://schema.org/identifier
   schema:alternateName:
-    description: Alternate or abbreviated name(s) for this place.
+    description: Alternate or abbreviated name(s) for this place, as plain strings.
+      An alternate identifier goes in schema:sameAs.
+    type: array
+    items:
+      type: string
+    x-jsonld-id: http://schema.org/alternateName
+  schema:sameAs:
+    description: other identifiers for the place, e.g. its entries in other gazetteers
     type: array
     items:
       anyOf:
       - type: string
-      - $ref: '#/$defs/DefinedTerm'
-    x-jsonld-id: http://schema.org/alternateName
+      - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+    x-jsonld-id: http://schema.org/sameAs
   schema:geo:
     description: Either a bounding box or a point location.
     anyOf:
@@ -767,8 +724,6 @@ anyOf:
 - required:
   - geosparql:hasGeometry
 $defs:
-  DefinedTerm:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml
   Identifier:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
 x-jsonld-prefixes:
@@ -777,7 +732,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.spatialExtent
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-08'
+  dateOfLastChange: '2026-12-14'
 
 ```
 
