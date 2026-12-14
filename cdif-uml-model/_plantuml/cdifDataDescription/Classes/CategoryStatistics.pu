@@ -14,15 +14,10 @@ skinparam class {
   AttributeFontSize 30
 }
 
-class "CategoryStatistics" as CategoryStatistics #FEFECE {
-  +identifier : XsdAnyUri [0..1]
-}
-class "Statistics" as Statistics #EEEEEE
-Statistics *-- "0..*" CategoryStatistics : has
-CategoryStatistics *-- "1..*" Statistics : isComposedOf
-class "Category" as Category #EEEEEE
-CategoryStatistics --> "1" Category : for
-class "XsdAnyUri" as XsdAnyUri <<dataType>> #FAE5D3
-CategoryStatistics ..> XsdAnyUri : identifier
+class "CategoryStatistics" as CategoryStatistics #FEFECE
+class "Statistics" as Statistics #D6EAF8
+Statistics <|-- CategoryStatistics
+class "CdifConceptOrTermOrString" as CdifConceptOrTermOrString #EEEEEE
+CategoryStatistics --> "1" CdifConceptOrTermOrString : for
 
 @enduml

@@ -42,7 +42,7 @@ InstanceVariable --> "0..1" CdifConceptOrTerm : describedUnitOfMeasure
 InstanceVariable --> "0..*" CdifConceptOrTerm : function
 InstanceVariable --> "0..*" InstanceVariable : qualifies
 class "StatisticsCollection" as StatisticsCollection #EEEEEE
-InstanceVariable --> "0..*" StatisticsCollection : isDescribedBy
+InstanceVariable --> "0..1" StatisticsCollection : isDescribedBy
 InstanceVariable --> "0..*" DefinedTerm : source
 InstanceVariable --> "0..*" DefinedTerm : measurementTechnique
 abstract class "AbstractMapping" as AbstractMapping #EEEEEE
@@ -58,6 +58,9 @@ ComponentPosition --> "1" InstanceVariable : indexes
 class "Statistics" as Statistics #EEEEEE
 Statistics --> "0..*" InstanceVariable : appliesTo
 Statistics --> "0..1" InstanceVariable : hasWeight
+class "CategoryStatistics" as CategoryStatistics #EEEEEE
+CategoryStatistics --> "0..*" InstanceVariable : appliesTo
+CategoryStatistics --> "0..1" InstanceVariable : hasWeight
 StatisticsCollection --> "0..*" InstanceVariable : indexedBy
 class "XsdAnyUri" as XsdAnyUri <<dataType>> #FAE5D3
 InstanceVariable ..> XsdAnyUri : identifier
