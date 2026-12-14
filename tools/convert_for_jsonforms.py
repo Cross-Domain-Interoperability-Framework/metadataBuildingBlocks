@@ -506,7 +506,7 @@ def simplify_anyof_creator_items(items_schema: dict) -> dict:
                 "enum": ["schema:Person", "schema:Organization"],
             },
             "schema:name": {"type": "string"},
-            "schema:alternateName": {"type": "string"},
+            "schema:alternateName": {"type": "array", "items": {"type": "string"}},
             "schema:identifier": {
                 "type": "string",
                 "description": "ORCID or other identifier",
@@ -740,8 +740,9 @@ def simplify_anyof_distribution_items_cdif(schema: dict) -> dict:
             },
         },
         "schema:serviceType": {
-            "type": "string",
-            "description": "Type of service, e.g. OGC:WMS, OPeNDAP (WebAPI)",
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Type(s) of service, e.g. OGC:WMS, OPeNDAP (WebAPI)",
         },
         "schema:documentation": {
             "type": "string",
