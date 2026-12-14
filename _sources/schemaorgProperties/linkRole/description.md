@@ -16,6 +16,12 @@ That division is why this block does not replace `labeledLink`. In the corpus,
 `schema:license` and `schema:conditionsOfAccess` appear 36 times as plain strings
 or `CreativeWork`s and never as a `LinkRole`.
 
+## A target without a web address
+
+`schema:target` gives a `schema:url`, a `schema:name`, or both. A name alone is
+for a target that has no address to give, such as a cited work known only by its
+bibliographic description. A target with neither says nothing and is rejected.
+
 ## History
 
 Until 2026-09-23 this shape was defined inline inside the `cdifCore` profile, so

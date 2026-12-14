@@ -40,13 +40,19 @@ cdifd:CDIFLinkRoleShape
 # schema:url outright -- which the first version of this shape did, written from
 # the LinkRole examples alone -- failed every templated EntryPoint in three
 # composites. One of the two is required; neither alone is.
+#
+# Since 2026-12-14 a schema:name alone also satisfies this shape: a link target
+# known only by a description (a cited work with no web address) has no address
+# to give. An Action's target is still held to schema:urlTemplate by
+# schemaorgProperties/action, so this does not loosen a web service operation.
 cdifd:CDIFEntryPointShape
     a sh:NodeShape ;
     sh:targetClass schema:EntryPoint ;
-    sh:message "A schema:EntryPoint must say where it points: schema:url for a fixed address, or schema:urlTemplate for a parameterised one." ;
+    sh:message "A schema:EntryPoint must say what it points to: schema:url for a fixed address, schema:urlTemplate for a parameterised one, or at least a non-empty schema:name describing the target." ;
     sh:or (
         [ sh:property [ sh:path schema:url ; sh:minCount 1 ] ]
         [ sh:property [ sh:path schema:urlTemplate ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:minLength 1 ] ]
     ) ;
     # Applies only when schema:url is present -- no minCount here. Besides http(s),
     # the download protocols data archives use: ftp(s) (NCBI GEO, PRIDE, LASP), sftp,
@@ -68,8 +74,8 @@ cdifd:linkRoleTargetUrlShape
             SELECT DISTINCT ?this WHERE { ?role a schema:LinkRole ; schema:target ?this . }
         """ ;
     ] ;
-    sh:property [
-        sh:path schema:url ;
-        sh:minCount 1 ;
-        sh:message "The schema:target of a schema:LinkRole must give its schema:url."
-    ] .
+    sh:message "The schema:target of a schema:LinkRole must give a schema:url or a non-empty schema:name." ;
+    sh:or (
+        [ sh:property [ sh:path schema:url ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:minLength 1 ] ]
+    ) .
