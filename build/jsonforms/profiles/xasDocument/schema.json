@@ -494,7 +494,7 @@
       "type": "array",
       "description": "Links to related resources. schema:linkRelationship says how the target relates to this resource. Defined by schemaorgProperties/linkRole since 2026-09-23; it was inline here, which is why schemaorgProperties/instrument could not reuse it and defined the same property as a labeled link instead.",
       "items": {
-        "$ref": "#/$defs/Shared_1e057f37"
+        "$ref": "#/$defs/Shared_0c31c0c9"
       }
     },
     "schema:publishingPrinciples": {
@@ -758,7 +758,7 @@
                   "additionalProperties": false
                 },
                 {
-                  "$ref": "#/$defs/Shared_05c442e9"
+                  "$ref": "#/$defs/Shared_13358496"
                 }
               ],
               "if": {
@@ -2807,7 +2807,7 @@
                 "additionalProperties": false
               },
               {
-                "$ref": "#/$defs/Shared_05c442e9"
+                "$ref": "#/$defs/Shared_13358496"
               }
             ]
           }
@@ -3264,7 +3264,7 @@
         }
       ]
     },
-    "Shared_b0503e10": {
+    "Shared_6f22c114": {
       "@type": {
         "default": [
           "schema:EntryPoint"
@@ -3278,7 +3278,8 @@
         }
       },
       "schema:name": {
-        "type": "string"
+        "type": "string",
+        "minLength": 1
       },
       "schema:url": {
         "type": "string",
@@ -3292,18 +3293,29 @@
         "description": "registered MIME types are expected; an array of strings since 2026-12-14"
       }
     },
-    "Shared_cb4c4a03": {
+    "Shared_ed8bde0e": {
       "type": "object",
-      "description": "The entry point being linked to. Deliberately not sealed: real targets also carry schema:httpMethod, schema:urlTemplate, schema:contentType and domain-specific properties, and JSON-LD is open-world.",
+      "description": "The entry point being linked to. It gives a schema:url, a schema:name, or both: a target that is known only by a description, such as a cited work with no web address, carries the name alone. Deliberately not sealed: real targets also carry schema:httpMethod, schema:urlTemplate, schema:contentType and domain-specific properties, and JSON-LD is open-world.",
       "properties": {
-        "$ref": "#/$defs/Shared_b0503e10"
+        "$ref": "#/$defs/Shared_6f22c114"
       },
       "required": [
-        "@type",
-        "schema:url"
+        "@type"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "schema:url"
+          ]
+        },
+        {
+          "required": [
+            "schema:name"
+          ]
+        }
       ]
     },
-    "Shared_216be2ff": {
+    "Shared_67520d32": {
       "@type": {
         "default": [
           "schema:LinkRole"
@@ -3321,14 +3333,14 @@
         "description": "How the linked resource is related"
       },
       "schema:target": {
-        "$ref": "#/$defs/Shared_cb4c4a03"
+        "$ref": "#/$defs/Shared_ed8bde0e"
       }
     },
-    "Shared_1e057f37": {
+    "Shared_0c31c0c9": {
       "description": "A typed link, implemented as a schema.org LinkRole: schema:linkRelationship names how the target relates to the subject, and schema:target carries the EntryPoint actually being linked to.\nThis is the right shape when the relationship itself is the point -- \"this is the canonical version of\", \"this is the download endpoint for\". Where the value is simply a work at a URL, such as a license or a terms-of-service document, use schemaorgProperties/labeledLink instead: a licence is a work, not a role, and wrapping it in a Role forces every consumer through an indirection to reach the thing itself.\nDefined here as a block rather than inline in a profile (where it lived until 2026-09-23) so that more than one consumer can reuse it. While it was inline in cdifCore, schemaorgProperties/instrument could not reach it and defined schema:relatedLink as a labeled link instead -- the same property carrying two different shapes depending on which node held it.",
       "type": "object",
       "properties": {
-        "$ref": "#/$defs/Shared_216be2ff"
+        "$ref": "#/$defs/Shared_67520d32"
       },
       "required": [
         "@type",
@@ -3926,11 +3938,11 @@
         "$ref": "#/$defs/Shared_80a73bc6"
       }
     },
-    "Shared_b76ce6a9": {
+    "Shared_90fadb2a": {
       "type": "array",
       "description": "Links to related resources (manuals, datasheets, calibration records, related instruments), each naming how the target relates to the instrument. Uses the same linkRole block as cdifCore; before 2026-09-23 this property was a labeled link here and a LinkRole there.",
       "items": {
-        "$ref": "#/$defs/Shared_1e057f37"
+        "$ref": "#/$defs/Shared_0c31c0c9"
       }
     },
     "Shared_b70f61d5": {
@@ -4009,7 +4021,7 @@
         "@type"
       ]
     },
-    "Shared_20a16986": {
+    "Shared_eac1084c": {
       "@context": {
         "type": "object",
         "description": "JSON-LD context declaring namespace prefixes.",
@@ -4106,25 +4118,25 @@
         "$ref": "#/$defs/Shared_79a7fcfa"
       },
       "schema:relatedLink": {
-        "$ref": "#/$defs/Shared_b76ce6a9"
+        "$ref": "#/$defs/Shared_90fadb2a"
       },
       "schema:subjectOf": {
         "$ref": "#/$defs/Shared_0c744587"
       }
     },
-    "Shared_cbc2fe8f": {
+    "Shared_ccf645e7": {
       "title": "Instrument Description",
       "description": "Schema for describing laboratory instruments and instrument systems. Supports ownership, manufacturer, model, commissioning dates, hierarchical sub-components via schema:hasPart, and domain-specific typing. Instruments may be standalone devices or complex systems with sub-components.",
       "type": "object",
       "properties": {
-        "$ref": "#/$defs/Shared_20a16986"
+        "$ref": "#/$defs/Shared_eac1084c"
       },
       "required": [
         "@type",
         "schema:name"
       ]
     },
-    "Shared_05c442e9": {
+    "Shared_13358496": {
       "type": "object",
       "description": "An instrument, software or reagent described in place. schema:additionalType must carry exactly one of the three kind terms; the kind then pins the shape. A domain profile adds its own properties (a role, a version, settings).",
       "required": [
@@ -4181,7 +4193,7 @@
         ]
       },
       "then": {
-        "$ref": "#/$defs/Shared_cbc2fe8f"
+        "$ref": "#/$defs/Shared_ccf645e7"
       }
     },
     "Shared_85db276b": {
