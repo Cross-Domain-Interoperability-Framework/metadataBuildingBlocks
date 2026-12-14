@@ -174,7 +174,7 @@ Base physical mapping: metadata to document the physical serialization of a vari
 
 **Type:** schema
 
-Profile of DDI-CDI Statistics, StatisticsCollection, Statistic, CategoryStatistics, and Category. A Statistics node bundles one or more Statistic value objects (mean, count, median, etc.) optionally weighted by an InstanceVariable and optionally broken down by Category via CategoryStatistics. A StatisticsCollection groups multiple Statistics nodes and records the InstanceVariables they index. Composes building block: cdifInstanceVariable (cdifDataType).
+Profile of DDI-CDI Statistics, StatisticsCollection, Statistic, CategoryStatistics, and Category. A Statistics node bundles one or more Statistic value objects (mean, count, median, etc.) optionally weighted by an InstanceVariable. A CategoryStatistics is a Statistics for one category, named by cdif:for. A StatisticsCollection groups Statistics and CategoryStatistics nodes and records the InstanceVariables they index. Composes building block: cdifInstanceVariable (cdifDataType).
 
 ### `cdif.bbr.metadata.qualityProperties.qualityAnnotation` — Quality annotation properties
 

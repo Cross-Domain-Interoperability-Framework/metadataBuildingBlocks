@@ -2,14 +2,15 @@ $schema: https://json-schema.org/draft/2020-12/schema
 title: CDIF Statistics
 description: 'CDIF profile of the DDI-CDI Statistics / CategoryStatistics / StatisticsCollection
   classes (2026-03 model). A Statistics node carries one or more Statistic value objects;
-  CategoryStatistics carries per-category results; a StatisticsCollection groups Statistics
-  nodes. The root validates any of the three. CDIF divergences from canonical DDI-CDI:
-  properties valued by InternationalString / LabelForDisplay / ObjectName are simplified
-  to plain strings and carried under the cdif: namespace (cdif:descriptiveText, cdif:definition,
-  cdif:displayLabel; a name is schema:name); the polymorphic cdi:has association is
-  split into target-specific cdif:has_* keys; cdif:appliesTo and cdif:indexedBy are
-  CDIF additions (not present in the canonical model) that link statistics to the
-  InstanceVariable(s) they describe.'
+  a CategoryStatistics is a Statistics for one category, with every Statistics property
+  plus cdif:for; a StatisticsCollection groups Statistics and CategoryStatistics nodes.
+  The root validates any of the three. CDIF divergences from canonical DDI-CDI: properties
+  valued by InternationalString / LabelForDisplay / ObjectName are simplified to plain
+  strings and carried under the cdif: namespace (cdif:descriptiveText, cdif:definition,
+  cdif:displayLabel; a name is schema:name); the polymorphic cdi:has association from
+  a StatisticsCollection is carried as cdif:hasStatistics; cdif:appliesTo and cdif:indexedBy
+  are CDIF additions (not present in the canonical model) that link statistics to
+  the InstanceVariable(s) they describe.'
 type: object
 anyOf:
 - $ref: '#/$defs/Statistics'
@@ -54,7 +55,8 @@ $defs:
   Statistics:
     title: Statistics
     description: A named bundle of one or more Statistic value objects for an instance
-      variable, optionally weighted, optionally broken down by Category.
+      variable, optionally weighted. A per-category result is a CategoryStatistics,
+      a sibling of this node in the same StatisticsCollection, not a property of it.
     type: object
     properties:
       '@id':
@@ -102,20 +104,16 @@ $defs:
         minItems: 1
         x-jsonld-id: https://w3id.org/cdif/appliesTo
       cdif:hasCategoryStatistics:
-        type: array
-        description: 'CategoryStatistics entries breaking this Statistics bundle down
-          by Category. cdif: namespaced and target-suffixed because the DDI-CDI cdi:has
-          association is polymorphic.'
-        items:
-          $ref: '#/$defs/CategoryStatistics'
+        not: {}
         x-jsonld-id: https://w3id.org/cdif/hasCategoryStatistics
     required:
     - '@type'
     - cdif:statistic
   CategoryStatistics:
     title: CategoryStatistics
-    description: Statistics for a specific Category of an instance variable within
-      a data set.
+    description: 'Statistics for a specific Category of an instance variable within
+      a data set. A specialization of Statistics: it carries every Statistics property
+      and adds cdif:for, the category the values are for.'
     type: object
     properties:
       '@id':
@@ -129,8 +127,8 @@ $defs:
           const: cdi:CategoryStatistics
         minItems: 1
       cdif:for:
-        description: 'The category this CategoryStatistics is for: a string, a defined
-          term, a skos:Concept, or an @id reference to one.'
+        description: The category this CategoryStatistics is for- a string, a defined
+          term, a skos:Concept, or an @id reference to one.
         $ref: '#/$defs/cdifConceptOrTermOrString'
         x-jsonld-id: https://w3id.org/cdif/for
       cdif:typeOfStatistic:
@@ -149,15 +147,28 @@ $defs:
           @id reference to a variable declared in schema:variableMeasured.
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         x-jsonld-id: https://w3id.org/cdif/hasWeight
+      cdif:appliesTo:
+        type: array
+        description: 'CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s)
+          this CategoryStatistics summarizes. As on Statistics, used only inside a
+          StatisticsCollection that indexes more than one variable.'
+        items:
+          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
+        minItems: 1
+        x-jsonld-id: https://w3id.org/cdif/appliesTo
+      cdif:hasCategoryStatistics:
+        not: {}
+        x-jsonld-id: https://w3id.org/cdif/hasCategoryStatistics
     required:
     - '@type'
     - cdif:for
     - cdif:statistic
   StatisticsCollection:
     title: StatisticsCollection
-    description: Groups one or more Statistics nodes for an instance variable. A typical
-      use is a dataset-level collection holding row-count / mean / stddev Statistics
-      for each measured variable.
+    description: Groups one or more Statistics or CategoryStatistics nodes for an
+      instance variable. A typical use is a collection holding count / mean / stddev
+      Statistics for a variable, with a CategoryStatistics for each category of its
+      values.
     type: object
     properties:
       '@id':
@@ -177,12 +188,13 @@ $defs:
         x-jsonld-id: https://w3id.org/cdif/hasWeight
       cdif:hasStatistics:
         type: array
-        description: 'Statistics nodes carried by this collection (inline or @id-ref).
-          cdif: namespaced and target-suffixed because the DDI-CDI cdi:has association
-          is polymorphic.'
+        description: 'Statistics and CategoryStatistics nodes carried by this collection
+          (inline or @id-ref). cdif: namespaced and target-suffixed because the DDI-CDI
+          cdi:has association is polymorphic.'
         items:
           anyOf:
           - $ref: '#/$defs/Statistics'
+          - $ref: '#/$defs/CategoryStatistics'
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         minItems: 1
         x-jsonld-id: https://w3id.org/cdif/hasStatistics

@@ -1,13 +1,20 @@
 @prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif: <https://w3id.org/cdif/> .
 @prefix ex: <https://example.org/> .
+@prefix schema1: <http://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/stats/dataset-summary> a cdi:StatisticsCollection ;
     cdif:hasStatistics <https://example.org/stats/salinity-mean>,
-        <https://example.org/stats/temperature-mean> ;
+        <https://example.org/stats/temperature-mean>,
+        <https://example.org/stats/temperature-mean/deep>,
+        <https://example.org/stats/temperature-mean/surface> ;
     cdif:indexedBy ex:var-salinity,
         ex:var-temperature .
+
+<https://example.org/category/surface> a schema1:DefinedTerm ;
+    schema1:description "Surface samples (depth < 10 m)" ;
+    schema1:name "surface" .
 
 <https://example.org/stats/salinity-mean> a cdi:Statistics ;
     cdif:appliesTo ex:var-salinity ;
@@ -19,5 +26,19 @@
     cdif:appliesTo ex:var-temperature ;
     cdif:statistic [ cdif:computationBase "Total" ;
             cdif:content 1.243e+01 ] ;
+    cdif:typeOfStatistic "mean" .
+
+<https://example.org/stats/temperature-mean/deep> a cdi:CategoryStatistics ;
+    cdif:appliesTo ex:var-temperature ;
+    cdif:for <https://example.org/category/deep> ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content 1.007e+01 ] ;
+    cdif:typeOfStatistic "mean" .
+
+<https://example.org/stats/temperature-mean/surface> a cdi:CategoryStatistics ;
+    cdif:appliesTo ex:var-temperature ;
+    cdif:for <https://example.org/category/surface> ;
+    cdif:statistic [ cdif:computationBase "ValidOnly" ;
+            cdif:content 1.581e+01 ] ;
     cdif:typeOfStatistic "mean" .
 

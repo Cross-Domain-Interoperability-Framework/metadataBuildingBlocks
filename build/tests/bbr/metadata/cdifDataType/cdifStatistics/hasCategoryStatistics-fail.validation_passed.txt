@@ -1,0 +1,667 @@
+Validation report for cdif.bbr.metadata.cdifDataType.cdifStatistics - CDIF Statistics
+=== General ===
+Test was expected to fail and it did.
+=== End General ===
+
+=== Files ===
+Using hasCategoryStatistics-fail.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD hasCategoryStatistics-fail.jsonld created
+Output Turtle hasCategoryStatistics-fail.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: {'@context': {'schema': 'http://schema.org/', 'cdi': 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/', 'cdif': 'https://w3id.org/cdif/', 'ex': 'https://example.org/'}, '@id': 'ex:stats/temperature-mean', '@type': ['cdi:Statistics'], 'cdif:typeOfStatistic': {'@type': ['schema:DefinedTerm'], 'schema:name': 'arithmetic mean', 'schema:identifier': 'https://example.org/vocab/stat-types/mean', 'schema:inDefinedTermSet': 'https://example.org/vocab/stat-types'}, 'cdif:appliesTo': [{'@id': 'ex:var-temperature'}], 'cdif:hasWeight': {'@id': 'ex:var-sample-weight'}, 'cdif:statistic': [{'cdif:computationBase': 'ValidOnly', 'cdif:content': 12.43, 'cdif:typeOfNumericValue': 'double', 'cdif:isWeighted': True}, {'cdif:computationBase': 'Total', 'cdif:content': 12.1, 'cdif:typeOfNumericValue': 'double', 'cdif:isWeighted': False}], 'cdif:hasCategoryStatistics': [{'@type': ['cdi:CategoryStatistics'], 'cdif:typeOfStatistic': 'mean', 'cdif:for': {'@id': 'ex:category/surface'}, 'cdif:statistic': [{'cdif:computationBase': 'ValidOnly', 'cdif:content': 15.81, 'cdif:isWeighted': True}]}]} is not valid under any of the given schemas
+
+Failed validating 'anyOf' in schema:
+    {'$schema': 'https://json-schema.org/draft/2020-12/schema',
+     'title': 'CDIF Statistics',
+     'description': 'CDIF profile of the DDI-CDI Statistics / '
+                    'CategoryStatistics / StatisticsCollection classes '
+                    '(2026-03 model). A Statistics node carries one or '
+                    'more Statistic value objects; a CategoryStatistics is '
+                    'a Statistics for one category, with every Statistics '
+                    'property plus cdif:for; a StatisticsCollection groups '
+                    'Statistics and CategoryStatistics nodes. The root '
+                    'validates any of the three. CDIF divergences from '
+                    'canonical DDI-CDI: properties valued by '
+                    'InternationalString / LabelForDisplay / ObjectName '
+                    'are simplified to plain strings and carried under the '
+                    'cdif: namespace (cdif:descriptiveText, '
+                    'cdif:definition, cdif:displayLabel; a name is '
+                    'schema:name); the polymorphic cdi:has association '
+                    'from a StatisticsCollection is carried as '
+                    'cdif:hasStatistics; cdif:appliesTo and cdif:indexedBy '
+                    'are CDIF additions (not present in the canonical '
+                    'model) that link statistics to the '
+                    'InstanceVariable(s) they describe.',
+     'type': 'object',
+     'anyOf': [{'$ref': '#/$defs/Statistics'},
+               {'$ref': '#/$defs/CategoryStatistics'},
+               {'$ref': '#/$defs/StatisticsCollection'}],
+     '$defs': {'cdifConceptOrTermOrString': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml'},
+               'cdifConceptOrTerm': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTerm/schema.yaml'},
+               'Statistic': {'title': 'Statistic',
+                             'description': 'DDI-CDI Statistic dataType — '
+                                            'a single computed value '
+                                            '(mean, count, median, etc.). '
+                                            'A value object with no '
+                                            'identity; appears inline '
+                                            'inside a cdif:statistic '
+                                            'array.',
+                             'type': 'object',
+                             'properties': {'cdif:computationBase': {'type': 'string',
+                                                                     'enum': ['MissingOnly',
+                                                                              'Total',
+                                                                              'ValidOnly'],
+                                                                     'description': 'The '
+                                                                                    'cases '
+                                                                                    'included '
+                                                                                    'in '
+                                                                                    'determining '
+                                                                                    'the '
+                                                                                    'statistic '
+                                                                                    '— '
+                                                                                    'Total '
+                                                                                    '(all '
+                                                                                    'cases, '
+                                                                                    'valid '
+                                                                                    'and '
+                                                                                    'missing), '
+                                                                                    'ValidOnly '
+                                                                                    '(valid '
+                                                                                    'values '
+                                                                                    'only), '
+                                                                                    'MissingOnly '
+                                                                                    '(invalid '
+                                                                                    'cases '
+                                                                                    'only).',
+                                                                     'x-jsonld-id': 'https://w3id.org/cdif/computationBase'},
+                                            'cdif:content': {'type': 'number',
+                                                             'description': 'The '
+                                                                            'value '
+                                                                            'of '
+                                                                            'the '
+                                                                            'statistic '
+                                                                            'expressed '
+                                                                            'as '
+                                                                            'a '
+                                                                            'real '
+                                                                            'number.',
+                                                             'x-jsonld-id': 'https://w3id.org/cdif/content'},
+                                            'cdif:isWeighted': {'type': 'boolean',
+                                                                'default': False,
+                                                                'description': 'True '
+                                                                               'if '
+                                                                               'the '
+                                                                               'statistic '
+                                                                               'was '
+                                                                               'computed '
+                                                                               'using '
+                                                                               'a '
+                                                                               'weighting '
+                                                                               'variable.',
+                                                                'x-jsonld-id': 'https://w3id.org/cdif/isWeighted'},
+                                            'cdif:typeOfNumericValue': {'type': 'string',
+                                                                        'description': 'The '
+                                                                                       'type '
+                                                                                       'of '
+                                                                                       'numeric '
+                                                                                       'value '
+                                                                                       'carried '
+                                                                                       'in '
+                                                                                       'cdif:content '
+                                                                                       '— '
+                                                                                       'decimal, '
+                                                                                       'float, '
+                                                                                       'or '
+                                                                                       'double.',
+                                                                        'x-jsonld-id': 'https://w3id.org/cdif/typeOfNumericValue'}}},
+               'Statistics': {'title': 'Statistics',
+                              'description': 'A named bundle of one or '
+                                             'more Statistic value objects '
+                                             'for an instance variable, '
+                                             'optionally weighted. A '
+                                             'per-category result is a '
+                                             'CategoryStatistics, a '
+                                             'sibling of this node in the '
+                                             'same StatisticsCollection, '
+                                             'not a property of it.',
+                              'type': 'object',
+                              'properties': {'@id': {'type': 'string',
+                                                     'description': 'Identifier '
+                                                                    'for '
+                                                                    'this '
+                                                                    'Statistics '
+                                                                    'node.'},
+                                             '@type': {'type': 'array',
+                                                       'items': {'type': 'string'},
+                                                       'contains': {'const': 'cdi:Statistics'},
+                                                       'minItems': 1},
+                                             'cdif:typeOfStatistic': {'description': 'Controlled-vocabulary '
+                                                                                     'entry '
+                                                                                     'naming '
+                                                                                     'the '
+                                                                                     'kind '
+                                                                                     'of '
+                                                                                     'statistic '
+                                                                                     '— '
+                                                                                     'e.g. '
+                                                                                     'mean, '
+                                                                                     'median, '
+                                                                                     'count, '
+                                                                                     'sum, '
+                                                                                     'stdDev.',
+                                                                      '$ref': '#/$defs/cdifConceptOrTermOrString',
+                                                                      'x-jsonld-id': 'https://w3id.org/cdif/typeOfStatistic'},
+                                             'cdif:statistic': {'type': 'array',
+                                                                'description': 'Ordered '
+                                                                               'list '
+                                                                               'of '
+                                                                               'Statistic '
+                                                                               'value '
+                                                                               'objects '
+                                                                               'carried '
+                                                                               'by '
+                                                                               'this '
+                                                                               'bundle. '
+                                                                               'Order '
+                                                                               'is '
+                                                                               'significant '
+                                                                               '— '
+                                                                               'consumers '
+                                                                               'MAY '
+                                                                               'rely '
+                                                                               'on '
+                                                                               'array '
+                                                                               'position.',
+                                                                'items': {'$ref': '#/$defs/Statistic'},
+                                                                'minItems': 1,
+                                                                'x-jsonld-id': 'https://w3id.org/cdif/statistic'},
+                                             'cdif:hasWeight': {'description': 'The '
+                                                                               'InstanceVariable '
+                                                                               'whose '
+                                                                               'values '
+                                                                               'were '
+                                                                               'used '
+                                                                               'as '
+                                                                               'weights '
+                                                                               'when '
+                                                                               'computing '
+                                                                               'the '
+                                                                               'Statistic '
+                                                                               'entries, '
+                                                                               'as '
+                                                                               'an '
+                                                                               '@id '
+                                                                               'reference '
+                                                                               'to '
+                                                                               'a '
+                                                                               'variable '
+                                                                               'declared '
+                                                                               'in '
+                                                                               'schema:variableMeasured '
+                                                                               '(review '
+                                                                               'IG-1.4-hasWeight).',
+                                                                '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml',
+                                                                'x-jsonld-id': 'https://w3id.org/cdif/hasWeight'},
+                                             'cdif:appliesTo': {'type': 'array',
+                                                                'description': 'CDIF '
+                                                                               'addition '
+                                                                               '(not '
+                                                                               'in '
+                                                                               'canonical '
+                                                                               'DDI-CDI): '
+                                                                               'the '
+                                                                               'InstanceVariable(s) '
+                                                                               'this '
+                                                                               'Statistics '
+                                                                               'bundle '
+                                                                               'summarizes '
+                                                                               '— '
+                                                                               'the '
+                                                                               'per-bundle '
+                                                                               '"what '
+                                                                               'these '
+                                                                               'numbers '
+                                                                               'describe" '
+                                                                               'link. '
+                                                                               'Used '
+                                                                               '**only** '
+                                                                               'when '
+                                                                               'this '
+                                                                               'Statistics '
+                                                                               'bundle '
+                                                                               'sits '
+                                                                               'inside '
+                                                                               'a '
+                                                                               'StatisticsCollection '
+                                                                               'that '
+                                                                               'indexes '
+                                                                               'more '
+                                                                               'than '
+                                                                               'one '
+                                                                               'variable, '
+                                                                               'to '
+                                                                               'disambiguate '
+                                                                               'which '
+                                                                               'variable '
+                                                                               'each '
+                                                                               'bundle '
+                                                                               'describes. '
+                                                                               'It '
+                                                                               'MUST '
+                                                                               'NOT '
+                                                                               'appear '
+                                                                               'on '
+                                                                               'a '
+                                                                               'Statistics '
+                                                                               'bundle '
+                                                                               'attached '
+                                                                               'at '
+                                                                               'Dataset '
+                                                                               'level '
+                                                                               'via '
+                                                                               '`cdif:statistics`; '
+                                                                               'per-variable '
+                                                                               'stats '
+                                                                               'belong '
+                                                                               'under '
+                                                                               '`schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection` '
+                                                                               '(the '
+                                                                               'direct '
+                                                                               'JSON '
+                                                                               'mapping '
+                                                                               'of '
+                                                                               'the '
+                                                                               'DDI-CDI '
+                                                                               '`InstanceVariable.isDescribedBy` '
+                                                                               'association).',
+                                                                'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                                'minItems': 1,
+                                                                'x-jsonld-id': 'https://w3id.org/cdif/appliesTo'},
+                                             'cdif:hasCategoryStatistics': {'not': {},
+                                                                            'x-jsonld-id': 'https://w3id.org/cdif/hasCategoryStatistics'}},
+                              'required': ['@type', 'cdif:statistic']},
+               'CategoryStatistics': {'title': 'CategoryStatistics',
+                                      'description': 'Statistics for a '
+                                                     'specific Category of '
+                                                     'an instance variable '
+                                                     'within a data set. A '
+                                                     'specialization of '
+                                                     'Statistics: it '
+                                                     'carries every '
+                                                     'Statistics property '
+                                                     'and adds cdif:for, '
+                                                     'the category the '
+                                                     'values are for.',
+                                      'type': 'object',
+                                      'properties': {'@id': {'type': 'string',
+                                                             'description': 'Identifier '
+                                                                            'for '
+                                                                            'this '
+                                                                            'CategoryStatistics '
+                                                                            'node.'},
+                                                     '@type': {'type': 'array',
+                                                               'items': {'type': 'string'},
+                                                               'contains': {'const': 'cdi:CategoryStatistics'},
+                                                               'minItems': 1},
+                                                     'cdif:for': {'description': 'The '
+                                                                                 'category '
+                                                                                 'this '
+                                                                                 'CategoryStatistics '
+                                                                                 'is '
+                                                                                 'for- '
+                                                                                 'a '
+                                                                                 'string, '
+                                                                                 'a '
+                                                                                 'defined '
+                                                                                 'term, '
+                                                                                 'a '
+                                                                                 'skos:Concept, '
+                                                                                 'or '
+                                                                                 'an '
+                                                                                 '@id '
+                                                                                 'reference '
+                                                                                 'to '
+                                                                                 'one.',
+                                                                  '$ref': '#/$defs/cdifConceptOrTermOrString',
+                                                                  'x-jsonld-id': 'https://w3id.org/cdif/for'},
+                                                     'cdif:typeOfStatistic': {'description': 'Controlled-vocabulary '
+                                                                                             'entry '
+                                                                                             'naming '
+                                                                                             'the '
+                                                                                             'kind '
+                                                                                             'of '
+                                                                                             'statistic.',
+                                                                              '$ref': '#/$defs/cdifConceptOrTermOrString',
+                                                                              'x-jsonld-id': 'https://w3id.org/cdif/typeOfStatistic'},
+                                                     'cdif:statistic': {'type': 'array',
+                                                                        'description': 'Per-category '
+                                                                                       'Statistic '
+                                                                                       'value '
+                                                                                       'objects.',
+                                                                        'items': {'$ref': '#/$defs/Statistic'},
+                                                                        'minItems': 1,
+                                                                        'x-jsonld-id': 'https://w3id.org/cdif/statistic'},
+                                                     'cdif:hasWeight': {'description': 'The '
+                                                                                       'InstanceVariable '
+                                                                                       'whose '
+                                                                                       'values '
+                                                                                       'were '
+                                                                                       'used '
+                                                                                       'as '
+                                                                                       'weights, '
+                                                                                       'as '
+                                                                                       'an '
+                                                                                       '@id '
+                                                                                       'reference '
+                                                                                       'to '
+                                                                                       'a '
+                                                                                       'variable '
+                                                                                       'declared '
+                                                                                       'in '
+                                                                                       'schema:variableMeasured.',
+                                                                        '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml',
+                                                                        'x-jsonld-id': 'https://w3id.org/cdif/hasWeight'},
+                                                     'cdif:appliesTo': {'type': 'array',
+                                                                        'description': 'CDIF '
+                                                                                       'addition '
+                                                                                       '(not '
+                                                                                       'in '
+                                                                                       'canonical '
+                                                                                       'DDI-CDI): '
+                                                                                       'the '
+                                                                                       'InstanceVariable(s) '
+                                                                                       'this '
+                                                                                       'CategoryStatistics '
+                                                                                       'summarizes. '
+                                                                                       'As '
+                                                                                       'on '
+                                                                                       'Statistics, '
+                                                                                       'used '
+                                                                                       'only '
+                                                                                       'inside '
+                                                                                       'a '
+                                                                                       'StatisticsCollection '
+                                                                                       'that '
+                                                                                       'indexes '
+                                                                                       'more '
+                                                                                       'than '
+                                                                                       'one '
+                                                                                       'variable.',
+                                                                        'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                                        'minItems': 1,
+                                                                        'x-jsonld-id': 'https://w3id.org/cdif/appliesTo'},
+                                                     'cdif:hasCategoryStatistics': {'not': {},
+                                                                                    'x-jsonld-id': 'https://w3id.org/cdif/hasCategoryStatistics'}},
+                                      'required': ['@type',
+                                                   'cdif:for',
+                                                   'cdif:statistic']},
+               'StatisticsCollection': {'title': 'StatisticsCollection',
+                                        'description': 'Groups one or more '
+                                                       'Statistics or '
+                                                       'CategoryStatistics '
+                                                       'nodes for an '
+                                                       'instance variable. '
+                                                       'A typical use is a '
+                                                       'collection holding '
+                                                       'count / mean / '
+                                                       'stddev Statistics '
+                                                       'for a variable, '
+                                                       'with a '
+                                                       'CategoryStatistics '
+                                                       'for each category '
+                                                       'of its values.',
+                                        'type': 'object',
+                                        'properties': {'@id': {'type': 'string',
+                                                               'description': 'Identifier '
+                                                                              'for '
+                                                                              'this '
+                                                                              'StatisticsCollection '
+                                                                              'node.'},
+                                                       '@type': {'type': 'array',
+                                                                 'items': {'type': 'string'},
+                                                                 'contains': {'const': 'cdi:StatisticsCollection'},
+                                                                 'minItems': 1},
+                                                       'cdif:hasWeight': {'description': 'The '
+                                                                                         'InstanceVariable '
+                                                                                         'whose '
+                                                                                         'values '
+                                                                                         'were '
+                                                                                         'used '
+                                                                                         'as '
+                                                                                         'weights, '
+                                                                                         'as '
+                                                                                         'an '
+                                                                                         '@id '
+                                                                                         'reference '
+                                                                                         'to '
+                                                                                         'a '
+                                                                                         'variable '
+                                                                                         'declared '
+                                                                                         'in '
+                                                                                         'schema:variableMeasured.',
+                                                                          '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml',
+                                                                          'x-jsonld-id': 'https://w3id.org/cdif/hasWeight'},
+                                                       'cdif:hasStatistics': {'type': 'array',
+                                                                              'description': 'Statistics '
+                                                                                             'and '
+                                                                                             'CategoryStatistics '
+                                                                                             'nodes '
+                                                                                             'carried '
+                                                                                             'by '
+                                                                                             'this '
+                                                                                             'collection '
+                                                                                             '(inline '
+                                                                                             'or '
+                                                                                             '@id-ref). '
+                                                                                             'cdif: '
+                                                                                             'namespaced '
+                                                                                             'and '
+                                                                                             'target-suffixed '
+                                                                                             'because '
+                                                                                             'the '
+                                                                                             'DDI-CDI '
+                                                                                             'cdi:has '
+                                                                                             'association '
+                                                                                             'is '
+                                                                                             'polymorphic.',
+                                                                              'items': {'anyOf': [{'$ref': '#/$defs/Statistics'},
+                                                                                                  {'$ref': '#/$defs/CategoryStatistics'},
+                                                                                                  {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}]},
+                                                                              'minItems': 1,
+                                                                              'x-jsonld-id': 'https://w3id.org/cdif/hasStatistics'},
+                                                       'cdif:indexedBy': {'type': 'array',
+                                                                          'description': 'CDIF '
+                                                                                         'addition '
+                                                                                         '(not '
+                                                                                         'in '
+                                                                                         'canonical '
+                                                                                         'DDI-CDI): '
+                                                                                         'the '
+                                                                                         'InstanceVariable(s) '
+                                                                                         'the '
+                                                                                         'contained '
+                                                                                         'Statistics '
+                                                                                         'index '
+                                                                                         '— '
+                                                                                         'the '
+                                                                                         'collection-level '
+                                                                                         'coordinate '
+                                                                                         'space. '
+                                                                                         'Marks '
+                                                                                         'the '
+                                                                                         'collection '
+                                                                                         'as '
+                                                                                         'per-variable-scoped: '
+                                                                                         'a '
+                                                                                         'StatisticsCollection '
+                                                                                         'carrying '
+                                                                                         '`cdif:indexedBy` '
+                                                                                         'MUST '
+                                                                                         'be '
+                                                                                         'attached '
+                                                                                         'via '
+                                                                                         '`schema:variableMeasured[i].cdif:isDescribedByStatisticsCollection` '
+                                                                                         'on '
+                                                                                         'one '
+                                                                                         'of '
+                                                                                         'the '
+                                                                                         'indexed '
+                                                                                         'variables, '
+                                                                                         'NOT '
+                                                                                         'at '
+                                                                                         'Dataset '
+                                                                                         'level '
+                                                                                         'via '
+                                                                                         '`cdif:statistics` '
+                                                                                         '(which '
+                                                                                         'is '
+                                                                                         'reserved '
+                                                                                         'for '
+                                                                                         'genuinely '
+                                                                                         'dataset-scope '
+                                                                                         'aggregates '
+                                                                                         'like '
+                                                                                         'row '
+                                                                                         'count).',
+                                                                          'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                                          'minItems': 1,
+                                                                          'x-jsonld-id': 'https://w3id.org/cdif/indexedBy'}},
+                                        'required': ['@type',
+                                                     'cdif:hasStatistics']},
+               'SkosConcept': {'title': 'SKOS Concept (CDIF '
+                                        'vocabulary-bound term reference)',
+                               'description': 'Vocabulary-bound term '
+                                              'reference. CDIF policy '
+                                              'implements the DDI-CDI '
+                                              'ControlledVocabularyEntry / '
+                                              'PairedControlledVocabularyEntry '
+                                              'concept as a skos:Concept '
+                                              'from the skosProperties '
+                                              'building block. Under the '
+                                              'union-type-policy a Concept '
+                                              'value MUST be a '
+                                              'controlled-vocabulary term '
+                                              '— either an @id-only '
+                                              'reference into a known '
+                                              'scheme, a structured '
+                                              'schema:DefinedTerm, or a '
+                                              'full inline skos:Concept '
+                                              'node. Plain strings are NOT '
+                                              'permitted because '
+                                              'vocabulary identity cannot '
+                                              'be recovered from an '
+                                              'unscoped string label.',
+                               'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                         {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml'},
+                                         {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml'}]}},
+     'x-jsonld-prefixes': {'schema': 'http://schema.org/',
+                           'cdi': 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/',
+                           'cdif': 'https://w3id.org/cdif/'},
+     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.cdifDataType.cdifStatistics',
+                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',
+                            'version': '0.1',
+                            'dateOfLastChange': '2026-12-14'},
+     '$id': 'file:///github/workspace/build/annotated/bbr/metadata/cdifDataType/cdifStatistics/schema.yaml'}
+
+On instance:
+    {'@context': {'schema': 'http://schema.org/',
+                  'cdi': 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/',
+                  'cdif': 'https://w3id.org/cdif/',
+                  'ex': 'https://example.org/'},
+     '@id': 'ex:stats/temperature-mean',
+     '@type': ['cdi:Statistics'],
+     'cdif:typeOfStatistic': {'@type': ['schema:DefinedTerm'],
+                              'schema:name': 'arithmetic mean',
+                              'schema:identifier': 'https://example.org/vocab/stat-types/mean',
+                              'schema:inDefinedTermSet': 'https://example.org/vocab/stat-types'},
+     'cdif:appliesTo': [{'@id': 'ex:var-temperature'}],
+     'cdif:hasWeight': {'@id': 'ex:var-sample-weight'},
+     'cdif:statistic': [{'cdif:computationBase': 'ValidOnly',
+                         'cdif:content': 12.43,
+                         'cdif:typeOfNumericValue': 'double',
+                         'cdif:isWeighted': True},
+                        {'cdif:computationBase': 'Total',
+                         'cdif:content': 12.1,
+                         'cdif:typeOfNumericValue': 'double',
+                         'cdif:isWeighted': False}],
+     'cdif:hasCategoryStatistics': [{'@type': ['cdi:CategoryStatistics'],
+                                     'cdif:typeOfStatistic': 'mean',
+                                     'cdif:for': {'@id': 'ex:category/surface'},
+                                     'cdif:statistic': [{'cdif:computationBase': 'ValidOnly',
+                                                         'cdif:content': 15.81,
+                                                         'cdif:isWeighted': True}]}]}
+=== End JSON Schema ===
+
+=== SHACL ===
+Validation result for _sources/cdifDataType/cdifStatistics/rules.shacl: 1 violation
+
+** Validation error **
+Violation (sh:MaxCountConstraintComponent):
+  Source shape: cdifd:cdifNoNestedCategoryStatisticsShape/sh:property (path cdif:hasCategoryStatistics)
+  Focus node: <https://example.org/stats/temperature-mean>
+  Result path: cdif:hasCategoryStatistics
+  Message: cdif:hasCategoryStatistics is no longer a property of cdi:Statistics. Put each cdi:CategoryStatistics in the cdif:hasStatistics array of the cdi:StatisticsCollection, beside the Statistics.
+Focus nodes for _sources/cdifDataType/cdifStatistics/rules.shacl:
+ - Shape cdifd:cdifCategoryStatisticShape: <https://example.org/stats/temperature-mean>/cdif:hasCategoryStatistics
+ - Shape cdifd:cdifNoNestedCategoryStatisticsShape: <https://example.org/stats/temperature-mean>
+ - Shape cdifd:cdifStatisticsCollectionShape: *none*
+ - Shape cdifd:cdifStatisticsShape: <https://example.org/stats/temperature-mean>
+
+Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:
+ - Shape _:cbdda60e0f4ba24324x0: *none*
+ - Shape _:cbdda60e0f4ba24324x10: *none*
+ - Shape _:cbdda60e0f4ba24324x12: *none*
+ - Shape _:cbdda60e0f4ba24324x1: *none*
+ - Shape _:cbdda60e0f4ba24324x2: *none*
+ - Shape _:cbdda60e0f4ba24324x3: *none*
+ - Shape _:cbdda60e0f4ba24324x5: *none*
+ - Shape _:cbdda60e0f4ba24324x7: *none*
+ - Shape _:cbdda60e0f4ba24324x9: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape: *none*
+
+Validation result for _sources/schemaorgProperties/identifier/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:
+ - Shape _:cb79bfa50ec4f98ec2x0: *none*
+ - Shape _:cb79bfa50ec4f98ec2x12: *none*
+ - Shape _:cb79bfa50ec4f98ec2x14: *none*
+ - Shape _:cb79bfa50ec4f98ec2x16: *none*
+ - Shape _:cb79bfa50ec4f98ec2x1: *none*
+ - Shape _:cb79bfa50ec4f98ec2x28: *none*
+ - Shape _:cb79bfa50ec4f98ec2x29: *none*
+ - Shape _:cb79bfa50ec4f98ec2x4: *none*
+ - Shape _:cb79bfa50ec4f98ec2x5: *none*
+ - Shape _:cb79bfa50ec4f98ec2x6: *none*
+ - Shape _:cb79bfa50ec4f98ec2x7: *none*
+ - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*
+ - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierShape: *none*
+ - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierTypeTermShape: *none*
+ - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*
+ - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:PropertyIDUriShouldBeIRIShape: *none*
+
+Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results
+Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:
+ - Shape _:cbe1526ea59371c7e7x0: *none*
+ - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:ConceptShape: *none*
+ - Shape cdifd:conceptBroaderNotSelfShape: *none*
+ - Shape cdifd:prefLabelUniqueLangShape: *none*
+
+=== End SHACL ===
+

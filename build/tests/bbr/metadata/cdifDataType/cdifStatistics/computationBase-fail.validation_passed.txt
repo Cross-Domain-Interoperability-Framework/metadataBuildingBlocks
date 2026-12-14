@@ -13,7 +13,7 @@ Output Turtle computationBase-fail.ttl created
 === JSON Schema ===
 
 ** Validation error **
-ValidationError: {'@context': {'schema': 'http://schema.org/', 'cdi': 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/', 'cdif': 'https://w3id.org/cdif/', 'ex': 'https://example.org/'}, '@id': 'ex:stats/temperature-mean', '@type': ['cdi:Statistics'], 'cdif:typeOfStatistic': {'@type': ['schema:DefinedTerm'], 'schema:name': 'arithmetic mean', 'schema:identifier': 'https://example.org/vocab/stat-types/mean', 'schema:inDefinedTermSet': 'https://example.org/vocab/stat-types'}, 'cdif:appliesTo': [{'@id': 'ex:var-temperature'}], 'cdif:hasWeight': {'@id': 'ex:var-sample-weight'}, 'cdif:statistic': [{'cdif:computationBase': 'Mean', 'cdif:content': 12.43, 'cdif:typeOfNumericValue': 'double', 'cdif:isWeighted': True}, {'cdif:computationBase': 'Total', 'cdif:content': 12.1, 'cdif:typeOfNumericValue': 'double', 'cdif:isWeighted': False}], 'cdif:hasCategoryStatistics': [{'@type': ['cdi:CategoryStatistics'], 'cdif:typeOfStatistic': {'@type': ['schema:DefinedTerm'], 'schema:name': 'Mean', 'schema:termCode': 'mean', 'schema:inDefinedTermSet': 'https://ddialliance.org/vocab/statistic-types'}, 'cdif:for': {'@type': ['schema:DefinedTerm'], '@id': 'ex:category/surface', 'schema:name': 'surface', 'schema:description': 'Surface samples (depth < 10 m)'}, 'cdif:statistic': [{'cdif:computationBase': 'ValidOnly', 'cdif:content': 15.81, 'cdif:isWeighted': True}]}, {'@type': ['cdi:CategoryStatistics'], 'cdif:typeOfStatistic': {'@type': ['schema:DefinedTerm'], 'schema:name': 'Mean', 'schema:termCode': 'mean', 'schema:inDefinedTermSet': 'https://ddialliance.org/vocab/statistic-types'}, 'cdif:for': {'@id': 'ex:category/deep'}, 'cdif:statistic': [{'cdif:computationBase': 'ValidOnly', 'cdif:content': 10.07, 'cdif:isWeighted': True}]}]} is not valid under any of the given schemas
+ValidationError: {'@context': {'schema': 'http://schema.org/', 'cdi': 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/', 'cdif': 'https://w3id.org/cdif/', 'ex': 'https://example.org/'}, '@id': 'ex:stats/temperature-mean', '@type': ['cdi:Statistics'], 'cdif:typeOfStatistic': {'@type': ['schema:DefinedTerm'], 'schema:name': 'arithmetic mean', 'schema:identifier': 'https://example.org/vocab/stat-types/mean', 'schema:inDefinedTermSet': 'https://example.org/vocab/stat-types'}, 'cdif:appliesTo': [{'@id': 'ex:var-temperature'}], 'cdif:hasWeight': {'@id': 'ex:var-sample-weight'}, 'cdif:statistic': [{'cdif:computationBase': 'Mean', 'cdif:content': 12.43, 'cdif:typeOfNumericValue': 'double', 'cdif:isWeighted': True}, {'cdif:computationBase': 'Total', 'cdif:content': 12.1, 'cdif:typeOfNumericValue': 'double', 'cdif:isWeighted': False}]} is not valid under any of the given schemas
 
 Failed validating 'anyOf' in schema:
     {'$schema': 'https://json-schema.org/draft/2020-12/schema',
@@ -21,19 +21,21 @@ Failed validating 'anyOf' in schema:
      'description': 'CDIF profile of the DDI-CDI Statistics / '
                     'CategoryStatistics / StatisticsCollection classes '
                     '(2026-03 model). A Statistics node carries one or '
-                    'more Statistic value objects; CategoryStatistics '
-                    'carries per-category results; a StatisticsCollection '
-                    'groups Statistics nodes. The root validates any of '
-                    'the three. CDIF divergences from canonical DDI-CDI: '
-                    'properties valued by InternationalString / '
-                    'LabelForDisplay / ObjectName are simplified to plain '
-                    'strings and carried under the cdif: namespace '
-                    '(cdif:descriptiveText, cdif:definition, '
-                    'cdif:displayLabel; a name is schema:name); the '
-                    'polymorphic cdi:has association is split into '
-                    'target-specific cdif:has_* keys; cdif:appliesTo and '
-                    'cdif:indexedBy are CDIF additions (not present in the '
-                    'canonical model) that link statistics to the '
+                    'more Statistic value objects; a CategoryStatistics is '
+                    'a Statistics for one category, with every Statistics '
+                    'property plus cdif:for; a StatisticsCollection groups '
+                    'Statistics and CategoryStatistics nodes. The root '
+                    'validates any of the three. CDIF divergences from '
+                    'canonical DDI-CDI: properties valued by '
+                    'InternationalString / LabelForDisplay / ObjectName '
+                    'are simplified to plain strings and carried under the '
+                    'cdif: namespace (cdif:descriptiveText, '
+                    'cdif:definition, cdif:displayLabel; a name is '
+                    'schema:name); the polymorphic cdi:has association '
+                    'from a StatisticsCollection is carried as '
+                    'cdif:hasStatistics; cdif:appliesTo and cdif:indexedBy '
+                    'are CDIF additions (not present in the canonical '
+                    'model) that link statistics to the '
                     'InstanceVariable(s) they describe.',
      'type': 'object',
      'anyOf': [{'$ref': '#/$defs/Statistics'},
@@ -121,9 +123,12 @@ Failed validating 'anyOf' in schema:
                               'description': 'A named bundle of one or '
                                              'more Statistic value objects '
                                              'for an instance variable, '
-                                             'optionally weighted, '
-                                             'optionally broken down by '
-                                             'Category.',
+                                             'optionally weighted. A '
+                                             'per-category result is a '
+                                             'CategoryStatistics, a '
+                                             'sibling of this node in the '
+                                             'same StatisticsCollection, '
+                                             'not a property of it.',
                               'type': 'object',
                               'properties': {'@id': {'type': 'string',
                                                      'description': 'Identifier '
@@ -277,35 +282,21 @@ Failed validating 'anyOf' in schema:
                                                                 'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
                                                                 'minItems': 1,
                                                                 'x-jsonld-id': 'https://w3id.org/cdif/appliesTo'},
-                                             'cdif:hasCategoryStatistics': {'type': 'array',
-                                                                            'description': 'CategoryStatistics '
-                                                                                           'entries '
-                                                                                           'breaking '
-                                                                                           'this '
-                                                                                           'Statistics '
-                                                                                           'bundle '
-                                                                                           'down '
-                                                                                           'by '
-                                                                                           'Category. '
-                                                                                           'cdif: '
-                                                                                           'namespaced '
-                                                                                           'and '
-                                                                                           'target-suffixed '
-                                                                                           'because '
-                                                                                           'the '
-                                                                                           'DDI-CDI '
-                                                                                           'cdi:has '
-                                                                                           'association '
-                                                                                           'is '
-                                                                                           'polymorphic.',
-                                                                            'items': {'$ref': '#/$defs/CategoryStatistics'},
+                                             'cdif:hasCategoryStatistics': {'not': {},
                                                                             'x-jsonld-id': 'https://w3id.org/cdif/hasCategoryStatistics'}},
                               'required': ['@type', 'cdif:statistic']},
                'CategoryStatistics': {'title': 'CategoryStatistics',
                                       'description': 'Statistics for a '
                                                      'specific Category of '
                                                      'an instance variable '
-                                                     'within a data set.',
+                                                     'within a data set. A '
+                                                     'specialization of '
+                                                     'Statistics: it '
+                                                     'carries every '
+                                                     'Statistics property '
+                                                     'and adds cdif:for, '
+                                                     'the category the '
+                                                     'values are for.',
                                       'type': 'object',
                                       'properties': {'@id': {'type': 'string',
                                                              'description': 'Identifier '
@@ -322,7 +313,7 @@ Failed validating 'anyOf' in schema:
                                                                                  'this '
                                                                                  'CategoryStatistics '
                                                                                  'is '
-                                                                                 'for: '
+                                                                                 'for- '
                                                                                  'a '
                                                                                  'string, '
                                                                                  'a '
@@ -374,22 +365,56 @@ Failed validating 'anyOf' in schema:
                                                                                        'in '
                                                                                        'schema:variableMeasured.',
                                                                         '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml',
-                                                                        'x-jsonld-id': 'https://w3id.org/cdif/hasWeight'}},
+                                                                        'x-jsonld-id': 'https://w3id.org/cdif/hasWeight'},
+                                                     'cdif:appliesTo': {'type': 'array',
+                                                                        'description': 'CDIF '
+                                                                                       'addition '
+                                                                                       '(not '
+                                                                                       'in '
+                                                                                       'canonical '
+                                                                                       'DDI-CDI): '
+                                                                                       'the '
+                                                                                       'InstanceVariable(s) '
+                                                                                       'this '
+                                                                                       'CategoryStatistics '
+                                                                                       'summarizes. '
+                                                                                       'As '
+                                                                                       'on '
+                                                                                       'Statistics, '
+                                                                                       'used '
+                                                                                       'only '
+                                                                                       'inside '
+                                                                                       'a '
+                                                                                       'StatisticsCollection '
+                                                                                       'that '
+                                                                                       'indexes '
+                                                                                       'more '
+                                                                                       'than '
+                                                                                       'one '
+                                                                                       'variable.',
+                                                                        'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                                        'minItems': 1,
+                                                                        'x-jsonld-id': 'https://w3id.org/cdif/appliesTo'},
+                                                     'cdif:hasCategoryStatistics': {'not': {},
+                                                                                    'x-jsonld-id': 'https://w3id.org/cdif/hasCategoryStatistics'}},
                                       'required': ['@type',
                                                    'cdif:for',
                                                    'cdif:statistic']},
                'StatisticsCollection': {'title': 'StatisticsCollection',
                                         'description': 'Groups one or more '
-                                                       'Statistics nodes '
-                                                       'for an instance '
-                                                       'variable. A '
-                                                       'typical use is a '
-                                                       'dataset-level '
+                                                       'Statistics or '
+                                                       'CategoryStatistics '
+                                                       'nodes for an '
+                                                       'instance variable. '
+                                                       'A typical use is a '
                                                        'collection holding '
-                                                       'row-count / mean / '
+                                                       'count / mean / '
                                                        'stddev Statistics '
-                                                       'for each measured '
-                                                       'variable.',
+                                                       'for a variable, '
+                                                       'with a '
+                                                       'CategoryStatistics '
+                                                       'for each category '
+                                                       'of its values.',
                                         'type': 'object',
                                         'properties': {'@id': {'type': 'string',
                                                                'description': 'Identifier '
@@ -423,6 +448,8 @@ Failed validating 'anyOf' in schema:
                                                                           'x-jsonld-id': 'https://w3id.org/cdif/hasWeight'},
                                                        'cdif:hasStatistics': {'type': 'array',
                                                                               'description': 'Statistics '
+                                                                                             'and '
+                                                                                             'CategoryStatistics '
                                                                                              'nodes '
                                                                                              'carried '
                                                                                              'by '
@@ -443,6 +470,7 @@ Failed validating 'anyOf' in schema:
                                                                                              'is '
                                                                                              'polymorphic.',
                                                                               'items': {'anyOf': [{'$ref': '#/$defs/Statistics'},
+                                                                                                  {'$ref': '#/$defs/CategoryStatistics'},
                                                                                                   {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}]},
                                                                               'minItems': 1,
                                                                               'x-jsonld-id': 'https://w3id.org/cdif/hasStatistics'},
@@ -560,39 +588,14 @@ On instance:
                         {'cdif:computationBase': 'Total',
                          'cdif:content': 12.1,
                          'cdif:typeOfNumericValue': 'double',
-                         'cdif:isWeighted': False}],
-     'cdif:hasCategoryStatistics': [{'@type': ['cdi:CategoryStatistics'],
-                                     'cdif:typeOfStatistic': {'@type': ['schema:DefinedTerm'],
-                                                              'schema:name': 'Mean',
-                                                              'schema:termCode': 'mean',
-                                                              'schema:inDefinedTermSet': 'https://ddialliance.org/vocab/statistic-types'},
-                                     'cdif:for': {'@type': ['schema:DefinedTerm'],
-                                                  '@id': 'ex:category/surface',
-                                                  'schema:name': 'surface',
-                                                  'schema:description': 'Surface '
-                                                                        'samples '
-                                                                        '(depth '
-                                                                        '< '
-                                                                        '10 '
-                                                                        'm)'},
-                                     'cdif:statistic': [{'cdif:computationBase': 'ValidOnly',
-                                                         'cdif:content': 15.81,
-                                                         'cdif:isWeighted': True}]},
-                                    {'@type': ['cdi:CategoryStatistics'],
-                                     'cdif:typeOfStatistic': {'@type': ['schema:DefinedTerm'],
-                                                              'schema:name': 'Mean',
-                                                              'schema:termCode': 'mean',
-                                                              'schema:inDefinedTermSet': 'https://ddialliance.org/vocab/statistic-types'},
-                                     'cdif:for': {'@id': 'ex:category/deep'},
-                                     'cdif:statistic': [{'cdif:computationBase': 'ValidOnly',
-                                                         'cdif:content': 10.07,
-                                                         'cdif:isWeighted': True}]}]}
+                         'cdif:isWeighted': False}]}
 === End JSON Schema ===
 
 === SHACL ===
 Validation result for _sources/cdifDataType/cdifStatistics/rules.shacl: no results
 Focus nodes for _sources/cdifDataType/cdifStatistics/rules.shacl:
- - Shape cdifd:cdifCategoryStatisticShape: <https://example.org/stats/temperature-mean>/cdif:hasCategoryStatistics,<https://example.org/stats/temperature-mean>/cdif:hasCategoryStatistics
+ - Shape cdifd:cdifCategoryStatisticShape: *none*
+ - Shape cdifd:cdifNoNestedCategoryStatisticsShape: *none*
  - Shape cdifd:cdifStatisticsCollectionShape: *none*
  - Shape cdifd:cdifStatisticsShape: <https://example.org/stats/temperature-mean>
 

@@ -7710,35 +7710,33 @@ its own cdif:hasPhysicalMapping.
                 "cdif:isWeighted": false,
                 "cdif:typeOfNumericValue": "decimal"
               }
+            ]
+          },
+          {
+            "@id": "ex:catstat/tavg-byMonth-jan",
+            "@type": [
+              "cdi:CategoryStatistics"
             ],
-            "cdif:hasCategoryStatistics": [
+            "cdif:for": {
+              "@type": [
+                "schema:DefinedTerm"
+              ],
+              "schema:name": "January",
+              "schema:description": "Observations in calendar month January."
+            },
+            "cdif:typeOfStatistic": {
+              "@type": [
+                "schema:DefinedTerm"
+              ],
+              "schema:name": "Mean",
+              "schema:termCode": "mean"
+            },
+            "cdif:statistic": [
               {
-                "@id": "ex:catstat/tavg-byMonth-jan",
-                "@type": [
-                  "cdi:CategoryStatistics"
-                ],
-                "cdif:for": {
-                  "@type": [
-                    "schema:DefinedTerm"
-                  ],
-                  "schema:name": "January",
-                  "schema:description": "Observations in calendar month January."
-                },
-                "cdif:typeOfStatistic": {
-                  "@type": [
-                    "schema:DefinedTerm"
-                  ],
-                  "schema:name": "Mean",
-                  "schema:termCode": "mean"
-                },
-                "cdif:statistic": [
-                  {
-                    "cdif:computationBase": "ValidOnly",
-                    "cdif:content": -3.2,
-                    "cdif:isWeighted": false,
-                    "cdif:typeOfNumericValue": "decimal"
-                  }
-                ]
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": -3.2,
+                "cdif:isWeighted": false,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           },
@@ -8637,35 +8635,33 @@ its own cdif:hasPhysicalMapping.
                 "cdif:isWeighted": false,
                 "cdif:typeOfNumericValue": "decimal"
               }
+            ]
+          },
+          {
+            "@id": "ex:catstat/tavg-byMonth-jan",
+            "@type": [
+              "cdi:CategoryStatistics"
             ],
-            "cdif:hasCategoryStatistics": [
+            "cdif:for": {
+              "@type": [
+                "schema:DefinedTerm"
+              ],
+              "schema:name": "January",
+              "schema:description": "Observations in calendar month January."
+            },
+            "cdif:typeOfStatistic": {
+              "@type": [
+                "schema:DefinedTerm"
+              ],
+              "schema:name": "Mean",
+              "schema:termCode": "mean"
+            },
+            "cdif:statistic": [
               {
-                "@id": "ex:catstat/tavg-byMonth-jan",
-                "@type": [
-                  "cdi:CategoryStatistics"
-                ],
-                "cdif:for": {
-                  "@type": [
-                    "schema:DefinedTerm"
-                  ],
-                  "schema:name": "January",
-                  "schema:description": "Observations in calendar month January."
-                },
-                "cdif:typeOfStatistic": {
-                  "@type": [
-                    "schema:DefinedTerm"
-                  ],
-                  "schema:name": "Mean",
-                  "schema:termCode": "mean"
-                },
-                "cdif:statistic": [
-                  {
-                    "cdif:computationBase": "ValidOnly",
-                    "cdif:content": -3.2,
-                    "cdif:isWeighted": false,
-                    "cdif:typeOfNumericValue": "decimal"
-                  }
-                ]
+                "cdif:computationBase": "ValidOnly",
+                "cdif:content": -3.2,
+                "cdif:isWeighted": false,
+                "cdif:typeOfNumericValue": "decimal"
               }
             ]
           },
@@ -9171,7 +9167,8 @@ its own cdif:hasPhysicalMapping.
     dqv:value "0.998" .
 
 <https://example.org/statcoll/tavg> a cdi:StatisticsCollection ;
-    cdif:hasStatistics <https://example.org/stats/tavg-count>,
+    cdif:hasStatistics <https://example.org/catstat/tavg-byMonth-jan>,
+        <https://example.org/stats/tavg-count>,
         <https://example.org/stats/tavg-meanstddev> ;
     cdif:hasWeight <https://example.org/var/dailyMeanTemperature> .
 
@@ -9186,7 +9183,6 @@ its own cdif:hasPhysicalMapping.
             schema1:termCode "count" ] .
 
 <https://example.org/stats/tavg-count> a cdi:Statistics ;
-    cdif:hasCategoryStatistics <https://example.org/catstat/tavg-byMonth-jan> ;
     cdif:statistic [ cdif:computationBase "ValidOnly" ;
             cdif:content 366 ;
             cdif:isWeighted false ;

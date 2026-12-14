@@ -442,87 +442,85 @@ referencing the code-list concept).
             "cdif:content": 26882,
             "cdif:typeOfNumericValue": "decimal"
           }
+        ]
+      },
+      {
+        "@type": [
+          "cdi:CategoryStatistics"
         ],
-        "cdif:hasCategoryStatistics": [
+        "cdif:for": {
+          "@id": "mics:codelist/HH14-language/1"
+        },
+        "cdif:typeOfStatistic": "frequency",
+        "cdif:statistic": [
           {
-            "@type": [
-              "cdi:CategoryStatistics"
-            ],
-            "cdif:for": {
-              "@id": "mics:codelist/HH14-language/1"
-            },
-            "cdif:typeOfStatistic": "frequency",
-            "cdif:statistic": [
-              {
-                "cdif:computationBase": "ValidOnly",
-                "cdif:content": 108,
-                "cdif:typeOfNumericValue": "decimal"
-              }
-            ]
-          },
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 108,
+            "cdif:typeOfNumericValue": "decimal"
+          }
+        ]
+      },
+      {
+        "@type": [
+          "cdi:CategoryStatistics"
+        ],
+        "cdif:for": {
+          "@id": "mics:codelist/HH14-language/2"
+        },
+        "cdif:typeOfStatistic": "frequency",
+        "cdif:statistic": [
           {
-            "@type": [
-              "cdi:CategoryStatistics"
-            ],
-            "cdif:for": {
-              "@id": "mics:codelist/HH14-language/2"
-            },
-            "cdif:typeOfStatistic": "frequency",
-            "cdif:statistic": [
-              {
-                "cdif:computationBase": "ValidOnly",
-                "cdif:content": 21497,
-                "cdif:typeOfNumericValue": "decimal"
-              }
-            ]
-          },
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 21497,
+            "cdif:typeOfNumericValue": "decimal"
+          }
+        ]
+      },
+      {
+        "@type": [
+          "cdi:CategoryStatistics"
+        ],
+        "cdif:for": {
+          "@id": "mics:codelist/HH14-language/3"
+        },
+        "cdif:typeOfStatistic": "frequency",
+        "cdif:statistic": [
           {
-            "@type": [
-              "cdi:CategoryStatistics"
-            ],
-            "cdif:for": {
-              "@id": "mics:codelist/HH14-language/3"
-            },
-            "cdif:typeOfStatistic": "frequency",
-            "cdif:statistic": [
-              {
-                "cdif:computationBase": "ValidOnly",
-                "cdif:content": 3739,
-                "cdif:typeOfNumericValue": "decimal"
-              }
-            ]
-          },
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 3739,
+            "cdif:typeOfNumericValue": "decimal"
+          }
+        ]
+      },
+      {
+        "@type": [
+          "cdi:CategoryStatistics"
+        ],
+        "cdif:for": {
+          "@id": "mics:codelist/HH14-language/4"
+        },
+        "cdif:typeOfStatistic": "frequency",
+        "cdif:statistic": [
           {
-            "@type": [
-              "cdi:CategoryStatistics"
-            ],
-            "cdif:for": {
-              "@id": "mics:codelist/HH14-language/4"
-            },
-            "cdif:typeOfStatistic": "frequency",
-            "cdif:statistic": [
-              {
-                "cdif:computationBase": "ValidOnly",
-                "cdif:content": 75,
-                "cdif:typeOfNumericValue": "decimal"
-              }
-            ]
-          },
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 75,
+            "cdif:typeOfNumericValue": "decimal"
+          }
+        ]
+      },
+      {
+        "@type": [
+          "cdi:CategoryStatistics"
+        ],
+        "cdif:for": {
+          "@id": "mics:codelist/HH14-missing/sysmiss"
+        },
+        "cdif:typeOfStatistic": "frequency",
+        "cdif:statistic": [
           {
-            "@type": [
-              "cdi:CategoryStatistics"
-            ],
-            "cdif:for": {
-              "@id": "mics:codelist/HH14-missing/sysmiss"
-            },
-            "cdif:typeOfStatistic": "frequency",
-            "cdif:statistic": [
-              {
-                "cdif:computationBase": "MissingOnly",
-                "cdif:content": 1463,
-                "cdif:typeOfNumericValue": "decimal"
-              }
-            ]
+            "cdif:computationBase": "MissingOnly",
+            "cdif:content": 1463,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ]
       }
@@ -681,87 +679,85 @@ referencing the code-list concept).
             "cdif:content": 26882,
             "cdif:typeOfNumericValue": "decimal"
           }
+        ]
+      },
+      {
+        "@type": [
+          "cdi:CategoryStatistics"
         ],
-        "cdif:hasCategoryStatistics": [
+        "cdif:for": {
+          "@id": "mics:codelist/HH14-language/1"
+        },
+        "cdif:typeOfStatistic": "frequency",
+        "cdif:statistic": [
           {
-            "@type": [
-              "cdi:CategoryStatistics"
-            ],
-            "cdif:for": {
-              "@id": "mics:codelist/HH14-language/1"
-            },
-            "cdif:typeOfStatistic": "frequency",
-            "cdif:statistic": [
-              {
-                "cdif:computationBase": "ValidOnly",
-                "cdif:content": 108,
-                "cdif:typeOfNumericValue": "decimal"
-              }
-            ]
-          },
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 108,
+            "cdif:typeOfNumericValue": "decimal"
+          }
+        ]
+      },
+      {
+        "@type": [
+          "cdi:CategoryStatistics"
+        ],
+        "cdif:for": {
+          "@id": "mics:codelist/HH14-language/2"
+        },
+        "cdif:typeOfStatistic": "frequency",
+        "cdif:statistic": [
           {
-            "@type": [
-              "cdi:CategoryStatistics"
-            ],
-            "cdif:for": {
-              "@id": "mics:codelist/HH14-language/2"
-            },
-            "cdif:typeOfStatistic": "frequency",
-            "cdif:statistic": [
-              {
-                "cdif:computationBase": "ValidOnly",
-                "cdif:content": 21497,
-                "cdif:typeOfNumericValue": "decimal"
-              }
-            ]
-          },
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 21497,
+            "cdif:typeOfNumericValue": "decimal"
+          }
+        ]
+      },
+      {
+        "@type": [
+          "cdi:CategoryStatistics"
+        ],
+        "cdif:for": {
+          "@id": "mics:codelist/HH14-language/3"
+        },
+        "cdif:typeOfStatistic": "frequency",
+        "cdif:statistic": [
           {
-            "@type": [
-              "cdi:CategoryStatistics"
-            ],
-            "cdif:for": {
-              "@id": "mics:codelist/HH14-language/3"
-            },
-            "cdif:typeOfStatistic": "frequency",
-            "cdif:statistic": [
-              {
-                "cdif:computationBase": "ValidOnly",
-                "cdif:content": 3739,
-                "cdif:typeOfNumericValue": "decimal"
-              }
-            ]
-          },
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 3739,
+            "cdif:typeOfNumericValue": "decimal"
+          }
+        ]
+      },
+      {
+        "@type": [
+          "cdi:CategoryStatistics"
+        ],
+        "cdif:for": {
+          "@id": "mics:codelist/HH14-language/4"
+        },
+        "cdif:typeOfStatistic": "frequency",
+        "cdif:statistic": [
           {
-            "@type": [
-              "cdi:CategoryStatistics"
-            ],
-            "cdif:for": {
-              "@id": "mics:codelist/HH14-language/4"
-            },
-            "cdif:typeOfStatistic": "frequency",
-            "cdif:statistic": [
-              {
-                "cdif:computationBase": "ValidOnly",
-                "cdif:content": 75,
-                "cdif:typeOfNumericValue": "decimal"
-              }
-            ]
-          },
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 75,
+            "cdif:typeOfNumericValue": "decimal"
+          }
+        ]
+      },
+      {
+        "@type": [
+          "cdi:CategoryStatistics"
+        ],
+        "cdif:for": {
+          "@id": "mics:codelist/HH14-missing/sysmiss"
+        },
+        "cdif:typeOfStatistic": "frequency",
+        "cdif:statistic": [
           {
-            "@type": [
-              "cdi:CategoryStatistics"
-            ],
-            "cdif:for": {
-              "@id": "mics:codelist/HH14-missing/sysmiss"
-            },
-            "cdif:typeOfStatistic": "frequency",
-            "cdif:statistic": [
-              {
-                "cdif:computationBase": "MissingOnly",
-                "cdif:content": 1463,
-                "cdif:typeOfNumericValue": "decimal"
-              }
-            ]
+            "cdif:computationBase": "MissingOnly",
+            "cdif:content": 1463,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ]
       }
@@ -798,26 +794,7 @@ referencing the code-list concept).
     cdif:references <https://example.org/mics/mwi2019/codelist/HH14-missing> .
 
 <https://example.org/mics/mwi2019/var/HH14/statistics> a cdi:StatisticsCollection ;
-    cdif:hasStatistics <https://example.org/mics/mwi2019/var/HH14/statistics/count>,
-        <https://example.org/mics/mwi2019/var/HH14/statistics/frequencies>,
-        <https://example.org/mics/mwi2019/var/HH14/statistics/maximum>,
-        <https://example.org/mics/mwi2019/var/HH14/statistics/minimum> ;
-    cdif:indexedBy <https://example.org/mics/mwi2019/var/HH14> .
-
-<https://example.org/mics/mwi2019/var/HH14/statistics/count> a cdi:Statistics ;
-    cdif:statistic [ cdif:computationBase "MissingOnly" ;
-            cdif:content 1463 ;
-            cdif:typeOfNumericValue "decimal" ],
-        [ cdif:computationBase "Total" ;
-            cdif:content 26882 ;
-            cdif:typeOfNumericValue "decimal" ],
-        [ cdif:computationBase "ValidOnly" ;
-            cdif:content 25419 ;
-            cdif:typeOfNumericValue "decimal" ] ;
-    cdif:typeOfStatistic "count" .
-
-<https://example.org/mics/mwi2019/var/HH14/statistics/frequencies> a cdi:Statistics ;
-    cdif:hasCategoryStatistics [ a cdi:CategoryStatistics ;
+    cdif:hasStatistics [ a cdi:CategoryStatistics ;
             cdif:for <https://example.org/mics/mwi2019/codelist/HH14-language/1> ;
             cdif:statistic [ cdif:computationBase "ValidOnly" ;
                     cdif:content 108 ;
@@ -846,7 +823,26 @@ referencing the code-list concept).
             cdif:statistic [ cdif:computationBase "MissingOnly" ;
                     cdif:content 1463 ;
                     cdif:typeOfNumericValue "decimal" ] ;
-            cdif:typeOfStatistic "frequency" ] ;
+            cdif:typeOfStatistic "frequency" ],
+        <https://example.org/mics/mwi2019/var/HH14/statistics/count>,
+        <https://example.org/mics/mwi2019/var/HH14/statistics/frequencies>,
+        <https://example.org/mics/mwi2019/var/HH14/statistics/maximum>,
+        <https://example.org/mics/mwi2019/var/HH14/statistics/minimum> ;
+    cdif:indexedBy <https://example.org/mics/mwi2019/var/HH14> .
+
+<https://example.org/mics/mwi2019/var/HH14/statistics/count> a cdi:Statistics ;
+    cdif:statistic [ cdif:computationBase "MissingOnly" ;
+            cdif:content 1463 ;
+            cdif:typeOfNumericValue "decimal" ],
+        [ cdif:computationBase "Total" ;
+            cdif:content 26882 ;
+            cdif:typeOfNumericValue "decimal" ],
+        [ cdif:computationBase "ValidOnly" ;
+            cdif:content 25419 ;
+            cdif:typeOfNumericValue "decimal" ] ;
+    cdif:typeOfStatistic "count" .
+
+<https://example.org/mics/mwi2019/var/HH14/statistics/frequencies> a cdi:Statistics ;
     cdif:statistic [ cdif:computationBase "Total" ;
             cdif:content 26882 ;
             cdif:typeOfNumericValue "decimal" ] ;
@@ -997,39 +993,37 @@ valid count (26882).
             "cdif:content": 26882,
             "cdif:typeOfNumericValue": "decimal"
           }
+        ]
+      },
+      {
+        "@type": [
+          "cdi:CategoryStatistics"
         ],
-        "cdif:hasCategoryStatistics": [
+        "cdif:for": {
+          "@id": "mics:codelist/HH6-area/1"
+        },
+        "cdif:typeOfStatistic": "frequency",
+        "cdif:statistic": [
           {
-            "@type": [
-              "cdi:CategoryStatistics"
-            ],
-            "cdif:for": {
-              "@id": "mics:codelist/HH6-area/1"
-            },
-            "cdif:typeOfStatistic": "frequency",
-            "cdif:statistic": [
-              {
-                "cdif:computationBase": "ValidOnly",
-                "cdif:content": 3936,
-                "cdif:typeOfNumericValue": "decimal"
-              }
-            ]
-          },
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 3936,
+            "cdif:typeOfNumericValue": "decimal"
+          }
+        ]
+      },
+      {
+        "@type": [
+          "cdi:CategoryStatistics"
+        ],
+        "cdif:for": {
+          "@id": "mics:codelist/HH6-area/2"
+        },
+        "cdif:typeOfStatistic": "frequency",
+        "cdif:statistic": [
           {
-            "@type": [
-              "cdi:CategoryStatistics"
-            ],
-            "cdif:for": {
-              "@id": "mics:codelist/HH6-area/2"
-            },
-            "cdif:typeOfStatistic": "frequency",
-            "cdif:statistic": [
-              {
-                "cdif:computationBase": "ValidOnly",
-                "cdif:content": 22946,
-                "cdif:typeOfNumericValue": "decimal"
-              }
-            ]
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 22946,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ]
       }
@@ -1162,39 +1156,37 @@ valid count (26882).
             "cdif:content": 26882,
             "cdif:typeOfNumericValue": "decimal"
           }
+        ]
+      },
+      {
+        "@type": [
+          "cdi:CategoryStatistics"
         ],
-        "cdif:hasCategoryStatistics": [
+        "cdif:for": {
+          "@id": "mics:codelist/HH6-area/1"
+        },
+        "cdif:typeOfStatistic": "frequency",
+        "cdif:statistic": [
           {
-            "@type": [
-              "cdi:CategoryStatistics"
-            ],
-            "cdif:for": {
-              "@id": "mics:codelist/HH6-area/1"
-            },
-            "cdif:typeOfStatistic": "frequency",
-            "cdif:statistic": [
-              {
-                "cdif:computationBase": "ValidOnly",
-                "cdif:content": 3936,
-                "cdif:typeOfNumericValue": "decimal"
-              }
-            ]
-          },
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 3936,
+            "cdif:typeOfNumericValue": "decimal"
+          }
+        ]
+      },
+      {
+        "@type": [
+          "cdi:CategoryStatistics"
+        ],
+        "cdif:for": {
+          "@id": "mics:codelist/HH6-area/2"
+        },
+        "cdif:typeOfStatistic": "frequency",
+        "cdif:statistic": [
           {
-            "@type": [
-              "cdi:CategoryStatistics"
-            ],
-            "cdif:for": {
-              "@id": "mics:codelist/HH6-area/2"
-            },
-            "cdif:typeOfStatistic": "frequency",
-            "cdif:statistic": [
-              {
-                "cdif:computationBase": "ValidOnly",
-                "cdif:content": 22946,
-                "cdif:typeOfNumericValue": "decimal"
-              }
-            ]
+            "cdif:computationBase": "ValidOnly",
+            "cdif:content": 22946,
+            "cdif:typeOfNumericValue": "decimal"
           }
         ]
       }
@@ -1226,7 +1218,19 @@ valid count (26882).
     cdif:references <https://example.org/mics/mwi2019/codelist/HH6-area> .
 
 <https://example.org/mics/mwi2019/var/HH6/statistics> a cdi:StatisticsCollection ;
-    cdif:hasStatistics <https://example.org/mics/mwi2019/var/HH6/statistics/count>,
+    cdif:hasStatistics [ a cdi:CategoryStatistics ;
+            cdif:for <https://example.org/mics/mwi2019/codelist/HH6-area/1> ;
+            cdif:statistic [ cdif:computationBase "ValidOnly" ;
+                    cdif:content 3936 ;
+                    cdif:typeOfNumericValue "decimal" ] ;
+            cdif:typeOfStatistic "frequency" ],
+        [ a cdi:CategoryStatistics ;
+            cdif:for <https://example.org/mics/mwi2019/codelist/HH6-area/2> ;
+            cdif:statistic [ cdif:computationBase "ValidOnly" ;
+                    cdif:content 22946 ;
+                    cdif:typeOfNumericValue "decimal" ] ;
+            cdif:typeOfStatistic "frequency" ],
+        <https://example.org/mics/mwi2019/var/HH6/statistics/count>,
         <https://example.org/mics/mwi2019/var/HH6/statistics/frequencies>,
         <https://example.org/mics/mwi2019/var/HH6/statistics/maximum>,
         <https://example.org/mics/mwi2019/var/HH6/statistics/minimum> ;
@@ -1242,18 +1246,6 @@ valid count (26882).
     cdif:typeOfStatistic "count" .
 
 <https://example.org/mics/mwi2019/var/HH6/statistics/frequencies> a cdi:Statistics ;
-    cdif:hasCategoryStatistics [ a cdi:CategoryStatistics ;
-            cdif:for <https://example.org/mics/mwi2019/codelist/HH6-area/1> ;
-            cdif:statistic [ cdif:computationBase "ValidOnly" ;
-                    cdif:content 3936 ;
-                    cdif:typeOfNumericValue "decimal" ] ;
-            cdif:typeOfStatistic "frequency" ],
-        [ a cdi:CategoryStatistics ;
-            cdif:for <https://example.org/mics/mwi2019/codelist/HH6-area/2> ;
-            cdif:statistic [ cdif:computationBase "ValidOnly" ;
-                    cdif:content 22946 ;
-                    cdif:typeOfNumericValue "decimal" ] ;
-            cdif:typeOfStatistic "frequency" ] ;
     cdif:statistic [ cdif:computationBase "Total" ;
             cdif:content 26882 ;
             cdif:typeOfNumericValue "decimal" ] ;
