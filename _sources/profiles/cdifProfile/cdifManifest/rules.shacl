@@ -100,6 +100,13 @@ cdifd:CDIFCollectionPartShape a sh:NodeShape ;
     ) ;
     sh:message "A part must be reachable: schema:url, or schema:distribution (a download or web API), or schema:contentUrl on a part typed schema:DataDownload." .
 
+# Narrowed 2026-12-14 to a dataset that USES the profile: it has schema:hasPart,
+# on the dataset or on one of its distributions -- the two places this module
+# declares it, and the presence test detect_conformance uses for manifest. Until
+# then the target was every dataset's catalog record, so a dataset with no parts
+# was told to declare a profile it does not use; that declaration is an
+# over-claim to detect_conformance. The JSON Schema still pins the URI for a
+# record validated against a composite that includes this module.
 cdifd:CDIFManifestConformsToShape a sh:NodeShape ;
     sh:target [
       a sh:SPARQLTarget ;
@@ -111,6 +118,8 @@ cdifd:CDIFManifestConformsToShape a sh:NodeShape ;
                       schema:additionalType dcat:CatalogRecord .
                 { ?this schema:about ?resource } UNION { ?resource schema:subjectOf ?this }
                 ?resource a schema:Dataset .
+                { ?resource schema:hasPart ?part }
+                UNION { ?resource schema:distribution ?dist . ?dist schema:hasPart ?part }
             }
         """;
     ] ;
