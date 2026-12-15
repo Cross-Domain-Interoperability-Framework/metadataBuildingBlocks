@@ -876,7 +876,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifDataDescription
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-14'
+      dateOfLastChange: '2026-12-15'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure:
@@ -1399,7 +1399,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifDataStructure
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-14'
+      dateOfLastChange: '2026-12-15'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataStructure/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.profiles.cdifProfile.cdifManifest:
@@ -4662,7 +4662,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifValueDomain
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-14'
+      dateOfLastChange: '2026-12-15'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifValueDomain/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifPhysicalMapping:
@@ -5283,7 +5283,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-14'
+      dateOfLastChange: '2026-12-15'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifDataCube:
@@ -6579,7 +6579,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifEnumerationDomain
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-14'
+      dateOfLastChange: '2026-12-15'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifEnumerationDomain/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable:
@@ -6801,7 +6801,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-14'
+      dateOfLastChange: '2026-12-15'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifRepresentedVariable/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifDescriptorVariable:
@@ -6896,7 +6896,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifDescriptorVariable
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-14'
+      dateOfLastChange: '2026-12-15'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDescriptorVariable/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.additionalProperty:
@@ -7401,9 +7401,12 @@ x-defs:
       and skos:Concept. Each concept (CdifCodelistConcept) must have a resolvable
       @id, skos:inScheme, skos:prefLabel, and skos:notation. Hierarchical concepts
       must declare both skos:narrower (for JSON tree traversal) and skos:broader (for
-      upward navigation) where hierarchy exists. CDIF metadata properties (schema:identifier,
-      schema:dateModified, schema:license or schema:conditionsOfAccess) take precedence
-      over the equivalent dcterms properties from the base skos:ConceptScheme.
+      upward navigation) where hierarchy exists. The properties a codelist shares
+      with cdifCore (schema:identifier, schema:dateModified, schema:url, schema:license
+      or schema:conditionsOfAccess, and the schema:subjectOf catalog record) are optional
+      here; where given they take precedence over the equivalent dcterms properties
+      from the base skos:ConceptScheme. A codelist published as a CDIF resource document
+      composes this module with cdifCore, which is what requires them.
     allOf:
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/Codelist
     properties:
@@ -7462,8 +7465,6 @@ x-defs:
             - https://www.wikidata.org/entity/
         required:
         - skos
-    required:
-    - schema:subjectOf
     $defs:
       Codelist:
         type: object
@@ -7521,11 +7522,12 @@ x-defs:
             default: http://www.opengis.net/def/nil/OGC/0/missing
             x-jsonld-id: http://schema.org/url
           schema:creator:
-            description: Author or originator of the vocabulary. One agent or an array
-              of agents; where the order of authors matters, a JSON-LD @list object
-              holding the agents (a plain array is unordered in RDF).
+            description: Author or originator of the vocabulary. An array of agents,
+              also for one agent; where the order of authors matters, a JSON-LD @list
+              object holding the agents (a plain array is unordered in RDF). The same
+              two forms as cdifCore, so the module composes with it; a single agent
+              object was accepted until 2026-12-14.
             anyOf:
-            - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifComplete/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist/$defs/creatorAgent
             - type: array
               minItems: 1
               items:
@@ -7612,9 +7614,10 @@ x-defs:
             x-jsonld-id: http://www.w3.org/2004/02/skos/core#hasTopConcept
           schema:subjectOf:
             description: Catalog record describing this codelist as CDIF-conformant
-              metadata. Must declare conformance to the cdifCodelist profile via dcterms:conformsTo
-              and be typed as schema:Dataset with schema:additionalType including
-              dcat:CatalogRecord.
+              metadata. Optional; cdifCore requires it of a CDIF resource document.
+              Where given, it must declare conformance to the cdifCodelist profile
+              via dcterms:conformsTo and be typed as schema:Dataset with schema:additionalType
+              including dcat:CatalogRecord.
             type: object
             properties:
               '@type':
@@ -7672,17 +7675,10 @@ x-defs:
             - schema:additionalType
             - dcterms:conformsTo
             x-jsonld-id: http://schema.org/subjectOf
-        anyOf:
-        - required:
-          - schema:license
-        - required:
-          - schema:conditionsOfAccess
         required:
         - '@id'
         - '@type'
         - skos:prefLabel
-        - schema:identifier
-        - schema:dateModified
         - skos:hasTopConcept
       CdifCodelistConcept:
         description: A SKOS Concept constrained for CDIF codelist use. Must be typed
@@ -7849,7 +7845,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-14'
+      dateOfLastChange: '2026-12-15'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifCodelist/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
 type: object
@@ -7934,5 +7930,5 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.cdifComplete
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-15'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

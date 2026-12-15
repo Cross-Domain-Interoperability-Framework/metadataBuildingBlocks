@@ -70,18 +70,24 @@ Failed validating 'required' in schema['allOf'][0]:
                                    'x-jsonld-id': 'http://schema.org/url'},
                     'schema:creator': {'description': 'Author or '
                                                       'originator of the '
-                                                      'vocabulary. One '
-                                                      'agent or an array '
-                                                      'of agents; where '
-                                                      'the order of '
+                                                      'vocabulary. An '
+                                                      'array of agents, '
+                                                      'also for one agent; '
+                                                      'where the order of '
                                                       'authors matters, a '
                                                       'JSON-LD @list '
                                                       'object holding the '
                                                       'agents (a plain '
                                                       'array is unordered '
-                                                      'in RDF).',
-                                       'anyOf': [{'$ref': '#/$defs/creatorAgent'},
-                                                 {'type': 'array',
+                                                      'in RDF). The same '
+                                                      'two forms as '
+                                                      'cdifCore, so the '
+                                                      'module composes '
+                                                      'with it; a single '
+                                                      'agent object was '
+                                                      'accepted until '
+                                                      '2026-12-14.',
+                                       'anyOf': [{'type': 'array',
                                                   'minItems': 1,
                                                   'items': {'$ref': '#/$defs/creatorAgent'}},
                                                  {'type': 'object',
@@ -228,7 +234,13 @@ Failed validating 'required' in schema['allOf'][0]:
                                                         'describing this '
                                                         'codelist as '
                                                         'CDIF-conformant '
-                                                        'metadata. Must '
+                                                        'metadata. '
+                                                        'Optional; '
+                                                        'cdifCore requires '
+                                                        'it of a CDIF '
+                                                        'resource '
+                                                        'document. Where '
+                                                        'given, it must '
                                                         'declare '
                                                         'conformance to '
                                                         'the cdifCodelist '
@@ -275,14 +287,7 @@ Failed validating 'required' in schema['allOf'][0]:
                                                       'schema:additionalType',
                                                       'dcterms:conformsTo'],
                                          'x-jsonld-id': 'http://schema.org/subjectOf'}},
-     'anyOf': [{'required': ['schema:license']},
-               {'required': ['schema:conditionsOfAccess']}],
-     'required': ['@id',
-                  '@type',
-                  'skos:prefLabel',
-                  'schema:identifier',
-                  'schema:dateModified',
-                  'skos:hasTopConcept']}
+     'required': ['@id', '@type', 'skos:prefLabel', 'skos:hasTopConcept']}
 
 On instance:
     {'@context': {'skos': 'http://www.w3.org/2004/02/skos/core#',
@@ -375,7 +380,6 @@ Violation (sh:ClassConstraintComponent):
   Value: mat:materialsvocabulary
   Message: Every concept must declare skos:inScheme referencing its ConceptScheme.
 Focus nodes for _sources/profiles/cdifProfile/cdifCodelist/rules.shacl:
- - Shape cdifd:CDIFCodelistAccessShape: *none*
  - Shape cdifd:CDIFCodelistConceptDefinitionShape: mat:earthmaterial,mat:material,mat:organicmaterial
  - Shape cdifd:CDIFCodelistConceptPrefLabelShape/sh:or/rdf:first: *none*
  - Shape cdifd:CDIFCodelistConceptPrefLabelShape: mat:earthmaterial,mat:material,mat:organicmaterial

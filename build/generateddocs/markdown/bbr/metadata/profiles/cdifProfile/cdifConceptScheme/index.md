@@ -20,6 +20,18 @@ Placeholder. Currently composes `skosConceptScheme` (skosProperties) via
 `allOf`; reserved for concept-scheme-specific extensions and conformance
 rules.
 
+## cdifCore properties
+
+The properties a concept scheme shares with `cdifCore` are optional in this
+module: `schema:url`, `schema:license` or `schema:conditionsOfAccess`, and the
+`schema:subjectOf` catalog record, which where given must declare
+`https://w3id.org/cdif/conceptscheme/2.0`. A concept scheme published as a CDIF
+resource document composes this module with `cdifCore`, which requires them
+along with `schema:name`, `schema:identifier` and `schema:dateModified`. For a
+standalone concept scheme that leaves one out, `conformance.shacl` reports it at
+Info severity: "If the semantic resource is a stand alone object, the cdifCore
+properties should be specified".
+
 ## Interprofile dependencies
 
 None. Depends only on `skosConceptScheme` (skosProperties, treated as a
@@ -130,11 +142,11 @@ properties:
     format: uri
     description: Web location of a page describing the concept scheme.
   schema:creator:
-    description: Author or originator of the vocabulary. One agent or an array of
-      agents; where the order of authors matters, a JSON-LD @list object holding the
-      agents (a plain array is unordered in RDF).
+    description: Author or originator of the vocabulary. An array of agents, also
+      for one agent; where the order of authors matters, a JSON-LD @list object holding
+      the agents (a plain array is unordered in RDF). The same two forms as cdifCore,
+      so the module composes with it; a single agent object was accepted until 2026-12-14.
     anyOf:
-    - $ref: '#/$defs/creatorAgent'
     - type: array
       minItems: 1
       items:
@@ -169,7 +181,8 @@ properties:
       - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/labeledLink/schema.yaml
   schema:subjectOf:
     description: Catalog record describing this concept scheme as CDIF-conformant
-      metadata. Must declare conformance to the cdifConceptScheme profile via dcterms:conformsTo
+      metadata. Optional; cdifCore requires it of a CDIF resource document. Where
+      given, it must declare conformance to the cdifConceptScheme profile via dcterms:conformsTo
       and be typed as schema:Dataset with schema:additionalType including dcat:CatalogRecord.
     type: object
     properties:
@@ -225,12 +238,6 @@ required:
 - skos:prefLabel
 - skos:definition
 - skos:hasTopConcept
-- schema:subjectOf
-anyOf:
-- required:
-  - schema:license
-- required:
-  - schema:conditionsOfAccess
 $defs:
   cdifConcept:
     type: object
@@ -363,7 +370,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifConceptScheme
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-15'
 
 ```
 

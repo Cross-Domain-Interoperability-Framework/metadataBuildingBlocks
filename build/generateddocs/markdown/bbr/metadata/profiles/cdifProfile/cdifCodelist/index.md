@@ -13,13 +13,13 @@ A controlled-vocabulary codelist as a skos:ConceptScheme constrained for CDIF us
 
 A controlled-vocabulary **codelist** modeled as a `skos:ConceptScheme` constrained for CDIF use.
 
-The scheme carries a resolvable `@id`, CDIF metadata (`schema:identifier`, `schema:dateModified`, `schema:license` or `schema:conditionsOfAccess`), and identifies its top concepts via `skos:hasTopConcept`. Each member concept is a `CdifCodelistConcept`:
+The scheme carries a resolvable `@id`, a `skos:prefLabel`, and identifies its top concepts via `skos:hasTopConcept`. Each member concept is a `CdifCodelistConcept`:
 
 - **Required:** `@id`, `skos:inScheme`, `skos:prefLabel`, `skos:notation`
 - **Optional:** `skos:definition` and any other SKOS properties (JSON-LD is open-world)
 - **Hierarchy:** where it exists, both `skos:narrower` (for JSON tree traversal) and `skos:broader` (for upward navigation) must be explicit; an inline narrower concept must declare `skos:broader` back to its parent.
 
-CDIF `schema:` metadata properties take precedence over the equivalent `dcterms:` properties from the base `skos:ConceptScheme`.
+The properties a codelist shares with `cdifCore` are optional in this module: `schema:identifier`, `schema:dateModified`, `schema:url`, `schema:license` or `schema:conditionsOfAccess`, and the `schema:subjectOf` catalog record. Where given, they take precedence over the equivalent `dcterms:` properties from the base `skos:ConceptScheme`, and a catalog record must declare `https://w3id.org/cdif/codelist/2.0`. A codelist published as a CDIF resource document composes this module with `cdifCore`, which requires them. For a standalone codelist that leaves one out, `conformance.shacl` reports it at Info severity: "If the semantic resource is a stand alone object, the cdifCore properties should be specified".
 
 ## Consumers
 
@@ -38,9 +38,12 @@ description: A controlled-vocabulary codelist implemented as a skos:ConceptSchem
   and skos:Concept. Each concept (CdifCodelistConcept) must have a resolvable @id,
   skos:inScheme, skos:prefLabel, and skos:notation. Hierarchical concepts must declare
   both skos:narrower (for JSON tree traversal) and skos:broader (for upward navigation)
-  where hierarchy exists. CDIF metadata properties (schema:identifier, schema:dateModified,
-  schema:license or schema:conditionsOfAccess) take precedence over the equivalent
-  dcterms properties from the base skos:ConceptScheme.
+  where hierarchy exists. The properties a codelist shares with cdifCore (schema:identifier,
+  schema:dateModified, schema:url, schema:license or schema:conditionsOfAccess, and
+  the schema:subjectOf catalog record) are optional here; where given they take precedence
+  over the equivalent dcterms properties from the base skos:ConceptScheme. A codelist
+  published as a CDIF resource document composes this module with cdifCore, which
+  is what requires them.
 allOf:
 - $ref: '#/$defs/Codelist'
 properties:
@@ -83,8 +86,6 @@ properties:
         const: https://www.wikidata.org/entity/
     required:
     - skos
-required:
-- schema:subjectOf
 $defs:
   Codelist:
     type: object
@@ -140,11 +141,12 @@ $defs:
         default: http://www.opengis.net/def/nil/OGC/0/missing
         x-jsonld-id: http://schema.org/url
       schema:creator:
-        description: Author or originator of the vocabulary. One agent or an array
-          of agents; where the order of authors matters, a JSON-LD @list object holding
-          the agents (a plain array is unordered in RDF).
+        description: Author or originator of the vocabulary. An array of agents, also
+          for one agent; where the order of authors matters, a JSON-LD @list object
+          holding the agents (a plain array is unordered in RDF). The same two forms
+          as cdifCore, so the module composes with it; a single agent object was accepted
+          until 2026-12-14.
         anyOf:
-        - $ref: '#/$defs/creatorAgent'
         - type: array
           minItems: 1
           items:
@@ -227,7 +229,8 @@ $defs:
         x-jsonld-id: http://www.w3.org/2004/02/skos/core#hasTopConcept
       schema:subjectOf:
         description: Catalog record describing this codelist as CDIF-conformant metadata.
-          Must declare conformance to the cdifCodelist profile via dcterms:conformsTo
+          Optional; cdifCore requires it of a CDIF resource document. Where given,
+          it must declare conformance to the cdifCodelist profile via dcterms:conformsTo
           and be typed as schema:Dataset with schema:additionalType including dcat:CatalogRecord.
         type: object
         properties:
@@ -282,17 +285,10 @@ $defs:
         - schema:additionalType
         - dcterms:conformsTo
         x-jsonld-id: http://schema.org/subjectOf
-    anyOf:
-    - required:
-      - schema:license
-    - required:
-      - schema:conditionsOfAccess
     required:
     - '@id'
     - '@type'
     - skos:prefLabel
-    - schema:identifier
-    - schema:dateModified
     - skos:hasTopConcept
   CdifCodelistConcept:
     description: A SKOS Concept constrained for CDIF codelist use. Must be typed skos:Concept
@@ -454,7 +450,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-15'
 
 ```
 
