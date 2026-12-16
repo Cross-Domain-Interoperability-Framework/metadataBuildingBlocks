@@ -2235,13 +2235,19 @@
           "x-jsonld-id": "http://schema.org/alternateName"
         },
         "schema:affiliation": {
-          "description": "if affiliation is present, value must be a schema:Organization.",
-          "x-jsonld-id": "http://schema.org/affiliation",
-          "allOf": [
+          "description": "if affiliation is present, value must be a schema:Organization, or an array of schema:Organization.",
+          "anyOf": [
             {
               "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/niaidProperties/niaidDataset/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.organization"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/niaidProperties/niaidDataset/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.organization"
+              }
             }
-          ]
+          ],
+          "x-jsonld-id": "http://schema.org/affiliation"
         },
         "schema:contactPoint": {
           "type": "object",

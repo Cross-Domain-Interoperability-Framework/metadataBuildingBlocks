@@ -327,8 +327,13 @@ properties:
       type: string
     x-jsonld-id: http://schema.org/alternateName
   schema:affiliation:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml
-    description: if affiliation is present, value must be a schema:Organization.
+    description: if affiliation is present, value must be a schema:Organization, or
+      an array of schema:Organization.
+    anyOf:
+    - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml
+    - type: array
+      items:
+        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml
     x-jsonld-id: http://schema.org/affiliation
   schema:contactPoint:
     type: object
