@@ -159,7 +159,31 @@
       "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/labeledLink/schema.json"
     },
     "DataDownload": {
-      "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/dataDownload/schema.json"
+      "allOf": [
+        {
+          "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/dataDownload/schema.json"
+        },
+        {
+          "if": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "type": "array",
+                "contains": {
+                  "const": "schema:Collection"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "schema:hasPart"
+            ]
+          }
+        }
+      ]
     },
     "WebAPI": {
       "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/webAPI/schema.json"
@@ -680,6 +704,6 @@
     "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifManifest",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-14"
+    "dateOfLastChange": "2026-12-16"
   }
 }

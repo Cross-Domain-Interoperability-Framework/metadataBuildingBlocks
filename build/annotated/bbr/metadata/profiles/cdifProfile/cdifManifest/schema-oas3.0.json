@@ -729,11 +729,6 @@
             "required": [
               "schema:contentUrl"
             ]
-          },
-          "else": {
-            "required": [
-              "schema:hasPart"
-            ]
           }
         }
       ],
@@ -744,7 +739,7 @@
         "itemIdentifier": "cdif.bbr.metadata.schemaorgProperties.dataDownload",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-14"
+        "dateOfLastChange": "2026-12-16"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/dataDownload/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -3285,7 +3280,33 @@
       "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifManifest/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.labeledLink"
     },
     "DataDownload": {
-      "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifManifest/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.dataDownload"
+      "allOf": [
+        {
+          "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifManifest/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.dataDownload"
+        },
+        {
+          "if": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "type": "array",
+                "contains": {
+                  "enum": [
+                    "schema:Collection"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "schema:hasPart"
+            ]
+          }
+        }
+      ]
     },
     "WebAPI": {
       "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifManifest/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.webAPI"
@@ -3854,7 +3875,7 @@
     "itemIdentifier": "cdif.bbr.metadata.profiles.cdifProfile.cdifManifest",
     "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-14"
+    "dateOfLastChange": "2026-12-16"
   },
   "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
 }
