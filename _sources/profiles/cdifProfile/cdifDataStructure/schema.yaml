@@ -299,7 +299,7 @@ else:
         description: >-
           Variables in the structure that uniquely identify a record: an inline
           cdif:PrimaryKey or an @id reference to one, so a dataset-level and a
-          structure-level key can be one node (review IG-1.5-pkRef).
+          structure-level key can be one node.
         anyOf:
         - '$ref': '#/$defs/PrimaryKey'
         - '$ref': '../../../cdifDataType/objectReference/schema.yaml'
@@ -340,7 +340,7 @@ else:
         description: >-
           A LongDataStructure is expected to include exactly one IdentifierComponent, exactly one
           VariableDescriptorComponent and exactly one VariableValueComponent, plus zero or more
-          AttributeComponents. That count is advisory (a SHACL Warning, review C17, R-DS-07), not a
+          AttributeComponents. That count is advisory (a SHACL Warning), not a
           schema requirement. Measure and Dimension components are not allowed. Any component may be
           given inline or as an @id reference.
         items:
@@ -358,7 +358,7 @@ else:
         description: >-
           Variables in the structure that uniquely identify a record: an inline
           cdif:PrimaryKey or an @id reference to one, so a dataset-level and a
-          structure-level key can be one node (review IG-1.5-pkRef).
+          structure-level key can be one node.
         anyOf:
         - '$ref': '#/$defs/PrimaryKey'
         - '$ref': '../../../cdifDataType/objectReference/schema.yaml'
@@ -410,7 +410,7 @@ else:
         description: >-
           Variables in the structure that uniquely identify a record: an inline
           cdif:PrimaryKey or an @id reference to one, so a dataset-level and a
-          structure-level key can be one node (review IG-1.5-pkRef).
+          structure-level key can be one node.
         anyOf:
         - '$ref': '#/$defs/PrimaryKey'
         - '$ref': '../../../cdifDataType/objectReference/schema.yaml'
@@ -449,8 +449,7 @@ else:
       'schema:name':
         type: string
         description: >-
-          Human-understandable name of the group: one plain string. Was cdif:name (a string
-          or an array) until 2026-12-14.
+          Human-understandable name of the group: one plain string.
       'cdif:hasDimensionComponent':
         type: array
         description: The dimension components in this group, inline or by @id.
@@ -467,10 +466,10 @@ else:
     description: >-
       A set of variables whose values reference a primary key elsewhere. cdif:, not cdi:, throughout:
       this is a CDIF simplification, not the DDI-CDI shape. DDI-CDI composes a foreign key from cdi:ForeignKeyComponent
-      nodes, each with cdi:correspondsTo and cdi:references; this form composes the variables directly,
-      each carrying cdif:position. The prefix is what makes that divergence visible, and it matches the
-      sibling cdif:PrimaryKey. Until 2026-09-05 the definition required 'cdif:isComposedOf' while declaring
-      'cdi:isComposedOf', so it could only be satisfied by an undeclared and therefore unconstrained property.
+      nodes, each with cdi:correspondsTo and cdi:references; this form composes cdi:ComponentPosition
+      wrappers, each naming a variable (cdif:indexes) and its position (cdif:value). The prefix is what
+      makes that divergence visible, and it matches the
+      sibling cdif:PrimaryKey.
     properties:
       '@type':
         type: array
@@ -487,11 +486,9 @@ else:
         minItems: 1
         description: >-
           Ordered list of cdi:ComponentPosition wrappers, one per key component, matching the sibling
-          cdif:PrimaryKey. The position sits on the wrapper rather than on the variable, and that is load-bearing:
-          an earlier form required cdif:position on the item itself, which made the objectReference branch
-          unsatisfiable, because objectReference is sealed with additionalProperties false. A key could
-          then only be written by inlining whole variables, duplicating what schema:variableMeasured already
-          holds.
+          cdif:PrimaryKey. The position sits on the wrapper rather than on the variable: the variable
+          is named by an objectReference, which is sealed with additionalProperties false and so
+          cannot carry a position itself.
         items:
           type: object
           description: >-
@@ -512,8 +509,7 @@ else:
                 The variable this position indexes -- an @id-reference to one declared elsewhere in the
                 document, matching cdif:indexes on PrimaryKey. A key names variables that are defined
                 once and referenced from the key, so an inline variable here would be a second copy of
-                a node that already exists; framing inlines the target and the embedded copy then had
-                to be told apart from authored content.
+                a node that already exists.
               $ref: '../../../cdifDataType/objectReference/schema.yaml'
             'cdif:value':
               type: integer
