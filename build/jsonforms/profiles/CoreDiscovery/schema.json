@@ -199,6 +199,7 @@
     "schema:url": {
       "type": "string",
       "format": "uri",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
       "description": "Web Location of a page describing the dataset (landing page), typically providing links or instructions to get the actual resource content; analogous to dcat:accessURL. If a direct link is available to get the data, put in distribution/contentUrl"
     },
     "schema:distribution": {
@@ -232,7 +233,8 @@
           "schema:contentUrl": {
             "type": "string",
             "format": "uri",
-            "description": "Download URL for the file (DataDownload)"
+            "description": "Download URL for the file (DataDownload)",
+            "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
           },
           "schema:encodingFormat": {
             "type": "array",
@@ -304,7 +306,7 @@
                 "additionalProperties": false
               },
               {
-                "$ref": "#/$defs/Shared_8425d567"
+                "$ref": "#/$defs/Shared_2fadd7ac"
               }
             ]
           },
@@ -444,7 +446,7 @@
                   "additionalProperties": false
                 },
                 {
-                  "$ref": "#/$defs/Shared_8425d567"
+                  "$ref": "#/$defs/Shared_2fadd7ac"
                 }
               ]
             }
@@ -711,7 +713,8 @@
               },
               "schema:url": {
                 "type": "string",
-                "format": "uri"
+                "format": "uri",
+                "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
               },
               "schema:encodingFormat": {
                 "type": "array",
@@ -877,7 +880,7 @@
                   "schema:affiliation": {
                     "type": "object",
                     "properties": {
-                      "$ref": "#/$defs/Shared_cd2a534d"
+                      "$ref": "#/$defs/Shared_d7a31e01"
                     },
                     "description": "if affiliation is present, value must be a schema:Organization.",
                     "required": [
@@ -906,7 +909,8 @@
                       },
                       "schema:url": {
                         "type": "string",
-                        "format": "uri"
+                        "format": "uri",
+                        "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
                       }
                     },
                     "required": [
@@ -941,7 +945,7 @@
               {
                 "type": "object",
                 "properties": {
-                  "$ref": "#/$defs/Shared_cd2a534d"
+                  "$ref": "#/$defs/Shared_d7a31e01"
                 },
                 "required": [
                   "@type"
@@ -1174,7 +1178,7 @@
             "additionalProperties": false
           },
           {
-            "$ref": "#/$defs/Shared_8425d567"
+            "$ref": "#/$defs/Shared_2fadd7ac"
           }
         ]
       }
@@ -1288,6 +1292,7 @@
             "schema:url": {
               "type": "string",
               "format": "uri",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
               "description": "locator to access a landing page for the collection or catalog"
             },
             "schema:identifier": {
@@ -1410,10 +1415,11 @@
               {
                 "type": "string",
                 "format": "uri",
+                "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
                 "description": "link to a web page useful for interpreting the variable"
               },
               {
-                "$ref": "#/$defs/Shared_8425d567"
+                "$ref": "#/$defs/Shared_2fadd7ac"
               }
             ]
           }
@@ -1985,19 +1991,18 @@
         "skos:inScheme"
       ]
     },
-    "Shared_6c636ddd": {
-      "description": "Either construct, or both. A labeled link is a schema:CreativeWork at a URL; a dcat:Relationship is DCAT's association class for a typed relation to another resource. A node may declare both -- CDIF's own relation examples do -- but NEITHER IS REQUIRED TO ACCOMPANY THE OTHER.\nThat is the whole point of the anyOf. Until 2026-09-08 this block's Relation half required contains: dcat:Relationship while the labeled-link half required contains: schema:CreativeWork, and under allOf both applied to every instance, so an ordinary labeled link was unsatisfiable. Of profile-core's licenses the 29 plain strings and 1 @id-reference passed while the 10 that followed schema.org's own recommendation -- \"use schema:CreativeWork to provide a label (name) for the license\" -- failed. 412782113 fixed that by deleting the dcat:Relationship mandate outright, which left the JSON Schema with no notion of dcat:Relationship at all while rules.shacl went on targeting it as a class. A pure DCAT relation then met a SHACL requirement with no schema counterpart. This anyOf restores the type to the schema WITHOUT restoring the conjunction.",
+    "Shared_94293b63": {
+      "description": "Must contain schema:CreativeWork: a labeled link is a work at a URL. Other types may be listed beside it. A link that also expresses a DCAT relation may add dcat:Relationship, with dcat:hadRole and dcterms:relation; a node typed dcat:Relationship alone is not a labeled link.",
       "default": [
         "schema:CreativeWork"
       ],
       "type": "array",
       "items": {
-        "type": "string"
-      },
-      "anyOf": [
-        {},
-        {}
-      ]
+        "type": "string",
+        "enum": [
+          "schema:CreativeWork"
+        ]
+      }
     },
     "Shared_65709721": {
       "description": "A dcat:Role -- DCAT's declared range for dcat:hadRole. Defined inline rather than as its own building block because nothing else in the register needs it yet; dcat:hadRole's domain is owl:unionOf [prov:Attribution, dcat:Relationship], so promote it to a block if a qualified attribution ever needs the same shape.\ndcat:Role rdfs:subClassOf skos:Concept, so the skos:prefLabel / skos:inScheme furniture of a concept is permitted alongside; it is not required here because DCAT states no cardinality constraints on the class -- dcat.ttl declares no rdfs:subClassOf and no owl:Restriction on dcat:Relationship, and the \"mandatory\" wording in the DCAT-3 document is prose in the spec tables rather than an axiom in the vocabulary.",
@@ -2161,7 +2166,7 @@
         }
       ]
     },
-    "Shared_f6ec46db": {
+    "Shared_dba65c65": {
       "description": "The related resource -- the DCAT canonical pointer to what is being related to, which is distinct from schema:url, the presentation URL of the link itself.\nAn @id reference is the RECOMMENDED form and a string is permitted, which is DCMI's own position: \"Recommended practice is to identify the related resource by means of a URI. If this is not possible or feasible, a string conforming to a formal identification system may be provided.\" DCMI declares no rdfs:range for this property, and of the 13 DCMI properties carrying an \"intended to be used with non-literal values\" restriction, this is deliberately not one. dcat.ttl does not re-declare or constrain it at all -- the only triple mentioning it in the whole DCAT vocabulary is `dcat:distribution rdfs:subPropertyOf dcterms:relation`.\nSo objectReference-only would be stricter than both DCAT and DCMI and would reject a form the specification sanctions. The anyOf matches how schema:additionalType is handled here: both forms valid, the object form used in examples and required only where a `contains` pins a specific value.\nIt was string-only until 2026-10-01, which rejected the @id form outright. Reported from outside by a PSDI validator taking a things-not-strings approach (profile-core#16): their DCAT catalogue mirrors the DCAT-3 spec examples and wrote {\"@id\": ...}, which failed both layers -- while CDIF's own documented URI serialization policy (agents.md) says URI values SHOULD be {\"@id\": ...}. The register required the one form its own policy argues against.",
       "anyOf": [
         {
@@ -2181,13 +2186,14 @@
         },
         {
           "type": "string",
-          "format": "uri"
+          "format": "uri",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
         }
       ]
     },
-    "Shared_b128e890": {
+    "Shared_76cc8daa": {
       "@type": {
-        "$ref": "#/$defs/Shared_6c636ddd"
+        "$ref": "#/$defs/Shared_94293b63"
       },
       "schema:name": {
         "type": "string"
@@ -2197,53 +2203,46 @@
       },
       "schema:url": {
         "type": "string",
-        "format": "uri"
+        "format": "uri",
+        "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
       },
       "dcat:hadRole": {
         "$ref": "#/$defs/Shared_ba917037"
       },
       "dcterms:relation": {
-        "$ref": "#/$defs/Shared_f6ec46db"
+        "$ref": "#/$defs/Shared_dba65c65"
       }
     },
-    "Shared_8425d567": {
-      "description": "Schema for a labeled link, a profile of schema.org/CreativeWork: a resolvable URL with an optional name and description. Optionally carries the DCAT relation surface (dcat:hadRole, dcterms:relation) for a link that expresses a typed relationship rather than a plain reference.\nThose two properties were a separate block, cdifDataType/cdifReference, which was an allOf of this schema plus exactly those two optional properties and nothing else -- its dcat:Relationship co-type mandate had already been removed because it made every labeled link unsatisfiable and broke every schema:license example that followed schema.org's own advice. Since both are optional, folding them in here changes no document's validity while removing a block and five levels of $defs/Reference indirection. cdifReference was retired 2026-09-23.",
+    "Shared_2fadd7ac": {
+      "description": "Schema for a labeled link, a profile of schema.org/CreativeWork: a resolvable URL (schema:url, required) with an optional name and description. @type must contain schema:CreativeWork, and that is the only type required; other types may be declared beside it. Optionally carries the DCAT relation surface (dcat:hadRole, dcterms:relation) for a link that also expresses a typed relationship; such a link may add dcat:Relationship to @type, but a node typed dcat:Relationship alone is not a labeled link and does not validate.",
       "type": "object",
       "properties": {
-        "$ref": "#/$defs/Shared_b128e890"
+        "$ref": "#/$defs/Shared_76cc8daa"
       },
       "required": [
-        "@type"
+        "@type",
+        "schema:url"
+      ]
+    },
+    "Shared_4073df52": {
+      "description": "Must include schema:Organization. Other type tokens may sit beside it, for example a more specific kind of organization such as schema:FundingAgency, schema:Consortium or schema:ResearchOrganization; that kind may be given in schema:additionalType instead.",
+      "default": [
+        "schema:Organization"
       ],
-      "if": {
-        "required": [
-          "@type"
-        ],
-        "properties": {
-          "@type": {}
-        }
-      },
-      "then": {
-        "required": [
-          "schema:url"
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "schema:Organization"
         ]
       }
     },
-    "Shared_cd2a534d": {
+    "Shared_d7a31e01": {
       "@id": {
         "type": "string"
       },
       "@type": {
-        "default": [
-          "schema:Organization"
-        ],
-        "type": "array",
-        "items": {
-          "type": "string",
-          "enum": [
-            "schema:Organization"
-          ]
-        }
+        "$ref": "#/$defs/Shared_4073df52"
       },
       "schema:additionalType": {
         "type": "array",
