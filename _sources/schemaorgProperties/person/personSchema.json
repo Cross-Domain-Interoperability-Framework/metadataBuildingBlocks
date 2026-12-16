@@ -43,8 +43,18 @@
             }
         },
         "schema:affiliation": {
-            "$ref": "../organization/organizationSchema.json",
-            "description": "if affiliation is present, value must be a schema:Organization."
+            "description": "if affiliation is present, value must be a schema:Organization, or an array of schema:Organization.",
+            "anyOf": [
+                {
+                    "$ref": "../organization/organizationSchema.json"
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "$ref": "../organization/organizationSchema.json"
+                    }
+                }
+            ]
         },
         "schema:contactPoint": {
             "type": "object",
