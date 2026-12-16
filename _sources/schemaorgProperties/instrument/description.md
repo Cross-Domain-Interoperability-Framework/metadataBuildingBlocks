@@ -8,7 +8,7 @@ Schema for describing laboratory instruments and instrument systems. Combines in
 - **@id** - persistent identifier URI for this instrument record
 - **@type** - must include schema:Product (schema:Thing is allowed, not required)
 - **schema:additionalType** - domain-specific type classifications (e.g. wd:Q3099911 for scientific instrument)
-- **schema:name** - human-readable name (min 3 characters)
+- **schema:name** - human-readable name (must not be empty)
 - **schema:description** - text description of purpose and capabilities
 - **schema:alternateName** - alternate names (make/model, abbreviation)
 - **schema:identifier** - formal identifiers (PIDINST, serial number, inventory number)
