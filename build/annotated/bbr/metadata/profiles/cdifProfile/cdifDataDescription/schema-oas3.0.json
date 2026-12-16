@@ -2,7 +2,7 @@
   "x-defs": {
     "cdif.bbr.metadata.cdifDataType.cdifKey": {
       "title": "CDIF Key",
-      "description": "Profile of ddi-cdi Key/PrimaryKey: a CDIF Key is the role of an ordered set of cdi:InstanceVariables (referenced via cdifInstanceVariable) that uniquely identify a data instance. Each variable's position in the key is recorded with an explicit cdi:ComponentPosition wrapper carrying cdif:indexes (the variable) and cdif:value (the integer position), matching the canonical DDI-CDI PrimaryKey structure in ddicdiDataStructure.",
+      "description": "Profile of ddi-cdi Key/PrimaryKey: a CDIF Key is the role of an ordered set of cdi:InstanceVariables (referenced via cdifInstanceVariable) that uniquely identify a data instance. Each variable's position in the key is recorded with an explicit cdi:ComponentPosition wrapper carrying cdif:indexes (the variable) and cdif:value (the integer position), matching the canonical DDI-CDI PrimaryKey structure.",
       "type": "object",
       "properties": {
         "@type": {
@@ -57,7 +57,7 @@
                 "type": "integer",
                 "minimum": 1,
                 "default": 1,
-                "description": "1-based position of this variable in the ordered key. Pinned to a minimum of 1 because a key that might be 0- or 1-based has ambiguous ordering, which defeats the purpose of recording a position at all -- and because both structure-level key definitions already rejected 0, so the latitude this description used to advertise was never honoured anywhere.",
+                "description": "1-based position of this variable in the ordered key. Pinned to a minimum of 1 because a key that might be 0- or 1-based has ambiguous ordering, which defeats the purpose of recording a position at all.",
                 "x-jsonld-id": "https://w3id.org/cdif/value"
               }
             },
@@ -84,7 +84,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifKey",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-09"
+        "dateOfLastChange": "2026-12-16"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifKey/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -207,7 +207,7 @@
               "x-jsonld-id": "https://w3id.org/cdif/statistic"
             },
             "cdif:hasWeight": {
-              "description": "The InstanceVariable whose values were used as weights when computing the Statistic entries, as an @id reference to a variable declared in schema:variableMeasured (review IG-1.4-hasWeight).",
+              "description": "The InstanceVariable whose values were used as weights when computing the Statistic entries, as an @id reference to a variable declared in schema:variableMeasured.",
               "x-jsonld-id": "https://w3id.org/cdif/hasWeight",
               "allOf": [
                 {
@@ -410,7 +410,7 @@
       "type": "object",
       "properties": {
         "@type": {
-          "description": "Must include schema:PropertyValue - a measured VALUE - or schema:PropertyValueSpecification - a SPECIFICATION of one, stating the permitted range, default or unit rather than an observed result. Protocol and method descriptions declare the latter, and pinning the array to PropertyValue alone left them no valid spelling. Additional type URIs may be included.",
+          "description": "Must include schema:PropertyValue - a measured VALUE - or schema:PropertyValueSpecification - a SPECIFICATION of one, stating the permitted range, default or unit rather than an observed result. Protocol and method descriptions declare the latter. Additional type URIs may be included.",
           "type": "array",
           "items": {
             "type": "string"
@@ -452,7 +452,7 @@
           "x-jsonld-id": "http://schema.org/alternateName"
         },
         "schema:measurementTechnique": {
-          "description": "Text description or URI specifying how values for the variable were obtained. A string, an object reference, a schema:DefinedTerm or an inline skos:Concept, the shared cdifConceptOrTermOrString union used for the dataset-level property; until 2026-12-01 this hand-written anyOf omitted skos:Concept (review K6).",
+          "description": "Text description or URI specifying how values for the variable were obtained. A string, an object reference, a schema:DefinedTerm or an inline skos:Concept, the shared cdifConceptOrTermOrString union used for the dataset-level property.",
           "x-jsonld-id": "http://schema.org/measurementTechnique",
           "allOf": [
             {
@@ -465,16 +465,16 @@
           "items": {
             "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString"
           },
-          "description": "identifier or name for the property concept. Each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14).",
+          "description": "identifier or name for the property concept. Each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union).",
           "x-jsonld-id": "http://schema.org/propertyID"
         },
         "schema:unitText": {
           "type": "string",
-          "description": "Unit of measurement as text. On a variable typed both schema:PropertyValue and cdi:InstanceVariable, schema:unitText / schema:unitCode are the unit properties, and cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable, or an InstanceVariable that is not also a PropertyValue, uses simpleUnitOfMeasure instead (review F3).",
+          "description": "Unit of measurement as text. On a variable typed both schema:PropertyValue and cdi:InstanceVariable, schema:unitText / schema:unitCode are the unit properties, and cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable, or an InstanceVariable that is not also a PropertyValue, uses simpleUnitOfMeasure instead.",
           "x-jsonld-id": "http://schema.org/unitText"
         },
         "schema:unitCode": {
-          "description": "URI or code identifying the unit of measure, as a string or a schema:DefinedTerm. An @id reference or a skos:Concept is not accepted here (decided 2026-12-14); put a unit IRI in the string.",
+          "description": "URI or code identifying the unit of measure, as a string or a schema:DefinedTerm. An @id reference or a skos:Concept is not accepted here; put a unit IRI in the string.",
           "anyOf": [
             {
               "type": "string"
@@ -566,11 +566,11 @@
             "Descriptor",
             "ReferenceVariable"
           ],
-          "description": "Specifies the role this variable plays in a data structure. UnitIdentifier names the unit a row describes; Measure holds observed/derived values; Attribute qualifies an observation; Dimension addresses a cell in a multi-dimensional cube; Descriptor names the variable that a Reference column records values for (long format); ReferenceVariable holds those recorded values. Within a data structure, the type of the component that references this variable governs (UnitIdentifier = cdi:IdentifierComponent, Measure = cdi:MeasureComponent, Attribute = cdi:AttributeComponent, Dimension = cdi:DimensionComponent, Descriptor = cdi:VariableDescriptorComponent, ReferenceVariable = cdi:VariableValueComponent), and cdif:role should agree with it. It is kept because it is the only role carrier in a Data Description record that has no structure (review F5).",
+          "description": "Specifies the role this variable plays in a data structure. UnitIdentifier names the unit a row describes; Measure holds observed/derived values; Attribute qualifies an observation; Dimension addresses a cell in a multi-dimensional cube; Descriptor names the variable that a Reference column records values for (long format); ReferenceVariable holds those recorded values. Within a data structure, the type of the component that references this variable governs (UnitIdentifier = cdi:IdentifierComponent, Measure = cdi:MeasureComponent, Attribute = cdi:AttributeComponent, Dimension = cdi:DimensionComponent, Descriptor = cdi:VariableDescriptorComponent, ReferenceVariable = cdi:VariableValueComponent), and cdif:role should agree with it. It is the only role carrier in a Data Description record that has no structure.",
           "x-jsonld-id": "https://w3id.org/cdif/role"
         },
         "cdif:simpleUnitOfMeasure": {
-          "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). Which unit property to use -- a variable typed both schema:PropertyValue and cdi:InstanceVariable (the usual schema:variableMeasured item) states its unit with schema:unitText / schema:unitCode, and this property may also appear, since the model is open-world; a cdi:InstanceVariable that is not also a schema:PropertyValue uses this property (review F3).",
+          "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). Which unit property to use -- a variable typed both schema:PropertyValue and cdi:InstanceVariable (the usual schema:variableMeasured item) states its unit with schema:unitText / schema:unitCode, and this property may also appear, since the model is open-world; a cdi:InstanceVariable that is not also a schema:PropertyValue uses this property.",
           "type": "string",
           "x-jsonld-id": "https://w3id.org/cdif/simpleUnitOfMeasure"
         },
@@ -587,7 +587,7 @@
             ]
           },
           "minItems": 1,
-          "description": "Human-readable display label(s) for the variable, for when the one plain-string schema:name is not enough: each a plain string or a language-tagged value ({\"@value\", \"@language\"}). The same property as a RepresentedVariable's cdif:displayLabel. Declared here since 2026-12-14; until then examples carried it and nothing validated it. A variable's name is schema:name, not cdif:name.",
+          "description": "Human-readable display label(s) for the variable, for when the one plain-string schema:name is not enough: each a plain string or a language-tagged value ({\"@value\", \"@language\"}). The same property as a RepresentedVariable's cdif:displayLabel. A variable's name is schema:name.",
           "x-jsonld-id": "https://w3id.org/cdif/displayLabel"
         },
         "cdif:usesConcept": {
@@ -595,7 +595,7 @@
           "items": {
             "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifInstanceVariable/$defs/cdifConceptOrTermOrString"
           },
-          "description": "The concept(s) this variable measures or represents -- a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Narrower than schema:propertyID, which names the property a PropertyValue states; no RDF subproperty axiom is declared. Not a link to a RepresentedVariable: that is cdif:isDefinedByRepresentedVariable. The same property as a RepresentedVariable's and a UnitType's cdif:usesConcept; this was cdif:uses until 2026-12-01 (review F4).",
+          "description": "The concept(s) this variable measures or represents -- a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Narrower than schema:propertyID, which names the property a PropertyValue states; no RDF subproperty axiom is declared. Not a link to a RepresentedVariable: that is cdif:isDefinedByRepresentedVariable. The same property as a RepresentedVariable's and a UnitType's cdif:usesConcept.",
           "x-jsonld-id": "https://w3id.org/cdif/usesConcept"
         },
         "cdif:isDefinedByRepresentedVariable": {
@@ -649,7 +649,7 @@
           "x-jsonld-id": "https://w3id.org/cdif/isDescribedByStatisticsCollection"
         },
         "cdif:describedUnitOfMeasure": {
-          "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure): one value, a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable. A string is accepted since 2026-12-14; cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary behind it.",
+          "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure): one value, a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable. cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary behind it.",
           "x-jsonld-id": "https://w3id.org/cdif/describedUnitOfMeasure",
           "allOf": [
             {
@@ -658,7 +658,7 @@
           ]
         },
         "cdif:qualifies": {
-          "description": "Reference to the instance variable, defined for this dataset, that this attribute variable qualifies. For Data Description records with no data structure; within a structure, the cdi:AttributeComponent's cdif:qualifies governs, and this should agree with it (review G5).",
+          "description": "Reference to the instance variable, defined for this dataset, that this attribute variable qualifies. For Data Description records with no data structure; within a structure, the cdi:AttributeComponent's cdif:qualifies governs, and this should agree with it.",
           "x-jsonld-id": "https://w3id.org/cdif/qualifies",
           "allOf": [
             {
@@ -829,7 +829,7 @@
                 ]
               },
               "minItems": 1,
-              "description": "Human-readable display label(s) for the domain. An array, as on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable, UnitType); this site and the sentinel domain's were the only plain strings until 2026-12-01 (review F8). The RDF is unchanged: a string and a one-item array give the same triple. Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14).",
+              "description": "Human-readable display label(s) for the domain. An array, as on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable, UnitType). Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}).",
               "x-jsonld-id": "https://w3id.org/cdif/displayLabel"
             },
             "cdif:recommendedDataType": {
@@ -924,7 +924,7 @@
                 ]
               },
               "minItems": 1,
-              "description": "Human-readable display label(s) for the domain (an array since 2026-12-01, review F8). Repeat for labels with different content, for example, labels with differing length limitations. Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14).",
+              "description": "Human-readable display label(s) for the domain (an array). Repeat for labels with different content, for example, labels with differing length limitations. Each label is a plain string or a language-tagged value ({\"@value\", \"@language\"}).",
               "x-jsonld-id": "https://w3id.org/cdif/displayLabel"
             },
             "cdif:recommendedDataType": {
@@ -1337,7 +1337,7 @@
                   }
                 ]
               },
-              "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}, accepted since 2026-12-14). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace.",
+              "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace.",
               "x-jsonld-id": "https://w3id.org/cdif/displayLabel"
             }
           }
@@ -1462,7 +1462,7 @@
           "items": {
             "type": "string"
           },
-          "description": "Allowed line terminators, in order. No default -- the [CRLF, LF] this description named until 2026-12-01 came from CSVW and DDI-CDI defines none (review G6).",
+          "description": "Allowed line terminators, in order. No default -- DDI-CDI defines none.",
           "x-jsonld-id": "https://w3id.org/cdif/lineTerminator"
         },
         "cdif:nullSequence": {
@@ -1487,7 +1487,7 @@
         },
         "cdif:skipInitialSpace": {
           "type": "boolean",
-          "description": "Whether whitespace at the start of a value is ignored. No default -- DDI-CDI defines none and quotes two sources that disagree (CSVW false, Frictionless CSV Dialect true); the default of true this carried until 2026-12-01 picked one silently (review G6).",
+          "description": "Whether whitespace at the start of a value is ignored. No default -- DDI-CDI defines none and quotes two sources that disagree (CSVW false, Frictionless CSV Dialect true).",
           "x-jsonld-id": "https://w3id.org/cdif/skipInitialSpace"
         },
         "cdif:skipRows": {
@@ -1502,7 +1502,7 @@
             "Ltr",
             "Rtl"
           ],
-          "description": "Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection, TableDirectionValues enumeration). No default; the Auto this carried until 2026-12-01 is not defined by DDI-CDI (review G6).",
+          "description": "Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection, TableDirectionValues enumeration). No default.",
           "x-jsonld-id": "https://w3id.org/cdif/tableDirection"
         },
         "cdif:textDirection": {
@@ -1580,7 +1580,7 @@
         "itemIdentifier": "cdif.bbr.metadata.cdifDataType.cdifTabularTextDataSet",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-09"
+        "dateOfLastChange": "2026-12-16"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifTabularTextDataSet/schema.json",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -1742,7 +1742,7 @@
           "x-jsonld-id": "http://schema.org/identifier"
         },
         "schema:inDefinedTermSet": {
-          "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks; permitting only the string form made the object form - the natural JSON-LD spelling of a reference - invalid, while this class's own union-type policy above explicitly anticipates both.",
+          "description": "The controlled vocabulary responsible for this keyword, as EITHER a plain URI string identifying the vocabulary, OR an object reference ({\"@id\": \"<uri>\"}) to a vocabulary defined elsewhere in the document. Both forms are already in use across CDIF profiles and downstream ADA building blocks.",
           "anyOf": [
             {
               "type": "string"
@@ -2293,7 +2293,7 @@
         "itemIdentifier": "cdif.bbr.metadata.skosProperties.skosConcept",
         "register": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json",
         "version": "0.1",
-        "dateOfLastChange": "2026-12-03"
+        "dateOfLastChange": "2026-12-16"
       },
       "x-schema-source": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml",
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
@@ -2333,7 +2333,7 @@
           "x-jsonld-id": "http://schema.org/url"
         },
         "dcat:hadRole": {
-          "description": "Role of the related resource. Present only on a link that expresses a relationship; a plain labeled link such as a license omits it.\nDCAT's declared range is dcat:Role (dcat.ttl: rdfs:range dcat:Role, and dcat:Role rdfs:subClassOf skos:Concept), so the DCAT-native form is a node typed dcat:Role. That form was NOT accepted here before 2026-10-01: this property was cdifConceptOrTermOrString alone, which matches a bare string, a sealed @id reference, a schema:DefinedTerm or a skos:Concept -- none of which a dcat:Role-typed node satisfies, because JSON Schema does no subclass reasoning.\ndcat:Role is added as a branch rather than replacing the others, so the DCAT-native form becomes valid without invalidating anything already written. Note this leaves CDIF LOOSER than DCAT, deliberately: DCAT's range is dcat:Role alone, and CDIF also accepts a plain skos:Concept, a DefinedTerm, an @id reference and a string. That is the same both-forms stance taken on dcterms:relation, and it is a choice rather than an oversight -- do not read the extra branches as something not yet tightened.",
+          "description": "Role of the related resource. Present only on a link that expresses a relationship; a plain labeled link such as a license omits it.\nDCAT's declared range is dcat:Role (dcat.ttl: rdfs:range dcat:Role, and dcat:Role rdfs:subClassOf skos:Concept), so the DCAT-native form is a node typed dcat:Role. It is a branch of its own beside cdifConceptOrTermOrString, which matches a bare string, a sealed @id reference, a schema:DefinedTerm or a skos:Concept -- none of which a dcat:Role-typed node satisfies, because JSON Schema does no subclass reasoning.\nNote this leaves CDIF LOOSER than DCAT, deliberately: DCAT's range is dcat:Role alone, and CDIF also accepts a plain skos:Concept, a DefinedTerm, an @id reference and a string. That is the same both-forms stance taken on dcterms:relation, and it is a choice rather than an oversight -- do not read the extra branches as something not yet tightened.",
           "anyOf": [
             {
               "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.schemaorgProperties.labeledLink/$defs/DcatRole"
@@ -2345,7 +2345,7 @@
           "x-jsonld-id": "http://www.w3.org/ns/dcat#hadRole"
         },
         "dcterms:relation": {
-          "description": "The related resource -- the DCAT canonical pointer to what is being related to, which is distinct from schema:url, the presentation URL of the link itself.\nAn @id reference is the RECOMMENDED form and a string is permitted, which is DCMI's own position: \"Recommended practice is to identify the related resource by means of a URI. If this is not possible or feasible, a string conforming to a formal identification system may be provided.\" DCMI declares no rdfs:range for this property, and of the 13 DCMI properties carrying an \"intended to be used with non-literal values\" restriction, this is deliberately not one. dcat.ttl does not re-declare or constrain it at all -- the only triple mentioning it in the whole DCAT vocabulary is `dcat:distribution rdfs:subPropertyOf dcterms:relation`.\nSo objectReference-only would be stricter than both DCAT and DCMI and would reject a form the specification sanctions. The anyOf matches how schema:additionalType is handled here: both forms valid, the object form used in examples and required only where a `contains` pins a specific value.\nIt was string-only until 2026-10-01, which rejected the @id form outright. Reported from outside by a PSDI validator taking a things-not-strings approach (profile-core#16): their DCAT catalogue mirrors the DCAT-3 spec examples and wrote {\"@id\": ...}, which failed both layers -- while CDIF's own documented URI serialization policy (agents.md) says URI values SHOULD be {\"@id\": ...}. The register required the one form its own policy argues against.",
+          "description": "The related resource -- the DCAT canonical pointer to what is being related to, which is distinct from schema:url, the presentation URL of the link itself.\nAn @id reference is the RECOMMENDED form and a string is permitted, which is DCMI's own position: \"Recommended practice is to identify the related resource by means of a URI. If this is not possible or feasible, a string conforming to a formal identification system may be provided.\" DCMI declares no rdfs:range for this property, and of the 13 DCMI properties carrying an \"intended to be used with non-literal values\" restriction, this is deliberately not one. dcat.ttl does not re-declare or constrain it at all -- the only triple mentioning it in the whole DCAT vocabulary is `dcat:distribution rdfs:subPropertyOf dcterms:relation`.\nSo objectReference-only would be stricter than both DCAT and DCMI and would reject a form the specification sanctions. The anyOf matches how schema:additionalType is handled here: both forms valid, the object form used in examples and required only where a `contains` pins a specific value.",
           "anyOf": [
             {
               "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference_1"
@@ -2503,7 +2503,7 @@
               "x-jsonld-id": "https://w3id.org/cdif/statistic"
             },
             "cdif:hasWeight": {
-              "description": "The InstanceVariable whose values were used as weights when computing the Statistic entries, as an @id reference to a variable declared in schema:variableMeasured (review IG-1.4-hasWeight).",
+              "description": "The InstanceVariable whose values were used as weights when computing the Statistic entries, as an @id reference to a variable declared in schema:variableMeasured.",
               "x-jsonld-id": "https://w3id.org/cdif/hasWeight",
               "allOf": [
                 {
@@ -2706,7 +2706,7 @@
       "type": "object",
       "properties": {
         "@type": {
-          "description": "Must include schema:PropertyValue - a measured VALUE - or schema:PropertyValueSpecification - a SPECIFICATION of one, stating the permitted range, default or unit rather than an observed result. Protocol and method descriptions declare the latter, and pinning the array to PropertyValue alone left them no valid spelling. Additional type URIs may be included.",
+          "description": "Must include schema:PropertyValue - a measured VALUE - or schema:PropertyValueSpecification - a SPECIFICATION of one, stating the permitted range, default or unit rather than an observed result. Protocol and method descriptions declare the latter. Additional type URIs may be included.",
           "type": "array",
           "items": {
             "type": "string"
@@ -2748,7 +2748,7 @@
           "x-jsonld-id": "http://schema.org/alternateName"
         },
         "schema:measurementTechnique": {
-          "description": "Text description or URI specifying how values for the variable were obtained. A string, an object reference, a schema:DefinedTerm or an inline skos:Concept, the shared cdifConceptOrTermOrString union used for the dataset-level property; until 2026-12-01 this hand-written anyOf omitted skos:Concept (review K6).",
+          "description": "Text description or URI specifying how values for the variable were obtained. A string, an object reference, a schema:DefinedTerm or an inline skos:Concept, the shared cdifConceptOrTermOrString union used for the dataset-level property.",
           "x-jsonld-id": "http://schema.org/measurementTechnique",
           "allOf": [
             {
@@ -2761,16 +2761,16 @@
           "items": {
             "$ref": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifProfile/cdifDataDescription/schema-oas3.0.json#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString"
           },
-          "description": "identifier or name for the property concept. Each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union since 2026-12-14).",
+          "description": "identifier or name for the property concept. Each a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString union).",
           "x-jsonld-id": "http://schema.org/propertyID"
         },
         "schema:unitText": {
           "type": "string",
-          "description": "Unit of measurement as text. On a variable typed both schema:PropertyValue and cdi:InstanceVariable, schema:unitText / schema:unitCode are the unit properties, and cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable, or an InstanceVariable that is not also a PropertyValue, uses simpleUnitOfMeasure instead (review F3).",
+          "description": "Unit of measurement as text. On a variable typed both schema:PropertyValue and cdi:InstanceVariable, schema:unitText / schema:unitCode are the unit properties, and cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable, or an InstanceVariable that is not also a PropertyValue, uses simpleUnitOfMeasure instead.",
           "x-jsonld-id": "http://schema.org/unitText"
         },
         "schema:unitCode": {
-          "description": "URI or code identifying the unit of measure, as a string or a schema:DefinedTerm. An @id reference or a skos:Concept is not accepted here (decided 2026-12-14); put a unit IRI in the string.",
+          "description": "URI or code identifying the unit of measure, as a string or a schema:DefinedTerm. An @id reference or a skos:Concept is not accepted here; put a unit IRI in the string.",
           "anyOf": [
             {
               "type": "string"
@@ -3077,7 +3077,7 @@
       "x-schema-version": "https://json-schema.org/draft/2020-12/schema"
     },
     "cdif.bbr.metadata.schemaorgProperties.identifier": {
-      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier (review IG-1.5-schemaIdentifier).\n",
+      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
       "type": "object",
       "properties": {
         "@type": {
@@ -3331,7 +3331,7 @@
               "x-jsonld-id": "http://schema.org/url"
             },
             "schema:creator": {
-              "description": "Author or originator of the vocabulary. An array of agents, also for one agent; where the order of authors matters, a JSON-LD @list object holding the agents (a plain array is unordered in RDF). The same two forms as cdifCore, so the module composes with it; a single agent object was accepted until 2026-12-14.",
+              "description": "Author or originator of the vocabulary. An array of agents, also for one agent; where the order of authors matters, a JSON-LD @list object holding the agents (a plain array is unordered in RDF). The same two forms as cdifCore, so the module composes with it.",
               "anyOf": [
                 {
                   "type": "array",
@@ -3572,7 +3572,7 @@
                 ]
               },
               "minItems": 1,
-              "description": "Must include skos:Concept. Required (review G2, 2026-12-01), as the scheme's skos:ConceptScheme is; until then an untyped concept validated."
+              "description": "Must include skos:Concept. Required, as the scheme's skos:ConceptScheme is."
             },
             "skos:inScheme": {
               "description": "The concept scheme this concept belongs to. Required for CDIF codelist concepts.",
@@ -3829,7 +3829,7 @@
           "x-jsonld-id": "http://schema.org/identifier"
         },
         "schema:alternateName": {
-          "description": "other labels by which the person might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+          "description": "other labels by which the person might be known, as an array of strings.",
           "type": "array",
           "items": {
             "type": "string"
@@ -3847,7 +3847,7 @@
         },
         "schema:contactPoint": {
           "type": "object",
-          "description": "An email address or a contact web page (a form, an issue tracker), or both; at least one is required. Schema.org also allows telephone and postal contacts. A URL-only contact is ordinary in DCAT (a vcard:Kind with only vcard:hasURL), so requiring email made such records invalid.",
+          "description": "An email address or a contact web page (a form, an issue tracker), or both; at least one is required. Schema.org also allows telephone and postal contacts. A URL-only contact is ordinary in DCAT (a vcard:Kind with only vcard:hasURL), so email is not required.",
           "properties": {
             "@type": {
               "default": [
@@ -3977,7 +3977,7 @@
           "x-jsonld-id": "http://schema.org/name"
         },
         "schema:alternateName": {
-          "description": "other labels by which the organization might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+          "description": "other labels by which the organization might be known, as an array of strings.",
           "type": "array",
           "items": {
             "type": "string"
@@ -4212,7 +4212,7 @@
           },
           {
             "type": "object",
-            "description": "At the Data Description profile level, InstanceVariables may also carry substantive and sentinel value domains directly (in profiles that introduce a RepresentedVariable - e.g., CDIFDataStructureProfile - these properties live on the RepresentedVariable instead and are disallowed here).",
+            "description": "At the Data Description profile level, InstanceVariables may also carry substantive and sentinel value domains directly (in profiles that introduce a RepresentedVariable - e.g., cdifDataStructure - these properties live on the RepresentedVariable instead and are disallowed here).",
             "properties": {
               "cdif:takesSentinelValuesFrom": {
                 "type": "array",
@@ -4265,7 +4265,7 @@
               "properties": {
                 "cdif:hasPhysicalMapping": {
                   "type": "array",
-                  "description": "Per-field physical mappings linking the variables measured by this DataDownload distribution to their physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping; an item typed cdif:TextMapping or cdif:LocatorMapping is also held to that specialization (cdifTextMapping for tabular text, cdifLocatorMapping for structured data). Dispatch is on @type, not anyOf: with anyOf, a TextMapping matched the open base branch and its own properties were never checked (review K2, 2026-12-01).",
+                  "description": "Per-field physical mappings linking the variables measured by this DataDownload distribution to their physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping; an item typed cdif:TextMapping or cdif:LocatorMapping is also held to that specialization (cdifTextMapping for tabular text, cdifLocatorMapping for structured data). Dispatch is on @type.",
                   "items": {
                     "allOf": [
                       {

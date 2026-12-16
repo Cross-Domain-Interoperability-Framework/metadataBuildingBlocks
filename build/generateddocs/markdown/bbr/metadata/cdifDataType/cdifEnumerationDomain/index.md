@@ -25,7 +25,7 @@ This is a CDIF profile of the DDI-CDI `EnumerationDomain` extension point. It is
 - `schema:description` *(required unless `cdif:references` is present)* — prose statement of the values this domain admits, for a domain that names no codelist.
 - `cdif:purpose` — short string describing intent/use.
 
-A domain must say what its values are one way or the other. It was `cdif:references` unconditionally until 2026-09-25 and plain optional after, which left the SHACL asserting a Violation the schema permitted; the rule is now conditional on both sides.
+A domain must say what its values are one way or the other. The JSON Schema and `rules.shacl` both apply that rule.
 
 ## Relationship to other BBs
 

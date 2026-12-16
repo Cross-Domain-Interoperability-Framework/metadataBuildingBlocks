@@ -205,9 +205,9 @@ properties:
     x-jsonld-id: http://www.w3.org/ns/oa#hasBody
   oa:motivatedBy:
     description: why the annotation was made; for quality annotations this is normally
-      the instance dqv:qualityAssessment. An array since 2026-12-14; each item is
-      a motivation string, an IRI, a Defined Term or an inline skos:Concept (the shared
-      cdifConceptOrTermOrString union)
+      the instance dqv:qualityAssessment. An array; each item is a motivation string,
+      an IRI, a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString
+      union)
     type: array
     items:
       $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml

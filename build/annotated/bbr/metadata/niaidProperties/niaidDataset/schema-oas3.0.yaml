@@ -645,10 +645,7 @@ x-defs:
         description: 'The controlled vocabulary responsible for this keyword, as EITHER
           a plain URI string identifying the vocabulary, OR an object reference ({"@id":
           "<uri>"}) to a vocabulary defined elsewhere in the document. Both forms
-          are already in use across CDIF profiles and downstream ADA building blocks;
-          permitting only the string form made the object form - the natural JSON-LD
-          spelling of a reference - invalid, while this class''s own union-type policy
-          above explicitly anticipates both.'
+          are already in use across CDIF profiles and downstream ADA building blocks.'
         anyOf:
         - type: string
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/niaidProperties/niaidDataset/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
@@ -957,7 +954,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.skosProperties.skosConcept
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.monetaryGrant:
@@ -979,8 +976,7 @@ x-defs:
         minItems: 1
       schema:identifier:
         description: 'identifier for a particular grant: a PropertyValue, or a plain
-          string (a URI or a grant number), as on Dataset, Person and Organization
-          (review IG-1.1-grantIdentifier).'
+          string (a URI or a grant number), as on Dataset, Person and Organization.'
         anyOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/niaidProperties/niaidDataset/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.monetaryGrant/$defs/Identifier
         - type: string
@@ -1038,7 +1034,7 @@ x-defs:
 
       the using schema adds its own string branch, as cdifCore does for the
 
-      Dataset''s schema:identifier (review IG-1.5-schemaIdentifier).
+      Dataset''s schema:identifier.
 
       '
     type: object
@@ -1122,7 +1118,7 @@ x-defs:
         x-jsonld-id: http://schema.org/identifier
       schema:alternateName:
         description: other labels by which the person might be known, as an array
-          of strings. A single plain string was also accepted until 2026-12-14.
+          of strings.
         type: array
         items:
           type: string
@@ -1137,7 +1133,7 @@ x-defs:
         description: An email address or a contact web page (a form, an issue tracker),
           or both; at least one is required. Schema.org also allows telephone and
           postal contacts. A URL-only contact is ordinary in DCAT (a vcard:Kind with
-          only vcard:hasURL), so requiring email made such records invalid.
+          only vcard:hasURL), so email is not required.
         properties:
           '@type':
             default:
@@ -1221,7 +1217,7 @@ x-defs:
         x-jsonld-id: http://schema.org/name
       schema:alternateName:
         description: other labels by which the organization might be known, as an
-          array of strings. A single plain string was also accepted until 2026-12-14.
+          array of strings.
         type: array
         items:
           type: string
@@ -1470,9 +1466,7 @@ $defs:
       then:
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/niaidProperties/niaidDataset/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.niaidProperties.niaidDefinedTerm
   terms:
-    description: An array of vocabulary values (decided 2026-12-14). Until then a
-      single value was also accepted, and nde:species, schema:infectiousAgent and
-      schema:healthCondition accepted NIAID defined terms only.
+    description: An array of vocabulary values.
     type: array
     items:
       $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/niaidProperties/niaidDataset/schema-oas3.0.yaml#/$defs/term

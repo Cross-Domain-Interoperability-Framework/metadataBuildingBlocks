@@ -242,7 +242,7 @@ properties:
     minItems: 1
   schema:identifier:
     description: 'identifier for a particular grant: a PropertyValue, or a plain string
-      (a URI or a grant number), as on Dataset, Person and Organization (review IG-1.1-grantIdentifier).'
+      (a URI or a grant number), as on Dataset, Person and Organization.'
     anyOf:
     - $ref: '#/$defs/Identifier'
     - type: string

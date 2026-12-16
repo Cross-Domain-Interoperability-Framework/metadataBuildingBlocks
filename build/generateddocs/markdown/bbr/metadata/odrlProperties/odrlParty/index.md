@@ -213,9 +213,7 @@ $defs:
       vCard classes), and gives odrl:assigner and odrl:assignee the range odrl:Party,
       so a schema.org-typed node in those roles is an odrl:Party without saying so.
       A schema:Person is validated by the person block and a schema:Organization by
-      the organization block. A person may also carry odrl:Party; an organization
-      may not, because the organization block only accepts schema.org organization
-      types in @type.
+      the organization block. A person or an organization may also carry odrl:Party.
     type: object
     properties:
       '@type':

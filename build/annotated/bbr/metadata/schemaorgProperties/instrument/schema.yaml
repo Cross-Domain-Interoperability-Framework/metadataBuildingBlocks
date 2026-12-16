@@ -24,9 +24,9 @@ properties:
     items:
       type: string
     minItems: 1
-    description: Must include schema:Product. schema:Thing is allowed but no longer
-      required -- Product is a subclass of Thing, so it adds nothing. May include
-      additional types.
+    description: Must include schema:Product. schema:Thing is allowed but not required
+      -- Product is a subclass of Thing, so it adds nothing. May include additional
+      types.
     contains:
       const: schema:Product
   schema:additionalType:
@@ -98,8 +98,7 @@ properties:
     x-jsonld-id: http://schema.org/model
   schema:category:
     description: Instrument type classification(s) from a controlled vocabulary, each
-      a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (DefinedTerm
-      only until 2026-12-14).
+      a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept.
     type: array
     items:
       $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
@@ -152,8 +151,7 @@ properties:
     type: array
     description: Links to related resources (manuals, datasheets, calibration records,
       related instruments), each naming how the target relates to the instrument.
-      Uses the same linkRole block as cdifCore; before 2026-09-23 this property was
-      a labeled link here and a LinkRole there.
+      Uses the same linkRole block as cdifCore.
     items:
       $ref: '#/$defs/LinkRole'
     x-jsonld-id: http://schema.org/relatedLink
@@ -209,12 +207,6 @@ $defs:
       sits in schema:defaultValue. Contrast with AdditionalProperty (schema:PropertyValue),
       the concrete-value form carried by an analysis-event instrument.
 
-      Until 2026-10-09 this declared only ''@type'' and schema:name, so the description
-      named schema:defaultValue as the point of the shape while the schema did not
-      declare it. The object is open, so nothing failed -- 203 entries in geochemBuildingBlocks
-      carried a default that no schema described, and a placement path ending in schema:defaultValue
-      could not be told from a misspelling.
-
       A domain profile adds its own keys here (geochemBuildingBlocks carries ada:dataType
       and ada:fieldScope on every one of these entries). Those stay out of this block:
       it is a generic schema.org shape with several consumers, and only the schema.org
@@ -243,11 +235,9 @@ $defs:
           rather than of this shape.'
         x-jsonld-id: http://schema.org/defaultValue
       schema:value:
-        description: 'A value fixed by the procedure, where the parameter is NOT overridable.
-          Both keys are declared because both occur: measured across the geochemBuildingBlocks
-          corpus on 2026-10-09, of 369 PropertyValueSpecification entries under schema:instrument,
-          203 carry schema:defaultValue and 166 carry schema:value. A specification
-          that pins a value rather than defaulting one is still a specification.'
+        description: A value fixed by the procedure, where the parameter is NOT overridable.
+          Both keys are declared because both occur. A specification that pins a value
+          rather than defaulting one is still a specification.
         x-jsonld-id: http://schema.org/value
       schema:description:
         description: Guidance text for the parameter, e.g. shown beside a form control.

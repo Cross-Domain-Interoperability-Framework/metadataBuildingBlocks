@@ -58,7 +58,7 @@ x-defs:
 
       the using schema adds its own string branch, as cdifCore does for the
 
-      Dataset''s schema:identifier (review IG-1.5-schemaIdentifier).
+      Dataset''s schema:identifier.
 
       '
     type: object
@@ -164,8 +164,7 @@ x-defs:
           available (in the legacy system) or needed (as in the case of broad agreement
           within the community of use [i.e., ISO country codes, currencies, etc. in
           SDMX]). This is a RepresentedVariable''s unit property: schema:unitText
-          / schema:unitCode belong to variables also typed schema:PropertyValue (review
-          F3).'
+          / schema:unitCode belong to variables also typed schema:PropertyValue.'
         x-jsonld-id: https://w3id.org/cdif/simpleUnitOfMeasure
       cdif:descriptiveText:
         type: string
@@ -190,8 +189,7 @@ x-defs:
         type: string
         description: Natural language statement conveying the meaning of a concept,
           differentiating it from other concepts. Supports the use of multiple languages
-          and structured text. May be given together with cdif:externalDefinition
-          (review IG-1.5-rvDefExclusive).
+          and structured text. May be given together with cdif:externalDefinition.
         x-jsonld-id: https://w3id.org/cdif/definition
       cdif:displayLabel:
         type: array
@@ -203,8 +201,8 @@ x-defs:
         description: 'A human-readable display label for the object, for when the
           one plain-string schema:name is not enough. Supports the use of multiple
           languages: each label is a plain string or a language-tagged value ({"@value",
-          "@language"}, accepted since 2026-12-14). Repeat for labels with different
-          content, for example, labels with differing length limitations.'
+          "@language"}). Repeat for labels with different content, for example, labels
+          with differing length limitations.'
         x-jsonld-id: https://w3id.org/cdif/displayLabel
       cdif:externalDefinition:
         description: A reference to an external definition of a concept (that is,
@@ -225,14 +223,12 @@ x-defs:
         type: string
         description: 'Human understandable name (linguistic signifier, word, phrase,
           or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles,
-          and have context provided to specify usage. Was cdif:name (a string or an
-          array) until 2026-12-14; use cdif:displayLabel for further or language-tagged
-          labels.'
+          and have context provided to specify usage. Use cdif:displayLabel for further
+          or language-tagged labels.'
       cdif:usesConcept:
         description: 'Specifies the concept(s) that this variable expresses or aligns
           with: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept,
-          as on an InstanceVariable. Until 2026-12-14 a string and a DefinedTerm were
-          rejected here.'
+          as on an InstanceVariable.'
         type: array
         items:
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable/$defs/cdifConceptOrTermOrString
@@ -283,9 +279,8 @@ x-defs:
             description: 'A human-readable display label for the object, for when
               the one plain-string schema:name is not enough. Supports the use of
               multiple languages: each label is a plain string or a language-tagged
-              value ({"@value", "@language"}, accepted since 2026-12-14). Repeat for
-              labels with different content, for example, labels with differing length
-              limitations.'
+              value ({"@value", "@language"}). Repeat for labels with different content,
+              for example, labels with differing length limitations.'
             x-jsonld-id: https://w3id.org/cdif/displayLabel
           cdif:externalDefinition:
             description: A reference to an external definition of a concept (that
@@ -307,14 +302,12 @@ x-defs:
             type: string
             description: 'Human understandable name (linguistic signifier, word, phrase,
               or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles,
-              and have context provided to specify usage. Was cdif:name (a string
-              or an array) until 2026-12-14; use cdif:displayLabel for further or
-              language-tagged labels.'
+              and have context provided to specify usage. Use cdif:displayLabel for
+              further or language-tagged labels.'
           cdif:usesConcept:
             description: 'Specifies the concept(s) that this unit type expresses or
               aligns with: a string, an @id reference, a schema:DefinedTerm or an
-              inline skos:Concept. Until 2026-12-14 a string and a DefinedTerm were
-              rejected here.'
+              inline skos:Concept.'
             type: array
             items:
               $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifRepresentedVariable/$defs/cdifConceptOrTermOrString
@@ -371,8 +364,8 @@ x-defs:
           governs (UnitIdentifier = cdi:IdentifierComponent, Measure = cdi:MeasureComponent,
           Attribute = cdi:AttributeComponent, Dimension = cdi:DimensionComponent,
           Descriptor = cdi:VariableDescriptorComponent, ReferenceVariable = cdi:VariableValueComponent),
-          and cdif:role should agree with it. It is kept because it is the only role
-          carrier in a Data Description record that has no structure (review F5).
+          and cdif:role should agree with it. It is the only role carrier in a Data
+          Description record that has no structure.
         x-jsonld-id: https://w3id.org/cdif/role
       cdif:simpleUnitOfMeasure:
         description: The unit in which the data values are measured (kg, pound, euro),
@@ -383,7 +376,7 @@ x-defs:
           and cdi:InstanceVariable (the usual schema:variableMeasured item) states
           its unit with schema:unitText / schema:unitCode, and this property may also
           appear, since the model is open-world; a cdi:InstanceVariable that is not
-          also a schema:PropertyValue uses this property (review F3).
+          also a schema:PropertyValue uses this property.
         type: string
         x-jsonld-id: https://w3id.org/cdif/simpleUnitOfMeasure
       cdif:displayLabel:
@@ -396,8 +389,7 @@ x-defs:
         description: 'Human-readable display label(s) for the variable, for when the
           one plain-string schema:name is not enough: each a plain string or a language-tagged
           value ({"@value", "@language"}). The same property as a RepresentedVariable''s
-          cdif:displayLabel. Declared here since 2026-12-14; until then examples carried
-          it and nothing validated it. A variable''s name is schema:name, not cdif:name.'
+          cdif:displayLabel. A variable''s name is schema:name.'
         x-jsonld-id: https://w3id.org/cdif/displayLabel
       cdif:usesConcept:
         type: array
@@ -408,8 +400,7 @@ x-defs:
           than schema:propertyID, which names the property a PropertyValue states;
           no RDF subproperty axiom is declared. Not a link to a RepresentedVariable:
           that is cdif:isDefinedByRepresentedVariable. The same property as a RepresentedVariable''s
-          and a UnitType''s cdif:usesConcept; this was cdif:uses until 2026-12-01
-          (review F4).'
+          and a UnitType''s cdif:usesConcept.'
         x-jsonld-id: https://w3id.org/cdif/usesConcept
       cdif:isDefinedByRepresentedVariable:
         description: 'The RepresentedVariable this InstanceVariable instantiates.
@@ -461,9 +452,8 @@ x-defs:
         description: 'The unit in which the data values are measured, expressed as
           a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure):
           one value, a string, an @id reference, a schema:DefinedTerm or an inline
-          skos:Concept, as on a RepresentedVariable. A string is accepted since 2026-12-14;
-          cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary
-          behind it.'
+          skos:Concept, as on a RepresentedVariable. cdif:simpleUnitOfMeasure remains
+          the property for a unit with no vocabulary behind it.'
         x-jsonld-id: https://w3id.org/cdif/describedUnitOfMeasure
         allOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifInstanceVariable/$defs/cdifConceptOrTermOrString
@@ -471,7 +461,7 @@ x-defs:
         description: Reference to the instance variable, defined for this dataset,
           that this attribute variable qualifies. For Data Description records with
           no data structure; within a structure, the cdi:AttributeComponent's cdif:qualifies
-          governs, and this should agree with it (review G5).
+          governs, and this should agree with it.
         x-jsonld-id: https://w3id.org/cdif/qualifies
         allOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
@@ -592,8 +582,7 @@ x-defs:
         type: string
         description: 'Human understandable name (linguistic signifier, word, phrase,
           or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles,
-          and have context provided to specify usage. Was cdif:name (a string or an
-          array) until 2026-12-14.'
+          and have context provided to specify usage.'
         x-jsonld-id: http://schema.org/name
     required:
     - '@type'
@@ -691,10 +680,7 @@ x-defs:
         description: 'The controlled vocabulary responsible for this keyword, as EITHER
           a plain URI string identifying the vocabulary, OR an object reference ({"@id":
           "<uri>"}) to a vocabulary defined elsewhere in the document. Both forms
-          are already in use across CDIF profiles and downstream ADA building blocks;
-          permitting only the string form made the object form - the natural JSON-LD
-          spelling of a reference - invalid, while this class''s own union-type policy
-          above explicitly anticipates both.'
+          are already in use across CDIF profiles and downstream ADA building blocks.'
         anyOf:
         - type: string
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
@@ -1003,7 +989,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.skosProperties.skosConcept
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifValueDomain:
@@ -1048,13 +1034,10 @@ x-defs:
               - type: string
               - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept/$defs/LanguageTaggedValue
             minItems: 1
-            description: 'Human-readable display label(s) for the domain. An array,
+            description: Human-readable display label(s) for the domain. An array,
               as on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable,
-              UnitType); this site and the sentinel domain''s were the only plain
-              strings until 2026-12-01 (review F8). The RDF is unchanged: a string
-              and a one-item array give the same triple. Each label is a plain string
-              or a language-tagged value ({"@value", "@language"}, accepted since
-              2026-12-14).'
+              UnitType). Each label is a plain string or a language-tagged value ({"@value",
+              "@language"}).
             x-jsonld-id: https://w3id.org/cdif/displayLabel
           cdif:recommendedDataType:
             type: array
@@ -1113,11 +1096,10 @@ x-defs:
               - type: string
               - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept/$defs/LanguageTaggedValue
             minItems: 1
-            description: Human-readable display label(s) for the domain (an array
-              since 2026-12-01, review F8). Repeat for labels with different content,
-              for example, labels with differing length limitations. Each label is
-              a plain string or a language-tagged value ({"@value", "@language"},
-              accepted since 2026-12-14).
+            description: Human-readable display label(s) for the domain (an array).
+              Repeat for labels with different content, for example, labels with differing
+              length limitations. Each label is a plain string or a language-tagged
+              value ({"@value", "@language"}).
             x-jsonld-id: https://w3id.org/cdif/displayLabel
           cdif:recommendedDataType:
             type: array
@@ -1342,14 +1324,11 @@ x-defs:
 
           DCAT''s declared range is dcat:Role (dcat.ttl: rdfs:range dcat:Role, and
           dcat:Role rdfs:subClassOf skos:Concept), so the DCAT-native form is a node
-          typed dcat:Role. That form was NOT accepted here before 2026-10-01: this
-          property was cdifConceptOrTermOrString alone, which matches a bare string,
-          a sealed @id reference, a schema:DefinedTerm or a skos:Concept -- none of
-          which a dcat:Role-typed node satisfies, because JSON Schema does no subclass
-          reasoning.
+          typed dcat:Role. It is a branch of its own beside cdifConceptOrTermOrString,
+          which matches a bare string, a sealed @id reference, a schema:DefinedTerm
+          or a skos:Concept -- none of which a dcat:Role-typed node satisfies, because
+          JSON Schema does no subclass reasoning.
 
-          dcat:Role is added as a branch rather than replacing the others, so the
-          DCAT-native form becomes valid without invalidating anything already written.
           Note this leaves CDIF LOOSER than DCAT, deliberately: DCAT''s range is dcat:Role
           alone, and CDIF also accepts a plain skos:Concept, a DefinedTerm, an @id
           reference and a string. That is the same both-forms stance taken on dcterms:relation,
@@ -1377,14 +1356,7 @@ x-defs:
           So objectReference-only would be stricter than both DCAT and DCMI and would
           reject a form the specification sanctions. The anyOf matches how schema:additionalType
           is handled here: both forms valid, the object form used in examples and
-          required only where a `contains` pins a specific value.
-
-          It was string-only until 2026-10-01, which rejected the @id form outright.
-          Reported from outside by a PSDI validator taking a things-not-strings approach
-          (profile-core#16): their DCAT catalogue mirrors the DCAT-3 spec examples
-          and wrote {"@id": ...}, which failed both layers -- while CDIF''s own documented
-          URI serialization policy (agents.md) says URI values SHOULD be {"@id": ...}.
-          The register required the one form its own policy argues against.'
+          required only where a `contains` pins a specific value.'
         anyOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
         - type: string
@@ -1527,7 +1499,7 @@ x-defs:
           cdif:hasWeight:
             description: The InstanceVariable whose values were used as weights when
               computing the Statistic entries, as an @id reference to a variable declared
-              in schema:variableMeasured (review IG-1.4-hasWeight).
+              in schema:variableMeasured.
             x-jsonld-id: https://w3id.org/cdif/hasWeight
             allOf:
             - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
@@ -1694,8 +1666,7 @@ x-defs:
       '@type':
         description: Must include schema:PropertyValue - a measured VALUE - or schema:PropertyValueSpecification
           - a SPECIFICATION of one, stating the permitted range, default or unit rather
-          than an observed result. Protocol and method descriptions declare the latter,
-          and pinning the array to PropertyValue alone left them no valid spelling.
+          than an observed result. Protocol and method descriptions declare the latter.
           Additional type URIs may be included.
         type: array
         items:
@@ -1726,8 +1697,7 @@ x-defs:
         description: Text description or URI specifying how values for the variable
           were obtained. A string, an object reference, a schema:DefinedTerm or an
           inline skos:Concept, the shared cdifConceptOrTermOrString union used for
-          the dataset-level property; until 2026-12-01 this hand-written anyOf omitted
-          skos:Concept (review K6).
+          the dataset-level property.
         x-jsonld-id: http://schema.org/measurementTechnique
         allOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
@@ -1737,7 +1707,7 @@ x-defs:
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
         description: identifier or name for the property concept. Each a string, an
           @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared
-          cdifConceptOrTermOrString union since 2026-12-14).
+          cdifConceptOrTermOrString union).
         x-jsonld-id: http://schema.org/propertyID
       schema:unitText:
         type: string
@@ -1745,12 +1715,12 @@ x-defs:
           and cdi:InstanceVariable, schema:unitText / schema:unitCode are the unit
           properties, and cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable,
           or an InstanceVariable that is not also a PropertyValue, uses simpleUnitOfMeasure
-          instead (review F3).
+          instead.
         x-jsonld-id: http://schema.org/unitText
       schema:unitCode:
         description: URI or code identifying the unit of measure, as a string or a
-          schema:DefinedTerm. An @id reference or a skos:Concept is not accepted here
-          (decided 2026-12-14); put a unit IRI in the string.
+          schema:DefinedTerm. An @id reference or a skos:Concept is not accepted here;
+          put a unit IRI in the string.
         anyOf:
         - type: string
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.definedTerm
@@ -1990,8 +1960,7 @@ x-defs:
             description: Author or originator of the vocabulary. An array of agents,
               also for one agent; where the order of authors matters, a JSON-LD @list
               object holding the agents (a plain array is unordered in RDF). The same
-              two forms as cdifCore, so the module composes with it; a single agent
-              object was accepted until 2026-12-14.
+              two forms as cdifCore, so the module composes with it.
             anyOf:
             - type: array
               minItems: 1
@@ -2163,9 +2132,8 @@ x-defs:
               enum:
               - skos:Concept
             minItems: 1
-            description: Must include skos:Concept. Required (review G2, 2026-12-01),
-              as the scheme's skos:ConceptScheme is; until then an untyped concept
-              validated.
+            description: Must include skos:Concept. Required, as the scheme's skos:ConceptScheme
+              is.
           skos:inScheme:
             description: The concept scheme this concept belongs to. Required for
               CDIF codelist concepts.
@@ -2345,7 +2313,7 @@ x-defs:
         x-jsonld-id: http://schema.org/identifier
       schema:alternateName:
         description: other labels by which the person might be known, as an array
-          of strings. A single plain string was also accepted until 2026-12-14.
+          of strings.
         type: array
         items:
           type: string
@@ -2360,7 +2328,7 @@ x-defs:
         description: An email address or a contact web page (a form, an issue tracker),
           or both; at least one is required. Schema.org also allows telephone and
           postal contacts. A URL-only contact is ordinary in DCAT (a vcard:Kind with
-          only vcard:hasURL), so requiring email made such records invalid.
+          only vcard:hasURL), so email is not required.
         properties:
           '@type':
             default:
@@ -2444,7 +2412,7 @@ x-defs:
         x-jsonld-id: http://schema.org/name
       schema:alternateName:
         description: other labels by which the organization might be known, as an
-          array of strings. A single plain string was also accepted until 2026-12-14.
+          array of strings.
         type: array
         items:
           type: string
@@ -2571,8 +2539,7 @@ $defs:
           type: string
           description: 'Human understandable name (linguistic signifier, word, phrase,
             or mnemonic): one plain string. May follow ISO/IEC 11179-5 naming principles,
-            and have context provided to specify usage. Was cdif:name (a string or
-            an array) until 2026-12-14.'
+            and have context provided to specify usage.'
       required:
       - '@type'
   AttributeComponent:
@@ -2596,7 +2563,7 @@ $defs:
             qualifies. Any component except another AttributeComponent, inline or
             by @id reference. Within a structure this governs; an InstanceVariable's
             own cdif:qualifies is for Data Description records with no structure,
-            and should agree with it (review G5).
+            and should agree with it.
           items:
             anyOf:
             - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/$defs/IdentifierComponent
@@ -2610,14 +2577,14 @@ $defs:
       required:
       - '@type'
   DimensionComponent:
-    description: 'Role given to a represented variable in the context of a dimensional
+    description: Role given to a represented variable in the context of a dimensional
       data structure to identify the universes associated with data points. The variable
       acts as a field in the compound identifier (the key structure) to disambiguate
-      the cells in the multi-dimensional "cube".  AG: references to the variables
-      which are the components of a compound identifier, in which each variable is
-      a single field - an axis - in a coordinate system addressing a location in a
-      matrix. These variables are often categorical, but also commonly include time.
-      Unlike other Components, they may be ordered using instances of cdi:ComponentPosition.'
+      the cells in the multi-dimensional "cube".  References to the variables which
+      are the components of a compound identifier, in which each variable is a single
+      field - an axis - in a coordinate system addressing a location in a matrix.
+      These variables are often categorical, but also commonly include time. Unlike
+      other Components, they may be ordered using instances of cdi:ComponentPosition.
     allOf:
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataStructureComponent/schema-oas3.0.yaml#/$defs/DataStructureComponent
     - type: object

@@ -82,9 +82,8 @@ properties:
     type: array
     items:
       type: string
-    description: Allowed line terminators, in order. No default -- the [CRLF, LF]
-      this description named until 2026-12-01 came from CSVW and DDI-CDI defines none
-      (review G6).
+    description: Allowed line terminators, in order. No default -- DDI-CDI defines
+      none.
     x-jsonld-id: https://w3id.org/cdif/lineTerminator
   cdif:nullSequence:
     type: string
@@ -106,8 +105,7 @@ properties:
     type: boolean
     description: Whether whitespace at the start of a value is ignored. No default
       -- DDI-CDI defines none and quotes two sources that disagree (CSVW false, Frictionless
-      CSV Dialect true); the default of true this carried until 2026-12-01 picked
-      one silently (review G6).
+      CSV Dialect true).
     x-jsonld-id: https://w3id.org/cdif/skipInitialSpace
   cdif:skipRows:
     type: integer
@@ -120,8 +118,7 @@ properties:
     - Ltr
     - Rtl
     description: Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection,
-      TableDirectionValues enumeration). No default; the Auto this carried until 2026-12-01
-      is not defined by DDI-CDI (review G6).
+      TableDirectionValues enumeration). No default.
     x-jsonld-id: https://w3id.org/cdif/tableDirection
   cdif:textDirection:
     type: string
@@ -178,7 +175,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifTabularTextDataSet
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-09'
+  dateOfLastChange: '2026-12-16'
 
 ```
 

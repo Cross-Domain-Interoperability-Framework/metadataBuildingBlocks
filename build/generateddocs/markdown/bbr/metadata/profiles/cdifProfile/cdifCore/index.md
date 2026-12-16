@@ -1369,7 +1369,7 @@ properties:
         description: 'Must be http://schema.org/ (http, not https). https://schema.org/
           is a different IRI: under it schema:Dataset expands to a term no CDIF shape
           targets, and this const rejects it. Many generators emit an https schema.org
-          context, so check it first when a record fails here (review G11).'
+          context, so check it first when a record fails here.'
       dcterms:
         const: http://purl.org/dc/terms/
       dcat:
@@ -1548,9 +1548,7 @@ properties:
   schema:relatedLink:
     type: array
     description: Links to related resources. schema:linkRelationship says how the
-      target relates to this resource. Defined by schemaorgProperties/linkRole since
-      2026-09-23; it was inline here, which is why schemaorgProperties/instrument
-      could not reuse it and defined the same property as a labeled link instead.
+      target relates to this resource. Defined by schemaorgProperties/linkRole.
     items:
       $ref: '#/$defs/LinkRole'
     x-jsonld-id: http://schema.org/relatedLink

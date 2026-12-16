@@ -153,10 +153,10 @@ x-defs:
             - type: string
             - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataCube/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.skosProperties.skosConcept/$defs/LanguageTaggedValue
           description: Human-readable label(s) for display, each a plain string or
-            a language-tagged value ({"@value", "@language"}, accepted since 2026-12-14).
-            CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type
-            is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string
-            type simplified in this way is in the cdif namespace.
+            a language-tagged value ({"@value", "@language"}). CDIF simplification
+            of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay.
+            Per the cdi/cdif namespace policy a structured-string type simplified
+            in this way is in the cdif namespace.
           x-jsonld-id: https://w3id.org/cdif/displayLabel
     x-jsonld-prefixes:
       schema: http://schema.org/
@@ -540,7 +540,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.skosProperties.skosConcept
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.definedTerm:
@@ -578,10 +578,7 @@ x-defs:
         description: 'The controlled vocabulary responsible for this keyword, as EITHER
           a plain URI string identifying the vocabulary, OR an object reference ({"@id":
           "<uri>"}) to a vocabulary defined elsewhere in the document. Both forms
-          are already in use across CDIF profiles and downstream ADA building blocks;
-          permitting only the string form made the object form - the natural JSON-LD
-          spelling of a reference - invalid, while this class''s own union-type policy
-          above explicitly anticipates both.'
+          are already in use across CDIF profiles and downstream ADA building blocks.'
         anyOf:
         - type: string
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataCube/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
@@ -634,7 +631,7 @@ x-defs:
 
       the using schema adds its own string branch, as cdifCore does for the
 
-      Dataset''s schema:identifier (review IG-1.5-schemaIdentifier).
+      Dataset''s schema:identifier.
 
       '
     type: object
@@ -687,8 +684,8 @@ x-defs:
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
 title: Data Cube Type
-description: Multi-dimensional data cube structure using DDI-CDI. Typed as ada:dataCube
-  and cdi:StructuredDataSet per CDIF 2026 alignment.
+description: Multi-dimensional data cube structure using DDI-CDI. Typed as cdi:StructuredDataSet
+  per CDIF 2026 alignment.
 type: object
 properties:
   '@type':
@@ -702,7 +699,7 @@ properties:
     type: array
     minItems: 1
     description: Links variables to their physical representation in this dataset.
-      Required, with at least one mapping (review A2, 2026-12-03).
+      Required, with at least one mapping.
     items:
       allOf:
       - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifDataCube/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifPhysicalMapping

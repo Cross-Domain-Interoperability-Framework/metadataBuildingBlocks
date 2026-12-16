@@ -322,9 +322,8 @@ properties:
   '@type':
     description: Must include schema:PropertyValue - a measured VALUE - or schema:PropertyValueSpecification
       - a SPECIFICATION of one, stating the permitted range, default or unit rather
-      than an observed result. Protocol and method descriptions declare the latter,
-      and pinning the array to PropertyValue alone left them no valid spelling. Additional
-      type URIs may be included.
+      than an observed result. Protocol and method descriptions declare the latter.
+      Additional type URIs may be included.
     type: array
     items:
       type: string
@@ -352,8 +351,7 @@ properties:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
     description: Text description or URI specifying how values for the variable were
       obtained. A string, an object reference, a schema:DefinedTerm or an inline skos:Concept,
-      the shared cdifConceptOrTermOrString union used for the dataset-level property;
-      until 2026-12-01 this hand-written anyOf omitted skos:Concept (review K6).
+      the shared cdifConceptOrTermOrString union used for the dataset-level property.
     x-jsonld-id: http://schema.org/measurementTechnique
   schema:propertyID:
     type: array
@@ -361,19 +359,19 @@ properties:
       $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
     description: identifier or name for the property concept. Each a string, an @id
       reference, a schema:DefinedTerm or an inline skos:Concept (the shared cdifConceptOrTermOrString
-      union since 2026-12-14).
+      union).
     x-jsonld-id: http://schema.org/propertyID
   schema:unitText:
     type: string
     description: Unit of measurement as text. On a variable typed both schema:PropertyValue
       and cdi:InstanceVariable, schema:unitText / schema:unitCode are the unit properties,
       and cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable, or an InstanceVariable
-      that is not also a PropertyValue, uses simpleUnitOfMeasure instead (review F3).
+      that is not also a PropertyValue, uses simpleUnitOfMeasure instead.
     x-jsonld-id: http://schema.org/unitText
   schema:unitCode:
     description: URI or code identifying the unit of measure, as a string or a schema:DefinedTerm.
-      An @id reference or a skos:Concept is not accepted here (decided 2026-12-14);
-      put a unit IRI in the string.
+      An @id reference or a skos:Concept is not accepted here; put a unit IRI in the
+      string.
     anyOf:
     - type: string
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml

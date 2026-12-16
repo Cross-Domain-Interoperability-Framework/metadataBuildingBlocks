@@ -11246,9 +11246,7 @@ $defs:
       then:
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/niaidProperties/niaidDefinedTerm/schema.yaml
   terms:
-    description: An array of vocabulary values (decided 2026-12-14). Until then a
-      single value was also accepted, and nde:species, schema:infectiousAgent and
-      schema:healthCondition accepted NIAID defined terms only.
+    description: An array of vocabulary values.
     type: array
     items:
       $ref: '#/$defs/term'
