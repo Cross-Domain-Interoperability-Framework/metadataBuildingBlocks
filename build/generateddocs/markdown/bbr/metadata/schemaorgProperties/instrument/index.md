@@ -19,7 +19,7 @@ Schema for describing laboratory instruments and instrument systems. Combines in
 - **@id** - persistent identifier URI for this instrument record
 - **@type** - must include schema:Product (schema:Thing is allowed, not required)
 - **schema:additionalType** - domain-specific type classifications (e.g. wd:Q3099911 for scientific instrument)
-- **schema:name** - human-readable name (min 3 characters)
+- **schema:name** - human-readable name (must not be empty)
 - **schema:description** - text description of purpose and capabilities
 - **schema:alternateName** - alternate names (make/model, abbreviation)
 - **schema:identifier** - formal identifiers (PIDINST, serial number, inventory number)
@@ -1974,7 +1974,7 @@ properties:
     x-jsonld-id: http://schema.org/additionalType
   schema:name:
     type: string
-    minLength: 3
+    minLength: 1
     description: Human-readable name for this instrument.
     x-jsonld-id: http://schema.org/name
   schema:description:
@@ -2212,7 +2212,7 @@ $defs:
         type: string
       schema:name:
         type: string
-        minLength: 3
+        minLength: 1
         x-jsonld-id: http://schema.org/name
       schema:description:
         type: string
