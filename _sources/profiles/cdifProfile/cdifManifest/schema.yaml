@@ -162,7 +162,22 @@ $defs:
   Reference:
     $ref: ../../../schemaorgProperties/labeledLink/schema.yaml
   DataDownload:
-    $ref: ../../../schemaorgProperties/dataDownload/schema.yaml
+    # A bundle -- a download also typed schema:Collection -- lists its files. dataDownload
+    # required this itself until 2026-12-16; schema:hasPart now belongs to this module
+    # alone, so the rule is restated for the downloads a part carries. The dataset's own
+    # distributions get it from the if/then on schema:distribution above.
+    allOf:
+    - $ref: ../../../schemaorgProperties/dataDownload/schema.yaml
+    - if:
+        required: ['@type']
+        properties:
+          '@type':
+            type: array
+            contains:
+              const: 'schema:Collection'
+      then:
+        required:
+        - 'schema:hasPart'
   WebAPI:
     $ref: ../../../schemaorgProperties/webAPI/schema.yaml
   resourcePartArray:

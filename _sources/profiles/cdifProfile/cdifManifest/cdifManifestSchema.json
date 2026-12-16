@@ -159,7 +159,31 @@
             "$ref": "../../../schemaorgProperties/labeledLink/labeledLinkSchema.json"
         },
         "DataDownload": {
-            "$ref": "../../../schemaorgProperties/dataDownload/dataDownloadSchema.json"
+            "allOf": [
+                {
+                    "$ref": "../../../schemaorgProperties/dataDownload/dataDownloadSchema.json"
+                },
+                {
+                    "if": {
+                        "required": [
+                            "@type"
+                        ],
+                        "properties": {
+                            "@type": {
+                                "type": "array",
+                                "contains": {
+                                    "const": "schema:Collection"
+                                }
+                            }
+                        }
+                    },
+                    "then": {
+                        "required": [
+                            "schema:hasPart"
+                        ]
+                    }
+                }
+            ]
         },
         "WebAPI": {
             "$ref": "../../../schemaorgProperties/webAPI/webAPISchema.json"

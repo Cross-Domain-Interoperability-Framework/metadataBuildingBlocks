@@ -1017,6 +1017,49 @@ their refs are resolved over the network at their build time, not ours.
   collection IS an independently documented resource. The test that distinguishes narrowing from
   disabling is the same bare node in two positions -- as `hasPart` of the collection it must still
   raise, as `hasPart` of the distribution it must not.
+  **That exclusion was one step deep until 2026-12-16, and "inside a bundle" is not one step.** It
+  read `?dist schema:hasPart ?this`, so a Dataset-typed file in an archive *inside* the archive was
+  not excluded, and the collection rules of 2026-12-07 then claimed it: the inner archive, if typed
+  `schema:Dataset` or `schema:Collection`, looked like a collection and its files like members (an
+  identifier, a licence and an address demanded of each); typed `schema:MediaObject` alone, its
+  file was read as a documented dataset (`dateModified` as well). The same held one step below a
+  collection part typed `schema:DataDownload`. The JSON Schema accepts all of these. The test is
+  now `?bundle schema:hasPart+ ?this` with `?bundle` a `schema:distribution` value or a
+  `schema:DataDownload`, in the eight targets that select datasets or parts: cdifCore, cdifManifest
+  (3), cdifComplete, cdifProvenance, CoreDiscovery and cdifAccess. The last two had no
+  bundle exclusion at all, so cdifAccess demanded an ODRL policy of a file in a flat zip. Probed
+  with 7 bundle cases (27 Violations before, 0 after) and 10 collection and root cases (identical
+  before and after); the 16 profile bundles report the same results over this repo's examples
+  either side, which have no nested archive. **Collection members are a different case and are
+  checked at every depth on purpose**, by the Manifest schema (`resourcePartItem` recurses) and by
+  `CDIFCollectionMemberShape` alike.
+
+  **`schema:hasPart` is cdifManifest's alone** (maintainer decision, 2026-12-16). cdifCore neither
+  declares nor checks it, on the dataset or on a download, and a record that carries one without
+  using the Manifest profile is not invalid: the property is ignored. Three things moved to make
+  that true. `dataDownload/schema.yaml` lost the `else` that required `schema:hasPart` of every
+  download typed `schema:Collection` (cdifCore `$ref`s that block, so cdifCore was reading it);
+  cdifManifest restates it on `$defs/DataDownload` for the downloads a part carries.
+  `CDIFCollectionDownloadHasPartShape` went from `dataDownload/rules.shacl` to
+  `cdifManifest/rules.shacl`, and `CDIFCollectionMemberShape` from cdifCore to cdifManifest, with
+  its property shapes written out inline, because cdifManifest does not compose cdifCore and a
+  `rules.shacl` may not name a shape another file defines. The inline copy drops the two creator
+  *value* checks the cdifCore shapes carried: the Manifest schema does not declare `schema:creator`
+  on a part. **What cdifCore keeps are the exclusions**, and they are what "ignored" means in
+  SHACL: `CDIFDatasetMandatoryShape` still has to say that a member, or a file in a bundle, is not
+  the documented dataset, or its type-selected target claims them. Do not delete those filters as
+  leftovers. Probed over 22 records and five bundles: `cdifCore`, `CoreDiscovery` and `xasDocument`
+  report nothing on any part; `cdifComplete` is identical before and after; `cdifManifest` alone
+  gains the member checks, which it never carried while they lived in cdifCore. Still in
+  cdifCore: a download typed `schema:Collection` may omit `schema:contentUrl`, and the dataset then
+  owes a `schema:url`. That is the bundle marker, not its contents.
+  **Decided the same day: a record that carries `schema:hasPart` is to be tested against
+  cdifManifest by the conformance test, whatever it declares.** Here that is the presence rule in
+  `cdifManifest/conformance.json` plus `CDIFManifestConformsToShape`, both unchanged. It was not
+  yet true in `CDIF/validation` when this was written: `ConformanceValidate` validates declared
+  profiles only, so a record with members that declares `core/2.0` alone reported
+  `DETECTED BUT NOT DECLARED: manifest/2.0` and ran no Manifest rule. Check that repo's log
+  rather than this sentence.
 
 - **One line in `deep_merge` decided what a composite enforces, and it was throwing constraints
   away.** Found and fixed 2026-11-07; it had eaten two separate families of constraint, recorded

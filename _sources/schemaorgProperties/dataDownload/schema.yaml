@@ -145,10 +145,14 @@ allOf:
 #                landing page in the 'url' property for the dataset"
 #
 # -- but until now the schema had no way to express it. A distribution additionally typed
-# schema:Collection is that case, and must instead enumerate its members in schema:hasPart,
-# so it stays self-describing rather than simply losing its address. cdifCore carries the
-# other half of the rule: a Collection with no contentUrl obliges the dataset to publish a
-# landing page in schema:url.
+# schema:Collection is that case. cdifCore carries the other half of the rule: a Collection
+# with no contentUrl obliges the dataset to publish a landing page in schema:url.
+#
+# What is inside a bundle is not this block's business (maintainer decision 2026-12-16):
+# schema:hasPart is declared, and required of a bundle, by cdifManifest only. Until then
+# an `else` here required it of every Collection-typed download, which made cdifCore read
+# a Manifest property. Here it is now an undeclared property like any other: a record
+# that does not use cdifManifest may carry one, and nothing reads it.
 - if:
     not:
       type: object
@@ -162,6 +166,3 @@ allOf:
   then:
     required:
     - 'schema:contentUrl'
-  else:
-    required:
-    - 'schema:hasPart'
