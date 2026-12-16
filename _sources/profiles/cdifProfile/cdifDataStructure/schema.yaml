@@ -185,7 +185,7 @@ else:
   # Factored out so the same value schema applies to a distribution's own
   # cdif:isStructuredBy and to the one on a WebAPI action's result.
   # The property as written on a node: ONE structure, inline or by @id reference, per
-  # distribution or part (maintainer decision, 2026-12-08; it allowed an array until then).
+  # distribution or part.
   # A file that holds two datasets -- a NeXus file carrying a dimensional view and the raw
   # wide table -- is described as two parts, each with its own structure.
   IsStructuredByProperty:
@@ -269,9 +269,7 @@ else:
         items:
           anyOf:
           # No IdentifierComponent: a dimensional structure is described by
-          # dimension, measure and attribute components (review
-          # IG-1.5-dimComponents, 2026-12-02; no record in mBB, the release
-          # clones, XAS-CDIF, cdifnexmetadata or geochem used one here).
+          # dimension, measure and attribute components.
           - '$ref': '../../../cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/MeasureComponent'
           - '$ref': '../../../cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/AttributeComponent'
           - '$ref': '../../../cdifDataType/cdifDataStructureComponent/schema.yaml#/$defs/DimensionComponent'
@@ -279,13 +277,12 @@ else:
           # WideDataStructure. Nothing about a dimensional layout bears on whether
           # a component may be referenced. Components are declared once and
           # referenced -- the same reasoning that makes cdif:indexes
-          # reference-only -- so forbidding it here pushed authors to write a
+          # reference-only -- so forbidding it here would push authors to write a
           # second copy of a node that already exists.
           - '$ref': '../../../cdifDataType/objectReference/schema.yaml'
         # A dimension is expected -- without one nothing addresses a cell, so the
         # layout is not really dimensional -- but it is not required here. The
-        # requirement is a SHACL Warning only (review C17, R-DS-07, relaxed
-        # 2026-12-10; it was a Violation and a `contains` constraint from 2026-11-27).
+        # requirement is a SHACL Warning only.
         minItems: 1
       'cdif:usesDimensionGroup':
         type: array
@@ -362,9 +359,9 @@ else:
         anyOf:
         - '$ref': '#/$defs/PrimaryKey'
         - '$ref': '../../../cdifDataType/objectReference/schema.yaml'
-      # As on the Dimensional and Wide layouts. Until 2026-11-29 the Long layout
-      # declared no foreign key, so one was accepted unchecked (the layout is open)
-      # while the guide said Long inherits it.
+      # As on the Dimensional and Wide layouts. Declared here so that a foreign key
+      # on a Long structure is checked: the layout is open, so an undeclared
+      # property is never looked at.
       'cdif:hasForeignKey':
         description: >-
           Variables whose values identify records in a different dataset.
@@ -516,9 +513,8 @@ else:
               minimum: 1
               default: 1
               description: 1-based position of this variable in the ordered key.
-          # Required only '@type' until 2026-09-25, which let a ComponentPosition
-          # name no variable and no position -- an empty wrapper validated, while
-          # the sibling PrimaryKey rejected it.
+          # A ComponentPosition names its variable and its position, as on
+          # PrimaryKey: an empty wrapper is rejected.
           required:
           - '@type'
           - 'cdif:indexes'

@@ -67,10 +67,8 @@ properties:
       types alongside the schema.org one. dcat:CatalogRecord is not one of them: a catalog
       record is marked by schema:additionalType {"@id": "dcat:CatalogRecord"}, never by @type.
     type: array
-    # Items are open (Wackerow's schema review B7, recommendation 2.3#10): until 2026-11-29 an
-    # enum of twelve schema.org types banned every type outside schema.org, while the contains
-    # below already made schema:Dataset mandatory, so the other eleven could only ever appear
-    # beside it.
+    # Items are open: the contains below makes schema:Dataset mandatory, and any other type
+    # may appear beside it.
     items:
       type: string
     default: ['schema:Dataset']
@@ -207,10 +205,8 @@ properties:
       (use it when author order matters, since a plain JSON array is unordered in RDF) or a plain
       array of agents. A single agent is still written as an array of one. Use contributor with the
       Role property to specify other roles related to creation or stewardship of the resource.
-    # Until 2026-11-29 this was `type: object` with an optional @list, so {}, {"@list": []}, any
-    # other object, and a bare Person (never checked as a Person) all passed, while a plain array
-    # was rejected (Wackerow's schema review B11 / T3). CDIF writes every x..* property as an
-    # array, so the two forms are the ordered @list and the plain array; both need one agent.
+    # CDIF writes every x..* property as an array, so the two forms are the ordered @list and the
+    # plain array; both need one agent.
     anyOf:
     - type: object
       properties:

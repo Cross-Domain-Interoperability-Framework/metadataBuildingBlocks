@@ -26,7 +26,7 @@ properties:
             description: String that can be used by software to locate values of the variable in this
               physical dataset (DDI-CDI LocatorMapping.locator).
       # An item typed cdif:TextMapping or cdif:LocatorMapping is also held to that
-      # specialization (review K2, 2026-12-01).
+      # specialization.
       - if:
           required: ['@type']
           properties:
@@ -43,12 +43,9 @@ properties:
                 const: 'cdif:LocatorMapping'
         then:
           $ref: ../../cdifDataType/cdifLocatorMapping/schema.yaml
-# Without mappings a data cube says nothing about its contents, so an archive part
-# typed cdi:StructuredDataSet passed cdifManifest with only a name and a format
-# (Wackerow's schema review A2). @type is required for the same reason as A5: the
-# contains above is checked only when @type is present. All 23 StructuredDataSet
-# nodes found across mBB, the release repositories, XAS-CDIF and geochem carry
-# @type; 21 carry mappings (2026-12-03).
+# Without mappings a data cube says nothing about its contents, so they are
+# required. @type is required because the contains above is checked only when
+# @type is present.
 required:
 - '@type'
 - 'cdif:hasPhysicalMapping'

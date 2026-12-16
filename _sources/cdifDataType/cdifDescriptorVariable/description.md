@@ -20,7 +20,7 @@ A `cdi:DescriptorVariable` carries:
 | `@type` | required | Must include `cdi:DescriptorVariable`. |
 | `@id` | recommended | Identifier for the variable node. |
 | `cdif:hasValuesFrom` | **required** | A `cdi:DescriptorValueDomain` enumerating the descriptor codes (see below). |
-| `schema:name` | **required** | One plain string (`cdif:name`, a string or an array, until 2026-12-14). CDIF flattens DDI-CDI's `dt-ObjectName` wrapper. |
+| `schema:name` | **required** | One plain string. CDIF flattens DDI-CDI's `dt-ObjectName` wrapper. |
 
 The **`cdi:DescriptorValueDomain`** has a required `cdif:takesValuesFrom` array of descriptor entries. Each entry pairs:
 

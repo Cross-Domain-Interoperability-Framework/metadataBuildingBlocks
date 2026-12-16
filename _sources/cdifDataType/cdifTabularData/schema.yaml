@@ -7,10 +7,8 @@ description: Tabular data type aligned with CDIF 2026 schema using DDI-CDI and C
   trim, ...) are cdifTabularTextDataSet's, composed by allOf; this block adds the @type, the
   per-field mappings and the row/column counts. The delimited-xor-fixed-width rule is
   cdifTabularTextDataSet's too.
-# Until 2026-12-01 this block restated every cdifTabularTextDataSet property inline, and the
-# copies had drifted: this one lacked cdif:nullSequence and the arrayBase / isDelimited /
-# isFixedWidth defaults, and the two paths disagreed on cdif:hasPhysicalMapping until
-# 2026-11-06. Composing removes the second definition (review K1).
+# The layout properties are composed from cdifTabularTextDataSet rather than restated here,
+# so the manifest path and the data description path share one definition.
 allOf:
 - $ref: ../../cdifDataType/cdifTabularTextDataSet/schema.yaml
 properties:
@@ -52,9 +50,9 @@ properties:
     type: array
     items:
       $ref: '#/$defs/AdditionalProperty'
-# The delimited-xor-fixed-width rule moved to cdifTabularTextDataSet on 2026-12-02
-# (review SH-2.4), which this block composes, so it now binds on the data
-# description path too. It arrives here through the allOf above.
+# The delimited-xor-fixed-width rule is in cdifTabularTextDataSet, which this
+# block composes, so it binds on the data description path too. It arrives here
+# through the allOf above.
 required:
 - '@type'
 - 'cdif:hasPhysicalMapping'

@@ -79,12 +79,6 @@ properties:
   # list of needed resources and the addresses which can be used to
   # retrieve them" -- and it is a different shape from the archive case
   # below, where a part has no address of its own.
-  #
-  # Until this was declared, schema:hasPart existed in CDIF only on
-  # distribution items and on bioschemas ComputationalWorkflow. A package
-  # of independently accessible resources validated only because the
-  # schema is open-world, so nothing documented it and no consumer was
-  # obliged to understand it.
   'schema:hasPart':
     $ref: '#/$defs/resourcePartArray'
     description: >-
@@ -94,14 +88,13 @@ properties:
       an archive, which have no address of their own, use
       schema:hasPart on the distribution instead.
   'schema:distribution':
-    # type: array is load-bearing, not decoration. JSON Schema applies
-    # `items` only when the instance IS an array, so without it a
-    # distribution written as a single object -- rather than a
-    # one-element array -- slipped through with NONE of the rules below
-    # applied: no hasPart requirement for a bundle, no MediaObject
-    # typing, no must-not-be-DataDownload check. Composing with cdifCore
-    # masked it, because cdifCore declares the array; this module alone
-    # did not.
+    # type: array is load-bearing, not decoration. JSON Schema applies `items`
+    # only when the instance IS an array, so without it a distribution written
+    # as a single object -- rather than a one-element array -- would slip
+    # through with NONE of the rules below applied: no hasPart requirement for a
+    # bundle, no MediaObject typing, no must-not-be-DataDownload check.
+    # Composing with cdifCore would mask that, because cdifCore declares the
+    # array too.
     type: array
     items:
       allOf:
@@ -134,8 +127,7 @@ properties:
           required:
             - 'schema:hasPart'
 # A record using this profile must carry a catalog record (schema:subjectOf) that
-# declares the profile's conformance URI (review K5). Until 2026-12-01 the URI was
-# pinned only when a subjectOf with a dcterms:conformsTo happened to be present.
+# declares the profile's conformance URI.
 required:
 - 'schema:subjectOf'
 # A dataset with direct parts is a collection: its @type must also include schema:Collection.
@@ -161,10 +153,10 @@ $defs:
   Reference:
     $ref: ../../../schemaorgProperties/labeledLink/schema.yaml
   DataDownload:
-    # A bundle -- a download also typed schema:Collection -- lists its files. dataDownload
-    # required this itself until 2026-12-16; schema:hasPart now belongs to this module
-    # alone, so the rule is restated for the downloads a part carries. The dataset's own
-    # distributions get it from the if/then on schema:distribution above.
+    # A bundle -- a download also typed schema:Collection -- lists its files.
+    # schema:hasPart belongs to this module alone, so the rule is stated here for the
+    # downloads a part carries. The dataset's own distributions get it from the if/then on
+    # schema:distribution above.
     allOf:
     - $ref: ../../../schemaorgProperties/dataDownload/schema.yaml
     - if:
@@ -237,8 +229,8 @@ $defs:
         # binds `schema` to http://schema.org/ (144 of 144 declarations
         # across the register), so `https://schema.org/Dataset` is NOT
         # the same IRI and does not denote the class -- it is a distinct
-        # term that happens to look right. Accepting it here would have
-        # blessed a value that means nothing.
+        # term that happens to look right. Accepting it here would bless a
+        # value that means nothing.
         contains:
           type: string
           pattern: '^(schema:|http://schema\.org/)(CreativeWork|3DModel|APIReference|AboutPage|AdvertiserContentArticle|AmpStory|AnalysisNewsArticle|Answer|ArchiveComponent|Article|AskPublicNewsArticle|Atlas|AudioObject|AudioObjectSnapshot|Audiobook|BackgroundNewsArticle|Barcode|Blog|BlogPosting|Book|BookSeries|CategoryCodeSet|Certification|Chapter|CheckoutPage|Claim|ClaimReview|Clip|Code|Collection|CollectionPage|ComicCoverArt|ComicIssue|ComicSeries|ComicStory|Comment|CompleteDataFeed|ContactPage|Conversation|CorrectionComment|Course|CoverArt|CreativeWorkSeason|CreativeWorkSeries|Credential|CriticReview|DataCatalog|DataDownload|DataFeed|Dataset|DeclarationOfConformity|DefinedTermSet|Diet|DigitalDocument|DigitalProductPassport|DiscussionForumPosting|Drawing|EducationalOccupationalCredential|EmailMessage|EmployerReview|EnvironmentalProductDeclaration|Episode|ExercisePlan|FAQPage|Game|Guide|HealthTopicContent|HowTo|HowToDirection|HowToSection|HowToStep|HowToTip|HyperToc|HyperTocEntry|ImageGallery|ImageObject|ImageObjectSnapshot|ItemPage|LearningResource|Legislation|LegislationObject|LiveBlogPosting|Manuscript|Map|MathSolver|MediaGallery|MediaObject|MediaReview|MediaReviewItem|MedicalScholarlyArticle|MedicalWebPage|Menu|MenuSection|Message|MobileApplication|Movie|MovieClip|MovieSeries|MusicAlbum|MusicComposition|MusicPlaylist|MusicRecording|MusicRelease|MusicVideoObject|NewsArticle|Newspaper|NoteDigitalDocument|OperatingSystem|OpinionNewsArticle|Painting|Periodical|Photograph|Play|PodcastEpisode|PodcastSeason|PodcastSeries|Poster|PresentationDigitalDocument|ProductCollection|ProfilePage|PublicationIssue|PublicationVolume|QAPage|Question|Quiz|Quotation|RadioClip|RadioEpisode|RadioSeason|RadioSeries|RealEstateListing|Recipe|Recommendation|Report|ReportageNewsArticle|Review|ReviewNewsArticle|RuntimePlatform|SatiricalArticle|ScholarlyArticle|Sculpture|SearchResultsPage|Season|SequentialArt|SheetMusic|ShortStory|SiteNavigationElement|SocialMediaPosting|SoftwareApplication|SoftwareSourceCode|SpecialAnnouncement|SpreadsheetDigitalDocument|Statement|Syllabus|TVClip|TVEpisode|TVSeason|TVSeries|Table|TechArticle|TextDigitalDocument|TextObject|Thesis|UserReview|VideoGallery|VideoGame|VideoGameClip|VideoGameSeries|VideoObject|VideoObjectSnapshot|VisualArtwork|WPAdBlock|WPFooter|WPHeader|WPSideBar|WebApplication|WebContent|WebPage|WebPageElement|WebSite)$'
@@ -287,7 +279,7 @@ $defs:
           description: "Reference to the @id of the part being described."
           $ref: ../../../cdifDataType/objectReference/schema.yaml
       # The per-part stewardship properties the description above recommends,
-      # typed as cdifCore types them on the Dataset (review IG-1.3-resourceParts).
+      # typed as cdifCore types them on the Dataset.
       # All optional: they are what differs for a part under separate stewardship.
       'schema:provider':
         type: array
@@ -546,9 +538,7 @@ $defs:
           - "@type"
           - "schema:name"
       # A file that says it is a data cube or a tabular dataset is held to that
-      # type's rules; any other file is not. Until 2026-11-27 this was an anyOf
-      # with an empty branch, which every file satisfied, so neither set of rules
-      # ever ran.
+      # type's rules; any other file is not.
       - if:
           required: ['@type']
           properties:

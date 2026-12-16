@@ -118,16 +118,10 @@ required:
   cdifConceptOrTerm:
     $ref: ../cdifConceptOrTerm/schema.yaml
   Reference:
-    # Was a local near-copy of labeledLink: the same four properties, but
-    # requiring only @type, and typed cdif:Reference rather than
-    # schema:CreativeWork. That type appeared in one schema constraint, one
-    # prose mention and no example at all. Delegating removes the duplicate;
-    # it also tightens this slot, since labeledLink requires schema:url.
+    # Delegates to labeledLink, which requires schema:url.
     $ref: ../../schemaorgProperties/labeledLink/schema.yaml
-  # $defs/ConceptSystem (cdi:ConceptSystem with cdif:has_Concept and
-  # cdif:isDefinedBy_Concept) stood here until 2026-12-02. No property referred to
-  # it, so it validated nothing, and its SHACL twin was deleted in #155. Removed
-  # (review SH-2.4-vocab); a concept scheme is skosConceptScheme / cdifConceptScheme.
+  # There is no ConceptSystem class here: a concept scheme is skosConceptScheme /
+  # cdifConceptScheme.
   UnitType:
     type: object
     description: Unit type is a type or class of objects of interest (units).
