@@ -16,8 +16,8 @@
 # every dataset in any bundle carrying this file, whatever profile it declared. The
 # record is reached either way round, as the dataset's schema:subjectOf or as a node
 # whose schema:about is the dataset. Still a Warning: cdifCore already requires a
-# url or a distribution at Violation. Bundle parts are checked by dataDownload
-# (CDIFCollectionDownloadHasPartShape).
+# url or a distribution at Violation. Bundle parts are checked by
+# CDIFCollectionDownloadHasPartShape, below.
 
 cdifd:CDIFManifestShape
 	a sh:NodeShape ;
@@ -43,11 +43,32 @@ cdifd:CDIFManifestShape
 	] ;
 	.
 
-# A bundle distribution's schema:hasPart is required by
-# schemaorgProperties/dataDownload/rules.shacl (CDIFCollectionDownloadHasPartShape),
-# beside the JSON Schema rule. The CDIFArchiveHasPartShape that stood here until
-# 2026-12-02 selected only distributions that already had a hasPart, so it could
-# not fail (review SH-1.2-archive).
+# A download also typed schema:Collection (an archive or bundle) must list its files in
+# schema:hasPart, as this module's schema requires. Selected by the two types, not by
+# hasPart, so it can fail. It stood in schemaorgProperties/dataDownload from 2026-12-02
+# to 2026-12-16, where every bundle reaching that block enforced it; schema:hasPart is
+# now this module's alone (maintainer decision), so a record that does not use
+# cdifManifest is not asked for it. Action results stay out, as in dataDownload's shapes.
+cdifd:CDIFCollectionDownloadHasPartShape
+    a sh:NodeShape ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            PREFIX schema: <http://schema.org/>
+            SELECT ?this WHERE {
+                ?this a schema:DataDownload , schema:Collection .
+                FILTER NOT EXISTS { ?action schema:result ?this }
+            }
+        """ ;
+    ] ;
+    sh:property [
+        sh:path schema:hasPart ;
+        sh:minCount 1 ;
+        sh:message "a DataDownload typed schema:Collection (an archive or bundle) must list its component files in schema:hasPart" ;
+    ] .
+
+# The CDIFArchiveHasPartShape that stood here until 2026-12-02 selected only
+# distributions that already had a hasPart, so it could not fail (review SH-1.2-archive).
 
 # Dataset-level parts (D69, 2026-12-07). A dataset with direct parts is a collection,
 # and so is a part with parts of its own.
@@ -79,7 +100,7 @@ cdifd:CDIFCollectionTypeShape a sh:NodeShape ;
 
 # An inline part that is not a Dataset (a codebook, an image, a method document) must say
 # what it is and where to get it. A bare @id reference has no statements, so it is not
-# selected. Dataset parts are checked by cdifCore's CDIFCollectionMemberShape.
+# selected. Dataset parts are checked by CDIFCollectionMemberShape, below.
 cdifd:CDIFCollectionPartShape a sh:NodeShape ;
     sh:target [
       a sh:SPARQLTarget ;
@@ -113,6 +134,82 @@ cdifd:CDIFCollectionPartShape a sh:NodeShape ;
         [ sh:class schema:DataDownload ; sh:property [ sh:path schema:contentUrl ; sh:minCount 1 ] ]
     ) ;
     sh:message "A part must be reachable: schema:url, or schema:distribution (a download or web API), or schema:contentUrl on a part typed schema:DataDownload." .
+
+# A dataset that is a part of a collection (D69, 2026-12-07), at any depth: a member's own
+# members are selected the same way. It must be independently accessible and identified,
+# but needs no dateModified and no catalog record; description, creator and keywords
+# stay recommended. Moved here from cdifCore on 2026-12-16 (maintainer decision):
+# cdifCore does not read schema:hasPart, so members are checked only where this module
+# is in the bundle. The property shapes are written out rather than taken from cdifCore
+# by name: this module does not compose cdifCore, and a rules.shacl that names a shape
+# defined in another file is rejected whole when it is applied alone.
+cdifd:CDIFCollectionMemberShape a sh:NodeShape ;
+    sh:target [
+      a sh:SPARQLTarget ;
+      sh:select """
+        PREFIX schema: <http://schema.org/>
+        PREFIX dcat: <http://www.w3.org/ns/dcat#>
+        SELECT DISTINCT ?this
+        WHERE {
+          ?this a schema:Dataset .
+          MINUS { ?this schema:additionalType dcat:CatalogRecord . }
+          ?coll schema:hasPart ?this .
+          { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
+          FILTER NOT EXISTS { ?coll a schema:DataDownload }
+          FILTER( EXISTS { ?coll schema:subjectOf ?collRecord } || NOT EXISTS { ?this schema:subjectOf ?ownRecord } )
+          # Not a file inside a download bundle, at any depth: below a
+          # schema:distribution or a schema:DataDownload through schema:hasPart
+          # (as cdifCore's CDIFDatasetMandatoryShape).
+          FILTER NOT EXISTS {
+            ?bundle schema:hasPart+ ?this .
+            { ?dsd schema:distribution ?bundle } UNION { ?bundle a schema:DataDownload }
+          }
+        }
+      """ ;
+    ] ;
+    sh:nodeKind sh:IRI ;
+    sh:message "A Dataset that is part of a collection must have an @id that is a URI (IRI)" ;
+    sh:property [
+        sh:path schema:identifier ;
+        sh:minCount 1 ;
+        sh:or ( [ sh:datatype xsd:string ] [ sh:class schema:PropertyValue ] ) ;
+        sh:message "A dataset that is part of a collection must have a schema:identifier, a string or a schema:PropertyValue."
+    ] ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1 ;
+        sh:message "A dataset that is part of a collection must have a schema:name, and it must not be empty."
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath ( schema:license schema:conditionsOfAccess ) ] ;
+        sh:minCount 1 ;
+        sh:message "A dataset that is part of a collection must state schema:license or schema:conditionsOfAccess."
+    ] ;
+    sh:property [
+        sh:path [ sh:alternativePath ( schema:url schema:distribution ) ] ;
+        sh:minCount 1 ;
+        sh:message "A dataset that is part of a collection must be reachable: schema:url (landing page) or schema:distribution (download or web API)."
+    ] ;
+    sh:property [
+        sh:path schema:description ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "A description is recommended for a dataset that is part of a collection."
+    ] ;
+    sh:property [
+        sh:path schema:creator ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "At least one creator is recommended for a dataset that is part of a collection."
+    ] ;
+    sh:property [
+        sh:path schema:keywords ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Keywords are recommended for a dataset that is part of a collection."
+    ] .
 
 # Narrowed 2026-12-14 to a dataset that USES the profile: it has schema:hasPart,
 # on the dataset or on one of its distributions -- the two places this module

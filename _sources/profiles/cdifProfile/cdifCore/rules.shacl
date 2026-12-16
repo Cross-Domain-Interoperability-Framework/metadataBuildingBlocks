@@ -121,8 +121,9 @@ cdifd:CDIFDatasetMandatoryShape a sh:NodeShape ;
                 ?bundle schema:hasPart+ ?this .
                 { ?dsd schema:distribution ?bundle } UNION { ?bundle a schema:DataDownload }
               }
-              # Not a member dataset of a collection: cdifCore's CDIFCollectionMemberShape
-              # states what a member needs.
+              # Not a member dataset of a collection. cdifCore does not read schema:hasPart
+              # (maintainer decision 2026-12-16), so what hangs below it is left alone
+              # here; cdifManifest's CDIFCollectionMemberShape states what a member needs.
               FILTER NOT EXISTS {
                 ?coll schema:hasPart ?this .
                 { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
@@ -149,50 +150,9 @@ cdifd:CDIFDatasetMandatoryShape a sh:NodeShape ;
 		cdifd:datasetSubjectOfProperty
 .
 
-cdifd:CDIFCollectionMemberShape a sh:NodeShape ;
-# A dataset that is a part of a collection (D69, 2026-12-07). It must be independently
-# accessible and identified, but needs no dateModified and no catalog record.
-# description, creator and keywords stay recommended.
-    sh:target [
-      a sh:SPARQLTarget ;
-      sh:select """
-        PREFIX schema: <http://schema.org/>
-        PREFIX dcat: <http://www.w3.org/ns/dcat#>
-        SELECT DISTINCT ?this
-        WHERE {
-          ?this a schema:Dataset .
-          MINUS { ?this schema:additionalType dcat:CatalogRecord . }
-          ?coll schema:hasPart ?this .
-          { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
-          FILTER NOT EXISTS { ?coll a schema:DataDownload }
-          FILTER( EXISTS { ?coll schema:subjectOf ?collRecord } || NOT EXISTS { ?this schema:subjectOf ?ownRecord } )
-          # Not a file inside a download bundle, at any depth: below a
-          # schema:distribution or a schema:DataDownload through schema:hasPart
-          # (as cdifCore's CDIFDatasetMandatoryShape).
-          FILTER NOT EXISTS {
-            ?bundle schema:hasPart+ ?this .
-            { ?dsd schema:distribution ?bundle } UNION { ?bundle a schema:DataDownload }
-          }
-        }
-      """ ;
-    ] ;
-    sh:nodeKind sh:IRI ;
-    sh:message "A Dataset that is part of a collection must have an @id that is a URI (IRI)" ;
-    sh:property
-        cdifd:resourceIdentifierProperty,
-        cdifd:nameProperty,
-        cdifd:rightsProperty,
-        cdifd:accessProperty,
-        cdifd:descriptionProperty,
-        cdifd:creatorProperty,
-        cdifd:creatorValueProperty,
-        cdifd:creatorListMemberProperty,
-        cdifd:keywordsProperty
-    .
-
 cdifd:datasetSubjectOfProperty
 # The schema requires schema:subjectOf at the root (review SH-2.1-subjectOf).
-# Members of a collection are not selected: they need no catalog record.
+# Members of a collection are not selected.
     a sh:PropertyShape ;
     sh:path schema:subjectOf ;
     sh:minCount 1 ;

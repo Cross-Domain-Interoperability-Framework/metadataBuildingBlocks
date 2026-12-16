@@ -12,6 +12,15 @@ It declares `schema:hasPart` in the two places a package needs it:
 Both part shapes carry `schema:about`, so a part that describes another — a codebook, a data
 dictionary, a metadata sidecar — can say which one it describes.
 
+`schema:hasPart` belongs to this profile alone. CDIF Core does not declare or check it, on the
+dataset or on a distribution, so a record that carries parts without using this profile is not
+invalid under CDIF Core: Core does not read the parts.
+
+Carrying `schema:hasPart` in either place is what marks a record as using this profile (the
+presence rule in `conformance.json`). A conformance test is to test such a record against this
+profile, and the record must declare `https://w3id.org/cdif/manifest/2.0`
+(`CDIFManifestConformsToShape`).
+
 ### Dataset-level parts
 
 A dataset with direct `schema:hasPart` is a collection: its `@type` includes `schema:Collection`
