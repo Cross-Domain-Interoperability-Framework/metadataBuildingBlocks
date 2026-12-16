@@ -186,8 +186,8 @@ use cdif:locator HDF5-style paths for each variable.
 ```yaml
 $schema: https://json-schema.org/draft/2020-12/schema
 title: Data Cube Type
-description: Multi-dimensional data cube structure using DDI-CDI. Typed as ada:dataCube
-  and cdi:StructuredDataSet per CDIF 2026 alignment.
+description: Multi-dimensional data cube structure using DDI-CDI. Typed as cdi:StructuredDataSet
+  per CDIF 2026 alignment.
 type: object
 properties:
   '@type':
@@ -200,7 +200,7 @@ properties:
     type: array
     minItems: 1
     description: Links variables to their physical representation in this dataset.
-      Required, with at least one mapping (review A2, 2026-12-03).
+      Required, with at least one mapping.
     items:
       allOf:
       - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifPhysicalMapping/schema.yaml

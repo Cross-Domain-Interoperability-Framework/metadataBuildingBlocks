@@ -43,7 +43,7 @@ The schema carries **all `InstanceVariable`-own and `RepresentedVariable`-own pr
 
 **CDIF extensions:**
 
-- **cdif:usesConcept** — the concept(s) this variable measures or represents (was `cdif:uses` until 2026-12-01)
+- **cdif:usesConcept** — the concept(s) this variable measures or represents
 - **cdif:qualifies** — `@id` reference to another instance variable; used when `cdif:role` is `Attribute`
 
 ### Data Structure profile constraint
@@ -1310,8 +1310,8 @@ properties:
       = cdi:IdentifierComponent, Measure = cdi:MeasureComponent, Attribute = cdi:AttributeComponent,
       Dimension = cdi:DimensionComponent, Descriptor = cdi:VariableDescriptorComponent,
       ReferenceVariable = cdi:VariableValueComponent), and cdif:role should agree
-      with it. It is kept because it is the only role carrier in a Data Description
-      record that has no structure (review F5).
+      with it. It is the only role carrier in a Data Description record that has no
+      structure.
     x-jsonld-id: https://w3id.org/cdif/role
   cdif:simpleUnitOfMeasure:
     description: The unit in which the data values are measured (kg, pound, euro),
@@ -1321,8 +1321,7 @@ properties:
       unit property to use -- a variable typed both schema:PropertyValue and cdi:InstanceVariable
       (the usual schema:variableMeasured item) states its unit with schema:unitText
       / schema:unitCode, and this property may also appear, since the model is open-world;
-      a cdi:InstanceVariable that is not also a schema:PropertyValue uses this property
-      (review F3).
+      a cdi:InstanceVariable that is not also a schema:PropertyValue uses this property.
     type: string
     x-jsonld-id: https://w3id.org/cdif/simpleUnitOfMeasure
   cdif:displayLabel:
@@ -1335,8 +1334,7 @@ properties:
     description: 'Human-readable display label(s) for the variable, for when the one
       plain-string schema:name is not enough: each a plain string or a language-tagged
       value ({"@value", "@language"}). The same property as a RepresentedVariable''s
-      cdif:displayLabel. Declared here since 2026-12-14; until then examples carried
-      it and nothing validated it. A variable''s name is schema:name, not cdif:name.'
+      cdif:displayLabel. A variable''s name is schema:name.'
     x-jsonld-id: https://w3id.org/cdif/displayLabel
   cdif:usesConcept:
     type: array
@@ -1346,8 +1344,7 @@ properties:
       an @id reference, a schema:DefinedTerm or an inline skos:Concept. Narrower than
       schema:propertyID, which names the property a PropertyValue states; no RDF subproperty
       axiom is declared. Not a link to a RepresentedVariable: that is cdif:isDefinedByRepresentedVariable.
-      The same property as a RepresentedVariable''s and a UnitType''s cdif:usesConcept;
-      this was cdif:uses until 2026-12-01 (review F4).'
+      The same property as a RepresentedVariable''s and a UnitType''s cdif:usesConcept.'
     x-jsonld-id: https://w3id.org/cdif/usesConcept
   cdif:isDefinedByRepresentedVariable:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
@@ -1397,14 +1394,14 @@ properties:
     description: 'The unit in which the data values are measured, expressed as a controlled-vocabulary
       entry (RepresentedVariable.describedUnitOfMeasure): one value, a string, an
       @id reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable.
-      A string is accepted since 2026-12-14; cdif:simpleUnitOfMeasure remains the
-      property for a unit with no vocabulary behind it.'
+      cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary
+      behind it.'
     x-jsonld-id: https://w3id.org/cdif/describedUnitOfMeasure
   cdif:qualifies:
     description: Reference to the instance variable, defined for this dataset, that
       this attribute variable qualifies. For Data Description records with no data
       structure; within a structure, the cdi:AttributeComponent's cdif:qualifies governs,
-      and this should agree with it (review G5).
+      and this should agree with it.
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     x-jsonld-id: https://w3id.org/cdif/qualifies
 allOf:

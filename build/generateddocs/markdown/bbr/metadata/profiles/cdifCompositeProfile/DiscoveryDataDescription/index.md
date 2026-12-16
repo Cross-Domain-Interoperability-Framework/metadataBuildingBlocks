@@ -25,7 +25,7 @@ Profile for the schema.org implementation of the [Cross Domain Interoperability 
 
 ### Conformance
 
-Metadata conforming to this profile declares conformance to `cdif/core/1.0/`, `cdif/discovery/1.0/`, and `cdif/data_description/1.0/`.
+Metadata conforming to this profile declares conformance to `https://w3id.org/cdif/core/2.0`, `https://w3id.org/cdif/discovery/2.0`, and `https://w3id.org/cdif/data_description/2.0`.
 
 ## Examples
 

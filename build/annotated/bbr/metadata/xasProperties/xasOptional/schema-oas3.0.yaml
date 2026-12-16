@@ -95,8 +95,8 @@ x-defs:
           governs (UnitIdentifier = cdi:IdentifierComponent, Measure = cdi:MeasureComponent,
           Attribute = cdi:AttributeComponent, Dimension = cdi:DimensionComponent,
           Descriptor = cdi:VariableDescriptorComponent, ReferenceVariable = cdi:VariableValueComponent),
-          and cdif:role should agree with it. It is kept because it is the only role
-          carrier in a Data Description record that has no structure (review F5).
+          and cdif:role should agree with it. It is the only role carrier in a Data
+          Description record that has no structure.
         x-jsonld-id: https://w3id.org/cdif/role
       cdif:simpleUnitOfMeasure:
         description: The unit in which the data values are measured (kg, pound, euro),
@@ -107,7 +107,7 @@ x-defs:
           and cdi:InstanceVariable (the usual schema:variableMeasured item) states
           its unit with schema:unitText / schema:unitCode, and this property may also
           appear, since the model is open-world; a cdi:InstanceVariable that is not
-          also a schema:PropertyValue uses this property (review F3).
+          also a schema:PropertyValue uses this property.
         type: string
         x-jsonld-id: https://w3id.org/cdif/simpleUnitOfMeasure
       cdif:displayLabel:
@@ -120,8 +120,7 @@ x-defs:
         description: 'Human-readable display label(s) for the variable, for when the
           one plain-string schema:name is not enough: each a plain string or a language-tagged
           value ({"@value", "@language"}). The same property as a RepresentedVariable''s
-          cdif:displayLabel. Declared here since 2026-12-14; until then examples carried
-          it and nothing validated it. A variable''s name is schema:name, not cdif:name.'
+          cdif:displayLabel. A variable''s name is schema:name.'
         x-jsonld-id: https://w3id.org/cdif/displayLabel
       cdif:usesConcept:
         type: array
@@ -132,8 +131,7 @@ x-defs:
           than schema:propertyID, which names the property a PropertyValue states;
           no RDF subproperty axiom is declared. Not a link to a RepresentedVariable:
           that is cdif:isDefinedByRepresentedVariable. The same property as a RepresentedVariable''s
-          and a UnitType''s cdif:usesConcept; this was cdif:uses until 2026-12-01
-          (review F4).'
+          and a UnitType''s cdif:usesConcept.'
         x-jsonld-id: https://w3id.org/cdif/usesConcept
       cdif:isDefinedByRepresentedVariable:
         description: 'The RepresentedVariable this InstanceVariable instantiates.
@@ -185,9 +183,8 @@ x-defs:
         description: 'The unit in which the data values are measured, expressed as
           a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure):
           one value, a string, an @id reference, a schema:DefinedTerm or an inline
-          skos:Concept, as on a RepresentedVariable. A string is accepted since 2026-12-14;
-          cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary
-          behind it.'
+          skos:Concept, as on a RepresentedVariable. cdif:simpleUnitOfMeasure remains
+          the property for a unit with no vocabulary behind it.'
         x-jsonld-id: https://w3id.org/cdif/describedUnitOfMeasure
         allOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasOptional/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifInstanceVariable/$defs/cdifConceptOrTermOrString
@@ -195,7 +192,7 @@ x-defs:
         description: Reference to the instance variable, defined for this dataset,
           that this attribute variable qualifies. For Data Description records with
           no data structure; within a structure, the cdi:AttributeComponent's cdif:qualifies
-          governs, and this should agree with it (review G5).
+          governs, and this should agree with it.
         x-jsonld-id: https://w3id.org/cdif/qualifies
         allOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasOptional/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
@@ -302,10 +299,7 @@ x-defs:
         description: 'The controlled vocabulary responsible for this keyword, as EITHER
           a plain URI string identifying the vocabulary, OR an object reference ({"@id":
           "<uri>"}) to a vocabulary defined elsewhere in the document. Both forms
-          are already in use across CDIF profiles and downstream ADA building blocks;
-          permitting only the string form made the object form - the natural JSON-LD
-          spelling of a reference - invalid, while this class''s own union-type policy
-          above explicitly anticipates both.'
+          are already in use across CDIF profiles and downstream ADA building blocks.'
         anyOf:
         - type: string
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasOptional/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
@@ -643,7 +637,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.skosProperties.skosConcept
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.objectReference:
@@ -754,7 +748,7 @@ x-defs:
           cdif:hasWeight:
             description: The InstanceVariable whose values were used as weights when
               computing the Statistic entries, as an @id reference to a variable declared
-              in schema:variableMeasured (review IG-1.4-hasWeight).
+              in schema:variableMeasured.
             x-jsonld-id: https://w3id.org/cdif/hasWeight
             allOf:
             - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasOptional/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
@@ -921,8 +915,7 @@ x-defs:
       '@type':
         description: Must include schema:PropertyValue - a measured VALUE - or schema:PropertyValueSpecification
           - a SPECIFICATION of one, stating the permitted range, default or unit rather
-          than an observed result. Protocol and method descriptions declare the latter,
-          and pinning the array to PropertyValue alone left them no valid spelling.
+          than an observed result. Protocol and method descriptions declare the latter.
           Additional type URIs may be included.
         type: array
         items:
@@ -953,8 +946,7 @@ x-defs:
         description: Text description or URI specifying how values for the variable
           were obtained. A string, an object reference, a schema:DefinedTerm or an
           inline skos:Concept, the shared cdifConceptOrTermOrString union used for
-          the dataset-level property; until 2026-12-01 this hand-written anyOf omitted
-          skos:Concept (review K6).
+          the dataset-level property.
         x-jsonld-id: http://schema.org/measurementTechnique
         allOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasOptional/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
@@ -964,7 +956,7 @@ x-defs:
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasOptional/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
         description: identifier or name for the property concept. Each a string, an
           @id reference, a schema:DefinedTerm or an inline skos:Concept (the shared
-          cdifConceptOrTermOrString union since 2026-12-14).
+          cdifConceptOrTermOrString union).
         x-jsonld-id: http://schema.org/propertyID
       schema:unitText:
         type: string
@@ -972,12 +964,12 @@ x-defs:
           and cdi:InstanceVariable, schema:unitText / schema:unitCode are the unit
           properties, and cdif:simpleUnitOfMeasure may also appear; a RepresentedVariable,
           or an InstanceVariable that is not also a PropertyValue, uses simpleUnitOfMeasure
-          instead (review F3).
+          instead.
         x-jsonld-id: http://schema.org/unitText
       schema:unitCode:
         description: URI or code identifying the unit of measure, as a string or a
-          schema:DefinedTerm. An @id reference or a skos:Concept is not accepted here
-          (decided 2026-12-14); put a unit IRI in the string.
+          schema:DefinedTerm. An @id reference or a skos:Concept is not accepted here;
+          put a unit IRI in the string.
         anyOf:
         - type: string
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasOptional/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.definedTerm
@@ -1026,7 +1018,7 @@ x-defs:
 
       the using schema adds its own string branch, as cdifCore does for the
 
-      Dataset''s schema:identifier (review IG-1.5-schemaIdentifier).
+      Dataset''s schema:identifier.
 
       '
     type: object
@@ -1136,14 +1128,11 @@ x-defs:
 
           DCAT''s declared range is dcat:Role (dcat.ttl: rdfs:range dcat:Role, and
           dcat:Role rdfs:subClassOf skos:Concept), so the DCAT-native form is a node
-          typed dcat:Role. That form was NOT accepted here before 2026-10-01: this
-          property was cdifConceptOrTermOrString alone, which matches a bare string,
-          a sealed @id reference, a schema:DefinedTerm or a skos:Concept -- none of
-          which a dcat:Role-typed node satisfies, because JSON Schema does no subclass
-          reasoning.
+          typed dcat:Role. It is a branch of its own beside cdifConceptOrTermOrString,
+          which matches a bare string, a sealed @id reference, a schema:DefinedTerm
+          or a skos:Concept -- none of which a dcat:Role-typed node satisfies, because
+          JSON Schema does no subclass reasoning.
 
-          dcat:Role is added as a branch rather than replacing the others, so the
-          DCAT-native form becomes valid without invalidating anything already written.
           Note this leaves CDIF LOOSER than DCAT, deliberately: DCAT''s range is dcat:Role
           alone, and CDIF also accepts a plain skos:Concept, a DefinedTerm, an @id
           reference and a string. That is the same both-forms stance taken on dcterms:relation,
@@ -1171,14 +1160,7 @@ x-defs:
           So objectReference-only would be stricter than both DCAT and DCMI and would
           reject a form the specification sanctions. The anyOf matches how schema:additionalType
           is handled here: both forms valid, the object form used in examples and
-          required only where a `contains` pins a specific value.
-
-          It was string-only until 2026-10-01, which rejected the @id form outright.
-          Reported from outside by a PSDI validator taking a things-not-strings approach
-          (profile-core#16): their DCAT catalogue mirrors the DCAT-3 spec examples
-          and wrote {"@id": ...}, which failed both layers -- while CDIF''s own documented
-          URI serialization policy (agents.md) says URI values SHOULD be {"@id": ...}.
-          The register required the one form its own policy argues against.'
+          required only where a `contains` pins a specific value.'
         anyOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasOptional/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
         - type: string

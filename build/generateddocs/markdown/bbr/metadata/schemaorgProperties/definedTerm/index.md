@@ -211,10 +211,7 @@ properties:
     description: 'The controlled vocabulary responsible for this keyword, as EITHER
       a plain URI string identifying the vocabulary, OR an object reference ({"@id":
       "<uri>"}) to a vocabulary defined elsewhere in the document. Both forms are
-      already in use across CDIF profiles and downstream ADA building blocks; permitting
-      only the string form made the object form - the natural JSON-LD spelling of
-      a reference - invalid, while this class''s own union-type policy above explicitly
-      anticipates both.'
+      already in use across CDIF profiles and downstream ADA building blocks.'
     anyOf:
     - type: string
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml

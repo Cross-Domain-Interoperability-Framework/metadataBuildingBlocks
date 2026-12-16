@@ -177,6 +177,7 @@ $defs:
         type: array
         items:
           type: string
+        minItems: 1
         description: Should include schema:Thing with additionalType bios:Sample
       '@id':
         type: string
@@ -203,12 +204,15 @@ $defs:
               - $ref: ../../cdifDataType/objectReference/schema.yaml
             'schema:value':
               type: string
+          required:
+          - '@type'
       'schema:additionalProperty':
         type: array
         description: Sample-specific metadata (mass, preparation method, container, etc.)
         items:
           $ref: '#/$defs/ParameterValue'
     required:
+    - '@type'
     - schema:name
   FormalParameter:
     type: object
@@ -221,6 +225,7 @@ $defs:
         type: array
         items:
           type: string
+        minItems: 1
         description: Should include schema:MediaObject with additionalType bios:FormalParameter
       '@id':
         type: string
@@ -243,6 +248,7 @@ $defs:
       'schema:defaultValue':
         description: Default value for this parameter
     required:
+    - '@type'
     - schema:name
   ComputationalWorkflow:
     type: object
@@ -332,6 +338,7 @@ $defs:
         pattern: '^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$'
         description: URL to manufacturer or equipment documentation
     required:
+    - '@type'
     - schema:name
   ComputationalTool:
     type: object
@@ -343,6 +350,7 @@ $defs:
           type: string
         contains:
           const: schema:SoftwareApplication
+        minItems: 1
       '@id':
         type: string
       'schema:name':
@@ -356,6 +364,7 @@ $defs:
       'schema:version':
         type: string
     required:
+    - '@type'
     - schema:name
   ParameterValue:
     type: object

@@ -21,7 +21,7 @@ This is a CDIF profile of DDI-CDI's `Key` / `PrimaryKey` concept. Where the cano
 - `cdif:isComposedOf` is an ordered array of one or more `cdi:ComponentPosition` entries.
 - Each `cdi:ComponentPosition` carries:
   - `cdif:indexes` — an `@id`-only reference to the `cdi:InstanceVariable`, which is declared elsewhere in the document (normally in `schema:variableMeasured`);
-  - `cdif:value` — an integer indicating the position of this component within the key, counting upward from `0` or `1`.
+  - `cdif:value` — an integer indicating the position of this component within the key, counting upward from `1`.
 
 The `cdif:value` ordering matters for composite (multi-column) keys: it determines the canonical sort/lookup order so that `(year, country)` and `(country, year)` keys are distinguishable.
 
@@ -221,8 +221,7 @@ description: 'Profile of ddi-cdi Key/PrimaryKey: a CDIF Key is the role of an or
   set of cdi:InstanceVariables (referenced via cdifInstanceVariable) that uniquely
   identify a data instance. Each variable''s position in the key is recorded with
   an explicit cdi:ComponentPosition wrapper carrying cdif:indexes (the variable) and
-  cdif:value (the integer position), matching the canonical DDI-CDI PrimaryKey structure
-  in ddicdiDataStructure.'
+  cdif:value (the integer position), matching the canonical DDI-CDI PrimaryKey structure.'
 type: object
 properties:
   '@type':
@@ -272,9 +271,7 @@ properties:
           default: 1
           description: 1-based position of this variable in the ordered key. Pinned
             to a minimum of 1 because a key that might be 0- or 1-based has ambiguous
-            ordering, which defeats the purpose of recording a position at all --
-            and because both structure-level key definitions already rejected 0, so
-            the latitude this description used to advertise was never honoured anywhere.
+            ordering, which defeats the purpose of recording a position at all.
           x-jsonld-id: https://w3id.org/cdif/value
       required:
       - '@type'
@@ -293,7 +290,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifKey
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-09'
+  dateOfLastChange: '2026-12-16'
 
 ```
 

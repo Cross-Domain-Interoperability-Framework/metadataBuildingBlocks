@@ -36,17 +36,17 @@ cdifd:temporalCoverageObjectProperty
 	sh:message "A temporalCoverage object must declare @type time:ProperInterval" ;
 	.
 
-# A property shape with no target never runs: nothing referenced the shape above
-# until this one.
+# A property shape with no target never runs; this node shape is what references
+# the shape above.
 #
 # The target is schema:Dataset, the type every CDIF resource must carry, and not
-# every subject of schema:temporalCoverage (which it was until 2026-12-14). This
-# block defines the temporal coverage of a dataset; the JSON Schema applies it
-# there and nowhere else. Selecting every subject also judged nodes that merely
-# reuse the schema.org property with their own value type: a NIAID sample
-# (nde:Sample) carries nde:TemporalInterval values, and each was reported as
-# "must declare @type time:ProperInterval". Neither property shape has a
-# minCount, so a Dataset without temporalCoverage is not affected.
+# every subject of schema:temporalCoverage. This block defines the temporal
+# coverage of a dataset; the JSON Schema applies it there and nowhere else.
+# Selecting every subject would also judge nodes that merely reuse the
+# schema.org property with their own value type: a NIAID sample (nde:Sample)
+# carries nde:TemporalInterval values, which are not time:ProperInterval.
+# Neither property shape has a minCount, so a Dataset without temporalCoverage
+# is not affected.
 cdifd:temporalCoverageNode
 	a sh:NodeShape ;
 	sh:targetClass schema:Dataset ;
@@ -118,9 +118,7 @@ cdifd:timeInstantNode
 cdifd:timePositionNode
 	a sh:NodeShape; 
 	sh:targetClass time:TimePosition ;
-	# Both properties are required, as in the schema's timePosition_type (review
-	# SH-1.3-numpos). Until 2026-12-02 neither shape had a minCount, so a
-	# TimePosition with no position or no reference system conformed. xsd:decimal
+	# Both properties are required, as in the schema's timePosition_type. xsd:decimal
 	# joins the datatypes for a value a context types explicitly.
 	sh:property 	
 		[

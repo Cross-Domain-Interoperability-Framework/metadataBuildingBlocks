@@ -12,15 +12,13 @@
 cdifd:CDIFSubjectOfPlacementShape a sh:NodeShape ;
 # schema:subjectOf attaches a catalog record to the resource being DOCUMENTED.
 # It may therefore only appear on a node that IS such a resource: typed with one
-# of the classes below, and not itself a catalog record. Twelve of them were the
-# cdifCore @type enum until PR #124 replaced that enum with a contains on
-# schema:Dataset; they are kept (maintainer decision 2026-12-02, review
-# SH-2.1-placement) because other blocks, e.g. instrument (schema:Product),
-# also carry subjectOf. skos:ConceptScheme was added on 2026-12-03 (the review's
-# Recommendation 3): a codelist or concept scheme may carry its own catalog
-# record, standalone or embedded through cdifEnumerationDomain, and the schema
-# accepts that. That the documented resource of a cdifCore record is a
-# schema:Dataset is cdifd:CDIFRecordSubjectTypeShape below.
+# of the classes below, and not itself a catalog record. The list is wider than
+# schema:Dataset because other blocks, e.g. instrument (schema:Product), also
+# carry subjectOf. skos:ConceptScheme is included: a codelist or concept scheme
+# may carry its own catalog record, standalone or embedded through
+# cdifEnumerationDomain, and the schema accepts that. That the documented
+# resource of a cdifCore record is a schema:Dataset is
+# cdifd:CDIFRecordSubjectTypeShape below.
     sh:target [
       a sh:SPARQLTarget ;
       sh:select """
@@ -49,11 +47,10 @@ cdifd:CDIFSubjectOfPlacementShape a sh:NodeShape ;
 
 cdifd:CDIFRecordSubjectTypeShape a sh:NodeShape ;
 # The resource a catalog record documents must be a schema:Dataset, mirroring the
-# schema's contains on @type (PR #124; review SH-2.1-type). Selected by the
-# record it carries, so it does not read the property under test. A
-# skos:ConceptScheme is left out of the target: a codelist or concept scheme
-# documented by its own catalog record is not a dataset, and cdifCodelist and
-# cdifConceptScheme check that record (review SH-2.1-placement, 2026-12-03).
+# schema's contains on @type. Selected by the record it carries, so it does not
+# read the property under test. A skos:ConceptScheme is left out of the target: a
+# codelist or concept scheme documented by its own catalog record is not a
+# dataset, and cdifCodelist and cdifConceptScheme check that record.
     sh:target [
       a sh:SPARQLTarget ;
       sh:select """
@@ -99,30 +96,23 @@ cdifd:CDIFDatasetMandatoryShape a sh:NodeShape ;
               FILTER NOT EXISTS { ?dpi schema:instrument ?this . }
               FILTER NOT EXISTS { ?dib schema:isBasedOn ?this . }
               FILTER NOT EXISTS { ?dsrc dcterms:source ?this . }
-              # Exclude datasets that are MEMBERS OF A DISTRIBUTION -- files
-              # inside a packaged download. Measured 2026-11-06 against the
-              # Astromat record in doc-discoverydatadescription: a zip
-              # distribution lists its two component files as schema:hasPart,
-              # both typed schema:Dataset, and this shape then demanded an
-              # identifier, a licence, a dateModified and a landing page of
-              # each -- 8 of that record's 11 violations -- while the
-              # distribution's own description says the components "are not
-              # individually accessible". The only way to satisfy it was to
-              # invent metadata for a file nobody can fetch.
+              # Exclude datasets that are MEMBERS OF A DISTRIBUTION -- files inside a
+              # packaged download. A zip distribution may list its component files as
+              # schema:hasPart, each typed schema:Dataset; they are not individually
+              # accessible, so an identifier, a licence, a dateModified and a landing
+              # page cannot be asked of them.
               #
-              # At any depth (2026-12-16): an archive inside the archive is still
-              # inside the download, and so is a file below a collection part that is
-              # itself a schema:DataDownload. The one-step test read a Dataset-typed
-              # file two levels down as a collection member or a documented dataset;
-              # the JSON Schema does neither.
+              # At any depth: an archive inside the archive is still inside the
+              # download, and so is a file below a collection part that is itself a
+              # schema:DataDownload.
               #
               # Member datasets of a collection are a separate case, below.
               FILTER NOT EXISTS {
                 ?bundle schema:hasPart+ ?this .
                 { ?dsd schema:distribution ?bundle } UNION { ?bundle a schema:DataDownload }
               }
-              # Not a member dataset of a collection. cdifCore does not read schema:hasPart
-              # (maintainer decision 2026-12-16), so what hangs below it is left alone
+              # Not a member dataset of a collection. cdifCore does not read schema:hasPart,
+              # so what hangs below it is left alone
               # here; cdifManifest's CDIFCollectionMemberShape states what a member needs.
               FILTER NOT EXISTS {
                 ?coll schema:hasPart ?this .
@@ -151,7 +141,7 @@ cdifd:CDIFDatasetMandatoryShape a sh:NodeShape ;
 .
 
 cdifd:datasetSubjectOfProperty
-# The schema requires schema:subjectOf at the root (review SH-2.1-subjectOf).
+# The schema requires schema:subjectOf at the root.
 # Members of a collection are not selected.
     a sh:PropertyShape ;
     sh:path schema:subjectOf ;
@@ -301,10 +291,8 @@ cdifd:keywordsProperty
 cdifd:CDIFCatalogRecordShape
     a sh:NodeShape ;
     # A catalog record is selected by its marker, schema:additionalType dcat:CatalogRecord,
-    # alone. Until 2026-12-02 the target also required schema:about, so a record that
-    # omitted it was judged as a Dataset and told to supply a licence, a distribution
-    # and the rest, instead of being told it lacked schema:about
-    # (cdifd:metadataSubjectProperty below; review SH-1.2-catrec).
+    # alone. A record that omits schema:about is therefore still judged as a catalog
+    # record, and told that it lacks schema:about (cdifd:metadataSubjectProperty below).
 	sh:target [
 	  a sh:SPARQLTarget ;
         sh:select  """
@@ -358,7 +346,7 @@ cdifd:metadataSubjectProperty
 
 # A catalog record states its type as the IRI reference {"@id": "dcat:CatalogRecord"}. The string
 # "dcat:CatalogRecord" is a literal, not the class: the JSON Schema rejects it, and no record shape
-# in any CDIF rules file selects a node typed that way (all match the IRI only, since 2026-11-29),
+# in any CDIF rules file selects a node typed that way (all match the IRI only),
 # so without this the node would be misread as a second dataset.
 cdifd:catalogRecordTypeLiteralShape
     a sh:NodeShape ;

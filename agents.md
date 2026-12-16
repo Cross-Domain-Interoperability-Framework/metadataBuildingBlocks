@@ -781,6 +781,8 @@ $defs:
        ...
    ```
 
+   **A class definition that declares `@type` also requires it.** `contains` is checked only when `@type` is present, so a class whose `required` omits `@type` accepts an untyped node and never applies its type constraint. `required: ['@type']` sits beside the `properties` that declare it, or in an `allOf` member of the same node. This covers inline classes inside a property (an action's `schema:target`, a catalog record's `schema:includedInDataCatalog`) and each `cdif:hasPhysicalMapping` item, which is typed `cdif:PhysicalMapping`, `cdif:TextMapping` or `cdif:LocatorMapping`. Not covered: a sealed `{@id}` reference; a typeless attribute mixin (`cdifTabularTextDataSet`, `cdifStructuredDataSet`, `bioschemasSample`), whose type token is on the composing node; a JSON-LD value object (`geosparql:asWKT`), whose `@type` names a datatype; and ODRL rules and constraints (`odrlRule`, `odrlConstraint`), which ODRL leaves untyped and SHACL selects by the property that holds them.
+
 2. **Always reference `schema.yaml`, never standalone `.json` files.** The postprocess tool resolves `$ref` to GitHub Pages URLs. References to `.json` files cause 404 errors because only `schema.yaml` files are published to GitHub Pages.
 
    ```yaml

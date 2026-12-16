@@ -143,7 +143,7 @@ description: 'Properties for a schema.org identifier (schema:PropertyValue patte
 
   the using schema adds its own string branch, as cdifCore does for the
 
-  Dataset''s schema:identifier (review IG-1.5-schemaIdentifier).
+  Dataset''s schema:identifier.
 
   '
 type: object

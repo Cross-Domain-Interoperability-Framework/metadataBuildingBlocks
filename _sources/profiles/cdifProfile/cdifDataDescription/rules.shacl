@@ -39,10 +39,9 @@ cdifd:dataDescriptionDatasetShape
 		sh:severity sh:Violation ;
 		sh:message "A Dataset declaring conformance to the data_description profile must carry at least one schema:variableMeasured." ;
 	] ;
-	# The value half, with no minCount (review SH-2.4-ivType). The JSON Schema requires
-	# each variableMeasured item here to carry an @id (physical mappings reference it)
-	# and an @type containing cdi:InstanceVariable; until 2026-12-02 SHACL checked
-	# neither, so a blank, untyped variable produced no result.
+	# The value half, with no minCount. The JSON Schema requires each variableMeasured
+	# item here to carry an @id (physical mappings reference it) and an @type
+	# containing cdi:InstanceVariable.
 	sh:property [
 		sh:path schema:variableMeasured ;
 		sh:nodeKind sh:IRI ;
@@ -54,10 +53,8 @@ cdifd:dataDescriptionDatasetShape
 # cdif:physicalDataType on a cdi:InstanceVariable is optional but recommended.
 # Both halves of that rule live in cdifDataType/cdifInstanceVariable/rules.shacl
 # (cdifd:CDIFxasInstanceVariableShape: a Warning when it is absent, a Warning when
-# its value is not an IRI, a non-empty string or an identified DefinedTerm), which
-# reaches every bundle this file reaches. cdifd:dataDescriptionVariableShape stood
-# here until 2026-11-29 and restated both, under one message that described only
-# presence, so one missing or malformed value was reported twice.
+# its value is not an IRI, a non-empty string, a schema:DefinedTerm or a
+# skos:Concept), which reaches every bundle this file reaches.
 
 cdifd:CDIFDataDescriptionConformsToShape a sh:NodeShape ;
     sh:target [
@@ -135,7 +132,7 @@ cdifd:structuredDataSetLocatorMappingShape
         sh:message "A cdi:StructuredDataSet distribution's cdif:hasPhysicalMapping entries must be LocatorMappings (carry cdif:locator), not column-index/text mappings." ;
     ] .
 
-# R-DD-01: a record that declares Data Description describes at least one variable.
+# A record that declares Data Description describes at least one variable.
 cdifd:declaredDataDescriptionHasVariableShape
     a sh:NodeShape ;
     sh:target [

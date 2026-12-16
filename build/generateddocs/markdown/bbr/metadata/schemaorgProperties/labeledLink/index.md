@@ -447,15 +447,13 @@ properties:
 
       DCAT''s declared range is dcat:Role (dcat.ttl: rdfs:range dcat:Role, and dcat:Role
       rdfs:subClassOf skos:Concept), so the DCAT-native form is a node typed dcat:Role.
-      That form was NOT accepted here before 2026-10-01: this property was cdifConceptOrTermOrString
-      alone, which matches a bare string, a sealed @id reference, a schema:DefinedTerm
-      or a skos:Concept -- none of which a dcat:Role-typed node satisfies, because
-      JSON Schema does no subclass reasoning.
+      It is a branch of its own beside cdifConceptOrTermOrString, which matches a
+      bare string, a sealed @id reference, a schema:DefinedTerm or a skos:Concept
+      -- none of which a dcat:Role-typed node satisfies, because JSON Schema does
+      no subclass reasoning.
 
-      dcat:Role is added as a branch rather than replacing the others, so the DCAT-native
-      form becomes valid without invalidating anything already written. Note this
-      leaves CDIF LOOSER than DCAT, deliberately: DCAT''s range is dcat:Role alone,
-      and CDIF also accepts a plain skos:Concept, a DefinedTerm, an @id reference
+      Note this leaves CDIF LOOSER than DCAT, deliberately: DCAT''s range is dcat:Role
+      alone, and CDIF also accepts a plain skos:Concept, a DefinedTerm, an @id reference
       and a string. That is the same both-forms stance taken on dcterms:relation,
       and it is a choice rather than an oversight -- do not read the extra branches
       as something not yet tightened.'
@@ -480,14 +478,7 @@ properties:
       So objectReference-only would be stricter than both DCAT and DCMI and would
       reject a form the specification sanctions. The anyOf matches how schema:additionalType
       is handled here: both forms valid, the object form used in examples and required
-      only where a `contains` pins a specific value.
-
-      It was string-only until 2026-10-01, which rejected the @id form outright. Reported
-      from outside by a PSDI validator taking a things-not-strings approach (profile-core#16):
-      their DCAT catalogue mirrors the DCAT-3 spec examples and wrote {"@id": ...},
-      which failed both layers -- while CDIF''s own documented URI serialization policy
-      (agents.md) says URI values SHOULD be {"@id": ...}. The register required the
-      one form its own policy argues against.'
+      only where a `contains` pins a specific value.'
     anyOf:
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     - type: string

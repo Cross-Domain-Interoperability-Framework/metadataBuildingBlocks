@@ -1004,9 +1004,7 @@ properties:
   prov:wasGeneratedBy:
     description: The activities that produced the dataset. Any CDIF provenance activity
       may appear, and at least one MUST be an XAS analysis event (xasGeneratedBy)
-      that used an x-ray source and a monochromator as constrained below. Applying
-      the analysis-event shape to every item instead rejected any other processing
-      step.
+      that used an x-ray source and a monochromator as constrained below.
     type: array
     minItems: 1
     items:
@@ -1213,9 +1211,7 @@ properties:
           description: The distribution must declare the format specification its
             bytes follow. XDI and NeXus are the two serializations of XAS data in
             scope, so either satisfies this. The '@type' constraint above is already
-            format-neutral (tabular text or structured binary); requiring the XDI
-            specification here contradicted it and made a conforming NeXus/HDF5 distribution
-            impossible to describe.
+            format-neutral (tabular text or structured binary).
           contains:
             type: object
             additionalProperties: false

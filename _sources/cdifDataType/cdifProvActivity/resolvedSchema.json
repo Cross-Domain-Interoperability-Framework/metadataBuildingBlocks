@@ -2173,6 +2173,7 @@
               }
             },
             "required": [
+              "@type",
               "schema:name",
               "schema:value"
             ]
@@ -2310,64 +2311,301 @@
           }
         },
         "schema:affiliation": {
-          "type": "object",
-          "properties": {
-            "@id": {
-              "type": "string"
-            },
-            "@type": {
-              "description": "Must include schema:Organization. Other type tokens may sit beside it, for example a more specific kind of organization such as schema:FundingAgency, schema:Consortium or schema:ResearchOrganization; that kind may be given in schema:additionalType instead.",
-              "default": [
-                "schema:Organization"
-              ],
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "contains": {
-                "const": "schema:Organization"
-              },
-              "minItems": 1
-            },
-            "schema:additionalType": {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/additionalTypeValue"
-              }
-            },
-            "schema:name": {
-              "type": "string",
-              "description": "string label for organization that is meaningful for human users"
-            },
-            "schema:alternateName": {
-              "description": "other labels by which the organization might be known, as an array of strings.",
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "schema:description": {
-              "type": "string",
-              "description": "additional information about the agent or their relation to the described resource"
-            },
-            "schema:identifier": {
-              "description": "identifier for organization",
-              "anyOf": [
-                {
-                  "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
-                  "type": "object",
-                  "properties": {
-                    "@type": {
-                      "type": "array",
-                      "items": {
+          "description": "if affiliation is present, value must be a schema:Organization, or an array of schema:Organization.",
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "@id": {
+                  "type": "string"
+                },
+                "@type": {
+                  "description": "Must include schema:Organization. Other type tokens may sit beside it, for example a more specific kind of organization such as schema:FundingAgency, schema:Consortium or schema:ResearchOrganization; that kind may be given in schema:additionalType instead.",
+                  "default": [
+                    "schema:Organization"
+                  ],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "contains": {
+                    "const": "schema:Organization"
+                  },
+                  "minItems": 1
+                },
+                "schema:additionalType": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/additionalTypeValue"
+                  }
+                },
+                "schema:name": {
+                  "type": "string",
+                  "description": "string label for organization that is meaningful for human users"
+                },
+                "schema:alternateName": {
+                  "description": "other labels by which the organization might be known, as an array of strings.",
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "schema:description": {
+                  "type": "string",
+                  "description": "additional information about the agent or their relation to the described resource"
+                },
+                "schema:identifier": {
+                  "description": "identifier for organization",
+                  "anyOf": [
+                    {
+                      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
+                      "type": "object",
+                      "properties": {
+                        "@type": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "contains": {
+                            "const": "schema:PropertyValue"
+                          },
+                          "minItems": 1
+                        },
+                        "schema:propertyID": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "title": "Object Reference",
+                              "description": "A reference to a node defined elsewhere, by its @id.",
+                              "type": "object",
+                              "properties": {
+                                "@id": {
+                                  "type": "string",
+                                  "description": "resolvable @id of the referenced node"
+                                }
+                              },
+                              "required": [
+                                "@id"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ],
+                          "description": "In this context for the schema:PropertyValue, this field is an identifier for the identifier schema, e.g. DOI, ARK.  Get values from https://registry.identifiers.org/registry/ for interoperability. URI-shape values MUST be serialized as JSON-LD IRI references ({\"@id\":\"...\"}) so they participate in RDF entailment; free-label strings remain valid as strings."
+                        },
+                        "schema:value": {
+                          "type": "string",
+                          "description": "the identifier string. E.g. 10.5066/F7VX0DMQ"
+                        },
+                        "schema:url": {
+                          "type": "string",
+                          "format": "uri",
+                          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
+                          "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
+                        }
+                      },
+                      "allOf": [
+                        {
+                          "required": [
+                            "@type"
+                          ]
+                        },
+                        {
+                          "anyOf": [
+                            {
+                              "required": [
+                                "schema:value"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "schema:url"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "schema:sameAs": {
+                  "type": "array",
+                  "description": "other identifiers for the organization",
+                  "items": {
+                    "anyOf": [
+                      {
                         "type": "string"
                       },
-                      "contains": {
-                        "const": "schema:PropertyValue"
-                      },
-                      "minItems": 1
+                      {
+                        "title": "Object Reference",
+                        "description": "A reference to a node defined elsewhere, by its @id.",
+                        "type": "object",
+                        "properties": {
+                          "@id": {
+                            "type": "string",
+                            "description": "resolvable @id of the referenced node"
+                          }
+                        },
+                        "required": [
+                          "@id"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "allOf": [
+                {
+                  "required": [
+                    "@type"
+                  ]
+                },
+                {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "schema:name"
+                      ]
                     },
-                    "schema:propertyID": {
+                    {
+                      "required": [
+                        "schema:identifier"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "@id": {
+                    "type": "string"
+                  },
+                  "@type": {
+                    "description": "Must include schema:Organization. Other type tokens may sit beside it, for example a more specific kind of organization such as schema:FundingAgency, schema:Consortium or schema:ResearchOrganization; that kind may be given in schema:additionalType instead.",
+                    "default": [
+                      "schema:Organization"
+                    ],
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "contains": {
+                      "const": "schema:Organization"
+                    },
+                    "minItems": 1
+                  },
+                  "schema:additionalType": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/additionalTypeValue"
+                    }
+                  },
+                  "schema:name": {
+                    "type": "string",
+                    "description": "string label for organization that is meaningful for human users"
+                  },
+                  "schema:alternateName": {
+                    "description": "other labels by which the organization might be known, as an array of strings.",
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "schema:description": {
+                    "type": "string",
+                    "description": "additional information about the agent or their relation to the described resource"
+                  },
+                  "schema:identifier": {
+                    "description": "identifier for organization",
+                    "anyOf": [
+                      {
+                        "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
+                        "type": "object",
+                        "properties": {
+                          "@type": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "contains": {
+                              "const": "schema:PropertyValue"
+                            },
+                            "minItems": 1
+                          },
+                          "schema:propertyID": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "title": "Object Reference",
+                                "description": "A reference to a node defined elsewhere, by its @id.",
+                                "type": "object",
+                                "properties": {
+                                  "@id": {
+                                    "type": "string",
+                                    "description": "resolvable @id of the referenced node"
+                                  }
+                                },
+                                "required": [
+                                  "@id"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ],
+                            "description": "In this context for the schema:PropertyValue, this field is an identifier for the identifier schema, e.g. DOI, ARK.  Get values from https://registry.identifiers.org/registry/ for interoperability. URI-shape values MUST be serialized as JSON-LD IRI references ({\"@id\":\"...\"}) so they participate in RDF entailment; free-label strings remain valid as strings."
+                          },
+                          "schema:value": {
+                            "type": "string",
+                            "description": "the identifier string. E.g. 10.5066/F7VX0DMQ"
+                          },
+                          "schema:url": {
+                            "type": "string",
+                            "format": "uri",
+                            "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
+                            "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
+                          }
+                        },
+                        "allOf": [
+                          {
+                            "required": [
+                              "@type"
+                            ]
+                          },
+                          {
+                            "anyOf": [
+                              {
+                                "required": [
+                                  "schema:value"
+                                ]
+                              },
+                              {
+                                "required": [
+                                  "schema:url"
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "schema:sameAs": {
+                    "type": "array",
+                    "description": "other identifiers for the organization",
+                    "items": {
                       "anyOf": [
                         {
                           "type": "string"
@@ -2387,96 +2625,34 @@
                           ],
                           "additionalProperties": false
                         }
-                      ],
-                      "description": "In this context for the schema:PropertyValue, this field is an identifier for the identifier schema, e.g. DOI, ARK.  Get values from https://registry.identifiers.org/registry/ for interoperability. URI-shape values MUST be serialized as JSON-LD IRI references ({\"@id\":\"...\"}) so they participate in RDF entailment; free-label strings remain valid as strings."
-                    },
-                    "schema:value": {
-                      "type": "string",
-                      "description": "the identifier string. E.g. 10.5066/F7VX0DMQ"
-                    },
-                    "schema:url": {
-                      "type": "string",
-                      "format": "uri",
-                      "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
-                      "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
-                    }
-                  },
-                  "allOf": [
-                    {
-                      "required": [
-                        "@type"
-                      ]
-                    },
-                    {
-                      "anyOf": [
-                        {
-                          "required": [
-                            "schema:value"
-                          ]
-                        },
-                        {
-                          "required": [
-                            "schema:url"
-                          ]
-                        }
                       ]
                     }
-                  ]
+                  }
                 },
-                {
-                  "type": "string"
-                }
-              ]
-            },
-            "schema:sameAs": {
-              "type": "array",
-              "description": "other identifiers for the organization",
-              "items": {
-                "anyOf": [
+                "allOf": [
                   {
-                    "type": "string"
+                    "required": [
+                      "@type"
+                    ]
                   },
                   {
-                    "title": "Object Reference",
-                    "description": "A reference to a node defined elsewhere, by its @id.",
-                    "type": "object",
-                    "properties": {
-                      "@id": {
-                        "type": "string",
-                        "description": "resolvable @id of the referenced node"
+                    "anyOf": [
+                      {
+                        "required": [
+                          "schema:name"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "schema:identifier"
+                        ]
                       }
-                    },
-                    "required": [
-                      "@id"
-                    ],
-                    "additionalProperties": false
+                    ]
                   }
                 ]
               }
             }
-          },
-          "allOf": [
-            {
-              "required": [
-                "@type"
-              ]
-            },
-            {
-              "anyOf": [
-                {
-                  "required": [
-                    "schema:name"
-                  ]
-                },
-                {
-                  "required": [
-                    "schema:identifier"
-                  ]
-                }
-              ]
-            }
-          ],
-          "description": "if affiliation is present, value must be a schema:Organization."
+          ]
         },
         "schema:contactPoint": {
           "type": "object",
@@ -3525,64 +3701,301 @@
               }
             },
             "schema:affiliation": {
-              "type": "object",
-              "properties": {
-                "@id": {
-                  "type": "string"
-                },
-                "@type": {
-                  "description": "Must include schema:Organization. Other type tokens may sit beside it, for example a more specific kind of organization such as schema:FundingAgency, schema:Consortium or schema:ResearchOrganization; that kind may be given in schema:additionalType instead.",
-                  "default": [
-                    "schema:Organization"
-                  ],
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "contains": {
-                    "const": "schema:Organization"
-                  },
-                  "minItems": 1
-                },
-                "schema:additionalType": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/$defs/additionalTypeValue"
-                  }
-                },
-                "schema:name": {
-                  "type": "string",
-                  "description": "string label for organization that is meaningful for human users"
-                },
-                "schema:alternateName": {
-                  "description": "other labels by which the organization might be known, as an array of strings.",
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                "schema:description": {
-                  "type": "string",
-                  "description": "additional information about the agent or their relation to the described resource"
-                },
-                "schema:identifier": {
-                  "description": "identifier for organization",
-                  "anyOf": [
-                    {
-                      "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
-                      "type": "object",
-                      "properties": {
-                        "@type": {
-                          "type": "array",
-                          "items": {
+              "description": "if affiliation is present, value must be a schema:Organization, or an array of schema:Organization.",
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "@id": {
+                      "type": "string"
+                    },
+                    "@type": {
+                      "description": "Must include schema:Organization. Other type tokens may sit beside it, for example a more specific kind of organization such as schema:FundingAgency, schema:Consortium or schema:ResearchOrganization; that kind may be given in schema:additionalType instead.",
+                      "default": [
+                        "schema:Organization"
+                      ],
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "contains": {
+                        "const": "schema:Organization"
+                      },
+                      "minItems": 1
+                    },
+                    "schema:additionalType": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/additionalTypeValue"
+                      }
+                    },
+                    "schema:name": {
+                      "type": "string",
+                      "description": "string label for organization that is meaningful for human users"
+                    },
+                    "schema:alternateName": {
+                      "description": "other labels by which the organization might be known, as an array of strings.",
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "schema:description": {
+                      "type": "string",
+                      "description": "additional information about the agent or their relation to the described resource"
+                    },
+                    "schema:identifier": {
+                      "description": "identifier for organization",
+                      "anyOf": [
+                        {
+                          "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
+                          "type": "object",
+                          "properties": {
+                            "@type": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "contains": {
+                                "const": "schema:PropertyValue"
+                              },
+                              "minItems": 1
+                            },
+                            "schema:propertyID": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "title": "Object Reference",
+                                  "description": "A reference to a node defined elsewhere, by its @id.",
+                                  "type": "object",
+                                  "properties": {
+                                    "@id": {
+                                      "type": "string",
+                                      "description": "resolvable @id of the referenced node"
+                                    }
+                                  },
+                                  "required": [
+                                    "@id"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ],
+                              "description": "In this context for the schema:PropertyValue, this field is an identifier for the identifier schema, e.g. DOI, ARK.  Get values from https://registry.identifiers.org/registry/ for interoperability. URI-shape values MUST be serialized as JSON-LD IRI references ({\"@id\":\"...\"}) so they participate in RDF entailment; free-label strings remain valid as strings."
+                            },
+                            "schema:value": {
+                              "type": "string",
+                              "description": "the identifier string. E.g. 10.5066/F7VX0DMQ"
+                            },
+                            "schema:url": {
+                              "type": "string",
+                              "format": "uri",
+                              "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
+                              "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
+                            }
+                          },
+                          "allOf": [
+                            {
+                              "required": [
+                                "@type"
+                              ]
+                            },
+                            {
+                              "anyOf": [
+                                {
+                                  "required": [
+                                    "schema:value"
+                                  ]
+                                },
+                                {
+                                  "required": [
+                                    "schema:url"
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "schema:sameAs": {
+                      "type": "array",
+                      "description": "other identifiers for the organization",
+                      "items": {
+                        "anyOf": [
+                          {
                             "type": "string"
                           },
-                          "contains": {
-                            "const": "schema:PropertyValue"
-                          },
-                          "minItems": 1
+                          {
+                            "title": "Object Reference",
+                            "description": "A reference to a node defined elsewhere, by its @id.",
+                            "type": "object",
+                            "properties": {
+                              "@id": {
+                                "type": "string",
+                                "description": "resolvable @id of the referenced node"
+                              }
+                            },
+                            "required": [
+                              "@id"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "allOf": [
+                    {
+                      "required": [
+                        "@type"
+                      ]
+                    },
+                    {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "schema:name"
+                          ]
                         },
-                        "schema:propertyID": {
+                        {
+                          "required": [
+                            "schema:identifier"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "@id": {
+                        "type": "string"
+                      },
+                      "@type": {
+                        "description": "Must include schema:Organization. Other type tokens may sit beside it, for example a more specific kind of organization such as schema:FundingAgency, schema:Consortium or schema:ResearchOrganization; that kind may be given in schema:additionalType instead.",
+                        "default": [
+                          "schema:Organization"
+                        ],
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "contains": {
+                          "const": "schema:Organization"
+                        },
+                        "minItems": 1
+                      },
+                      "schema:additionalType": {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/$defs/additionalTypeValue"
+                        }
+                      },
+                      "schema:name": {
+                        "type": "string",
+                        "description": "string label for organization that is meaningful for human users"
+                      },
+                      "schema:alternateName": {
+                        "description": "other labels by which the organization might be known, as an array of strings.",
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "schema:description": {
+                        "type": "string",
+                        "description": "additional information about the agent or their relation to the described resource"
+                      },
+                      "schema:identifier": {
+                        "description": "identifier for organization",
+                        "anyOf": [
+                          {
+                            "description": "Properties for a schema.org identifier (schema:PropertyValue pattern).\n**Union-type policy:** In CDIF profile UML models an attribute typed as\nschema:Identifier / schema:PropertyValue is represented by a single attribute\nof that class type. This block is the schema:PropertyValue object: @type and\nschema:value or schema:url are required. A plain string is accepted only where\nthe using schema adds its own string branch, as cdifCore does for the\nDataset's schema:identifier.\n",
+                            "type": "object",
+                            "properties": {
+                              "@type": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "contains": {
+                                  "const": "schema:PropertyValue"
+                                },
+                                "minItems": 1
+                              },
+                              "schema:propertyID": {
+                                "anyOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "title": "Object Reference",
+                                    "description": "A reference to a node defined elsewhere, by its @id.",
+                                    "type": "object",
+                                    "properties": {
+                                      "@id": {
+                                        "type": "string",
+                                        "description": "resolvable @id of the referenced node"
+                                      }
+                                    },
+                                    "required": [
+                                      "@id"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ],
+                                "description": "In this context for the schema:PropertyValue, this field is an identifier for the identifier schema, e.g. DOI, ARK.  Get values from https://registry.identifiers.org/registry/ for interoperability. URI-shape values MUST be serialized as JSON-LD IRI references ({\"@id\":\"...\"}) so they participate in RDF entailment; free-label strings remain valid as strings."
+                              },
+                              "schema:value": {
+                                "type": "string",
+                                "description": "the identifier string. E.g. 10.5066/F7VX0DMQ"
+                              },
+                              "schema:url": {
+                                "type": "string",
+                                "format": "uri",
+                                "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
+                                "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
+                              }
+                            },
+                            "allOf": [
+                              {
+                                "required": [
+                                  "@type"
+                                ]
+                              },
+                              {
+                                "anyOf": [
+                                  {
+                                    "required": [
+                                      "schema:value"
+                                    ]
+                                  },
+                                  {
+                                    "required": [
+                                      "schema:url"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "schema:sameAs": {
+                        "type": "array",
+                        "description": "other identifiers for the organization",
+                        "items": {
                           "anyOf": [
                             {
                               "type": "string"
@@ -3602,96 +4015,34 @@
                               ],
                               "additionalProperties": false
                             }
-                          ],
-                          "description": "In this context for the schema:PropertyValue, this field is an identifier for the identifier schema, e.g. DOI, ARK.  Get values from https://registry.identifiers.org/registry/ for interoperability. URI-shape values MUST be serialized as JSON-LD IRI references ({\"@id\":\"...\"}) so they participate in RDF entailment; free-label strings remain valid as strings."
-                        },
-                        "schema:value": {
-                          "type": "string",
-                          "description": "the identifier string. E.g. 10.5066/F7VX0DMQ"
-                        },
-                        "schema:url": {
-                          "type": "string",
-                          "format": "uri",
-                          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
-                          "description": "web-resolveable string for the identifier; host name part is location of a resolver that will return some representation for the given identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ "
-                        }
-                      },
-                      "allOf": [
-                        {
-                          "required": [
-                            "@type"
-                          ]
-                        },
-                        {
-                          "anyOf": [
-                            {
-                              "required": [
-                                "schema:value"
-                              ]
-                            },
-                            {
-                              "required": [
-                                "schema:url"
-                              ]
-                            }
                           ]
                         }
-                      ]
+                      }
                     },
-                    {
-                      "type": "string"
-                    }
-                  ]
-                },
-                "schema:sameAs": {
-                  "type": "array",
-                  "description": "other identifiers for the organization",
-                  "items": {
-                    "anyOf": [
+                    "allOf": [
                       {
-                        "type": "string"
+                        "required": [
+                          "@type"
+                        ]
                       },
                       {
-                        "title": "Object Reference",
-                        "description": "A reference to a node defined elsewhere, by its @id.",
-                        "type": "object",
-                        "properties": {
-                          "@id": {
-                            "type": "string",
-                            "description": "resolvable @id of the referenced node"
+                        "anyOf": [
+                          {
+                            "required": [
+                              "schema:name"
+                            ]
+                          },
+                          {
+                            "required": [
+                              "schema:identifier"
+                            ]
                           }
-                        },
-                        "required": [
-                          "@id"
-                        ],
-                        "additionalProperties": false
+                        ]
                       }
                     ]
                   }
                 }
-              },
-              "allOf": [
-                {
-                  "required": [
-                    "@type"
-                  ]
-                },
-                {
-                  "anyOf": [
-                    {
-                      "required": [
-                        "schema:name"
-                      ]
-                    },
-                    {
-                      "required": [
-                        "schema:identifier"
-                      ]
-                    }
-                  ]
-                }
-              ],
-              "description": "if affiliation is present, value must be a schema:Organization."
+              ]
             },
             "schema:contactPoint": {
               "type": "object",
@@ -5853,6 +6204,7 @@
               }
             },
             "required": [
+              "@type",
               "schema:name",
               "schema:value"
             ]
@@ -6604,6 +6956,7 @@
         }
       },
       "required": [
+        "@type",
         "schema:name",
         "schema:value"
       ]

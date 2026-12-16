@@ -172,6 +172,7 @@
                             }
                           },
                           "required": [
+                            "@type",
                             "schema:value"
                           ]
                         },
@@ -199,6 +200,7 @@
                             }
                           },
                           "required": [
+                            "@type",
                             "schema:value"
                           ]
                         },
@@ -767,6 +769,7 @@
                                 }
                               },
                               "required": [
+                                "@type",
                                 "schema:name",
                                 "schema:value"
                               ]
@@ -1243,6 +1246,9 @@
           "description": "Reference to a variable defined in schema:variableMeasured."
         }
       },
+      "required": [
+        "@type"
+      ],
       "allOf": [
         {
           "if": {
@@ -1435,8 +1441,18 @@
                     }
                   },
                   "schema:affiliation": {
-                    "$ref": "#/$defs/Organization",
-                    "description": "if affiliation is present, value must be a schema:Organization."
+                    "description": "if affiliation is present, value must be a schema:Organization, or an array of schema:Organization.",
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/Organization"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/$defs/Organization"
+                        }
+                      }
+                    ]
                   },
                   "schema:contactPoint": {
                     "type": "object",
@@ -1626,6 +1642,7 @@
                           }
                         },
                         "required": [
+                          "@type",
                           "schema:value"
                         ]
                       },
@@ -1653,6 +1670,7 @@
                           }
                         },
                         "required": [
+                          "@type",
                           "schema:value"
                         ]
                       },
@@ -1748,8 +1766,18 @@
                                   }
                                 },
                                 "schema:affiliation": {
-                                  "$ref": "#/$defs/Organization",
-                                  "description": "if affiliation is present, value must be a schema:Organization."
+                                  "description": "if affiliation is present, value must be a schema:Organization, or an array of schema:Organization.",
+                                  "anyOf": [
+                                    {
+                                      "$ref": "#/$defs/Organization"
+                                    },
+                                    {
+                                      "type": "array",
+                                      "items": {
+                                        "$ref": "#/$defs/Organization"
+                                      }
+                                    }
+                                  ]
                                 },
                                 "schema:contactPoint": {
                                   "type": "object",
@@ -2040,6 +2068,7 @@
                             }
                           },
                           "required": [
+                            "@type",
                             "schema:urlTemplate"
                           ]
                         },
@@ -2081,7 +2110,10 @@
                                 "$ref": "#/$defs/ObjectReference"
                               }
                             }
-                          }
+                          },
+                          "required": [
+                            "@type"
+                          ]
                         },
                         "schema:object": {
                           "type": "object",
@@ -2100,7 +2132,10 @@
                             "schema:description": {
                               "type": "string"
                             }
-                          }
+                          },
+                          "required": [
+                            "@type"
+                          ]
                         },
                         "schema:query-input": {
                           "type": "array",
@@ -2139,6 +2174,7 @@
                               }
                             },
                             "required": [
+                              "@type",
                               "schema:valueName",
                               "schema:description"
                             ]

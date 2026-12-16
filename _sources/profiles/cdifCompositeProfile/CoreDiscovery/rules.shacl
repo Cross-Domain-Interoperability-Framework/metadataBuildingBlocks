@@ -13,10 +13,9 @@
 # NOT restated here. Each composed module carries its own
 # cdifd:CDIF<Profile>ConformsToShape in its rules.shacl, which travels with the
 # $ref graph into this bundle, and cdifCore's cdifd:metadataProfileProperty pins
-# core. This file used to redeclare cdifd:metadataProfileProperty with the whole
-# set: that is not an override in SHACL -- six files declared that one URI -- and
-# it only added a second finding per URI, under a message that named the wrong
-# version. Measured: deleting it leaves every required URI still flagged.
+# core. Redeclaring cdifd:metadataProfileProperty here with the whole set would
+# not override it -- SHACL has no override -- and would only add a second finding
+# per URI.
 
 # =====================================================================
 #  CDIFDatasetRecommendedShape -- recommended and informational checks
@@ -267,6 +266,5 @@ cdifd:CDIFDataDownloadDetailShape
 		sh:message "Providers must be specified with either a schema:Person or schema:Organization. If more than one data download option is offered, they can be associated with different providers"
 		]
 .
-# The spdx:checksum check that stood here reached only this composite's own bundle.
-# It is cdifd:checksumNode in dataDownload and cdifManifest now (review SH-2.3-csvw).
+# The spdx:checksum check is cdifd:checksumNode, in dataDownload and cdifManifest.
 

@@ -85,8 +85,7 @@ judgement SHACL cannot make.
 A `cdif:classificationLevel` of `Continuous` together with `cdif:takesValuesFrom` is a contradiction
 rather than a redundancy — a continuous scale has uncountably many values — and is an `sh:Violation`
 (`cdifd:cdifValueDomainContinuousNotEnumerableShape`). `Ratio` and `Interval` are deliberately **not**
-treated the same way, though an earlier draft of this page called them equally contradictory: both
-are weaker claims, since a specimen count is ratio-scaled and a short codelist of counts is
+treated the same way: both are weaker claims, since a specimen count is ratio-scaled and a short codelist of counts is
 defensible, and a codelist of calendar years is interval-scaled. They are left to the advisory
 above, which fires on the bounds rather than on the classification.
 
@@ -100,11 +99,11 @@ one — and a rule that reports nothing is indistinguishable from a rule that pa
 - **[cdifEnumerationDomain](../cdifEnumerationDomain/)** — `cdif:takesValuesFrom` refs this BB when the value set is a controlled vocabulary, codelist, or classification.
 - **[cdifInstanceVariable](../cdifInstanceVariable/)** — references a CDIF Value Domain to describe permissible values for the variable.
 - **[cdifRepresentedVariable](../cdifRepresentedVariable/)** — `$ref`s `$defs/SubstantiveValueDomain` from this block directly.
-- **[ddicdiValueDomain](../../../archive/ddiProperties/ddicdiValueDomain/)** — the native DDI-CDI transcription, **archived** since 2026-10-05 and referenced by no active schema. It covers `cdi:takesConceptsFrom` and `cdi:platformType`, which this CDIF profile omits, and spells the shared properties `cdi:takesValuesFrom` / `cdi:displayLabel` / `cdi:recommendedDataType` rather than `cdif:`.
+- **[ddicdiValueDomain](../../../archive/ddiProperties/ddicdiValueDomain/)** — the native DDI-CDI transcription, **archived** and referenced by no active schema. It covers `cdi:takesConceptsFrom` and `cdi:platformType`, which this CDIF profile omits, and spells the shared properties `cdi:takesValuesFrom` / `cdi:displayLabel` / `cdi:recommendedDataType` rather than `cdif:`.
 
 ## Notes
 
-- Property names carry the `cdif:` prefix and are camelCase, including those taken from DDI-CDI (decisions D29 and D41). Class names such as `cdi:ValueAndConceptDescription` are unchanged.
+- Property names carry the `cdif:` prefix and are camelCase, including those taken from DDI-CDI. Class names such as `cdi:ValueAndConceptDescription` are unchanged.
 - The `xsdDataType` enum is the same fixed list of 35 tokens used elsewhere in CDIF for advertising recommended XML Schema datatypes.
 - `rules.shacl` holds five shapes. Two restate the `takesValuesFrom`/`recommendedDataType` choice as an `sh:or` at `sh:Violation`, one per branch, and recommend `cdif:displayLabel` at `sh:Warning` — an advisory with no JSON Schema counterpart. The other three are the coherence rules described above: `cdifd:cdifValueDomainContinuousNotEnumerableShape`, `cdifd:cdifValueDomainEnumerationRedundancyShape` and `cdifd:cdifValueAndConceptDescriptionBoundsShape`. The negative cases under `tests/` cover the JSON Schema half only; the three SHACL rules are exercised by probe instances rather than by test fixtures, because a `tests/*-fail.json` that fails SHACL but passes JSON Schema would register as asserting nothing under `test_fail_cases.py --strict`.
 
@@ -963,12 +962,10 @@ $defs:
           - type: string
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue
         minItems: 1
-        description: 'Human-readable display label(s) for the domain. An array, as
+        description: Human-readable display label(s) for the domain. An array, as
           on every other cdif:displayLabel (TextMapping, Category, RepresentedVariable,
-          UnitType); this site and the sentinel domain''s were the only plain strings
-          until 2026-12-01 (review F8). The RDF is unchanged: a string and a one-item
-          array give the same triple. Each label is a plain string or a language-tagged
-          value ({"@value", "@language"}, accepted since 2026-12-14).'
+          UnitType). Each label is a plain string or a language-tagged value ({"@value",
+          "@language"}).
         x-jsonld-id: https://w3id.org/cdif/displayLabel
       cdif:recommendedDataType:
         type: array
@@ -1021,10 +1018,10 @@ $defs:
           - type: string
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml#/$defs/LanguageTaggedValue
         minItems: 1
-        description: Human-readable display label(s) for the domain (an array since
-          2026-12-01, review F8). Repeat for labels with different content, for example,
-          labels with differing length limitations. Each label is a plain string or
-          a language-tagged value ({"@value", "@language"}, accepted since 2026-12-14).
+        description: Human-readable display label(s) for the domain (an array). Repeat
+          for labels with different content, for example, labels with differing length
+          limitations. Each label is a plain string or a language-tagged value ({"@value",
+          "@language"}).
         x-jsonld-id: https://w3id.org/cdif/displayLabel
       cdif:recommendedDataType:
         type: array

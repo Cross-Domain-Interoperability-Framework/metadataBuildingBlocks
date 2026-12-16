@@ -59,7 +59,7 @@ x-defs:
 
       the using schema adds its own string branch, as cdifCore does for the
 
-      Dataset''s schema:identifier (review IG-1.5-schemaIdentifier).
+      Dataset''s schema:identifier.
 
       '
     type: object
@@ -141,7 +141,7 @@ x-defs:
         x-jsonld-id: http://schema.org/name
       schema:alternateName:
         description: other labels by which the organization might be known, as an
-          array of strings. A single plain string was also accepted until 2026-12-14.
+          array of strings.
         type: array
         items:
           type: string
@@ -214,7 +214,7 @@ x-defs:
         x-jsonld-id: http://schema.org/identifier
       schema:alternateName:
         description: other labels by which the person might be known, as an array
-          of strings. A single plain string was also accepted until 2026-12-14.
+          of strings.
         type: array
         items:
           type: string
@@ -229,7 +229,7 @@ x-defs:
         description: An email address or a contact web page (a form, an issue tracker),
           or both; at least one is required. Schema.org also allows telephone and
           postal contacts. A URL-only contact is ordinary in DCAT (a vcard:Kind with
-          only vcard:hasURL), so requiring email made such records invalid.
+          only vcard:hasURL), so email is not required.
         properties:
           '@type':
             default:
@@ -449,14 +449,11 @@ x-defs:
 
           DCAT''s declared range is dcat:Role (dcat.ttl: rdfs:range dcat:Role, and
           dcat:Role rdfs:subClassOf skos:Concept), so the DCAT-native form is a node
-          typed dcat:Role. That form was NOT accepted here before 2026-10-01: this
-          property was cdifConceptOrTermOrString alone, which matches a bare string,
-          a sealed @id reference, a schema:DefinedTerm or a skos:Concept -- none of
-          which a dcat:Role-typed node satisfies, because JSON Schema does no subclass
-          reasoning.
+          typed dcat:Role. It is a branch of its own beside cdifConceptOrTermOrString,
+          which matches a bare string, a sealed @id reference, a schema:DefinedTerm
+          or a skos:Concept -- none of which a dcat:Role-typed node satisfies, because
+          JSON Schema does no subclass reasoning.
 
-          dcat:Role is added as a branch rather than replacing the others, so the
-          DCAT-native form becomes valid without invalidating anything already written.
           Note this leaves CDIF LOOSER than DCAT, deliberately: DCAT''s range is dcat:Role
           alone, and CDIF also accepts a plain skos:Concept, a DefinedTerm, an @id
           reference and a string. That is the same both-forms stance taken on dcterms:relation,
@@ -484,14 +481,7 @@ x-defs:
           So objectReference-only would be stricter than both DCAT and DCMI and would
           reject a form the specification sanctions. The anyOf matches how schema:additionalType
           is handled here: both forms valid, the object form used in examples and
-          required only where a `contains` pins a specific value.
-
-          It was string-only until 2026-10-01, which rejected the @id form outright.
-          Reported from outside by a PSDI validator taking a things-not-strings approach
-          (profile-core#16): their DCAT catalogue mirrors the DCAT-3 spec examples
-          and wrote {"@id": ...}, which failed both layers -- while CDIF''s own documented
-          URI serialization policy (agents.md) says URI values SHOULD be {"@id": ...}.
-          The register required the one form its own policy argues against.'
+          required only where a `contains` pins a specific value.'
         anyOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/instrument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
         - type: string
@@ -556,11 +546,8 @@ x-defs:
       and wrapping it in a Role forces every consumer through an indirection to reach
       the thing itself.
 
-      Defined here as a block rather than inline in a profile (where it lived until
-      2026-09-23) so that more than one consumer can reuse it. While it was inline
-      in cdifCore, schemaorgProperties/instrument could not reach it and defined schema:relatedLink
-      as a labeled link instead -- the same property carrying two different shapes
-      depending on which node held it.'
+      Defined here as a block rather than inline in a profile so that more than one
+      consumer can reuse it.'
     type: object
     properties:
       '@type':
@@ -612,8 +599,7 @@ x-defs:
             type: array
             items:
               type: string
-            description: registered MIME types are expected; an array of strings since
-              2026-12-14
+            description: registered MIME types are expected; an array of strings
             x-jsonld-id: http://schema.org/encodingFormat
         required:
         - '@type'
@@ -692,10 +678,7 @@ x-defs:
         description: 'The controlled vocabulary responsible for this keyword, as EITHER
           a plain URI string identifying the vocabulary, OR an object reference ({"@id":
           "<uri>"}) to a vocabulary defined elsewhere in the document. Both forms
-          are already in use across CDIF profiles and downstream ADA building blocks;
-          permitting only the string form made the object form - the natural JSON-LD
-          spelling of a reference - invalid, while this class''s own union-type policy
-          above explicitly anticipates both.'
+          are already in use across CDIF profiles and downstream ADA building blocks.'
         anyOf:
         - type: string
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/instrument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
@@ -1004,7 +987,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.skosProperties.skosConcept
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
 title: Instrument Description
@@ -1034,9 +1017,9 @@ properties:
     items:
       type: string
     minItems: 1
-    description: Must include schema:Product. schema:Thing is allowed but no longer
-      required -- Product is a subclass of Thing, so it adds nothing. May include
-      additional types.
+    description: Must include schema:Product. schema:Thing is allowed but not required
+      -- Product is a subclass of Thing, so it adds nothing. May include additional
+      types.
     contains:
       enum:
       - schema:Product
@@ -1111,8 +1094,7 @@ properties:
     x-jsonld-id: http://schema.org/model
   schema:category:
     description: Instrument type classification(s) from a controlled vocabulary, each
-      a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept (DefinedTerm
-      only until 2026-12-14).
+      a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept.
     type: array
     items:
       $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/instrument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
@@ -1167,8 +1149,7 @@ properties:
     type: array
     description: Links to related resources (manuals, datasheets, calibration records,
       related instruments), each naming how the target relates to the instrument.
-      Uses the same linkRole block as cdifCore; before 2026-09-23 this property was
-      a labeled link here and a LinkRole there.
+      Uses the same linkRole block as cdifCore.
     items:
       $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/instrument/schema-oas3.0.yaml#/$defs/LinkRole
     x-jsonld-id: http://schema.org/relatedLink
@@ -1225,12 +1206,6 @@ $defs:
       sits in schema:defaultValue. Contrast with AdditionalProperty (schema:PropertyValue),
       the concrete-value form carried by an analysis-event instrument.
 
-      Until 2026-10-09 this declared only ''@type'' and schema:name, so the description
-      named schema:defaultValue as the point of the shape while the schema did not
-      declare it. The object is open, so nothing failed -- 203 entries in geochemBuildingBlocks
-      carried a default that no schema described, and a placement path ending in schema:defaultValue
-      could not be told from a misspelling.
-
       A domain profile adds its own keys here (geochemBuildingBlocks carries ada:dataType
       and ada:fieldScope on every one of these entries). Those stay out of this block:
       it is a generic schema.org shape with several consumers, and only the schema.org
@@ -1260,11 +1235,9 @@ $defs:
           rather than of this shape.'
         x-jsonld-id: http://schema.org/defaultValue
       schema:value:
-        description: 'A value fixed by the procedure, where the parameter is NOT overridable.
-          Both keys are declared because both occur: measured across the geochemBuildingBlocks
-          corpus on 2026-10-09, of 369 PropertyValueSpecification entries under schema:instrument,
-          203 carry schema:defaultValue and 166 carry schema:value. A specification
-          that pins a value rather than defaulting one is still a specification.'
+        description: A value fixed by the procedure, where the parameter is NOT overridable.
+          Both keys are declared because both occur. A specification that pins a value
+          rather than defaulting one is still a specification.
         x-jsonld-id: http://schema.org/value
       schema:description:
         description: Guidance text for the parameter, e.g. shown beside a form control.

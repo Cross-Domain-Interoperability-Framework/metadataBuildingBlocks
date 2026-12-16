@@ -21,8 +21,8 @@ cdifd:CDIFPersonShape
 		[sh:property cdifd:personNameProperty ;]
 	);
 	# The value check lives OUTSIDE the sh:or above: inside it, the datatype on
-	# schema:name ran only when name was the branch that satisfied the or, so a
-	# person with an identifier passed with `schema:name: 42`. No minCount --
+	# schema:name runs only when name is the branch that satisfies the or, so a
+	# person with an identifier would pass with `schema:name: 42`. No minCount --
 	# presence is the or's business.
 	sh:property [
 		sh:path schema:name ;
@@ -31,7 +31,7 @@ cdifd:CDIFPersonShape
 	];
 
 	# A contact point that IS given must say how to make contact, as the schema
-	# requires (review SH-2.1-email): an IRI (e.g. mailto:), or a node with an
+	# requires: an IRI (e.g. mailto:), or a node with an
 	# e-mail address or a contact web page. No minCount -- presence stays the Info
 	# advisory in contactPointProperty. CDIFContactPointShape stays Info because it
 	# also reaches Organization contact points, which the schema does not constrain.

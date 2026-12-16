@@ -243,14 +243,13 @@ properties:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
     description: Text description or URI identifying the measurement method. A string,
       an object reference, a schema:DefinedTerm or an inline skos:Concept, the shared
-      cdifConceptOrTermOrString union used for the dataset-level property; until 2026-12-01
-      this hand-written anyOf omitted skos:Concept (review K6).
+      cdifConceptOrTermOrString union used for the dataset-level property.
   schema:statType:
     type: array
     items:
       $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
-    description: The kind of statistic (mean, median, count ...). An array since 2026-12-14;
-      each item is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept
+    description: The kind of statistic (mean, median, count ...). An array; each item
+      is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept
       (the shared cdifConceptOrTermOrString union).
   schema:measuredProperty:
     type: object
@@ -267,8 +266,7 @@ properties:
         minItems: 1
       schema:name:
         type: string
-        description: 'Name of the measured property: one plain string. Until 2026-12-14
-          an @id reference or a schema:DefinedTerm was also accepted here; a property
+        description: 'Name of the measured property: one plain string. A property
           taken from a vocabulary is identified by this node''s @id, and the node
           may also be typed schema:DefinedTerm and carry schema:termCode and schema:inDefinedTermSet.'
 required:

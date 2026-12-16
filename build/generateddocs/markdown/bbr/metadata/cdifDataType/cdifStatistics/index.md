@@ -16,7 +16,7 @@ CDIF profile of the DDI-CDI **Statistics**, **CategoryStatistics**, and **Statis
 ## CDIF divergences from canonical DDI-CDI
 
 - Properties valued by `InternationalString` / `LabelForDisplay` / `ObjectName` in DDI-CDI are simplified to plain strings and carried under the `cdif:` namespace — here, on `cdi:Category`: `cdif:descriptiveText`, `cdif:definition`, `cdif:displayLabel`.
-- The polymorphic `cdi:has` association from a `StatisticsCollection` is carried as `cdif:hasStatistics`; its members are `Statistics` and `CategoryStatistics` nodes. A `Statistics` has no link to its per-category results: they are its siblings in the collection. `cdif:hasCategoryStatistics`, which used to nest them under a `Statistics`, was removed on 2026-12-14 and is now rejected by the schema and by SHACL.
+- The polymorphic `cdi:has` association from a `StatisticsCollection` is carried as `cdif:hasStatistics`; its members are `Statistics` and `CategoryStatistics` nodes. A `Statistics` has no link to its per-category results: they are its siblings in the collection. `cdif:hasCategoryStatistics` is not a property of a `Statistics`; the schema and SHACL reject it.
 - `cdif:appliesTo` and `cdif:indexedBy` are CDIF additions — they link statistics to the `InstanceVariable`(s) they describe and are **not** present in the canonical DDI-CDI model.
 
 ## Classes
@@ -639,8 +639,7 @@ $defs:
         x-jsonld-id: https://w3id.org/cdif/statistic
       cdif:hasWeight:
         description: The InstanceVariable whose values were used as weights when computing
-          the Statistic entries, as an @id reference to a variable declared in schema:variableMeasured
-          (review IG-1.4-hasWeight).
+          the Statistic entries, as an @id reference to a variable declared in schema:variableMeasured.
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
         x-jsonld-id: https://w3id.org/cdif/hasWeight
       cdif:appliesTo:

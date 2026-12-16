@@ -1786,8 +1786,18 @@
           }
         },
         "schema:affiliation": {
-          "$ref": "#/$defs/Organization",
-          "description": "if affiliation is present, value must be a schema:Organization."
+          "description": "if affiliation is present, value must be a schema:Organization, or an array of schema:Organization.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Organization"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Organization"
+              }
+            }
+          ]
         },
         "schema:contactPoint": {
           "type": "object",
@@ -2246,6 +2256,7 @@
         }
       },
       "required": [
+        "@type",
         "schema:name",
         "schema:value"
       ]

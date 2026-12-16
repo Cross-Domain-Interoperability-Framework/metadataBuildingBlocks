@@ -7,16 +7,14 @@
 # wrapper over cdifCore that adds optional discovery properties, and the shapes
 # constraining those live in the blocks it $refs (spatialExtent, temporalExtent,
 # qualityMeasure, cdifConceptOrTerm). So this file carries only the conformance
-# advisory, which has nowhere else to live: before it existed, the released
-# discoveryRules.shacl contained no dcterms:conformsTo rule at all.
+# advisory, which has nowhere else to live.
 #
-# One target for every profile's conformance advisory (review SH-3.2-template):
+# One target for every profile's conformance advisory:
 # a catalog record -- typed schema:Dataset, with schema:additionalType
 # dcat:CatalogRecord matched as the IRI that {"@id": "dcat:CatalogRecord"}
 # expands to (a string-literal match selects nothing) -- of a resource of the
 # profile's type, reached through schema:about OR schema:subjectOf. Either link
-# will do, so a record linked only one way is still advised (until 2026-12-02
-# this one required subjectOf). The resource type is what keeps an embedded
+# will do, so a record linked only one way is still advised. The resource type is what keeps an embedded
 # codelist's own catalog record, whose resource is a skos:ConceptScheme, from
 # being told to declare a dataset profile; the codelist and concept-scheme
 # advisories use the same query with skos:ConceptScheme.
