@@ -47,8 +47,7 @@ properties:
       Pixel width of this distribution when it is a single raster file, as a QuantitativeValue.
       schema:width has schema:MediaObject in its domain. A QuantitativeValue rather than a bare
       number because the same property carries physical dimensions elsewhere, so the unit has to
-      be stated. (schema:contentSize above is a plain string for historical reasons; that
-      inconsistency is left alone rather than widened.)
+      be stated.
     properties:
       '@type':
         type: array
@@ -71,8 +70,7 @@ properties:
       Pixel height of this distribution when it is a single raster file, as a QuantitativeValue.
       schema:height has schema:MediaObject in its domain. A QuantitativeValue rather than a bare
       number because the same property carries physical dimensions elsewhere, so the unit has to
-      be stated. (schema:contentSize above is a plain string for historical reasons; that
-      inconsistency is left alone rather than widened.)
+      be stated.
     properties:
       '@type':
         type: array
@@ -145,15 +143,13 @@ allOf:
 #   distribution "...If user must access data through a landing page, provide link to
 #                landing page in the 'url' property for the dataset"
 #
-# -- but until now the schema had no way to express it. A distribution additionally typed
-# schema:Collection is that case. cdifCore carries the other half of the rule: a Collection
+# -- and a distribution additionally typed schema:Collection is how a record says so.
+# cdifCore carries the other half of the rule: a Collection
 # with no contentUrl obliges the dataset to publish a landing page in schema:url.
 #
-# What is inside a bundle is not this block's business (maintainer decision 2026-12-16):
-# schema:hasPart is declared, and required of a bundle, by cdifManifest only. Until then
-# an `else` here required it of every Collection-typed download, which made cdifCore read
-# a Manifest property. Here it is now an undeclared property like any other: a record
-# that does not use cdifManifest may carry one, and nothing reads it.
+# What is inside a bundle is not this block's business: schema:hasPart is declared, and
+# required of a bundle, by cdifManifest only. Here it is an undeclared property like any
+# other: a record that does not use cdifManifest may carry one, and nothing reads it.
 - if:
     not:
       type: object

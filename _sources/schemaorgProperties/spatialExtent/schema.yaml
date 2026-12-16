@@ -16,16 +16,14 @@ properties:
       type,laboratory classification, feature type).
     type: array
     items:
-      # string | {@id} | DefinedTerm | cdif:Concept, via the shared union. This was
-      # three branches written out here; the union is a superset of them, so nothing
-      # that validated before stops validating.
+      # string | {@id} | DefinedTerm | cdif:Concept, via the shared union.
       #
       # The bare {@id} branch is the one worth knowing about: it is how CDIF writes a
       # controlled-vocabulary classification everywhere else, and xasInstrument and
       # xasFacility both accept it on this property. Without it a Place could only be
       # classified by a literal string or a fully inlined DefinedTerm, so a facility
-      # typed {"@id": "<vocab>:facility"} matched no branch of the schema:location
-      # anyOf in cdifProvActivity and the document was unvalidatable rather than
+      # typed {"@id": "<vocab>:facility"} would match no branch of the schema:location
+      # anyOf in cdifProvActivity and the document would be unvalidatable rather than
       # merely invalid. The union keeps that branch sealed the same way -- a reference
       # carries @id and nothing else; a node with more than @id is modelled inline and
       # belongs in the DefinedTerm branch.
@@ -33,8 +31,7 @@ properties:
   'schema:name':
     description: A place name for the location. A place is a thing in the world, so the name
       may be a string or a vocabulary value, such as a gazetteer entry (a schema:DefinedTerm,
-      an inline skos:Concept or an @id reference; the shared cdifConceptOrTermOrString union
-      since 2026-12-14). Other names go in schema:alternateName, other identifiers in
+      an inline skos:Concept or an @id reference; the shared cdifConceptOrTermOrString union). Other names go in schema:alternateName, other identifiers in
       schema:sameAs.
     $ref: ../../cdifDataType/cdifConceptOrTermOrString/schema.yaml
   'schema:identifier':
@@ -160,12 +157,12 @@ properties:
         items:
           type: object
           properties:
-            # A JSON-LD value object: @type must be ONE string. Until 2026-12-02 only
-            # an array was accepted, which is invalid JSON-LD -- rdflib, and so the OGC
-            # postprocessor, turns ["geosparql:wktLiteral"] into the datatype IRI
+            # A JSON-LD value object: @type must be ONE string. An array is invalid
+            # JSON-LD -- rdflib, and so the OGC postprocessor, turns
+            # ["geosparql:wktLiteral"] into the datatype IRI
             # <['geosparql:wktLiteral']>. The string is the correct form; the array is
-            # still accepted so existing records validate, and SHACL warns on it
-            # (cdifd:geometryWktShape; review SH-2.2-geosparql).
+            # also accepted so that records written with it validate, and SHACL warns
+            # on it (cdifd:geometryWktShape).
             '@type':
               anyOf:
               - type: string
@@ -189,11 +186,8 @@ properties:
     required:
     - '@type'
     - 'geosparql:asWKT'
-# @type is required so that the contains schema:Place above always applies (Wackerow's
-# schema review A5, 2026-12-03): until then an untyped schema:spatialCoverage Place
-# passed, because contains is checked only when @type is present. All ~5000
-# spatialCoverage and location objects in mBB, the release repositories, XAS-CDIF,
-# geochem, converters and validation carry @type.
+# @type is required so that the contains schema:Place above always applies: contains
+# is checked only when @type is present.
 required:
 - '@type'
 anyOf:

@@ -49,7 +49,7 @@ properties:
       or needed (as in the case of broad agreement within the community of use [i.e., ISO
       country codes, currencies, etc. in SDMX]). This is a RepresentedVariable's unit
       property: schema:unitText / schema:unitCode belong to variables also typed
-      schema:PropertyValue (review F3).
+      schema:PropertyValue.
   'cdif:descriptiveText':
     type: string
     description: A short natural language account of the characteristics of the object.
@@ -69,7 +69,7 @@ properties:
     description: >-
       Natural language statement conveying the meaning of a concept, differentiating it from
       other concepts. Supports the use of multiple languages and structured text. May be given
-      together with cdif:externalDefinition (review IG-1.5-rvDefExclusive).
+      together with cdif:externalDefinition.
   'cdif:displayLabel':
     type: array
     items:
@@ -80,7 +80,7 @@ properties:
     description: >-
       A human-readable display label for the object, for when the one plain-string schema:name
       is not enough. Supports the use of multiple languages: each label is a plain string or a
-      language-tagged value ({"@value", "@language"}, accepted since 2026-12-14). Repeat for
+      language-tagged value ({"@value", "@language"}). Repeat for
       labels with different content, for example, labels with differing length limitations.
   'cdif:externalDefinition':
     '$ref': '#/$defs/Reference'
@@ -100,13 +100,12 @@ properties:
     description: >-
       Human understandable name (linguistic signifier, word, phrase, or mnemonic): one plain
       string. May follow ISO/IEC 11179-5 naming principles, and have context provided to specify
-      usage. Was cdif:name (a string or an array) until 2026-12-14; use cdif:displayLabel for
+      usage. Use cdif:displayLabel for
       further or language-tagged labels.
   'cdif:usesConcept':
     description: >-
       Specifies the concept(s) that this variable expresses or aligns with: a string, an @id
       reference, a schema:DefinedTerm or an inline skos:Concept, as on an InstanceVariable.
-      Until 2026-12-14 a string and a DefinedTerm were rejected here.
     type: array
     items:
       $ref: '#/$defs/cdifConceptOrTermOrString'
@@ -119,16 +118,10 @@ required:
   cdifConceptOrTerm:
     $ref: ../cdifConceptOrTerm/schema.yaml
   Reference:
-    # Was a local near-copy of labeledLink: the same four properties, but
-    # requiring only @type, and typed cdif:Reference rather than
-    # schema:CreativeWork. That type appeared in one schema constraint, one
-    # prose mention and no example at all. Delegating removes the duplicate;
-    # it also tightens this slot, since labeledLink requires schema:url.
+    # Delegates to labeledLink, which requires schema:url.
     $ref: ../../schemaorgProperties/labeledLink/schema.yaml
-  # $defs/ConceptSystem (cdi:ConceptSystem with cdif:has_Concept and
-  # cdif:isDefinedBy_Concept) stood here until 2026-12-02. No property referred to
-  # it, so it validated nothing, and its SHACL twin was deleted in #155. Removed
-  # (review SH-2.4-vocab); a concept scheme is skosConceptScheme / cdifConceptScheme.
+  # There is no ConceptSystem class here: a concept scheme is skosConceptScheme /
+  # cdifConceptScheme.
   UnitType:
     type: object
     description: Unit type is a type or class of objects of interest (units).
@@ -162,8 +155,7 @@ required:
         description: >-
           A human-readable display label for the object, for when the one plain-string
           schema:name is not enough. Supports the use of multiple languages: each label is a
-          plain string or a language-tagged value ({"@value", "@language"}, accepted since
-          2026-12-14). Repeat for labels with different content, for example, labels with
+          plain string or a language-tagged value ({"@value", "@language"}). Repeat for labels with different content, for example, labels with
           differing length limitations.
       'cdif:externalDefinition':
         '$ref': '#/$defs/Reference'
@@ -184,13 +176,11 @@ required:
         description: >-
           Human understandable name (linguistic signifier, word, phrase, or mnemonic): one
           plain string. May follow ISO/IEC 11179-5 naming principles, and have context provided
-          to specify usage. Was cdif:name (a string or an array) until 2026-12-14; use
-          cdif:displayLabel for further or language-tagged labels.
+          to specify usage. Use cdif:displayLabel for further or language-tagged labels.
       'cdif:usesConcept':
         description: >-
           Specifies the concept(s) that this unit type expresses or aligns with: a string, an
-          @id reference, a schema:DefinedTerm or an inline skos:Concept. Until 2026-12-14 a
-          string and a DefinedTerm were rejected here.
+          @id reference, a schema:DefinedTerm or an inline skos:Concept.
         type: array
         items:
           $ref: '#/$defs/cdifConceptOrTermOrString'

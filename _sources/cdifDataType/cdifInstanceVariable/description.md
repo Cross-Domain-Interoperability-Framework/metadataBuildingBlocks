@@ -32,7 +32,7 @@ The schema carries **all `InstanceVariable`-own and `RepresentedVariable`-own pr
 
 **CDIF extensions:**
 
-- **cdif:usesConcept** — the concept(s) this variable measures or represents (was `cdif:uses` until 2026-12-01)
+- **cdif:usesConcept** — the concept(s) this variable measures or represents
 - **cdif:qualifies** — `@id` reference to another instance variable; used when `cdif:role` is `Attribute`
 
 ### Data Structure profile constraint

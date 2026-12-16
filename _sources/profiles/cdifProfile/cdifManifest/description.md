@@ -43,9 +43,7 @@ A `WebAPI` distribution needs `schema:serviceType`, `schema:termsOfService` and 
 This module **adds no new `schema:distribution` branch.** The base
 `schema:distribution` `anyOf [DataDownload, WebAPI]` is contributed by
 [cdifCore](../cdifCore/) and is preserved as-is; this module only adds property constraints on top
-of it. The previous `cdifProfile/cdifArchive` building block, which held only the `$defs` for
-`ArchivePart`, was **merged into this module** — everything now lives here, and there is no
-separate archive BB to reference.
+of it.
 
 ### Note on the two `hasPart` positions
 
