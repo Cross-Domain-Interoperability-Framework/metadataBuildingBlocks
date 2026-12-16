@@ -64,11 +64,10 @@ cdifd:cdifCategoryStatisticShape
     .
 
 # ------------------------------------------------------------
-# cdif:hasCategoryStatistics was removed on 2026-12-14. A
-# CategoryStatistics is a member of the collection's
-# cdif:hasStatistics, beside the Statistics it used to hang from.
-# The target only finds nodes that still carry the property; the
-# constraint then rejects every one of them.
+# cdif:hasCategoryStatistics is not a property of cdi:Statistics. A
+# CategoryStatistics is a member of the collection's cdif:hasStatistics,
+# beside the Statistics. The target only finds nodes that carry the
+# property; the constraint then rejects every one of them.
 # ------------------------------------------------------------
 
 cdifd:cdifNoNestedCategoryStatisticsShape
@@ -79,6 +78,6 @@ cdifd:cdifNoNestedCategoryStatisticsShape
         sh:path cdif:hasCategoryStatistics ;
         sh:maxCount 0 ;
         sh:severity sh:Violation ;
-        sh:message "cdif:hasCategoryStatistics is no longer a property of cdi:Statistics. Put each cdi:CategoryStatistics in the cdif:hasStatistics array of the cdi:StatisticsCollection, beside the Statistics." ;
+        sh:message "cdif:hasCategoryStatistics is not a property of cdi:Statistics. Put each cdi:CategoryStatistics in the cdif:hasStatistics array of the cdi:StatisticsCollection, beside the Statistics." ;
     ] ;
     .

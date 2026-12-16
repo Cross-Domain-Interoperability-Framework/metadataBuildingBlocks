@@ -12,10 +12,9 @@
 # NOT restated here. Each composed module carries its own
 # cdifd:CDIF<Profile>ConformsToShape in its rules.shacl, which travels with the
 # $ref graph into this bundle, and cdifCore's cdifd:metadataProfileProperty pins
-# core. This file used to redeclare cdifd:metadataProfileProperty with the whole
-# set: that is not an override in SHACL -- six files declared that one URI -- and
-# it only added a second finding per URI, under a message that named the wrong
-# version. Measured: deleting it leaves every required URI still flagged.
+# core. Redeclaring cdifd:metadataProfileProperty here with the whole set would
+# not override it -- SHACL has no override -- and would only add a second finding
+# per URI.
 
 # Rules are inherited from schemas cited in 'allOf' (cdifCore, cdifDataDescription,
 # plus the data-type BBs composed by this profile: cdifDataStructure,
@@ -154,15 +153,11 @@ cdifd:NoDuplicateTakesSubstantiveValuesFromShape
     ]
     .
 
-# cdifd:NoDuplicateQualifiesShape stood here until 2026-12-02 and forbade
-# cdif:qualifies on an InstanceVariable whose RepresentedVariable is wrapped by an
-# AttributeComponent that carries its own cdif:qualifies. cdifInstanceVariable
-# requires cdif:qualifies on every variable with cdif:role "Attribute"
-# (QualifiesRequiredForAttributeShape, and the JSON Schema since the same date), so
-# the two together left such a variable no way to conform. The maintainer's decision
-# (review SH-2.4-qualifies): the requirement holds everywhere, and within a structure
-# the IV's cdif:qualifies and the component's may both be stated -- the component's
-# governs and the two should agree (review G5).
+# cdif:qualifies may be stated both on an InstanceVariable and on the
+# AttributeComponent that wraps its RepresentedVariable. cdifInstanceVariable
+# requires it on every variable with cdif:role "Attribute"
+# (QualifiesRequiredForAttributeShape, and the JSON Schema); within a structure the
+# component's governs and the two should agree.
 
 # A RepresentedVariable referenced by a DataStructureComponent must be identified
 # by a stable @id (an IRI node), not an inline blank node. Without an @id it
@@ -192,11 +187,11 @@ cdifd:RepresentedVariableMustHaveStableIdShape
 # Uses the inverse of cdif:isDefinedByRepresentedVariable from the RepresentedVariable (the target object)
 # and requires at least one such subject typed cdi:InstanceVariable.
 #
-# The sh:or exists because cdif:isDefinedByRepresentedVariable now also accepts an
+# The sh:or exists because cdif:isDefinedByRepresentedVariable also accepts an
 # InstanceVariable directly. Such a target is already an instance, so requiring a
 # further InstanceVariable to cdif:isDefinedByRepresentedVariable it would demand a variable that instantiates
 # an instance. Without this branch the rule would fail every component that takes the
-# new direct route.
+# direct route.
 cdifd:RepresentedVariableMustBeInstantiatedShape
     a sh:NodeShape ;
     sh:target [
@@ -230,8 +225,7 @@ cdifd:RepresentedVariableMustBeInstantiatedShape
 # then the structure's RepresentedVariables live in that external structure. So
 # the dataset's InstanceVariables must reference them by @id, NOT inline a
 # cdi:RepresentedVariable object via cdif:isDefinedByRepresentedVariable. SPARQL uses full IRIs to avoid
-# needing sh:prefixes. Until 2026-12-01 the query followed cdif:uses, which stopped carrying a
-# RepresentedVariable on 2026-09-25, so the rule matched nothing (found by the F4 rename sweep).
+# needing sh:prefixes.
 # ------------------------------------------------------------
 cdifd:ReferencedStructureImpliesReferencedRVShape
     a sh:NodeShape ;

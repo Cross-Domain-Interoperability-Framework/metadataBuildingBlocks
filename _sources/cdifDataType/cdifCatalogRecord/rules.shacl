@@ -11,10 +11,8 @@
 cdifd:CDIFCatalogRecordShape
     a sh:NodeShape ;
     # A catalog record is selected by its marker, schema:additionalType dcat:CatalogRecord,
-    # alone. Until 2026-12-02 the target also required schema:about, so a record that
-    # omitted it was judged as a Dataset and told to supply a licence, a distribution
-    # and the rest, instead of being told it lacked schema:about
-    # (cdifd:metadataSubjectProperty below; review SH-1.2-catrec).
+    # alone. A record that omits schema:about is therefore still judged as a catalog
+    # record, and told that it lacks schema:about (cdifd:metadataSubjectProperty below).
 	sh:target [
 	  a sh:SPARQLTarget ;
         sh:select  """
@@ -75,7 +73,7 @@ cdifd:catalogRecordTypeProperty
     .
 
 # ------------------------------------------------------------
-# dcat:CatalogRecord is never an rdf:type (review G1). A catalog record is a
+# dcat:CatalogRecord is never an rdf:type. A catalog record is a
 # schema:Dataset marked by schema:additionalType {"@id": "dcat:CatalogRecord"}; every
 # catalog-record rule selects it that way, so a node typed dcat:CatalogRecord instead
 # is checked by none of them. Selected by class, so it fires on any node in the graph.

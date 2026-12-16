@@ -10,23 +10,14 @@
 # endpoint invoked over HTTP (see description.md and the schema's own
 # description), and its only consumer here is webAPI's schema:potentialAction.
 #
-# Until 2026-10-28 one shape selected every node typed schema:Action or one of
-# twelve subtypes and required schema:target of all of them. That is a
-# different and much larger claim -- that any Action-shaped node anywhere is an
-# endpoint -- and it is false: geochemBuildingBlocks types each analytical
-# workflow step as a schema:Action, because a step is a schema:HowToStep, and
-# the rule then demanded a URL from a sample-preparation step. 744 violations,
-# not one of them a defect. The `FILTER NOT EXISTS { ?this a prov:Activity }`
-# was an earlier patch for the same over-reach, and it covered only the one
-# consumer that had complained; the type list could never enumerate the rest.
+# The shapes do not select every node typed schema:Action. That would claim
+# that any Action-shaped node anywhere is an endpoint, and it is false:
+# geochemBuildingBlocks types each analytical workflow step as a schema:Action,
+# because a step is a schema:HowToStep, and a sample-preparation step has no
+# URL. A type list cannot enumerate every such use.
 #
-# This repo's own corpus could not have caught it. Of 22 Action-typed nodes,
-# every one that carries a target sits under schema:potentialAction, and every
-# one without a target is prov:Activity co-typed and so excluded. gBB's steps
-# are the first case that is neither.
-#
-# So presence and content are now separate shapes, each selected by what makes
-# it true:
+# So presence and content are separate shapes, each selected by what makes it
+# true:
 #
 #   * PRESENCE is contextual. An Action offered as some resource's
 #     schema:potentialAction is an operation that resource invites you to
@@ -37,24 +28,23 @@
 #   * CONTENT applies wherever an Action does carry a schema:target, whatever
 #     its position in the graph. That is what keeps this block's own two
 #     standalone examples checked: they are root nodes, not potentialAction
-#     objects, so a presence-only shape would have quietly stopped firing on
-#     them -- the dead-rule failure mode, where a green result means the rule
-#     never ran.
+#     objects, so a presence-only shape would quietly stop firing on them --
+#     the dead-rule failure mode, where a green result means the rule never
+#     runs.
 #
-# One case is stricter than before, deliberately: a schema:potentialAction
-# given as a bare {@id} reference with nothing in the graph describing it is
-# now a violation, where the old type-filtered target skipped it for having no
-# rdf:type. That agrees with the JSON Schema, which gives Action no reference
-# branch and requires schema:target outright. An operation described as its own
-# node elsewhere in the SAME graph still passes -- the target selects it by IRI
-# and finds its triples -- so only a genuinely undescribed operation fails.
+# A schema:potentialAction given as a bare {@id} reference with nothing in the
+# graph describing it is a violation. That agrees with the JSON Schema, which
+# gives Action no reference branch and requires schema:target outright. An
+# operation described as its own node elsewhere in the SAME graph passes -- the
+# target selects it by IRI and finds its triples -- so only a genuinely
+# undescribed operation fails.
 #
 # Content stays scoped to Action-typed subjects deliberately. schema:target is
 # also a LinkRole property (schemaorgProperties/linkRole), and a LinkRole's
 # EntryPoint legitimately carries schema:url instead of a urlTemplate;
-# cdifd:CDIFEntryPointShape there is authoritative for that case and already
-# accepts either. Widening this to all subjects of schema:target would fail
-# every LinkRole in the corpus.
+# cdifd:CDIFEntryPointShape there is authoritative for that case and accepts
+# either. Widening this to all subjects of schema:target would fail every
+# LinkRole in the corpus.
 
 cdifd:CDIFWebServiceActionShape
     a sh:NodeShape ;
@@ -65,10 +55,9 @@ cdifd:CDIFWebServiceActionShape
         sh:minCount 1 ;
         sh:message "An action offered as a schema:potentialAction must carry a schema:target giving the endpoint to invoke it."
     ] ;
-    # The schema requires schema:name (review SH-2.1-actionName). Selected by
+    # The schema requires schema:name. Selected by
     # position, like target above: a potentialAction is not co-typed
-    # prov:Activity, so this does not duplicate provActivity's name rule (the
-    # reason actionNameProperty was dropped from CDIFActionTargetShape below).
+    # prov:Activity, so this does not duplicate provActivity's name rule.
     sh:property [
         a sh:PropertyShape ;
         sh:path schema:name ;
@@ -97,8 +86,8 @@ cdifd:CDIFActionTargetShape
             }
         """ ;
     ] ;
-    # actionNameProperty removed — provActivity/rules.shacl is the
-    # authoritative source for schema:name on activities, to avoid
+    # No actionNameProperty here: provActivity/rules.shacl is the
+    # authoritative source for schema:name on activities, which avoids
     # duplicate violations on dual-typed Action/Activity nodes.
     sh:property [
         a sh:PropertyShape ;
@@ -151,6 +140,6 @@ cdifd:CDIFActionQueryInputShape
     ] .
 
 
-# cdifd:actionNameProperty removed — the schema:name requirement for
-# activities is now solely in provActivity/rules.shacl to avoid
-# triplicate violations on dual-typed Action/Activity nodes.
+# The schema:name requirement for activities is solely in
+# provActivity/rules.shacl, which avoids duplicate violations on
+# dual-typed Action/Activity nodes.

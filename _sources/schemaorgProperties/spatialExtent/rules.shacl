@@ -9,10 +9,7 @@
 @prefix sf:          <http://www.opengis.net/ont/sf#> .
 
 
-# A Place must be identified one of four ways. Was cdifd:spatialExtentProperty until
-# 2026-12-02: a NodeShape named as a property shape, whose message also offered a
-# polygon, which the schema's GeoShape (box or line) does not accept (review
-# SH-1.5-spatial).
+# A Place must be identified one of four ways.
 cdifd:spatialPlaceShape
     a sh:NodeShape ;
     sh:targetClass schema:Place ;
@@ -31,7 +28,7 @@ cdifd:spatialPlaceShape
         [
             sh:property [
                 sh:path schema:name ;
-                # The shared vocabulary union (decided 2026-12-14): a string, a
+                # The shared vocabulary union: a string, a
                 # DefinedTerm, an IRI reference or an inline skos:Concept.
                 sh:or (
                     [ sh:datatype xsd:string ]
@@ -52,10 +49,9 @@ cdifd:spatialPlaceShape
                 sh:minCount 1 ;
             ]
         ]
-        # The fourth way the JSON Schema's anyOf identifies a Place. Until 2026-12-02
-        # a Place located only by a WKT geometry was warned here while the schema
-        # accepted it (review SH-2.2-place). The geometry's own content is checked by
-        # cdifd:geometryWktShape below.
+        # The fourth way the JSON Schema's anyOf identifies a Place: a WKT geometry
+        # alone. The geometry's own content is checked by cdifd:geometryWktShape
+        # below.
         [
             sh:property [
                 sh:path geosparql:hasGeometry ;
@@ -67,17 +63,17 @@ cdifd:spatialPlaceShape
     sh:severity sh:Warning ;
     .
     
-# A geosparql geometry (review SH-2.2-geosparql). Selected as the object of
-# geosparql:hasGeometry, which does not read the properties under test. The schema
-# requires geosparql:asWKT of a geometry, so presence is a Violation.
+# A geosparql geometry. Selected as the object of geosparql:hasGeometry, which
+# does not read the properties under test. The schema requires geosparql:asWKT of
+# a geometry, so presence is a Violation.
 #
 # The datatype check is a Warning on purpose. A JSON-LD value object's @type must
-# be ONE string, "@type": "geosparql:wktLiteral". Until 2026-12-02 the schema
-# required an array, ["geosparql:wktLiteral"], which is invalid JSON-LD: pyld
-# happens to take the first member, but rdflib (and so the OGC postprocessor)
-# mints the datatype IRI <['geosparql:wktLiteral']>, a literal no GeoSPARQL
-# consumer can read. The schema now accepts both forms; this warning is what
-# tells a record still using the array that its geometry is unusable as RDF.
+# be ONE string, "@type": "geosparql:wktLiteral". An array,
+# ["geosparql:wktLiteral"], is invalid JSON-LD: pyld happens to take the first
+# member, but rdflib (and so the OGC postprocessor) mints the datatype IRI
+# <['geosparql:wktLiteral']>, a literal no GeoSPARQL consumer can read. The schema
+# accepts both forms; this warning is what tells a record using the array that its
+# geometry is unusable as RDF.
 cdifd:geometryWktShape
     a sh:NodeShape ;
     sh:targetObjectsOf geosparql:hasGeometry ;
@@ -92,7 +88,7 @@ cdifd:geometryWktShape
         sh:severity sh:Warning ;
         sh:message "geosparql:asWKT should be a geosparql:wktLiteral: write it as {\"@type\": \"geosparql:wktLiteral\", \"@value\": \"...\"}, with @type a single string. An array @type does not produce a wktLiteral in RDF." ;
     ];
-    # The schema requires exactly one of these (toolkit decision D50).
+    # The schema requires exactly one of these.
     sh:property [
         sh:path rdf:type ;
         sh:minCount 1 ;
@@ -171,8 +167,8 @@ cdifd:spatialExtentDefinedTermShape
 	.
 	
 # Value checks for a DefinedTerm, OUTSIDE the identification sh:or above. Inside
-# it, a value rule ran only on the branch that decided the or, so a term with a
-# usable identifier passed with `schema:name: 42`, and one with a name passed with
+# it, a value rule runs only on the branch that decides the or, so a term with a
+# usable identifier would pass with `schema:name: 42`, and one with a name with
 # an identifier of any type. No minCount: presence is the or's business.
 # Declared BYTE-IDENTICALLY in agentInRole/rules.shacl and
 # spatialExtent/rules.shacl, so a bundle carrying both merges it into one shape

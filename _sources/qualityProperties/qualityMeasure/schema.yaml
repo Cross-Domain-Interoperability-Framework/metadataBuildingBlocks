@@ -11,18 +11,17 @@ properties:
       const: dqv:QualityMeasurement
     minItems: 1
   'dqv:isMeasurementOf':
-    description: specify the quality measure that is reported. An array; each item
-      is a name, an ID ref, a Defined Term or an inline skos:Concept (the shared
-      cdifConceptOrTermOrString union)
-    type: array
-    minItems: 1
-    items:
-      $ref: ../../cdifDataType/cdifConceptOrTermOrString/schema.yaml
+    description: >-
+      specify the quality measure that is reported: ONE value -- a name, an ID ref, a Defined Term
+      or an inline skos:Concept (the shared cdifConceptOrTermOrString union). A quality measurement
+      reports the result of ONE measure, which is what pairs it with the single dqv:value below --
+      two measures in one measurement would leave the result ambiguous between them.
+    $ref: ../../cdifDataType/cdifConceptOrTermOrString/schema.yaml
   'dqv:value':
     description: >-
       The reported result of the quality measure: a string, or an @id reference, a
       schema:DefinedTerm or an inline skos:Concept for a result taken from a vocabulary (the
-      shared cdifConceptOrTermOrString union). Not a number.
+      shared cdifConceptOrTermOrString union since 2026-12-14). Not a number (review S49).
       The measure itself is identified in dqv:isMeasurementOf.
     $ref: ../../cdifDataType/cdifConceptOrTermOrString/schema.yaml
 required:

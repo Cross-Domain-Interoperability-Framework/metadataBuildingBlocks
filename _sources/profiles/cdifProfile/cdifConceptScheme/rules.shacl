@@ -27,8 +27,7 @@ cdifd:CDIFConceptSchemeShape a sh:NodeShape ;
             sh:message "A concept scheme should have at most one skos:prefLabel per language tag (SKOS integrity condition S14)." ;
             sh:path skos:prefLabel ] ,
         # Presence and value are separate shapes, so each message describes its own
-        # failure. A top concept is embedded, never a bare {"@id"} reference (decided
-        # 2026-12-09): the document lists the scheme's concepts here instead of in a
+        # failure. A top concept is embedded, never a bare {"@id"} reference: the document lists the scheme's concepts here instead of in a
         # @graph, and an IRI with no rdf:type in the graph would leave a scheme that
         # names a concept it does not describe.
         [ a sh:PropertyShape ;
@@ -46,7 +45,7 @@ cdifd:CDIFConceptSchemeShape a sh:NodeShape ;
 # profile's bundle carries, so it is not repeated here.
 
 # ------------------------------------------------------------
-# dcat:CatalogRecord is never an rdf:type (review G1). A catalog record is a
+# dcat:CatalogRecord is never an rdf:type. A catalog record is a
 # schema:Dataset marked by schema:additionalType {"@id": "dcat:CatalogRecord"}; every
 # catalog-record rule selects it that way, so a node typed dcat:CatalogRecord instead
 # is checked by none of them. Selected by class, so it fires on any node in the graph.
@@ -100,7 +99,6 @@ cdifd:catalogRecordAdditionalTypeIRIShape
 
 # ------------------------------------------------------------
 # A licence or access conditions, and the other properties a concept scheme shares with
-# cdifCore, are not required here (decided 2026-12-14, replacing the same day's licence
-# Violation): conformance.shacl reports their absence on a standalone concept scheme at
-# Info severity.
+# cdifCore, are not required here: conformance.shacl reports their absence on a
+# standalone concept scheme at Info severity.
 # ------------------------------------------------------------

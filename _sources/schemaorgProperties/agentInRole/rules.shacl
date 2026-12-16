@@ -6,8 +6,6 @@
 @prefix schema:      <http://schema.org/>.
 @prefix cdifd: <https://cdif.org/validation/0.1/shacl#> .
 
-# SMR 2025-10-22
-
 cdifd:CDIFRoleShape
     a sh:NodeShape ;
     sh:targetClass schema:Role ;
@@ -43,8 +41,8 @@ cdifd:roleNameProperty
     a sh:PropertyShape ;
     sh:path schema:roleName;
 	sh:minCount 1 ;
-    # An IRI node and a skos:Concept are accepted since 2026-12-14: the JSON Schema's
-    # cdifConceptOrTermOrString takes both, and this list rejected them at Violation.
+    # An IRI node and a skos:Concept are accepted: the JSON Schema's
+    # cdifConceptOrTermOrString takes both.
     sh:or ( 
 		[sh:datatype xsd:string]
 		[sh:nodeKind sh:IRI]
@@ -92,8 +90,8 @@ cdifd:agentInRoleDefinedTermShape
 	.
 
 # Value checks for a DefinedTerm, OUTSIDE the identification sh:or above. Inside
-# it, a value rule ran only on the branch that decided the or, so a term with a
-# usable identifier passed with `schema:name: 42`, and one with a name passed with
+# it, a value rule runs only on the branch that decides the or, so a term with a
+# usable identifier would pass with `schema:name: 42`, and one with a name with
 # an identifier of any type. No minCount: presence is the or's business.
 # Declared BYTE-IDENTICALLY in agentInRole/rules.shacl and
 # spatialExtent/rules.shacl, so a bundle carrying both merges it into one shape

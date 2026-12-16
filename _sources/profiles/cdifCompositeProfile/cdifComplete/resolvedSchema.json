@@ -277,6 +277,7 @@
                       }
                     },
                     "required": [
+                      "@type",
                       "schema:value"
                     ]
                   },
@@ -304,6 +305,7 @@
                       }
                     },
                     "required": [
+                      "@type",
                       "schema:value"
                     ]
                   },
@@ -545,6 +547,7 @@
                             }
                           },
                           "required": [
+                            "@type",
                             "schema:urlTemplate"
                           ]
                         },
@@ -586,7 +589,10 @@
                                 "$ref": "#/$defs/ObjectReference"
                               }
                             }
-                          }
+                          },
+                          "required": [
+                            "@type"
+                          ]
                         },
                         "schema:object": {
                           "type": "object",
@@ -605,7 +611,10 @@
                             "schema:description": {
                               "type": "string"
                             }
-                          }
+                          },
+                          "required": [
+                            "@type"
+                          ]
                         },
                         "schema:query-input": {
                           "type": "array",
@@ -644,6 +653,7 @@
                               }
                             },
                             "required": [
+                              "@type",
                               "schema:valueName",
                               "schema:description"
                             ]
@@ -1066,6 +1076,7 @@
                                 }
                               },
                               "required": [
+                                "@type",
                                 "schema:value"
                               ]
                             },
@@ -1093,6 +1104,7 @@
                                 }
                               },
                               "required": [
+                                "@type",
                                 "schema:value"
                               ]
                             },
@@ -1761,6 +1773,9 @@
             ]
           }
         },
+        "required": [
+          "@type"
+        ],
         "anyOf": [
           {
             "required": [
@@ -2926,7 +2941,10 @@
               ],
               "description": "identifier for the collection or catalog; use identifier_type to provide information on identifier scheme and context for identifier"
             }
-          }
+          },
+          "required": [
+            "@type"
+          ]
         }
       },
       "required": [
@@ -3605,16 +3623,12 @@
             "minItems": 1
           },
           "dqv:isMeasurementOf": {
-            "description": "specify the quality measure that is reported. An array; each item is a name, an ID ref, a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString union)",
-            "type": "array",
-            "minItems": 1,
-            "items": {
-              "$ref": "#/$defs/cdifConceptOrTermOrString"
-            }
+            "$ref": "#/$defs/cdifConceptOrTermOrString",
+            "description": "specify the quality measure that is reported: ONE value -- a name, an ID ref, a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString union). A quality measurement reports the result of ONE measure, which is what pairs it with the single dqv:value below -- two measures in one measurement would leave the result ambiguous between them."
           },
           "dqv:value": {
             "$ref": "#/$defs/cdifConceptOrTermOrString",
-            "description": "The reported result of the quality measure: a string, or an @id reference, a schema:DefinedTerm or an inline skos:Concept for a result taken from a vocabulary (the shared cdifConceptOrTermOrString union). Not a number. The measure itself is identified in dqv:isMeasurementOf."
+            "description": "The reported result of the quality measure: a string, or an @id reference, a schema:DefinedTerm or an inline skos:Concept for a result taken from a vocabulary (the shared cdifConceptOrTermOrString union since 2026-12-14). Not a number (review S49). The measure itself is identified in dqv:isMeasurementOf."
           }
         },
         "required": [
@@ -5312,6 +5326,9 @@
           "description": "Reference to a variable defined in schema:variableMeasured."
         }
       },
+      "required": [
+        "@type"
+      ],
       "allOf": [
         {
           "if": {
@@ -5493,6 +5510,7 @@
         }
       },
       "required": [
+        "@type",
         "schema:name",
         "schema:value"
       ]
@@ -5614,7 +5632,8 @@
                                   },
                                   "contains": {
                                     "const": "schema:PropertyValue"
-                                  }
+                                  },
+                                  "minItems": 1
                                 },
                                 "schema:propertyID": {
                                   "anyOf": [
@@ -5634,7 +5653,10 @@
                                   "format": "uri",
                                   "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
                                 }
-                              }
+                              },
+                              "required": [
+                                "@type"
+                              ]
                             }
                           ]
                         },
@@ -6148,7 +6170,8 @@
                                   },
                                   "contains": {
                                     "const": "schema:PropertyValue"
-                                  }
+                                  },
+                                  "minItems": 1
                                 },
                                 "schema:propertyID": {
                                   "anyOf": [
@@ -6168,7 +6191,10 @@
                                   "format": "uri",
                                   "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
                                 }
-                              }
+                              },
+                              "required": [
+                                "@type"
+                              ]
                             }
                           ]
                         },
@@ -8626,6 +8652,7 @@
                           }
                         },
                         "required": [
+                          "@type",
                           "schema:value"
                         ]
                       },
@@ -8653,6 +8680,7 @@
                           }
                         },
                         "required": [
+                          "@type",
                           "schema:value"
                         ]
                       },
@@ -8916,6 +8944,7 @@
                             }
                           },
                           "required": [
+                            "@type",
                             "schema:urlTemplate"
                           ]
                         },
@@ -8957,7 +8986,10 @@
                                 "$ref": "#/$defs/ObjectReference"
                               }
                             }
-                          }
+                          },
+                          "required": [
+                            "@type"
+                          ]
                         },
                         "schema:object": {
                           "type": "object",
@@ -8976,7 +9008,10 @@
                             "schema:description": {
                               "type": "string"
                             }
-                          }
+                          },
+                          "required": [
+                            "@type"
+                          ]
                         },
                         "schema:query-input": {
                           "type": "array",
@@ -9015,6 +9050,7 @@
                               }
                             },
                             "required": [
+                              "@type",
                               "schema:valueName",
                               "schema:description"
                             ]

@@ -29,14 +29,13 @@ cdifd:cdifDataStructure_abstractStructureShape
 	sh:message "cdi:DataStructure is abstract: type the structure cdi:DimensionalDataStructure, cdi:LongDataStructure or cdi:WideDataStructure instead." ;
 	.
 
-# cdif:ForeignKey had no shape at all, and its JSON Schema `required`
-# list (@type, cdif:isComposedOf, cdif:references) could not be asserted by a
-# negative example: cdif:hasForeignKey items are anyOf [ForeignKey,
-# objectReference], so a record missing cdif:references fails BOTH branches and
-# jsonschema reports the union, echoing an instance that no longer contains the
-# word. tools/test_fail_cases.py rates such a case MISDIRECTED, correctly --
-# it asserts nothing. SHACL can target the class directly, so the requirement
-# is stated here where it is checkable.
+# cdif:ForeignKey's JSON Schema `required` list (@type, cdif:isComposedOf,
+# cdif:references) cannot be asserted by a negative example: cdif:hasForeignKey
+# items are anyOf [ForeignKey, objectReference], so a record missing
+# cdif:references fails BOTH branches and jsonschema reports the union, echoing
+# an instance that does not contain the word. tools/test_fail_cases.py rates
+# such a case MISDIRECTED, correctly -- it asserts nothing. SHACL can target the
+# class directly, so the requirement is stated here where it is checkable.
 #
 # Mirrors the JSON Schema: a foreign key that references nothing is not a
 # foreign key, which is what distinguishes cdif:ForeignKey from cdif:PrimaryKey.
@@ -150,10 +149,7 @@ cdifd:cdifDataStructure_WideDataStructureShape
 # inline DataStructure OR an @id reference to one, everywhere. This advisory
 # reports a reference to a structure the document never defines, so a reader
 # knows the structure lives elsewhere. It is a Warning because the schema accepts
-# that reference. Until 2026-12-01 it was a Violation, and
-# DiscoveryDataDescriptionStructure redeclared it as an empty "override"; SHACL
-# has no override, so validate_shacl.py's dedup took the empty one while the
-# published bundle (a naive union) enforced the Violation (review SH-2.5).
+# that reference.
 # SPARQL uses full IRIs to avoid needing sh:prefixes. The severity sits on the
 # node shape: inside an sh:sparql constraint it is not a SHACL term and is ignored.
 # ------------------------------------------------------------
@@ -176,23 +172,18 @@ cdifd:cdifDataStructure_inlineStructureShape
 # No primary-key shape here: $defs/PrimaryKey is a $ref to cdifKey, so
 # cdifd:cdifKeyShape, which targets cdif:PrimaryKey, travels in with that $ref.
 
-# Conformance advisory. Until now this profile's released SHACL carried only
-# CDIFCodelistConformsToShape, inherited via cdifEnumerationDomain -- so a
-# data-structure record was advised about the codelist profile and never about
-# its own. Starts from the one target every profile's conformance advisory shares
-# (review SH-3.2-template; explained in cdifDiscovery/rules.shacl): the catalog
-# record of a schema:Dataset, reached through schema:about or schema:subjectOf.
+# Conformance advisory. It starts from the one target every profile's conformance
+# advisory shares (explained in cdifDiscovery/rules.shacl): the catalog record of
+# a schema:Dataset, reached through schema:about or schema:subjectOf.
 #
-# Narrowed 2026-12-14 to a dataset that USES the profile, as the message always
-# said: one of its distributions carries cdif:isStructuredBy, on the distribution
-# itself, on a schema:hasPart part, or on the schema:result of a
-# schema:potentialAction -- the three forms schema.yaml accepts. Until then the
-# target was every dataset's catalog record, so a dataset with no structure was
-# told to declare this profile, and a downstream builder declared it on 74 such
-# records to get past the rule. That declaration is an over-claim to
-# detect_conformance, so those records could not satisfy both. Whether a record
-# HAS a structure is the JSON Schema's business (the composites require one);
-# this shape only asks that a dataset which has one says so.
+# The target is narrowed to a dataset that USES the profile: one of its
+# distributions carries cdif:isStructuredBy, on the distribution itself, on a
+# schema:hasPart part, or on the schema:result of a schema:potentialAction -- the
+# three forms schema.yaml accepts. A dataset with no structure is not told to
+# declare this profile; declaring it there would be an over-claim to
+# detect_conformance. Whether a record HAS a structure is the JSON Schema's
+# business (the composites require one); this shape only asks that a dataset
+# which has one says so.
 cdifd:CDIFDataStructureConformsToShape a sh:NodeShape ;
 	sh:property [ a sh:PropertyShape ;
 		sh:path dcterms:conformsTo ;
@@ -221,7 +212,7 @@ cdifd:CDIFDataStructureConformsToShape a sh:NodeShape ;
 		""" ;
 	] .
 
-# DimensionGroup (toolkit decision D06). Selected as the object of
+# DimensionGroup. Selected as the object of
 # cdif:usesDimensionGroup; a bare reference to a group described elsewhere has no
 # properties and is left alone.
 cdifd:dimensionGroupShape
@@ -245,7 +236,7 @@ cdifd:dimensionGroupShape
     sh:message "The value of cdif:usesDimensionGroup must be a cdi:DimensionGroup." .
 
 # ------------------------------------------------------------
-# One data structure per distribution or part (maintainer decision, 2026-12-08).
+# One data structure per distribution or part.
 # The JSON Schema accepts a single value; in RDF a second value is a second triple,
 # so only a cardinality limit stops a record from naming two. The target reads the
 # property but the constraint is its count, so a node with no structure is not

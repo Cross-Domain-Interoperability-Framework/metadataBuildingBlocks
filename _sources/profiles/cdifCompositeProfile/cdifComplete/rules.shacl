@@ -30,11 +30,10 @@ cdifd:CDIFCompleteDatasetShape
                 FILTER( ?at = <http://www.w3.org/ns/dcat#CatalogRecord> )
               }
               # Not a file inside a packaged download: the same exclusion as
-              # cdifCore's CDIFDatasetMandatoryShape (review SH-3.3-dsparts). A
-              # schema:hasPart of a distribution may be typed schema:Dataset, but
-              # it is a component of the download, not a documented dataset
-              # (release-guide review V6, 2026-12-04). At any depth, and below a part
-              # typed schema:DataDownload as well (2026-12-16).
+              # cdifCore's CDIFDatasetMandatoryShape. A schema:hasPart of a
+              # distribution may be typed schema:Dataset, but it is a component of
+              # the download, not a documented dataset. At any depth, and below a
+              # part typed schema:DataDownload as well.
               FILTER NOT EXISTS {
                 ?bundle schema:hasPart+ ?this .
                 { ?dsd schema:distribution ?bundle } UNION { ?bundle a schema:DataDownload }
@@ -74,8 +73,7 @@ cdifd:CDIFCompleteDatasetShape
 # NOT restated here. Each composed module carries its own
 # cdifd:CDIF<Profile>ConformsToShape in its rules.shacl, which travels with the
 # $ref graph into this bundle, and cdifCore's cdifd:metadataProfileProperty pins
-# core. This file used to redeclare cdifd:metadataProfileProperty with the whole
-# set: that is not an override in SHACL -- six files declared that one URI -- and
-# it only added a second finding per URI, under a message that named the wrong
-# version. Measured: deleting it leaves every required URI still flagged.
+# core. Redeclaring cdifd:metadataProfileProperty here with the whole set would
+# not override it -- SHACL has no override -- and would only add a second finding
+# per URI.
 
