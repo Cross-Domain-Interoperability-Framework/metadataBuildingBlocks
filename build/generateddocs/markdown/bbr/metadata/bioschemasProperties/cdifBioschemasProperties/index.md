@@ -457,6 +457,7 @@ $defs:
         type: array
         items:
           type: string
+        minItems: 1
         description: Should include schema:Thing with additionalType bios:Sample
       '@id':
         type: string
@@ -487,6 +488,8 @@ $defs:
             schema:value:
               type: string
               x-jsonld-id: http://schema.org/value
+          required:
+          - '@type'
         x-jsonld-id: http://schema.org/identifier
       schema:additionalProperty:
         type: array
@@ -496,6 +499,7 @@ $defs:
           $ref: '#/$defs/ParameterValue'
         x-jsonld-id: http://schema.org/additionalProperty
     required:
+    - '@type'
     - schema:name
   FormalParameter:
     type: object
@@ -508,6 +512,7 @@ $defs:
         type: array
         items:
           type: string
+        minItems: 1
         description: Should include schema:MediaObject with additionalType bios:FormalParameter
       '@id':
         type: string
@@ -536,6 +541,7 @@ $defs:
         description: Default value for this parameter
         x-jsonld-id: http://schema.org/defaultValue
     required:
+    - '@type'
     - schema:name
   ComputationalWorkflow:
     type: object
@@ -635,6 +641,7 @@ $defs:
         description: URL to manufacturer or equipment documentation
         x-jsonld-id: http://schema.org/url
     required:
+    - '@type'
     - schema:name
   ComputationalTool:
     type: object
@@ -646,6 +653,7 @@ $defs:
           type: string
         contains:
           const: schema:SoftwareApplication
+        minItems: 1
       '@id':
         type: string
       schema:name:
@@ -663,6 +671,7 @@ $defs:
         type: string
         x-jsonld-id: http://schema.org/version
     required:
+    - '@type'
     - schema:name
   ParameterValue:
     type: object

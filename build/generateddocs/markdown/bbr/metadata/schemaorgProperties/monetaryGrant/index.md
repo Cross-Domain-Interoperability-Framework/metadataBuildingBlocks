@@ -263,6 +263,8 @@ properties:
     - $ref: '#/$defs/Person'
     - $ref: '#/$defs/Organization'
     x-jsonld-id: http://schema.org/funder
+required:
+- '@type'
 anyOf:
 - required:
   - schema:funder

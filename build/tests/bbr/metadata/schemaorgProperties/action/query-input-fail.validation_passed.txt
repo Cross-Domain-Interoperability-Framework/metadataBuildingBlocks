@@ -1,0 +1,63 @@
+Validation report for cdif.bbr.metadata.schemaorgProperties.action - Action properties
+=== General ===
+Test was expected to fail and it did.
+=== End General ===
+
+=== Files ===
+Using query-input-fail.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD query-input-fail.jsonld created
+Output Turtle query-input-fail.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: '@type' is a required property
+
+Failed validating 'required' in schema['properties']['schema:query-input']['items']:
+    {'type': 'object',
+     'description': 'Query input parameter for a web API action, typed as '
+                    'schema:PropertyValueSpecification.',
+     'properties': {'@id': {'type': 'string'},
+                    '@type': {'default': ['schema:PropertyValueSpecification'],
+                              'type': 'array',
+                              'items': {'type': 'string'},
+                              'contains': {'const': 'schema:PropertyValueSpecification'},
+                              'minItems': 1},
+                    'schema:valueName': {'type': 'string',
+                                         'x-jsonld-id': 'http://schema.org/valueName'},
+                    'schema:description': {'type': 'string',
+                                           'x-jsonld-id': 'http://schema.org/description'},
+                    'schema:valueRequired': {'type': 'boolean',
+                                             'default': True,
+                                             'x-jsonld-id': 'http://schema.org/valueRequired'},
+                    'schema:valuePattern': {'type': 'string',
+                                            'x-jsonld-id': 'http://schema.org/valuePattern'}},
+     'required': ['@type', 'schema:valueName', 'schema:description']}
+
+On instance['schema:query-input'][0]:
+    {'@id': 'ex:input_encoding',
+     'schema:valueName': 'encoding',
+     'schema:description': 'format of requested result',
+     'schema:valueRequired': False,
+     'schema:valuePattern': '^(csv|json)$'}
+=== End JSON Schema ===
+
+=== SHACL ===
+Validation result for _sources/schemaorgProperties/action/rules.shacl: 1 violation
+
+** Validation error **
+Violation (sh:ClassConstraintComponent):
+  Source shape: cdifd:CDIFActionQueryInputShape/sh:property (path schema1:query-input)
+  Focus node: ex:exampleAction_37467
+  Result path: schema1:query-input
+  Value: ex:input_encoding
+  Message: Value does not have class schema1:PropertyValueSpecification
+Focus nodes for _sources/schemaorgProperties/action/rules.shacl:
+ - Shape cdifd:CDIFActionQueryInputShape: ex:exampleAction_37467
+ - Shape cdifd:CDIFActionTargetShape: *none*
+ - Shape cdifd:CDIFWebServiceActionShape: *none*
+
+=== End SHACL ===
+

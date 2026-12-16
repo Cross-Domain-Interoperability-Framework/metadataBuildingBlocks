@@ -744,6 +744,9 @@ optional Attribute) and its own cdif:PrimaryKey.
       "cdif:headerRowCount": 1,
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -752,6 +755,9 @@ optional Attribute) and its own cdif:PrimaryKey.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -760,6 +766,9 @@ optional Attribute) and its own cdif:PrimaryKey.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "decimal",
@@ -768,6 +777,9 @@ optional Attribute) and its own cdif:PrimaryKey.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 3,
           "cdif:format": "ISO8601",
           "cdif:physicalDataType": "dateTime",
@@ -1002,6 +1014,9 @@ optional Attribute) and its own cdif:PrimaryKey.
             "cdif:headerRowCount": 1,
             "cdif:hasPhysicalMapping": [
               {
+                "@type": [
+                  "cdif:TextMapping"
+                ],
                 "cdif:index": 0,
                 "cdif:format": "string",
                 "cdif:physicalDataType": "string",
@@ -1010,6 +1025,9 @@ optional Attribute) and its own cdif:PrimaryKey.
                 }
               },
               {
+                "@type": [
+                  "cdif:TextMapping"
+                ],
                 "cdif:index": 1,
                 "cdif:format": "string",
                 "cdif:physicalDataType": "string",
@@ -1018,6 +1036,9 @@ optional Attribute) and its own cdif:PrimaryKey.
                 }
               },
               {
+                "@type": [
+                  "cdif:TextMapping"
+                ],
                 "cdif:index": 2,
                 "cdif:format": "decimal",
                 "cdif:physicalDataType": "decimal",
@@ -1026,6 +1047,9 @@ optional Attribute) and its own cdif:PrimaryKey.
                 }
               },
               {
+                "@type": [
+                  "cdif:TextMapping"
+                ],
                 "cdif:index": 3,
                 "cdif:format": "ISO8601",
                 "cdif:physicalDataType": "dateTime",
@@ -1500,6 +1524,9 @@ optional Attribute) and its own cdif:PrimaryKey.
       "cdif:headerRowCount": 1,
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -1508,6 +1535,9 @@ optional Attribute) and its own cdif:PrimaryKey.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -1516,6 +1546,9 @@ optional Attribute) and its own cdif:PrimaryKey.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "decimal",
@@ -1524,6 +1557,9 @@ optional Attribute) and its own cdif:PrimaryKey.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 3,
           "cdif:format": "ISO8601",
           "cdif:physicalDataType": "dateTime",
@@ -1762,6 +1798,9 @@ optional Attribute) and its own cdif:PrimaryKey.
             "cdif:headerRowCount": 1,
             "cdif:hasPhysicalMapping": [
               {
+                "@type": [
+                  "cdif:TextMapping"
+                ],
                 "cdif:index": 0,
                 "cdif:format": "string",
                 "cdif:physicalDataType": "string",
@@ -1770,6 +1809,9 @@ optional Attribute) and its own cdif:PrimaryKey.
                 }
               },
               {
+                "@type": [
+                  "cdif:TextMapping"
+                ],
                 "cdif:index": 1,
                 "cdif:format": "string",
                 "cdif:physicalDataType": "string",
@@ -1778,6 +1820,9 @@ optional Attribute) and its own cdif:PrimaryKey.
                 }
               },
               {
+                "@type": [
+                  "cdif:TextMapping"
+                ],
                 "cdif:index": 2,
                 "cdif:format": "decimal",
                 "cdif:physicalDataType": "decimal",
@@ -1786,6 +1831,9 @@ optional Attribute) and its own cdif:PrimaryKey.
                 }
               },
               {
+                "@type": [
+                  "cdif:TextMapping"
+                ],
                 "cdif:index": 3,
                 "cdif:format": "ISO8601",
                 "cdif:physicalDataType": "dateTime",
@@ -1947,19 +1995,23 @@ optional Attribute) and its own cdif:PrimaryKey.
             cdif:characterSet "UTF-8" ;
             cdif:delimiter "," ;
             cdif:hasHeader true ;
-            cdif:hasPhysicalMapping [ cdif:format "ISO8601" ;
+            cdif:hasPhysicalMapping [ a cdif:TextMapping ;
+                    cdif:format "ISO8601" ;
                     cdif:formatsInstanceVariable <https://example.org/var/observedAt> ;
                     cdif:index 3 ;
                     cdif:physicalDataType "dateTime" ],
-                [ cdif:format "decimal" ;
+                [ a cdif:TextMapping ;
+                    cdif:format "decimal" ;
                     cdif:formatsInstanceVariable <https://example.org/var/measureValue> ;
                     cdif:index 2 ;
                     cdif:physicalDataType "decimal" ],
-                [ cdif:format "string" ;
+                [ a cdif:TextMapping ;
+                    cdif:format "string" ;
                     cdif:formatsInstanceVariable <https://example.org/var/measureName> ;
                     cdif:index 1 ;
                     cdif:physicalDataType "string" ],
-                [ cdif:format "string" ;
+                [ a cdif:TextMapping ;
+                    cdif:format "string" ;
                     cdif:formatsInstanceVariable <https://example.org/var/patientId> ;
                     cdif:index 0 ;
                     cdif:physicalDataType "string" ] ;
@@ -1997,19 +2049,23 @@ optional Attribute) and its own cdif:PrimaryKey.
                             cdif:characterSet "UTF-8" ;
                             cdif:delimiter "," ;
                             cdif:hasHeader true ;
-                            cdif:hasPhysicalMapping [ cdif:format "ISO8601" ;
+                            cdif:hasPhysicalMapping [ a cdif:TextMapping ;
+                                    cdif:format "ISO8601" ;
                                     cdif:formatsInstanceVariable <https://example.org/var/observedAt> ;
                                     cdif:index 3 ;
                                     cdif:physicalDataType "dateTime" ],
-                                [ cdif:format "decimal" ;
+                                [ a cdif:TextMapping ;
+                                    cdif:format "decimal" ;
                                     cdif:formatsInstanceVariable <https://example.org/var/measureValue> ;
                                     cdif:index 2 ;
                                     cdif:physicalDataType "decimal" ],
-                                [ cdif:format "string" ;
+                                [ a cdif:TextMapping ;
+                                    cdif:format "string" ;
                                     cdif:formatsInstanceVariable <https://example.org/var/measureName> ;
                                     cdif:index 1 ;
                                     cdif:physicalDataType "string" ],
-                                [ cdif:format "string" ;
+                                [ a cdif:TextMapping ;
+                                    cdif:format "string" ;
                                     cdif:formatsInstanceVariable <https://example.org/var/patientId> ;
                                     cdif:index 0 ;
                                     cdif:physicalDataType "string" ] ;

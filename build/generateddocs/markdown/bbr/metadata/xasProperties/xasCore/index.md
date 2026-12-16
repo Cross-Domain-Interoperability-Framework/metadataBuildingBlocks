@@ -967,6 +967,7 @@ description: Required XAS constraints layered on cdifCore (composed once by the 
   the detection mode). schema:keywords carries no XAS requirement.
 type: object
 required:
+- '@type'
 - prov:wasGeneratedBy
 - schema:measurementTechnique
 properties:

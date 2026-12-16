@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString` *v0.1*
 
-Shared union shape for a CDIF property that accepts either a controlled-vocabulary value (SKOS concept @id-ref, schema:DefinedTerm, or inline cdif:Concept — the cdifConceptOrTerm union) OR a plain string label. Consolidates 22 previously-inline 'anyOf: [string, cdifConceptOrTerm]' (and 2 'anyOf: [string, DefinedTerm]') sites across cdifCore, cdifDiscovery, cdifInstanceVariable, cdifRepresentedVariable, cdifDataStructureComponent, cdifStatistics, cdifReference, cdifOpenApi, plus schemaorgProperties/agentInRole (roleName) and schemaorgProperties/organization (additionalType items).
+Shared union shape for a CDIF property that accepts either a controlled-vocabulary value (SKOS concept @id-ref, schema:DefinedTerm, or inline skos:Concept — the cdifConceptOrTerm union) OR a plain string label.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 

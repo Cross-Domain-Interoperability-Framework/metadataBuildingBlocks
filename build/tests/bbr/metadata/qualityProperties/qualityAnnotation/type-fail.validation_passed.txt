@@ -1,0 +1,167 @@
+Validation report for cdif.bbr.metadata.qualityProperties.qualityAnnotation - Quality annotation properties
+=== General ===
+Test was expected to fail and it did.
+=== End General ===
+
+=== Files ===
+Using type-fail.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD type-fail.jsonld created
+Output Turtle type-fail.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: '@type' is a required property
+
+Failed validating 'required' in schema:
+    {'$schema': 'https://json-schema.org/draft/2020-12/schema',
+     'title': 'definitions for a quality annotation property',
+     'description': 'A dqv:QualityAnnotation (a subclass of oa:Annotation) '
+                    'attaches a narrative or categorical quality statement '
+                    '-- a standards-compliance note, a rating, or a '
+                    'quality certificate -- to a resource. Unlike a '
+                    'dqv:QualityMeasurement it does not report a measured '
+                    'value against a named metric; the assertion lives in '
+                    'the annotation body.',
+     'type': 'object',
+     'properties': {'@type': {'type': 'array',
+                              'items': {'type': 'string'},
+                              'contains': {'const': 'dqv:QualityAnnotation'},
+                              'minItems': 1},
+                    'oa:hasBody': {'description': 'the content of the '
+                                                  'quality annotation -- a '
+                                                  'free-text statement, a '
+                                                  'categorical outcome as '
+                                                  'a Defined Term (e.g. a '
+                                                  'certification level or '
+                                                  'a pass/fail rating), or '
+                                                  'a reference to a '
+                                                  'separate body resource',
+                                   'anyOf': [{'type': 'string'},
+                                             {'$ref': '#/$defs/DefinedTerm'},
+                                             {'description': 'a resolvable '
+                                                             'reference to '
+                                                             'the '
+                                                             'annotation '
+                                                             'body',
+                                              '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}],
+                                   'x-jsonld-id': 'http://www.w3.org/ns/oa#hasBody'},
+                    'oa:motivatedBy': {'description': 'why the annotation '
+                                                      'was made; for '
+                                                      'quality annotations '
+                                                      'this is normally '
+                                                      'the instance '
+                                                      'dqv:qualityAssessment. '
+                                                      'An array; each item '
+                                                      'is a motivation '
+                                                      'string, an IRI, a '
+                                                      'Defined Term or an '
+                                                      'inline skos:Concept '
+                                                      '(the shared '
+                                                      'cdifConceptOrTermOrString '
+                                                      'union)',
+                                       'type': 'array',
+                                       'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml'},
+                                       'x-jsonld-id': 'http://www.w3.org/ns/oa#motivatedBy'},
+                    'oa:hasTarget': {'description': 'the resource the '
+                                                    'annotation is about; '
+                                                    'if omitted, the '
+                                                    'annotation is about '
+                                                    'the resource that '
+                                                    'carries it (e.g. the '
+                                                    'Dataset)',
+                                     '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml',
+                                     'x-jsonld-id': 'http://www.w3.org/ns/oa#hasTarget'},
+                    'schema:name': {'type': 'string',
+                                    'description': 'optional short '
+                                                   'human-readable label '
+                                                   'for the annotation',
+                                    'x-jsonld-id': 'http://schema.org/name'}},
+     'required': ['@type', 'oa:hasBody'],
+     '$defs': {'DefinedTerm': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml'}},
+     'x-jsonld-prefixes': {'schema': 'http://schema.org/',
+                           'dqv': 'http://www.w3.org/ns/dqv#',
+                           'oa': 'http://www.w3.org/ns/oa#'},
+     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.qualityProperties.qualityAnnotation',
+                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',
+                            'version': '0.1',
+                            'dateOfLastChange': '2026-12-16'},
+     '$id': 'file:///github/workspace/build/annotated/bbr/metadata/qualityProperties/qualityAnnotation/schema.yaml'}
+
+On instance:
+    {'schema:name': 'ISO 19115 compliance statement',
+     'oa:motivatedBy': [{'@id': 'dqv:qualityAssessment'}],
+     'oa:hasBody': 'Metadata for this dataset were prepared and validated '
+                   'against ISO 19115-1:2014. All mandatory elements are '
+                   'populated and the record passed the national profile '
+                   'conformance check on 2024-03-11.',
+     'oa:hasTarget': {'@id': 'https://example.org/dataset/soil-chem-2024'}}
+=== End JSON Schema ===
+
+=== SHACL ===
+Validation result for _sources/qualityProperties/qualityAnnotation/rules.shacl: no results
+Focus nodes for _sources/qualityProperties/qualityAnnotation/rules.shacl:
+ - Shape _:cbdeb9779e168e1288x0: *none*
+ - Shape _:cbdeb9779e168e1288x1: *none*
+ - Shape _:cbdeb9779e168e1288x2: *none*
+ - Shape _:cbdeb9779e168e1288x3: *none*
+ - Shape _:cbdeb9779e168e1288x4: *none*
+ - Shape cdifd:qualityAnnotationNode/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:qualityAnnotationNode/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:qualityAnnotationNode: *none*
+
+Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:
+ - Shape _:cbdda60e0f4ba24324x0: *none*
+ - Shape _:cbdda60e0f4ba24324x10: *none*
+ - Shape _:cbdda60e0f4ba24324x12: *none*
+ - Shape _:cbdda60e0f4ba24324x1: *none*
+ - Shape _:cbdda60e0f4ba24324x2: *none*
+ - Shape _:cbdda60e0f4ba24324x3: *none*
+ - Shape _:cbdda60e0f4ba24324x5: *none*
+ - Shape _:cbdda60e0f4ba24324x7: *none*
+ - Shape _:cbdda60e0f4ba24324x9: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape: *none*
+
+Validation result for _sources/schemaorgProperties/identifier/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:
+ - Shape _:cb79bfa50ec4f98ec2x0: *none*
+ - Shape _:cb79bfa50ec4f98ec2x12: *none*
+ - Shape _:cb79bfa50ec4f98ec2x14: *none*
+ - Shape _:cb79bfa50ec4f98ec2x16: *none*
+ - Shape _:cb79bfa50ec4f98ec2x1: *none*
+ - Shape _:cb79bfa50ec4f98ec2x28: *none*
+ - Shape _:cb79bfa50ec4f98ec2x29: *none*
+ - Shape _:cb79bfa50ec4f98ec2x4: *none*
+ - Shape _:cb79bfa50ec4f98ec2x5: *none*
+ - Shape _:cb79bfa50ec4f98ec2x6: *none*
+ - Shape _:cb79bfa50ec4f98ec2x7: *none*
+ - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*
+ - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierShape: *none*
+ - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierTypeTermShape: *none*
+ - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*
+ - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:PropertyIDUriShouldBeIRIShape: *none*
+
+Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results
+Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:
+ - Shape _:cbe1526ea59371c7e7x0: *none*
+ - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:ConceptShape: *none*
+ - Shape cdifd:conceptBroaderNotSelfShape: *none*
+ - Shape cdifd:prefLabelUniqueLangShape: *none*
+
+=== End SHACL ===
+

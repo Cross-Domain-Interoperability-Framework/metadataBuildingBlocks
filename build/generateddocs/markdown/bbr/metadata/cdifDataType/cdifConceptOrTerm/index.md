@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.cdifDataType.cdifConceptOrTerm` *v0.1*
 
-Shared union shape for a controlled-vocabulary value: a SKOS concept referenced by '@id', a schema:DefinedTerm node, or an inline cdif:Concept. Replaces the duplicate 'cdifConceptOrTerm' $defs that previously appeared in cdifInstanceVariable, cdifRepresentedVariable, cdifDataStructureComponent, cdifReference, cdifPhysicalMapping, cdifStatistics, cdifOpenApi, cdifCore, and cdifDiscovery.
+Shared union shape for a controlled-vocabulary value: a SKOS concept referenced by '@id', a schema:DefinedTerm node, or an inline skos:Concept.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 

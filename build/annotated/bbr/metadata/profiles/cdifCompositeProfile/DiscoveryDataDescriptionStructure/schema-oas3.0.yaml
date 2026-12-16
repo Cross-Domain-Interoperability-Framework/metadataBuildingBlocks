@@ -1813,6 +1813,7 @@ x-defs:
             description: Unit of measure, e.g. 'pixel'.
             x-jsonld-id: http://schema.org/unitText
         required:
+        - '@type'
         - schema:value
         x-jsonld-id: http://schema.org/width
       schema:height:
@@ -1839,6 +1840,7 @@ x-defs:
             description: Unit of measure, e.g. 'pixel'.
             x-jsonld-id: http://schema.org/unitText
         required:
+        - '@type'
         - schema:value
         x-jsonld-id: http://schema.org/height
       spdx:checksum:
@@ -2291,6 +2293,8 @@ x-defs:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.monetaryGrant/$defs/Person
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.monetaryGrant/$defs/Organization
         x-jsonld-id: http://schema.org/funder
+    required:
+    - '@type'
     anyOf:
     - required:
       - schema:funder
@@ -2365,7 +2369,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.provProperties.generatedBy
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/provProperties/generatedBy/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.provProperties.derivedFrom:
@@ -2507,6 +2511,8 @@ x-defs:
             description: identifier for the collection or catalog; use identifier_type
               to provide information on identifier scheme and context for identifier
             x-jsonld-id: http://schema.org/identifier
+        required:
+        - '@type'
         x-jsonld-id: http://schema.org/includedInDataCatalog
     required:
     - schema:about
@@ -3094,18 +3100,19 @@ x-defs:
           - dqv:QualityMeasurement
         minItems: 1
       dqv:isMeasurementOf:
-        description: specify the quality measure that is reported. An array; each
-          item is a name, an ID ref, a Defined Term or an inline skos:Concept (the
-          shared cdifConceptOrTermOrString union)
-        type: array
-        minItems: 1
-        items:
-          $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
+        description: 'specify the quality measure that is reported: ONE value -- a
+          name, an ID ref, a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString
+          union). A quality measurement reports the result of ONE measure, which is
+          what pairs it with the single dqv:value below -- two measures in one measurement
+          would leave the result ambiguous between them.'
+        allOf:
+        - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
       dqv:value:
         description: 'The reported result of the quality measure: a string, or an
           @id reference, a schema:DefinedTerm or an inline skos:Concept for a result
-          taken from a vocabulary (the shared cdifConceptOrTermOrString union). Not
-          a number. The measure itself is identified in dqv:isMeasurementOf.'
+          taken from a vocabulary (the shared cdifConceptOrTermOrString union since
+          2026-12-14). Not a number (review S49). The measure itself is identified
+          in dqv:isMeasurementOf.'
         allOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
     required:
@@ -4027,6 +4034,8 @@ x-defs:
         x-jsonld-id: https://w3id.org/cdif/formatsInstanceVariable
         allOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
+    required:
+    - '@type'
     allOf:
     - if:
         required:
@@ -5016,6 +5025,7 @@ x-defs:
               type: string
             x-jsonld-id: http://schema.org/contentType
         required:
+        - '@type'
         - schema:urlTemplate
         x-jsonld-id: http://schema.org/target
       schema:result:
@@ -5045,6 +5055,8 @@ x-defs:
           schema:description:
             type: string
             x-jsonld-id: http://schema.org/description
+        required:
+        - '@type'
         x-jsonld-id: http://schema.org/object
       schema:query-input:
         type: array
@@ -5078,6 +5090,7 @@ x-defs:
               type: string
               x-jsonld-id: http://schema.org/valuePattern
           required:
+          - '@type'
           - schema:valueName
           - schema:description
         description: set of explanations of the parameters in the URL template for
@@ -5515,6 +5528,8 @@ x-defs:
         items:
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/DiscoveryDataDescriptionStructure/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
         x-jsonld-id: http://purl.org/dc/terms/conformsTo
+    required:
+    - '@type'
     x-jsonld-prefixes:
       schema: http://schema.org/
       dcterms: http://purl.org/dc/terms/
@@ -5523,7 +5538,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.actionResult
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/actionResult/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist:
@@ -5628,6 +5643,7 @@ x-defs:
                   contains:
                     enum:
                     - schema:PropertyValue
+                  minItems: 1
                 schema:propertyID:
                   anyOf:
                   - type: string
@@ -5641,6 +5657,8 @@ x-defs:
                   format: uri
                   pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
                   x-jsonld-id: http://schema.org/url
+              required:
+              - '@type'
             x-jsonld-id: http://schema.org/identifier
           schema:dateModified:
             type: string

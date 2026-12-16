@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.profiles.cdifProfile.cdifManifest` *v0.1*
 
-Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Declares schema:hasPart in the two places a package needs it -- on the schema:Dataset, for parts that are independently accessible at their own addresses (resourcePartArray / resourcePartItem), and on a schema:distribution item, for component files inside a bundle that have no address of their own (archivePartArray / archivePartItem). Note that schema:hasPart carries a different meaning on schema:instrument (sub-components of an instrument system) and on a bioschemas ComputationalWorkflow; the object it sits on is what disambiguates them. Both part shapes here carry schema:about, so a part that describes another -- a codebook, a data dictionary, a metadata sidecar -- can say which one. Requires that the metadata record declare conformance to https://w3id.org/cdif/manifest/2.0, and requires schema:hasPart on any distribution positively typed with schema:Collection in @type (alongside schema:DataDownload). (Merged from the previous cdifArchive building block, which only published the archive $defs.)
+Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Declares schema:hasPart in the two places a package needs it -- on the schema:Dataset, for parts that are independently accessible at their own addresses (resourcePartArray / resourcePartItem), and on a schema:distribution item, for component files inside a bundle that have no address of their own (archivePartArray / archivePartItem). Note that schema:hasPart carries a different meaning on schema:instrument (sub-components of an instrument system) and on a bioschemas ComputationalWorkflow; the object it sits on is what disambiguates them. Both part shapes here carry schema:about, so a part that describes another -- a codebook, a data dictionary, a metadata sidecar -- can say which one. Requires that the metadata record declare conformance to https://w3id.org/cdif/manifest/2.0, and requires schema:hasPart on any distribution positively typed with schema:Collection in @type (alongside schema:DataDownload).
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -531,13 +531,13 @@ and an @id reference.
     },
     {
       "@id": "ex:file/site-map",
-      "@type": ["schema:DataDownload"],
+      "@type": ["schema:ImageObject"],
       "schema:name": "Site map",
-      "schema:contentUrl": "https://example.org/files/site-map.png"
+      "schema:url": "https://example.org/files/site-map.png"
     },
     {
       "@id": "ex:collection/field-photos",
-      "@type": ["schema:Collection"],
+      "@type": ["schema:CreativeWork", "schema:Collection"],
       "schema:name": "Field photographs",
       "schema:url": "https://example.org/photos",
       "schema:hasPart": [
@@ -663,14 +663,15 @@ and an @id reference.
     {
       "@id": "ex:file/site-map",
       "@type": [
-        "schema:DataDownload"
+        "schema:ImageObject"
       ],
       "schema:name": "Site map",
-      "schema:contentUrl": "https://example.org/files/site-map.png"
+      "schema:url": "https://example.org/files/site-map.png"
     },
     {
       "@id": "ex:collection/field-photos",
       "@type": [
+        "schema:CreativeWork",
         "schema:Collection"
       ],
       "schema:name": "Field photographs",
@@ -699,7 +700,8 @@ and an @id reference.
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix schema1: <http://schema.org/> .
 
-<https://example.org/collection/field-photos> a schema1:Collection ;
+<https://example.org/collection/field-photos> a schema1:Collection,
+        schema1:CreativeWork ;
     schema1:hasPart <https://example.org/image/station-1> ;
     schema1:name "Field photographs" ;
     schema1:url "https://example.org/photos" .
@@ -732,9 +734,9 @@ and an @id reference.
     schema1:name "Codebook" ;
     schema1:url "https://example.org/docs/codebook.pdf" .
 
-<https://example.org/file/site-map> a schema1:DataDownload ;
-    schema1:contentUrl "https://example.org/files/site-map.png" ;
-    schema1:name "Site map" .
+<https://example.org/file/site-map> a schema1:ImageObject ;
+    schema1:name "Site map" ;
+    schema1:url "https://example.org/files/site-map.png" .
 
 <https://example.org/image/station-1> a schema1:ImageObject ;
     schema1:name "Station 1" ;
@@ -1174,6 +1176,7 @@ $defs:
               type: string
               description: Unit of measure (e.g. 'pixel').
           required:
+          - '@type'
           - schema:value
         schema:height:
           type: object
@@ -1197,6 +1200,7 @@ $defs:
               type: string
               description: Unit of measure (e.g. 'pixel').
           required:
+          - '@type'
           - schema:value
         schema:about:
           type: array

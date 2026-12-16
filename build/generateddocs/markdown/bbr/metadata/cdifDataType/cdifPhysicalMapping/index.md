@@ -26,6 +26,7 @@ isRequired flag, and a single formatsInstanceVariable reference.
         "cdif": "https://w3id.org/cdif/",
         "ex": "https://example.org/"
     },
+    "@type": ["cdif:PhysicalMapping"],
     "cdif:index": 0,
     "cdif:format": "YYYY-MM-DD",
     "cdif:physicalDataType": "Date",
@@ -52,6 +53,9 @@ isRequired flag, and a single formatsInstanceVariable reference.
       "ex": "https://example.org/"
     }
   ],
+  "@type": [
+    "cdif:PhysicalMapping"
+  ],
   "cdif:index": 0,
   "cdif:format": "YYYY-MM-DD",
   "cdif:physicalDataType": "Date",
@@ -69,7 +73,8 @@ isRequired flag, and a single formatsInstanceVariable reference.
 @prefix ex: <https://example.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-[] cdif:format "YYYY-MM-DD" ;
+[] a cdif:PhysicalMapping ;
+    cdif:format "YYYY-MM-DD" ;
     cdif:formatsInstanceVariable ex:var-collection-date ;
     cdif:index 0 ;
     cdif:isRequired true ;
@@ -92,6 +97,7 @@ nullSequence, defaultValue, isRequired, and formatsInstanceVariable.
     "cdif": "https://w3id.org/cdif/",
     "ex": "https://example.org/"
   },
+  "@type": ["cdif:TextMapping"],
   "cdif:index": 3,
   "cdif:format": "#,##0.00",
   "cdif:physicalDataType": "Numeric",
@@ -124,6 +130,9 @@ nullSequence, defaultValue, isRequired, and formatsInstanceVariable.
       "ex": "https://example.org/"
     }
   ],
+  "@type": [
+    "cdif:TextMapping"
+  ],
   "cdif:index": 3,
   "cdif:format": "#,##0.00",
   "cdif:physicalDataType": "Numeric",
@@ -147,7 +156,8 @@ nullSequence, defaultValue, isRequired, and formatsInstanceVariable.
 @prefix ex: <https://example.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-[] cdif:decimalPositions 2 ;
+[] a cdif:TextMapping ;
+    cdif:decimalPositions 2 ;
     cdif:defaultValue "" ;
     cdif:format "#,##0.00" ;
     cdif:formatsInstanceVariable ex:var-temperature ;
@@ -239,6 +249,8 @@ properties:
     description: Reference to a variable defined in schema:variableMeasured.
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     x-jsonld-id: https://w3id.org/cdif/formatsInstanceVariable
+required:
+- '@type'
 allOf:
 - if:
     required:

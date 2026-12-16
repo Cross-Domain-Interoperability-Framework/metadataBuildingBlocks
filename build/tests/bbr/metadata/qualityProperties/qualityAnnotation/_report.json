@@ -846,6 +846,279 @@
     },
     {
       "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/qualityProperties/qualityAnnotation/tests/type-fail.json",
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/qualityProperties/qualityAnnotation/tests/type-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using type-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "type-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD type-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "type-fail.ttl",
+              "size": 4,
+              "isError": false,
+              "message": "Output Turtle type-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "'@type' is a required property",
+              "isError": true,
+              "message": "ValidationError: '@type' is a required property\n\nFailed validating 'required' in schema:\n    {'$schema': 'https://json-schema.org/draft/2020-12/schema',\n     'title': 'definitions for a quality annotation property',\n     'description': 'A dqv:QualityAnnotation (a subclass of oa:Annotation) '\n                    'attaches a narrative or categorical quality statement '\n                    '-- a standards-compliance note, a rating, or a '\n                    'quality certificate -- to a resource. Unlike a '\n                    'dqv:QualityMeasurement it does not report a measured '\n                    'value against a named metric; the assertion lives in '\n                    'the annotation body.',\n     'type': 'object',\n     'properties': {'@type': {'type': 'array',\n                              'items': {'type': 'string'},\n                              'contains': {'const': 'dqv:QualityAnnotation'},\n                              'minItems': 1},\n                    'oa:hasBody': {'description': 'the content of the '\n                                                  'quality annotation -- a '\n                                                  'free-text statement, a '\n                                                  'categorical outcome as '\n                                                  'a Defined Term (e.g. a '\n                                                  'certification level or '\n                                                  'a pass/fail rating), or '\n                                                  'a reference to a '\n                                                  'separate body resource',\n                                   'anyOf': [{'type': 'string'},\n                                             {'$ref': '#/$defs/DefinedTerm'},\n                                             {'description': 'a resolvable '\n                                                             'reference to '\n                                                             'the '\n                                                             'annotation '\n                                                             'body',\n                                              '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'}],\n                                   'x-jsonld-id': 'http://www.w3.org/ns/oa#hasBody'},\n                    'oa:motivatedBy': {'description': 'why the annotation '\n                                                      'was made; for '\n                                                      'quality annotations '\n                                                      'this is normally '\n                                                      'the instance '\n                                                      'dqv:qualityAssessment. '\n                                                      'An array; each item '\n                                                      'is a motivation '\n                                                      'string, an IRI, a '\n                                                      'Defined Term or an '\n                                                      'inline skos:Concept '\n                                                      '(the shared '\n                                                      'cdifConceptOrTermOrString '\n                                                      'union)',\n                                       'type': 'array',\n                                       'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml'},\n                                       'x-jsonld-id': 'http://www.w3.org/ns/oa#motivatedBy'},\n                    'oa:hasTarget': {'description': 'the resource the '\n                                                    'annotation is about; '\n                                                    'if omitted, the '\n                                                    'annotation is about '\n                                                    'the resource that '\n                                                    'carries it (e.g. the '\n                                                    'Dataset)',\n                                     '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml',\n                                     'x-jsonld-id': 'http://www.w3.org/ns/oa#hasTarget'},\n                    'schema:name': {'type': 'string',\n                                    'description': 'optional short '\n                                                   'human-readable label '\n                                                   'for the annotation',\n                                    'x-jsonld-id': 'http://schema.org/name'}},\n     'required': ['@type', 'oa:hasBody'],\n     '$defs': {'DefinedTerm': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml'}},\n     'x-jsonld-prefixes': {'schema': 'http://schema.org/',\n                           'dqv': 'http://www.w3.org/ns/dqv#',\n                           'oa': 'http://www.w3.org/ns/oa#'},\n     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.qualityProperties.qualityAnnotation',\n                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2026-12-16'},\n     '$id': 'file:///github/workspace/build/annotated/bbr/metadata/qualityProperties/qualityAnnotation/schema.yaml'}\n\nOn instance:\n    {'schema:name': 'ISO 19115 compliance statement',\n     'oa:motivatedBy': [{'@id': 'dqv:qualityAssessment'}],\n     'oa:hasBody': 'Metadata for this dataset were prepared and validated '\n                   'against ISO 19115-1:2014. All mandatory elements are '\n                   'populated and the record passed the national profile '\n                   'conformance check on 2024-03-11.',\n     'oa:hasTarget': {'@id': 'https://example.org/dataset/soil-chem-2024'}}"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/qualityProperties/qualityAnnotation/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/qualityProperties/qualityAnnotation/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/qualityProperties/qualityAnnotation/rules.shacl",
+              "focusNodes": {
+                "_:cbdeb9779e168e1288x0": {
+                  "nodes": []
+                },
+                "_:cbdeb9779e168e1288x1": {
+                  "nodes": []
+                },
+                "_:cbdeb9779e168e1288x2": {
+                  "nodes": []
+                },
+                "_:cbdeb9779e168e1288x3": {
+                  "nodes": []
+                },
+                "_:cbdeb9779e168e1288x4": {
+                  "nodes": []
+                },
+                "cdifd:qualityAnnotationNode/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:qualityAnnotationNode": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/qualityProperties/qualityAnnotation/rules.shacl:\n - Shape _:cbdeb9779e168e1288x0: *none*\n - Shape _:cbdeb9779e168e1288x1: *none*\n - Shape _:cbdeb9779e168e1288x2: *none*\n - Shape _:cbdeb9779e168e1288x3: *none*\n - Shape _:cbdeb9779e168e1288x4: *none*\n - Shape cdifd:qualityAnnotationNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityAnnotationNode/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:qualityAnnotationNode: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
+              "focusNodes": {
+                "_:cbdda60e0f4ba24324x0": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x10": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x12": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x1": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x2": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x3": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x5": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x7": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x9": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:cbdda60e0f4ba24324x0: *none*\n - Shape _:cbdda60e0f4ba24324x10: *none*\n - Shape _:cbdda60e0f4ba24324x12: *none*\n - Shape _:cbdda60e0f4ba24324x1: *none*\n - Shape _:cbdda60e0f4ba24324x2: *none*\n - Shape _:cbdda60e0f4ba24324x3: *none*\n - Shape _:cbdda60e0f4ba24324x5: *none*\n - Shape _:cbdda60e0f4ba24324x7: *none*\n - Shape _:cbdda60e0f4ba24324x9: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/identifier/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
+              "focusNodes": {
+                "_:cb79bfa50ec4f98ec2x0": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x12": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x14": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x16": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x1": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x28": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x29": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x4": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x5": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x6": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x7": {
+                  "nodes": []
+                },
+                "cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:AdditionalTypeUriShouldBeIRIShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape": {
+                  "nodes": []
+                },
+                "cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:PropertyIDUriShouldBeIRIShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb79bfa50ec4f98ec2x0: *none*\n - Shape _:cb79bfa50ec4f98ec2x12: *none*\n - Shape _:cb79bfa50ec4f98ec2x14: *none*\n - Shape _:cb79bfa50ec4f98ec2x16: *none*\n - Shape _:cb79bfa50ec4f98ec2x1: *none*\n - Shape _:cb79bfa50ec4f98ec2x28: *none*\n - Shape _:cb79bfa50ec4f98ec2x29: *none*\n - Shape _:cb79bfa50ec4f98ec2x4: *none*\n - Shape _:cb79bfa50ec4f98ec2x5: *none*\n - Shape _:cb79bfa50ec4f98ec2x6: *none*\n - Shape _:cb79bfa50ec4f98ec2x7: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "focusNodes": {
+                "_:cbe1526ea59371c7e7x0": {
+                  "nodes": []
+                },
+                "cdifd:ConceptShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ConceptShape": {
+                  "nodes": []
+                },
+                "cdifd:conceptBroaderNotSelfShape": {
+                  "nodes": []
+                },
+                "cdifd:prefLabelUniqueLangShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:cbe1526ea59371c7e7x0: *none*\n - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:ConceptShape: *none*\n - Shape cdifd:conceptBroaderNotSelfShape: *none*\n - Shape cdifd:prefLabelUniqueLangShape: *none*\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
         "type": "EXAMPLE",
         "requireFail": false,
         "filename": "build/tests/bbr/metadata/qualityProperties/qualityAnnotation/example_1_1.json",
@@ -1376,8 +1649,8 @@
   "globalErrors": {},
   "hasWarnings": false,
   "counts": {
-    "total": 5,
-    "passed": 5,
+    "total": 6,
+    "passed": 6,
     "failed": 0
   }
 }

@@ -112,6 +112,7 @@ $defs:
                 type: string
               contains:
                 const: schema:PropertyValue
+              minItems: 1
             schema:propertyID:
               anyOf:
               - type: string
@@ -125,6 +126,8 @@ $defs:
               format: uri
               pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
               x-jsonld-id: http://schema.org/url
+          required:
+          - '@type'
         x-jsonld-id: http://schema.org/identifier
       schema:dateModified:
         type: string

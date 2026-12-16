@@ -70,6 +70,8 @@ properties:
     items:
       $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     x-jsonld-id: http://purl.org/dc/terms/conformsTo
+required:
+- '@type'
 x-jsonld-prefixes:
   schema: http://schema.org/
   dcterms: http://purl.org/dc/terms/
@@ -78,7 +80,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.actionResult
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-07'
+  dateOfLastChange: '2026-12-16'
 
 ```
 

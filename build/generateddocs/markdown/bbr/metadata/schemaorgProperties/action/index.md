@@ -640,6 +640,7 @@ properties:
           type: string
         x-jsonld-id: http://schema.org/contentType
     required:
+    - '@type'
     - schema:urlTemplate
     x-jsonld-id: http://schema.org/target
   schema:result:
@@ -666,6 +667,8 @@ properties:
       schema:description:
         type: string
         x-jsonld-id: http://schema.org/description
+    required:
+    - '@type'
     x-jsonld-id: http://schema.org/object
   schema:query-input:
     type: array
@@ -698,6 +701,7 @@ properties:
           type: string
           x-jsonld-id: http://schema.org/valuePattern
       required:
+      - '@type'
       - schema:valueName
       - schema:description
     description: set of explanations of the parameters in the URL template for the

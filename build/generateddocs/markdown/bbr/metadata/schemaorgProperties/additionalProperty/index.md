@@ -272,6 +272,7 @@ properties:
     type: string
     x-jsonld-id: http://schema.org/unitText
 required:
+- '@type'
 - schema:name
 - schema:value
 $defs:

@@ -144,7 +144,7 @@ W3C ODRL 2.2 Asset (the resource a rule applies to, identified by IRI, optionall
 
 **Type:** schema
 
-Shared union shape for a controlled-vocabulary value: a SKOS concept referenced by '@id', a schema:DefinedTerm node, or an inline cdif:Concept. Replaces the duplicate 'cdifConceptOrTerm' $defs that previously appeared in cdifInstanceVariable, cdifRepresentedVariable, cdifDataStructureComponent, cdifReference, cdifPhysicalMapping, cdifStatistics, cdifOpenApi, cdifCore, and cdifDiscovery.
+Shared union shape for a controlled-vocabulary value: a SKOS concept referenced by '@id', a schema:DefinedTerm node, or an inline skos:Concept.
 
 ### `cdif.bbr.metadata.schemaorgProperties.definedTermSet` — Defined Term Set
 
@@ -156,7 +156,7 @@ Schema describing a controlled vocabulary or list of defined terms, based on sch
 
 **Type:** schema
 
-Shared union shape for a CDIF property that accepts either a controlled-vocabulary value (SKOS concept @id-ref, schema:DefinedTerm, or inline cdif:Concept — the cdifConceptOrTerm union) OR a plain string label. Consolidates 22 previously-inline 'anyOf: [string, cdifConceptOrTerm]' (and 2 'anyOf: [string, DefinedTerm]') sites across cdifCore, cdifDiscovery, cdifInstanceVariable, cdifRepresentedVariable, cdifDataStructureComponent, cdifStatistics, cdifReference, cdifOpenApi, plus schemaorgProperties/agentInRole (roleName) and schemaorgProperties/organization (additionalType items).
+Shared union shape for a CDIF property that accepts either a controlled-vocabulary value (SKOS concept @id-ref, schema:DefinedTerm, or inline skos:Concept — the cdifConceptOrTerm union) OR a plain string label.
 
 ### `cdif.bbr.metadata.bioschemasProperties.cdifBioschemasProperties` — CDIF Bioschemas Properties
 
@@ -198,7 +198,7 @@ Schema for a schema:PropertyValue used to specify a property of an element that 
 
 **Type:** schema
 
-Schema for a labeled link, implemented as a profile of schema.org/CreativeWork: a resolvable URL with an optional name and description. Optionally carries the DCAT relation surface for a link that expresses a typed relationship. Absorbed the cdifDataType/cdifReference block on 2026-09-23, which was this schema plus exactly these two optional properties. Defines properties: @type, schema:name, schema:description, schema:url, dcat:hadRole, dcterms:relation. Uses building blocks: cdifConceptOrTermOrString (cdifDataType).
+Schema for a labeled link, implemented as a profile of schema.org/CreativeWork: a resolvable URL with an optional name and description. Optionally carries the DCAT relation surface for a link that expresses a typed relationship. Defines properties: @type, schema:name, schema:description, schema:url, dcat:hadRole, dcterms:relation. Uses building blocks: cdifConceptOrTermOrString (cdifDataType).
 
 ### `cdif.bbr.metadata.schemaorgProperties.linkRole` — Link Role
 
@@ -372,7 +372,7 @@ Schema for describing laboratory instruments and instrument systems. Supports ow
 
 **Type:** schema
 
-Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Declares schema:hasPart in the two places a package needs it -- on the schema:Dataset, for parts that are independently accessible at their own addresses (resourcePartArray / resourcePartItem), and on a schema:distribution item, for component files inside a bundle that have no address of their own (archivePartArray / archivePartItem). Note that schema:hasPart carries a different meaning on schema:instrument (sub-components of an instrument system) and on a bioschemas ComputationalWorkflow; the object it sits on is what disambiguates them. Both part shapes here carry schema:about, so a part that describes another -- a codebook, a data dictionary, a metadata sidecar -- can say which one. Requires that the metadata record declare conformance to https://w3id.org/cdif/manifest/2.0, and requires schema:hasPart on any distribution positively typed with schema:Collection in @type (alongside schema:DataDownload). (Merged from the previous cdifArchive building block, which only published the archive $defs.)
+Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Declares schema:hasPart in the two places a package needs it -- on the schema:Dataset, for parts that are independently accessible at their own addresses (resourcePartArray / resourcePartItem), and on a schema:distribution item, for component files inside a bundle that have no address of their own (archivePartArray / archivePartItem). Note that schema:hasPart carries a different meaning on schema:instrument (sub-components of an instrument system) and on a bioschemas ComputationalWorkflow; the object it sits on is what disambiguates them. Both part shapes here carry schema:about, so a part that describes another -- a codebook, a data dictionary, a metadata sidecar -- can say which one. Requires that the metadata record declare conformance to https://w3id.org/cdif/manifest/2.0, and requires schema:hasPart on any distribution positively typed with schema:Collection in @type (alongside schema:DataDownload).
 
 ### `cdif.bbr.metadata.niaidProperties.niaidMonetaryGrant` — NIAID monetary grant
 

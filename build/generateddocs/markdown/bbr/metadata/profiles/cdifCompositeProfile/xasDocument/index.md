@@ -2275,6 +2275,9 @@ Metadata for an example XAS dataset.
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -2284,6 +2287,9 @@ Metadata for an example XAS dataset.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -2293,6 +2299,9 @@ Metadata for an example XAS dataset.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -3439,6 +3448,9 @@ Metadata for an example XAS dataset.
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -3448,6 +3460,9 @@ Metadata for an example XAS dataset.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -3457,6 +3472,9 @@ Metadata for an example XAS dataset.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -4558,17 +4576,20 @@ xas:487y54123 a schema1:Dataset,
             schema1:description "Fixed-width text file conformant with XDI specification. Contains three data columns: monochromator energy (eV), transmitted intensity (counts), and incident intensity (counts). 27-line header with comment prefix '#'." ;
             schema1:encodingFormat "text/plain" ;
             schema1:name "XDI data file for Se K-edge XAS" ;
-            cdif:hasPhysicalMapping [ cdif:format "decimal" ;
+            cdif:hasPhysicalMapping [ a cdif:TextMapping ;
+                    cdif:format "decimal" ;
                     cdif:formatsInstanceVariable xas:incidentintensity ;
                     cdif:index 2 ;
                     cdif:isRequired true ;
                     cdif:physicalDataType "float64" ],
-                [ cdif:format "decimal" ;
+                [ a cdif:TextMapping ;
+                    cdif:format "decimal" ;
                     cdif:formatsInstanceVariable xas:monochromatorenergy ;
                     cdif:index 0 ;
                     cdif:isRequired true ;
                     cdif:physicalDataType "float64" ],
-                [ cdif:format "decimal" ;
+                [ a cdif:TextMapping ;
+                    cdif:format "decimal" ;
                     cdif:formatsInstanceVariable xas:transmittedintensity ;
                     cdif:index 1 ;
                     cdif:isRequired true ;
@@ -5095,6 +5116,9 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "@id": "_:b0",
           "cdif:maximumLength": 15,
           "cdif:minimumLength": 15,
@@ -5106,6 +5130,9 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
           "cdif:physicalDataType": "decimal"
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "@id": "_:b1",
           "cdif:maximumLength": 15,
           "cdif:minimumLength": 15,
@@ -5117,6 +5144,9 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
           "cdif:physicalDataType": "decimal"
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "@id": "_:b2",
           "cdif:maximumLength": 15,
           "cdif:minimumLength": 15,
@@ -5128,6 +5158,9 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
           "cdif:physicalDataType": "decimal"
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "@id": "_:b3",
           "cdif:maximumLength": 15,
           "cdif:minimumLength": 15,
@@ -5730,6 +5763,9 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "@id": "_:b0",
           "cdif:maximumLength": 15,
           "cdif:minimumLength": 15,
@@ -5741,6 +5777,9 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
           "cdif:physicalDataType": "decimal"
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "@id": "_:b1",
           "cdif:maximumLength": 15,
           "cdif:minimumLength": 15,
@@ -5752,6 +5791,9 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
           "cdif:physicalDataType": "decimal"
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "@id": "_:b2",
           "cdif:maximumLength": 15,
           "cdif:minimumLength": 15,
@@ -5763,6 +5805,9 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
           "cdif:physicalDataType": "decimal"
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "@id": "_:b3",
           "cdif:maximumLength": 15,
           "cdif:minimumLength": 15,
@@ -6239,25 +6284,29 @@ prototype (see CHANGES-from-UKDS.md for the transformation log).
             cdif:arrayBase 1 ;
             cdif:commentPrefix "#" ;
             cdif:hasHeader true ;
-            cdif:hasPhysicalMapping [ cdif:format "decimal" ;
+            cdif:hasPhysicalMapping [ a cdif:TextMapping ;
+                    cdif:format "decimal" ;
                     cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_1> ;
                     cdif:index 1 ;
                     cdif:maximumLength 15 ;
                     cdif:minimumLength 15 ;
                     cdif:physicalDataType "decimal" ],
-                [ cdif:format "decimal" ;
+                [ a cdif:TextMapping ;
+                    cdif:format "decimal" ;
                     cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_2> ;
                     cdif:index 2 ;
                     cdif:maximumLength 15 ;
                     cdif:minimumLength 15 ;
                     cdif:physicalDataType "decimal" ],
-                [ cdif:format "decimal" ;
+                [ a cdif:TextMapping ;
+                    cdif:format "decimal" ;
                     cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_3> ;
                     cdif:index 3 ;
                     cdif:maximumLength 15 ;
                     cdif:minimumLength 15 ;
                     cdif:physicalDataType "decimal" ],
-                [ cdif:format "decimal" ;
+                [ a cdif:TextMapping ;
+                    cdif:format "decimal" ;
                     cdif:formatsInstanceVariable <https://example.org/DV/BYSPHH/iv/Column_4> ;
                     cdif:index 4 ;
                     cdif:maximumLength 15 ;

@@ -146,7 +146,9 @@ quality measurements.
           "schema:Person"
         ],
         "schema:name": "Smith, Jane",
-        "schema:alternateName": ["J. Smith"],
+        "schema:alternateName": [
+          "J. Smith"
+        ],
         "schema:description": "Geochemistry researcher specializing in trace element analysis and environmental mineralogy",
         "schema:affiliation": {
           "@id": "https://ror.org/03m2x1q45",
@@ -180,7 +182,9 @@ quality measurements.
       "schema:Organization"
     ],
     "schema:name": "IEDA-",
-    "schema:alternateName": ["Interdisciplinary Earth Data Alliance"],
+    "schema:alternateName": [
+      "Interdisciplinary Earth Data Alliance"
+    ],
     "schema:description": "An NSF-supported data facility for geochemistry and related disciplines",
     "schema:identifier": {
       "@type": [
@@ -362,7 +366,9 @@ quality measurements.
         ],
         "schema:name": "Regional geology map of the Great Basin",
         "schema:url": "https://example.org/maps/great-basin-geology",
-        "schema:encodingFormat": ["image/png"]
+        "schema:encodingFormat": [
+          "image/png"
+        ]
       }
     }
   ],
@@ -477,6 +483,9 @@ quality measurements.
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -489,6 +498,9 @@ quality measurements.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -500,6 +512,9 @@ quality measurements.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -570,6 +585,9 @@ quality measurements.
       },
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
           "cdif:locator": "/spectra/wavelength",
@@ -579,6 +597,9 @@ quality measurements.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
           "cdif:locator": "/spectra/intensity",
@@ -677,6 +698,9 @@ quality measurements.
           ],
           "cdif:hasPhysicalMapping": [
             {
+              "@type": [
+                "cdif:TextMapping"
+              ],
               "cdif:index": 0,
               "cdif:format": "string",
               "cdif:physicalDataType": "string",
@@ -686,6 +710,9 @@ quality measurements.
               }
             },
             {
+              "@type": [
+                "cdif:TextMapping"
+              ],
               "cdif:index": 1,
               "cdif:format": "decimal",
               "cdif:physicalDataType": "float64",
@@ -696,6 +723,9 @@ quality measurements.
               }
             },
             {
+              "@type": [
+                "cdif:TextMapping"
+              ],
               "cdif:index": 2,
               "cdif:format": "decimal",
               "cdif:physicalDataType": "float64",
@@ -721,6 +751,9 @@ quality measurements.
           "schema:contentSize": "13743003",
           "cdif:hasPhysicalMapping": [
             {
+              "@type": [
+                "cdif:LocatorMapping"
+              ],
               "cdif:format": "decimal",
               "cdif:physicalDataType": "float32",
               "cdif:locator": "/spectra/wavelength",
@@ -730,6 +763,9 @@ quality measurements.
               }
             },
             {
+              "@type": [
+                "cdif:LocatorMapping"
+              ],
               "cdif:format": "decimal",
               "cdif:physicalDataType": "float32",
               "cdif:locator": "/spectra/intensity",
@@ -780,25 +816,29 @@ quality measurements.
       "@type": [
         "schema:WebAPI"
       ],
-      "schema:serviceType": [{
-        "@type": [
-          "schema:DefinedTerm"
-        ],
-        "schema:name": "OGC API - Features",
-        "schema:identifier": {
+      "schema:serviceType": [
+        {
           "@type": [
-            "schema:PropertyValue"
+            "schema:DefinedTerm"
           ],
-          "schema:propertyID": {
-            "@id": "https://www.ogc.org/standards"
+          "schema:name": "OGC API - Features",
+          "schema:identifier": {
+            "@type": [
+              "schema:PropertyValue"
+            ],
+            "schema:propertyID": {
+              "@id": "https://www.ogc.org/standards"
+            },
+            "schema:value": "ogcapi-features-1",
+            "schema:url": "https://www.ogc.org/standard/ogcapi-features/"
           },
-          "schema:value": "ogcapi-features-1",
-          "schema:url": "https://www.ogc.org/standard/ogcapi-features/"
-        },
-        "schema:inDefinedTermSet": "https://www.ogc.org/standards",
-        "schema:termCode": "ogcapi-features"
-      }],
-      "schema:termsOfService": ["Open access, no authentication required"],
+          "schema:inDefinedTermSet": "https://www.ogc.org/standards",
+          "schema:termCode": "ogcapi-features"
+        }
+      ],
+      "schema:termsOfService": [
+        "Open access, no authentication required"
+      ],
       "schema:documentation": {
         "@type": [
           "schema:CreativeWork",
@@ -842,6 +882,9 @@ quality measurements.
             "cdif:headerRowCount": 1,
             "cdif:hasPhysicalMapping": [
               {
+                "@type": [
+                  "cdif:PhysicalMapping"
+                ],
                 "cdif:index": 0,
                 "cdif:format": "decimal",
                 "cdif:physicalDataType": "float64",
@@ -851,6 +894,9 @@ quality measurements.
                 }
               },
               {
+                "@type": [
+                  "cdif:PhysicalMapping"
+                ],
                 "cdif:index": 1,
                 "cdif:format": "decimal",
                 "cdif:physicalDataType": "float64",
@@ -1181,21 +1227,21 @@ quality measurements.
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": [{
+      "dqv:isMeasurementOf": {
         "@type": [
           "schema:DefinedTerm"
         ],
         "schema:name": "Completeness",
         "schema:inDefinedTermSet": "https://www.w3.org/TR/vocab-dqv/",
         "schema:termCode": "completeness"
-      }],
+      },
       "dqv:value": "98.5% of planned sample sites successfully analyzed"
     },
     {
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": ["Analytical precision (2-sigma RSD on NIST SRM 2711a replicates)"],
+      "dqv:isMeasurementOf": "Analytical precision (2-sigma RSD on NIST SRM 2711a replicates)",
       "dqv:value": "High-"
     }
   ],
@@ -1702,6 +1748,9 @@ quality measurements.
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -1714,6 +1763,9 @@ quality measurements.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -1725,6 +1777,9 @@ quality measurements.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -1795,6 +1850,9 @@ quality measurements.
       },
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
           "cdif:locator": "/spectra/wavelength",
@@ -1804,6 +1862,9 @@ quality measurements.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
           "cdif:locator": "/spectra/intensity",
@@ -1902,6 +1963,9 @@ quality measurements.
           ],
           "cdif:hasPhysicalMapping": [
             {
+              "@type": [
+                "cdif:TextMapping"
+              ],
               "cdif:index": 0,
               "cdif:format": "string",
               "cdif:physicalDataType": "string",
@@ -1911,6 +1975,9 @@ quality measurements.
               }
             },
             {
+              "@type": [
+                "cdif:TextMapping"
+              ],
               "cdif:index": 1,
               "cdif:format": "decimal",
               "cdif:physicalDataType": "float64",
@@ -1921,6 +1988,9 @@ quality measurements.
               }
             },
             {
+              "@type": [
+                "cdif:TextMapping"
+              ],
               "cdif:index": 2,
               "cdif:format": "decimal",
               "cdif:physicalDataType": "float64",
@@ -1946,6 +2016,9 @@ quality measurements.
           "schema:contentSize": "13743003",
           "cdif:hasPhysicalMapping": [
             {
+              "@type": [
+                "cdif:LocatorMapping"
+              ],
               "cdif:format": "decimal",
               "cdif:physicalDataType": "float32",
               "cdif:locator": "/spectra/wavelength",
@@ -1955,6 +2028,9 @@ quality measurements.
               }
             },
             {
+              "@type": [
+                "cdif:LocatorMapping"
+              ],
               "cdif:format": "decimal",
               "cdif:physicalDataType": "float32",
               "cdif:locator": "/spectra/intensity",
@@ -2071,6 +2147,9 @@ quality measurements.
             "cdif:headerRowCount": 1,
             "cdif:hasPhysicalMapping": [
               {
+                "@type": [
+                  "cdif:PhysicalMapping"
+                ],
                 "cdif:index": 0,
                 "cdif:format": "decimal",
                 "cdif:physicalDataType": "float64",
@@ -2080,6 +2159,9 @@ quality measurements.
                 }
               },
               {
+                "@type": [
+                  "cdif:PhysicalMapping"
+                ],
                 "cdif:index": 1,
                 "cdif:format": "decimal",
                 "cdif:physicalDataType": "float64",
@@ -2410,25 +2492,21 @@ quality measurements.
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": [
-        {
-          "@type": [
-            "schema:DefinedTerm"
-          ],
-          "schema:name": "Completeness",
-          "schema:inDefinedTermSet": "https://www.w3.org/TR/vocab-dqv/",
-          "schema:termCode": "completeness"
-        }
-      ],
+      "dqv:isMeasurementOf": {
+        "@type": [
+          "schema:DefinedTerm"
+        ],
+        "schema:name": "Completeness",
+        "schema:inDefinedTermSet": "https://www.w3.org/TR/vocab-dqv/",
+        "schema:termCode": "completeness"
+      },
       "dqv:value": "98.5% of planned sample sites successfully analyzed"
     },
     {
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": [
-        "Analytical precision (2-sigma RSD on NIST SRM 2711a replicates)"
-      ],
+      "dqv:isMeasurementOf": "Analytical precision (2-sigma RSD on NIST SRM 2711a replicates)",
       "dqv:value": "High-"
     }
   ],
@@ -2519,19 +2597,22 @@ quality measurements.
     schema1:name "geochem-measurements.csv" ;
     cdif:delimiter "," ;
     cdif:hasHeader true ;
-    cdif:hasPhysicalMapping [ cdif:format "decimal" ;
+    cdif:hasPhysicalMapping [ a cdif:TextMapping ;
+            cdif:format "decimal" ;
             cdif:formatsInstanceVariable ex:var-concentration ;
             cdif:index 1 ;
             cdif:isRequired true ;
             cdif:nullSequence "NA" ;
             cdif:physicalDataType "float64" ],
-        [ cdif:format "decimal" ;
+        [ a cdif:TextMapping ;
+            cdif:format "decimal" ;
             cdif:formatsInstanceVariable ex:var-uncertainty ;
             cdif:index 2 ;
             cdif:isRequired false ;
             cdif:nullSequence "NA" ;
             cdif:physicalDataType "float64" ],
-        [ cdif:format "string" ;
+        [ a cdif:TextMapping ;
+            cdif:format "string" ;
             cdif:formatsInstanceVariable ex:var-sampleID ;
             cdif:index 0 ;
             cdif:isRequired true ;
@@ -2558,12 +2639,14 @@ quality measurements.
     schema1:description "Spectral data cube with wavelength and intensity dimensions." ;
     schema1:encodingFormat "application/x-netcdf" ;
     schema1:name "spectra-cube.nc" ;
-    cdif:hasPhysicalMapping [ cdif:format "decimal" ;
+    cdif:hasPhysicalMapping [ a cdif:LocatorMapping ;
+            cdif:format "decimal" ;
             cdif:formatsInstanceVariable ex:var-intensity ;
             cdif:isRequired true ;
             cdif:locator "/spectra/intensity" ;
             cdif:physicalDataType "float32" ],
-        [ cdif:format "decimal" ;
+        [ a cdif:LocatorMapping ;
+            cdif:format "decimal" ;
             cdif:formatsInstanceVariable ex:var-wavelength ;
             cdif:isRequired true ;
             cdif:locator "/spectra/wavelength" ;
@@ -2714,14 +2797,16 @@ ex:complete-dataset-001 a schema1:Dataset ;
             cdif:delimiter "," ;
             cdif:escapeCharacter "\\" ;
             cdif:hasHeader true ;
-            cdif:hasPhysicalMapping [ cdif:decimalPositions 4 ;
+            cdif:hasPhysicalMapping [ a cdif:TextMapping ;
+                    cdif:decimalPositions 4 ;
                     cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:var-concentration ;
                     cdif:index 1 ;
                     cdif:isRequired true ;
                     cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdif:decimalPositions 4 ;
+                [ a cdif:TextMapping ;
+                    cdif:decimalPositions 4 ;
                     cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:var-uncertainty ;
                     cdif:index 2 ;
@@ -2729,7 +2814,8 @@ ex:complete-dataset-001 a schema1:Dataset ;
                     cdif:length 12 ;
                     cdif:nullSequence "-9999" ;
                     cdif:physicalDataType "float64" ],
-                [ cdif:defaultValue "UNKNOWN" ;
+                [ a cdif:TextMapping ;
+                    cdif:defaultValue "UNKNOWN" ;
                     cdif:format "string" ;
                     cdif:formatsInstanceVariable ex:var-sampleID ;
                     cdif:index 0 ;
@@ -2787,13 +2873,15 @@ ex:complete-dataset-001 a schema1:Dataset ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "SHA256" ;
                     spdx:checksumValue "c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4" ] ;
-            cdif:hasPhysicalMapping [ cdif:format "decimal" ;
+            cdif:hasPhysicalMapping [ a cdif:LocatorMapping ;
+                    cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:var-intensity ;
                     cdif:isRequired true ;
                     cdif:locator "/spectra/intensity" ;
                     cdif:physicalDataType "float32" ;
                     cdif:scale 1000 ],
-                [ cdif:format "decimal" ;
+                [ a cdif:LocatorMapping ;
+                    cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:var-wavelength ;
                     cdif:isRequired true ;
                     cdif:locator "/spectra/wavelength" ;
@@ -2827,12 +2915,14 @@ ex:complete-dataset-001 a schema1:Dataset ;
                             schema1:name "Geochemistry query results" ;
                             cdif:delimiter "," ;
                             cdif:hasHeader true ;
-                            cdif:hasPhysicalMapping [ cdif:format "decimal" ;
+                            cdif:hasPhysicalMapping [ a cdif:PhysicalMapping ;
+                                    cdif:format "decimal" ;
                                     cdif:formatsInstanceVariable ex:var-concentration ;
                                     cdif:index 0 ;
                                     cdif:isRequired true ;
                                     cdif:physicalDataType "float64" ],
-                                [ cdif:format "decimal" ;
+                                [ a cdif:PhysicalMapping ;
+                                    cdif:format "decimal" ;
                                     cdif:formatsInstanceVariable ex:var-uncertainty ;
                                     cdif:index 1 ;
                                     cdif:isRequired false ;

@@ -137,13 +137,80 @@
           ]
         }
       ]
+    },
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/schemaorgProperties/actionResult/tests/type-fail.json",
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/actionResult/tests/type-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using type-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "type-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD type-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "type-fail.ttl",
+              "size": 4,
+              "isError": false,
+              "message": "Output Turtle type-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "'@type' is a required property",
+              "isError": true,
+              "message": "ValidationError: '@type' is a required property\n\nFailed validating 'required' in schema:\n    {'$schema': 'https://json-schema.org/draft/2020-12/schema',\n     'title': 'Action result',\n     'description': 'The result of a schema:Action invoked on a '\n                    'schema:WebAPI distribution - documents the '\n                    'serialization/format of the data the service returns. '\n                    'Typed as schema:DataDownload but, unlike a file '\n                    'distribution, an action result has no '\n                    'contentUrl/contentSize because the response is '\n                    'generated per request (its size depends on the '\n                    'request). Profiles may extend this result; e.g. the '\n                    'CDIF Data Description profile adds '\n                    'cdif:hasPhysicalMapping and cdif:characterSet.',\n     'type': 'object',\n     'properties': {'@type': {'type': 'array',\n                              'description': 'Type of result object. '\n                                             'Typically '\n                                             'schema:DataDownload, but may '\n                                             'include additional types.',\n                              'items': {'type': 'string'},\n                              'contains': {'const': 'schema:DataDownload'},\n                              'minItems': 1},\n                    'schema:name': {'type': 'string',\n                                    'description': 'text label for the '\n                                                   'result/response '\n                                                   'format.',\n                                    'x-jsonld-id': 'http://schema.org/name'},\n                    'schema:description': {'type': 'string',\n                                           'description': 'description of '\n                                                          'the '\n                                                          'result/response '\n                                                          'representation.',\n                                           'x-jsonld-id': 'http://schema.org/description'},\n                    'schema:encodingFormat': {'type': 'array',\n                                              'description': 'MIME type(s) '\n                                                             'of the '\n                                                             'response '\n                                                             'serialization.',\n                                              'items': {'type': 'string'},\n                                              'x-jsonld-id': 'http://schema.org/encodingFormat'},\n                    'dcterms:conformsTo': {'type': 'array',\n                                           'description': 'identifier(s) '\n                                                          'for a standard '\n                                                          'or '\n                                                          'specification '\n                                                          'the response '\n                                                          'conforms to.',\n                                           'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},\n                                           'x-jsonld-id': 'http://purl.org/dc/terms/conformsTo'}},\n     'required': ['@type'],\n     'x-jsonld-prefixes': {'schema': 'http://schema.org/',\n                           'dcterms': 'http://purl.org/dc/terms/',\n                           'cdif': 'https://w3id.org/cdif/'},\n     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.schemaorgProperties.actionResult',\n                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2026-12-16'},\n     '$id': 'file:///github/workspace/build/annotated/bbr/metadata/schemaorgProperties/actionResult/schema.yaml'}\n\nOn instance:\n    {'@context': {'schema': 'http://schema.org/',\n                  'dcterms': 'http://purl.org/dc/terms/',\n                  'ex': 'https://example.org/'},\n     'schema:name': 'Query result (CSV)',\n     'schema:description': 'Per-request CSV representation returned by the '\n                           'dataset query API. The response is generated '\n                           'per request, so it carries no contentUrl or '\n                           'contentSize.',\n     'schema:encodingFormat': ['text/csv'],\n     'dcterms:conformsTo': [{'@id': 'https://example.org/schema/query-result'}]}"
+            }
+          ]
+        }
+      ]
     }
   ],
   "globalErrors": {},
   "hasWarnings": false,
   "counts": {
-    "total": 2,
-    "passed": 2,
+    "total": 3,
+    "passed": 3,
     "failed": 0
   }
 }

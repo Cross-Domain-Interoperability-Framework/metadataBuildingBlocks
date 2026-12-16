@@ -103,7 +103,9 @@ physical mappings.
         "@type": [
           "schema:EntryPoint"
         ],
-        "schema:encodingFormat": ["gompgHAN"],
+        "schema:encodingFormat": [
+          "gompgHAN"
+        ],
         "schema:name": "oAuxEutsTEiB",
         "schema:url": "http://example.com/resource?foo=bar#fragment"
       }
@@ -117,7 +119,9 @@ physical mappings.
         "@type": [
           "schema:EntryPoint"
         ],
-        "schema:encodingFormat": ["FNoslhw"],
+        "schema:encodingFormat": [
+          "FNoslhw"
+        ],
         "schema:name": "atsDYJxuhHpivqLmw",
         "schema:url": "http://example.com/resource?foo=bar#fragment"
       }
@@ -172,20 +176,32 @@ physical mappings.
           "schema:Organization"
         ],
         "schema:name": "AEbcNvM",
-        "schema:alternateName": ["MwsoNGVEp"],
+        "schema:alternateName": [
+          "MwsoNGVEp"
+        ],
         "schema:affiliation": {
           "@id": "ex:xblzSwEYJKBPpkK",
           "@type": [
             "schema:Organization"
           ],
           "schema:additionalType": [
-            {"@id": "schema:GovernmentOrganization"},
-            {"@id": "schema:ResearchOrganization"},
-            {"@id": "schema:ResearchOrganization"},
-            {"@id": "schema:Project"}
+            {
+              "@id": "schema:GovernmentOrganization"
+            },
+            {
+              "@id": "schema:ResearchOrganization"
+            },
+            {
+              "@id": "schema:ResearchOrganization"
+            },
+            {
+              "@id": "schema:Project"
+            }
           ],
           "schema:name": "mDjEBamofgiqGBqfQGfe",
-          "schema:alternateName": ["TrAuXgjTOCmJVTaf"],
+          "schema:alternateName": [
+            "TrAuXgjTOCmJVTaf"
+          ],
           "schema:description": "wwcOQoCbUe",
           "schema:identifier": {
             "@type": [
@@ -247,7 +263,9 @@ physical mappings.
           "schema:Person"
         ],
         "schema:name": "Joe B. Test",
-        "schema:alternateName": ["Test, J. B."],
+        "schema:alternateName": [
+          "Test, J. B."
+        ],
         "schema:affiliation": {
           "@type": [
             "schema:Organization"
@@ -287,11 +305,15 @@ physical mappings.
       "schema:Organization"
     ],
     "schema:additionalType": [
-      {"@id": "schema:ResearchOrganization"},
+      {
+        "@id": "schema:ResearchOrganization"
+      },
       "university"
     ],
     "schema:name": "University of Arizona",
-    "schema:alternateName": ["UAz"],
+    "schema:alternateName": [
+      "UAz"
+    ],
     "schema:description": "University in Tucson, Arizona",
     "schema:identifier": {
       "@type": [
@@ -427,17 +449,23 @@ physical mappings.
             "schema:Person"
           ],
           "schema:name": "Walker, Longin",
-          "schema:alternateName": ["LWH"],
+          "schema:alternateName": [
+            "LWH"
+          ],
           "schema:affiliation": {
             "@id": "ex:corzCgjNrGcH",
             "@type": [
               "schema:Organization"
             ],
             "schema:additionalType": [
-              {"@id": "schema:NGO"}
+              {
+                "@id": "schema:NGO"
+              }
             ],
             "schema:name": "Some Data Repository",
-            "schema:alternateName": ["leJqYoxQIH"],
+            "schema:alternateName": [
+              "leJqYoxQIH"
+            ],
             "schema:description": "vRzzUAmtNWLgZcgNIC",
             "schema:identifier": {
               "@type": [
@@ -502,7 +530,9 @@ physical mappings.
             "schema:Organization"
           ],
           "schema:name": "SdeMvoPFxEaJOvQy",
-          "schema:alternateName": ["WFcslOjvGZY"],
+          "schema:alternateName": [
+            "WFcslOjvGZY"
+          ],
           "schema:description": "ztcLdOAkQTKSPLZ",
           "schema:identifier": {
             "@type": [
@@ -562,7 +592,9 @@ physical mappings.
             "schema:PropertyValue"
           ],
           "schema:propertyID": [
-            {"@id": "http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity"}
+            {
+              "@id": "http://rdf-vocabulary.ddialliance.org/discovery#caseQuantity"
+            }
           ],
           "schema:name": "countRows",
           "schema:value": 461
@@ -572,7 +604,9 @@ physical mappings.
             "schema:PropertyValue"
           ],
           "schema:propertyID": [
-            {"@id": "http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity"}
+            {
+              "@id": "http://rdf-vocabulary.ddialliance.org/discovery#variableQuantity"
+            }
           ],
           "schema:name": "countColumns",
           "schema:value": 2
@@ -580,6 +614,9 @@ physical mappings.
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -590,6 +627,9 @@ physical mappings.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -628,6 +668,9 @@ physical mappings.
       },
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
           "cdif:locator": "/measurements/wavelength",
@@ -638,6 +681,9 @@ physical mappings.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
           "cdif:locator": "/measurements/intensity",
@@ -659,25 +705,29 @@ physical mappings.
       "@type": [
         "schema:WebAPI"
       ],
-      "schema:serviceType": [{
-        "@type": [
-          "schema:DefinedTerm"
-        ],
-        "schema:name": "OGC API - Features",
-        "schema:identifier": {
+      "schema:serviceType": [
+        {
           "@type": [
-            "schema:PropertyValue"
+            "schema:DefinedTerm"
           ],
-          "schema:propertyID": {
-            "@id": "https://www.ogc.org/standards"
+          "schema:name": "OGC API - Features",
+          "schema:identifier": {
+            "@type": [
+              "schema:PropertyValue"
+            ],
+            "schema:propertyID": {
+              "@id": "https://www.ogc.org/standards"
+            },
+            "schema:value": "ogcapi-features-1",
+            "schema:url": "https://www.ogc.org/standard/ogcapi-features/"
           },
-          "schema:value": "ogcapi-features-1",
-          "schema:url": "https://www.ogc.org/standard/ogcapi-features/"
-        },
-        "schema:inDefinedTermSet": "https://www.ogc.org/standards",
-        "schema:termCode": "ogcapi-features"
-      }],
-      "schema:termsOfService": ["Open access, no authentication required"],
+          "schema:inDefinedTermSet": "https://www.ogc.org/standards",
+          "schema:termCode": "ogcapi-features"
+        }
+      ],
+      "schema:termsOfService": [
+        "Open access, no authentication required"
+      ],
       "schema:documentation": {
         "@type": [
           "schema:CreativeWork",
@@ -725,6 +775,9 @@ physical mappings.
             "cdif:headerRowCount": 1,
             "cdif:hasPhysicalMapping": [
               {
+                "@type": [
+                  "cdif:TextMapping"
+                ],
                 "cdif:index": 0,
                 "cdif:format": "decimal",
                 "cdif:physicalDataType": "float64",
@@ -734,6 +787,9 @@ physical mappings.
                 }
               },
               {
+                "@type": [
+                  "cdif:TextMapping"
+                ],
                 "cdif:index": 1,
                 "cdif:format": "decimal",
                 "cdif:physicalDataType": "float64",
@@ -982,29 +1038,29 @@ physical mappings.
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": ["completeness"],
+      "dqv:isMeasurementOf": "completeness",
       "dqv:value": "0.987"
     },
     {
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": [{
+      "dqv:isMeasurementOf": {
         "@id": "https://example.org/quality/temperatureAccuracy"
-      }],
+      },
       "dqv:value": "high accuracy"
     },
     {
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": [{
+      "dqv:isMeasurementOf": {
         "@type": [
           "schema:DefinedTerm"
         ],
         "schema:name": "QARTOD primary level pass rate",
         "schema:identifier": "https://example.org/quality/qartod-pass-rate"
-      }],
+      },
       "dqv:value": "0.96"
     }
   ],
@@ -1038,7 +1094,9 @@ physical mappings.
         "schema:Person"
       ],
       "schema:name": "Joe Test",
-      "schema:alternateName": ["Test, Joe"],
+      "schema:alternateName": [
+        "Test, Joe"
+      ],
       "schema:affiliation": {
         "@id": "ex:maintainerAffiliation_3456",
         "@type": [
@@ -1684,6 +1742,9 @@ physical mappings.
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -1694,6 +1755,9 @@ physical mappings.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -1732,6 +1796,9 @@ physical mappings.
       },
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
           "cdif:locator": "/measurements/wavelength",
@@ -1742,6 +1809,9 @@ physical mappings.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
           "cdif:locator": "/measurements/intensity",
@@ -1833,6 +1903,9 @@ physical mappings.
             "cdif:headerRowCount": 1,
             "cdif:hasPhysicalMapping": [
               {
+                "@type": [
+                  "cdif:TextMapping"
+                ],
                 "cdif:index": 0,
                 "cdif:format": "decimal",
                 "cdif:physicalDataType": "float64",
@@ -1842,6 +1915,9 @@ physical mappings.
                 }
               },
               {
+                "@type": [
+                  "cdif:TextMapping"
+                ],
                 "cdif:index": 1,
                 "cdif:format": "decimal",
                 "cdif:physicalDataType": "float64",
@@ -2090,35 +2166,29 @@ physical mappings.
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": [
-        "completeness"
-      ],
+      "dqv:isMeasurementOf": "completeness",
       "dqv:value": "0.987"
     },
     {
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": [
-        {
-          "@id": "https://example.org/quality/temperatureAccuracy"
-        }
-      ],
+      "dqv:isMeasurementOf": {
+        "@id": "https://example.org/quality/temperatureAccuracy"
+      },
       "dqv:value": "high accuracy"
     },
     {
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": [
-        {
-          "@type": [
-            "schema:DefinedTerm"
-          ],
-          "schema:name": "QARTOD primary level pass rate",
-          "schema:identifier": "https://example.org/quality/qartod-pass-rate"
-        }
-      ],
+      "dqv:isMeasurementOf": {
+        "@type": [
+          "schema:DefinedTerm"
+        ],
+        "schema:name": "QARTOD primary level pass rate",
+        "schema:identifier": "https://example.org/quality/qartod-pass-rate"
+      },
       "dqv:value": "0.96"
     }
   ],
@@ -2318,7 +2388,8 @@ ex:YOPx a schema1:Dataset ;
             cdif:commentPrefix "#" ;
             cdif:delimiter "," ;
             cdif:hasHeader true ;
-            cdif:hasPhysicalMapping [ cdif:decimalPositions 4 ;
+            cdif:hasPhysicalMapping [ a cdif:TextMapping ;
+                    cdif:decimalPositions 4 ;
                     cdif:defaultValue "0.0" ;
                     cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:OjHgIDO ;
@@ -2326,7 +2397,8 @@ ex:YOPx a schema1:Dataset ;
                     cdif:isRequired false ;
                     cdif:nullSequence "-9999" ;
                     cdif:physicalDataType "float64" ],
-                [ cdif:format "decimal" ;
+                [ a cdif:TextMapping ;
+                    cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:KJTFKurNFu ;
                     cdif:index 0 ;
                     cdif:isRequired true ;
@@ -2347,14 +2419,16 @@ ex:YOPx a schema1:Dataset ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "SHA256" ;
                     spdx:checksumValue "f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3b2a1f6e5d4c3b2a1f6e5" ] ;
-            cdif:hasPhysicalMapping [ cdif:decimalPositions 6 ;
+            cdif:hasPhysicalMapping [ a cdif:LocatorMapping ;
+                    cdif:decimalPositions 6 ;
                     cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:OjHgIDO ;
                     cdif:isRequired true ;
                     cdif:locator "/measurements/intensity" ;
                     cdif:physicalDataType "float32" ;
                     cdif:scale 1000 ],
-                [ cdif:format "decimal" ;
+                [ a cdif:LocatorMapping ;
+                    cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:KJTFKurNFu ;
                     cdif:isRequired true ;
                     cdif:locator "/measurements/wavelength" ;
@@ -2416,12 +2490,14 @@ ex:YOPx a schema1:Dataset ;
                             cdif:characterSet "UTF-8" ;
                             cdif:delimiter "," ;
                             cdif:hasHeader true ;
-                            cdif:hasPhysicalMapping [ cdif:format "decimal" ;
+                            cdif:hasPhysicalMapping [ a cdif:TextMapping ;
+                                    cdif:format "decimal" ;
                                     cdif:formatsInstanceVariable ex:KJTFKurNFu ;
                                     cdif:index 0 ;
                                     cdif:isRequired true ;
                                     cdif:physicalDataType "float64" ],
-                                [ cdif:format "decimal" ;
+                                [ a cdif:TextMapping ;
+                                    cdif:format "decimal" ;
                                     cdif:formatsInstanceVariable ex:OjHgIDO ;
                                     cdif:index 1 ;
                                     cdif:isRequired false ;
@@ -2788,6 +2864,9 @@ use cdif:locator to point at the NetCDF variable paths.
       },
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/time",
           "cdif:format": "days since 2024-01-01",
           "cdif:physicalDataType": "int32",
@@ -2797,6 +2876,9 @@ use cdif:locator to point at the NetCDF variable paths.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/depth",
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
@@ -2806,6 +2888,9 @@ use cdif:locator to point at the NetCDF variable paths.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/lat",
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
@@ -2815,6 +2900,9 @@ use cdif:locator to point at the NetCDF variable paths.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/lon",
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
@@ -2824,6 +2912,9 @@ use cdif:locator to point at the NetCDF variable paths.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/temperature",
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
@@ -3103,6 +3194,9 @@ use cdif:locator to point at the NetCDF variable paths.
       },
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/time",
           "cdif:format": "days since 2024-01-01",
           "cdif:physicalDataType": "int32",
@@ -3112,6 +3206,9 @@ use cdif:locator to point at the NetCDF variable paths.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/depth",
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
@@ -3121,6 +3218,9 @@ use cdif:locator to point at the NetCDF variable paths.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/lat",
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
@@ -3130,6 +3230,9 @@ use cdif:locator to point at the NetCDF variable paths.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/lon",
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
@@ -3139,6 +3242,9 @@ use cdif:locator to point at the NetCDF variable paths.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/temperature",
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float32",
@@ -3354,28 +3460,33 @@ ex:gom-temp-cube-2025 a schema1:Dataset ;
             spdx:checksum [ a spdx:Checksum ;
                     spdx:algorithm "SHA256" ;
                     spdx:checksumValue "9f3c1a0b4e8d2f1e7a6c5b4d3a2918f0e1d2c3b4a5968778a9b0c1d2e3f40516" ] ;
-            cdif:hasPhysicalMapping [ cdif:format "decimal" ;
+            cdif:hasPhysicalMapping [ a cdif:LocatorMapping ;
+                    cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:var-lat ;
                     cdif:isRequired true ;
                     cdif:locator "/lat" ;
                     cdif:physicalDataType "float32" ],
-                [ cdif:format "decimal" ;
+                [ a cdif:LocatorMapping ;
+                    cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:var-lon ;
                     cdif:isRequired true ;
                     cdif:locator "/lon" ;
                     cdif:physicalDataType "float32" ],
-                [ cdif:format "decimal" ;
+                [ a cdif:LocatorMapping ;
+                    cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:var-temperature ;
                     cdif:isRequired true ;
                     cdif:locator "/temperature" ;
                     cdif:nullSequence "NaN" ;
                     cdif:physicalDataType "float32" ],
-                [ cdif:format "days since 2024-01-01" ;
+                [ a cdif:LocatorMapping ;
+                    cdif:format "days since 2024-01-01" ;
                     cdif:formatsInstanceVariable ex:var-time ;
                     cdif:isRequired true ;
                     cdif:locator "/time" ;
                     cdif:physicalDataType "int32" ],
-                [ cdif:format "decimal" ;
+                [ a cdif:LocatorMapping ;
+                    cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:var-depth ;
                     cdif:isRequired true ;
                     cdif:locator "/depth" ;
@@ -3605,6 +3716,9 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -3614,6 +3728,9 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:format": "YYYY-MM-DD",
           "cdif:physicalDataType": "date",
@@ -3623,6 +3740,9 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -3633,6 +3753,9 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 3,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -3643,6 +3766,9 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 4,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -3653,6 +3779,9 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 5,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -4003,6 +4132,9 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -4012,6 +4144,9 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:format": "YYYY-MM-DD",
           "cdif:physicalDataType": "date",
@@ -4021,6 +4156,9 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -4031,6 +4169,9 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 3,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -4041,6 +4182,9 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 4,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -4051,6 +4195,9 @@ cdif:hasPrimaryKey wires the (station, sample_date) composite key.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 5,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -4315,36 +4462,42 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
             cdif:characterSet "UTF-8" ;
             cdif:delimiter "," ;
             cdif:hasHeader true ;
-            cdif:hasPhysicalMapping [ cdif:decimalPositions 2 ;
+            cdif:hasPhysicalMapping [ a cdif:TextMapping ;
+                    cdif:decimalPositions 2 ;
                     cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:var-oxygen ;
                     cdif:index 5 ;
                     cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdif:decimalPositions 2 ;
+                [ a cdif:TextMapping ;
+                    cdif:decimalPositions 2 ;
                     cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:var-ph ;
                     cdif:index 2 ;
                     cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdif:decimalPositions 2 ;
+                [ a cdif:TextMapping ;
+                    cdif:decimalPositions 2 ;
                     cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:var-temperature ;
                     cdif:index 3 ;
                     cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdif:decimalPositions 3 ;
+                [ a cdif:TextMapping ;
+                    cdif:decimalPositions 3 ;
                     cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:var-salinity ;
                     cdif:index 4 ;
                     cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdif:format "YYYY-MM-DD" ;
+                [ a cdif:TextMapping ;
+                    cdif:format "YYYY-MM-DD" ;
                     cdif:formatsInstanceVariable ex:var-sample-date ;
                     cdif:index 1 ;
                     cdif:isRequired true ;
                     cdif:physicalDataType "date" ],
-                [ cdif:format "string" ;
+                [ a cdif:TextMapping ;
+                    cdif:format "string" ;
                     cdif:formatsInstanceVariable ex:var-station ;
                     cdif:index 0 ;
                     cdif:isRequired true ;
@@ -4592,6 +4745,9 @@ both validate.
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -4601,6 +4757,9 @@ both validate.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:format": "YYYY-MM-DD",
           "cdif:physicalDataType": "date",
@@ -4610,6 +4769,9 @@ both validate.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -4620,6 +4782,9 @@ both validate.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 3,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -4630,6 +4795,9 @@ both validate.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 4,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -4640,6 +4808,9 @@ both validate.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 5,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -4979,6 +5150,9 @@ both validate.
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -4988,6 +5162,9 @@ both validate.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:format": "YYYY-MM-DD",
           "cdif:physicalDataType": "date",
@@ -4997,6 +5174,9 @@ both validate.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -5007,6 +5187,9 @@ both validate.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 3,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -5017,6 +5200,9 @@ both validate.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 4,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -5027,6 +5213,9 @@ both validate.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 5,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -5290,35 +5479,41 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
             cdif:characterSet "UTF-8" ;
             cdif:delimiter "," ;
             cdif:hasHeader true ;
-            cdif:hasPhysicalMapping [ cdif:decimalPositions 2 ;
+            cdif:hasPhysicalMapping [ a cdif:TextMapping ;
+                    cdif:decimalPositions 2 ;
                     cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:var-ph ;
                     cdif:index 2 ;
                     cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdif:decimalPositions 2 ;
+                [ a cdif:TextMapping ;
+                    cdif:decimalPositions 2 ;
                     cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:var-temperature ;
                     cdif:index 3 ;
                     cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdif:decimalPositions 3 ;
+                [ a cdif:TextMapping ;
+                    cdif:decimalPositions 3 ;
                     cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:var-salinity ;
                     cdif:index 4 ;
                     cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdif:format "YYYY-MM-DD" ;
+                [ a cdif:TextMapping ;
+                    cdif:format "YYYY-MM-DD" ;
                     cdif:formatsInstanceVariable ex:var-sample-date ;
                     cdif:index 1 ;
                     cdif:isRequired true ;
                     cdif:physicalDataType "date" ],
-                [ cdif:format "string" ;
+                [ a cdif:TextMapping ;
+                    cdif:format "string" ;
                     cdif:formatsInstanceVariable ex:var-station ;
                     cdif:index 0 ;
                     cdif:isRequired true ;
                     cdif:physicalDataType "string" ],
-                [ cdif:decimalPositions 2 ;
+                [ a cdif:TextMapping ;
+                    cdif:decimalPositions 2 ;
                     cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:var-oxygen ;
                     cdif:index 5 ;
@@ -5500,36 +5695,54 @@ their contents, so an empty object or array satisfies them.
       "cdif:isDelimited": true,
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:formatsInstanceVariable": {
             "@id": "ex:var-station"
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:formatsInstanceVariable": {
             "@id": "ex:var-sample-date"
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 2,
           "cdif:formatsInstanceVariable": {
             "@id": "ex:var-ph"
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 3,
           "cdif:formatsInstanceVariable": {
             "@id": "ex:var-temperature"
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 4,
           "cdif:formatsInstanceVariable": {
             "@id": "ex:var-salinity"
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 5,
           "cdif:formatsInstanceVariable": {
             "@id": "ex:var-oxygen"
@@ -5667,36 +5880,54 @@ their contents, so an empty object or array satisfies them.
       "cdif:isDelimited": true,
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:formatsInstanceVariable": {
             "@id": "ex:var-station"
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:formatsInstanceVariable": {
             "@id": "ex:var-sample-date"
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 2,
           "cdif:formatsInstanceVariable": {
             "@id": "ex:var-ph"
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 3,
           "cdif:formatsInstanceVariable": {
             "@id": "ex:var-temperature"
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 4,
           "cdif:formatsInstanceVariable": {
             "@id": "ex:var-salinity"
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 5,
           "cdif:formatsInstanceVariable": {
             "@id": "ex:var-oxygen"
@@ -5805,17 +6036,23 @@ ex:gom-water-quality-wide-2025 a schema1:Dataset ;
                 schema1:DataDownload ;
             schema1:contentUrl "https://example.org/data/gom-water-quality-wide-2025.csv" ;
             schema1:encodingFormat "text/csv" ;
-            cdif:hasPhysicalMapping [ cdif:formatsInstanceVariable ex:var-oxygen ;
+            cdif:hasPhysicalMapping [ a cdif:TextMapping ;
+                    cdif:formatsInstanceVariable ex:var-oxygen ;
                     cdif:index 5 ],
-                [ cdif:formatsInstanceVariable ex:var-ph ;
+                [ a cdif:TextMapping ;
+                    cdif:formatsInstanceVariable ex:var-ph ;
                     cdif:index 2 ],
-                [ cdif:formatsInstanceVariable ex:var-salinity ;
+                [ a cdif:TextMapping ;
+                    cdif:formatsInstanceVariable ex:var-salinity ;
                     cdif:index 4 ],
-                [ cdif:formatsInstanceVariable ex:var-sample-date ;
+                [ a cdif:TextMapping ;
+                    cdif:formatsInstanceVariable ex:var-sample-date ;
                     cdif:index 1 ],
-                [ cdif:formatsInstanceVariable ex:var-station ;
+                [ a cdif:TextMapping ;
+                    cdif:formatsInstanceVariable ex:var-station ;
                     cdif:index 0 ],
-                [ cdif:formatsInstanceVariable ex:var-temperature ;
+                [ a cdif:TextMapping ;
+                    cdif:formatsInstanceVariable ex:var-temperature ;
                     cdif:index 3 ] ;
             cdif:isDelimited true ] ;
     schema1:identifier "https://doi.org/10.5281/zenodo.5151515" ;
@@ -5991,6 +6228,9 @@ to them is a Data Structure profile concern, not a data description one.
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:PhysicalMapping"
+          ],
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -6000,6 +6240,9 @@ to them is a Data Structure profile concern, not a data description one.
           }
         },
         {
+          "@type": [
+            "cdif:PhysicalMapping"
+          ],
           "cdif:index": 1,
           "cdif:format": "YYYY-MM-DD",
           "cdif:physicalDataType": "date",
@@ -6009,6 +6252,9 @@ to them is a Data Structure profile concern, not a data description one.
           }
         },
         {
+          "@type": [
+            "cdif:PhysicalMapping"
+          ],
           "cdif:index": 2,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -6018,6 +6264,9 @@ to them is a Data Structure profile concern, not a data description one.
           }
         },
         {
+          "@type": [
+            "cdif:PhysicalMapping"
+          ],
           "cdif:index": 3,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -6028,6 +6277,9 @@ to them is a Data Structure profile concern, not a data description one.
           }
         },
         {
+          "@type": [
+            "cdif:PhysicalMapping"
+          ],
           "cdif:index": 4,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -6398,6 +6650,9 @@ to them is a Data Structure profile concern, not a data description one.
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:PhysicalMapping"
+          ],
           "cdif:index": 0,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -6407,6 +6662,9 @@ to them is a Data Structure profile concern, not a data description one.
           }
         },
         {
+          "@type": [
+            "cdif:PhysicalMapping"
+          ],
           "cdif:index": 1,
           "cdif:format": "YYYY-MM-DD",
           "cdif:physicalDataType": "date",
@@ -6416,6 +6674,9 @@ to them is a Data Structure profile concern, not a data description one.
           }
         },
         {
+          "@type": [
+            "cdif:PhysicalMapping"
+          ],
           "cdif:index": 2,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -6425,6 +6686,9 @@ to them is a Data Structure profile concern, not a data description one.
           }
         },
         {
+          "@type": [
+            "cdif:PhysicalMapping"
+          ],
           "cdif:index": 3,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -6435,6 +6699,9 @@ to them is a Data Structure profile concern, not a data description one.
           }
         },
         {
+          "@type": [
+            "cdif:PhysicalMapping"
+          ],
           "cdif:index": 4,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -6715,28 +6982,33 @@ ex:gom-water-quality-long-2025 a schema1:Dataset ;
             cdif:characterSet "UTF-8" ;
             cdif:delimiter "," ;
             cdif:hasHeader true ;
-            cdif:hasPhysicalMapping [ cdif:format "YYYY-MM-DD" ;
+            cdif:hasPhysicalMapping [ a cdif:PhysicalMapping ;
+                    cdif:format "YYYY-MM-DD" ;
                     cdif:formatsInstanceVariable ex:var-sample-date ;
                     cdif:index 1 ;
                     cdif:isRequired true ;
                     cdif:physicalDataType "date" ],
-                [ cdif:format "decimal" ;
+                [ a cdif:PhysicalMapping ;
+                    cdif:format "decimal" ;
                     cdif:formatsInstanceVariable ex:var-value ;
                     cdif:index 3 ;
                     cdif:isRequired true ;
                     cdif:nullSequence "NA" ;
                     cdif:physicalDataType "float64" ],
-                [ cdif:format "string" ;
+                [ a cdif:PhysicalMapping ;
+                    cdif:format "string" ;
                     cdif:formatsInstanceVariable ex:var-parameter ;
                     cdif:index 2 ;
                     cdif:isRequired true ;
                     cdif:physicalDataType "string" ],
-                [ cdif:format "string" ;
+                [ a cdif:PhysicalMapping ;
+                    cdif:format "string" ;
                     cdif:formatsInstanceVariable ex:var-station ;
                     cdif:index 0 ;
                     cdif:isRequired true ;
                     cdif:physicalDataType "string" ],
-                [ cdif:format "string" ;
+                [ a cdif:PhysicalMapping ;
+                    cdif:format "string" ;
                     cdif:formatsInstanceVariable ex:var-unit ;
                     cdif:index 4 ;
                     cdif:physicalDataType "string" ] ;
@@ -7112,7 +7384,9 @@ its own cdif:hasPhysicalMapping.
   "schema:name": "Daily air temperature observations, Flagstaff Arizona, 2024",
   "schema:description": "Daily mean, min, and max air temperature measured at the Flagstaff Pulliam Airport weather station for the 2024 calendar year. Quality-controlled hourly observations are aggregated to daily summaries. This 'Complete' example is intended to exercise every Data Description profile property at least once.",
   "schema:additionalType": [
-    {"@id": "https://www.wikidata.org/wiki/Q47652734"}
+    {
+      "@id": "https://www.wikidata.org/wiki/Q47652734"
+    }
   ],
   "schema:identifier": {
     "@type": [
@@ -7199,7 +7473,9 @@ its own cdif:hasPhysicalMapping.
         ],
         "schema:name": "Station metadata sheet (USW00003103)",
         "schema:url": "https://www.ncei.noaa.gov/access/homr/file/USW00003103.station.html",
-        "schema:encodingFormat": ["text/html"]
+        "schema:encodingFormat": [
+          "text/html"
+        ]
       }
     }
   ],
@@ -7389,9 +7665,9 @@ its own cdif:hasPhysicalMapping.
         "dqv:QualityMeasurement"
       ],
       "@id": "ex:qm/completeness-2024",
-      "dqv:isMeasurementOf": [{
+      "dqv:isMeasurementOf": {
         "@id": "ex:metric/temporalCompleteness"
-      }],
+      },
       "dqv:value": "0.998",
       "schema:description": "Fraction of expected daily observations present in 2024."
     }
@@ -7429,17 +7705,25 @@ its own cdif:hasPhysicalMapping.
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:format": "YYYY-MM-DD",
           "cdif:physicalDataType": "date",
           "cdif:length": 10,
           "cdif:isRequired": true,
-          "cdif:displayLabel": ["Observation date"],
+          "cdif:displayLabel": [
+            "Observation date"
+          ],
           "cdif:formatsInstanceVariable": {
             "@id": "ex:var/observationDate"
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -7454,12 +7738,17 @@ its own cdif:hasPhysicalMapping.
           "cdif:defaultValue": "",
           "cdif:nullSequence": "NA",
           "cdif:isRequired": true,
-          "cdif:displayLabel": ["Daily mean temperature (degC)"],
+          "cdif:displayLabel": [
+            "Daily mean temperature (degC)"
+          ],
           "cdif:formatsInstanceVariable": {
             "@id": "ex:var/dailyMeanTemperature"
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -7469,6 +7758,9 @@ its own cdif:hasPhysicalMapping.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 3,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -7478,6 +7770,9 @@ its own cdif:hasPhysicalMapping.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 4,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -7504,6 +7799,9 @@ its own cdif:hasPhysicalMapping.
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/time",
           "cdif:physicalDataType": "int64",
           "cdif:formatsInstanceVariable": {
@@ -7511,6 +7809,9 @@ its own cdif:hasPhysicalMapping.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/measurements/tavg",
           "cdif:physicalDataType": "float64",
           "cdif:formatsInstanceVariable": {
@@ -7518,6 +7819,9 @@ its own cdif:hasPhysicalMapping.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/measurements/tmin",
           "cdif:physicalDataType": "float64",
           "cdif:formatsInstanceVariable": {
@@ -7525,6 +7829,9 @@ its own cdif:hasPhysicalMapping.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/measurements/tmax",
           "cdif:physicalDataType": "float64",
           "cdif:formatsInstanceVariable": {
@@ -7768,7 +8075,9 @@ its own cdif:hasPhysicalMapping.
         "@type": [
           "cdif:SubstantiveValueDomain"
         ],
-        "cdif:displayLabel": ["Air temperature in degrees Celsius"],
+        "cdif:displayLabel": [
+          "Air temperature in degrees Celsius"
+        ],
         "cdif:recommendedDataType": [
           "xsd:decimal"
         ],
@@ -7802,7 +8111,9 @@ its own cdif:hasPhysicalMapping.
           "@type": [
             "cdif:SentinelValueDomain"
           ],
-          "cdif:displayLabel": ["Missing-value codes for temperature"],
+          "cdif:displayLabel": [
+            "Missing-value codes for temperature"
+          ],
           "cdif:recommendedDataType": [
             "xsd:string"
           ],
@@ -7913,7 +8224,9 @@ its own cdif:hasPhysicalMapping.
         "@type": [
           "cdif:SubstantiveValueDomain"
         ],
-        "cdif:displayLabel": ["QC flag codes"],
+        "cdif:displayLabel": [
+          "QC flag codes"
+        ],
         "cdif:recommendedDataType": [
           "xsd:string"
         ],
@@ -8308,11 +8621,9 @@ its own cdif:hasPhysicalMapping.
         "dqv:QualityMeasurement"
       ],
       "@id": "ex:qm/completeness-2024",
-      "dqv:isMeasurementOf": [
-        {
-          "@id": "ex:metric/temporalCompleteness"
-        }
-      ],
+      "dqv:isMeasurementOf": {
+        "@id": "ex:metric/temporalCompleteness"
+      },
       "dqv:value": "0.998",
       "schema:description": "Fraction of expected daily observations present in 2024."
     }
@@ -8350,6 +8661,9 @@ its own cdif:hasPhysicalMapping.
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:format": "YYYY-MM-DD",
           "cdif:physicalDataType": "date",
@@ -8363,6 +8677,9 @@ its own cdif:hasPhysicalMapping.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -8385,6 +8702,9 @@ its own cdif:hasPhysicalMapping.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 2,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -8394,6 +8714,9 @@ its own cdif:hasPhysicalMapping.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 3,
           "cdif:format": "decimal",
           "cdif:physicalDataType": "float64",
@@ -8403,6 +8726,9 @@ its own cdif:hasPhysicalMapping.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 4,
           "cdif:format": "string",
           "cdif:physicalDataType": "string",
@@ -8429,6 +8755,9 @@ its own cdif:hasPhysicalMapping.
       ],
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/time",
           "cdif:physicalDataType": "int64",
           "cdif:formatsInstanceVariable": {
@@ -8436,6 +8765,9 @@ its own cdif:hasPhysicalMapping.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/measurements/tavg",
           "cdif:physicalDataType": "float64",
           "cdif:formatsInstanceVariable": {
@@ -8443,6 +8775,9 @@ its own cdif:hasPhysicalMapping.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/measurements/tmin",
           "cdif:physicalDataType": "float64",
           "cdif:formatsInstanceVariable": {
@@ -8450,6 +8785,9 @@ its own cdif:hasPhysicalMapping.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:locator": "/measurements/tmax",
           "cdif:physicalDataType": "float64",
           "cdif:formatsInstanceVariable": {
@@ -9066,7 +9404,8 @@ its own cdif:hasPhysicalMapping.
             spdx:checksumValue "9a4ee2f7ba1b3c1d5a6f7b0e2f3a4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d" ] ;
     cdif:delimiter "," ;
     cdif:hasHeader true ;
-    cdif:hasPhysicalMapping [ cdif:decimalPositions 1 ;
+    cdif:hasPhysicalMapping [ a cdif:TextMapping ;
+            cdif:decimalPositions 1 ;
             cdif:defaultDecimalSeparator "." ;
             cdif:defaultDigitGroupSeparator "," ;
             cdif:defaultValue "" ;
@@ -9082,24 +9421,28 @@ its own cdif:hasPhysicalMapping.
             cdif:numberPattern "#,##0.0" ;
             cdif:physicalDataType "float64" ;
             cdif:scale 1 ],
-        [ cdif:displayLabel "Observation date" ;
+        [ a cdif:TextMapping ;
+            cdif:displayLabel "Observation date" ;
             cdif:format "YYYY-MM-DD" ;
             cdif:formatsInstanceVariable <https://example.org/var/observationDate> ;
             cdif:index 0 ;
             cdif:isRequired true ;
             cdif:length 10 ;
             cdif:physicalDataType "date" ],
-        [ cdif:format "decimal" ;
+        [ a cdif:TextMapping ;
+            cdif:format "decimal" ;
             cdif:formatsInstanceVariable <https://example.org/var/dailyMaxTemperature> ;
             cdif:index 3 ;
             cdif:nullSequence "NA" ;
             cdif:physicalDataType "float64" ],
-        [ cdif:format "decimal" ;
+        [ a cdif:TextMapping ;
+            cdif:format "decimal" ;
             cdif:formatsInstanceVariable <https://example.org/var/dailyMinTemperature> ;
             cdif:index 2 ;
             cdif:nullSequence "NA" ;
             cdif:physicalDataType "float64" ],
-        [ cdif:format "string" ;
+        [ a cdif:TextMapping ;
+            cdif:format "string" ;
             cdif:formatsInstanceVariable <https://example.org/var/qcFlag> ;
             cdif:index 4 ;
             cdif:nullSequence "" ;
@@ -9115,16 +9458,20 @@ its own cdif:hasPhysicalMapping.
     schema1:description "Same observations packaged as a NetCDF-4 (HDF5) structured dataset; variables addressed by group/array path." ;
     schema1:encodingFormat "application/x-netcdf" ;
     schema1:name "airtemp-flg-2024.nc" ;
-    cdif:hasPhysicalMapping [ cdif:formatsInstanceVariable <https://example.org/var/dailyMaxTemperature> ;
+    cdif:hasPhysicalMapping [ a cdif:LocatorMapping ;
+            cdif:formatsInstanceVariable <https://example.org/var/dailyMaxTemperature> ;
             cdif:locator "/measurements/tmax" ;
             cdif:physicalDataType "float64" ],
-        [ cdif:formatsInstanceVariable <https://example.org/var/dailyMeanTemperature> ;
+        [ a cdif:LocatorMapping ;
+            cdif:formatsInstanceVariable <https://example.org/var/dailyMeanTemperature> ;
             cdif:locator "/measurements/tavg" ;
             cdif:physicalDataType "float64" ],
-        [ cdif:formatsInstanceVariable <https://example.org/var/dailyMinTemperature> ;
+        [ a cdif:LocatorMapping ;
+            cdif:formatsInstanceVariable <https://example.org/var/dailyMinTemperature> ;
             cdif:locator "/measurements/tmin" ;
             cdif:physicalDataType "float64" ],
-        [ cdif:formatsInstanceVariable <https://example.org/var/observationDate> ;
+        [ a cdif:LocatorMapping ;
+            cdif:formatsInstanceVariable <https://example.org/var/observationDate> ;
             cdif:locator "/time" ;
             cdif:physicalDataType "int64" ] .
 

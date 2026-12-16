@@ -395,6 +395,9 @@ contentSize), and full schema:subjectOf CatalogRecord.
       "cdif:trim": "Both",
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:physicalDataType": "String",
           "cdif:length": 20,
@@ -404,6 +407,9 @@ contentSize), and full schema:subjectOf CatalogRecord.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:physicalDataType": "Numeric",
           "cdif:format": "0.0",
@@ -416,6 +422,9 @@ contentSize), and full schema:subjectOf CatalogRecord.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 2,
           "cdif:physicalDataType": "Numeric",
           "cdif:format": "0.00",
@@ -431,6 +440,9 @@ contentSize), and full schema:subjectOf CatalogRecord.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 3,
           "cdif:physicalDataType": "Integer",
           "cdif:isRequired": false,
@@ -439,6 +451,9 @@ contentSize), and full schema:subjectOf CatalogRecord.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 4,
           "cdif:physicalDataType": "String",
           "cdif:isRequired": false,
@@ -463,6 +478,9 @@ contentSize), and full schema:subjectOf CatalogRecord.
       "schema:contentSize": "240.0 MB",
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:physicalDataType": "float32",
           "cdif:locator": "/measurements/seaWaterTemperature",
           "cdif:nullSequence": "NaN",
@@ -472,6 +490,9 @@ contentSize), and full schema:subjectOf CatalogRecord.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:physicalDataType": "float32",
           "cdif:locator": "/coordinates/depth",
           "cdif:isRequired": true,
@@ -721,6 +742,9 @@ contentSize), and full schema:subjectOf CatalogRecord.
       "cdif:trim": "Both",
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 0,
           "cdif:physicalDataType": "String",
           "cdif:length": 20,
@@ -730,6 +754,9 @@ contentSize), and full schema:subjectOf CatalogRecord.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 1,
           "cdif:physicalDataType": "Numeric",
           "cdif:format": "0.0",
@@ -742,6 +769,9 @@ contentSize), and full schema:subjectOf CatalogRecord.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 2,
           "cdif:physicalDataType": "Numeric",
           "cdif:format": "0.00",
@@ -757,6 +787,9 @@ contentSize), and full schema:subjectOf CatalogRecord.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 3,
           "cdif:physicalDataType": "Integer",
           "cdif:isRequired": false,
@@ -765,6 +798,9 @@ contentSize), and full schema:subjectOf CatalogRecord.
           }
         },
         {
+          "@type": [
+            "cdif:TextMapping"
+          ],
           "cdif:index": 4,
           "cdif:physicalDataType": "String",
           "cdif:isRequired": false,
@@ -789,6 +825,9 @@ contentSize), and full schema:subjectOf CatalogRecord.
       "schema:contentSize": "240.0 MB",
       "cdif:hasPhysicalMapping": [
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:physicalDataType": "float32",
           "cdif:locator": "/measurements/seaWaterTemperature",
           "cdif:nullSequence": "NaN",
@@ -798,6 +837,9 @@ contentSize), and full schema:subjectOf CatalogRecord.
           }
         },
         {
+          "@type": [
+            "cdif:LocatorMapping"
+          ],
           "cdif:physicalDataType": "float32",
           "cdif:locator": "/coordinates/depth",
           "cdif:isRequired": true,
@@ -833,28 +875,8 @@ contentSize), and full schema:subjectOf CatalogRecord.
             cdif:commentPrefix "#" ;
             cdif:delimiter "," ;
             cdif:hasHeader true ;
-            cdif:hasPhysicalMapping [ cdif:formatsInstanceVariable <https://example.org/dataset/oceanTemp2025/var/qcFlag> ;
-                    cdif:index 3 ;
-                    cdif:isRequired false ;
-                    cdif:physicalDataType "Integer" ],
-                [ cdif:formatsInstanceVariable <https://example.org/dataset/oceanTemp2025/var/sourceCruise> ;
-                    cdif:index 4 ;
-                    cdif:isRequired false ;
-                    cdif:physicalDataType "String" ],
-                [ cdif:formatsInstanceVariable <https://example.org/dataset/oceanTemp2025/var/stationId> ;
-                    cdif:index 0 ;
-                    cdif:isRequired true ;
-                    cdif:length 20 ;
-                    cdif:physicalDataType "String" ],
-                [ cdif:decimalPositions 1 ;
-                    cdif:format "0.0" ;
-                    cdif:formatsInstanceVariable <https://example.org/dataset/oceanTemp2025/var/measurementDepth> ;
-                    cdif:index 1 ;
-                    cdif:isRequired true ;
-                    cdif:nullSequence "-999.9" ;
-                    cdif:physicalDataType "Numeric" ;
-                    cdif:scale 1 ],
-                [ cdif:decimalPositions 2 ;
+            cdif:hasPhysicalMapping [ a cdif:TextMapping ;
+                    cdif:decimalPositions 2 ;
                     cdif:defaultValue "NaN" ;
                     cdif:format "0.00" ;
                     cdif:formatsInstanceVariable <https://example.org/dataset/oceanTemp2025/var/seaWaterTemp> ;
@@ -864,7 +886,32 @@ contentSize), and full schema:subjectOf CatalogRecord.
                     cdif:minimumLength 1 ;
                     cdif:nullSequence "-999.99" ;
                     cdif:physicalDataType "Numeric" ;
-                    cdif:scale 2 ] ;
+                    cdif:scale 2 ],
+                [ a cdif:TextMapping ;
+                    cdif:formatsInstanceVariable <https://example.org/dataset/oceanTemp2025/var/qcFlag> ;
+                    cdif:index 3 ;
+                    cdif:isRequired false ;
+                    cdif:physicalDataType "Integer" ],
+                [ a cdif:TextMapping ;
+                    cdif:formatsInstanceVariable <https://example.org/dataset/oceanTemp2025/var/sourceCruise> ;
+                    cdif:index 4 ;
+                    cdif:isRequired false ;
+                    cdif:physicalDataType "String" ],
+                [ a cdif:TextMapping ;
+                    cdif:formatsInstanceVariable <https://example.org/dataset/oceanTemp2025/var/stationId> ;
+                    cdif:index 0 ;
+                    cdif:isRequired true ;
+                    cdif:length 20 ;
+                    cdif:physicalDataType "String" ],
+                [ a cdif:TextMapping ;
+                    cdif:decimalPositions 1 ;
+                    cdif:format "0.0" ;
+                    cdif:formatsInstanceVariable <https://example.org/dataset/oceanTemp2025/var/measurementDepth> ;
+                    cdif:index 1 ;
+                    cdif:isRequired true ;
+                    cdif:nullSequence "-999.9" ;
+                    cdif:physicalDataType "Numeric" ;
+                    cdif:scale 1 ] ;
             cdif:headerRowCount 1 ;
             cdif:isDelimited true ;
             cdif:quoteCharacter "\"" ;
@@ -879,14 +926,16 @@ contentSize), and full schema:subjectOf CatalogRecord.
             schema1:encodingFormat "application/x-netcdf" ;
             schema1:name "Ocean temperature NetCDF cube" ;
             cdif:characterSet "UTF-8" ;
-            cdif:hasPhysicalMapping [ cdif:formatsInstanceVariable <https://example.org/dataset/oceanTemp2025/var/seaWaterTemp> ;
+            cdif:hasPhysicalMapping [ a cdif:LocatorMapping ;
+                    cdif:formatsInstanceVariable <https://example.org/dataset/oceanTemp2025/var/measurementDepth> ;
+                    cdif:isRequired true ;
+                    cdif:locator "/coordinates/depth" ;
+                    cdif:physicalDataType "float32" ],
+                [ a cdif:LocatorMapping ;
+                    cdif:formatsInstanceVariable <https://example.org/dataset/oceanTemp2025/var/seaWaterTemp> ;
                     cdif:isRequired true ;
                     cdif:locator "/measurements/seaWaterTemperature" ;
                     cdif:nullSequence "NaN" ;
-                    cdif:physicalDataType "float32" ],
-                [ cdif:formatsInstanceVariable <https://example.org/dataset/oceanTemp2025/var/measurementDepth> ;
-                    cdif:isRequired true ;
-                    cdif:locator "/coordinates/depth" ;
                     cdif:physicalDataType "float32" ] ] ;
     schema1:identifier "https://doi.org/10.1234/ocean-temp-2025" ;
     schema1:license "https://creativecommons.org/licenses/by/4.0/" ;

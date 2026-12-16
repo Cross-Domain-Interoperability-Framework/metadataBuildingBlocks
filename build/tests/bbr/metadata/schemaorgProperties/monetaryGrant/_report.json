@@ -401,6 +401,384 @@
     },
     {
       "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/schemaorgProperties/monetaryGrant/tests/type-fail.json",
+        "url": "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/_sources/schemaorgProperties/monetaryGrant/tests/type-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using type-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "type-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD type-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "type-fail.ttl",
+              "size": 7,
+              "isError": false,
+              "message": "Output Turtle type-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "'@type' is a required property",
+              "isError": true,
+              "message": "ValidationError: '@type' is a required property\n\nFailed validating 'required' in schema:\n    {'$schema': 'https://json-schema.org/draft/2020-12/schema',\n     'description': 'Funding acknowledgement properties, profile of '\n                    'schema.org/MonetaryGrant',\n     'type': 'object',\n     'properties': {'@id': {'type': 'string',\n                            'description': 'URI identifier for this '\n                                           'funding record'},\n                    '@type': {'default': ['schema:MonetaryGrant'],\n                              'type': 'array',\n                              'items': {'type': 'string'},\n                              'contains': {'const': 'schema:MonetaryGrant'},\n                              'minItems': 1},\n                    'schema:identifier': {'description': 'identifier for a '\n                                                         'particular '\n                                                         'grant: a '\n                                                         'PropertyValue, '\n                                                         'or a plain '\n                                                         'string (a URI or '\n                                                         'a grant number), '\n                                                         'as on Dataset, '\n                                                         'Person and '\n                                                         'Organization.',\n                                          'anyOf': [{'$ref': '#/$defs/Identifier'},\n                                                    {'type': 'string'}],\n                                          'x-jsonld-id': 'http://schema.org/identifier'},\n                    'schema:description': {'type': 'string',\n                                           'description': 'description of '\n                                                          'the funding or '\n                                                          'grant',\n                                           'x-jsonld-id': 'http://schema.org/description'},\n                    'schema:name': {'type': 'string',\n                                    'description': 'title of the grant',\n                                    'x-jsonld-id': 'http://schema.org/name'},\n                    'schema:funder': {'anyOf': [{'description': 'a '\n                                                                'identifier '\n                                                                'for an '\n                                                                'agent '\n                                                                'defined '\n                                                                'in this '\n                                                                'metadata, '\n                                                                'or '\n                                                                'externally; '\n                                                                'must be '\n                                                                'dereferenceable',\n                                                 '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},\n                                                {'$ref': '#/$defs/Person'},\n                                                {'$ref': '#/$defs/Organization'}],\n                                      'x-jsonld-id': 'http://schema.org/funder'}},\n     'required': ['@type'],\n     'anyOf': [{'required': ['schema:funder']},\n               {'required': ['schema:identifier']},\n               {'required': ['schema:name']}],\n     '$defs': {'Person': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml'},\n               'Organization': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml'},\n               'Identifier': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml'}},\n     'x-jsonld-prefixes': {'schema': 'http://schema.org/'},\n     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.schemaorgProperties.monetaryGrant',\n                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2026-12-16'},\n     '$id': 'file:///github/workspace/build/annotated/bbr/metadata/schemaorgProperties/monetaryGrant/schema.yaml'}\n\nOn instance:\n    {'@context': {'schema': 'http://schema.org/',\n                  'ex': 'https://example.org/',\n                  'xsd': 'http://www.w3.org/2001/XMLSchema#'},\n     'schema:identifier': {'@type': ['schema:PropertyValue'],\n                           'schema:propertyID': 'NSF award number',\n                           'schema:value': '2227407',\n                           'schema:url': 'https://www.nsf.gov/awardsearch/showAward?AWD_ID=2227407'},\n     'schema:name': 'Big Bucks for Research',\n     'schema:funder': {'@id': 'https://ror.org/021nxhr62'}}"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/monetaryGrant/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/monetaryGrant/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/monetaryGrant/rules.shacl",
+              "focusNodes": {
+                "_:cb168a299d312ba8bex0": {
+                  "nodes": []
+                },
+                "_:cb168a299d312ba8bex11": {
+                  "nodes": []
+                },
+                "_:cb168a299d312ba8bex1": {
+                  "nodes": []
+                },
+                "_:cb168a299d312ba8bex2": {
+                  "nodes": []
+                },
+                "_:cb168a299d312ba8bex3": {
+                  "nodes": []
+                },
+                "_:cb168a299d312ba8bex4": {
+                  "nodes": []
+                },
+                "_:cb168a299d312ba8bex5": {
+                  "nodes": []
+                },
+                "_:cb168a299d312ba8bex6": {
+                  "nodes": []
+                },
+                "_:cb168a299d312ba8bex7": {
+                  "nodes": []
+                },
+                "_:cb168a299d312ba8bex8": {
+                  "nodes": []
+                },
+                "cdifd:fundingShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:fundingShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:fundingShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/monetaryGrant/rules.shacl:\n - Shape _:cb168a299d312ba8bex0: *none*\n - Shape _:cb168a299d312ba8bex11: *none*\n - Shape _:cb168a299d312ba8bex1: *none*\n - Shape _:cb168a299d312ba8bex2: *none*\n - Shape _:cb168a299d312ba8bex3: *none*\n - Shape _:cb168a299d312ba8bex4: *none*\n - Shape _:cb168a299d312ba8bex5: *none*\n - Shape _:cb168a299d312ba8bex6: *none*\n - Shape _:cb168a299d312ba8bex7: *none*\n - Shape _:cb168a299d312ba8bex8: *none*\n - Shape cdifd:fundingShape/sh:or/rdf:first: *none*\n - Shape cdifd:fundingShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:fundingShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/identifier/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/identifier/rules.shacl",
+              "focusNodes": {
+                "_:cb79bfa50ec4f98ec2x0": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x12": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x14": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x16": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x1": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x28": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x29": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x4": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x5": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x6": {
+                  "nodes": []
+                },
+                "_:cb79bfa50ec4f98ec2x7": {
+                  "nodes": []
+                },
+                "cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:AdditionalTypeUriShouldBeIRIShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFIdentifierTypeTermShape": {
+                  "nodes": []
+                },
+                "cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:PropertyIDUriShouldBeIRIShape": {
+                  "nodes": [
+                    "NSF award number"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:\n - Shape _:cb79bfa50ec4f98ec2x0: *none*\n - Shape _:cb79bfa50ec4f98ec2x12: *none*\n - Shape _:cb79bfa50ec4f98ec2x14: *none*\n - Shape _:cb79bfa50ec4f98ec2x16: *none*\n - Shape _:cb79bfa50ec4f98ec2x1: *none*\n - Shape _:cb79bfa50ec4f98ec2x28: *none*\n - Shape _:cb79bfa50ec4f98ec2x29: *none*\n - Shape _:cb79bfa50ec4f98ec2x4: *none*\n - Shape _:cb79bfa50ec4f98ec2x5: *none*\n - Shape _:cb79bfa50ec4f98ec2x6: *none*\n - Shape _:cb79bfa50ec4f98ec2x7: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierShape: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFIdentifierTypeTermShape: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:PropertyIDUriShouldBeIRIShape: NSF award number\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/organization/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/organization/rules.shacl",
+              "focusNodes": {
+                "cdifd:CDIFOrganizationShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFOrganizationShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/organization/rules.shacl:\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFOrganizationShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/definedTerm/rules.shacl",
+              "focusNodes": {
+                "_:cbdda60e0f4ba24324x0": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x10": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x12": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x1": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x2": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x3": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x5": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x7": {
+                  "nodes": []
+                },
+                "_:cbdda60e0f4ba24324x9": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFDefinedTermShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:\n - Shape _:cbdda60e0f4ba24324x0: *none*\n - Shape _:cbdda60e0f4ba24324x10: *none*\n - Shape _:cbdda60e0f4ba24324x12: *none*\n - Shape _:cbdda60e0f4ba24324x1: *none*\n - Shape _:cbdda60e0f4ba24324x2: *none*\n - Shape _:cbdda60e0f4ba24324x3: *none*\n - Shape _:cbdda60e0f4ba24324x5: *none*\n - Shape _:cbdda60e0f4ba24324x7: *none*\n - Shape _:cbdda60e0f4ba24324x9: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFDefinedTermShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/skosProperties/skosConcept/rules.shacl",
+              "focusNodes": {
+                "_:cbe1526ea59371c7e7x0": {
+                  "nodes": []
+                },
+                "cdifd:ConceptShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:ConceptShape": {
+                  "nodes": []
+                },
+                "cdifd:conceptBroaderNotSelfShape": {
+                  "nodes": []
+                },
+                "cdifd:prefLabelUniqueLangShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:\n - Shape _:cbe1526ea59371c7e7x0: *none*\n - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:ConceptShape: *none*\n - Shape cdifd:conceptBroaderNotSelfShape: *none*\n - Shape cdifd:prefLabelUniqueLangShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/schemaorgProperties/person/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/schemaorgProperties/person/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/schemaorgProperties/person/rules.shacl",
+              "focusNodes": {
+                "_:cb213ae4b22fa70c61x10": {
+                  "nodes": []
+                },
+                "_:cb213ae4b22fa70c61x5": {
+                  "nodes": []
+                },
+                "_:cb213ae4b22fa70c61x8": {
+                  "nodes": []
+                },
+                "cdifd:CDIFContactPointShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFContactPointShape": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:CDIFPersonShape": {
+                  "nodes": []
+                },
+                "cdifd:affiliationProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:contactPointProperty/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "cdifd:maintainerOrProviderContactPointShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/schemaorgProperties/person/rules.shacl:\n - Shape _:cb213ae4b22fa70c61x10: *none*\n - Shape _:cb213ae4b22fa70c61x5: *none*\n - Shape _:cb213ae4b22fa70c61x8: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFContactPointShape: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:CDIFPersonShape: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:first: *none*\n - Shape cdifd:affiliationProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:first: *none*\n - Shape cdifd:contactPointProperty/sh:or/rdf:rest/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape/sh:property/sh:or/rdf:first: *none*\n - Shape cdifd:maintainerOrProviderContactPointShape: *none*\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
         "type": "EXAMPLE",
         "requireFail": false,
         "filename": "build/tests/bbr/metadata/schemaorgProperties/monetaryGrant/example_1_1.json",
@@ -1146,8 +1524,8 @@
   "globalErrors": {},
   "hasWarnings": false,
   "counts": {
-    "total": 3,
-    "passed": 3,
+    "total": 4,
+    "passed": 4,
     "failed": 0
   }
 }

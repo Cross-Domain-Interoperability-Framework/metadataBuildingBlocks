@@ -1,0 +1,177 @@
+Validation report for cdif.bbr.metadata.cdifDataType.cdifOpenApi - CDIF OpenAPI WebAPI distribution
+=== General ===
+Test was expected to fail and it did.
+=== End General ===
+
+=== Files ===
+Using target-fail.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD target-fail.jsonld created
+Output Turtle target-fail.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: '@type' is a required property
+
+Failed validating 'required' in schema['properties']['schema:potentialAction']['items']['properties']['schema:target']:
+    {'type': 'object',
+     'description': 'endpoint URL template, HTTP method, and the '
+                    'OpenAPI-shaped parameters, request body, and '
+                    'responses for the operation.',
+     'properties': {'@type': {'type': 'array',
+                              'items': {'type': 'string'},
+                              'contains': {'const': 'schema:EntryPoint'},
+                              'minItems': 1,
+                              'default': ['schema:EntryPoint']},
+                    'schema:urlTemplate': {'type': 'string',
+                                           'description': 'full URL '
+                                                          'template (RFC '
+                                                          '6570) for '
+                                                          'invoking the '
+                                                          'operation; '
+                                                          'concatenation '
+                                                          'of the OpenAPI '
+                                                          'server URL and '
+                                                          'the path. '
+                                                          'Parameters are '
+                                                          'enclosed in '
+                                                          'curly braces '
+                                                          '{..} and MUST '
+                                                          'be documented '
+                                                          'in '
+                                                          'oas:parameters.',
+                                           'x-jsonld-id': 'http://schema.org/urlTemplate'},
+                    'schema:httpMethod': {'type': 'array',
+                                          'description': 'HTTP method for '
+                                                         'the operation. '
+                                                         'Default GET.',
+                                          'items': {'type': 'string',
+                                                    'enum': ['GET',
+                                                             'PUT',
+                                                             'POST',
+                                                             'PATCH',
+                                                             'DELETE',
+                                                             'HEAD',
+                                                             'OPTIONS',
+                                                             'TRACE',
+                                                             'QUERY']},
+                                          'default': ['GET'],
+                                          'x-jsonld-id': 'http://schema.org/httpMethod'},
+                    'oas:parameters': {'type': 'array',
+                                       'description': 'query, path, '
+                                                      'header, or cookie '
+                                                      'parameters accepted '
+                                                      'by the operation. '
+                                                      'Maps OpenAPI '
+                                                      'Parameter Object.',
+                                       'items': {'$ref': '#/$defs/Parameter'},
+                                       'x-jsonld-id': 'https://spec.openapis.org/oas/3.1#parameters'},
+                    'oas:requestBody': {'description': 'request body for '
+                                                       'the operation '
+                                                       '(typically '
+                                                       'POST/PUT/PATCH). '
+                                                       'Maps OpenAPI '
+                                                       'Request Body '
+                                                       'Object.',
+                                        '$ref': '#/$defs/RequestBody',
+                                        'x-jsonld-id': 'https://spec.openapis.org/oas/3.1#requestBody'},
+                    'oas:response': {'type': 'array',
+                                     'description': 'possible responses '
+                                                    'returned by the '
+                                                    'operation. Maps '
+                                                    'OpenAPI Responses '
+                                                    'Object; each item '
+                                                    'carries an explicit '
+                                                    'oas:code rather than '
+                                                    'using the HTTP code '
+                                                    'as a map key.',
+                                     'minItems': 1,
+                                     'items': {'$ref': '#/$defs/Response'},
+                                     'x-jsonld-id': 'https://spec.openapis.org/oas/3.1#response'}},
+     'required': ['@type', 'schema:urlTemplate', 'oas:response']}
+
+On instance['schema:potentialAction'][0]['schema:target']:
+    {'schema:urlTemplate': 'https://example.org/api/search?q={query}',
+     'schema:httpMethod': ['GET'],
+     'oas:response': [{'oas:code': '200',
+                       'schema:description': 'Successful response.',
+                       'oas:content': [{'schema:encodingFormat': ['application/json']}]}]}
+=== End JSON Schema ===
+
+=== SHACL ===
+Validation result for _sources/cdifDataType/cdifOpenApi/rules.shacl: no results
+Focus nodes for _sources/cdifDataType/cdifOpenApi/rules.shacl:
+ - Shape cdifd:oasMediaTypeNode: _:cb6a07566e0d3863d0x3
+ - Shape cdifd:oasParameterNode: *none*
+ - Shape cdifd:oasRequestBodyNode: *none*
+ - Shape cdifd:oasResponseNode: <https://example.org/api/minimal>/schema1:potentialAction/schema1:target/oas:response
+
+Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:
+ - Shape _:cbdda60e0f4ba24324x0: *none*
+ - Shape _:cbdda60e0f4ba24324x10: *none*
+ - Shape _:cbdda60e0f4ba24324x12: *none*
+ - Shape _:cbdda60e0f4ba24324x1: *none*
+ - Shape _:cbdda60e0f4ba24324x2: *none*
+ - Shape _:cbdda60e0f4ba24324x3: *none*
+ - Shape _:cbdda60e0f4ba24324x5: *none*
+ - Shape _:cbdda60e0f4ba24324x7: *none*
+ - Shape _:cbdda60e0f4ba24324x9: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape: *none*
+
+Validation result for _sources/schemaorgProperties/identifier/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:
+ - Shape _:cb79bfa50ec4f98ec2x0: *none*
+ - Shape _:cb79bfa50ec4f98ec2x12: *none*
+ - Shape _:cb79bfa50ec4f98ec2x14: *none*
+ - Shape _:cb79bfa50ec4f98ec2x16: *none*
+ - Shape _:cb79bfa50ec4f98ec2x1: *none*
+ - Shape _:cb79bfa50ec4f98ec2x28: *none*
+ - Shape _:cb79bfa50ec4f98ec2x29: *none*
+ - Shape _:cb79bfa50ec4f98ec2x4: *none*
+ - Shape _:cb79bfa50ec4f98ec2x5: *none*
+ - Shape _:cb79bfa50ec4f98ec2x6: *none*
+ - Shape _:cb79bfa50ec4f98ec2x7: *none*
+ - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*
+ - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierShape: *none*
+ - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierTypeTermShape: *none*
+ - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*
+ - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:PropertyIDUriShouldBeIRIShape: *none*
+
+Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results
+Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:
+ - Shape _:cbe1526ea59371c7e7x0: *none*
+ - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:ConceptShape: *none*
+ - Shape cdifd:conceptBroaderNotSelfShape: *none*
+ - Shape cdifd:prefLabelUniqueLangShape: *none*
+
+Validation result for _sources/schemaorgProperties/labeledLink/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:
+ - Shape _:cbc02110ce702f2f15x0: *none*
+ - Shape _:cbc02110ce702f2f15x1: *none*
+ - Shape _:cbc02110ce702f2f15x3: *none*
+ - Shape _:cbc02110ce702f2f15x4: *none*
+ - Shape _:cbc02110ce702f2f15x5: *none*
+ - Shape cdifd:CDIFLabeledLinkShape: *none*
+ - Shape cdifd:CDIFLabeledLinkTypeShape: *none*
+ - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*
+ - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFRelationShape: *none*
+
+=== End SHACL ===
+

@@ -29,6 +29,7 @@ its type: a physical mapping, here locating one variable by path.
   "@type": ["cdi:StructuredDataSet"],
   "cdif:hasPhysicalMapping": [
     {
+      "@type": ["cdif:LocatorMapping"],
       "cdif:formatsInstanceVariable": { "@id": "ex:var-temperature" },
       "cdif:locator": "/temperature"
     }
@@ -57,6 +58,9 @@ its type: a physical mapping, here locating one variable by path.
   ],
   "cdif:hasPhysicalMapping": [
     {
+      "@type": [
+        "cdif:LocatorMapping"
+      ],
       "cdif:formatsInstanceVariable": {
         "@id": "ex:var-temperature"
       },
@@ -73,7 +77,8 @@ its type: a physical mapping, here locating one variable by path.
 @prefix ex: <https://example.org/> .
 
 [] a cdi:StructuredDataSet ;
-    cdif:hasPhysicalMapping [ cdif:formatsInstanceVariable ex:var-temperature ;
+    cdif:hasPhysicalMapping [ a cdif:LocatorMapping ;
+            cdif:formatsInstanceVariable ex:var-temperature ;
             cdif:locator "/temperature" ] .
 
 
@@ -95,6 +100,7 @@ use cdif:locator HDF5-style paths for each variable.
     "@type": ["cdi:StructuredDataSet"],
     "cdif:hasPhysicalMapping": [
         {
+            "@type": ["cdif:LocatorMapping"],
             "cdif:index": 0,
             "cdif:format": "float64",
             "cdif:physicalDataType": "Numeric",
@@ -104,6 +110,7 @@ use cdif:locator HDF5-style paths for each variable.
             "cdif:locator": "/temperature[*][*]"
         },
         {
+            "@type": ["cdif:LocatorMapping"],
             "cdif:index": 1,
             "cdif:format": "float64",
             "cdif:physicalDataType": "Numeric",
@@ -138,6 +145,9 @@ use cdif:locator HDF5-style paths for each variable.
   ],
   "cdif:hasPhysicalMapping": [
     {
+      "@type": [
+        "cdif:LocatorMapping"
+      ],
       "cdif:index": 0,
       "cdif:format": "float64",
       "cdif:physicalDataType": "Numeric",
@@ -147,6 +157,9 @@ use cdif:locator HDF5-style paths for each variable.
       "cdif:locator": "/temperature[*][*]"
     },
     {
+      "@type": [
+        "cdif:LocatorMapping"
+      ],
       "cdif:index": 1,
       "cdif:format": "float64",
       "cdif:physicalDataType": "Numeric",
@@ -167,12 +180,14 @@ use cdif:locator HDF5-style paths for each variable.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 [] a cdi:StructuredDataSet ;
-    cdif:hasPhysicalMapping [ cdif:format "float64" ;
+    cdif:hasPhysicalMapping [ a cdif:LocatorMapping ;
+            cdif:format "float64" ;
             cdif:formatsInstanceVariable ex:var-pressure ;
             cdif:index 1 ;
             cdif:locator "/pressure[*][*]" ;
             cdif:physicalDataType "Numeric" ],
-        [ cdif:format "float64" ;
+        [ a cdif:LocatorMapping ;
+            cdif:format "float64" ;
             cdif:formatsInstanceVariable ex:var-temperature ;
             cdif:index 0 ;
             cdif:locator "/temperature[*][*]" ;

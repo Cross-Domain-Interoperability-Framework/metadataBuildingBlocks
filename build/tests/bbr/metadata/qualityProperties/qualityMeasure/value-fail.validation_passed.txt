@@ -26,9 +26,8 @@ Failed validating 'required' in schema:
                     'dqv:isMeasurementOf': {'description': 'specify the '
                                                            'quality '
                                                            'measure that '
-                                                           'is reported. '
-                                                           'An array; each '
-                                                           'item is a '
+                                                           'is reported: '
+                                                           'ONE value -- a '
                                                            'name, an ID '
                                                            'ref, a Defined '
                                                            'Term or an '
@@ -36,10 +35,25 @@ Failed validating 'required' in schema:
                                                            'skos:Concept '
                                                            '(the shared '
                                                            'cdifConceptOrTermOrString '
-                                                           'union)',
-                                            'type': 'array',
-                                            'minItems': 1,
-                                            'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml'}},
+                                                           'union). A '
+                                                           'quality '
+                                                           'measurement '
+                                                           'reports the '
+                                                           'result of ONE '
+                                                           'measure, which '
+                                                           'is what pairs '
+                                                           'it with the '
+                                                           'single '
+                                                           'dqv:value '
+                                                           'below -- two '
+                                                           'measures in '
+                                                           'one '
+                                                           'measurement '
+                                                           'would leave '
+                                                           'the result '
+                                                           'ambiguous '
+                                                           'between them.',
+                                            '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml'},
                     'dqv:value': {'description': 'The reported result of '
                                                  'the quality measure: a '
                                                  'string, or an @id '
@@ -49,9 +63,10 @@ Failed validating 'required' in schema:
                                                  'a result taken from a '
                                                  'vocabulary (the shared '
                                                  'cdifConceptOrTermOrString '
-                                                 'union). Not a number. '
-                                                 'The measure itself is '
-                                                 'identified in '
+                                                 'union since 2026-12-14). '
+                                                 'Not a number (review '
+                                                 'S49). The measure itself '
+                                                 'is identified in '
                                                  'dqv:isMeasurementOf.',
                                   '$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml'}},
      'required': ['@type', 'dqv:isMeasurementOf', 'dqv:value'],
@@ -64,11 +79,11 @@ Failed validating 'required' in schema:
 
 On instance:
     {'@type': ['dqv:QualityMeasurement'],
-     'dqv:isMeasurementOf': [{'@type': ['schema:DefinedTerm'],
-                              'schema:name': 'Positional Accuracy',
-                              'schema:identifier': 'https://standards.iso.org/iso/19157/qualityMeasure/28',
-                              'schema:inDefinedTermSet': 'https://standards.iso.org/iso/19157',
-                              'schema:termCode': 'DQ_AbsoluteExternalPositionalAccuracy'}]}
+     'dqv:isMeasurementOf': {'@type': ['schema:DefinedTerm'],
+                             'schema:name': 'Positional Accuracy',
+                             'schema:identifier': 'https://standards.iso.org/iso/19157/qualityMeasure/28',
+                             'schema:inDefinedTermSet': 'https://standards.iso.org/iso/19157',
+                             'schema:termCode': 'DQ_AbsoluteExternalPositionalAccuracy'}}
 === End JSON Schema ===
 
 === SHACL ===

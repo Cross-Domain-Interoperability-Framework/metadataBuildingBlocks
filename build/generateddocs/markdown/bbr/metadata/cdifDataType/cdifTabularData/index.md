@@ -62,6 +62,9 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdif:isDelimited
   ],
   "cdif:hasPhysicalMapping": [
     {
+      "@type": [
+        "cdif:TextMapping"
+      ],
       "cdif:index": 0,
       "cdif:physicalDataType": "String",
       "cdif:formatsInstanceVariable": {
@@ -69,6 +72,9 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdif:isDelimited
       }
     },
     {
+      "@type": [
+        "cdif:TextMapping"
+      ],
       "cdif:index": 1,
       "cdif:format": "float64",
       "cdif:physicalDataType": "Numeric",
@@ -136,6 +142,9 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdif:isDelimited
   ],
   "cdif:hasPhysicalMapping": [
     {
+      "@type": [
+        "cdif:TextMapping"
+      ],
       "cdif:index": 0,
       "cdif:physicalDataType": "String",
       "cdif:formatsInstanceVariable": {
@@ -143,6 +152,9 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdif:isDelimited
       }
     },
     {
+      "@type": [
+        "cdif:TextMapping"
+      ],
       "cdif:index": 1,
       "cdif:format": "float64",
       "cdif:physicalDataType": "Numeric",
@@ -175,11 +187,13 @@ Bare cdi:TabularTextDataSet + schema:Dataset typing with cdif:isDelimited
     cdif:commentPrefix "#" ;
     cdif:delimiter "," ;
     cdif:hasHeader true ;
-    cdif:hasPhysicalMapping [ cdif:format "float64" ;
+    cdif:hasPhysicalMapping [ a cdif:TextMapping ;
+            cdif:format "float64" ;
             cdif:formatsInstanceVariable ex:var-temperature ;
             cdif:index 1 ;
             cdif:physicalDataType "Numeric" ],
-        [ cdif:formatsInstanceVariable ex:var-station-id ;
+        [ a cdif:TextMapping ;
+            cdif:formatsInstanceVariable ex:var-station-id ;
             cdif:index 0 ;
             cdif:physicalDataType "String" ] ;
     cdif:headerRowCount 1 ;
@@ -256,6 +270,9 @@ and three physical-mapping entries.
   ],
   "cdif:hasPhysicalMapping": [
     {
+      "@type": [
+        "cdif:TextMapping"
+      ],
       "cdif:index": 0,
       "cdif:physicalDataType": "String",
       "cdif:length": 16,
@@ -265,6 +282,9 @@ and three physical-mapping entries.
       }
     },
     {
+      "@type": [
+        "cdif:TextMapping"
+      ],
       "cdif:index": 1,
       "cdif:format": "YYYY-MM-DD",
       "cdif:physicalDataType": "Date",
@@ -274,6 +294,9 @@ and three physical-mapping entries.
       }
     },
     {
+      "@type": [
+        "cdif:TextMapping"
+      ],
       "cdif:index": 2,
       "cdif:format": "#,##0.00",
       "cdif:physicalDataType": "Numeric",
@@ -358,6 +381,9 @@ and three physical-mapping entries.
   ],
   "cdif:hasPhysicalMapping": [
     {
+      "@type": [
+        "cdif:TextMapping"
+      ],
       "cdif:index": 0,
       "cdif:physicalDataType": "String",
       "cdif:length": 16,
@@ -367,6 +393,9 @@ and three physical-mapping entries.
       }
     },
     {
+      "@type": [
+        "cdif:TextMapping"
+      ],
       "cdif:index": 1,
       "cdif:format": "YYYY-MM-DD",
       "cdif:physicalDataType": "Date",
@@ -376,6 +405,9 @@ and three physical-mapping entries.
       }
     },
     {
+      "@type": [
+        "cdif:TextMapping"
+      ],
       "cdif:index": 2,
       "cdif:format": "#,##0.00",
       "cdif:physicalDataType": "Numeric",
@@ -413,19 +445,22 @@ and three physical-mapping entries.
     cdif:delimiter "," ;
     cdif:escapeCharacter "\"" ;
     cdif:hasHeader true ;
-    cdif:hasPhysicalMapping [ cdif:decimalPositions 2 ;
+    cdif:hasPhysicalMapping [ a cdif:TextMapping ;
+            cdif:decimalPositions 2 ;
             cdif:format "#,##0.00" ;
             cdif:formatsInstanceVariable ex:var-temperature ;
             cdif:index 2 ;
             cdif:length 12 ;
             cdif:physicalDataType "Numeric" ;
             cdif:scale 1 ],
-        [ cdif:format "YYYY-MM-DD" ;
+        [ a cdif:TextMapping ;
+            cdif:format "YYYY-MM-DD" ;
             cdif:formatsInstanceVariable ex:var-date ;
             cdif:index 1 ;
             cdif:nullSequence "NA" ;
             cdif:physicalDataType "Date" ],
-        [ cdif:formatsInstanceVariable ex:var-station-id ;
+        [ a cdif:TextMapping ;
+            cdif:formatsInstanceVariable ex:var-station-id ;
             cdif:index 0 ;
             cdif:isRequired true ;
             cdif:length 16 ;

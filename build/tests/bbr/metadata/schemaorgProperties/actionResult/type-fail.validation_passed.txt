@@ -1,0 +1,89 @@
+Validation report for cdif.bbr.metadata.schemaorgProperties.actionResult - Action result properties
+=== General ===
+Test was expected to fail and it did.
+=== End General ===
+
+=== Files ===
+Using type-fail.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD type-fail.jsonld created
+Output Turtle type-fail.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: '@type' is a required property
+
+Failed validating 'required' in schema:
+    {'$schema': 'https://json-schema.org/draft/2020-12/schema',
+     'title': 'Action result',
+     'description': 'The result of a schema:Action invoked on a '
+                    'schema:WebAPI distribution - documents the '
+                    'serialization/format of the data the service returns. '
+                    'Typed as schema:DataDownload but, unlike a file '
+                    'distribution, an action result has no '
+                    'contentUrl/contentSize because the response is '
+                    'generated per request (its size depends on the '
+                    'request). Profiles may extend this result; e.g. the '
+                    'CDIF Data Description profile adds '
+                    'cdif:hasPhysicalMapping and cdif:characterSet.',
+     'type': 'object',
+     'properties': {'@type': {'type': 'array',
+                              'description': 'Type of result object. '
+                                             'Typically '
+                                             'schema:DataDownload, but may '
+                                             'include additional types.',
+                              'items': {'type': 'string'},
+                              'contains': {'const': 'schema:DataDownload'},
+                              'minItems': 1},
+                    'schema:name': {'type': 'string',
+                                    'description': 'text label for the '
+                                                   'result/response '
+                                                   'format.',
+                                    'x-jsonld-id': 'http://schema.org/name'},
+                    'schema:description': {'type': 'string',
+                                           'description': 'description of '
+                                                          'the '
+                                                          'result/response '
+                                                          'representation.',
+                                           'x-jsonld-id': 'http://schema.org/description'},
+                    'schema:encodingFormat': {'type': 'array',
+                                              'description': 'MIME type(s) '
+                                                             'of the '
+                                                             'response '
+                                                             'serialization.',
+                                              'items': {'type': 'string'},
+                                              'x-jsonld-id': 'http://schema.org/encodingFormat'},
+                    'dcterms:conformsTo': {'type': 'array',
+                                           'description': 'identifier(s) '
+                                                          'for a standard '
+                                                          'or '
+                                                          'specification '
+                                                          'the response '
+                                                          'conforms to.',
+                                           'items': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                           'x-jsonld-id': 'http://purl.org/dc/terms/conformsTo'}},
+     'required': ['@type'],
+     'x-jsonld-prefixes': {'schema': 'http://schema.org/',
+                           'dcterms': 'http://purl.org/dc/terms/',
+                           'cdif': 'https://w3id.org/cdif/'},
+     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.schemaorgProperties.actionResult',
+                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',
+                            'version': '0.1',
+                            'dateOfLastChange': '2026-12-16'},
+     '$id': 'file:///github/workspace/build/annotated/bbr/metadata/schemaorgProperties/actionResult/schema.yaml'}
+
+On instance:
+    {'@context': {'schema': 'http://schema.org/',
+                  'dcterms': 'http://purl.org/dc/terms/',
+                  'ex': 'https://example.org/'},
+     'schema:name': 'Query result (CSV)',
+     'schema:description': 'Per-request CSV representation returned by the '
+                           'dataset query API. The response is generated '
+                           'per request, so it carries no contentUrl or '
+                           'contentSize.',
+     'schema:encodingFormat': ['text/csv'],
+     'dcterms:conformsTo': [{'@id': 'https://example.org/schema/query-result'}]}
+=== End JSON Schema ===
+

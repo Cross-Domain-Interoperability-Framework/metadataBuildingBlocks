@@ -873,6 +873,7 @@ $defs:
         $ref: '#/$defs/EntryPoint'
         x-jsonld-id: http://schema.org/target
     required:
+    - '@type'
     - schema:name
     - schema:target
   EntryPoint:
@@ -935,6 +936,7 @@ $defs:
           $ref: '#/$defs/Response'
         x-jsonld-id: https://spec.openapis.org/oas/3.1#response
     required:
+    - '@type'
     - schema:urlTemplate
     - oas:response
   Parameter:

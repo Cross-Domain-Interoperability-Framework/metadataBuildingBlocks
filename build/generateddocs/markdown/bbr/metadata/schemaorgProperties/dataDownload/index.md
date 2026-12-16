@@ -546,6 +546,7 @@ properties:
         description: Unit of measure, e.g. 'pixel'.
         x-jsonld-id: http://schema.org/unitText
     required:
+    - '@type'
     - schema:value
     x-jsonld-id: http://schema.org/width
   schema:height:
@@ -571,6 +572,7 @@ properties:
         description: Unit of measure, e.g. 'pixel'.
         x-jsonld-id: http://schema.org/unitText
     required:
+    - '@type'
     - schema:value
     x-jsonld-id: http://schema.org/height
   spdx:checksum:

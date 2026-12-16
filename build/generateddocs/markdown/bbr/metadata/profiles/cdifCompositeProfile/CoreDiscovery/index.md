@@ -2007,7 +2007,9 @@ complete CatalogRecord metadata.
           "schema:Person"
         ],
         "schema:name": "Yashayaev, Igor",
-        "schema:alternateName": ["I. Yashayaev"],
+        "schema:alternateName": [
+          "I. Yashayaev"
+        ],
         "schema:description": "Physical oceanographer specializing in Labrador Sea deep convection",
         "schema:identifier": {
           "@id": "ex:yashayaevOrcid",
@@ -2074,7 +2076,9 @@ complete CatalogRecord metadata.
           "schema:Organization"
         ],
         "schema:name": "Bedford Institute of Oceanography",
-        "schema:alternateName": ["BIO"]
+        "schema:alternateName": [
+          "BIO"
+        ]
       }
     ]
   },
@@ -2215,7 +2219,9 @@ complete CatalogRecord metadata.
         "schema:name": "NADW Cruise Reports",
         "schema:description": "Annual cruise reports with station maps and instrument calibration details",
         "schema:url": "https://example.org/docs/nadw-cruise-reports",
-        "schema:encodingFormat": ["text/html"],
+        "schema:encodingFormat": [
+          "text/html"
+        ],
         "schema:httpMethod": "GET",
         "schema:contentType": "text/html",
         "schema:urlTemplate": "https://example.org/docs/nadw-cruise-reports/{year}"
@@ -2232,7 +2238,9 @@ complete CatalogRecord metadata.
         ],
         "schema:name": "OPeNDAP access",
         "schema:url": "https://example.org/opendap/nadw-ctd",
-        "schema:encodingFormat": ["application/x-netcdf"]
+        "schema:encodingFormat": [
+          "application/x-netcdf"
+        ]
       }
     }
   ],
@@ -2400,7 +2408,7 @@ complete CatalogRecord metadata.
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": [{
+      "dqv:isMeasurementOf": {
         "@type": [
           "schema:DefinedTerm"
         ],
@@ -2408,14 +2416,14 @@ complete CatalogRecord metadata.
         "schema:identifier": "https://vocab.nerc.ac.uk/collection/P01/current/TEMPACCR/",
         "schema:inDefinedTermSet": "https://vocab.nerc.ac.uk/collection/P01/current/",
         "schema:termCode": "TEMPACCR"
-      }],
+      },
       "dqv:value": "±0.001°C (ITS-90)"
     },
     {
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": ["Completeness"],
+      "dqv:isMeasurementOf": "Completeness",
       "dqv:value": "Complete"
     }
   ],
@@ -3020,26 +3028,22 @@ complete CatalogRecord metadata.
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": [
-        {
-          "@type": [
-            "schema:DefinedTerm"
-          ],
-          "schema:name": "Temperature sensor accuracy",
-          "schema:identifier": "https://vocab.nerc.ac.uk/collection/P01/current/TEMPACCR/",
-          "schema:inDefinedTermSet": "https://vocab.nerc.ac.uk/collection/P01/current/",
-          "schema:termCode": "TEMPACCR"
-        }
-      ],
+      "dqv:isMeasurementOf": {
+        "@type": [
+          "schema:DefinedTerm"
+        ],
+        "schema:name": "Temperature sensor accuracy",
+        "schema:identifier": "https://vocab.nerc.ac.uk/collection/P01/current/TEMPACCR/",
+        "schema:inDefinedTermSet": "https://vocab.nerc.ac.uk/collection/P01/current/",
+        "schema:termCode": "TEMPACCR"
+      },
       "dqv:value": "\u00b10.001\u00b0C (ITS-90)"
     },
     {
       "@type": [
         "dqv:QualityMeasurement"
       ],
-      "dqv:isMeasurementOf": [
-        "Completeness"
-      ],
+      "dqv:isMeasurementOf": "Completeness",
       "dqv:value": "Complete"
     }
   ],
