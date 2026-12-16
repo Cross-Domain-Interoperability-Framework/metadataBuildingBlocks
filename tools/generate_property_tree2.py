@@ -104,9 +104,10 @@ def enum_values(schema):
     """The permitted value list for an array property, looking through items/anyOf.
 
     A `contains` pin says one token must be present; an enum on the items says which
-    tokens are permitted at all. Organization's @type carries both -- it pins
-    schema:Organization and permits nine subtypes besides (schema:FundingAgency,
-    schema:Consortium, ...). Printing the pin alone dropped that list.
+    tokens are permitted at all. Organization's @type carried both until
+    2026-12-16 -- it pinned schema:Organization and permitted nine subtypes
+    besides (schema:FundingAgency, schema:Consortium, ...) -- and xasCore's root
+    @type still does. Printing the pin alone dropped that list.
     """
     if not isinstance(schema, dict):
         return None

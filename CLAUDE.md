@@ -1284,7 +1284,8 @@ their refs are resolved over the network at their build time, not ours.
     `@type` is then excluded from the children -- so an `enum` there had nowhere to appear.
     `Organization` pins `schema:Organization` and permits nine subtypes besides
     (`schema:FundingAgency`, `schema:Consortium`, ...), which the hand sheet recorded and the
-    generated one silently dropped.
+    generated one silently dropped. (That enum was removed on 2026-12-16: `Organization` now
+    requires `schema:Organization` and accepts any token beside it, as `person` does.)
   The lesson is the diff, not the two fixes: **a label-level comparison against older, even
   sloppier, output is what surfaced them**, and a row count would not have. Check each unmatched
   label against the schema before writing any of them off as stale -- most were, and two were the
