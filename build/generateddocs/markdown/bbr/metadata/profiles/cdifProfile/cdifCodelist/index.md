@@ -124,6 +124,7 @@ $defs:
             schema:url:
               type: string
               format: uri
+              pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
               x-jsonld-id: http://schema.org/url
         x-jsonld-id: http://schema.org/identifier
       schema:dateModified:
@@ -135,6 +136,7 @@ $defs:
       schema:url:
         type: string
         format: uri
+        pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
         description: Web location of a page describing the codelist. Where there is
           none, use the OGC nil URI http://www.opengis.net/def/nil/OGC/0/missing,
           the default.
@@ -450,7 +452,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifCodelist
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-15'
+  dateOfLastChange: '2026-12-16'
 
 ```
 

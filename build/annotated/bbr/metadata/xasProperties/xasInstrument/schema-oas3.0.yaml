@@ -69,6 +69,7 @@ x-defs:
       schema:url:
         type: string
         format: uri
+        pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
         description: Landing page URL for this instrument.
         x-jsonld-id: http://schema.org/url
       schema:manufacturer:
@@ -380,7 +381,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.instrument
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.2'
-      dateOfLastChange: '2026-12-14'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/instrument/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString:
@@ -409,7 +410,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.objectReference:
@@ -473,6 +474,7 @@ x-defs:
       schema:url:
         type: string
         format: uri
+        pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
         description: 'web-resolveable string for the identifier; host name part is
           location of a resolver that will return some representation for the given
           identifier value. E.g. https://doi.org/10.5066/F7VX0DMQ '
@@ -491,7 +493,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.identifier
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-07'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.organization:
@@ -500,22 +502,15 @@ x-defs:
       '@id':
         type: string
       '@type':
+        description: Must include schema:Organization. Other type tokens may sit beside
+          it, for example a more specific kind of organization such as schema:FundingAgency,
+          schema:Consortium or schema:ResearchOrganization; that kind may be given
+          in schema:additionalType instead.
         default:
         - schema:Organization
         type: array
         items:
           type: string
-          enum:
-          - schema:Organization
-          - schema:FundingAgency
-          - schema:Consortium
-          - schema:Corporation
-          - schema:EducationalOrganization
-          - schema:FundingScheme
-          - schema:GovernmentOrganization
-          - schema:NGO
-          - schema:Project
-          - schema:ResearchOrganization
         contains:
           enum:
           - schema:Organization
@@ -569,7 +564,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.organization
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-14'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/organization/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.person:
@@ -638,6 +633,7 @@ x-defs:
           schema:url:
             type: string
             format: uri
+            pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
             x-jsonld-id: http://schema.org/url
         required:
         - '@type'
@@ -669,7 +665,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.person
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-14'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/person/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.agentInRole:
@@ -737,7 +733,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.agentInRole
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-14'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/agentInRole/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.additionalProperty:
@@ -794,55 +790,33 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.additionalProperty
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-14'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/additionalProperty/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.labeledLink:
     description: 'Schema for a labeled link, a profile of schema.org/CreativeWork:
-      a resolvable URL with an optional name and description. Optionally carries the
-      DCAT relation surface (dcat:hadRole, dcterms:relation) for a link that expresses
-      a typed relationship rather than a plain reference.
-
-      Those two properties were a separate block, cdifDataType/cdifReference, which
-      was an allOf of this schema plus exactly those two optional properties and nothing
-      else -- its dcat:Relationship co-type mandate had already been removed because
-      it made every labeled link unsatisfiable and broke every schema:license example
-      that followed schema.org''s own advice. Since both are optional, folding them
-      in here changes no document''s validity while removing a block and five levels
-      of $defs/Reference indirection. cdifReference was retired 2026-09-23.'
+      a resolvable URL (schema:url, required) with an optional name and description.
+      @type must contain schema:CreativeWork, and that is the only type required;
+      other types may be declared beside it. Optionally carries the DCAT relation
+      surface (dcat:hadRole, dcterms:relation) for a link that also expresses a typed
+      relationship; such a link may add dcat:Relationship to @type, but a node typed
+      dcat:Relationship alone is not a labeled link and does not validate.'
     type: object
     properties:
       '@type':
-        description: 'Either construct, or both. A labeled link is a schema:CreativeWork
-          at a URL; a dcat:Relationship is DCAT''s association class for a typed relation
-          to another resource. A node may declare both -- CDIF''s own relation examples
-          do -- but NEITHER IS REQUIRED TO ACCOMPANY THE OTHER.
-
-          That is the whole point of the anyOf. Until 2026-09-08 this block''s Relation
-          half required contains: dcat:Relationship while the labeled-link half required
-          contains: schema:CreativeWork, and under allOf both applied to every instance,
-          so an ordinary labeled link was unsatisfiable. Of profile-core''s licenses
-          the 29 plain strings and 1 @id-reference passed while the 10 that followed
-          schema.org''s own recommendation -- "use schema:CreativeWork to provide
-          a label (name) for the license" -- failed. 412782113 fixed that by deleting
-          the dcat:Relationship mandate outright, which left the JSON Schema with
-          no notion of dcat:Relationship at all while rules.shacl went on targeting
-          it as a class. A pure DCAT relation then met a SHACL requirement with no
-          schema counterpart. This anyOf restores the type to the schema WITHOUT restoring
-          the conjunction.'
+        description: 'Must contain schema:CreativeWork: a labeled link is a work at
+          a URL. Other types may be listed beside it. A link that also expresses a
+          DCAT relation may add dcat:Relationship, with dcat:hadRole and dcterms:relation;
+          a node typed dcat:Relationship alone is not a labeled link.'
         default:
         - schema:CreativeWork
         type: array
         items:
           type: string
         minItems: 1
-        anyOf:
-        - contains:
-            enum:
-            - schema:CreativeWork
-        - contains:
-            enum:
-            - dcat:Relationship
+        contains:
+          enum:
+          - schema:CreativeWork
       schema:name:
         type: string
         x-jsonld-id: http://schema.org/name
@@ -852,6 +826,7 @@ x-defs:
       schema:url:
         type: string
         format: uri
+        pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
         x-jsonld-id: http://schema.org/url
       dcat:hadRole:
         description: 'Role of the related resource. Present only on a link that expresses
@@ -906,21 +881,11 @@ x-defs:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasInstrument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
         - type: string
           format: uri
+          pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
         x-jsonld-id: http://purl.org/dc/terms/relation
     required:
     - '@type'
-    allOf:
-    - if:
-        required:
-        - '@type'
-        properties:
-          '@type':
-            contains:
-              enum:
-              - schema:CreativeWork
-      then:
-        required:
-        - schema:url
+    - schema:url
     $defs:
       cdifConceptOrTermOrString:
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasInstrument/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
@@ -961,7 +926,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.labeledLink
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/labeledLink/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.linkRole:
@@ -1026,6 +991,7 @@ x-defs:
           schema:url:
             type: string
             format: uri
+            pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
             x-jsonld-id: http://schema.org/url
           schema:encodingFormat:
             type: array
@@ -1056,7 +1022,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.linkRole
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-14'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/linkRole/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.cdifDataType.cdifConceptOrTerm:
@@ -1073,7 +1039,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifConceptOrTerm
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTerm/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.definedTerm:
@@ -1151,7 +1117,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.definedTerm
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/definedTerm/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.skosProperties.skosConcept:
@@ -1462,5 +1428,5 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.xasProperties.xasInstrument
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.0'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-16'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

@@ -755,6 +755,7 @@ $defs:
       schema:url:
         type: string
         format: uri
+        pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
         x-jsonld-id: http://schema.org/url
     required:
     - '@type'
@@ -807,6 +808,7 @@ $defs:
       schema:url:
         type: string
         format: uri
+        pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
         description: URL to a published methodology or protocol document
         x-jsonld-id: http://schema.org/url
       schema:isBasedOn:
@@ -893,6 +895,7 @@ $defs:
       schema:url:
         type: string
         format: uri
+        pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
         description: URL to documentation for this step
         x-jsonld-id: http://schema.org/url
       schema:position:
@@ -989,7 +992,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.cdifDataType.cdifProvActivity
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-16'
 
 ```
 

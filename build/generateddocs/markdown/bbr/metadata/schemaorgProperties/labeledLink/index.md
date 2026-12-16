@@ -12,6 +12,9 @@ Schema for a labeled link, implemented as a profile of schema.org/CreativeWork: 
 ## Labeled Link properties
 
 Defines a set of properties for use describing a web link (url) with a label to indicate the target, like an html:anchor. For the schema.org implementation of the [Cross Domain Interoperability Framework](https://cross-domain-interoperability-framework.github.io/cdifbook/metadata/schemaorgimplementation.html#implementation-of-metadata-content-items) (CDIF) discovery profile.
+
+A labeled link is a `schema:CreativeWork`: `@type` must contain `schema:CreativeWork`, which is the only type required, and `schema:url` is required. Other types may be listed beside it. A link that also expresses a DCAT relation may add `dcat:Relationship` and carry `dcat:hadRole` and `dcterms:relation`; a node typed `dcat:Relationship` alone is not a labeled link and does not validate against this block.
+
 ## Examples
 
 ### Labeled Link building block.
@@ -316,33 +319,27 @@ ex:CdifRelationComplete_001 a schema1:CreativeWork,
 ```
 
 
-### A pure DCAT relationship, with no schema.org co-type.
-A dcat:Relationship on its own: no schema:CreativeWork, no schema:url, and
-both DCAT-native forms -- dcterms:relation as an @id reference and
-dcat:hadRole typed dcat:Role, which is DCAT's declared range for that
-property.
+### A relation in the DCAT-native value forms.
+A labeled link that is also a dcat:Relationship and uses both DCAT-native
+value forms: dcterms:relation as an @id reference and dcat:hadRole typed
+dcat:Role, which is DCAT's declared range for that property.
 
-This is the first example in the register of the shape a DCAT catalogue
-actually produces, and the absence of one is why three separate problems went
-unnoticed until a PSDI validator reported them from outside
-(profile-core#16). Every other example here declares both co-types and
-carries a schema:url, so none of them could reach the paths that were broken:
-CDIFRelationShape demanding schema:url of a class that has no such property,
-dcterms:relation rejecting the @id form DCMI recommends, and dcat:hadRole
-accepting only one of the five value forms the JSON Schema permits.
-
-Keep an example of this shape. A constraint on a class nothing instantiates
-is a constraint nothing tests.
+@type contains schema:CreativeWork, as every labeled link must, with
+dcat:Relationship beside it, and schema:url gives the address of the resource
+that dcterms:relation identifies. No other example in this block uses the @id
+form of dcterms:relation or a dcat:Role.
 #### json
 ```json
 {
   "@context": {
+    "schema": "http://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
     "dcat": "http://www.w3.org/ns/dcat#",
     "ex": "https://example.org/"
   },
   "@id": "ex:CdifDcatRelationshipExample_001",
-  "@type": ["dcat:Relationship"],
+  "@type": ["schema:CreativeWork", "dcat:Relationship"],
+  "schema:url": "https://example.org/datasets/source-2023",
   "dcterms:relation": {
     "@id": "ex:datasets/source-2023"
   },
@@ -359,11 +356,13 @@ is a constraint nothing tests.
 {
   "@context": [
     {
+      "schema": "http://schema.org/",
       "dcterms": "http://purl.org/dc/terms/",
       "dcat": "http://www.w3.org/ns/dcat#"
     },
     "https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/labeledLink/context.jsonld",
     {
+      "schema": "http://schema.org/",
       "dcterms": "http://purl.org/dc/terms/",
       "dcat": "http://www.w3.org/ns/dcat#",
       "ex": "https://example.org/"
@@ -371,8 +370,10 @@ is a constraint nothing tests.
   ],
   "@id": "ex:CdifDcatRelationshipExample_001",
   "@type": [
+    "schema:CreativeWork",
     "dcat:Relationship"
   ],
+  "schema:url": "https://example.org/datasets/source-2023",
   "dcterms:relation": {
     "@id": "ex:datasets/source-2023"
   },
@@ -390,9 +391,12 @@ is a constraint nothing tests.
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <https://example.org/> .
+@prefix schema1: <http://schema.org/> .
 
-ex:CdifDcatRelationshipExample_001 a dcat:Relationship ;
+ex:CdifDcatRelationshipExample_001 a schema1:CreativeWork,
+        dcat:Relationship ;
     dcterms:relation <https://example.org/datasets/source-2023> ;
+    schema1:url "https://example.org/datasets/source-2023" ;
     dcat:hadRole <http://www.iana.org/assignments/relation/describedby> .
 
 <http://www.iana.org/assignments/relation/describedby> a dcat:Role .
@@ -405,47 +409,27 @@ ex:CdifDcatRelationshipExample_001 a dcat:Relationship ;
 ```yaml
 $schema: https://json-schema.org/draft/2020-12/schema
 description: 'Schema for a labeled link, a profile of schema.org/CreativeWork: a resolvable
-  URL with an optional name and description. Optionally carries the DCAT relation
-  surface (dcat:hadRole, dcterms:relation) for a link that expresses a typed relationship
-  rather than a plain reference.
-
-  Those two properties were a separate block, cdifDataType/cdifReference, which was
-  an allOf of this schema plus exactly those two optional properties and nothing else
-  -- its dcat:Relationship co-type mandate had already been removed because it made
-  every labeled link unsatisfiable and broke every schema:license example that followed
-  schema.org''s own advice. Since both are optional, folding them in here changes
-  no document''s validity while removing a block and five levels of $defs/Reference
-  indirection. cdifReference was retired 2026-09-23.'
+  URL (schema:url, required) with an optional name and description. @type must contain
+  schema:CreativeWork, and that is the only type required; other types may be declared
+  beside it. Optionally carries the DCAT relation surface (dcat:hadRole, dcterms:relation)
+  for a link that also expresses a typed relationship; such a link may add dcat:Relationship
+  to @type, but a node typed dcat:Relationship alone is not a labeled link and does
+  not validate.'
 type: object
 properties:
   '@type':
-    description: 'Either construct, or both. A labeled link is a schema:CreativeWork
-      at a URL; a dcat:Relationship is DCAT''s association class for a typed relation
-      to another resource. A node may declare both -- CDIF''s own relation examples
-      do -- but NEITHER IS REQUIRED TO ACCOMPANY THE OTHER.
-
-      That is the whole point of the anyOf. Until 2026-09-08 this block''s Relation
-      half required contains: dcat:Relationship while the labeled-link half required
-      contains: schema:CreativeWork, and under allOf both applied to every instance,
-      so an ordinary labeled link was unsatisfiable. Of profile-core''s licenses the
-      29 plain strings and 1 @id-reference passed while the 10 that followed schema.org''s
-      own recommendation -- "use schema:CreativeWork to provide a label (name) for
-      the license" -- failed. 412782113 fixed that by deleting the dcat:Relationship
-      mandate outright, which left the JSON Schema with no notion of dcat:Relationship
-      at all while rules.shacl went on targeting it as a class. A pure DCAT relation
-      then met a SHACL requirement with no schema counterpart. This anyOf restores
-      the type to the schema WITHOUT restoring the conjunction.'
+    description: 'Must contain schema:CreativeWork: a labeled link is a work at a
+      URL. Other types may be listed beside it. A link that also expresses a DCAT
+      relation may add dcat:Relationship, with dcat:hadRole and dcterms:relation;
+      a node typed dcat:Relationship alone is not a labeled link.'
     default:
     - schema:CreativeWork
     type: array
     items:
       type: string
     minItems: 1
-    anyOf:
-    - contains:
-        const: schema:CreativeWork
-    - contains:
-        const: dcat:Relationship
+    contains:
+      const: schema:CreativeWork
   schema:name:
     type: string
     x-jsonld-id: http://schema.org/name
@@ -455,6 +439,7 @@ properties:
   schema:url:
     type: string
     format: uri
+    pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
     x-jsonld-id: http://schema.org/url
   dcat:hadRole:
     description: 'Role of the related resource. Present only on a link that expresses
@@ -507,20 +492,11 @@ properties:
     - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
     - type: string
       format: uri
+      pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
     x-jsonld-id: http://purl.org/dc/terms/relation
 required:
 - '@type'
-allOf:
-- if:
-    required:
-    - '@type'
-    properties:
-      '@type':
-        contains:
-          const: schema:CreativeWork
-  then:
-    required:
-    - schema:url
+- schema:url
 $defs:
   cdifConceptOrTermOrString:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml
@@ -559,7 +535,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.labeledLink
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-16'
 
 ```
 

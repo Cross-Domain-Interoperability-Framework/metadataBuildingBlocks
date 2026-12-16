@@ -1,0 +1,360 @@
+Validation report for cdif.bbr.metadata.schemaorgProperties.labeledLink - Labeled Link
+=== General ===
+Test was expected to fail and it did.
+=== End General ===
+
+=== Files ===
+Using type-fail.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD type-fail.jsonld created
+Output Turtle type-fail.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: '@type' is a required property
+
+Failed validating 'required' in schema:
+    {'$schema': 'https://json-schema.org/draft/2020-12/schema',
+     'description': 'Schema for a labeled link, a profile of '
+                    'schema.org/CreativeWork: a resolvable URL '
+                    '(schema:url, required) with an optional name and '
+                    'description. @type must contain schema:CreativeWork, '
+                    'and that is the only type required; other types may '
+                    'be declared beside it. Optionally carries the DCAT '
+                    'relation surface (dcat:hadRole, dcterms:relation) for '
+                    'a link that also expresses a typed relationship; such '
+                    'a link may add dcat:Relationship to @type, but a node '
+                    'typed dcat:Relationship alone is not a labeled link '
+                    'and does not validate.',
+     'type': 'object',
+     'properties': {'@type': {'description': 'Must contain '
+                                             'schema:CreativeWork: a '
+                                             'labeled link is a work at a '
+                                             'URL. Other types may be '
+                                             'listed beside it. A link '
+                                             'that also expresses a DCAT '
+                                             'relation may add '
+                                             'dcat:Relationship, with '
+                                             'dcat:hadRole and '
+                                             'dcterms:relation; a node '
+                                             'typed dcat:Relationship '
+                                             'alone is not a labeled link.',
+                              'default': ['schema:CreativeWork'],
+                              'type': 'array',
+                              'items': {'type': 'string'},
+                              'minItems': 1,
+                              'contains': {'const': 'schema:CreativeWork'}},
+                    'schema:name': {'type': 'string',
+                                    'x-jsonld-id': 'http://schema.org/name'},
+                    'schema:description': {'type': 'string',
+                                           'x-jsonld-id': 'http://schema.org/description'},
+                    'schema:url': {'type': 'string',
+                                   'format': 'uri',
+                                   'pattern': '^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$',
+                                   'x-jsonld-id': 'http://schema.org/url'},
+                    'dcat:hadRole': {'description': 'Role of the related '
+                                                    'resource. Present '
+                                                    'only on a link that '
+                                                    'expresses a '
+                                                    'relationship; a plain '
+                                                    'labeled link such as '
+                                                    'a license omits it.\n'
+                                                    "DCAT's declared range "
+                                                    'is dcat:Role '
+                                                    '(dcat.ttl: rdfs:range '
+                                                    'dcat:Role, and '
+                                                    'dcat:Role '
+                                                    'rdfs:subClassOf '
+                                                    'skos:Concept), so the '
+                                                    'DCAT-native form is a '
+                                                    'node typed dcat:Role. '
+                                                    'That form was NOT '
+                                                    'accepted here before '
+                                                    '2026-10-01: this '
+                                                    'property was '
+                                                    'cdifConceptOrTermOrString '
+                                                    'alone, which matches '
+                                                    'a bare string, a '
+                                                    'sealed @id reference, '
+                                                    'a schema:DefinedTerm '
+                                                    'or a skos:Concept -- '
+                                                    'none of which a '
+                                                    'dcat:Role-typed node '
+                                                    'satisfies, because '
+                                                    'JSON Schema does no '
+                                                    'subclass reasoning.\n'
+                                                    'dcat:Role is added as '
+                                                    'a branch rather than '
+                                                    'replacing the others, '
+                                                    'so the DCAT-native '
+                                                    'form becomes valid '
+                                                    'without invalidating '
+                                                    'anything already '
+                                                    'written. Note this '
+                                                    'leaves CDIF LOOSER '
+                                                    'than DCAT, '
+                                                    "deliberately: DCAT's "
+                                                    'range is dcat:Role '
+                                                    'alone, and CDIF also '
+                                                    'accepts a plain '
+                                                    'skos:Concept, a '
+                                                    'DefinedTerm, an @id '
+                                                    'reference and a '
+                                                    'string. That is the '
+                                                    'same both-forms '
+                                                    'stance taken on '
+                                                    'dcterms:relation, and '
+                                                    'it is a choice rather '
+                                                    'than an oversight -- '
+                                                    'do not read the extra '
+                                                    'branches as something '
+                                                    'not yet tightened.',
+                                     'anyOf': [{'$ref': '#/$defs/DcatRole'},
+                                               {'$ref': '#/$defs/cdifConceptOrTermOrString'}],
+                                     'x-jsonld-id': 'http://www.w3.org/ns/dcat#hadRole'},
+                    'dcterms:relation': {'description': 'The related '
+                                                        'resource -- the '
+                                                        'DCAT canonical '
+                                                        'pointer to what '
+                                                        'is being related '
+                                                        'to, which is '
+                                                        'distinct from '
+                                                        'schema:url, the '
+                                                        'presentation URL '
+                                                        'of the link '
+                                                        'itself.\n'
+                                                        'An @id reference '
+                                                        'is the '
+                                                        'RECOMMENDED form '
+                                                        'and a string is '
+                                                        'permitted, which '
+                                                        "is DCMI's own "
+                                                        'position: '
+                                                        '"Recommended '
+                                                        'practice is to '
+                                                        'identify the '
+                                                        'related resource '
+                                                        'by means of a '
+                                                        'URI. If this is '
+                                                        'not possible or '
+                                                        'feasible, a '
+                                                        'string conforming '
+                                                        'to a formal '
+                                                        'identification '
+                                                        'system may be '
+                                                        'provided." DCMI '
+                                                        'declares no '
+                                                        'rdfs:range for '
+                                                        'this property, '
+                                                        'and of the 13 '
+                                                        'DCMI properties '
+                                                        'carrying an '
+                                                        '"intended to be '
+                                                        'used with '
+                                                        'non-literal '
+                                                        'values" '
+                                                        'restriction, this '
+                                                        'is deliberately '
+                                                        'not one. dcat.ttl '
+                                                        'does not '
+                                                        're-declare or '
+                                                        'constrain it at '
+                                                        'all -- the only '
+                                                        'triple mentioning '
+                                                        'it in the whole '
+                                                        'DCAT vocabulary '
+                                                        'is '
+                                                        '`dcat:distribution '
+                                                        'rdfs:subPropertyOf '
+                                                        'dcterms:relation`.\n'
+                                                        'So '
+                                                        'objectReference-only '
+                                                        'would be stricter '
+                                                        'than both DCAT '
+                                                        'and DCMI and '
+                                                        'would reject a '
+                                                        'form the '
+                                                        'specification '
+                                                        'sanctions. The '
+                                                        'anyOf matches how '
+                                                        'schema:additionalType '
+                                                        'is handled here: '
+                                                        'both forms valid, '
+                                                        'the object form '
+                                                        'used in examples '
+                                                        'and required only '
+                                                        'where a '
+                                                        '`contains` pins a '
+                                                        'specific value.\n'
+                                                        'It was '
+                                                        'string-only until '
+                                                        '2026-10-01, which '
+                                                        'rejected the @id '
+                                                        'form outright. '
+                                                        'Reported from '
+                                                        'outside by a PSDI '
+                                                        'validator taking '
+                                                        'a '
+                                                        'things-not-strings '
+                                                        'approach '
+                                                        '(profile-core#16): '
+                                                        'their DCAT '
+                                                        'catalogue mirrors '
+                                                        'the DCAT-3 spec '
+                                                        'examples and '
+                                                        'wrote {"@id": '
+                                                        '...}, which '
+                                                        'failed both '
+                                                        'layers -- while '
+                                                        "CDIF's own "
+                                                        'documented URI '
+                                                        'serialization '
+                                                        'policy '
+                                                        '(agents.md) says '
+                                                        'URI values SHOULD '
+                                                        'be {"@id": ...}. '
+                                                        'The register '
+                                                        'required the one '
+                                                        'form its own '
+                                                        'policy argues '
+                                                        'against.',
+                                         'anyOf': [{'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml'},
+                                                   {'type': 'string',
+                                                    'format': 'uri',
+                                                    'pattern': '^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$'}],
+                                         'x-jsonld-id': 'http://purl.org/dc/terms/relation'}},
+     'required': ['@type', 'schema:url'],
+     '$defs': {'cdifConceptOrTermOrString': {'$ref': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifConceptOrTermOrString/schema.yaml'},
+               'DcatRole': {'description': "A dcat:Role -- DCAT's declared "
+                                           'range for dcat:hadRole. '
+                                           'Defined inline rather than as '
+                                           'its own building block because '
+                                           'nothing else in the register '
+                                           "needs it yet; dcat:hadRole's "
+                                           'domain is owl:unionOf '
+                                           '[prov:Attribution, '
+                                           'dcat:Relationship], so promote '
+                                           'it to a block if a qualified '
+                                           'attribution ever needs the '
+                                           'same shape.\n'
+                                           'dcat:Role rdfs:subClassOf '
+                                           'skos:Concept, so the '
+                                           'skos:prefLabel / skos:inScheme '
+                                           'furniture of a concept is '
+                                           'permitted alongside; it is not '
+                                           'required here because DCAT '
+                                           'states no cardinality '
+                                           'constraints on the class -- '
+                                           'dcat.ttl declares no '
+                                           'rdfs:subClassOf and no '
+                                           'owl:Restriction on '
+                                           'dcat:Relationship, and the '
+                                           '"mandatory" wording in the '
+                                           'DCAT-3 document is prose in '
+                                           'the spec tables rather than an '
+                                           'axiom in the vocabulary.',
+                            'type': 'object',
+                            'properties': {'@id': {'type': 'string',
+                                                   'description': 'IRI of '
+                                                                  'the '
+                                                                  'role '
+                                                                  'concept, '
+                                                                  'ideally '
+                                                                  'from a '
+                                                                  'controlled '
+                                                                  'vocabulary.'},
+                                           '@type': {'type': 'array',
+                                                     'items': {'type': 'string'},
+                                                     'contains': {'const': 'dcat:Role'},
+                                                     'minItems': 1}},
+                            'required': ['@type']}},
+     'x-jsonld-prefixes': {'schema': 'http://schema.org/',
+                           'skos': 'http://www.w3.org/2004/02/skos/core#',
+                           'dcterms': 'http://purl.org/dc/terms/',
+                           'dcat': 'http://www.w3.org/ns/dcat#'},
+     'x-bblocks-metadata': {'itemIdentifier': 'cdif.bbr.metadata.schemaorgProperties.labeledLink',
+                            'register': 'https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json',
+                            'version': '0.1',
+                            'dateOfLastChange': '2026-12-16'},
+     '$id': 'file:///github/workspace/build/annotated/bbr/metadata/schemaorgProperties/labeledLink/schema.yaml'}
+
+On instance:
+    {'@context': {'schema': 'http://schema.org/',
+                  'ex': 'https://example.org/',
+                  'xsd': 'http://www.w3.org/2001/XMLSchema#'},
+     '@id': 'ex:LabeledLinkExample_zZc',
+     'schema:name': 'Some related resource',
+     'schema:description': 'URL to get the related resource',
+     'schema:url': 'https://example.org/relatedresource/2342747'}
+=== End JSON Schema ===
+
+=== SHACL ===
+Validation result for _sources/schemaorgProperties/labeledLink/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/labeledLink/rules.shacl:
+ - Shape _:cbc02110ce702f2f15x0: *none*
+ - Shape _:cbc02110ce702f2f15x1: *none*
+ - Shape _:cbc02110ce702f2f15x3: *none*
+ - Shape _:cbc02110ce702f2f15x4: *none*
+ - Shape _:cbc02110ce702f2f15x5: *none*
+ - Shape cdifd:CDIFLabeledLinkShape: *none*
+ - Shape cdifd:CDIFLabeledLinkTypeShape: *none*
+ - Shape cdifd:CDIFLabeledLinkUrlValueShape: *none*
+ - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFRelationShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFRelationShape: *none*
+
+Validation result for _sources/schemaorgProperties/definedTerm/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/definedTerm/rules.shacl:
+ - Shape _:cbdda60e0f4ba24324x0: *none*
+ - Shape _:cbdda60e0f4ba24324x10: *none*
+ - Shape _:cbdda60e0f4ba24324x12: *none*
+ - Shape _:cbdda60e0f4ba24324x1: *none*
+ - Shape _:cbdda60e0f4ba24324x2: *none*
+ - Shape _:cbdda60e0f4ba24324x3: *none*
+ - Shape _:cbdda60e0f4ba24324x5: *none*
+ - Shape _:cbdda60e0f4ba24324x7: *none*
+ - Shape _:cbdda60e0f4ba24324x9: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFDefinedTermShape: *none*
+
+Validation result for _sources/schemaorgProperties/identifier/rules.shacl: no results
+Focus nodes for _sources/schemaorgProperties/identifier/rules.shacl:
+ - Shape _:cb79bfa50ec4f98ec2x0: *none*
+ - Shape _:cb79bfa50ec4f98ec2x12: *none*
+ - Shape _:cb79bfa50ec4f98ec2x14: *none*
+ - Shape _:cb79bfa50ec4f98ec2x16: *none*
+ - Shape _:cb79bfa50ec4f98ec2x1: *none*
+ - Shape _:cb79bfa50ec4f98ec2x28: *none*
+ - Shape _:cb79bfa50ec4f98ec2x29: *none*
+ - Shape _:cb79bfa50ec4f98ec2x4: *none*
+ - Shape _:cb79bfa50ec4f98ec2x5: *none*
+ - Shape _:cb79bfa50ec4f98ec2x6: *none*
+ - Shape _:cb79bfa50ec4f98ec2x7: *none*
+ - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:first: *none*
+ - Shape cdifd:AdditionalTypeUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:AdditionalTypeUriShouldBeIRIShape: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierShape: *none*
+ - Shape cdifd:CDIFIdentifierTypeTermShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:CDIFIdentifierTypeTermShape: *none*
+ - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:first: *none*
+ - Shape cdifd:PropertyIDUriShouldBeIRIShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape cdifd:PropertyIDUriShouldBeIRIShape: *none*
+
+Validation result for _sources/skosProperties/skosConcept/rules.shacl: no results
+Focus nodes for _sources/skosProperties/skosConcept/rules.shacl:
+ - Shape _:cbe1526ea59371c7e7x0: *none*
+ - Shape cdifd:ConceptShape/sh:property/sh:or/rdf:first: *none*
+ - Shape cdifd:ConceptShape: *none*
+ - Shape cdifd:conceptBroaderNotSelfShape: *none*
+ - Shape cdifd:prefLabelUniqueLangShape: *none*
+
+=== End SHACL ===
+

@@ -121,6 +121,8 @@ ex:exampleOrg_fW a schema1:Organization ;
 ### Complete organization example.
 Organization instance exercising all properties: additionalType (multiple),
 name, alternateName, description, identifier (ROR), and sameAs (string and object).
+Its @type carries a second token (schema:CollegeOrUniversity) beside the required
+schema:Organization; any other type may be listed there.
 #### json
 ```json
 {
@@ -130,7 +132,8 @@ name, alternateName, description, identifier (ROR), and sameAs (string and objec
   },
   "@id": "ex:OrgComplete_001",
   "@type": [
-    "schema:Organization"
+    "schema:Organization",
+    "schema:CollegeOrUniversity"
   ],
   "schema:additionalType": [
     {"@id": "schema:ResearchOrganization"},
@@ -174,7 +177,8 @@ name, alternateName, description, identifier (ROR), and sameAs (string and objec
   ],
   "@id": "ex:OrgComplete_001",
   "@type": [
-    "schema:Organization"
+    "schema:Organization",
+    "schema:CollegeOrUniversity"
   ],
   "schema:additionalType": [
     {
@@ -214,7 +218,8 @@ name, alternateName, description, identifier (ROR), and sameAs (string and objec
 @prefix ex: <https://example.org/> .
 @prefix schema1: <http://schema.org/> .
 
-ex:OrgComplete_001 a schema1:Organization ;
+ex:OrgComplete_001 a schema1:CollegeOrUniversity,
+        schema1:Organization ;
     schema1:additionalType schema1:EducationalOrganization,
         schema1:ResearchOrganization ;
     schema1:alternateName "MIT",
@@ -240,22 +245,15 @@ properties:
   '@id':
     type: string
   '@type':
+    description: Must include schema:Organization. Other type tokens may sit beside
+      it, for example a more specific kind of organization such as schema:FundingAgency,
+      schema:Consortium or schema:ResearchOrganization; that kind may be given in
+      schema:additionalType instead.
     default:
     - schema:Organization
     type: array
     items:
       type: string
-      enum:
-      - schema:Organization
-      - schema:FundingAgency
-      - schema:Consortium
-      - schema:Corporation
-      - schema:EducationalOrganization
-      - schema:FundingScheme
-      - schema:GovernmentOrganization
-      - schema:NGO
-      - schema:Project
-      - schema:ResearchOrganization
     contains:
       const: schema:Organization
     minItems: 1
@@ -308,7 +306,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.organization
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-16'
 
 ```
 

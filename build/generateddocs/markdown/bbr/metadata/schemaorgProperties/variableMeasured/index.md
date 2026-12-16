@@ -390,6 +390,7 @@ properties:
     anyOf:
     - type: string
       format: uri
+      pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
       description: link to a web page useful for interpreting the variable
     - $ref: '#/$defs/Reference'
     x-jsonld-id: http://schema.org/url
@@ -405,7 +406,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.variableMeasured
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-16'
 
 ```
 

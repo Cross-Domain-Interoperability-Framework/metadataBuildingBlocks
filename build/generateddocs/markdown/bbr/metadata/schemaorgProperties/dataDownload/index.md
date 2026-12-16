@@ -498,6 +498,7 @@ properties:
   schema:contentUrl:
     type: string
     format: uri
+    pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
     x-jsonld-id: http://schema.org/contentUrl
   schema:encodingFormat:
     type: array

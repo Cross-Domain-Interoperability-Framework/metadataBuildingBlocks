@@ -384,6 +384,7 @@ $defs:
       schema:url:
         type: string
         format: uri
+        pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
         description: URL to a published protocol document
         x-jsonld-id: http://schema.org/url
       bios:labEquipment:
@@ -630,6 +631,7 @@ $defs:
       schema:url:
         type: string
         format: uri
+        pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
         description: URL to manufacturer or equipment documentation
         x-jsonld-id: http://schema.org/url
     required:
@@ -655,6 +657,7 @@ $defs:
       schema:url:
         type: string
         format: uri
+        pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
         x-jsonld-id: http://schema.org/url
       schema:version:
         type: string
@@ -709,7 +712,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.bioschemasProperties.cdifBioschemasProperties
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-16'
 
 ```
 

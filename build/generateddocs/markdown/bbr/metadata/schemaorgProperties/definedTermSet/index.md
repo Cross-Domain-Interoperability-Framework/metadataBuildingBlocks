@@ -303,6 +303,7 @@ properties:
   schema:url:
     type: string
     format: uri
+    pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
     description: URL where the term set is published.
     x-jsonld-id: http://schema.org/url
   schema:hasDefinedTerm:
@@ -329,7 +330,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.definedTermSet
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-03'
+  dateOfLastChange: '2026-12-16'
 
 ```
 

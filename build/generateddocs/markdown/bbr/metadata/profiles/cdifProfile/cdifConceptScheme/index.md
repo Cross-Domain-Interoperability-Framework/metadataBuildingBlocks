@@ -140,6 +140,7 @@ properties:
   schema:url:
     type: string
     format: uri
+    pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
     description: Web location of a page describing the concept scheme.
   schema:creator:
     description: Author or originator of the vocabulary. An array of agents, also
@@ -370,7 +371,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifConceptScheme
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-15'
+  dateOfLastChange: '2026-12-16'
 
 ```
 

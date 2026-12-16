@@ -1999,6 +1999,7 @@ properties:
   schema:url:
     type: string
     format: uri
+    pattern: ^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$
     description: Landing page URL for this instrument.
     x-jsonld-id: http://schema.org/url
   schema:manufacturer:
@@ -2295,7 +2296,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.schemaorgProperties.instrument
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.2'
-  dateOfLastChange: '2026-12-14'
+  dateOfLastChange: '2026-12-16'
 
 ```
 
