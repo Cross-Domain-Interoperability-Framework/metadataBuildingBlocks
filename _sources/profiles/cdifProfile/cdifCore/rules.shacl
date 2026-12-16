@@ -110,10 +110,16 @@ cdifd:CDIFDatasetMandatoryShape a sh:NodeShape ;
               # individually accessible". The only way to satisfy it was to
               # invent metadata for a file nobody can fetch.
               #
+              # At any depth (2026-12-16): an archive inside the archive is still
+              # inside the download, and so is a file below a collection part that is
+              # itself a schema:DataDownload. The one-step test read a Dataset-typed
+              # file two levels down as a collection member or a documented dataset;
+              # the JSON Schema does neither.
+              #
               # Member datasets of a collection are a separate case, below.
               FILTER NOT EXISTS {
-                ?dsd schema:distribution ?dist .
-                ?dist schema:hasPart ?this .
+                ?bundle schema:hasPart+ ?this .
+                { ?dsd schema:distribution ?bundle } UNION { ?bundle a schema:DataDownload }
               }
               # Not a member dataset of a collection: cdifCore's CDIFCollectionMemberShape
               # states what a member needs.
@@ -160,6 +166,13 @@ cdifd:CDIFCollectionMemberShape a sh:NodeShape ;
           { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
           FILTER NOT EXISTS { ?coll a schema:DataDownload }
           FILTER( EXISTS { ?coll schema:subjectOf ?collRecord } || NOT EXISTS { ?this schema:subjectOf ?ownRecord } )
+          # Not a file inside a download bundle, at any depth: below a
+          # schema:distribution or a schema:DataDownload through schema:hasPart
+          # (as cdifCore's CDIFDatasetMandatoryShape).
+          FILTER NOT EXISTS {
+            ?bundle schema:hasPart+ ?this .
+            { ?dsd schema:distribution ?bundle } UNION { ?bundle a schema:DataDownload }
+          }
         }
       """ ;
     ] ;

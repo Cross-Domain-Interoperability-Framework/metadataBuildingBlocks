@@ -1017,6 +1017,22 @@ their refs are resolved over the network at their build time, not ours.
   collection IS an independently documented resource. The test that distinguishes narrowing from
   disabling is the same bare node in two positions -- as `hasPart` of the collection it must still
   raise, as `hasPart` of the distribution it must not.
+  **That exclusion was one step deep until 2026-12-16, and "inside a bundle" is not one step.** It
+  read `?dist schema:hasPart ?this`, so a Dataset-typed file in an archive *inside* the archive was
+  not excluded, and the collection rules of 2026-12-07 then claimed it: the inner archive, if typed
+  `schema:Dataset` or `schema:Collection`, looked like a collection and its files like members (an
+  identifier, a licence and an address demanded of each); typed `schema:MediaObject` alone, its
+  file was read as a documented dataset (`dateModified` as well). The same held one step below a
+  collection part typed `schema:DataDownload`. The JSON Schema accepts all of these. The test is
+  now `?bundle schema:hasPart+ ?this` with `?bundle` a `schema:distribution` value or a
+  `schema:DataDownload`, in the eight targets that select datasets or parts: cdifCore (2),
+  cdifManifest (2), cdifComplete, cdifProvenance, CoreDiscovery and cdifAccess. The last two had no
+  bundle exclusion at all, so cdifAccess demanded an ODRL policy of a file in a flat zip. Probed
+  with 7 bundle cases (27 Violations before, 0 after) and 10 collection and root cases (identical
+  before and after); the 16 profile bundles report the same results over this repo's examples
+  either side, which have no nested archive. **Collection members are a different case and are
+  checked at every depth on purpose**, by the Manifest schema (`resourcePartItem` recurses) and by
+  `CDIFCollectionMemberShape` alike.
 
 - **One line in `deep_merge` decided what a composite enforces, and it was throwing constraints
   away.** Found and fixed 2026-11-07; it had eaten two separate families of constraint, recorded

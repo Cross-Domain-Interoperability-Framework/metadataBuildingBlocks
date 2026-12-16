@@ -64,6 +64,13 @@ cdifd:CDIFCollectionTypeShape a sh:NodeShape ;
           { ?coll schema:hasPart ?this .
             { ?coll a schema:Dataset } UNION { ?coll a schema:Collection }
             FILTER NOT EXISTS { ?coll a schema:DataDownload } }
+          # Not a file inside a download bundle, at any depth: below a
+          # schema:distribution or a schema:DataDownload through schema:hasPart
+          # (as cdifCore's CDIFDatasetMandatoryShape).
+          FILTER NOT EXISTS {
+            ?bundle schema:hasPart+ ?this .
+            { ?dsd schema:distribution ?bundle } UNION { ?bundle a schema:DataDownload }
+          }
         }
       """ ;
     ] ;
@@ -85,6 +92,13 @@ cdifd:CDIFCollectionPartShape a sh:NodeShape ;
           FILTER NOT EXISTS { ?coll a schema:DataDownload }
           ?this ?p ?o .
           FILTER NOT EXISTS { ?this a schema:Dataset }
+          # Not a file inside a download bundle, at any depth: below a
+          # schema:distribution or a schema:DataDownload through schema:hasPart
+          # (as cdifCore's CDIFDatasetMandatoryShape).
+          FILTER NOT EXISTS {
+            ?bundle schema:hasPart+ ?this .
+            { ?dsd schema:distribution ?bundle } UNION { ?bundle a schema:DataDownload }
+          }
         }
       """ ;
     ] ;
