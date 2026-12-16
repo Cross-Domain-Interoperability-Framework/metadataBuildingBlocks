@@ -462,6 +462,30 @@ Both are `sh:Violation`. Free-label strings (no colon or don't match the URI sha
 
 **Framed-example workflow reference.** The `_sources/profiles/cdifCompositeProfile/xasDocument/example_dds_framed.json` file exercises the full XAS-CDIF metadata pattern end-to-end (Dataverse export → CDIF-compliant JSON-LD). It validates against the `xasDocument` composite profile (conformance URI `https://w3id.org/cdif/xasDocument/1.2`). When walking a mapping template through the JSON-LD serialization policy, use this file as the reference — it demonstrates the peer `prov:used` instrument model, the required `xas:analysisevent` typing, the `{"@id":}` form for URI CURIEs, and the `schema:about "element.edge"` / `schema:about "element.symbol"` tagging.
 
+## URI-valued strings: `format: uri` is an annotation, the `pattern` is the check
+
+A string that must be a URI carries both keywords, and the `pattern` is the one that is enforced:
+
+```yaml
+'schema:url':
+  type: string
+  format: uri
+  pattern: '^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$'
+```
+
+JSON Schema 2020-12 treats `format` as an annotation. `tools/validate_examples.py`, the OGC postprocessor and `FrameAndValidate.py` do not assert it, so until 2026-12-16 `"not a uri at all"` passed at all 26 `format: uri` sites. (`validation/validate-cdif.js` is the exception: it loads `ajv-formats`, which does assert it.) `format: uri` stays beside the pattern because `generate_property_tree2.py` reads it to print `string(uri)`.
+
+- **The pattern is a scheme, a colon, and no whitespace.** It is the regex the SHACL layer already used for "a URI" (`identifier`, `dataDownload` and `labeledLink` `rules.shacl`, review SH-2.1-idUrl), so the two layers state one rule. It accepts any scheme (`https:`, `ftp:`, `doi:`, `urn:`), and so also a compact IRI such as `cdif:testing/valid.xdi`. It rejects an empty string, a value with no scheme (`www.example.org/x`, a bare file name, a relative reference such as `#/components/schemas/X`), a blank-node label (`_:b0`) and any value containing whitespace.
+- **What it does not check:** characters or structure after the scheme (`https://doi.org/10.1/x']` passes, and so does `C:\data\x.csv`, which reads as scheme `C`). Python's `$` also accepts one trailing newline that JavaScript rejects. The http(s) preference stays where it was, as SHACL advice.
+- **Use the identical pattern at every site.** There is no shared definition to `$ref`, so it is repeated inline. These two counts must be equal (26 on 2026-12-16):
+
+  ```bash
+  grep -rn "format: uri" _sources --include=schema.yaml | wc -l
+  grep -rn -A1 "format: uri" _sources --include=schema.yaml | grep -c "pattern: '^\[a-zA-Z\]"
+  ```
+- **An unknown URL is not `""`.** Leave the property out, or where it is required write the OGC nil URI `http://www.opengis.net/def/nil/OGC/0/missing`, as `cdifCodelist`'s default does.
+- The eight `format: iri` sites (the ODRL `@id`s) have no pattern and are still annotations only.
+
 ## Building Block Conformance URIs
 
 Building blocks that represent CDIF specification components declare required `dcterms:conformsTo` URIs in the metadata catalog record (`schema:subjectOf`). Each building block's `schema.yaml` adds a `contains` constraint on `schema:subjectOf` → `dcterms:conformsTo` requiring its specific URI. Corresponding SHACL shapes state the same constraint with `sh:hasValue`, at **`sh:Violation`** (toolkit decision C13, 2026-12-07; they were advisory Warnings from 2026-09-03), so the two layers agree.
@@ -1898,7 +1922,7 @@ pointing this at a workbook someone has formatted.
 | `resolve_node()` | `properties` with no `type` | added 2026-11-25. `merge_allof` and `merge_refinement` already default such a node to an object; one reaching neither kept no type, and `emit_property` dispatches on `type == "object"`, so it fell to the bare-name fallback with children unexpanded. `cdifAccess` is a refinement module built this way: **6 → 148 rows**. |
 | `collect_root_properties()` | root `if`/`then`/`else`/`anyOf`/`oneOf` | added 2026-11-25. Walking root `allOf` alone is sufficient for a **composite** only because `deep_merge` always lands a module's slice there. `cdifDataStructure` has root `if`/`then`/`else` and no `allOf`: **3 → 2034 rows**. |
 | `contains_pin()` | `contains.properties.@id.const` | added 2026-11-25. The sealed-reference pin — the catalog record's `schema:additionalType` requires `dcat:CatalogRecord` this way, and only `contains.const` was read, so the pin appeared nowhere. |
-| `type_option_label()` | an `enum` on a typed object's `@type` | added 2026-11-25. A typed object's `@type` is never a property row (the pin goes in the parent's options column and `@type` is dropped from the children), so an enum there had nowhere to appear. `Organization` permits nine subtypes besides the pinned one. |
+| `type_option_label()` | an `enum` on a typed object's `@type` | added 2026-11-25. A typed object's `@type` is never a property row (the pin goes in the parent's options column and `@type` is dropped from the children), so an enum there had nowhere to appear. `Organization` permitted nine subtypes besides the pinned one until 2026-12-16, when its enum was removed and any token may sit beside `schema:Organization`; `xasCore`'s root `@type` is the remaining case. |
 
 All six composites now generate with **0 `unknown` cells**. `schema:identifier` matches the
 committed expansion exactly; the one delta is `schema:propertyID` rendering as a CHOICE, which is
