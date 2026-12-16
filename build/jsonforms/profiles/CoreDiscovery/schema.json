@@ -878,13 +878,17 @@
                     }
                   },
                   "schema:affiliation": {
-                    "type": "object",
-                    "properties": {
-                      "$ref": "#/$defs/Shared_086c5c76"
-                    },
-                    "description": "if affiliation is present, value must be a schema:Organization.",
-                    "required": [
-                      "@type"
+                    "description": "if affiliation is present, value must be a schema:Organization, or an array of schema:Organization.",
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/Shared_d5ff158f"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "$ref": "#/$defs/Shared_d5ff158f"
+                        }
+                      }
                     ]
                   },
                   "schema:contactPoint": {
@@ -943,13 +947,7 @@
                 ]
               },
               {
-                "type": "object",
-                "properties": {
-                  "$ref": "#/$defs/Shared_086c5c76"
-                },
-                "required": [
-                  "@type"
-                ]
+                "$ref": "#/$defs/Shared_d5ff158f"
               }
             ]
           }
@@ -2278,6 +2276,15 @@
           "description": "Alternate identifier or URL"
         }
       }
+    },
+    "Shared_d5ff158f": {
+      "type": "object",
+      "properties": {
+        "$ref": "#/$defs/Shared_086c5c76"
+      },
+      "required": [
+        "@type"
+      ]
     },
     "Shared_43d566ac": {
       "type": "object",
