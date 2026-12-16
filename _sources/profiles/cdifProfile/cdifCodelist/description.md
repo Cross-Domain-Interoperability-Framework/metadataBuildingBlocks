@@ -12,5 +12,4 @@ The properties a codelist shares with `cdifCore` are optional in this module: `s
 
 ## Consumers
 
-- **`CDIFCodelistProfile`** — the codelist profile composes this building block.
 - **`cdifEnumerationDomain`** — references a codelist (by value or by `@id`) via `cdif:references` to define the allowed values of an enumerated value domain.

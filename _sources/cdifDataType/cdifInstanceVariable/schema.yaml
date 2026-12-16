@@ -31,8 +31,7 @@ properties:
       (UnitIdentifier = cdi:IdentifierComponent, Measure = cdi:MeasureComponent, Attribute =
       cdi:AttributeComponent, Dimension = cdi:DimensionComponent, Descriptor =
       cdi:VariableDescriptorComponent, ReferenceVariable = cdi:VariableValueComponent), and
-      cdif:role should agree with it. It is kept because it is the only role carrier in a Data
-      Description record that has no structure (review F5).
+      cdif:role should agree with it. It is the only role carrier in a Data Description record that has no structure.
   'cdif:simpleUnitOfMeasure':
     description: The unit in which the data values are measured (kg, pound, euro), expressed as a simple
       string, in cases where no additional information is available (in the legacy system)
@@ -41,7 +40,7 @@ properties:
       typed both schema:PropertyValue and cdi:InstanceVariable (the usual
       schema:variableMeasured item) states its unit with schema:unitText / schema:unitCode,
       and this property may also appear, since the model is open-world; a cdi:InstanceVariable
-      that is not also a schema:PropertyValue uses this property (review F3).
+      that is not also a schema:PropertyValue uses this property.
     type: string
   'cdif:displayLabel':
     type: array
@@ -54,8 +53,7 @@ properties:
       Human-readable display label(s) for the variable, for when the one plain-string
       schema:name is not enough: each a plain string or a language-tagged value
       ({"@value", "@language"}). The same property as a RepresentedVariable's
-      cdif:displayLabel. Declared here since 2026-12-14; until then examples carried it
-      and nothing validated it. A variable's name is schema:name, not cdif:name.
+      cdif:displayLabel. A variable's name is schema:name.
   'cdif:usesConcept':
     type: array
     items:
@@ -66,7 +64,7 @@ properties:
       which names the property a PropertyValue states; no RDF subproperty axiom is
       declared. Not a link to a RepresentedVariable: that is
       cdif:isDefinedByRepresentedVariable. The same property as a RepresentedVariable's
-      and a UnitType's cdif:usesConcept; this was cdif:uses until 2026-12-01 (review F4).
+      and a UnitType's cdif:usesConcept.
   'cdif:isDefinedByRepresentedVariable':
     $ref: '../objectReference/schema.yaml'
     description: >-
@@ -117,23 +115,22 @@ properties:
       The unit in which the data values are measured, expressed as a controlled-vocabulary
       entry (RepresentedVariable.describedUnitOfMeasure): one value, a string, an @id
       reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable.
-      A string is accepted since 2026-12-14; cdif:simpleUnitOfMeasure remains the property
+      cdif:simpleUnitOfMeasure remains the property
       for a unit with no vocabulary behind it.
   'cdif:qualifies':
     description: >-
       Reference to the instance variable, defined for this dataset, that this attribute
       variable qualifies. For Data Description records with no data structure; within a
       structure, the cdi:AttributeComponent's cdif:qualifies governs, and this should agree
-      with it (review G5).
+      with it.
     $ref: ../objectReference/schema.yaml
 allOf:
 - required:
   - '@type'
 - $ref: ../../schemaorgProperties/variableMeasured/schema.yaml
 # A variable whose cdif:role is Attribute must say what it qualifies. The SHACL twin is
-# cdifd:QualifiesRequiredForAttributeShape (Violation); until 2026-12-02 the rule existed
-# only there (review SH-2.4-qualifies). The converse -- cdif:qualifies without the
-# Attribute role -- stays a SHACL Warning.
+# cdifd:QualifiesRequiredForAttributeShape (Violation). The converse -- cdif:qualifies
+# without the Attribute role -- is a SHACL Warning.
 - if:
     required:
     - 'cdif:role'

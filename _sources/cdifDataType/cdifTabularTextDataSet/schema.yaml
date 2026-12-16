@@ -44,8 +44,7 @@ properties:
     type: array
     items:
       type: string
-    description: Allowed line terminators, in order. No default -- the [CRLF, LF] this
-      description named until 2026-12-01 came from CSVW and DDI-CDI defines none (review G6).
+    description: Allowed line terminators, in order. No default -- DDI-CDI defines none.
   cdif:nullSequence:
     type: string
     description: Value interpreted as null at the dataset level.
@@ -61,8 +60,7 @@ properties:
   cdif:skipInitialSpace:
     type: boolean
     description: Whether whitespace at the start of a value is ignored. No default -- DDI-CDI
-      defines none and quotes two sources that disagree (CSVW false, Frictionless CSV Dialect
-      true); the default of true this carried until 2026-12-01 picked one silently (review G6).
+      defines none and quotes two sources that disagree (CSVW false, Frictionless CSV Dialect true).
   cdif:skipRows:
     type: integer
     default: 0
@@ -73,8 +71,7 @@ properties:
     - Ltr
     - Rtl
     description: Direction in which columns are arranged in each row (DDI-CDI
-      TabularTextDataSet.tableDirection, TableDirectionValues enumeration). No default;
-      the Auto this carried until 2026-12-01 is not defined by DDI-CDI (review G6).
+      TabularTextDataSet.tableDirection, TableDirectionValues enumeration). No default.
   cdif:textDirection:
     type: string
     enum:
@@ -99,42 +96,22 @@ properties:
     description: Which spaces to remove from a data value (DDI-CDI TabularTextDataSet.trim,
       TrimValues enumeration).
 
-# A TabularTextDataSet is a physical layout, and a layout that does not say which
-# column holds which variable describes nothing usable -- the mappings are the
-# point of the class rather than an optional extra. Two layers already said so and
-# neither reached this path:
+# A TabularTextDataSet is a physical layout, and a layout that does not say which column holds which
+# variable describes nothing usable -- the mappings are the point of the class rather than an
+# optional extra. Both paths reach this requirement: cdifDataDescription refs this block, and
+# cdifManifest refs cdifTabularData, which composes it.
 #
-#   * cdifTabularData, the block cdifManifest refs (a near-duplicate of this one
-#     until 2026-12-01, when it was made to compose it), has carried
-#     `required: [cdif:hasPhysicalMapping]` since it was written.
-#   * cdifd:tabularDataShape enforces it at sh:Violation on any node typed
-#     cdi:TabularTextDataSet, with a message asserting it is "required by the
-#     JSON Schema" -- true on the manifest path only.
-#
-# cdifDataDescription refs THIS block, where nothing required it; and the shape
-# does not reach that profile's bundle either, because rules.shacl travels the
-# $ref graph and this block has none. So a data-description distribution could
-# omit its mappings and hear nothing from either layer, while the rule that
-# would have caught it sat at Violation severity in a bundle it never joined.
-#
-# The property itself is declared by cdifDataDescription's schema:DataDownload
-# branch, dispatching on each item's @type to the three mapping kinds; declaring it here too would be
-# a second definition free to drift from that one, so this states the requirement
-# alone. @type is deliberately absent: this is an attribute mixin and the type
-# token is carried by the distribution. Measured 2026-11-06, all nine
-# cdi:TabularTextDataSet distributions in the corpus already carry the mappings,
-# so this codifies practice rather than changing it -- but the domain repos
-# resolve this block over the network at their own build time and are not
-# measured here.
+# The property itself is declared by cdifDataDescription's schema:DataDownload branch, dispatching
+# on each item's @type to the three mapping kinds; declaring it here too would be a second
+# definition free to drift from that one, so this states the requirement alone. @type is
+# deliberately absent: this is an attribute mixin and the type token is carried by the distribution.
 required:
 - 'cdif:hasPhysicalMapping'
 # Exactly one of cdif:isDelimited / cdif:isFixedWidth is true: one must be present with a true
-# value; the other may be present or omitted, but if present must be false. Moved here from
-# cdifTabularData on 2026-12-02 (review SH-2.4): until then it held on the manifest path only,
-# and a data-description distribution could set neither or both. The cdif:isDelimited default
-# of true does not satisfy it -- a JSON Schema default is an annotation, not a value -- so a
-# delimited file states cdif:isDelimited: true. cdifd:tabularDataShape in this block's
-# rules.shacl is the SHACL twin; both paths reach it.
+# value; the other may be present or omitted, but if present must be false. The
+# cdif:isDelimited default of true does not satisfy it -- a JSON Schema default is an
+# annotation, not a value -- so a delimited file states cdif:isDelimited: true.
+# cdifd:tabularDataShape in this block's rules.shacl is the SHACL twin; both paths reach it.
 oneOf:
 - properties:
     cdif:isDelimited:

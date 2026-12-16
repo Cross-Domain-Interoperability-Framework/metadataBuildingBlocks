@@ -22,10 +22,7 @@ or `CreativeWork`s and never as a `LinkRole`.
 for a target that has no address to give, such as a cited work known only by its
 bibliographic description. A target with neither says nothing and is rejected.
 
-## History
+## Consumers
 
-Until 2026-09-23 this shape was defined inline inside the `cdifCore` profile, so
-nothing else could reuse it. `schemaorgProperties/instrument` consequently
-defined `schema:relatedLink` as a labeled link instead -- the same property
-carrying two different shapes depending on which node held it. Both now
-reference this block.
+`cdifCore` and `schemaorgProperties/instrument` both reference this block for
+`schema:relatedLink`, so the property has one shape whichever node holds it.
