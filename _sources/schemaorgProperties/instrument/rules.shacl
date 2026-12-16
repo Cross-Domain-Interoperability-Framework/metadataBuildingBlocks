@@ -32,27 +32,17 @@ cdifd:instrumentNode
 
 	# -- RECOMMENDED (Warning) --
 
-    # The classification requirement moved to cdifd:instrumentClassified at the
-    # foot of this file, which accepts schema:additionalType as well. Measured
-    # 2026-11-06: of 21 instrument nodes across mBB's examples, 14 carried
-    # schema:additionalType only and 3 schema:category only, so asking for
-    # schema:category alone reported 17 of 21 instruments as unclassified while
-    # their classification sat in the other property.
+    # The classification requirement is cdifd:instrumentClassified at the foot
+    # of this file, which accepts schema:additionalType as well as
+    # schema:category.
 
 	# -- Value checks --
-
-	# Eight Info property shapes stood here until 2026-12-02, on schema:identifier,
-	# manufacturer, model, owner, contributor, additionalType, url and validFrom. Each
-	# said "should" but carried no constraint component (no minCount), so none could
-	# ever produce a result (review SH-1.2-infoNoConstraint). All eight properties are
-	# optional in the schema; the classification advice is cdifd:instrumentClassified.
 
     sh:property [
       sh:path schema:description ;
       sh:datatype xsd:string ;
       # Warning, not Info: the JSON Schema rejects a non-string outright. There is
-      # no minCount, so this checks a description that is present -- the message
-      # used to say "should have", which described a presence rule this is not.
+      # no minCount, so this checks a description that is present.
       sh:severity sh:Warning ;
       sh:message "schema:description of an instrument, if given, must be a string."
     ] .

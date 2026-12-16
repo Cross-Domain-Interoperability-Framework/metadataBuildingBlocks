@@ -12,12 +12,9 @@
 # A schema:DataDownload must say where to get it -- EXCEPT an action result or a
 # Collection. Two shapes, presence and value, each selected by what makes it true.
 #
-# Presence follows dataDownload/schema.yaml's if/then/else: contentUrl is required
-# of a DataDownload unless it is also typed schema:Collection, in which case
-# schema:hasPart is required instead (a bundle reached through an API or a landing
-# page has no href that can be published). Until 2026-12-02 this shape excluded
-# action results only, so a schema-valid Collection distribution with no contentUrl
-# was a SHACL Violation (review SH-2.1-contentUrl, SH-1.2-archive).
+# Presence follows dataDownload/schema.yaml's if/then: contentUrl is required
+# of a DataDownload unless it is also typed schema:Collection (a bundle reached
+# through an API or a landing page has no href that can be published).
 #
 # An action result (the object of schema:result on a schema:Action) is typed
 # schema:DataDownload but describes the response a web service generates per
@@ -71,9 +68,7 @@ cdifd:CDIFDataDownloadContentUrlValueShape
 
 # dcterms:conformsTo on a distribution. Warning, not Info: the implementation
 # guides call it recommended ("Recommended to enable machine-actionable data
-# access"), and a guide's "recommended" is a Warning (review SH-3.5-severity).
-# Until 2026-12-02 this was <#ConformsToInfo>, a relative IRI resolved against
-# the OGC template @base (review SH-1.5-namespaces).
+# access"), and a guide's "recommended" is a Warning.
 cdifd:dataDownloadConformsToRecommended
     a sh:NodeShape ;
     sh:targetClass schema:DataDownload ;
@@ -84,7 +79,7 @@ cdifd:dataDownloadConformsToRecommended
         sh:message "Recommended: include dcterms:conformsTo to identify the standard or specification this distribution conforms to." ;
     ] .
 
-# An spdx:checksum (review SH-2.3-csvw). The schema requires @type spdx:Checksum,
+# An spdx:checksum. The schema requires @type spdx:Checksum,
 # spdx:algorithm and spdx:checksumValue, all strings, so all are Violations.
 # Declared BYTE-IDENTICALLY in schemaorgProperties/dataDownload/rules.shacl and
 # profiles/cdifProfile/cdifManifest/rules.shacl, the two blocks whose schemas define
@@ -100,7 +95,7 @@ cdifd:checksumNode
         cdifd:checksumValueProperty .
 
 # Presence and value are separate shapes, so each message describes its own failure.
-# One algorithm per checksum; its value is the shared vocabulary union (decided 2026-12-14).
+# One algorithm per checksum; its value is the shared vocabulary union.
 cdifd:checksumAlgorithmProperty
     a sh:PropertyShape ;
     sh:path spdx:algorithm ;

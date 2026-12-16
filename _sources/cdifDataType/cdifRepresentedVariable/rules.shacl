@@ -24,7 +24,7 @@ cdifd:cdifRepresentedVariable_RepresentedVariableShape
 		sh:path schema:name ;
 		sh:minCount 1 ;
 		sh:severity sh:Warning ;
-		sh:message "A cdi:RepresentedVariable should carry a schema:name: one plain string (cdif:name until 2026-12-14). CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
+		sh:message "A cdi:RepresentedVariable should carry a schema:name: one plain string. CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
 	] ;
 	sh:property [
 		sh:path schema:name ;
@@ -34,18 +34,8 @@ cdifd:cdifRepresentedVariable_RepresentedVariableShape
 		sh:message "A cdi:RepresentedVariable's schema:name, if given, must be one plain string; the JSON Schema rejects anything else. Further or language-tagged labels go in cdif:displayLabel." ;
 	] ;
 
-	# Was cdif:isDefinedBy_Concept with no constraint component, which made it
-	# decorative twice over. It named a property this schema declares on
-	# $defs/ConceptSystem (since removed) and not on RepresentedVariable, so the shape asserted
-	# something about a property its target never carries; and a property shape
-	# with only sh:path, sh:severity and sh:message imposes nothing, so every
-	# value conformed and it could never produce a result. A rule that stops
-	# working looks exactly like a rule that passes.
-	#
-	# cdif:usesConcept is the property that does what the old message
-	# described -- it is declared on the RepresentedVariable root, and the
-	# guides define it as "specifies the concept(s) that this variable
-	# expresses or aligns with".
+	# cdif:usesConcept is declared on the RepresentedVariable root, and the guides define it as
+	# "specifies the concept(s) that this variable expresses or aligns with".
 	sh:property [
 		sh:path cdif:usesConcept ;
 		sh:minCount 1 ;
@@ -62,7 +52,7 @@ cdifd:cdifRepresentedVariable_UnitTypeShape
 		sh:path schema:name ;
 		sh:minCount 1 ;
 		sh:severity sh:Warning ;
-		sh:message "A cdi:UnitType should carry a schema:name: one plain string (cdif:name until 2026-12-14). CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
+		sh:message "A cdi:UnitType should carry a schema:name: one plain string. CDIF flattens DDI-CDI's dt-ObjectName wrapper; writing the wrapper here fails the JSON Schema." ;
 	] ;
 	sh:property [
 		sh:path schema:name ;

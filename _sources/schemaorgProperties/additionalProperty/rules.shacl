@@ -48,9 +48,8 @@ cdifd:CDIFadditionalPropertyShape
         
      
     # Presence and value are separate shapes, each with its own message (as in
-    # variableMeasured/rules.shacl). Until 2026-12-01 a ")];" closed the one shape before its
-    # message, which attached to the node shape instead, and that message described only the
-    # value, so it would have told a record with no propertyID that its value had the wrong form.
+    # variableMeasured/rules.shacl), so a record with no propertyID is not told that its value
+    # has the wrong form.
     sh:property [
         sh:path schema:propertyID ;
         sh:minCount 1 ;
@@ -62,7 +61,7 @@ cdifd:CDIFadditionalPropertyShape
         sh:severity sh:Warning ;
         sh:or (
         	[sh:nodeKind sh:IRI]
-        	# Floor 1, not 5 (review SH-1.3-minlen): 5 rejected canonical scheme
+        	# Floor 1, not 5: 5 would reject canonical scheme
         	# names such as DOI, ARK, URN and ISBN. 1 still rejects "".
         	[sh:datatype xsd:string ;
                sh:minLength 1 ]

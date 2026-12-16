@@ -6,8 +6,8 @@
 @prefix cdifd:       <https://cdif.org/validation/0.1/shacl#> .
 
 
-# A LinkRole names the relationship and the target, and the target gives its URL
-# (toolkit decision D33), matching the JSON Schema.
+# A LinkRole names the relationship and the target, and the target gives its URL,
+# matching the JSON Schema.
 cdifd:CDIFLinkRoleShape
     a sh:NodeShape ;
     sh:targetClass schema:LinkRole ;
@@ -37,13 +37,12 @@ cdifd:CDIFLinkRoleShape
 # An EntryPoint says where it points in one of two ways, and the corpus is split
 # almost evenly: 11 carry schema:url (a fixed address), 11 carry only
 # schema:urlTemplate (a parameterised one, the API-action pattern). Requiring
-# schema:url outright -- which the first version of this shape did, written from
-# the LinkRole examples alone -- failed every templated EntryPoint in three
-# composites. One of the two is required; neither alone is.
+# schema:url outright would fail every templated EntryPoint. One of the two is
+# required; neither alone is.
 #
-# Since 2026-12-14 a schema:name alone also satisfies this shape: a link target
-# known only by a description (a cited work with no web address) has no address
-# to give. An Action's target is still held to schema:urlTemplate by
+# A schema:name alone also satisfies this shape: a link target known only by a
+# description (a cited work with no web address) has no address to give. An
+# Action's target is still held to schema:urlTemplate by
 # schemaorgProperties/action, so this does not loosen a web service operation.
 cdifd:CDIFEntryPointShape
     a sh:NodeShape ;

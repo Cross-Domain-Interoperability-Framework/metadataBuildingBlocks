@@ -27,9 +27,6 @@ cdifd:cdifEnumerationDomainShape
 		sh:message "A cdif:EnumerationDomain should carry a schema:name (human-readable label)" ;
 	] ;
 
-	# Was sh:Violation with sh:minCount 1, which contradicted the JSON Schema:
-	# cdif:references stopped being required on 2026-09-25 and this half was left
-	# behind, so a record omitting it passed JSON Schema and failed SHACL (#42).
 	# The binding is preferred but not mandatory -- naming the codelist is better
 	# than describing it in prose -- so the recommendation is a Warning here, and
 	# the actual requirement is the conditional shape below.
@@ -40,9 +37,6 @@ cdifd:cdifEnumerationDomainShape
 		sh:message "A cdif:EnumerationDomain should carry cdif:references (a skos:ConceptScheme or @id-reference to the codification); if it does not, schema:description must say what values the domain admits" ;
 	] ;
 
-	# Two Info property shapes on schema:identifier and cdif:purpose stood here until
-	# 2026-12-02. They carried no constraint component, so they could never produce a
-	# result, and both properties are optional (review SH-1.2-infoNoConstraint).
 	.
 
 # The JSON Schema twin of this is `if: not: required: [cdif:references], then:

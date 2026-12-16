@@ -12,10 +12,8 @@ cdifd:CDIFVariableMeasuredShape
     sh:target [
 	  a sh:SPARQLTarget ;
       # PropertyValues that are variables: values of schema:variableMeasured, or
-      # nodes also typed cdi:InstanceVariable (wherever they sit; this replaced
-      # cdifInstanceVariable's duplicate shape on 2026-12-01). A variable may be a
-      # schema:PropertyValueSpecification instead, as the schema allows; until
-      # 2026-12-02 only PropertyValue was selected (review SH-1.7-pvs).
+      # nodes also typed cdi:InstanceVariable (wherever they sit). A variable may
+      # be a schema:PropertyValueSpecification instead, as the schema allows.
       sh:select  """
       PREFIX schema: <http://schema.org/>
       PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/>
@@ -38,9 +36,7 @@ cdifd:CDIFVariableMeasuredShape
       }""";
 	] ;
 	# Presence and value are separate shapes so a missing propertyID does not
-	# report as a malformed one. Until 2026-11-06 one sh:message covered both
-	# sh:minCount and the sh:or below, so a variable carrying no propertyID was
-	# told its value had the wrong form.
+	# report as a malformed one.
 	sh:property [
         sh:path schema:propertyID;
         sh:minCount 1 ;
@@ -52,8 +48,8 @@ cdifd:CDIFVariableMeasuredShape
         sh:severity sh:Warning ;
         sh:or (
             [sh:nodeKind sh:IRI]
-            # Floor 1, not 5 (review SH-2.2-varPropertyID): 5 was SHACL-only and
-            # rejected short canonical names such as pH. 1 still rejects "".
+            # Floor 1, not 5: 5 would
+            # reject short canonical names such as pH. 1 still rejects "".
             [sh:datatype xsd:string ;
                sh:minLength 1 ]
             [sh:class schema:DefinedTerm ;
@@ -129,7 +125,7 @@ cdifd:CDIFVariableMeasuredShape
     ];
     sh:property [
        sh:path schema:unitCode;
-       # A string or a schema:DefinedTerm, as the JSON Schema has it (decided 2026-12-14).
+       # A string or a schema:DefinedTerm, as the JSON Schema has it.
        sh:or (
            [sh:datatype xsd:string]
            [sh:class schema:DefinedTerm]

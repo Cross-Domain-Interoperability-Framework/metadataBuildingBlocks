@@ -41,15 +41,14 @@ cdifd:CDIFIdentifierShape
             sh:path schema:url ;
             sh:minCount 1 ;
             sh:datatype xsd:string ;
-            # Any URI scheme, matching the schema's format: uri (review SH-2.1-idUrl).
-            # Until 2026-12-02 this demanded http(s), so a doi: url was a Violation
-            # the schema accepts; the http(s) preference is a Warning below.
+            # Any URI scheme, matching the schema's format: uri, so a doi: url is
+            # accepted; the http(s) preference is a Warning below.
             sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$" ;
             sh:message "identifier rules. schema:url must be a URI with no spaces; we aren't testing to see if it resolves..."]
             ]
     );
-    # Value checks OUTSIDE the sh:or above: inside it, each datatype ran only on
-    # the branch that decided the or, so a valid schema:url let `schema:value: 42`
+    # Value checks OUTSIDE the sh:or above: inside it, each datatype runs only on
+    # the branch that decides the or, so a valid schema:url would let `schema:value: 42`
     # through and vice versa. No minCount -- presence is the or's business.
     sh:property [
             sh:path schema:value ;
@@ -61,7 +60,7 @@ cdifd:CDIFIdentifierShape
             sh:datatype xsd:string ;
             sh:message "identifier rules. schema:url of an identifier, if given, must be a string."
         ];
-    # The http(s) preference, kept as advice now that the url patterns accept any
+    # The http(s) preference, kept as advice: the url patterns accept any
     # URI scheme. Also reaches the PropertyValue under a DefinedTerm propertyID,
     # which is an object of schema:identifier and so selected by this shape.
     sh:property [
@@ -70,8 +69,8 @@ cdifd:CDIFIdentifierShape
             sh:severity sh:Warning ;
             sh:message "identifier rules. schema:url should be a resolvable http(s) URL, e.g. https://doi.org/10.5066/F7VX0DMQ."
         ];
-    # Presence and value are separate shapes (review SH-2.1-propertyID): under one
-    # message, a propertyID that was present but malformed was told it was missing.
+    # Presence and value are separate shapes, so a propertyID that is
+    # present but malformed is not told it is missing.
     sh:property [
             sh:path schema:propertyID ;
             sh:minCount 1 ;
@@ -83,7 +82,7 @@ cdifd:CDIFIdentifierShape
             sh:severity sh:Warning ;
             sh:or (
         	[sh:nodeKind sh:IRI]
-        	# Floor 1, not 5 (review SH-1.3-minlen): 5 rejected canonical scheme
+        	# Floor 1, not 5: 5 would reject canonical scheme
         	# names such as DOI, ARK, URN and ISBN. 1 still rejects "".
         	[sh:datatype xsd:string ;
                sh:minLength 1 ]
@@ -127,7 +126,7 @@ cdifd:CDIFIdentifierTypeTermShape
                         sh:path schema:url ;
                         sh:minCount 1 ;
                         sh:datatype xsd:string ;
-                        # Any URI scheme, as in CDIFIdentifierShape (review SH-2.1-idUrl).
+                        # Any URI scheme, as in CDIFIdentifierShape.
                         sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$" ;
                         sh:message "identifier rules. schema:url must be a URI with no spaces; we aren't testing to see if it resolves..."]
                         ] 
@@ -141,9 +140,7 @@ cdifd:CDIFIdentifierTypeTermShape
 
 
 # The next two shapes apply to every schema:additionalType and schema:propertyID
-# value. They live in this file because every profile's bundle reaches it; until
-# 2026-12-07 they were in additionalProperty, which Core, Discovery, Data
-# Description and Data Structure do not reach.
+# value. They live in this file because every profile's bundle reaches it.
 cdifd:AdditionalTypeUriShouldBeIRIShape
 # JSON-LD semantic policy: if a schema:additionalType value looks like a URI or
 # CURIE (matches "prefix:localname" or full IRI), it must be serialized as an
