@@ -2845,6 +2845,119 @@
         "schema:url"
       ]
     },
+    "Organization": {
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string"
+        },
+        "@type": {
+          "description": "Must include schema:Organization. Other type tokens may sit beside it, for example a more specific kind of organization such as schema:FundingAgency, schema:Consortium or schema:ResearchOrganization; that kind may be given in schema:additionalType instead.",
+          "default": [
+            "schema:Organization"
+          ],
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "contains": {
+            "const": "schema:Organization"
+          },
+          "minItems": 1
+        },
+        "schema:additionalType": {
+          "type": "array",
+          "items": {
+            "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ObjectReference"
+              },
+              {
+                "$ref": "#/$defs/DefinedTerm"
+              },
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/Concept"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "@id"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "schema:name": {
+          "type": "string",
+          "description": "string label for organization that is meaningful for human users"
+        },
+        "schema:alternateName": {
+          "description": "other labels by which the organization might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "schema:description": {
+          "type": "string",
+          "description": "additional information about the agent or their relation to the described resource"
+        },
+        "schema:identifier": {
+          "description": "identifier for organization",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Identifier"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "schema:sameAs": {
+          "type": "array",
+          "description": "other identifiers for the organization",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ObjectReference"
+              }
+            ]
+          }
+        }
+      },
+      "allOf": [
+        {
+          "required": [
+            "@type"
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "schema:name"
+              ]
+            },
+            {
+              "required": [
+                "schema:identifier"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "CdifPhysicalMapping": {
       "title": "Physical Mapping Type",
       "description": "Defines implementation-specific properties for the representation of a variable in a dataset. Aligned with CDIF 2026 schema using DDI-CDI flat per-column mapping structure.",
@@ -3465,118 +3578,18 @@
               }
             },
             "schema:affiliation": {
-              "type": "object",
-              "properties": {
-                "@id": {
-                  "type": "string"
-                },
-                "@type": {
-                  "description": "Must include schema:Organization. Other type tokens may sit beside it, for example a more specific kind of organization such as schema:FundingAgency, schema:Consortium or schema:ResearchOrganization; that kind may be given in schema:additionalType instead.",
-                  "default": [
-                    "schema:Organization"
-                  ],
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  },
-                  "contains": {
-                    "const": "schema:Organization"
-                  },
-                  "minItems": 1
-                },
-                "schema:additionalType": {
-                  "type": "array",
-                  "items": {
-                    "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "$ref": "#/$defs/ObjectReference"
-                      },
-                      {
-                        "$ref": "#/$defs/DefinedTerm"
-                      },
-                      {
-                        "allOf": [
-                          {
-                            "$ref": "#/$defs/Concept"
-                          },
-                          {
-                            "type": "object",
-                            "required": [
-                              "@id"
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                },
-                "schema:name": {
-                  "type": "string",
-                  "description": "string label for organization that is meaningful for human users"
-                },
-                "schema:alternateName": {
-                  "description": "other labels by which the organization might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                },
-                "schema:description": {
-                  "type": "string",
-                  "description": "additional information about the agent or their relation to the described resource"
-                },
-                "schema:identifier": {
-                  "description": "identifier for organization",
-                  "anyOf": [
-                    {
-                      "$ref": "#/$defs/Identifier"
-                    },
-                    {
-                      "type": "string"
-                    }
-                  ]
-                },
-                "schema:sameAs": {
-                  "type": "array",
-                  "description": "other identifiers for the organization",
-                  "items": {
-                    "anyOf": [
-                      {
-                        "type": "string"
-                      },
-                      {
-                        "$ref": "#/$defs/ObjectReference"
-                      }
-                    ]
-                  }
-                }
-              },
-              "allOf": [
+              "description": "if affiliation is present, value must be a schema:Organization, or an array of schema:Organization.",
+              "anyOf": [
                 {
-                  "required": [
-                    "@type"
-                  ]
+                  "$ref": "#/$defs/Organization"
                 },
                 {
-                  "anyOf": [
-                    {
-                      "required": [
-                        "schema:name"
-                      ]
-                    },
-                    {
-                      "required": [
-                        "schema:identifier"
-                      ]
-                    }
-                  ]
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Organization"
+                  }
                 }
-              ],
-              "description": "if affiliation is present, value must be a schema:Organization."
+              ]
             },
             "schema:contactPoint": {
               "type": "object",
@@ -3659,117 +3672,7 @@
           ]
         },
         {
-          "type": "object",
-          "properties": {
-            "@id": {
-              "type": "string"
-            },
-            "@type": {
-              "description": "Must include schema:Organization. Other type tokens may sit beside it, for example a more specific kind of organization such as schema:FundingAgency, schema:Consortium or schema:ResearchOrganization; that kind may be given in schema:additionalType instead.",
-              "default": [
-                "schema:Organization"
-              ],
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "contains": {
-                "const": "schema:Organization"
-              },
-              "minItems": 1
-            },
-            "schema:additionalType": {
-              "type": "array",
-              "items": {
-                "description": "A schema:additionalType value. As the union above, except that an inline skos:Concept must have an @id, matching the SHACL rule on schema:additionalType.",
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "$ref": "#/$defs/ObjectReference"
-                  },
-                  {
-                    "$ref": "#/$defs/DefinedTerm"
-                  },
-                  {
-                    "allOf": [
-                      {
-                        "$ref": "#/$defs/Concept"
-                      },
-                      {
-                        "type": "object",
-                        "required": [
-                          "@id"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            },
-            "schema:name": {
-              "type": "string",
-              "description": "string label for organization that is meaningful for human users"
-            },
-            "schema:alternateName": {
-              "description": "other labels by which the organization might be known, as an array of strings. A single plain string was also accepted until 2026-12-14.",
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "schema:description": {
-              "type": "string",
-              "description": "additional information about the agent or their relation to the described resource"
-            },
-            "schema:identifier": {
-              "description": "identifier for organization",
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/Identifier"
-                },
-                {
-                  "type": "string"
-                }
-              ]
-            },
-            "schema:sameAs": {
-              "type": "array",
-              "description": "other identifiers for the organization",
-              "items": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "$ref": "#/$defs/ObjectReference"
-                  }
-                ]
-              }
-            }
-          },
-          "allOf": [
-            {
-              "required": [
-                "@type"
-              ]
-            },
-            {
-              "anyOf": [
-                {
-                  "required": [
-                    "schema:name"
-                  ]
-                },
-                {
-                  "required": [
-                    "schema:identifier"
-                  ]
-                }
-              ]
-            }
-          ]
+          "$ref": "#/$defs/Organization"
         }
       ]
     },

@@ -30,8 +30,14 @@ properties:
     items:
       type: string
   'schema:affiliation':
-    $ref: ../organization/schema.yaml
-    description: if affiliation is present, value must be a schema:Organization.
+    description: >-
+      if affiliation is present, value must be a schema:Organization, or an
+      array of schema:Organization.
+    anyOf:
+    - $ref: ../organization/schema.yaml
+    - type: array
+      items:
+        $ref: ../organization/schema.yaml
   'schema:contactPoint':
     type: object
     description: >-
