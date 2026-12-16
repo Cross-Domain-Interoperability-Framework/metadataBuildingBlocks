@@ -110,7 +110,7 @@ properties:
         description: >-
           At the Data Description profile level, InstanceVariables may also carry
           substantive and sentinel value domains directly (in profiles that introduce
-          a RepresentedVariable - e.g., CDIFDataStructureProfile - these properties
+          a RepresentedVariable - e.g., cdifDataStructure - these properties
           live on the RepresentedVariable instead and are disallowed here).
         properties:
           'cdif:takesSentinelValuesFrom':
@@ -155,9 +155,7 @@ properties:
                 file - column index, format, physical data type, null sequence, etc.
                 Each item is a cdifPhysicalMapping; an item typed cdif:TextMapping or
                 cdif:LocatorMapping is also held to that specialization (cdifTextMapping
-                for tabular text, cdifLocatorMapping for structured data). Dispatch is on
-                @type, not anyOf: with anyOf, a TextMapping matched the open base branch
-                and its own properties were never checked (review K2, 2026-12-01).
+                for tabular text, cdifLocatorMapping for structured data). Dispatch is on @type.
               items:
                 allOf:
                 - '$ref': '../../../cdifDataType/cdifPhysicalMapping/schema.yaml'
@@ -181,8 +179,7 @@ properties:
               type: string
               description: The character set used in the distribution (e.g., UTF-8, ASCII).
             # No cdif:fingerprint (DDI-CDI DataFingerprint): a distribution's checksum is
-            # spdx:checksum, defined on every DataDownload by dataDownload (review F2,
-            # 2026-11-30). The cdifDataFingerprint block is in archive/.
+            # spdx:checksum, defined on every DataDownload by dataDownload.
       # A schema:DataDownload also typed cdi:TabularTextDataSet carries the
       # delimited/fixed-width layout attributes (delimiter, hasHeader, quoteCharacter,
       # ...). Per-field text-format mappings (cdifTextMapping) are available via the
@@ -255,7 +252,7 @@ required:
 # data_description declaration from it asserts a description it does not carry.
 # Same shape as the manifest pin in geochemProduct, which fires only when a
 # distribution contains a schema:Collection.
-# A record that declares the profile describes at least one variable (R-DD-01).
+# A record that declares the profile describes at least one variable.
 # An empty list stays valid for a record that does not declare it.
 allOf:
 - if:

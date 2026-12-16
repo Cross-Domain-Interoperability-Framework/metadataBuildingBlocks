@@ -61,11 +61,10 @@ properties:
 # cdifLocatorMapping]` (cdifDataDescription cdif:hasPhysicalMapping), and this
 # base deliberately accepts every token of the family in its @type. A `required`
 # placed on a specialization is therefore satisfied by the base branch instead:
-# measured 2026-09-26, a cdif:LocatorMapping node carrying NO cdif:locator
-# validated against the profile, even though cdifLocatorMapping has required
-# [cdif:locator]. The rule read as passing because it never fired. Putting the
-# conditions on the base puts them in every branch, so there is nothing to fall
-# through to.
+# a cdif:LocatorMapping node carrying NO cdif:locator would validate against the
+# profile, even though cdifLocatorMapping has required [cdif:locator], and the
+# rule would read as passing because it never fires. Putting the conditions on
+# the base puts them in every branch, so there is nothing to fall through to.
 #
 # `required: ['@type']` inside each `if` is load-bearing. Without it a node with
 # no @type satisfies the guard vacuously -- `properties` only applies to keys

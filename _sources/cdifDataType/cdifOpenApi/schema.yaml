@@ -24,7 +24,7 @@ properties:
     description: description of the API. Maps OpenAPI info.description. May use CommonMark.
   'schema:serviceType':
     description: identifier(s) for the kind of service, expected to identify the service type and
-      version. An array, as in schemaorgProperties/webAPI (since 2026-12-14); each item is a
+      version. An array, as in schemaorgProperties/webAPI; each item is a
       string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. For
       interoperability, ideally a resolvable identifier; otherwise a string from
       a vocabulary shared between provider and consumer. Subsumes OpenAPI info.version when the
@@ -37,7 +37,7 @@ properties:
     description: Description of access privileges required to use the API (e.g. registration,
       licensing, payments). Maps OpenAPI info.termsOfService. Note that access constraints
       applying to all distributions of the resource should be specified at the resource level.
-    # {@id} branch as in schemaorgProperties/webAPI (review SH-2.1-tos).
+    # {@id} branch as in schemaorgProperties/webAPI.
     type: array
     items:
       anyOf:
@@ -62,8 +62,7 @@ properties:
       If only a URL identifier is available rather than an SPDX id, encode as a labeled
       link (#/$defs/Reference), or as an {@id} reference when no label is needed.
     # {@id} branch as on schema:termsOfService and schema:documentation above, and on
-    # cdifCore's schema:license. No SHACL shape constrains spdx:license, so a bare
-    # reference passed SHACL and, until 2026-12-02, failed only here.
+    # cdifCore's schema:license. No SHACL shape constrains spdx:license.
     anyOf:
     - type: string
     - description: a reference to a license definition
@@ -267,7 +266,7 @@ $defs:
         items:
           type: string
         description: registered MIME type(s) for this representation (e.g. application/json,
-          text/csv), as an array of strings since 2026-12-14. Replaces OpenAPI's media-type map key.
+          text/csv), as an array of strings. Replaces OpenAPI's media-type map key.
       'oas:schema':
         description: schema describing the structure of the payload. May reference an external
           JSON Schema or XML Schema document via oas:$ref. For tabular outputs, the referenced

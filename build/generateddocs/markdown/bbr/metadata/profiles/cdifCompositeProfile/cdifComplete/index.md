@@ -35,7 +35,7 @@ Each `schema:distribution` item must match one of:
 
 ### Conformance
 
-Metadata conforming to this profile declares conformance to: `cdif/core/1.0/`, `cdif/discovery/1.0/`, `cdif/data_description/1.0/`, `cdif/manifest/1.0/`, and `cdif/provenance/1.0/`.
+Metadata conforming to this profile declares conformance to: `https://w3id.org/cdif/core/2.0`, `https://w3id.org/cdif/discovery/2.0`, `https://w3id.org/cdif/data_description/2.0`, `https://w3id.org/cdif/manifest/2.0`, and `https://w3id.org/cdif/provenance/1.0`.
 
 ## Examples
 

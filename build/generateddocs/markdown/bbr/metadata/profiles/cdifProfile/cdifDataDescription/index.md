@@ -1098,9 +1098,8 @@ properties:
       - type: object
         description: At the Data Description profile level, InstanceVariables may
           also carry substantive and sentinel value domains directly (in profiles
-          that introduce a RepresentedVariable - e.g., CDIFDataStructureProfile -
-          these properties live on the RepresentedVariable instead and are disallowed
-          here).
+          that introduce a RepresentedVariable - e.g., cdifDataStructure - these properties
+          live on the RepresentedVariable instead and are disallowed here).
         properties:
           cdif:takesSentinelValuesFrom:
             type: array
@@ -1135,15 +1134,13 @@ properties:
           properties:
             cdif:hasPhysicalMapping:
               type: array
-              description: 'Per-field physical mappings linking the variables measured
+              description: Per-field physical mappings linking the variables measured
                 by this DataDownload distribution to their physical representation
                 in the file - column index, format, physical data type, null sequence,
                 etc. Each item is a cdifPhysicalMapping; an item typed cdif:TextMapping
                 or cdif:LocatorMapping is also held to that specialization (cdifTextMapping
                 for tabular text, cdifLocatorMapping for structured data). Dispatch
-                is on @type, not anyOf: with anyOf, a TextMapping matched the open
-                base branch and its own properties were never checked (review K2,
-                2026-12-01).'
+                is on @type.
               items:
                 allOf:
                 - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/cdifPhysicalMapping/schema.yaml

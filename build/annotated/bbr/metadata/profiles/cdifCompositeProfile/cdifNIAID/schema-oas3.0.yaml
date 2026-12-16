@@ -14,8 +14,7 @@ x-defs:
             description: 'Must be http://schema.org/ (http, not https). https://schema.org/
               is a different IRI: under it schema:Dataset expands to a term no CDIF
               shape targets, and this const rejects it. Many generators emit an https
-              schema.org context, so check it first when a record fails here (review
-              G11).'
+              schema.org context, so check it first when a record fails here.'
             enum:
             - http://schema.org/
           dcterms:
@@ -220,9 +219,7 @@ x-defs:
       schema:relatedLink:
         type: array
         description: Links to related resources. schema:linkRelationship says how
-          the target relates to this resource. Defined by schemaorgProperties/linkRole
-          since 2026-09-23; it was inline here, which is why schemaorgProperties/instrument
-          could not reuse it and defined the same property as a labeled link instead.
+          the target relates to this resource. Defined by schemaorgProperties/linkRole.
         items:
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.profiles.cdifProfile.cdifCore/$defs/LinkRole
         x-jsonld-id: http://schema.org/relatedLink
@@ -650,9 +647,7 @@ x-defs:
           then:
             $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.niaidProperties.niaidDefinedTerm
       terms:
-        description: An array of vocabulary values (decided 2026-12-14). Until then
-          a single value was also accepted, and nde:species, schema:infectiousAgent
-          and schema:healthCondition accepted NIAID defined terms only.
+        description: An array of vocabulary values.
         type: array
         items:
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.niaidProperties.niaidDataset/$defs/term
@@ -874,11 +869,8 @@ x-defs:
       and wrapping it in a Role forces every consumer through an indirection to reach
       the thing itself.
 
-      Defined here as a block rather than inline in a profile (where it lived until
-      2026-09-23) so that more than one consumer can reuse it. While it was inline
-      in cdifCore, schemaorgProperties/instrument could not reach it and defined schema:relatedLink
-      as a labeled link instead -- the same property carrying two different shapes
-      depending on which node held it.'
+      Defined here as a block rather than inline in a profile so that more than one
+      consumer can reuse it.'
     type: object
     properties:
       '@type':
@@ -930,8 +922,7 @@ x-defs:
             type: array
             items:
               type: string
-            description: registered MIME types are expected; an array of strings since
-              2026-12-14
+            description: registered MIME types are expected; an array of strings
             x-jsonld-id: http://schema.org/encodingFormat
         required:
         - '@type'
@@ -999,14 +990,11 @@ x-defs:
 
           DCAT''s declared range is dcat:Role (dcat.ttl: rdfs:range dcat:Role, and
           dcat:Role rdfs:subClassOf skos:Concept), so the DCAT-native form is a node
-          typed dcat:Role. That form was NOT accepted here before 2026-10-01: this
-          property was cdifConceptOrTermOrString alone, which matches a bare string,
-          a sealed @id reference, a schema:DefinedTerm or a skos:Concept -- none of
-          which a dcat:Role-typed node satisfies, because JSON Schema does no subclass
-          reasoning.
+          typed dcat:Role. It is a branch of its own beside cdifConceptOrTermOrString,
+          which matches a bare string, a sealed @id reference, a schema:DefinedTerm
+          or a skos:Concept -- none of which a dcat:Role-typed node satisfies, because
+          JSON Schema does no subclass reasoning.
 
-          dcat:Role is added as a branch rather than replacing the others, so the
-          DCAT-native form becomes valid without invalidating anything already written.
           Note this leaves CDIF LOOSER than DCAT, deliberately: DCAT''s range is dcat:Role
           alone, and CDIF also accepts a plain skos:Concept, a DefinedTerm, an @id
           reference and a string. That is the same both-forms stance taken on dcterms:relation,
@@ -1034,14 +1022,7 @@ x-defs:
           So objectReference-only would be stricter than both DCAT and DCMI and would
           reject a form the specification sanctions. The anyOf matches how schema:additionalType
           is handled here: both forms valid, the object form used in examples and
-          required only where a `contains` pins a specific value.
-
-          It was string-only until 2026-10-01, which rejected the @id form outright.
-          Reported from outside by a PSDI validator taking a things-not-strings approach
-          (profile-core#16): their DCAT catalogue mirrors the DCAT-3 spec examples
-          and wrote {"@id": ...}, which failed both layers -- while CDIF''s own documented
-          URI serialization policy (agents.md) says URI values SHOULD be {"@id": ...}.
-          The register required the one form its own policy argues against.'
+          required only where a `contains` pins a specific value.'
         anyOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
         - type: string
@@ -1107,7 +1088,7 @@ x-defs:
 
       the using schema adds its own string branch, as cdifCore does for the
 
-      Dataset''s schema:identifier (review IG-1.5-schemaIdentifier).
+      Dataset''s schema:identifier.
 
       '
     type: object
@@ -1234,9 +1215,7 @@ x-defs:
         description: Pixel width of this distribution when it is a single raster file,
           as a QuantitativeValue. schema:width has schema:MediaObject in its domain.
           A QuantitativeValue rather than a bare number because the same property
-          carries physical dimensions elsewhere, so the unit has to be stated. (schema:contentSize
-          above is a plain string for historical reasons; that inconsistency is left
-          alone rather than widened.)
+          carries physical dimensions elsewhere, so the unit has to be stated.
         properties:
           '@type':
             type: array
@@ -1262,9 +1241,7 @@ x-defs:
         description: Pixel height of this distribution when it is a single raster
           file, as a QuantitativeValue. schema:height has schema:MediaObject in its
           domain. A QuantitativeValue rather than a bare number because the same property
-          carries physical dimensions elsewhere, so the unit has to be stated. (schema:contentSize
-          above is a plain string for historical reasons; that inconsistency is left
-          alone rather than widened.)
+          carries physical dimensions elsewhere, so the unit has to be stated.
         properties:
           '@type':
             type: array
@@ -1384,15 +1361,15 @@ x-defs:
         minItems: 1
         items:
           $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.cdifConceptOrTermOrString
-        description: specify the kind of service. An array since 2026-12-14; each
-          item is a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept.
-          Ideally this should be a resolvable identifier. Currently there is no widely
-          adopted registry for serviceType identifiers, in large part because services
-          might be defined at different levels of granularity, and classifications
-          might focus on function, data formats, thematic content, security, or other
-          aspects of the service definition. For interoperability, there must be an
-          external arrangement between data providers and consumers on the strings
-          that will be used to specify service types.
+        description: specify the kind of service. An array; each item is a string,
+          an @id reference, a schema:DefinedTerm or an inline skos:Concept. Ideally
+          this should be a resolvable identifier. Currently there is no widely adopted
+          registry for serviceType identifiers, in large part because services might
+          be defined at different levels of granularity, and classifications might
+          focus on function, data formats, thematic content, security, or other aspects
+          of the service definition. For interoperability, there must be an external
+          arrangement between data providers and consumers on the strings that will
+          be used to specify service types.
         x-jsonld-id: http://schema.org/serviceType
       schema:termsOfService:
         description: Description of access privileges required to use the API, e.g.
@@ -1482,7 +1459,7 @@ x-defs:
         x-jsonld-id: http://schema.org/identifier
       schema:alternateName:
         description: other labels by which the person might be known, as an array
-          of strings. A single plain string was also accepted until 2026-12-14.
+          of strings.
         type: array
         items:
           type: string
@@ -1497,7 +1474,7 @@ x-defs:
         description: An email address or a contact web page (a form, an issue tracker),
           or both; at least one is required. Schema.org also allows telephone and
           postal contacts. A URL-only contact is ordinary in DCAT (a vcard:Kind with
-          only vcard:hasURL), so requiring email made such records invalid.
+          only vcard:hasURL), so email is not required.
         properties:
           '@type':
             default:
@@ -1581,7 +1558,7 @@ x-defs:
         x-jsonld-id: http://schema.org/name
       schema:alternateName:
         description: other labels by which the organization might be known, as an
-          array of strings. A single plain string was also accepted until 2026-12-14.
+          array of strings.
         type: array
         items:
           type: string
@@ -1709,8 +1686,7 @@ x-defs:
         minItems: 1
       schema:identifier:
         description: 'identifier for a particular grant: a PropertyValue, or a plain
-          string (a URI or a grant number), as on Dataset, Person and Organization
-          (review IG-1.1-grantIdentifier).'
+          string (a URI or a grant number), as on Dataset, Person and Organization.'
         anyOf:
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.monetaryGrant/$defs/Identifier
         - type: string
@@ -1834,7 +1810,7 @@ x-defs:
     description: 'A catalog record, the metadata about a CDIF description. It is typed
       schema:Dataset and marked as a catalog record by the IRI reference {"@id": "dcat:CatalogRecord"}
       in schema:additionalType. dcat:CatalogRecord is never an @type, on this node
-      or any other (review G1). See https://github.com/Cross-Domain-Interoperability-Framework/Discovery/issues/13
+      or any other. See https://github.com/Cross-Domain-Interoperability-Framework/Discovery/issues/13
       for discussion on how to make assertion about the sample registration and metadata
       distinct from statements about the physical object'
     properties:
@@ -1878,7 +1854,7 @@ x-defs:
         type: string
         description: Free-text description of the metadata record -- what it is and
           where it came from, not the resource it describes. Declared so the property
-          the implementation guide documents is type-checked (review IG-1.1-crDescription).
+          the implementation guide documents is type-checked.
         x-jsonld-id: http://schema.org/description
       schema:about:
         description: this must be the @id value of the node containing the resource
@@ -2557,10 +2533,7 @@ x-defs:
         description: 'The controlled vocabulary responsible for this keyword, as EITHER
           a plain URI string identifying the vocabulary, OR an object reference ({"@id":
           "<uri>"}) to a vocabulary defined elsewhere in the document. Both forms
-          are already in use across CDIF profiles and downstream ADA building blocks;
-          permitting only the string form made the object form - the natural JSON-LD
-          spelling of a reference - invalid, while this class''s own union-type policy
-          above explicitly anticipates both.'
+          are already in use across CDIF profiles and downstream ADA building blocks.'
         anyOf:
         - type: string
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/profiles/cdifCompositeProfile/cdifNIAID/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
@@ -2869,7 +2842,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.skosProperties.skosConcept
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.action:
@@ -3049,7 +3022,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.schemaorgProperties.action
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/action/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.actionResult:

@@ -23,7 +23,6 @@ The properties a codelist shares with `cdifCore` are optional in this module: `s
 
 ## Consumers
 
-- **`CDIFCodelistProfile`** — the codelist profile composes this building block.
 - **`cdifEnumerationDomain`** — references a codelist (by value or by `@id`) via `cdif:references` to define the allowed values of an enumerated value domain.
 
 ## Schema
@@ -146,8 +145,7 @@ $defs:
         description: Author or originator of the vocabulary. An array of agents, also
           for one agent; where the order of authors matters, a JSON-LD @list object
           holding the agents (a plain array is unordered in RDF). The same two forms
-          as cdifCore, so the module composes with it; a single agent object was accepted
-          until 2026-12-14.
+          as cdifCore, so the module composes with it.
         anyOf:
         - type: array
           minItems: 1
@@ -309,8 +307,8 @@ $defs:
         contains:
           const: skos:Concept
         minItems: 1
-        description: Must include skos:Concept. Required (review G2, 2026-12-01),
-          as the scheme's skos:ConceptScheme is; until then an untyped concept validated.
+        description: Must include skos:Concept. Required, as the scheme's skos:ConceptScheme
+          is.
       skos:inScheme:
         description: The concept scheme this concept belongs to. Required for CDIF
           codelist concepts.

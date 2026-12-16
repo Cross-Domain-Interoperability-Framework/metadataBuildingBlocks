@@ -27,10 +27,10 @@
                 "Descriptor",
                 "ReferenceVariable"
             ],
-            "description": "Specifies the role this variable plays in a data structure. UnitIdentifier names the unit a row describes; Measure holds observed/derived values; Attribute qualifies an observation; Dimension addresses a cell in a multi-dimensional cube; Descriptor names the variable that a Reference column records values for (long format); ReferenceVariable holds those recorded values. Within a data structure, the type of the component that references this variable governs (UnitIdentifier = cdi:IdentifierComponent, Measure = cdi:MeasureComponent, Attribute = cdi:AttributeComponent, Dimension = cdi:DimensionComponent, Descriptor = cdi:VariableDescriptorComponent, ReferenceVariable = cdi:VariableValueComponent), and cdif:role should agree with it. It is kept because it is the only role carrier in a Data Description record that has no structure (review F5)."
+            "description": "Specifies the role this variable plays in a data structure. UnitIdentifier names the unit a row describes; Measure holds observed/derived values; Attribute qualifies an observation; Dimension addresses a cell in a multi-dimensional cube; Descriptor names the variable that a Reference column records values for (long format); ReferenceVariable holds those recorded values. Within a data structure, the type of the component that references this variable governs (UnitIdentifier = cdi:IdentifierComponent, Measure = cdi:MeasureComponent, Attribute = cdi:AttributeComponent, Dimension = cdi:DimensionComponent, Descriptor = cdi:VariableDescriptorComponent, ReferenceVariable = cdi:VariableValueComponent), and cdif:role should agree with it. It is the only role carrier in a Data Description record that has no structure."
         },
         "cdif:simpleUnitOfMeasure": {
-            "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). Which unit property to use -- a variable typed both schema:PropertyValue and cdi:InstanceVariable (the usual schema:variableMeasured item) states its unit with schema:unitText / schema:unitCode, and this property may also appear, since the model is open-world; a cdi:InstanceVariable that is not also a schema:PropertyValue uses this property (review F3).",
+            "description": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]). Which unit property to use -- a variable typed both schema:PropertyValue and cdi:InstanceVariable (the usual schema:variableMeasured item) states its unit with schema:unitText / schema:unitCode, and this property may also appear, since the model is open-world; a cdi:InstanceVariable that is not also a schema:PropertyValue uses this property.",
             "type": "string"
         },
         "cdif:displayLabel": {
@@ -46,14 +46,14 @@
                 ]
             },
             "minItems": 1,
-            "description": "Human-readable display label(s) for the variable, for when the one plain-string schema:name is not enough: each a plain string or a language-tagged value ({\"@value\", \"@language\"}). The same property as a RepresentedVariable's cdif:displayLabel. Declared here since 2026-12-14; until then examples carried it and nothing validated it. A variable's name is schema:name, not cdif:name."
+            "description": "Human-readable display label(s) for the variable, for when the one plain-string schema:name is not enough: each a plain string or a language-tagged value ({\"@value\", \"@language\"}). The same property as a RepresentedVariable's cdif:displayLabel. A variable's name is schema:name."
         },
         "cdif:usesConcept": {
             "type": "array",
             "items": {
                 "$ref": "#/$defs/cdifConceptOrTermOrString"
             },
-            "description": "The concept(s) this variable measures or represents -- a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Narrower than schema:propertyID, which names the property a PropertyValue states; no RDF subproperty axiom is declared. Not a link to a RepresentedVariable: that is cdif:isDefinedByRepresentedVariable. The same property as a RepresentedVariable's and a UnitType's cdif:usesConcept; this was cdif:uses until 2026-12-01 (review F4)."
+            "description": "The concept(s) this variable measures or represents -- a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept. Narrower than schema:propertyID, which names the property a PropertyValue states; no RDF subproperty axiom is declared. Not a link to a RepresentedVariable: that is cdif:isDefinedByRepresentedVariable. The same property as a RepresentedVariable's and a UnitType's cdif:usesConcept."
         },
         "cdif:isDefinedByRepresentedVariable": {
             "$ref": "../objectReference/objectReferenceSchema.json",
@@ -94,10 +94,10 @@
         },
         "cdif:describedUnitOfMeasure": {
             "$ref": "#/$defs/cdifConceptOrTermOrString",
-            "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure): one value, a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable. A string is accepted since 2026-12-14; cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary behind it."
+            "description": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry (RepresentedVariable.describedUnitOfMeasure): one value, a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept, as on a RepresentedVariable. cdif:simpleUnitOfMeasure remains the property for a unit with no vocabulary behind it."
         },
         "cdif:qualifies": {
-            "description": "Reference to the instance variable, defined for this dataset, that this attribute variable qualifies. For Data Description records with no data structure; within a structure, the cdi:AttributeComponent's cdif:qualifies governs, and this should agree with it (review G5).",
+            "description": "Reference to the instance variable, defined for this dataset, that this attribute variable qualifies. For Data Description records with no data structure; within a structure, the cdi:AttributeComponent's cdif:qualifies governs, and this should agree with it.",
             "$ref": "../objectReference/objectReferenceSchema.json"
         }
     },

@@ -10,17 +10,13 @@ description: >-
   dcat:Relationship alone is not a labeled link and does not validate.
 type: object
 properties:
-  # One required type, schema:CreativeWork, since 2026-12-16. From 2026-09-08 this
-  # was an anyOf over contains: schema:CreativeWork and contains:
-  # dcat:Relationship, so a node typed dcat:Relationship alone validated. The
-  # either/or caused problems for the workbook toolkit in cdif-umlmodel, and the
-  # slot shapes (cdifCore's rightsProperty, derivedFrom, webAPI) have always asked
-  # for sh:class schema:CreativeWork, so a Relationship-only node in a labeled-link
-  # slot already failed SHACL there.
+  # One required type, schema:CreativeWork. A node typed dcat:Relationship alone
+  # does not validate; the slot shapes (cdifCore's rightsProperty, derivedFrom,
+  # webAPI) ask for sh:class schema:CreativeWork as well.
   #
   # dcat:Relationship is permitted beside schema:CreativeWork and is NOT required:
-  # requiring both (the state before 2026-09-08) made every plain labeled link
-  # fail, the schema:license values that follow schema.org's own advice included.
+  # requiring both would make every plain labeled link fail, the schema:license
+  # values that follow schema.org's own advice included.
   '@type':
     description: >-
       Must contain schema:CreativeWork: a labeled link is a work at a URL. Other
@@ -49,15 +45,12 @@ properties:
 
       DCAT's declared range is dcat:Role (dcat.ttl: rdfs:range dcat:Role, and
       dcat:Role rdfs:subClassOf skos:Concept), so the DCAT-native form is a node
-      typed dcat:Role. That form was NOT accepted here before 2026-10-01: this
-      property was cdifConceptOrTermOrString alone, which matches a bare string, a
-      sealed @id reference, a schema:DefinedTerm or a skos:Concept -- none of which
-      a dcat:Role-typed node satisfies, because JSON Schema does no subclass
-      reasoning.
+      typed dcat:Role. It is a branch of its own beside cdifConceptOrTermOrString,
+      which matches a bare string, a sealed @id reference, a schema:DefinedTerm or
+      a skos:Concept -- none of which a dcat:Role-typed node satisfies, because
+      JSON Schema does no subclass reasoning.
 
-      dcat:Role is added as a branch rather than replacing the others, so the
-      DCAT-native form becomes valid without invalidating anything already
-      written. Note this leaves CDIF LOOSER than DCAT, deliberately: DCAT's range
+      Note this leaves CDIF LOOSER than DCAT, deliberately: DCAT's range
       is dcat:Role alone, and CDIF also accepts a plain skos:Concept, a
       DefinedTerm, an @id reference and a string. That is the same both-forms
       stance taken on dcterms:relation, and it is a choice rather than an
@@ -85,26 +78,15 @@ properties:
       reject a form the specification sanctions. The anyOf matches how
       schema:additionalType is handled here: both forms valid, the object form used
       in examples and required only where a `contains` pins a specific value.
-
-      It was string-only until 2026-10-01, which rejected the @id form outright.
-      Reported from outside by a PSDI validator taking a things-not-strings
-      approach (profile-core#16): their DCAT catalogue mirrors the DCAT-3 spec
-      examples and wrote {"@id": ...}, which failed both layers -- while CDIF's own
-      documented URI serialization policy (agents.md) says URI values SHOULD be
-      {"@id": ...}. The register required the one form its own policy argues
-      against.
     anyOf:
     - $ref: '../../cdifDataType/objectReference/schema.yaml'
     - type: string
       format: uri
       pattern: '^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$'
-# schema:url is required of every labeled link. Until 2026-12-16 it was required
-# by an if/then on @type containing schema:CreativeWork, because a bare
-# dcat:Relationship was also accepted and has no such property. Every node here
-# is now a schema:CreativeWork, so that condition was always true and the
-# requirement is stated directly. schema:url is the presentation URL of the link
-# itself; dcterms:relation, the DCAT pointer to the related resource, is a
-# different property and does not stand in for it.
+# schema:url is required of every labeled link, because every node here is a
+# schema:CreativeWork. schema:url is the presentation URL of the link itself;
+# dcterms:relation, the DCAT pointer to the related resource, is a different
+# property and does not stand in for it.
 required:
 - '@type'
 - schema:url

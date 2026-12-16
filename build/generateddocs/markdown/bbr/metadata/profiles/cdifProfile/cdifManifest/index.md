@@ -54,9 +54,7 @@ A `WebAPI` distribution needs `schema:serviceType`, `schema:termsOfService` and 
 This module **adds no new `schema:distribution` branch.** The base
 `schema:distribution` `anyOf [DataDownload, WebAPI]` is contributed by
 [cdifCore](../cdifCore/) and is preserved as-is; this module only adds property constraints on top
-of it. The previous `cdifProfile/cdifArchive` building block, which held only the `$defs` for
-`ArchivePart`, was **merged into this module** — everything now lives here, and there is no
-separate archive BB to reference.
+of it.
 
 ### Note on the two `hasPart` positions
 
@@ -770,8 +768,7 @@ description: "Profile module for packages: the resources that make up a dataset 
   shapes carry schema:about, so a part that describes another \u2014 a codebook, a
   data dictionary, a metadata sidecar \u2014 can say which one. The base schema:distribution
   anyOf [DataDownload, WebAPI] contributed by cdifCore is preserved \u2014 this BB
-  only adds property constraints, no new anyOf branch. (Merged from the previous cdifProfile/cdifArchive
-  BB, which held only the $defs for ArchivePart; everything now lives here.)"
+  only adds property constraints, no new anyOf branch."
 type: object
 properties:
   '@context':
@@ -1154,9 +1151,7 @@ $defs:
           description: File size of this component, preferably a byte count (e.g.
             '245000'); a size with a unit such as '2.5 MB' is accepted. Per schema.org/contentSize,
             whose domain is schema:MediaObject, which a part here is required to be.
-            The same property as a distribution's file size (dataDownload); schema:size,
-            which this slot used until 2026-11-30, is schema.org's property for product
-            sizes.
+            The same property as a distribution's file size (dataDownload).
         schema:width:
           type: object
           description: Pixel width of a raster file, as a QuantitativeValue. schema:width

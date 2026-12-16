@@ -26,7 +26,7 @@ x-defs:
         description: A place name for the location. A place is a thing in the world,
           so the name may be a string or a vocabulary value, such as a gazetteer entry
           (a schema:DefinedTerm, an inline skos:Concept or an @id reference; the shared
-          cdifConceptOrTermOrString union since 2026-12-14). Other names go in schema:alternateName,
+          cdifConceptOrTermOrString union). Other names go in schema:alternateName,
           other identifiers in schema:sameAs.
         x-jsonld-id: http://schema.org/name
         allOf:
@@ -337,7 +337,7 @@ x-defs:
 
       the using schema adds its own string branch, as cdifCore does for the
 
-      Dataset''s schema:identifier (review IG-1.5-schemaIdentifier).
+      Dataset''s schema:identifier.
 
       '
     type: object
@@ -424,10 +424,7 @@ x-defs:
         description: 'The controlled vocabulary responsible for this keyword, as EITHER
           a plain URI string identifying the vocabulary, OR an object reference ({"@id":
           "<uri>"}) to a vocabulary defined elsewhere in the document. Both forms
-          are already in use across CDIF profiles and downstream ADA building blocks;
-          permitting only the string form made the object form - the natural JSON-LD
-          spelling of a reference - invalid, while this class''s own union-type policy
-          above explicitly anticipates both.'
+          are already in use across CDIF profiles and downstream ADA building blocks.'
         anyOf:
         - type: string
         - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasFacility/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.cdifDataType.objectReference
@@ -753,7 +750,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.skosProperties.skosConcept
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '0.1'
-      dateOfLastChange: '2026-12-03'
+      dateOfLastChange: '2026-12-16'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/skosProperties/skosConcept/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
 title: definitions a Facility location, type schema:Place
@@ -765,21 +762,16 @@ description: 'The facility where XAS data was acquired: a synchrotron, X-ray fre
   so it should be described by the same block as any other place; the only thing this
   block adds is the requirement that schema:additionalType classify it.
 
-  Redeclaring meant this block described four of spatialExtent''s properties and silently
-  ignored the rest: schema:geo, geosparql: hasGeometry and schema:alternateName were
-  accepted on a facility but never validated, so a facility whose coordinates were
-  an unparseable string passed. Composing the core block instead constrains them.
-
   geochemBuildingBlocks composes the same core block for its laboratory building block,
-  so both profiles now describe this kind of place the same way. They still differ
-  on the classification term -- that block uses a NeXus base class where this one
-  uses xas:facility -- which is a separate question from where the place structure
-  comes from.
+  so both profiles describe this kind of place the same way. They still differ on
+  the classification term -- that block uses a NeXus base class where this one uses
+  xas:facility -- which is a separate question from where the place structure comes
+  from.
 
-  xas:facility is deliberately NOT among the concepts retired onto NeXus base classes:
-  it covers a synchrotron, an XFEL or a laboratory facility, while NXsource is the
-  storage ring specifically. The narrower xas:synchrotonfacility is the one that corresponds
-  to NXsource, and the glossary records it as skos:narrower of this concept.'
+  xas:facility is deliberately NOT mapped onto a NeXus base class: it covers a synchrotron,
+  an XFEL or a laboratory facility, while NXsource is the storage ring specifically.
+  The narrower xas:synchrotonfacility is the one that corresponds to NXsource, and
+  the glossary records it as skos:narrower of this concept.'
 allOf:
 - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasFacility/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.spatialExtent
 - type: object
