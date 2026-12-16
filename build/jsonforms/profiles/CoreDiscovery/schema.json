@@ -351,6 +351,7 @@
               }
             },
             "required": [
+              "@type",
               "schema:value"
             ]
           },
@@ -380,6 +381,7 @@
               }
             },
             "required": [
+              "@type",
               "schema:value"
             ]
           },
@@ -540,6 +542,7 @@
                     }
                   },
                   "required": [
+                    "@type",
                     "schema:urlTemplate"
                   ]
                 },
@@ -595,7 +598,10 @@
                         "additionalProperties": false
                       }
                     }
-                  }
+                  },
+                  "required": [
+                    "@type"
+                  ]
                 },
                 "schema:object": {
                   "type": "object",
@@ -613,7 +619,10 @@
                     "schema:description": {
                       "type": "string"
                     }
-                  }
+                  },
+                  "required": [
+                    "@type"
+                  ]
                 },
                 "schema:query-input": {
                   "type": "array",
@@ -651,6 +660,7 @@
                       }
                     },
                     "required": [
+                      "@type",
                       "schema:valueName",
                       "schema:description"
                     ]
@@ -1081,6 +1091,9 @@
             ]
           }
         },
+        "required": [
+          "@type"
+        ],
         "anyOf": [
           {
             "required": [
@@ -1297,7 +1310,10 @@
               "type": "string",
               "description": "identifier for the collection or catalog; use identifier_type to provide information on identifier scheme and context for identifier"
             }
-          }
+          },
+          "required": [
+            "@type"
+          ]
         }
       },
       "required": [
@@ -1487,15 +1503,20 @@
             ]
           },
           "dqv:isMeasurementOf": {
-            "description": "specify the quality measure that is reported. An array; each item is a name, an ID ref, a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString union)",
-            "type": "array",
-            "items": {
-              "$ref": "#/$defs/Shared_bdafa854"
-            }
+            "title": "CDIF Concept-or-Term-or-String",
+            "description": "specify the quality measure that is reported: ONE value -- a name, an ID ref, a Defined Term or an inline skos:Concept (the shared cdifConceptOrTermOrString union). A quality measurement reports the result of ONE measure, which is what pairs it with the single dqv:value below -- two measures in one measurement would leave the result ambiguous between them.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/Shared_05b173fa"
+              }
+            ]
           },
           "dqv:value": {
             "title": "CDIF Concept-or-Term-or-String",
-            "description": "The reported result of the quality measure: a string, or an @id reference, a schema:DefinedTerm or an inline skos:Concept for a result taken from a vocabulary (the shared cdifConceptOrTermOrString union). Not a number. The measure itself is identified in dqv:isMeasurementOf.",
+            "description": "The reported result of the quality measure: a string, or an @id reference, a schema:DefinedTerm or an inline skos:Concept for a result taken from a vocabulary (the shared cdifConceptOrTermOrString union since 2026-12-14). Not a number (review S49). The measure itself is identified in dqv:isMeasurementOf.",
             "anyOf": [
               {
                 "type": "string"
