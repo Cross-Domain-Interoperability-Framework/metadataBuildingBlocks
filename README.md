@@ -226,15 +226,15 @@ python tools/generate_property_tree2.py --profile all
 python tools/generate_property_tree2.py --profile CoreDiscovery
 ```
 
-`--profile` is a composite profile directory name, or `all`; targets are discovered by
-scanning `_sources/profiles/cdifCompositeProfile/` for `resolvedSchema.json`. Note this
+`--profile` is a profile directory name, or `all`; targets are discovered by
+scanning `_sources/profiles/cdifProfile/` and `_sources/profiles/cdifCompositeProfile/` for
+`resolvedSchema.json`. Note this
 writes committed `.xlsx` workbooks — commit those separately from code changes.
 
-The walker resolves internal `$ref`s, nested `anyOf` unions and bare `allOf` compositions as of
-2026-11-12, so all six composites generate with no `unknown` cells. Expect substantially more rows
-than the committed sheets (2081–5244 against 981): the tool re-expands shared shapes at every use
-site, which the committed sheets already did — they are 78% identical rows. See `agents.md` for the
-measurements and for what the merge deliberately does not do.
+The walker resolves internal `$ref`s, nested `anyOf` unions and bare `allOf` compositions, so
+every profile generates with no `unknown` cells. A shape shared within one root property is
+expanded once, and later sites point back to it. See the `generate_property_tree2.py` section of
+`agents.md` for details.
 
 **Requirements:** Python 3.6+ with `openpyxl`, `pyyaml`
 
