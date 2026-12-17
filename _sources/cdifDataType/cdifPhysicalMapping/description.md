@@ -1,3 +1,3 @@
-# Data structure description
+# Physical mapping
 
-Describes tabular/structured data files. Typed as `cdi:PhysicalDataSet` and `ada:tabularData`. Supports DDI-CDI WideDataStructure for column layout description, spatial registration, and various analytical technique-specific component types, hierarchical datastructures like JSON, and multidimensional data array structures serialized in data cube format like hdf5 or netCDF.
+Describes how one variable is physically represented in a dataset. A mapping is an item of `cdif:hasPhysicalMapping` on a distribution, and names its variable with `cdif:formatsInstanceVariable`, a reference to an item of `schema:variableMeasured`. It is typed `cdif:PhysicalMapping`, or with one of the specializations that compose this block: `cdif:TextMapping` (cdifTextMapping), which must carry `cdif:index`, and `cdif:LocatorMapping` (cdifLocatorMapping), which must carry `cdif:locator`. The base properties give the field's position (`cdif:index`), format, physical data type, number pattern, null sequence, default value, scale, decimal positions and length limits.

@@ -135,6 +135,19 @@ metadataBuildingBlocks/
 │   ├── generate_property_tree2.py   # Generates propertyTree_2 + notes worksheets from resolved schemas
 │   ├── generate_pv_comparison.py    # Generates Word doc comparing PropertyValue implementations across BBs
 │   ├── sync_resolve_schema.py       # Syncs shared tool scripts to domain BB repos
+│   ├── sync_release_repos.py        # Syncs generated artifacts into the release repos' working clones
+│   ├── bb_examples.py               # Shared example discovery: examples.yaml refs, with the example*.json glob as fallback
+│   ├── bb_locate.py                 # Finds a building-block directory by name (imported by resolve_schema.py)
+│   ├── check_context_pins.py        # Checks the schemas' @context pins against context/cdif-context-2.0.jsonld
+│   ├── audit_ig_consistency.py      # Audits the release repos' Implementation Guides against the schemas (see below)
+│   ├── audit_array_properties.py    # Lists array-typed properties missing from FrameAndValidate's restore lists
+│   ├── generate_fail_cases.py       # Generates a tests/*-fail.json by mutating a block's own valid example
+│   ├── generate_ig_draft.py         # Generates a draft Implementation Guide from a resolved schema
+│   ├── clean_ig.py                  # Normalizes headings and the table of contents of an Implementation Guide
+│   ├── reorganize_core_ig.py        # One-off: reorders the profile-core Implementation Guide to match its table of contents
+│   ├── jsonschema_to_html.py        # Generates UML-style HTML model pages from a profile module's schema.yaml
+│   ├── test_viewer_validation.py    # Tests the viewer's SHACL result block
+│   ├── _reorg_rewrite_refs.py       # One-shot $ref path rewriter used for the profile reorganization
 │   └── cors_server.py               # CORS dev server for local testing
 ├── archive/                         # Retired blocks and tools, reference only (ddiProperties/ holds the canonical DDI-CDI transcriptions; no active schema $refs them)
 └── .github/workflows/               # Validation + JSON Forms generation + custom Pages deploy
@@ -372,13 +385,14 @@ A `cdifValueDomain` node (`cdif:SubstantiveValueDomain` | `cdif:SentinelValueDom
 
 ### Conditional distribution typing rules (Data Structure profile)
 
-Profile-level `if/then` constraints on `schema:distribution.items` (inline in the profile's `schema.yaml`, not via BB composition, because the resolver's `deep_merge` would drop them otherwise):
+`if/then` constraints on `schema:distribution.items`, in `cdifDataDescription`'s `schema.yaml`, with the structure requirement of `cdifDataStructure` (at least one distribution declares a structure):
 
 | `@type` includes... | `cdif:hasPhysicalMapping` | `cdif:isStructuredBy` |
 |---|---|---|
-| `cdi:TabularTextDataSet` or `cdi:StructuredDataSet` | **required** | a Dimensional, Long or Wide structure |
+| `cdi:TabularTextDataSet` | **required** | if present, a Dimensional, Long or Wide structure, or an `@id` reference |
+| `cdi:StructuredDataSet` | not required; where given, SHACL requires each entry to be a locator mapping | if present, a Dimensional, Long or Wide structure, or an `@id` reference |
 | `cdi:PhysicalDataSet` (no subclass) | not required at this level | if present, a Dimensional, Long or Wide structure, or an `@id` reference |
-| `schema:WebAPI` | not required on the distribution itself | **not required on the distribution**; required on each `schema:potentialAction.schema:result` (see below) |
+| `schema:WebAPI` | not required on the distribution itself | **not required on the distribution**; carried by a `schema:potentialAction.schema:result` (see below) |
 
 `cdi:DataStructure` is abstract: no record types a structure with it, alone or beside a layout type. The bare-`cdi:PhysicalDataSet` case is the "structure reuse" pattern: a dataset that points at a data structure without committing to a specific physical file layout.
 
@@ -410,8 +424,7 @@ WebAPI distribution itself.
   redeclare InstanceVariables on the result). These props are scoped to the Data
   Description profile — they do **not** appear in Core or Discovery. (This BB-level
   `items.allOf` `if/then` survives composition — verified in the BB's resolvedSchema
-  — because the profile composes it as a separate `allOf` member; contrast the Data
-  Structure profile, which inlines its distribution `if/then` in the profile schema.)
+  — because the profile composes it as a separate `allOf` member.)
 - **Data Structure** result: `cdif:isStructuredBy`. MAY differ from sibling
   DataDownload distributions' `cdif:isStructuredBy` (e.g., the API may serve a
   long-format variant of a wide-format file download).
@@ -602,13 +615,13 @@ compose the data-description profile and describe no variables, and demanding th
 `data_description/2.0` declaration from it asserts a description it does not carry.
 
 Since `allOf` is conjunctive, a downstream profile can only add constraints, so the condition has
-to be in the module. Every other module pins unconditionally: composing the module *is* the declaration.
+to be in the module. Every other module's JSON Schema pins its own URI on every dataset record (the conditions in the table above are those of the SHACL shapes): composing the module *is* the declaration. `cdifDataStructure` branches on the root: a record whose root is itself a data structure carries no pin, and a dataset record with a distribution that carries `schema:hasPart` must declare `manifest/2.0` as well as `data_structure/2.0`.
 
 **`xasOptional` pins nothing.** It is the only module that makes no conformance claim.
 It declares no `required` at all, so conformance to it would be satisfied vacuously by any
 document, and `detect_conformance` has no rule that could check the claim — a profile with
 nothing to conform to cannot meaningfully be conformed to. The module documents and permits
-the optional XAS fields, and `xasGeneratedBy` / `xasSample` reference it.
+the optional XAS fields, and the `xasDocument` composite composes it.
 
 **Profile rollup:** When building blocks are composed into profiles via `allOf`, the `contains` constraints combine — the conformsTo array must include URIs for all constituent building blocks. For example:
 
@@ -620,7 +633,7 @@ the optional XAS fields, and `xasGeneratedBy` / `xasSample` reference it.
 | cdifComplete | `core/2.0` + `discovery/2.0` + `data_description/2.0` + `data_structure/2.0` + `manifest/2.0` + `provenance/1.0` |
 | cdifCodelist | `codelist/2.0`, on the catalog record when one is given |
 | cdifNIAID | `core/2.0` + `niaid/1.0` |
-| xasDocument | `core/2.0` + `discovery/2.0` + `data_description/2.0` + `data_structure/2.0` + `xasCore/1.2` (conformance URI `xasDocument/1.2`) |
+| xasDocument | `core/2.0` + `discovery/2.0` + `data_description/2.0` + `data_structure/2.0` + `xasCore/1.2` (the profile's own URI, `xasDocument/1.2`, is not pinned by the schema) |
 
 These conformance URIs are distinct from the OGC building block identifiers (`https://w3id.org/cdif/bbr/metadata/...`). Both may appear in a record's conformsTo array.
 

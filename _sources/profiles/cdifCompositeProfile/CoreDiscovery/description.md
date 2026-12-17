@@ -30,6 +30,8 @@ The Discovery profile inherits cdifCore SHACL shapes and adds:
 
 **Warning-level** (from cdifCore):
 - `schema:description`, `schema:creator`, `schema:keywords` recommended
+
+**Warning-level** (Discovery profile):
 - Keywords must not contain commas (individual keywords should be array items)
 
 **Info-level** (Discovery profile):
@@ -38,11 +40,11 @@ The Discovery profile inherits cdifCore SHACL shapes and adds:
 - `schema:citation` discouraged (maxCount 0) — use `schema:relatedLink` or `dcterms:bibliographicCitation` instead
 
 **Building block shapes** validate nested types:
-- DataDownload requires `schema:contentUrl`
+- DataDownload requires `schema:contentUrl`, unless it is also typed `schema:Collection` or is the result of an action
 - Person/Organization require name or identifier
 - DefinedTerm requires name, identifier, or termCode
-- SpatialExtent Place must have geo or name
-- Action/EntryPoint requires target with urlTemplate
+- SpatialExtent Place should have a name, an identifier, a geo or a WKT geometry (Warning)
+- An action offered as `schema:potentialAction` requires a name and a `schema:target`; an Action's target must be an EntryPoint with `schema:urlTemplate`
 
 ### Examples
 
