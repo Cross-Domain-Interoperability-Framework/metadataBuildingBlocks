@@ -5,6 +5,7 @@
 @prefix cdi:    <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
 @prefix cdif:   <https://w3id.org/cdif/> .
 @prefix cdifd:  <https://cdif.org/validation/0.1/shacl#> .
+@prefix schema: <http://schema.org/> .
 
 # ------------------------------------------------------------
 # cdi:DescriptorVariable — presentational variable whose values
@@ -28,8 +29,8 @@ cdifd:cdifDescriptorVariableShape
 
 # ------------------------------------------------------------
 # cdi:DescriptorValueDomain — enumerated code → variable mapping.
-# Each entry is a cdif:DescriptorValueEntry whose cdif:isDefinedBy names the
-# RepresentedVariable the code stands for.
+# Each entry is a cdif:DescriptorValueEntry whose cdif:isDefinedBy references
+# the InstanceVariable or RepresentedVariable the code stands for.
 # ------------------------------------------------------------
 
 cdifd:cdifDescriptorValueDomainShape
@@ -79,4 +80,47 @@ cdifd:cdifDescriptorValueEntryShape
 		sh:severity sh:Violation ;
 		sh:message "A cdif:DescriptorValueEntry must name the variable its code stands for via cdif:isDefinedBy." ;
 	] ;
+	.
+
+# ------------------------------------------------------------
+# What cdif:isDefinedBy points at.
+#
+# JSON Schema types cdif:isDefinedBy as an @id object reference; it cannot
+# say what the reference resolves to. That is checked here: the target is a
+# cdi:InstanceVariable or a cdi:RepresentedVariable.
+#
+# Two cases raise a result. A target the graph describes as something else
+# is always wrong. A target the graph does not describe is wrong in a dataset
+# record, where the variables are defined in schema:variableMeasured; in a
+# standalone fragment (a DescriptorVariable or a data structure on its own,
+# with no schema:Dataset in the graph) there is nowhere to define them, so an
+# undescribed target passes there.
+#
+# The target is the entry's class, not cdif:isDefinedBy or the type of its
+# value, so the shape cannot be satisfied by selection.
+# ------------------------------------------------------------
+
+cdifd:cdifDescriptorValueEntryTargetShape
+	a sh:NodeShape ;
+	sh:targetClass cdif:DescriptorValueEntry ;
+	sh:severity sh:Violation ;
+	sh:sparql [
+		a sh:SPARQLConstraint ;
+		sh:select """
+			PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/>
+			PREFIX cdif: <https://w3id.org/cdif/>
+			PREFIX schema: <http://schema.org/>
+			PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+			SELECT DISTINCT $this (cdif:isDefinedBy AS ?path) ?value
+			WHERE {
+				$this cdif:isDefinedBy ?value .
+				FILTER NOT EXISTS { ?value rdf:type cdi:InstanceVariable }
+				FILTER NOT EXISTS { ?value rdf:type cdi:RepresentedVariable }
+				FILTER (
+					EXISTS { ?value rdf:type ?otherType }
+					|| EXISTS { ?dataset rdf:type schema:Dataset }
+				)
+			}""" ;
+		sh:message "cdif:isDefinedBy on a cdif:DescriptorValueEntry must reference a cdi:InstanceVariable or cdi:RepresentedVariable defined in the record (in schema:variableMeasured)." ;
+	]
 	.

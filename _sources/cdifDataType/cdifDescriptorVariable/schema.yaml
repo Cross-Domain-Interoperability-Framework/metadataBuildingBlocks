@@ -20,7 +20,7 @@ properties:
   'cdif:hasValuesFrom':
     description: >-
       A cdi:DescriptorValueDomain enumerating the codes that can appear in the descriptor column,
-      each paired (via cdif:isDefinedBy) with the RepresentedVariable that the code names.
+      each paired (via cdif:isDefinedBy) with a reference to the variable that the code names.
     '$ref': '#/$defs/DescriptorValueDomain'
   'schema:name':
     type: string
@@ -37,8 +37,8 @@ required:
     type: object
     description: >-
       Set of permissible values for a variable playing the role of a variable descriptor component.
-      Each entry is a cdif:DescriptorValueEntry pairing a code (cdif:value) with the
-      RepresentedVariable that the code identifies (cdif:isDefinedBy).
+      Each entry is a cdif:DescriptorValueEntry pairing a code (cdif:value) with a reference to
+      the variable that the code identifies (cdif:isDefinedBy).
     properties:
       '@type':
         type: array
@@ -64,7 +64,7 @@ required:
     type: object
     description: >-
       One entry of a descriptor value domain: a code as it appears in the descriptor column
-      (cdif:value) and the RepresentedVariable that the code names (cdif:isDefinedBy).
+      (cdif:value) and a reference to the variable that the code names (cdif:isDefinedBy).
     properties:
       '@type':
         type: array
@@ -80,10 +80,11 @@ required:
         type: string
         description: The code value as it appears in the descriptor column.
       'cdif:isDefinedBy':
-        anyOf:
-        - '$ref': '../../cdifDataType/cdifRepresentedVariable/schema.yaml'
-        - description: "object reference via URI or URI fragment to a RepresentedVariable defined elsewhere in the document"
-          $ref: ../objectReference/schema.yaml
+        description: >-
+          Object reference ({"@id": ...}) to the cdi:InstanceVariable or cdi:RepresentedVariable
+          that the code names. The variable is defined in the dataset's schema:variableMeasured,
+          never inline here.
+        $ref: ../objectReference/schema.yaml
     required:
     - '@type'
     - 'cdif:value'
