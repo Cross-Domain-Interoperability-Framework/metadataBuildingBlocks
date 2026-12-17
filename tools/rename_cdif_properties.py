@@ -1,8 +1,9 @@
 """Convert CDIF records and sources to the 2.0 property names (decisions D29 and D41).
 
 Every CDIF property taken from DDI-CDI moves from cdi: to cdif:, and no property
-name keeps an underscore. Class names (cdi:InstanceVariable and so on) do not
-change. The table below is the whole mapping, including keys that only the 1.1
+name keeps an underscore. The one exception is the identifier, which is
+schema:identifier on every class. Class names (cdi:InstanceVariable and so on) do
+not change. The table below is the whole mapping, including keys that only the 1.1
 schemas used.
 
     python tools/rename_cdif_properties.py record.jsonld [more files or folders]
@@ -21,6 +22,7 @@ from pathlib import Path
 
 CDI = "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
 CDIF = "https://w3id.org/cdif/"
+SCHEMA = "http://schema.org/"
 
 # cdi: keys that keep their local name
 _SAME = """
@@ -28,7 +30,7 @@ algorithmSpecification algorithmVersion arrayBase characterSet classificationLev
 commentPrefix computationBase content decimalPositions defaultDecimalSeparator
 defaultDigitGroupSeparator defaultValue delimiter describedUnitOfMeasure description
 escapeCharacter externalDefinition fingerprint for formatPattern function hasHeader
-hasIntendedDataType hasWeight headerIsCaseSensitive headerRowCount identifier indexes
+hasIntendedDataType hasWeight headerIsCaseSensitive headerRowCount indexes
 isDelimited isDescribedBy isFixedWidth isRequired isStructuredBy isWeighted length
 lineTerminator locator logicalExpression maximumLength maximumValueExclusive
 maximumValueInclusive measures minimumLength minimumValueExclusive
@@ -65,12 +67,15 @@ TABLE.update({
     "cdi:physicalDataType": "cdif:physicalDataType",
     # D04
     "cdif:references_PrimaryKey": "cdif:references",
+    # an identifier is schema:identifier on every class
+    "cdi:identifier": "schema:identifier",
+    "cdif:identifier": "schema:identifier",
 })
 
 
 def _full(curie):
     prefix, local = curie.split(":", 1)
-    return (CDI if prefix == "cdi" else CDIF) + local
+    return {"cdi": CDI, "cdif": CDIF, "schema": SCHEMA}[prefix] + local
 
 
 # compact names, and the same names written as full IRIs

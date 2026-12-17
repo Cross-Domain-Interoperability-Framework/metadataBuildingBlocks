@@ -1,8 +1,8 @@
 # CDIF XAS document profile
 
 Document-level CDIF profile for **X-ray Absorption Spectroscopy (XAS)** datasets.
-It assembles the four base CDIF 1.1 profiles with the two XAS conformance
-tiers into a single schema.org / JSON-LD document profile.
+It assembles the four base CDIF 2.0 profiles with the two XAS modules
+into a single schema.org / JSON-LD document profile.
 
 Supersedes the earlier five-profile `XASdata` composite (now in
 [`archive/`](../../../../archive/profiles/cdifCompositeProfile/XASdata/)).
@@ -29,7 +29,7 @@ Each component is composed **once**; no component re-embeds another.
 The composite has its own conformance URI:
 `https://w3id.org/cdif/xasDocument/1.2`.
 
-A conforming XAS metadata record declares all six URIs in its
+A conforming XAS metadata record declares these five URIs in its
 `schema:subjectOf / dcterms:conformsTo`:
 
 ```
@@ -83,7 +83,6 @@ beamline-operational and sample physico-chemical
 | `schema.yaml` | Profile schema (the `allOf` composition) |
 | `xasDocumentSchema.json` | Generated JSON Schema (compact, with `$ref`s) |
 | `resolvedSchema.json` | Generated JSON Schema (all `$ref`s inlined) — used for validation |
-| `rules.shacl` | Aggregated SHACL shapes across the six components |
 | `context.jsonld` | JSON-LD prefixes |
 | `exampleCDIFxas.json` | Reference XAS example (Fe metal) |
 | `example_dds_framed.json` | UKDS-adapted Se_Na2SeO4 example (see `CHANGES-from-UKDS.md`) |
@@ -92,7 +91,7 @@ beamline-operational and sample physico-chemical
 | `tests/` + `tests.yaml` | Negative test cases (JSON instances expected to fail) |
 
 Release artifacts (implementation guide, `FrameAndValidate.py`, etc.) live
-on the `cdifxasRelease` branch of
-[smrgeoinfo/XAS-CDIF](https://github.com/smrgeoinfo/XAS-CDIF/tree/cdifxasRelease/release).
+in the `release/` folder of
+[smrgeoinfo/XAS-CDIF](https://github.com/smrgeoinfo/XAS-CDIF/tree/main/release).
 
 **Version:** 1.0 · **Maturity:** development

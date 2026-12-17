@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "XAS Core (required) metadata constraints",
-  "description": "Required XAS constraints layered on cdifCore (composed once by the xasDocument profile; this module does NOT re-embed cdifCore). Enforces @type including schema:Dataset (schema:Product optional), a prov:wasGeneratedBy analysis activity whose schema:instrument carries the NXsource+NXmonochromator instruments, an XDI- or NeXus-conformant distribution, and required XAS measurementTechnique DefinedTerms (the PaNET XAS technique and the detection mode). schema:keywords carries no XAS requirement.",
+  "description": "Required XAS constraints layered on cdifCore (composed once by the xasDocument profile; this module does NOT re-embed cdifCore). Enforces @type including schema:Dataset (schema:Product optional), a prov:wasGeneratedBy analysis activity whose schema:instrument carries an x-ray source (xas:source) and a monochromator (xas:xraymonochromator), an XDI- or NeXus-conformant distribution, and required XAS measurementTechnique DefinedTerms (the PaNET XAS technique and the detection mode). schema:keywords carries no XAS requirement.",
   "type": "object",
   "required": [
     "@type",
@@ -1777,7 +1777,8 @@
                     ]
                   },
                   "schema:object": {
-                    "title": "definitions for roles used in XAS profile",
+                    "title": "XAS material sample",
+                    "description": "Sample being analyzed (per Ocean Info Hub recommendation)",
                     "type": "object",
                     "properties": {
                       "@type": {
@@ -1861,8 +1862,7 @@
                       "@type",
                       "schema:additionalType",
                       "schema:name"
-                    ],
-                    "description": "Sample being analyzed (per Ocean Info Hub recommendation)"
+                    ]
                   }
                 }
               }
@@ -2114,7 +2114,8 @@
                 ]
               },
               "schema:object": {
-                "title": "definitions for roles used in XAS profile",
+                "title": "XAS material sample",
+                "description": "The material sample that is the schema:object of an XAS analysis activity. Typed schema:Thing and schema:Product, classified in schema:additionalType with both the string MaterialSample and the iSample material-sample object type, and named.",
                 "type": "object",
                 "properties": {
                   "@type": {
