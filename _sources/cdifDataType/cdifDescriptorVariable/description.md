@@ -22,7 +22,7 @@ A `cdi:DescriptorVariable` carries:
 | `cdif:hasValuesFrom` | **required** | A `cdi:DescriptorValueDomain` enumerating the descriptor codes (see below). |
 | `schema:name` | **required** | One plain string. CDIF flattens DDI-CDI's `dt-ObjectName` wrapper. |
 
-The **`cdi:DescriptorValueDomain`** has a required `cdif:takesValuesFrom` array of descriptor entries. Each entry pairs:
+The **`cdi:DescriptorValueDomain`** has a required `cdif:takesValuesFrom` array of descriptor entries. Each entry is a node typed **`cdif:DescriptorValueEntry`** (`@type` required, `@id` optional) that pairs:
 
 - `cdif:value` — the code as it appears in the descriptor column (e.g. `"systolic_bp"`).
 - `cdif:isDefinedBy` — an inline `cdifRepresentedVariable` or `@id`-reference to one declared elsewhere in the document, identifying the conceptual variable the code names.

@@ -37,8 +37,8 @@ required:
     type: object
     description: >-
       Set of permissible values for a variable playing the role of a variable descriptor component.
-      Each entry pairs a code (cdif:value) with the RepresentedVariable that the code identifies
-      (cdif:isDefinedBy).
+      Each entry is a cdif:DescriptorValueEntry pairing a code (cdif:value) with the
+      RepresentedVariable that the code identifies (cdif:isDefinedBy).
     properties:
       '@type':
         type: array
@@ -53,24 +53,38 @@ required:
       'cdif:takesValuesFrom':
         type: array
         description: >-
-          Ordered list of descriptor entries. Each entry has a cdif:value (the code as it appears
-          in the descriptor column) and a cdif:isDefinedBy pointer to the RepresentedVariable
-          that the code names.
+          Ordered list of descriptor entries, each a cdif:DescriptorValueEntry.
         items:
-          type: object
-          properties:
-            'cdif:value':
-              type: string
-              description: The code value as it appears in the descriptor column.
-            'cdif:isDefinedBy':
-              anyOf:
-              - '$ref': '../../cdifDataType/cdifRepresentedVariable/schema.yaml'
-              - description: "object reference via URI or URI fragment to a RepresentedVariable defined elsewhere in the document"
-                $ref: ../objectReference/schema.yaml
-          required:
-          - 'cdif:value'
-          - 'cdif:isDefinedBy'
+          '$ref': '#/$defs/DescriptorValueEntry'
         minItems: 1
     required:
     - '@type'
     - 'cdif:takesValuesFrom'
+  DescriptorValueEntry:
+    type: object
+    description: >-
+      One entry of a descriptor value domain: a code as it appears in the descriptor column
+      (cdif:value) and the RepresentedVariable that the code names (cdif:isDefinedBy).
+    properties:
+      '@type':
+        type: array
+        items:
+          type: string
+        contains:
+          const: 'cdif:DescriptorValueEntry'
+        minItems: 1
+      '@id':
+        type: string
+        description: Identifier for this DescriptorValueEntry node
+      'cdif:value':
+        type: string
+        description: The code value as it appears in the descriptor column.
+      'cdif:isDefinedBy':
+        anyOf:
+        - '$ref': '../../cdifDataType/cdifRepresentedVariable/schema.yaml'
+        - description: "object reference via URI or URI fragment to a RepresentedVariable defined elsewhere in the document"
+          $ref: ../objectReference/schema.yaml
+    required:
+    - '@type'
+    - 'cdif:value'
+    - 'cdif:isDefinedBy'

@@ -10,10 +10,12 @@ CDIF profile of the DDI-CDI **Statistics**, **CategoryStatistics**, and **Statis
 
 ## Classes
 
-### `cdi:Statistic` (dataType)
+### `cdi:Statistic`
 
-A single computed value. A value object — no identity, always appears inline inside a `cdif:statistic` array. Properties:
+A single computed value: a node typed `cdi:Statistic` that appears inline inside a `cdif:statistic` array. Properties:
 
+- `@type` — must include `cdi:Statistic` (required).
+- `@id` — identifier for the node (optional).
 - `cdif:computationBase` — the cases included in the computation: `Total` (all cases), `ValidOnly` (valid values only), `MissingOnly` (invalid cases only).
 - `cdif:content` — the numeric value of the statistic.
 - `cdif:isWeighted` — `true` when the value was computed using a weighting variable; default `false`.
@@ -21,7 +23,7 @@ A single computed value. A value object — no identity, always appears inline i
 
 ### `cdi:Statistics`
 
-A named bundle of one or more `cdi:Statistic` value objects for an instance variable. Properties:
+A named bundle of one or more `cdi:Statistic` nodes for an instance variable. Properties:
 
 - `@id` — optional identifier.
 - `@type` — must contain `cdi:Statistics`.
@@ -38,7 +40,7 @@ Statistics for a specific category of an instance variable. A specialization of 
 - `@type` — must contain `cdi:CategoryStatistics`.
 - `cdif:for` — the category the values are for: a string, a `schema:DefinedTerm`, a `skos:Concept`, or an `@id` reference to one (required).
 - `cdif:typeOfStatistic` — the kind of statistic.
-- `cdif:statistic` — per-category `Statistic` value objects (required).
+- `cdif:statistic` — per-category `cdi:Statistic` nodes (required).
 - `cdif:hasWeight` — the weighting `InstanceVariable` (`@id`-ref).
 - `cdif:appliesTo` — CDIF addition: the `InstanceVariable`(s) these values summarize.
 

@@ -7,7 +7,7 @@
 @prefix cdifd:  <https://cdif.org/validation/0.1/shacl#> .
 
 # ------------------------------------------------------------
-# cdi:Statistics — bundle of one or more Statistic value objects.
+# cdi:Statistics — bundle of one or more cdi:Statistic nodes.
 # ------------------------------------------------------------
 
 cdifd:cdifStatisticsShape
@@ -19,6 +19,13 @@ cdifd:cdifStatisticsShape
         sh:minCount 1 ;
         sh:severity sh:Violation ;
         sh:message "A cdi:Statistics node must carry at least one cdif:statistic entry." ;
+    ] ;
+
+    sh:property [
+        sh:path cdif:statistic ;
+        sh:class cdi:Statistic ;
+        sh:severity sh:Violation ;
+        sh:message "Each cdif:statistic entry of a cdi:Statistics must be typed cdi:Statistic." ;
     ] ;
     .
 
@@ -41,7 +48,7 @@ cdifd:cdifStatisticsCollectionShape
 
 # ------------------------------------------------------------
 # cdi:CategoryStatistics — must name its category and carry at
-# least one Statistic value object.
+# least one cdi:Statistic node.
 # ------------------------------------------------------------
 
 cdifd:cdifCategoryStatisticShape
@@ -60,6 +67,13 @@ cdifd:cdifCategoryStatisticShape
         sh:minCount 1 ;
         sh:severity sh:Violation ;
         sh:message "A cdi:CategoryStatistics must carry at least one cdif:statistic entry." ;
+    ] ;
+
+    sh:property [
+        sh:path cdif:statistic ;
+        sh:class cdi:Statistic ;
+        sh:severity sh:Violation ;
+        sh:message "Each cdif:statistic entry of a cdi:CategoryStatistics must be typed cdi:Statistic." ;
     ] ;
     .
 

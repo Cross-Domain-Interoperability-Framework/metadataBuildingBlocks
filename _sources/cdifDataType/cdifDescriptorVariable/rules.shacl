@@ -27,9 +27,9 @@ cdifd:cdifDescriptorVariableShape
 	.
 
 # ------------------------------------------------------------
-# cdi:DescriptorValueDomain — enumerated code → InstanceVariable mapping.
-# Each entry's cdif:isDefinedBy should resolve to an InstanceVariable
-# declared in the dataset's schema:variableMeasured.
+# cdi:DescriptorValueDomain — enumerated code → variable mapping.
+# Each entry is a cdif:DescriptorValueEntry whose cdif:isDefinedBy names the
+# RepresentedVariable the code stands for.
 # ------------------------------------------------------------
 
 cdifd:cdifDescriptorValueDomainShape
@@ -41,5 +41,42 @@ cdifd:cdifDescriptorValueDomainShape
 		sh:minCount 1 ;
 		sh:severity sh:Violation ;
 		sh:message "A cdi:DescriptorValueDomain must carry at least one cdif:takesValuesFrom entry." ;
+	] ;
+
+	sh:property [
+		sh:path cdif:takesValuesFrom ;
+		sh:class cdif:DescriptorValueEntry ;
+		sh:severity sh:Violation ;
+		sh:message "Each cdif:takesValuesFrom entry of a cdi:DescriptorValueDomain must be typed cdif:DescriptorValueEntry." ;
+	] ;
+	.
+
+# ------------------------------------------------------------
+# cdif:DescriptorValueEntry — one code and the variable it names.
+# ------------------------------------------------------------
+
+cdifd:cdifDescriptorValueEntryShape
+	a sh:NodeShape ;
+	sh:targetClass cdif:DescriptorValueEntry ;
+
+	sh:property [
+		sh:path cdif:value ;
+		sh:minCount 1 ;
+		sh:severity sh:Violation ;
+		sh:message "A cdif:DescriptorValueEntry must carry a cdif:value, the code as it appears in the descriptor column." ;
+	] ;
+
+	sh:property [
+		sh:path cdif:value ;
+		sh:datatype xsd:string ;
+		sh:severity sh:Violation ;
+		sh:message "The cdif:value of a cdif:DescriptorValueEntry must be a string." ;
+	] ;
+
+	sh:property [
+		sh:path cdif:isDefinedBy ;
+		sh:minCount 1 ;
+		sh:severity sh:Violation ;
+		sh:message "A cdif:DescriptorValueEntry must name the variable its code stands for via cdif:isDefinedBy." ;
 	] ;
 	.
