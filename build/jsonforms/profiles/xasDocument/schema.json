@@ -2657,6 +2657,127 @@
         "skos:inScheme"
       ]
     },
+    "Duty": {
+      "properties": {
+        "@id": {
+          "type": "string",
+          "format": "iri"
+        },
+        "@type": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "odrl:target": {
+          "description": "The asset, as a reference or an Asset or AssetCollection node.",
+          "anyOf": [
+            {
+              "title": "Object Reference",
+              "description": "A reference to a node defined elsewhere, by its @id.",
+              "type": "object",
+              "properties": {
+                "@id": {
+                  "type": "string",
+                  "description": "resolvable @id of the referenced node"
+                }
+              },
+              "required": [
+                "@id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "$ref": "#/$defs/Shared_4fe528b4"
+            }
+          ]
+        },
+        "odrl:output": {
+          "description": "An asset created by exercising the action, e.g. the result of odrl:derive.",
+          "anyOf": [
+            {
+              "title": "Object Reference",
+              "description": "A reference to a node defined elsewhere, by its @id.",
+              "type": "object",
+              "properties": {
+                "@id": {
+                  "type": "string",
+                  "description": "resolvable @id of the referenced node"
+                }
+              },
+              "required": [
+                "@id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "$ref": "#/$defs/Shared_4fe528b4"
+            }
+          ]
+        },
+        "odrl:action": {
+          "title": "ODRL Action",
+          "description": "An ODRL 2.2 Action (https://www.w3.org/TR/odrl-model/#action) as used in a rule: either a reference to the action ({\"@id\": \"odrl:use\"}), or, when the action itself is narrowed, an object holding the action in rdf:value plus odrl:refinement constraints (e.g. print, at most 1200 dpi). Actions are open IRIs (odrlTerms), so ODRL profile actions validate.",
+          "type": "object",
+          "properties": {
+            "@context": {
+              "type": "object",
+              "description": "JSON-LD namespace prefixes for ODRL properties.",
+              "properties": {
+                "odrl": {
+                  "default": "http://www.w3.org/ns/odrl/2/",
+                  "type": "string"
+                },
+                "rdf": {
+                  "default": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Shared_e0a45568"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "rdf:value": {
+                  "$ref": "#/$defs/Shared_e0a45568"
+                },
+                "odrl:refinement": {
+                  "$ref": "#/$defs/Shared_66154e27"
+                }
+              },
+              "required": [
+                "rdf:value",
+                "odrl:refinement"
+              ]
+            }
+          ]
+        },
+        "odrl:assigner": {
+          "$ref": "#/$defs/Shared_e0a5f360"
+        },
+        "odrl:assignee": {
+          "$ref": "#/$defs/Shared_e0a5f360"
+        },
+        "odrl:constraint": {
+          "$ref": "#/$defs/Shared_66154e27"
+        },
+        "odrl:consequence": {
+          "description": "Further duties owed if this duty is not fulfilled.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Duty"
+          }
+        }
+      },
+      "required": [
+        "odrl:action"
+      ],
+      "type": "object"
+    },
     "HowTo": {
       "type": "object",
       "description": "A methodology or protocol described as a HowTo with optional steps",
@@ -5797,6 +5918,714 @@
         },
         {
           "$ref": "#/$defs/Concept"
+        }
+      ]
+    },
+    "Shared_1b91bd94": {
+      "description": "AssetCollections this asset is a member of.",
+      "type": "array",
+      "items": {
+        "title": "Object Reference",
+        "description": "A reference to a node defined elsewhere, by its @id.",
+        "type": "object",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "description": "resolvable @id of the referenced node"
+          }
+        },
+        "required": [
+          "@id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "Shared_05bbe2fb": {
+      "@type": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "odrl:Asset"
+          ]
+        },
+        "default": [
+          "odrl:Asset"
+        ]
+      },
+      "@id": {
+        "type": "string",
+        "format": "iri"
+      },
+      "odrl:partOf": {
+        "$ref": "#/$defs/Shared_1b91bd94"
+      }
+    },
+    "Shared_25ae0bc6": {
+      "type": "object",
+      "properties": {
+        "$ref": "#/$defs/Shared_05bbe2fb"
+      },
+      "required": [
+        "@type",
+        "@id"
+      ]
+    },
+    "Shared_b31e166d": {
+      "type": "string",
+      "examples": [
+        "odrl:absolutePosition",
+        "odrl:absoluteSize",
+        "odrl:absoluteSpatialPosition",
+        "odrl:absoluteTemporalPosition",
+        "odrl:count",
+        "odrl:dateTime",
+        "odrl:delayPeriod",
+        "odrl:deliveryChannel",
+        "odrl:elapsedTime",
+        "odrl:event",
+        "odrl:fileFormat",
+        "odrl:industry",
+        "odrl:language",
+        "odrl:media",
+        "odrl:meteredTime",
+        "odrl:payAmount",
+        "odrl:percentage",
+        "odrl:product",
+        "odrl:purpose",
+        "odrl:recipient",
+        "odrl:relativePosition",
+        "odrl:relativeSize",
+        "odrl:relativeSpatialPosition",
+        "odrl:relativeTemporalPosition",
+        "odrl:resolution",
+        "odrl:spatial",
+        "odrl:spatialCoordinates",
+        "odrl:systemDevice",
+        "odrl:timeInterval",
+        "odrl:unitOfCount",
+        "odrl:version",
+        "odrl:virtualLocation"
+      ]
+    },
+    "Shared_5b9763a3": {
+      "@id": {
+        "$ref": "#/$defs/Shared_b31e166d"
+      }
+    },
+    "Shared_1d47b7c3": {
+      "description": "Reference to an ODRL LeftOperand left operand. Open: any IRI is accepted, so ODRL profile terms (e.g. cdifa1:) validate; the examples list the 32 non-deprecated ODRL 2.2 LeftOperand terms.",
+      "type": "object",
+      "properties": {
+        "$ref": "#/$defs/Shared_5b9763a3"
+      },
+      "required": [
+        "@id"
+      ],
+      "additionalProperties": false
+    },
+    "Shared_21846b46": {
+      "description": "Reference to an ODRL Operator operator. Open: any IRI is accepted, so ODRL profile terms (e.g. cdifa1:) validate; the examples list the 12 non-deprecated ODRL 2.2 Operator terms.",
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "examples": [
+            "odrl:eq",
+            "odrl:gt",
+            "odrl:gteq",
+            "odrl:hasPart",
+            "odrl:isA",
+            "odrl:isAllOf",
+            "odrl:isAnyOf",
+            "odrl:isNoneOf",
+            "odrl:isPartOf",
+            "odrl:lt",
+            "odrl:lteq",
+            "odrl:neq"
+          ]
+        }
+      },
+      "required": [
+        "@id"
+      ],
+      "additionalProperties": false
+    },
+    "Shared_0150242e": {
+      "@id": {
+        "description": "Optional; needed when a LogicalConstraint refers to this constraint by reference.",
+        "type": "string",
+        "format": "iri"
+      },
+      "@type": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "odrl:Constraint"
+          ]
+        },
+        "default": [
+          "odrl:Constraint"
+        ]
+      },
+      "odrl:leftOperand": {
+        "$ref": "#/$defs/Shared_1d47b7c3"
+      },
+      "odrl:operator": {
+        "$ref": "#/$defs/Shared_21846b46"
+      },
+      "odrl:rightOperand": {
+        "description": "A literal, a value object ({\"@value\", \"@type\"}) or an {@id} reference."
+      },
+      "odrl:rightOperandReference": {
+        "title": "Object Reference",
+        "description": "An IRI whose dereferenced value is the right operand.",
+        "type": "object",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "description": "resolvable @id of the referenced node"
+          }
+        },
+        "required": [
+          "@id"
+        ],
+        "additionalProperties": false
+      },
+      "odrl:dataType": {
+        "title": "Object Reference",
+        "description": "Datatype of the right operand, e.g. xsd:decimal.",
+        "type": "object",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "description": "resolvable @id of the referenced node"
+          }
+        },
+        "required": [
+          "@id"
+        ],
+        "additionalProperties": false
+      },
+      "odrl:unit": {
+        "title": "Object Reference",
+        "description": "Unit of the right operand, e.g. a currency or unit of measure.",
+        "type": "object",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "description": "resolvable @id of the referenced node"
+          }
+        },
+        "required": [
+          "@id"
+        ],
+        "additionalProperties": false
+      },
+      "odrl:status": {
+        "description": "The current value of the left operand, for comparison with the right operand."
+      }
+    },
+    "Shared_15c9bc9b": {
+      "type": "object",
+      "properties": {
+        "$ref": "#/$defs/Shared_0150242e"
+      },
+      "required": [
+        "odrl:leftOperand",
+        "odrl:operator"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "odrl:rightOperand"
+          ]
+        },
+        {
+          "required": [
+            "odrl:rightOperandReference"
+          ]
+        }
+      ]
+    },
+    "Shared_fea202ff": {
+      "anyOf": [
+        {
+          "title": "Object Reference",
+          "description": "A reference to a node defined elsewhere, by its @id.",
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "description": "resolvable @id of the referenced node"
+            }
+          },
+          "required": [
+            "@id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "$ref": "#/$defs/Shared_15c9bc9b"
+        }
+      ]
+    },
+    "Shared_3dbaa013": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Shared_fea202ff"
+      }
+    },
+    "Shared_a9acf9ab": {
+      "@list": {
+        "$ref": "#/$defs/Shared_3dbaa013"
+      }
+    },
+    "Shared_a3a36594": {
+      "description": "All of the constraints must be satisfied.",
+      "type": "object",
+      "properties": {
+        "$ref": "#/$defs/Shared_a9acf9ab"
+      },
+      "required": [
+        "@list"
+      ]
+    },
+    "Shared_c30d39bf": {
+      "description": "At least one of the constraints must be satisfied.",
+      "type": "object",
+      "properties": {
+        "$ref": "#/$defs/Shared_a9acf9ab"
+      },
+      "required": [
+        "@list"
+      ]
+    },
+    "Shared_a0af7292": {
+      "description": "Exactly one of the constraints must be satisfied.",
+      "type": "object",
+      "properties": {
+        "$ref": "#/$defs/Shared_a9acf9ab"
+      },
+      "required": [
+        "@list"
+      ]
+    },
+    "Shared_6870fb59": {
+      "description": "All of the constraints must be satisfied, in order.",
+      "type": "object",
+      "properties": {
+        "$ref": "#/$defs/Shared_a9acf9ab"
+      },
+      "required": [
+        "@list"
+      ]
+    },
+    "Shared_7e2bffd4": {
+      "@id": {
+        "type": "string",
+        "format": "iri"
+      },
+      "@type": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "odrl:LogicalConstraint"
+          ]
+        },
+        "default": [
+          "odrl:LogicalConstraint"
+        ]
+      },
+      "odrl:and": {
+        "$ref": "#/$defs/Shared_a3a36594"
+      },
+      "odrl:or": {
+        "$ref": "#/$defs/Shared_c30d39bf"
+      },
+      "odrl:xone": {
+        "$ref": "#/$defs/Shared_a0af7292"
+      },
+      "odrl:andSequence": {
+        "$ref": "#/$defs/Shared_6870fb59"
+      }
+    },
+    "Shared_2fc06467": {
+      "type": "object",
+      "properties": {
+        "$ref": "#/$defs/Shared_7e2bffd4"
+      },
+      "oneOf": [
+        {
+          "required": [
+            "odrl:and"
+          ]
+        },
+        {
+          "required": [
+            "odrl:or"
+          ]
+        },
+        {
+          "required": [
+            "odrl:xone"
+          ]
+        },
+        {
+          "required": [
+            "odrl:andSequence"
+          ]
+        }
+      ]
+    },
+    "Shared_ddf49777": {
+      "title": "ODRL Constraint",
+      "description": "An ODRL 2.2 Constraint (https://www.w3.org/TR/odrl-model/#constraint) or LogicalConstraint (https://www.w3.org/TR/odrl-model/#constraint-logical). A Constraint compares a left operand with a right operand using an operator, e.g. odrl:spatial odrl:eq <country>. A LogicalConstraint combines constraints with exactly one of odrl:and, odrl:or, odrl:xone or odrl:andSequence. Operands and operators are open IRIs (odrlTerms), so ODRL profile terms validate.",
+      "type": "object",
+      "properties": {
+        "@context": {
+          "type": "object",
+          "description": "JSON-LD namespace prefixes for ODRL properties.",
+          "properties": {
+            "odrl": {
+              "default": "http://www.w3.org/ns/odrl/2/",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Shared_15c9bc9b"
+        },
+        {
+          "$ref": "#/$defs/Shared_2fc06467"
+        }
+      ]
+    },
+    "Shared_d3e4ed7b": {
+      "description": "Constraints selecting the members of odrl:source that belong to this collection.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Shared_ddf49777"
+      }
+    },
+    "Shared_d05a31f4": {
+      "@type": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "odrl:AssetCollection"
+          ]
+        },
+        "default": [
+          "odrl:AssetCollection"
+        ]
+      },
+      "@id": {
+        "type": "string",
+        "format": "iri"
+      },
+      "odrl:source": {
+        "title": "Object Reference",
+        "description": "The collection this one is drawn from.",
+        "type": "object",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "description": "resolvable @id of the referenced node"
+          }
+        },
+        "required": [
+          "@id"
+        ],
+        "additionalProperties": false
+      },
+      "odrl:refinement": {
+        "$ref": "#/$defs/Shared_d3e4ed7b"
+      }
+    },
+    "Shared_29f934a5": {
+      "description": "Per ODRL, a refined collection is identified through odrl:source, so odrl:refinement requires odrl:source.",
+      "type": "object",
+      "properties": {
+        "$ref": "#/$defs/Shared_d05a31f4"
+      },
+      "required": [
+        "@type"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "@id"
+          ]
+        },
+        {
+          "required": [
+            "odrl:source"
+          ]
+        }
+      ],
+      "dependentRequired": {
+        "odrl:refinement": [
+          "odrl:source"
+        ]
+      }
+    },
+    "Shared_4fe528b4": {
+      "title": "ODRL Asset",
+      "description": "An ODRL 2.2 Asset (https://www.w3.org/TR/odrl-model/#asset) or AssetCollection (https://www.w3.org/TR/odrl-model/#asset-collection): the resource a rule applies to. In CDIF this is normally a distribution or data service, identified by its IRI. An AssetCollection groups assets: either the collection itself, identified by @id, or a subset of one, where odrl:source names the collection and odrl:refinement narrows it (e.g. the CSV distributions of a dataset).",
+      "type": "object",
+      "properties": {
+        "@context": {
+          "type": "object",
+          "description": "JSON-LD namespace prefixes for ODRL properties.",
+          "properties": {
+            "odrl": {
+              "default": "http://www.w3.org/ns/odrl/2/",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Shared_25ae0bc6"
+        },
+        {
+          "$ref": "#/$defs/Shared_29f934a5"
+        }
+      ]
+    },
+    "Shared_98c2b642": {
+      "type": "string",
+      "examples": [
+        "odrl:acceptTracking",
+        "odrl:aggregate",
+        "odrl:annotate",
+        "odrl:anonymize",
+        "odrl:archive",
+        "odrl:attribute",
+        "odrl:compensate",
+        "odrl:concurrentUse",
+        "odrl:delete",
+        "odrl:derive",
+        "odrl:digitize",
+        "odrl:display",
+        "odrl:distribute",
+        "odrl:ensureExclusivity",
+        "odrl:execute",
+        "odrl:extract",
+        "odrl:give",
+        "odrl:grantUse",
+        "odrl:include",
+        "odrl:index",
+        "odrl:inform",
+        "odrl:install",
+        "odrl:modify",
+        "odrl:move",
+        "odrl:nextPolicy",
+        "odrl:obtainConsent",
+        "odrl:play",
+        "odrl:present",
+        "odrl:print",
+        "odrl:read",
+        "odrl:reproduce",
+        "odrl:reviewPolicy",
+        "odrl:sell",
+        "odrl:stream",
+        "odrl:synchronize",
+        "odrl:textToSpeech",
+        "odrl:transfer",
+        "odrl:transform",
+        "odrl:translate",
+        "odrl:uninstall",
+        "odrl:use",
+        "odrl:watermark"
+      ]
+    },
+    "Shared_5a234c38": {
+      "@id": {
+        "$ref": "#/$defs/Shared_98c2b642"
+      }
+    },
+    "Shared_e0a45568": {
+      "description": "Reference to an ODRL Action action. Open: any IRI is accepted, so ODRL profile terms (e.g. cdifa1:) validate; the examples list the 42 non-deprecated ODRL 2.2 Action terms.",
+      "type": "object",
+      "properties": {
+        "$ref": "#/$defs/Shared_5a234c38"
+      },
+      "required": [
+        "@id"
+      ],
+      "additionalProperties": false
+    },
+    "Shared_66154e27": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Shared_ddf49777"
+      }
+    },
+    "Shared_b615e57a": {
+      "description": "Typed odrl:Party, schema:Person or schema:Organization. ODRL declares odrl:Party a subclass of schema:Person or schema:Organization (among FOAF and vCard classes), and gives odrl:assigner and odrl:assignee the range odrl:Party, so a schema.org-typed node in those roles is an odrl:Party without saying so. A schema:Person is validated by the person block and a schema:Organization by the organization block. A person or an organization may also carry odrl:Party.",
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "@id": {
+          "type": "string",
+          "format": "iri"
+        }
+      },
+      "required": [
+        "@type",
+        "@id"
+      ],
+      "anyOf": [
+        {
+          "properties": {
+            "@type": {}
+          }
+        },
+        {
+          "properties": {
+            "@type": {}
+          }
+        },
+        {
+          "properties": {
+            "@type": {}
+          }
+        }
+      ],
+      "if": {
+        "properties": {
+          "@type": {}
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/Shared_02fb6167"
+      }
+    },
+    "Shared_8d5d9c05": {
+      "@type": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "odrl:PartyCollection"
+          ]
+        },
+        "default": [
+          "odrl:PartyCollection"
+        ]
+      },
+      "@id": {
+        "type": "string",
+        "format": "iri"
+      },
+      "odrl:source": {
+        "title": "Object Reference",
+        "description": "The collection this one is drawn from.",
+        "type": "object",
+        "properties": {
+          "@id": {
+            "type": "string",
+            "description": "resolvable @id of the referenced node"
+          }
+        },
+        "required": [
+          "@id"
+        ],
+        "additionalProperties": false
+      },
+      "odrl:refinement": {
+        "$ref": "#/$defs/Shared_d3e4ed7b"
+      }
+    },
+    "Shared_42376e53": {
+      "description": "Per ODRL, a refined collection is identified through odrl:source, so odrl:refinement requires odrl:source.",
+      "type": "object",
+      "properties": {
+        "$ref": "#/$defs/Shared_8d5d9c05"
+      },
+      "required": [
+        "@type"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "@id"
+          ]
+        },
+        {
+          "required": [
+            "odrl:source"
+          ]
+        }
+      ],
+      "dependentRequired": {
+        "odrl:refinement": [
+          "odrl:source"
+        ]
+      }
+    },
+    "Shared_5b9e4a49": {
+      "title": "ODRL Party",
+      "description": "An ODRL 2.2 Party (https://www.w3.org/TR/odrl-model/#party) or PartyCollection (https://www.w3.org/TR/odrl-model/#party-collection): who takes a role (assigner, assignee) in a rule. A Party is a person, organization or agent identified by its IRI. A PartyCollection is a group of parties: either the collection itself, identified by @id, or a subset of one, where odrl:source names the collection and odrl:refinement narrows it (e.g. registered users located in the UK).",
+      "type": "object",
+      "properties": {
+        "@context": {
+          "type": "object",
+          "description": "JSON-LD namespace prefixes for ODRL and schema.org properties.",
+          "properties": {
+            "odrl": {
+              "default": "http://www.w3.org/ns/odrl/2/",
+              "type": "string"
+            },
+            "schema": {
+              "default": "http://schema.org/",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Shared_b615e57a"
+        },
+        {
+          "$ref": "#/$defs/Shared_42376e53"
+        }
+      ]
+    },
+    "Shared_e0a5f360": {
+      "description": "A party, as a reference or a Party or PartyCollection node.",
+      "anyOf": [
+        {
+          "title": "Object Reference",
+          "description": "A reference to a node defined elsewhere, by its @id.",
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "description": "resolvable @id of the referenced node"
+            }
+          },
+          "required": [
+            "@id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "$ref": "#/$defs/Shared_5b9e4a49"
         }
       ]
     },
