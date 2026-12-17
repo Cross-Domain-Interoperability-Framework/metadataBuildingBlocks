@@ -19,7 +19,7 @@
             "description": "Identifier for this DescriptorVariable node"
         },
         "cdif:hasValuesFrom": {
-            "description": "A cdi:DescriptorValueDomain enumerating the codes that can appear in the descriptor column, each paired (via cdif:isDefinedBy) with the RepresentedVariable that the code names.",
+            "description": "A cdi:DescriptorValueDomain enumerating the codes that can appear in the descriptor column, each paired (via cdif:isDefinedBy) with a reference to the variable that the code names.",
             "$ref": "#/$defs/DescriptorValueDomain"
         },
         "schema:name": {
@@ -35,7 +35,7 @@
     "$defs": {
         "DescriptorValueDomain": {
             "type": "object",
-            "description": "Set of permissible values for a variable playing the role of a variable descriptor component. Each entry is a cdif:DescriptorValueEntry pairing a code (cdif:value) with the RepresentedVariable that the code identifies (cdif:isDefinedBy).",
+            "description": "Set of permissible values for a variable playing the role of a variable descriptor component. Each entry is a cdif:DescriptorValueEntry pairing a code (cdif:value) with a reference to the variable that the code identifies (cdif:isDefinedBy).",
             "properties": {
                 "@type": {
                     "type": "array",
@@ -67,7 +67,7 @@
         },
         "DescriptorValueEntry": {
             "type": "object",
-            "description": "One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and the RepresentedVariable that the code names (cdif:isDefinedBy).",
+            "description": "One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and a reference to the variable that the code names (cdif:isDefinedBy).",
             "properties": {
                 "@type": {
                     "type": "array",
@@ -88,15 +88,8 @@
                     "description": "The code value as it appears in the descriptor column."
                 },
                 "cdif:isDefinedBy": {
-                    "anyOf": [
-                        {
-                            "$ref": "../../cdifDataType/cdifRepresentedVariable/cdifRepresentedVariableSchema.json"
-                        },
-                        {
-                            "description": "object reference via URI or URI fragment to a RepresentedVariable defined elsewhere in the document",
-                            "$ref": "../objectReference/objectReferenceSchema.json"
-                        }
-                    ]
+                    "description": "Object reference ({\"@id\": ...}) to the cdi:InstanceVariable or cdi:RepresentedVariable that the code names. The variable is defined in the dataset's schema:variableMeasured, never inline here.",
+                    "$ref": "../objectReference/objectReferenceSchema.json"
                 }
             },
             "required": [
