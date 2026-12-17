@@ -71,19 +71,19 @@ xas:487y54123 a schema1:Dataset,
             schema1:name "XDI data file for Se K-edge XAS" ;
             cdif:hasPhysicalMapping [ a cdif:TextMapping ;
                     cdif:format "decimal" ;
-                    cdif:formatsInstanceVariable xas:incidentintensity ;
-                    cdif:index 2 ;
-                    cdif:isRequired true ;
-                    cdif:physicalDataType "float64" ],
-                [ a cdif:TextMapping ;
-                    cdif:format "decimal" ;
-                    cdif:formatsInstanceVariable xas:monochromatorenergy ;
+                    cdif:formatsInstanceVariable <file:///github/workspace/#energy> ;
                     cdif:index 0 ;
                     cdif:isRequired true ;
                     cdif:physicalDataType "float64" ],
                 [ a cdif:TextMapping ;
                     cdif:format "decimal" ;
-                    cdif:formatsInstanceVariable xas:transmittedintensity ;
+                    cdif:formatsInstanceVariable <file:///github/workspace/#i0> ;
+                    cdif:index 2 ;
+                    cdif:isRequired true ;
+                    cdif:physicalDataType "float64" ],
+                [ a cdif:TextMapping ;
+                    cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable <file:///github/workspace/#itrans> ;
                     cdif:index 1 ;
                     cdif:isRequired true ;
                     cdif:physicalDataType "float64" ] ;
@@ -121,9 +121,9 @@ xas:487y54123 a schema1:Dataset,
                     schema1:name "name of the proposal" ;
                     schema1:url "https://example.org/locatorForProposalText" ] ] ;
     schema1:subjectOf xas:ja51-pz63 ;
-    schema1:variableMeasured xas:incidentintensity,
-        xas:monochromatorenergy,
-        xas:transmittedintensity ;
+    schema1:variableMeasured <file:///github/workspace/#energy>,
+        <file:///github/workspace/#i0>,
+        <file:///github/workspace/#itrans> ;
     prov:wasGeneratedBy [ a schema1:Action,
                 prov:Activity ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
@@ -400,52 +400,52 @@ xas:ja51-pz63 a schema1:Dataset ;
 
 xas:xdiWideStructure a cdi:WideDataStructure ;
     cdif:hasDataStructureComponent [ a cdi:IdentifierComponent ;
-            cdif:isDefinedByRepresentedVariable xas:monochromatorenergy ],
+            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#energy> ],
         [ a cdi:MeasureComponent ;
-            cdif:isDefinedByRepresentedVariable xas:incidentintensity ],
+            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#i0> ],
         [ a cdi:MeasureComponent ;
-            cdif:isDefinedByRepresentedVariable xas:transmittedintensity ] .
+            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#itrans> ] .
 
 <https://orcid.org/3547ulkj> a schema1:Person ;
     schema1:contactPoint [ a schema1:ContactPoint ;
             schema1:email "missing@email.org" ] ;
     schema1:name "Collectus, Poindexter" .
 
-xas:incidentintensity a cdi:InstanceVariable,
-        schema1:PropertyValue ;
-    schema1:alternateName "Monitor intensity",
-        "i0" ;
-    schema1:description "missing, definition of what this variable is about (maybe even an iAdopt description)" ;
-    schema1:name "i0 monitory intensity" ;
-    schema1:propertyID xas:incidentintensity ;
-    schema1:unitText "counts" ;
-    cdif:displayLabel "monitor intensity" ;
-    cdif:identifier "should be URI from nexusFormat organization" ;
-    cdif:physicalDataType "xsd:decimal" ;
-    cdif:usesConcept xas:incidentintensity .
-
-xas:monochromatorenergy a cdi:InstanceVariable,
+<file:///github/workspace/#energy> a cdi:InstanceVariable,
         schema1:PropertyValue ;
     schema1:alternateName "Monochromator energy" ;
     schema1:description "missing, definition of what this variable is about (maybe even an iAdopt description" ;
+    schema1:identifier "should be URI from nexusFormat organization" ;
     schema1:name "energy" ;
     schema1:propertyID xas:monochromatorenergy ;
     schema1:unitText "eV" ;
     cdif:displayLabel "monochromator energy" ;
-    cdif:identifier "should be URI from nexusFormat organization" ;
     cdif:physicalDataType "xsd:decimal" ;
     cdif:simpleUnitOfMeasure "eV" ;
     cdif:usesConcept xas:monochromatorenergy .
 
-xas:transmittedintensity a cdi:InstanceVariable,
+<file:///github/workspace/#i0> a cdi:InstanceVariable,
+        schema1:PropertyValue ;
+    schema1:alternateName "Monitor intensity",
+        "i0" ;
+    schema1:description "missing, definition of what this variable is about (maybe even an iAdopt description)" ;
+    schema1:identifier "should be URI from nexusFormat organization" ;
+    schema1:name "i0 monitory intensity" ;
+    schema1:propertyID xas:incidentintensity ;
+    schema1:unitText "counts" ;
+    cdif:displayLabel "monitor intensity" ;
+    cdif:physicalDataType "xsd:decimal" ;
+    cdif:usesConcept xas:incidentintensity .
+
+<file:///github/workspace/#itrans> a cdi:InstanceVariable,
         schema1:PropertyValue ;
     schema1:alternateName "transmission intensity" ;
     schema1:description "missing, definition of what this variable is about (maybe even an iAdopt description" ;
+    schema1:identifier "should be URI from nexusFormat organization" ;
     schema1:name "itrans" ;
     schema1:propertyID xas:transmittedintensity ;
     schema1:unitText "counts" ;
     cdif:displayLabel "transmission intensity" ;
-    cdif:identifier "should be URI from nexusFormat organization" ;
     cdif:physicalDataType "xsd:decimal" ;
     cdif:usesConcept xas:transmittedintensity .
 

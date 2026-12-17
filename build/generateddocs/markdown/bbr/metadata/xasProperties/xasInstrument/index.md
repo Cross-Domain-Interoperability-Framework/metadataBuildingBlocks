@@ -122,7 +122,7 @@ Example use wikidata id for additionalType scientific equipment , schema.org Pro
   "schema:identifier": [
     "xas:487y54"
   ],
-  "description": "use wikidata scientificInstruments (wd:Q3099911). In the future use wd:Q1584378 (measuring eq1upment because instrument likely includes various parts that are not strictly measureing instruments.   Wikidata measuringSystem (wd:Q1372376) might be an alternative.",
+  "schema:description": "use wikidata scientificInstruments (wd:Q3099911). In the future use wd:Q1584378 (measuring eq1upment because instrument likely includes various parts that are not strictly measureing instruments.   Wikidata measuringSystem (wd:Q1372376) might be an alternative.",
   "schema:hasPart": [
     {
       "@type": [
@@ -390,7 +390,7 @@ Example use wikidata id for additionalType scientific equipment , schema.org Pro
   "schema:identifier": [
     "xas:487y54"
   ],
-  "description": "use wikidata scientificInstruments (wd:Q3099911). In the future use wd:Q1584378 (measuring eq1upment because instrument likely includes various parts that are not strictly measureing instruments.   Wikidata measuringSystem (wd:Q1372376) might be an alternative.",
+  "schema:description": "use wikidata scientificInstruments (wd:Q3099911). In the future use wd:Q1584378 (measuring eq1upment because instrument likely includes various parts that are not strictly measureing instruments.   Wikidata measuringSystem (wd:Q1372376) might be an alternative.",
   "schema:hasPart": [
     {
       "@type": [
@@ -631,6 +631,7 @@ Example use wikidata id for additionalType scientific equipment , schema.org Pro
 xas:487y54 a schema1:Product,
         schema1:Thing ;
     schema1:additionalType wd:Q3099911 ;
+    schema1:description "use wikidata scientificInstruments (wd:Q3099911). In the future use wd:Q1584378 (measuring eq1upment because instrument likely includes various parts that are not strictly measureing instruments.   Wikidata measuringSystem (wd:Q1372376) might be an alternative." ;
     schema1:hasPart [ a schema1:Product,
                 schema1:Thing ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
@@ -752,7 +753,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.xasProperties.xasInstrument
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.0'
-  dateOfLastChange: '2026-12-16'
+  dateOfLastChange: '2026-12-17'
 
 ```
 

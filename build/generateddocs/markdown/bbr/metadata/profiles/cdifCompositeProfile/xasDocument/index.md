@@ -31,7 +31,7 @@ Document-level CDIF profile for X-ray Absorption Spectroscopy datasets.
 ## Release
 
 Release artifacts (resolved schema, aggregated SHACL, implementation guide,
-frame, examples) are built into the `cdifxasRelease` branch of the
+frame, examples) are in the `release/` folder of the
 [XAS-CDIF](https://github.com/smrgeoinfo/XAS-CDIF) repository.
 
 ## Examples
@@ -139,11 +139,11 @@ Example CDIF XAS metadata, not real values.
     {
       "@type": [
         "schema:DataDownload",
-        "cdi:PhysicalDataSet"
+        "cdi:TabularTextDataSet"
       ],
       "schema:name": "Se_Na2SeO4_rt_01 XDI data file",
       "schema:contentUrl": "https://github.com/XraySpectroscopy/XASDataLibrary/blob/master/data/Se/Se_Na2SeO4_rt_01.xdi",
-      "schema:description": "Distribution = PhysicalDataSet text file conformant with XDI specification",
+      "schema:description": "Distribution = TabularTextDataSet text file conformant with XDI specification",
       "schema:contentSize": "30 kb",
       "schema:encodingFormat": [
         "text/plain"
@@ -153,6 +153,13 @@ Example CDIF XAS metadata, not real values.
           "@id": "https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md"
         }
       ],
+      "cdif:arrayBase": 1,
+      "cdif:commentPrefix": "#",
+      "cdif:hasHeader": true,
+      "cdif:headerRowCount": 27,
+      "cdif:skipInitialSpace": true,
+      "cdif:isDelimited": false,
+      "cdif:isFixedWidth": true,
       "cdif:hasPhysicalMapping": [
         {
           "@type": [
@@ -218,14 +225,7 @@ Example CDIF XAS metadata, not real values.
               "@id": "#itrans"
             }
           }
-        ],
-        "cdif:arrayBase": 1,
-        "cdif:commentPrefix": "#",
-        "cdif:hasHeader": true,
-        "cdif:headerRowCount": 27,
-        "cdif:skipInitialSpace": true,
-        "cdif:isDelimited": false,
-        "cdif:isFixedWidth": true
+        ]
       }
     }
   ],
@@ -1019,11 +1019,11 @@ Example CDIF XAS metadata, not real values.
     {
       "@type": [
         "schema:DataDownload",
-        "cdi:PhysicalDataSet"
+        "cdi:TabularTextDataSet"
       ],
       "schema:name": "Se_Na2SeO4_rt_01 XDI data file",
       "schema:contentUrl": "https://github.com/XraySpectroscopy/XASDataLibrary/blob/master/data/Se/Se_Na2SeO4_rt_01.xdi",
-      "schema:description": "Distribution = PhysicalDataSet text file conformant with XDI specification",
+      "schema:description": "Distribution = TabularTextDataSet text file conformant with XDI specification",
       "schema:contentSize": "30 kb",
       "schema:encodingFormat": [
         "text/plain"
@@ -1033,6 +1033,13 @@ Example CDIF XAS metadata, not real values.
           "@id": "https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md"
         }
       ],
+      "cdif:arrayBase": 1,
+      "cdif:commentPrefix": "#",
+      "cdif:hasHeader": true,
+      "cdif:headerRowCount": 27,
+      "cdif:skipInitialSpace": true,
+      "cdif:isDelimited": false,
+      "cdif:isFixedWidth": true,
       "cdif:hasPhysicalMapping": [
         {
           "@type": [
@@ -1098,14 +1105,7 @@ Example CDIF XAS metadata, not real values.
               "@id": "#itrans"
             }
           }
-        ],
-        "cdif:arrayBase": 1,
-        "cdif:commentPrefix": "#",
-        "cdif:hasHeader": true,
-        "cdif:headerRowCount": 27,
-        "cdif:skipInitialSpace": true,
-        "cdif:isDelimited": false,
-        "cdif:isFixedWidth": true
+        ]
       }
     }
   ],
@@ -1830,14 +1830,17 @@ xas:487y54 a schema1:Dataset,
     schema1:creator ( <https://orcid.org/3547ulkj> ) ;
     schema1:dateModified "2025-06-22" ;
     schema1:description "Example metadata including all properties in the CDIF XAS profile" ;
-    schema1:distribution [ a cdi:PhysicalDataSet,
+    schema1:distribution [ a cdi:TabularTextDataSet,
                 schema1:DataDownload ;
             dcterms:conformsTo <https://github.com/XraySpectroscopy/XAS-Data-Interchange/blob/master/specification/spec.md> ;
             schema1:contentSize "30 kb" ;
             schema1:contentUrl "https://github.com/XraySpectroscopy/XASDataLibrary/blob/master/data/Se/Se_Na2SeO4_rt_01.xdi" ;
-            schema1:description "Distribution = PhysicalDataSet text file conformant with XDI specification" ;
+            schema1:description "Distribution = TabularTextDataSet text file conformant with XDI specification" ;
             schema1:encodingFormat "text/plain" ;
             schema1:name "Se_Na2SeO4_rt_01 XDI data file" ;
+            cdif:arrayBase 1 ;
+            cdif:commentPrefix "#" ;
+            cdif:hasHeader true ;
             cdif:hasPhysicalMapping [ a cdif:TextMapping ;
                     cdif:formatsInstanceVariable <file:///github/workspace/#energy> ;
                     cdif:index 1 ;
@@ -1850,20 +1853,17 @@ xas:487y54 a schema1:Dataset,
                     cdif:formatsInstanceVariable <file:///github/workspace/#itrans> ;
                     cdif:index 2 ;
                     cdif:length 12 ] ;
+            cdif:headerRowCount 27 ;
+            cdif:isDelimited false ;
+            cdif:isFixedWidth true ;
             cdif:isStructuredBy [ a cdi:WideDataStructure ;
-                    cdif:arrayBase 1 ;
-                    cdif:commentPrefix "#" ;
                     cdif:hasDataStructureComponent [ a cdi:IdentifierComponent ;
                             cdif:isDefinedByRepresentedVariable <file:///github/workspace/#rv-energy> ],
                         [ a cdi:MeasureComponent ;
                             cdif:isDefinedByRepresentedVariable <file:///github/workspace/#i0> ],
                         [ a cdi:MeasureComponent ;
-                            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#itrans> ] ;
-                    cdif:hasHeader true ;
-                    cdif:headerRowCount 27 ;
-                    cdif:isDelimited false ;
-                    cdif:isFixedWidth true ;
-                    cdif:skipInitialSpace true ] ] ;
+                            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#itrans> ] ] ;
+            cdif:skipInitialSpace true ] ;
     schema1:identifier "https://doi.org/10.9999/aqweropjh" ;
     schema1:keywords [ a schema1:DefinedTerm ;
             schema1:about "element.edge" ;
@@ -2283,7 +2283,7 @@ Metadata for an example XAS dataset.
           "cdif:physicalDataType": "float64",
           "cdif:isRequired": true,
           "cdif:formatsInstanceVariable": {
-            "@id": "xas:monochromatorenergy"
+            "@id": "#energy"
           }
         },
         {
@@ -2295,7 +2295,7 @@ Metadata for an example XAS dataset.
           "cdif:physicalDataType": "float64",
           "cdif:isRequired": true,
           "cdif:formatsInstanceVariable": {
-            "@id": "xas:transmittedintensity"
+            "@id": "#itrans"
           }
         },
         {
@@ -2307,7 +2307,7 @@ Metadata for an example XAS dataset.
           "cdif:physicalDataType": "float64",
           "cdif:isRequired": true,
           "cdif:formatsInstanceVariable": {
-            "@id": "xas:incidentintensity"
+            "@id": "#i0"
           }
         }
       ],
@@ -2322,7 +2322,7 @@ Metadata for an example XAS dataset.
               "cdi:IdentifierComponent"
             ],
             "cdif:isDefinedByRepresentedVariable": {
-              "@id": "xas:monochromatorenergy"
+              "@id": "#energy"
             }
           },
           {
@@ -2330,7 +2330,7 @@ Metadata for an example XAS dataset.
               "cdi:MeasureComponent"
             ],
             "cdif:isDefinedByRepresentedVariable": {
-              "@id": "xas:incidentintensity"
+              "@id": "#i0"
             }
           },
           {
@@ -2338,7 +2338,7 @@ Metadata for an example XAS dataset.
               "cdi:MeasureComponent"
             ],
             "cdif:isDefinedByRepresentedVariable": {
-              "@id": "xas:transmittedintensity"
+              "@id": "#itrans"
             }
           }
         ]
@@ -3173,7 +3173,7 @@ Metadata for an example XAS dataset.
   ],
   "schema:variableMeasured": [
     {
-      "@id": "xas:monochromatorenergy",
+      "@id": "#energy",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
@@ -3189,7 +3189,7 @@ Metadata for an example XAS dataset.
         }
       ],
       "schema:unitText": "eV",
-      "cdif:identifier": "should be URI from nexusFormat organization",
+      "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "xsd:decimal",
       "cdif:simpleUnitOfMeasure": "eV",
       "cdif:usesConcept": [
@@ -3198,7 +3198,7 @@ Metadata for an example XAS dataset.
       "cdif:displayLabel": ["monochromator energy"]
     },
     {
-      "@id": "xas:incidentintensity",
+      "@id": "#i0",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
@@ -3215,7 +3215,7 @@ Metadata for an example XAS dataset.
         }
       ],
       "schema:unitText": "counts",
-      "cdif:identifier": "should be URI from nexusFormat organization",
+      "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "xsd:decimal",
       "cdif:usesConcept": [
         {"@id": "xas:incidentintensity"}
@@ -3223,7 +3223,7 @@ Metadata for an example XAS dataset.
       "cdif:displayLabel": ["monitor intensity"]
     },
     {
-      "@id": "xas:transmittedintensity",
+      "@id": "#itrans",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
@@ -3240,7 +3240,7 @@ Metadata for an example XAS dataset.
         "transmission intensity"
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:identifier": "should be URI from nexusFormat organization",
+      "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:usesConcept": [
         {"@id": "xas:transmittedintensity"}
       ],
@@ -3456,7 +3456,7 @@ Metadata for an example XAS dataset.
           "cdif:physicalDataType": "float64",
           "cdif:isRequired": true,
           "cdif:formatsInstanceVariable": {
-            "@id": "xas:monochromatorenergy"
+            "@id": "#energy"
           }
         },
         {
@@ -3468,7 +3468,7 @@ Metadata for an example XAS dataset.
           "cdif:physicalDataType": "float64",
           "cdif:isRequired": true,
           "cdif:formatsInstanceVariable": {
-            "@id": "xas:transmittedintensity"
+            "@id": "#itrans"
           }
         },
         {
@@ -3480,7 +3480,7 @@ Metadata for an example XAS dataset.
           "cdif:physicalDataType": "float64",
           "cdif:isRequired": true,
           "cdif:formatsInstanceVariable": {
-            "@id": "xas:incidentintensity"
+            "@id": "#i0"
           }
         }
       ],
@@ -3495,7 +3495,7 @@ Metadata for an example XAS dataset.
               "cdi:IdentifierComponent"
             ],
             "cdif:isDefinedByRepresentedVariable": {
-              "@id": "xas:monochromatorenergy"
+              "@id": "#energy"
             }
           },
           {
@@ -3503,7 +3503,7 @@ Metadata for an example XAS dataset.
               "cdi:MeasureComponent"
             ],
             "cdif:isDefinedByRepresentedVariable": {
-              "@id": "xas:incidentintensity"
+              "@id": "#i0"
             }
           },
           {
@@ -3511,7 +3511,7 @@ Metadata for an example XAS dataset.
               "cdi:MeasureComponent"
             ],
             "cdif:isDefinedByRepresentedVariable": {
-              "@id": "xas:transmittedintensity"
+              "@id": "#itrans"
             }
           }
         ]
@@ -4346,7 +4346,7 @@ Metadata for an example XAS dataset.
   ],
   "schema:variableMeasured": [
     {
-      "@id": "xas:monochromatorenergy",
+      "@id": "#energy",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
@@ -4362,7 +4362,7 @@ Metadata for an example XAS dataset.
         }
       ],
       "schema:unitText": "eV",
-      "cdif:identifier": "should be URI from nexusFormat organization",
+      "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "xsd:decimal",
       "cdif:simpleUnitOfMeasure": "eV",
       "cdif:usesConcept": [
@@ -4375,7 +4375,7 @@ Metadata for an example XAS dataset.
       ]
     },
     {
-      "@id": "xas:incidentintensity",
+      "@id": "#i0",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
@@ -4392,7 +4392,7 @@ Metadata for an example XAS dataset.
         }
       ],
       "schema:unitText": "counts",
-      "cdif:identifier": "should be URI from nexusFormat organization",
+      "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:physicalDataType": "xsd:decimal",
       "cdif:usesConcept": [
         {
@@ -4404,7 +4404,7 @@ Metadata for an example XAS dataset.
       ]
     },
     {
-      "@id": "xas:transmittedintensity",
+      "@id": "#itrans",
       "@type": [
         "cdi:InstanceVariable",
         "schema:PropertyValue"
@@ -4421,7 +4421,7 @@ Metadata for an example XAS dataset.
         "transmission intensity"
       ],
       "cdif:physicalDataType": "xsd:decimal",
-      "cdif:identifier": "should be URI from nexusFormat organization",
+      "schema:identifier": "should be URI from nexusFormat organization",
       "cdif:usesConcept": [
         {
           "@id": "xas:transmittedintensity"
@@ -4578,19 +4578,19 @@ xas:487y54123 a schema1:Dataset,
             schema1:name "XDI data file for Se K-edge XAS" ;
             cdif:hasPhysicalMapping [ a cdif:TextMapping ;
                     cdif:format "decimal" ;
-                    cdif:formatsInstanceVariable xas:incidentintensity ;
-                    cdif:index 2 ;
-                    cdif:isRequired true ;
-                    cdif:physicalDataType "float64" ],
-                [ a cdif:TextMapping ;
-                    cdif:format "decimal" ;
-                    cdif:formatsInstanceVariable xas:monochromatorenergy ;
+                    cdif:formatsInstanceVariable <file:///github/workspace/#energy> ;
                     cdif:index 0 ;
                     cdif:isRequired true ;
                     cdif:physicalDataType "float64" ],
                 [ a cdif:TextMapping ;
                     cdif:format "decimal" ;
-                    cdif:formatsInstanceVariable xas:transmittedintensity ;
+                    cdif:formatsInstanceVariable <file:///github/workspace/#i0> ;
+                    cdif:index 2 ;
+                    cdif:isRequired true ;
+                    cdif:physicalDataType "float64" ],
+                [ a cdif:TextMapping ;
+                    cdif:format "decimal" ;
+                    cdif:formatsInstanceVariable <file:///github/workspace/#itrans> ;
                     cdif:index 1 ;
                     cdif:isRequired true ;
                     cdif:physicalDataType "float64" ] ;
@@ -4628,9 +4628,9 @@ xas:487y54123 a schema1:Dataset,
                     schema1:name "name of the proposal" ;
                     schema1:url "https://example.org/locatorForProposalText" ] ] ;
     schema1:subjectOf xas:ja51-pz63 ;
-    schema1:variableMeasured xas:incidentintensity,
-        xas:monochromatorenergy,
-        xas:transmittedintensity ;
+    schema1:variableMeasured <file:///github/workspace/#energy>,
+        <file:///github/workspace/#i0>,
+        <file:///github/workspace/#itrans> ;
     prov:wasGeneratedBy [ a schema1:Action,
                 prov:Activity ;
             schema1:additionalProperty [ a schema1:PropertyValue ;
@@ -4907,52 +4907,52 @@ xas:ja51-pz63 a schema1:Dataset ;
 
 xas:xdiWideStructure a cdi:WideDataStructure ;
     cdif:hasDataStructureComponent [ a cdi:IdentifierComponent ;
-            cdif:isDefinedByRepresentedVariable xas:monochromatorenergy ],
+            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#energy> ],
         [ a cdi:MeasureComponent ;
-            cdif:isDefinedByRepresentedVariable xas:incidentintensity ],
+            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#i0> ],
         [ a cdi:MeasureComponent ;
-            cdif:isDefinedByRepresentedVariable xas:transmittedintensity ] .
+            cdif:isDefinedByRepresentedVariable <file:///github/workspace/#itrans> ] .
 
 <https://orcid.org/3547ulkj> a schema1:Person ;
     schema1:contactPoint [ a schema1:ContactPoint ;
             schema1:email "missing@email.org" ] ;
     schema1:name "Collectus, Poindexter" .
 
-xas:incidentintensity a cdi:InstanceVariable,
-        schema1:PropertyValue ;
-    schema1:alternateName "Monitor intensity",
-        "i0" ;
-    schema1:description "missing, definition of what this variable is about (maybe even an iAdopt description)" ;
-    schema1:name "i0 monitory intensity" ;
-    schema1:propertyID xas:incidentintensity ;
-    schema1:unitText "counts" ;
-    cdif:displayLabel "monitor intensity" ;
-    cdif:identifier "should be URI from nexusFormat organization" ;
-    cdif:physicalDataType "xsd:decimal" ;
-    cdif:usesConcept xas:incidentintensity .
-
-xas:monochromatorenergy a cdi:InstanceVariable,
+<file:///github/workspace/#energy> a cdi:InstanceVariable,
         schema1:PropertyValue ;
     schema1:alternateName "Monochromator energy" ;
     schema1:description "missing, definition of what this variable is about (maybe even an iAdopt description" ;
+    schema1:identifier "should be URI from nexusFormat organization" ;
     schema1:name "energy" ;
     schema1:propertyID xas:monochromatorenergy ;
     schema1:unitText "eV" ;
     cdif:displayLabel "monochromator energy" ;
-    cdif:identifier "should be URI from nexusFormat organization" ;
     cdif:physicalDataType "xsd:decimal" ;
     cdif:simpleUnitOfMeasure "eV" ;
     cdif:usesConcept xas:monochromatorenergy .
 
-xas:transmittedintensity a cdi:InstanceVariable,
+<file:///github/workspace/#i0> a cdi:InstanceVariable,
+        schema1:PropertyValue ;
+    schema1:alternateName "Monitor intensity",
+        "i0" ;
+    schema1:description "missing, definition of what this variable is about (maybe even an iAdopt description)" ;
+    schema1:identifier "should be URI from nexusFormat organization" ;
+    schema1:name "i0 monitory intensity" ;
+    schema1:propertyID xas:incidentintensity ;
+    schema1:unitText "counts" ;
+    cdif:displayLabel "monitor intensity" ;
+    cdif:physicalDataType "xsd:decimal" ;
+    cdif:usesConcept xas:incidentintensity .
+
+<file:///github/workspace/#itrans> a cdi:InstanceVariable,
         schema1:PropertyValue ;
     schema1:alternateName "transmission intensity" ;
     schema1:description "missing, definition of what this variable is about (maybe even an iAdopt description" ;
+    schema1:identifier "should be URI from nexusFormat organization" ;
     schema1:name "itrans" ;
     schema1:propertyID xas:transmittedintensity ;
     schema1:unitText "counts" ;
     cdif:displayLabel "transmission intensity" ;
-    cdif:identifier "should be URI from nexusFormat organization" ;
     cdif:physicalDataType "xsd:decimal" ;
     cdif:usesConcept xas:transmittedintensity .
 

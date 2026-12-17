@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.xasProperties.xasSample` *v1.0*
 
-Schema defining properties for documenting a material sample that is the schema:object (target) of an XAS analysis (replacing the deprecated schema:mainEntity, per the Ocean Info Hub recommendation). Defines properties: @type, schema:additionalType, schema:name, schema:identifier, schema:description, schema:additionalProperty. Uses building blocks: identifier (schemaorgProperties), additionalProperty (schemaorgProperties).
+Schema defining properties for documenting a material sample that is the schema:object (target) of an XAS analysis. Defines properties: @type, schema:additionalType, schema:name, schema:identifier, schema:description, schema:additionalProperty. Uses building blocks: identifier (schemaorgProperties), additionalProperty (schemaorgProperties).
 
 [*Status*](http://www.opengis.net/def/status): Stable
 
@@ -15,7 +15,7 @@ Defines a set of properties for describing a material sample that is the `schema
 ## Examples
 
 ### Example X-ray absorption sample description.
-Example sample documentation, for use in XAS profile, use as value for schema:MainEntity
+Example sample documentation, for use in XAS profile, as the value of schema:object on an XAS analysis activity
 #### json
 ```json
 {
@@ -343,7 +343,11 @@ ex:exampleSampel_357h a schema1:Product,
 
 ```yaml
 $schema: https://json-schema.org/draft/2020-12/schema
-title: definitions for roles used in XAS profile
+title: XAS material sample
+description: The material sample that is the schema:object of an XAS analysis activity.
+  Typed schema:Thing and schema:Product, classified in schema:additionalType with
+  both the string MaterialSample and the iSample material-sample object type, and
+  named.
 type: object
 properties:
   '@type':
@@ -415,7 +419,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.xasProperties.xasSample
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.0'
-  dateOfLastChange: '2026-12-16'
+  dateOfLastChange: '2026-12-17'
 
 ```
 

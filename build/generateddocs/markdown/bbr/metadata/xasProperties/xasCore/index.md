@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.xasProperties.xasCore` *v1.2*
 
-Required XAS metadata constraints layered on cdifCore (composed once by the xasDocument profile). Requires schema:Dataset in @type (schema:Product optional -- no root-level property depends on it), a required prov:wasGeneratedBy containing at least one analysis activity whose schema:instrument carries the instruments (NXsource and NXmonochromator with required type/probe/d_spacing/reflection), an XDI- or NeXus-conformant schema:distribution, required XAS measurementTechnique DefinedTerms, and the schema:object material sample. Defines properties: @type, schema:subjectOf, prov:wasGeneratedBy, schema:distribution, schema:measurementTechnique, schema:variableMeasured. Uses building blocks: cdifProvActivity (cdifDataType), definedTerm (schemaorgProperties), additionalProperty (schemaorgProperties), dataDownload (schemaorgProperties), xasSample (xasProperties).
+Required XAS metadata constraints layered on cdifCore (composed once by the xasDocument profile). Requires schema:Dataset in @type (schema:Product optional -- no root-level property depends on it), a required prov:wasGeneratedBy containing at least one analysis activity whose schema:instrument carries the instruments (an xas:source and an xas:xraymonochromator with required type/probe/d_spacing/reflection), an XDI- or NeXus-conformant schema:distribution, required XAS measurementTechnique DefinedTerms, and the schema:object material sample. Defines properties: @type, schema:subjectOf, prov:wasGeneratedBy, schema:distribution, schema:measurementTechnique, schema:variableMeasured. Uses building blocks: cdifProvActivity (cdifDataType), definedTerm (schemaorgProperties), additionalProperty (schemaorgProperties), dataDownload (schemaorgProperties), xasSample (xasProperties).
 
 [*Status*](http://www.opengis.net/def/status): Stable
 
@@ -16,8 +16,8 @@ Extends CDIF mandatory metadata with required XAS-specific properties. Same stru
 ### Key requirements
 
 - **@type** — must include `schema:Dataset`; `schema:Product` is optional (no root-level property depends on it)
-- **schema:subjectOf** — XAS subject descriptors (element, edge)
-- **prov:wasGeneratedBy** — required, with at least one activity. Any CDIF provenance activity may appear; at least one must be an `xas:analysisevent` (xasGeneratedBy) using XAS instruments with NXsource (type, probe) and NXmonochromator (type, d_spacing, reflection) components, plus sample object
+- **schema:subjectOf** — the catalog record's `dcterms:conformsTo` must include `https://w3id.org/cdif/xasCore/1.2`
+- **prov:wasGeneratedBy** — required, with at least one activity. Any CDIF provenance activity may appear; at least one must be an `xas:analysisevent` (xasGeneratedBy) whose `schema:instrument` items include an x-ray source (`xas:source`, with type and probe properties) and a monochromator (`xas:xraymonochromator`, with crystal type, d_spacing and reflection plane properties); its `schema:object`, when present, is an xasSample
 - **schema:distribution** — requires at least one DataDownload typed as `cdi:PhysicalDataSet`, `cdi:TabularTextDataSet` or `cdi:StructuredDataSet`, conforming to the XDI specification or a NeXus application definition
 - **schema:measurementTechnique** — required: DefinedTerms for XAS (PaNET, the schema's `default`) and measurement mode (NXxas)
 - **schema:keywords** — no XAS requirement; base CDIF keywords apply. DefinedTerms for the absorption edge (XDI dictionary) and target element (SWEET) are recommended
@@ -962,9 +962,10 @@ title: XAS Core (required) metadata constraints
 description: Required XAS constraints layered on cdifCore (composed once by the xasDocument
   profile; this module does NOT re-embed cdifCore). Enforces @type including schema:Dataset
   (schema:Product optional), a prov:wasGeneratedBy analysis activity whose schema:instrument
-  carries the NXsource+NXmonochromator instruments, an XDI- or NeXus-conformant distribution,
-  and required XAS measurementTechnique DefinedTerms (the PaNET XAS technique and
-  the detection mode). schema:keywords carries no XAS requirement.
+  carries an x-ray source (xas:source) and a monochromator (xas:xraymonochromator),
+  an XDI- or NeXus-conformant distribution, and required XAS measurementTechnique
+  DefinedTerms (the PaNET XAS technique and the detection mode). schema:keywords carries
+  no XAS requirement.
 type: object
 required:
 - '@type'
@@ -1341,7 +1342,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.xasProperties.xasCore
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.2'
-  dateOfLastChange: '2026-12-16'
+  dateOfLastChange: '2026-12-17'
 
 ```
 

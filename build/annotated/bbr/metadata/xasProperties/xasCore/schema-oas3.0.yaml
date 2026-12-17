@@ -791,8 +791,6 @@ x-defs:
           allOf:
           - $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasCore/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.xasProperties.xasGeneratedBy/$defs/Sample
     $defs:
-      Identifier:
-        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasCore/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.schemaorgProperties.identifier
       Sample:
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasCore/schema-oas3.0.yaml#/x-defs/cdif.bbr.metadata.xasProperties.xasSample
       AdditionalProperty:
@@ -811,7 +809,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.xasProperties.xasGeneratedBy
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '1.0'
-      dateOfLastChange: '2026-12-16'
+      dateOfLastChange: '2026-12-17'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasGeneratedBy/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.dataDownload:
@@ -999,7 +997,11 @@ x-defs:
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/dataDownload/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.xasProperties.xasSample:
-    title: definitions for roles used in XAS profile
+    title: XAS material sample
+    description: The material sample that is the schema:object of an XAS analysis
+      activity. Typed schema:Thing and schema:Product, classified in schema:additionalType
+      with both the string MaterialSample and the iSample material-sample object type,
+      and named.
     type: object
     properties:
       '@type':
@@ -1075,7 +1077,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.xasProperties.xasSample
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '1.0'
-      dateOfLastChange: '2026-12-16'
+      dateOfLastChange: '2026-12-17'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasSample/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.provProperties.generatedBy:
@@ -2464,7 +2466,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.xasProperties.xasFacility
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '1.0'
-      dateOfLastChange: '2026-12-16'
+      dateOfLastChange: '2026-12-17'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasFacility/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.xasProperties.xasInstrument:
@@ -2504,7 +2506,7 @@ x-defs:
       itemIdentifier: cdif.bbr.metadata.xasProperties.xasInstrument
       register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
       version: '1.0'
-      dateOfLastChange: '2026-12-16'
+      dateOfLastChange: '2026-12-17'
     x-schema-source: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasInstrument/schema.yaml
     x-schema-version: https://json-schema.org/draft/2020-12/schema
   cdif.bbr.metadata.schemaorgProperties.labeledLink:
@@ -2729,9 +2731,10 @@ title: XAS Core (required) metadata constraints
 description: Required XAS constraints layered on cdifCore (composed once by the xasDocument
   profile; this module does NOT re-embed cdifCore). Enforces @type including schema:Dataset
   (schema:Product optional), a prov:wasGeneratedBy analysis activity whose schema:instrument
-  carries the NXsource+NXmonochromator instruments, an XDI- or NeXus-conformant distribution,
-  and required XAS measurementTechnique DefinedTerms (the PaNET XAS technique and
-  the detection mode). schema:keywords carries no XAS requirement.
+  carries an x-ray source (xas:source) and a monochromator (xas:xraymonochromator),
+  an XDI- or NeXus-conformant distribution, and required XAS measurementTechnique
+  DefinedTerms (the PaNET XAS technique and the detection mode). schema:keywords carries
+  no XAS requirement.
 type: object
 required:
 - '@type'
@@ -3125,5 +3128,5 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.xasProperties.xasCore
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.2'
-  dateOfLastChange: '2026-12-16'
+  dateOfLastChange: '2026-12-17'
 x-schema-version: https://json-schema.org/draft/2020-12/schema

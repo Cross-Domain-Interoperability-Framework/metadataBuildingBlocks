@@ -32,8 +32,8 @@ Optional `schema:PropertyValue` entries carried on the beamline entity nested in
 (the retired `xas:beamline` is still accepted). Permitted `schema:propertyID`
 values (open-world — other propertyIDs are also allowed):
 
-`xas:flux`, `xas:spotsize`, `xas:website`, `xas:energyrange`, `xas:energyresolution`,
-`xas:scanmode`.
+`xas:collimation`, `xas:detectortype`, `xas:energyrange`, `xas:energyresolution`, `xas:flux`,
+`xas:focusing`, `xas:harmonicrejection`, `xas:scanmode`, `xas:spotsize`, `xas:website`.
 
 ### 3. Sample physico-chemical parameters (`schema:additionalProperty` on the `schema:object` sample)
 
@@ -41,14 +41,24 @@ Optional `schema:PropertyValue` entries carried on the material sample
 (`prov:wasGeneratedBy → schema:object`, an `xasSample`). Permitted `schema:propertyID` values
 (open-world):
 
-the NeXus `NXsample/temperature` field, `xas:pressure`, `xas:ph`, `xas:eh`, `xas:concentration`, `xas:density`,
-`xas:viscosity`, `xas:porosity`, `xas:opacity`, `xas:resistivity`, `xas:magneticfield`,
-`xas:magneticmoment`, `xas:electricfield`, `xas:electrochemicalpotential`, `xas:volume`.
+`xas:concentration`, `xas:samplecrystalstructure`, `xas:density`, `xas:eh`, `xas:electricfield`,
+`xas:electrochemicalpotential`, `xas:magneticfield`, `xas:magneticmoment`, `xas:opacity`,
+`xas:parentsample`, `xas:ph`, `xas:porosity`, `xas:pressure`, `xas:resistivity`,
+`xas:samplechemicalcomposition`, `xas:samplematerial`, `xas:samplepreparation`, the NeXus
+`NXsample/temperature` field (the retired `xas:temperature` is still accepted), `xas:viscosity`,
+`xas:volume`, and the NeXus `NXsample` fields `mass`, `point_group` and `unit_cell`.
 
-> Groups 2 and 3 are documented here rather than constrained in the schema: CDIF is open-world,
-> so these optional `additionalProperty` entries are already permitted, and a hard schema
-> constraint on their `propertyID` would either be a no-op or wrongly reject other valid
-> additional properties. The vocabularies above are the recommended XAS `propertyID`s.
+### 4. Activity-level parameters (`schema:additionalProperty` on the analysis activity)
+
+Optional `schema:PropertyValue` entries carried on the `prov:wasGeneratedBy` activity itself.
+Permitted `schema:propertyID` values (open-world):
+
+`xas:edgeenergy`, `xas:calibrationmethod`, `xas:experimentdocumentation`, `xas:installedoptions`.
+
+> The schema lists the vocabularies of groups 2 to 4 beside the open `propertyID` shape, so they
+> document and do not constrain: CDIF is open-world, and a hard constraint on `propertyID` would
+> wrongly reject other valid additional properties. The vocabularies above are the recommended
+> XAS `propertyID`s.
 
 ## Examples
 
@@ -313,14 +323,12 @@ xas:monochromatorenergy a cdi:InstanceVariable,
 $schema: https://json-schema.org/draft/2020-12/schema
 title: Optional XAS metadata fields
 description: 'Genuinely-optional XAS properties layered on cdifCore. Adds no requirement
-  to a record that carries no optional XAS content; a record that does carry schema:variableMeasured
-  must declare conformance to https://w3id.org/cdif/xasOptional/1.2. Documents and
-  permits optional XAS content: (a) XAS data-array variables as schema:variableMeasured
-  cdi:InstanceVariable items, and (b) optional beamline-operational and sample physico-chemical
-  parameters carried as schema:additionalProperty entries (on the schema:instrument
-  NXinstrument item and the schema:object sample respectively; see description.md
-  for the propertyID vocabularies). Present only when the corresponding measurements
-  exist.'
+  and no conformance declaration. Documents and permits optional XAS content: (a)
+  XAS data-array variables as schema:variableMeasured cdi:InstanceVariable items,
+  and (b) optional beamline-operational and sample physico-chemical parameters carried
+  as schema:additionalProperty entries (on the schema:instrument NXinstrument item
+  and the schema:object sample respectively; see description.md for the propertyID
+  vocabularies). Present only when the corresponding measurements exist.'
 type: object
 properties:
   '@context':
@@ -485,7 +493,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.xasProperties.xasOptional
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.2'
-  dateOfLastChange: '2026-12-16'
+  dateOfLastChange: '2026-12-17'
 
 ```
 

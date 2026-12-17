@@ -3,7 +3,7 @@
 
 `cdif.bbr.metadata.xasProperties.xasGeneratedBy` *v1.0*
 
-Extends cdifProvActivity with XAS-specific provenance: triple-typed activity (schema:Action + xas:analysisevent + prov:Activity), XAS facility location, sample object, XAS instruments via schema:instrument, and XAS additional properties (edge_energy, calibration method, instrument configuration, installedOptions). Defines properties: @type, schema:startTime, schema:endTime, schema:instrument, schema:additionalProperty, schema:location, schema:object. Uses building blocks: cdifProvActivity (cdifDataType), identifier (schemaorgProperties), xasSample (xasProperties), additionalProperty (schemaorgProperties), xasFacility (xasProperties), xasInstrument (xasProperties).
+Extends cdifProvActivity with XAS-specific provenance: an activity classified xas:analysisevent in schema:additionalType, XAS facility location, sample object, XAS instruments via schema:instrument, and XAS additional properties (edge_energy, calibration method, instrument configuration, installedOptions). Defines properties: @type, schema:startTime, schema:endTime, schema:instrument, schema:additionalProperty, schema:location, schema:object. Uses building blocks: cdifProvActivity (cdifDataType), xasSample (xasProperties), additionalProperty (schemaorgProperties), xasFacility (xasProperties), xasInstrument (xasProperties).
 
 [*Status*](http://www.opengis.net/def/status): Stable
 
@@ -15,11 +15,11 @@ Extends the [cdifProvActivity](../../cdifDataType/cdifProvActivity/) building bl
 
 ### Key features
 
-- **Activity typing** — requires `@type` of `xas:AnalysisEvent` to distinguish XAS analysis activities from generic provenance.
+- **Activity typing** — requires `schema:additionalType` to include `{"@id": "xas:analysisevent"}`, which distinguishes an XAS analysis activity from generic provenance.
 - **XAS facility location** — `schema:location` references an [xasFacility](../xasFacility/) describing the synchrotron or laboratory where the analysis was performed.
-- **Sample object** — `schema:object` references an [xasSample](../xasSample/) describing the sample being analyzed (following the Ocean Info Hub recommendation to use `schema:object` rather than `schema:mainEntity`).
-- **XAS-specific instruments** — `schema:instrument` items are [xasInstrument](../xasInstrument/) descriptions (or `{@id}` references), with hierarchical `hasPart` structure for beamline components (source, monochromator, detector).
-- **XAS additional properties** — `schema:additionalProperty` supports XAS-specific property IDs: `xas:edge_energy`, `calibration method`, `Instrument configuration`, and `xas:installedOptions`.
+- **Sample object** — `schema:object` references an [xasSample](../xasSample/) describing the sample being analyzed (following the Ocean Info Hub recommendation).
+- **XAS-specific instruments** — `schema:instrument` items are [xasInstrument](../xasInstrument/) descriptions (or `{@id}` references), each its own item told apart by `schema:additionalType`. Two are required: one classified as an NXinstrument (the beamline, with a `schema:name`) and one classified `xas:xraymonochromator` carrying the `xas:dspacing` property with a value.
+- **XAS additional properties** — `schema:additionalProperty` takes the base additionalProperty shape; the XAS property IDs for the activity (`xas:edgeenergy`, `xas:calibrationmethod`, `xas:experimentdocumentation`, `xas:installedoptions`) are listed in [xasOptional](../xasOptional/).
 
 ## Examples
 
@@ -1349,8 +1349,6 @@ allOf:
       $ref: '#/$defs/Sample'
       x-jsonld-id: http://schema.org/object
 $defs:
-  Identifier:
-    $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/schemaorgProperties/identifier/schema.yaml
   Sample:
     $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/xasProperties/xasSample/schema.yaml
   AdditionalProperty:
@@ -1369,7 +1367,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.xasProperties.xasGeneratedBy
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.0'
-  dateOfLastChange: '2026-12-16'
+  dateOfLastChange: '2026-12-17'
 
 ```
 
