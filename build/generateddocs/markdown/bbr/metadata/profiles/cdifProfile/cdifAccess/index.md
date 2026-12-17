@@ -38,6 +38,7 @@ values only.
   "@context": {
     "schema": "http://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
+    "dcat": "http://www.w3.org/ns/dcat#",
     "odrl": "http://www.w3.org/ns/odrl/2/",
     "ex": "https://example.org/",
     "cdifa1": "https://w3id.org/cdif/access/profile1/",
@@ -48,6 +49,17 @@ values only.
   ],
   "@id": "ex:dataset/3936",
   "schema:name": "Example restricted-access survey dataset",
+  "schema:identifier": [
+    {
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": "example.org",
+      "schema:value": "https://example.org/dataset/3936",
+      "schema:url": "https://example.org/dataset/3936"
+    }
+  ],
+  "schema:dateModified": "2026-11-25",
   "schema:conditionsOfAccess": [
     "Users located in the UK may download the data after assenting to the End User Licence.",
     {
@@ -55,7 +67,22 @@ values only.
     }
   ],
   "schema:subjectOf": {
+    "@id": "ex:dataset/3936/record",
+    "@type": [
+      "schema:Dataset"
+    ],
+    "schema:additionalType": [
+      {
+        "@id": "dcat:CatalogRecord"
+      }
+    ],
+    "schema:about": {
+      "@id": "ex:dataset/3936"
+    },
     "dcterms:conformsTo": [
+      {
+        "@id": "https://w3id.org/cdif/core/2.0"
+      },
       {
         "@id": "https://w3id.org/cdif/access/1.0"
       }
@@ -174,6 +201,7 @@ values only.
     {
       "schema": "http://schema.org/",
       "dcterms": "http://purl.org/dc/terms/",
+      "dcat": "http://www.w3.org/ns/dcat#",
       "odrl": "http://www.w3.org/ns/odrl/2/",
       "ex": "https://example.org/",
       "cdifa1": "https://w3id.org/cdif/access/profile1/",
@@ -185,6 +213,17 @@ values only.
   ],
   "@id": "ex:dataset/3936",
   "schema:name": "Example restricted-access survey dataset",
+  "schema:identifier": [
+    {
+      "@type": [
+        "schema:PropertyValue"
+      ],
+      "schema:propertyID": "example.org",
+      "schema:value": "https://example.org/dataset/3936",
+      "schema:url": "https://example.org/dataset/3936"
+    }
+  ],
+  "schema:dateModified": "2026-11-25",
   "schema:conditionsOfAccess": [
     "Users located in the UK may download the data after assenting to the End User Licence.",
     {
@@ -192,7 +231,22 @@ values only.
     }
   ],
   "schema:subjectOf": {
+    "@id": "ex:dataset/3936/record",
+    "@type": [
+      "schema:Dataset"
+    ],
+    "schema:additionalType": [
+      {
+        "@id": "dcat:CatalogRecord"
+      }
+    ],
+    "schema:about": {
+      "@id": "ex:dataset/3936"
+    },
     "dcterms:conformsTo": [
+      {
+        "@id": "https://w3id.org/cdif/core/2.0"
+      },
       {
         "@id": "https://w3id.org/cdif/access/1.0"
       }
@@ -300,6 +354,7 @@ values only.
 #### ttl
 ```ttl
 @prefix cdifa1: <https://w3id.org/cdif/access/profile1/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ex: <https://example.org/> .
 @prefix odrl: <http://www.w3.org/ns/odrl/2/> .
@@ -308,9 +363,20 @@ values only.
 <https://example.org/dataset/3936> a schema1:Dataset ;
     schema1:conditionsOfAccess <https://example.org/odrloffer/13adb49c-f641-4ac7-aa90-18651cc211ce>,
         "Users located in the UK may download the data after assenting to the End User Licence." ;
+    schema1:dateModified "2026-11-25" ;
     schema1:distribution <https://example.org/dataset/3936/distribution/csv> ;
+    schema1:identifier [ a schema1:PropertyValue ;
+            schema1:propertyID "example.org" ;
+            schema1:url "https://example.org/dataset/3936" ;
+            schema1:value "https://example.org/dataset/3936" ] ;
     schema1:name "Example restricted-access survey dataset" ;
-    schema1:subjectOf [ dcterms:conformsTo <https://w3id.org/cdif/access/1.0> ] .
+    schema1:subjectOf <https://example.org/dataset/3936/record> .
+
+<https://example.org/dataset/3936/record> a schema1:Dataset ;
+    dcterms:conformsTo <https://w3id.org/cdif/access/1.0>,
+        <https://w3id.org/cdif/core/2.0> ;
+    schema1:about <https://example.org/dataset/3936> ;
+    schema1:additionalType dcat:CatalogRecord .
 
 <https://example.org/odrloffer/13adb49c-f641-4ac7-aa90-18651cc211ce> a odrl:Offer ;
     odrl:assigner ex:repository ;
@@ -351,10 +417,9 @@ description: "Profile module for machine-actionable access and usage conditions,
   two places:\n- on a schema:distribution item, as odrl:hasPolicy: the preferred place,\n
   \ because distributions of one dataset can carry different conditions\n  (cdifbook
   data_access, \"Connecting CDIF and ODRL\"). The Offer may be\n  inline or an {@id}
-  reference.\n\n- on the Dataset, as an {@id} reference in schema:conditionsOfAccess
-  to\n  a policy published elsewhere. Only a reference: cdifCore types the\n  items
-  of that property as string, {@id} or a CreativeWork link, and an\n  inline Offer
-  matches none of them, so it would fail any composite that\n  includes cdifCore.\n\nThis
+  reference.\n\n- on the Dataset, in schema:conditionsOfAccess, as an inline ODRL
+  Offer\n  (cdifCore accepts one among that property's items) or an {@id}\n  reference
+  to an Offer described elsewhere in the record or published\n  elsewhere.\n\nThis
   module adds constraints only; it does not change cdifCore's schema:distribution
   anyOf [DataDownload, WebAPI]. Draft; OPEN QUESTIONS are marked \"OPEN:\"."
 type: object
@@ -419,9 +484,10 @@ properties:
             '@id':
               const: https://w3id.org/cdif/access/1.0
   schema:conditionsOfAccess:
-    description: Item shape comes from cdifCore. In a CDIF Access record, an {@id}
-      item here should be the uid of an ODRL Offer; JSON Schema cannot tell that reference
-      from any other (a SHACL rule would have to).
+    description: Item shape comes from cdifCore, which accepts an inline ODRL Offer
+      here. In a CDIF Access record, an {@id} item here should be the uid of an ODRL
+      Offer; JSON Schema cannot tell that reference from any other (a SHACL rule would
+      have to).
   schema:distribution:
     type: array
     items:
@@ -462,7 +528,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifAccess
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-16'
+  dateOfLastChange: '2026-12-17'
 
 ```
 

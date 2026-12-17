@@ -6545,7 +6545,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifCompositeProfile.xasDocument
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '1.2'
-  dateOfLastChange: '2026-12-16'
+  dateOfLastChange: '2026-12-17'
 
 ```
 
@@ -6564,10 +6564,13 @@ Links to the schema:
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
     "dcat": "http://www.w3.org/ns/dcat#",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "cdifa1": "cdif:access/profile1/",
     "cdif": "https://w3id.org/cdif/",
     "prov": "http://www.w3.org/ns/prov#",
     "ex": "https://example.org/",
-    "xsd": "http://www.w3.org/2001/XMLSchema#",
     "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
     "geosparql": "http://www.opengis.net/ont/geosparql#",
     "spdx": "http://spdx.org/rdf/terms#",

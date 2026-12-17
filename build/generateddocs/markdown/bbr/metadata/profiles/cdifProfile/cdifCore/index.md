@@ -1510,6 +1510,9 @@ properties:
       - description: a reference to a resource defining conditions of Access
         $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/cdifDataType/objectReference/schema.yaml
       - $ref: '#/$defs/Reference'
+      - description: an ODRL Offer stating the conditions as a machine-actionable
+          policy (CDIF Access)
+        $ref: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/annotated/bbr/metadata/odrlProperties/odrlOffer/schema.yaml
     x-jsonld-id: http://schema.org/conditionsOfAccess
   schema:license:
     description: 'legal statement of conditions for use and access; recommend using
@@ -1752,7 +1755,7 @@ x-bblocks-metadata:
   itemIdentifier: cdif.bbr.metadata.profiles.cdifProfile.cdifCore
   register: https://cross-domain-interoperability-framework.github.io/metadataBuildingBlocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-16'
+  dateOfLastChange: '2026-12-17'
 
 ```
 
@@ -1771,10 +1774,13 @@ Links to the schema:
     "skos": "http://www.w3.org/2004/02/skos/core#",
     "dcterms": "http://purl.org/dc/terms/",
     "dcat": "http://www.w3.org/ns/dcat#",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "cdifa1": "cdif:access/profile1/",
     "cdif": "https://w3id.org/cdif/",
     "prov": "http://www.w3.org/ns/prov#",
     "ex": "https://example.org/",
-    "xsd": "http://www.w3.org/2001/XMLSchema#",
     "@version": 1.1
   }
 }

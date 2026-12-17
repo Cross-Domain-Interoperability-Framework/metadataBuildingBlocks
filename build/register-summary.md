@@ -380,12 +380,6 @@ Profile module for packages: the resources that make up a dataset and where to r
 
 A schema:MonetaryGrant with the NIAID Data Discovery Portal's breakdown of an NIH project number into its parts. Extends the monetaryGrant block. Uses building blocks: monetaryGrant (schemaorgProperties).
 
-### `cdif.bbr.metadata.profiles.cdifProfile.cdifCore` — CDIF Core metadata
-
-**Type:** schema
-
-Core properties for CDIF metadata, applicable to any resource type. Required properties: @id, @type, schema:name, schema:identifier, schema:dateModified, schema:conditionsOfAccess or schema:license, schema:url or schema:distribution, schema:subjectOf. Optional core properties: schema:description, schema:additionalType, schema:sameAs, schema:version, schema:inLanguage, schema:datePublished, schema:relatedLink, schema:publishingPrinciples, schema:keywords, schema:creator, schema:contributor, schema:publisher, schema:provider, schema:funding, prov:wasGeneratedBy, prov:wasDerivedFrom. Uses building blocks: labeledLink, identifier, definedTerm, dataDownload, webAPI, person, organization, agentInRole, funder, generatedBy, derivedFrom, cdifCatalogRecord.
-
 ### `cdif.bbr.metadata.odrlProperties.odrlPolicy` — ODRL Policy
 
 **Type:** schema
@@ -422,12 +416,6 @@ XAS-specific instrument building block. Extends the instrument description build
 
 The properties NIAID Data Discovery Portal records add to a CDIF dataset, layered on cdifCore by the cdifNIAID profile: NIAID's nde: terms (species, topic category, portal date, ClinicalTrials.gov id, curator, samples, related resources) and cdifniaid: terms for names the portal uses that neither NIAID's schema nor Bioschemas declares. NIAID's additions to terms, grants, cited works, places and catalogs are in type-bound blocks it uses. Requires schema:includedInDataCatalog and a cdifNIAID conformsTo claim. Uses building blocks: niaidDefinedTerm, niaidMonetaryGrant, niaidCreativeWork, niaidPlace, niaidDataCatalog (niaidProperties), bioschemasSample (bioschemasProperties), objectReference (cdifDataType).
 
-### `cdif.bbr.metadata.profiles.cdifCompositeProfile.CoreDiscovery` — CDIF discovery metadata
-
-**Type:** schema
-
-CDIF Discovery profile composing cdifCore with discovery-oriented properties: measurement technique, variables measured, spatial and temporal coverage, quality measurements. Declares conformance to cdif/core/1.0/ and cdif/discovery/1.0/.
-
 ### `cdif.bbr.metadata.odrlProperties.odrlOffer` — ODRL Offer
 
 **Type:** schema
@@ -458,17 +446,17 @@ Defines the prov:wasGeneratedBy property for CDIF metadata records. Wraps the cd
 
 Extends cdifProvActivity with XAS-specific provenance: triple-typed activity (schema:Action + xas:analysisevent + prov:Activity), XAS facility location, sample object, XAS instruments via schema:instrument, and XAS additional properties (edge_energy, calibration method, instrument configuration, installedOptions). Defines properties: @type, schema:startTime, schema:endTime, schema:instrument, schema:additionalProperty, schema:location, schema:object. Uses building blocks: cdifProvActivity (cdifDataType), identifier (schemaorgProperties), xasSample (xasProperties), additionalProperty (schemaorgProperties), xasFacility (xasProperties), xasInstrument (xasProperties).
 
-### `cdif.bbr.metadata.profiles.cdifCompositeProfile.cdifNIAID` — CDIF NIAID profile
-
-**Type:** schema
-
-Document-level CDIF profile for dataset records from the NIAID Data Discovery Portal: composes cdifCore with niaidDataset. Records that also carry discovery content claim and are validated against cdifDiscovery separately. Conformance URI https://w3id.org/cdif/niaid/1.0.
-
 ### `cdif.bbr.metadata.profiles.cdifProfile.cdifAccess` — CDIF Access
 
 **Type:** schema
 
 Profile module for machine-actionable access and usage conditions expressed as ODRL Offer policies. Requires that the metadata record declare conformance to https://w3id.org/cdif/access/1.0 and carry at least one policy: inline or by {@id} reference as odrl:hasPolicy on a schema:distribution item, or as an {@id} reference in schema:conditionsOfAccess on the Dataset (only a reference there, because cdifCore's item shapes do not admit an inline Offer). Draft: the cdifa1 action vocabulary is not yet minted. Uses building blocks: odrlOffer (odrlProperties), objectReference (cdifDataType).
+
+### `cdif.bbr.metadata.profiles.cdifProfile.cdifCore` — CDIF Core metadata
+
+**Type:** schema
+
+Core properties for CDIF metadata, applicable to any resource type. Required properties: @id, @type, schema:name, schema:identifier, schema:dateModified, schema:conditionsOfAccess or schema:license, schema:url or schema:distribution, schema:subjectOf. Optional core properties: schema:description, schema:additionalType, schema:sameAs, schema:version, schema:inLanguage, schema:datePublished, schema:relatedLink, schema:publishingPrinciples, schema:keywords, schema:creator, schema:contributor, schema:publisher, schema:provider, schema:funding, prov:wasGeneratedBy, prov:wasDerivedFrom. Uses building blocks: labeledLink, identifier, definedTerm, dataDownload, webAPI, person, organization, agentInRole, funder, generatedBy, derivedFrom, cdifCatalogRecord.
 
 ### `cdif.bbr.metadata.cdifDataType.cdifDescriptorVariable` — DDI-CDI Descriptor Variable
 
@@ -476,17 +464,29 @@ Profile module for machine-actionable access and usage conditions expressed as O
 
 Variable that records values of multiple variables in the context of a data structure.
 
+### `cdif.bbr.metadata.xasProperties.xasCore` — XAS Core metadata properties
+
+**Type:** schema
+
+Required XAS metadata constraints layered on cdifCore (composed once by the xasDocument profile). Requires schema:Dataset in @type (schema:Product optional -- no root-level property depends on it), a required prov:wasGeneratedBy containing at least one analysis activity whose schema:instrument carries the instruments (NXsource and NXmonochromator with required type/probe/d_spacing/reflection), an XDI- or NeXus-conformant schema:distribution, required XAS measurementTechnique DefinedTerms, and the schema:object material sample. Defines properties: @type, schema:subjectOf, prov:wasGeneratedBy, schema:distribution, schema:measurementTechnique, schema:variableMeasured. Uses building blocks: cdifProvActivity (cdifDataType), definedTerm (schemaorgProperties), additionalProperty (schemaorgProperties), dataDownload (schemaorgProperties), xasSample (xasProperties).
+
+### `cdif.bbr.metadata.profiles.cdifCompositeProfile.CoreDiscovery` — CDIF discovery metadata
+
+**Type:** schema
+
+CDIF Discovery profile composing cdifCore with discovery-oriented properties: measurement technique, variables measured, spatial and temporal coverage, quality measurements. Declares conformance to cdif/core/1.0/ and cdif/discovery/1.0/.
+
 ### `cdif.bbr.metadata.profiles.cdifCompositeProfile.DiscoveryDataDescription` — CDIF discovery and data description metadata
 
 **Type:** schema
 
 Schema extends data discovery with properties to desribe data structures for tabular and structured (grid, datacube, hierarchialc) datasets
 
-### `cdif.bbr.metadata.xasProperties.xasCore` — XAS Core metadata properties
+### `cdif.bbr.metadata.profiles.cdifCompositeProfile.cdifNIAID` — CDIF NIAID profile
 
 **Type:** schema
 
-Required XAS metadata constraints layered on cdifCore (composed once by the xasDocument profile). Requires schema:Dataset in @type (schema:Product optional -- no root-level property depends on it), a required prov:wasGeneratedBy containing at least one analysis activity whose schema:instrument carries the instruments (NXsource and NXmonochromator with required type/probe/d_spacing/reflection), an XDI- or NeXus-conformant schema:distribution, required XAS measurementTechnique DefinedTerms, and the schema:object material sample. Defines properties: @type, schema:subjectOf, prov:wasGeneratedBy, schema:distribution, schema:measurementTechnique, schema:variableMeasured. Uses building blocks: cdifProvActivity (cdifDataType), definedTerm (schemaorgProperties), additionalProperty (schemaorgProperties), dataDownload (schemaorgProperties), xasSample (xasProperties).
+Document-level CDIF profile for dataset records from the NIAID Data Discovery Portal: composes cdifCore with niaidDataset. Records that also carry discovery content claim and are validated against cdifDiscovery separately. Conformance URI https://w3id.org/cdif/niaid/1.0.
 
 ### `cdif.bbr.metadata.cdifDataType.cdifDataStructureComponent` — CDIF Data Structure Component
 
