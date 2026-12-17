@@ -20,5 +20,5 @@ Document-level CDIF profile for X-ray Absorption Spectroscopy datasets.
 ## Release
 
 Release artifacts (resolved schema, aggregated SHACL, implementation guide,
-frame, examples) are built into the `cdifxasRelease` branch of the
+frame, examples) are in the `release/` folder of the
 [XAS-CDIF](https://github.com/smrgeoinfo/XAS-CDIF) repository.
