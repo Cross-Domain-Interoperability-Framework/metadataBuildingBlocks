@@ -9,7 +9,7 @@ For example, in a long-format vitals table:
 | P001 | systolic_bp | 132 |
 | P001 | heart_rate | 78 |
 
-`measure_name` is the descriptor column; the values it takes (`systolic_bp`, `heart_rate`) are descriptor codes that name the conceptual RepresentedVariables they identify.
+`measure_name` is the descriptor column; the values it takes (`systolic_bp`, `heart_rate`) are descriptor codes that name the variables they identify.
 
 ## Structure
 
@@ -22,12 +22,12 @@ A `cdi:DescriptorVariable` carries:
 | `cdif:hasValuesFrom` | **required** | A `cdi:DescriptorValueDomain` enumerating the descriptor codes (see below). |
 | `schema:name` | **required** | One plain string. CDIF flattens DDI-CDI's `dt-ObjectName` wrapper. |
 
-The **`cdi:DescriptorValueDomain`** has a required `cdif:takesValuesFrom` array of descriptor entries. Each entry pairs:
+The **`cdi:DescriptorValueDomain`** has a required `cdif:takesValuesFrom` array of descriptor entries. Each entry is a node typed **`cdif:DescriptorValueEntry`** (`@type` required, `@id` optional) that pairs:
 
 - `cdif:value` — the code as it appears in the descriptor column (e.g. `"systolic_bp"`).
-- `cdif:isDefinedBy` — an inline `cdifRepresentedVariable` or `@id`-reference to one declared elsewhere in the document, identifying the conceptual variable the code names.
+- `cdif:isDefinedBy` — an `@id` reference to the `cdi:InstanceVariable` or `cdi:RepresentedVariable` the code names. Reference only: the variable is defined in the dataset's `schema:variableMeasured`, never inline in the entry. SHACL checks that the reference resolves to one of those two classes.
 
-This is the controlled-vocabulary descriptor pattern: strings in the descriptor column map to RepresentedVariables (the conceptual definitions of the variables those codes name). No SKOS Concept indirection.
+This is the controlled-vocabulary descriptor pattern: strings in the descriptor column map to the variables those codes name. No SKOS Concept indirection.
 
 ## Use in DataStructure
 
@@ -35,4 +35,4 @@ A `cdi:VariableDescriptorComponent` (in [cdifDataStructureComponent](../cdifData
 
 ## Dependencies
 
-- [cdifRepresentedVariable](../cdifRepresentedVariable/) — target of `cdif:isDefinedBy` in each descriptor entry.
+- [objectReference](../objectReference/) — the `@id` reference form of `cdif:isDefinedBy` in each descriptor entry.

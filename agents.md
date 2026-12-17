@@ -755,6 +755,8 @@ $defs:
 
    **A class definition that declares `@type` also requires it.** `contains` is checked only when `@type` is present, so a class whose `required` omits `@type` accepts an untyped node and never applies its type constraint. `required: ['@type']` sits beside the `properties` that declare it, or in an `allOf` member of the same node. This covers inline classes inside a property (an action's `schema:target`, a catalog record's `schema:includedInDataCatalog`) and each `cdif:hasPhysicalMapping` item, which is typed `cdif:PhysicalMapping`, `cdif:TextMapping` or `cdif:LocatorMapping`. Not covered: a sealed `{@id}` reference; a typeless attribute mixin (`cdifTabularTextDataSet`, `cdifStructuredDataSet`, `bioschemasSample`), whose type token is on the composing node; a JSON-LD value object (`geosparql:asWKT`), whose `@type` names a datatype; and ODRL rules and constraints (`odrlRule`, `odrlConstraint`), which ODRL leaves untyped and SHACL selects by the property that holds them.
 
+   **A class definition that declares `@type` also declares `@id`**, as an optional string, so every node in a record's graph can carry an identifier as well as a type. A descriptor value entry (`cdif:DescriptorValueEntry`, each item of `cdif:takesValuesFrom` on a `cdi:DescriptorValueDomain`) and a statistic (`cdi:Statistic`, each item of `cdif:statistic`) are typed nodes like any other: `@type` required, `@id` optional. An entry's `cdif:isDefinedBy` is an `objectReference` and nothing else: the variable it names is defined in the dataset's `schema:variableMeasured`, and `cdifd:cdifDescriptorValueEntryTargetShape` checks that the reference resolves to a `cdi:InstanceVariable` or `cdi:RepresentedVariable`. Framing embeds the referenced variable there, so `REFERENCE_ONLY_KEYS` in `CDIF/validation`'s `FrameAndValidate.py` has to list `cdif:isDefinedBy`.
+
 2. **Always reference `schema.yaml`, never standalone `.json` files.** The postprocess tool resolves `$ref` to GitHub Pages URLs. References to `.json` files cause 404 errors because only `schema.yaml` files are published to GitHub Pages.
 
    ```yaml
@@ -802,7 +804,7 @@ $defs:
 ### Negative tests (`tests/*-fail.json`)
 
 A negative case is a record that must **not** validate: a valid example of the block with one
-deliberate defect. 254 cases across 80 of 85 blocks.
+deliberate defect. 257 cases across 80 of 85 blocks.
 
 **They are not referenced from `examples.yaml`, by design.** The OGC postprocessor discovers any
 file in a block's `tests/` directory and treats one whose name ends `-fail` as required to fail
@@ -1411,7 +1413,7 @@ an error whose path ends `@type`, a message that prints the whole instance (an `
 contains every token in the document), and "is not of type 'array'". A match in the error
 **path** is the strong evidence. It is the CI gate in `check-examples.yml`, which also fails on
 a `SKIP` (a case with no `resolvedSchema.json`, or not JSON), since a skipped case would
-otherwise pass. Expected: **254 of 254 `ok`, 0 byte-identical.**
+otherwise pass. Expected: **257 of 257 `ok`, 0 byte-identical.**
 
 ## cross_check_fail_cases.py
 
