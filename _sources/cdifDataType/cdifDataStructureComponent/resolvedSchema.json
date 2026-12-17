@@ -21,6 +21,10 @@
                 "const": "cdi:IdentifierComponent"
               },
               "minItems": 1
+            },
+            "@id": {
+              "type": "string",
+              "description": "Identifier for this node"
             }
           },
           "required": [
@@ -48,6 +52,10 @@
                 "const": "cdi:MeasureComponent"
               },
               "minItems": 1
+            },
+            "@id": {
+              "type": "string",
+              "description": "Identifier for this node"
             },
             "schema:name": {
               "type": "string",
@@ -79,6 +87,10 @@
               },
               "minItems": 1
             },
+            "@id": {
+              "type": "string",
+              "description": "Identifier for this node"
+            },
             "cdif:qualifies": {
               "type": "array",
               "description": "The data structure components whose observations this attribute qualifies. Any component except another AttributeComponent, inline or by @id reference. Within a structure this governs; an InstanceVariable's own cdif:qualifies is for Data Description records with no structure, and should agree with it.",
@@ -102,6 +114,10 @@
                               "const": "cdi:IdentifierComponent"
                             },
                             "minItems": 1
+                          },
+                          "@id": {
+                            "type": "string",
+                            "description": "Identifier for this node"
                           }
                         },
                         "required": [
@@ -129,6 +145,10 @@
                               "const": "cdi:MeasureComponent"
                             },
                             "minItems": 1
+                          },
+                          "@id": {
+                            "type": "string",
+                            "description": "Identifier for this node"
                           },
                           "schema:name": {
                             "type": "string",
@@ -159,6 +179,10 @@
                               "const": "cdi:DimensionComponent"
                             },
                             "minItems": 1
+                          },
+                          "@id": {
+                            "type": "string",
+                            "description": "Identifier for this node"
                           },
                           "cdif:categoricalAdditivity": {
                             "type": "boolean",
@@ -191,6 +215,10 @@
                               "const": "cdi:VariableValueComponent"
                             },
                             "minItems": 1
+                          },
+                          "@id": {
+                            "type": "string",
+                            "description": "Identifier for this node"
                           }
                         },
                         "required": [
@@ -217,6 +245,10 @@
                               "const": "cdi:VariableDescriptorComponent"
                             },
                             "minItems": 1
+                          },
+                          "@id": {
+                            "type": "string",
+                            "description": "Identifier for this node"
                           },
                           "cdif:isDefinedByDescriptorVariable": {
                             "title": "DDI-CDI Descriptor Variable",
@@ -257,10 +289,25 @@
                                   },
                                   "cdif:takesValuesFrom": {
                                     "type": "array",
-                                    "description": "Ordered list of descriptor entries. Each entry has a cdif:value (the code as it appears in the descriptor column) and a cdif:isDefinedBy pointer to the RepresentedVariable that the code names.",
+                                    "description": "Ordered list of descriptor entries, each a cdif:DescriptorValueEntry.",
                                     "items": {
                                       "type": "object",
+                                      "description": "One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and the RepresentedVariable that the code names (cdif:isDefinedBy).",
                                       "properties": {
+                                        "@type": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          },
+                                          "contains": {
+                                            "const": "cdif:DescriptorValueEntry"
+                                          },
+                                          "minItems": 1
+                                        },
+                                        "@id": {
+                                          "type": "string",
+                                          "description": "Identifier for this DescriptorValueEntry node"
+                                        },
                                         "cdif:value": {
                                           "type": "string",
                                           "description": "The code value as it appears in the descriptor column."
@@ -763,6 +810,7 @@
                                         }
                                       },
                                       "required": [
+                                        "@type",
                                         "cdif:value",
                                         "cdif:isDefinedBy"
                                       ]
@@ -833,6 +881,10 @@
               },
               "minItems": 1
             },
+            "@id": {
+              "type": "string",
+              "description": "Identifier for this node"
+            },
             "cdif:categoricalAdditivity": {
               "type": "boolean",
               "default": false,
@@ -864,6 +916,10 @@
                 "const": "cdi:VariableValueComponent"
               },
               "minItems": 1
+            },
+            "@id": {
+              "type": "string",
+              "description": "Identifier for this node"
             }
           },
           "required": [
@@ -890,6 +946,10 @@
                 "const": "cdi:VariableDescriptorComponent"
               },
               "minItems": 1
+            },
+            "@id": {
+              "type": "string",
+              "description": "Identifier for this node"
             },
             "cdif:isDefinedByDescriptorVariable": {
               "title": "DDI-CDI Descriptor Variable",
@@ -930,10 +990,25 @@
                     },
                     "cdif:takesValuesFrom": {
                       "type": "array",
-                      "description": "Ordered list of descriptor entries. Each entry has a cdif:value (the code as it appears in the descriptor column) and a cdif:isDefinedBy pointer to the RepresentedVariable that the code names.",
+                      "description": "Ordered list of descriptor entries, each a cdif:DescriptorValueEntry.",
                       "items": {
                         "type": "object",
+                        "description": "One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and the RepresentedVariable that the code names (cdif:isDefinedBy).",
                         "properties": {
+                          "@type": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "contains": {
+                              "const": "cdif:DescriptorValueEntry"
+                            },
+                            "minItems": 1
+                          },
+                          "@id": {
+                            "type": "string",
+                            "description": "Identifier for this DescriptorValueEntry node"
+                          },
                           "cdif:value": {
                             "type": "string",
                             "description": "The code value as it appears in the descriptor column."
@@ -1436,6 +1511,7 @@
                           }
                         },
                         "required": [
+                          "@type",
                           "cdif:value",
                           "cdif:isDefinedBy"
                         ]
@@ -1528,6 +1604,10 @@
           },
           "minItems": 1
         },
+        "@id": {
+          "type": "string",
+          "description": "Identifier for this node"
+        },
         "schema:name": {
           "type": "string",
           "description": "text label for the term that is useful to human user"
@@ -1610,6 +1690,10 @@
           },
           "minItems": 1
         },
+        "@id": {
+          "type": "string",
+          "description": "Identifier for this node"
+        },
         "schema:propertyID": {
           "anyOf": [
             {
@@ -1671,6 +1755,10 @@
           "contains": {
             "const": "schema:CreativeWork"
           }
+        },
+        "@id": {
+          "type": "string",
+          "description": "Identifier for this node"
         },
         "schema:name": {
           "type": "string"
@@ -2370,6 +2458,10 @@
                     "const": "cdi:InstanceVariable"
                   }
                 },
+                "@id": {
+                  "type": "string",
+                  "description": "Identifier for this node"
+                },
                 "cdif:physicalDataType": {
                   "$ref": "#/$defs/cdifConceptOrTermOrString",
                   "description": "identifier or name for the data type concept. Optional, but recommended."
@@ -2471,7 +2563,7 @@
                             "anyOf": [
                               {
                                 "title": "Statistics",
-                                "description": "A named bundle of one or more Statistic value objects for an instance variable, optionally weighted. A per-category result is a CategoryStatistics, a sibling of this node in the same StatisticsCollection, not a property of it.",
+                                "description": "A named bundle of one or more Statistic nodes for an instance variable, optionally weighted. A per-category result is a CategoryStatistics, a sibling of this node in the same StatisticsCollection, not a property of it.",
                                 "type": "object",
                                 "properties": {
                                   "@id": {
@@ -2494,12 +2586,26 @@
                                   },
                                   "cdif:statistic": {
                                     "type": "array",
-                                    "description": "Ordered list of Statistic value objects carried by this bundle. Order is significant — consumers MAY rely on array position.",
+                                    "description": "Ordered list of Statistic nodes carried by this bundle. Order is significant — consumers MAY rely on array position.",
                                     "items": {
                                       "title": "Statistic",
-                                      "description": "DDI-CDI Statistic dataType — a single computed value (mean, count, median, etc.). A value object with no identity; appears inline inside a cdif:statistic array.",
+                                      "description": "DDI-CDI Statistic — a single computed value (mean, count, median, etc.). Appears inline inside a cdif:statistic array.",
                                       "type": "object",
                                       "properties": {
+                                        "@type": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          },
+                                          "contains": {
+                                            "const": "cdi:Statistic"
+                                          },
+                                          "minItems": 1
+                                        },
+                                        "@id": {
+                                          "type": "string",
+                                          "description": "Identifier for this Statistic node"
+                                        },
                                         "cdif:computationBase": {
                                           "type": "string",
                                           "enum": [
@@ -2522,7 +2628,10 @@
                                           "type": "string",
                                           "description": "The type of numeric value carried in cdif:content — decimal, float, or double."
                                         }
-                                      }
+                                      },
+                                      "required": [
+                                        "@type"
+                                      ]
                                     },
                                     "minItems": 1
                                   },
@@ -2576,12 +2685,26 @@
                                   },
                                   "cdif:statistic": {
                                     "type": "array",
-                                    "description": "Per-category Statistic value objects.",
+                                    "description": "Per-category Statistic nodes.",
                                     "items": {
                                       "title": "Statistic",
-                                      "description": "DDI-CDI Statistic dataType — a single computed value (mean, count, median, etc.). A value object with no identity; appears inline inside a cdif:statistic array.",
+                                      "description": "DDI-CDI Statistic — a single computed value (mean, count, median, etc.). Appears inline inside a cdif:statistic array.",
                                       "type": "object",
                                       "properties": {
+                                        "@type": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "string"
+                                          },
+                                          "contains": {
+                                            "const": "cdi:Statistic"
+                                          },
+                                          "minItems": 1
+                                        },
+                                        "@id": {
+                                          "type": "string",
+                                          "description": "Identifier for this Statistic node"
+                                        },
                                         "cdif:computationBase": {
                                           "type": "string",
                                           "enum": [
@@ -2604,7 +2727,10 @@
                                           "type": "string",
                                           "description": "The type of numeric value carried in cdif:content — decimal, float, or double."
                                         }
-                                      }
+                                      },
+                                      "required": [
+                                        "@type"
+                                      ]
                                     },
                                     "minItems": 1
                                   },
@@ -3288,6 +3414,10 @@
                   },
                   "minItems": 1
                 },
+                "@id": {
+                  "type": "string",
+                  "description": "Identifier for this node"
+                },
                 "schema:propertyID": {
                   "anyOf": [
                     {
@@ -3410,6 +3540,10 @@
                               "const": "schema:ContactPoint"
                             },
                             "minItems": 1
+                          },
+                          "@id": {
+                            "type": "string",
+                            "description": "Identifier for this node"
                           },
                           "schema:email": {
                             "type": "string",
@@ -3565,6 +3699,10 @@
                                   "const": "schema:ContactPoint"
                                 },
                                 "minItems": 1
+                              },
+                              "@id": {
+                                "type": "string",
+                                "description": "Identifier for this node"
                               },
                               "schema:email": {
                                 "type": "string",

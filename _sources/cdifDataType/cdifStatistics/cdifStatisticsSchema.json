@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "title": "CDIF Statistics",
-    "description": "CDIF profile of the DDI-CDI Statistics / CategoryStatistics / StatisticsCollection classes (2026-03 model). A Statistics node carries one or more Statistic value objects; a CategoryStatistics is a Statistics for one category, with every Statistics property plus cdif:for; a StatisticsCollection groups Statistics and CategoryStatistics nodes. The root validates any of the three. CDIF divergences from canonical DDI-CDI: properties valued by InternationalString / LabelForDisplay / ObjectName are simplified to plain strings and carried under the cdif: namespace (cdif:descriptiveText, cdif:definition, cdif:displayLabel; a name is schema:name); the polymorphic cdi:has association from a StatisticsCollection is carried as cdif:hasStatistics; cdif:appliesTo and cdif:indexedBy are CDIF additions (not present in the canonical model) that link statistics to the InstanceVariable(s) they describe.",
+    "description": "CDIF profile of the DDI-CDI Statistics / CategoryStatistics / StatisticsCollection classes (2026-03 model). A Statistics node carries one or more Statistic nodes; a CategoryStatistics is a Statistics for one category, with every Statistics property plus cdif:for; a StatisticsCollection groups Statistics and CategoryStatistics nodes. The root validates any of the three. CDIF divergences from canonical DDI-CDI: properties valued by InternationalString / LabelForDisplay / ObjectName are simplified to plain strings and carried under the cdif: namespace (cdif:descriptiveText, cdif:definition, cdif:displayLabel; a name is schema:name); the polymorphic cdi:has association from a StatisticsCollection is carried as cdif:hasStatistics; cdif:appliesTo and cdif:indexedBy are CDIF additions (not present in the canonical model) that link statistics to the InstanceVariable(s) they describe.",
     "type": "object",
     "anyOf": [
         {
@@ -23,9 +23,23 @@
         },
         "Statistic": {
             "title": "Statistic",
-            "description": "DDI-CDI Statistic dataType — a single computed value (mean, count, median, etc.). A value object with no identity; appears inline inside a cdif:statistic array.",
+            "description": "DDI-CDI Statistic — a single computed value (mean, count, median, etc.). Appears inline inside a cdif:statistic array.",
             "type": "object",
             "properties": {
+                "@type": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "contains": {
+                        "const": "cdi:Statistic"
+                    },
+                    "minItems": 1
+                },
+                "@id": {
+                    "type": "string",
+                    "description": "Identifier for this Statistic node"
+                },
                 "cdif:computationBase": {
                     "type": "string",
                     "enum": [
@@ -48,11 +62,14 @@
                     "type": "string",
                     "description": "The type of numeric value carried in cdif:content — decimal, float, or double."
                 }
-            }
+            },
+            "required": [
+                "@type"
+            ]
         },
         "Statistics": {
             "title": "Statistics",
-            "description": "A named bundle of one or more Statistic value objects for an instance variable, optionally weighted. A per-category result is a CategoryStatistics, a sibling of this node in the same StatisticsCollection, not a property of it.",
+            "description": "A named bundle of one or more Statistic nodes for an instance variable, optionally weighted. A per-category result is a CategoryStatistics, a sibling of this node in the same StatisticsCollection, not a property of it.",
             "type": "object",
             "properties": {
                 "@id": {
@@ -75,7 +92,7 @@
                 },
                 "cdif:statistic": {
                     "type": "array",
-                    "description": "Ordered list of Statistic value objects carried by this bundle. Order is significant — consumers MAY rely on array position.",
+                    "description": "Ordered list of Statistic nodes carried by this bundle. Order is significant — consumers MAY rely on array position.",
                     "items": {
                         "$ref": "#/$defs/Statistic"
                     },
@@ -131,7 +148,7 @@
                 },
                 "cdif:statistic": {
                     "type": "array",
-                    "description": "Per-category Statistic value objects.",
+                    "description": "Per-category Statistic nodes.",
                     "items": {
                         "$ref": "#/$defs/Statistic"
                     },

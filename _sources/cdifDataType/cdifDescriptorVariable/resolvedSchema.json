@@ -38,10 +38,25 @@
         },
         "cdif:takesValuesFrom": {
           "type": "array",
-          "description": "Ordered list of descriptor entries. Each entry has a cdif:value (the code as it appears in the descriptor column) and a cdif:isDefinedBy pointer to the RepresentedVariable that the code names.",
+          "description": "Ordered list of descriptor entries, each a cdif:DescriptorValueEntry.",
           "items": {
             "type": "object",
+            "description": "One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and the RepresentedVariable that the code names (cdif:isDefinedBy).",
             "properties": {
+              "@type": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "contains": {
+                  "const": "cdif:DescriptorValueEntry"
+                },
+                "minItems": 1
+              },
+              "@id": {
+                "type": "string",
+                "description": "Identifier for this DescriptorValueEntry node"
+              },
               "cdif:value": {
                 "type": "string",
                 "description": "The code value as it appears in the descriptor column."
@@ -171,6 +186,10 @@
                                                             "const": "schema:PropertyValue"
                                                           },
                                                           "minItems": 1
+                                                        },
+                                                        "@id": {
+                                                          "type": "string",
+                                                          "description": "Identifier for this node"
                                                         },
                                                         "schema:propertyID": {
                                                           "anyOf": [
@@ -719,6 +738,10 @@
                                                           "const": "schema:PropertyValue"
                                                         },
                                                         "minItems": 1
+                                                      },
+                                                      "@id": {
+                                                        "type": "string",
+                                                        "description": "Identifier for this node"
                                                       },
                                                       "schema:propertyID": {
                                                         "anyOf": [
@@ -1322,6 +1345,7 @@
               }
             },
             "required": [
+              "@type",
               "cdif:value",
               "cdif:isDefinedBy"
             ]
@@ -1372,6 +1396,10 @@
                     "const": "schema:DefinedTerm"
                   },
                   "minItems": 1
+                },
+                "@id": {
+                  "type": "string",
+                  "description": "Identifier for this node"
                 },
                 "schema:name": {
                   "type": "string",
@@ -1477,6 +1505,10 @@
           },
           "minItems": 1
         },
+        "@id": {
+          "type": "string",
+          "description": "Identifier for this node"
+        },
         "schema:propertyID": {
           "anyOf": [
             {
@@ -1538,6 +1570,10 @@
           "contains": {
             "const": "schema:CreativeWork"
           }
+        },
+        "@id": {
+          "type": "string",
+          "description": "Identifier for this node"
         },
         "schema:name": {
           "type": "string"
@@ -1644,6 +1680,10 @@
                       "const": "schema:DefinedTerm"
                     },
                     "minItems": 1
+                  },
+                  "@id": {
+                    "type": "string",
+                    "description": "Identifier for this node"
                   },
                   "schema:name": {
                     "type": "string",
@@ -2305,6 +2345,10 @@
                     "const": "schema:ContactPoint"
                   },
                   "minItems": 1
+                },
+                "@id": {
+                  "type": "string",
+                  "description": "Identifier for this node"
                 },
                 "schema:email": {
                   "type": "string",
