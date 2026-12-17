@@ -1400,6 +1400,8 @@ properties:
         const: https://w3id.org/cdif/
       wd:
         const: https://www.wikidata.org/entity/
+      cdifa1:
+        const: https://w3id.org/cdif/access/profile1/
     required:
     - schema
     - dcterms
