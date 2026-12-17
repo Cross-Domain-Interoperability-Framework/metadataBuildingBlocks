@@ -12,11 +12,10 @@ description: >-
     (cdifbook data_access, "Connecting CDIF and ODRL"). The Offer may be
     inline or an {@id} reference.
 
-  - on the Dataset, as an {@id} reference in schema:conditionsOfAccess to
-    a policy published elsewhere. Only a reference: cdifCore types the
-    items of that property as string, {@id} or a CreativeWork link, and an
-    inline Offer matches none of them, so it would fail any composite that
-    includes cdifCore.
+  - on the Dataset, in schema:conditionsOfAccess, as an inline ODRL Offer
+    (cdifCore accepts one among that property's items) or an {@id}
+    reference to an Offer described elsewhere in the record or published
+    elsewhere.
 
   This module adds constraints only; it does not change cdifCore's
   schema:distribution anyOf [DataDownload, WebAPI]. Draft; OPEN QUESTIONS
@@ -85,9 +84,10 @@ properties:
               const: 'https://w3id.org/cdif/access/1.0'
   'schema:conditionsOfAccess':
     description: >-
-      Item shape comes from cdifCore. In a CDIF Access record, an {@id}
-      item here should be the uid of an ODRL Offer; JSON Schema cannot tell
-      that reference from any other (a SHACL rule would have to).
+      Item shape comes from cdifCore, which accepts an inline ODRL Offer
+      here. In a CDIF Access record, an {@id} item here should be the uid of
+      an ODRL Offer; JSON Schema cannot tell that reference from any other
+      (a SHACL rule would have to).
   'schema:distribution':
     type: array
     items:
