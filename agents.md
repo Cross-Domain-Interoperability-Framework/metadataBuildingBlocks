@@ -615,7 +615,7 @@ compose the data-description profile and describe no variables, and demanding th
 `data_description/2.0` declaration from it asserts a description it does not carry.
 
 Since `allOf` is conjunctive, a downstream profile can only add constraints, so the condition has
-to be in the module. Every other module's JSON Schema pins unconditionally (the conditions in the table above are those of the SHACL shapes): composing the module *is* the declaration.
+to be in the module. Every other module's JSON Schema pins its own URI on every dataset record (the conditions in the table above are those of the SHACL shapes): composing the module *is* the declaration. `cdifDataStructure` branches on the root: a record whose root is itself a data structure carries no pin, and a dataset record with a distribution that carries `schema:hasPart` must declare `manifest/2.0` as well as `data_structure/2.0`.
 
 **`xasOptional` pins nothing.** It is the only module that makes no conformance claim.
 It declares no `required` at all, so conformance to it would be satisfied vacuously by any
