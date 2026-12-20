@@ -38,6 +38,22 @@ A `WebAPI` distribution needs `schema:serviceType`, `schema:termsOfService` and 
 `schema:potentialAction` with a name and a target. A member dataset needs no catalog record and no
 `schema:dateModified`; SHACL recommends a description, creator and keywords for it.
 
+### An empty parts list is not a parts list
+
+`schema:hasPart` must hold at least one part, in both positions. That is a
+**reconciliation, not a new rule**: SHACL's `CDIFCollectionDownloadHasPartShape` already put
+`sh:minCount 1` on a bundle's parts, and an empty JSON array yields no triples, so SHACL
+rejected `"schema:hasPart": []` while JSON Schema's `then: required: [schema:hasPart]`
+accepted it — the key was present. Which answer a record got depended on which validator
+ran.
+
+The dataset root had the mirror of the same disagreement, with the conditional running the
+other way: an empty array fired `if required hasPart then @type contains schema:Collection`,
+demanding a Collection type of a collection with no members, while `CDIFCollectionTypeShape`
+— selected by `?this schema:hasPart ?child` — was never targeted, for want of a child. Both
+close the same way, because an empty parts list asserts nothing. `tests/non-empty-fail.json`
+pins it.
+
 ### Nested containers and file sets
 
 An archive member may itself be a container, and `schema:hasPart` recurses to say so: a

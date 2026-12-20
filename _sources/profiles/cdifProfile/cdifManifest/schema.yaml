@@ -205,6 +205,7 @@ $defs:
       minLength: 1
   resourcePartArray:
     type: array
+    minItems: 1
     description: >-
       Array of the resources that make up a package. Each part is
       independently retrievable, so unlike an archive part it may carry
@@ -424,6 +425,19 @@ $defs:
             $ref: '#/$defs/resourcePartArray'
   archivePartArray:
     type: array
+    minItems: 1
+    # minItems is what makes the two validation layers agree. SHACL's
+    # CDIFCollectionDownloadHasPartShape puts sh:minCount 1 on a bundle's parts, and an
+    # empty JSON array yields NO triples, so SHACL rejects it -- while JSON Schema's
+    # `then: required: [schema:hasPart]` is satisfied by the key being PRESENT, empty or
+    # not. One layer rejected `"schema:hasPart": []` and the other accepted it, which is
+    # worse than either answer: which one a record met depended on which validator ran.
+    # The mirror case is the dataset root, where the conditional runs the other way: an
+    # empty array fired `if required hasPart then @type contains schema:Collection`,
+    # demanding a Collection type for a collection with no members, while
+    # CDIFCollectionTypeShape -- selected by `?this schema:hasPart ?child` -- was not
+    # targeted at all for want of a child. Both disagreements close the same way: an
+    # empty parts list asserts nothing, so it is not a valid parts list anywhere.
     description: >-
       Array describing the files contained in the archive. Each item
       represents a component file that is part of the archive and is not
