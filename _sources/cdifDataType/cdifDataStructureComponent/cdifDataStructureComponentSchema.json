@@ -220,7 +220,12 @@
                         },
                         "cdif:dimensionIncrement": {
                             "type": "number",
-                            "description": "Constant spacing between successive positions along this dimension. Must accompany cdif:dimensionOffset."
+                            "description": "Constant spacing between successive positions along this dimension. Must accompany cdif:dimensionOffset and cdif:dimensionSize."
+                        },
+                        "cdif:dimensionSize": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "description": "Number of positions along this dimension. Required with cdif:dimensionOffset and cdif:dimensionIncrement, which give the spacing but not how far the dimension runs; without it the coordinates cannot be reconstructed. May also stand alone, to state a dimension's extent where no coordinates are given. Not used with cdif:dimensionValues, where the count is the length of that array and a second statement of it could contradict."
                         }
                     },
                     "required": [
@@ -229,16 +234,28 @@
                     ],
                     "dependentRequired": {
                         "cdif:dimensionOffset": [
-                            "cdif:dimensionIncrement"
+                            "cdif:dimensionIncrement",
+                            "cdif:dimensionSize"
                         ],
                         "cdif:dimensionIncrement": [
-                            "cdif:dimensionOffset"
+                            "cdif:dimensionOffset",
+                            "cdif:dimensionSize"
                         ]
                     },
                     "not": {
-                        "required": [
-                            "cdif:dimensionValues",
-                            "cdif:dimensionOffset"
+                        "anyOf": [
+                            {
+                                "required": [
+                                    "cdif:dimensionValues",
+                                    "cdif:dimensionOffset"
+                                ]
+                            },
+                            {
+                                "required": [
+                                    "cdif:dimensionValues",
+                                    "cdif:dimensionSize"
+                                ]
+                            }
                         ]
                     }
                 }
