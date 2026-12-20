@@ -1511,12 +1511,59 @@
               "type": "boolean",
               "default": false,
               "description": "Indicates whether categories at a specific level can be combined to provide the value for their shared parent category. Value is True if categories can be added together (collapsed) to create higher-level categories. An example would be age categories: five-year age categories can be collapsed into 10-year age categories."
+            },
+            "cdif:dimensionValues": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1,
+              "description": "Explicit coordinate values along this dimension, in position order, one per position. Use where positions are irregularly spaced, or where the values cannot be derived from a constant step. Numeric only: a dimension whose positions are categories is described through its represented variable and code list, as DDI-CDI models categorical dimensions, not as values enumerated here."
+            },
+            "cdif:dimensionOffset": {
+              "type": "number",
+              "description": "Coordinate of the first position along this dimension. Used with cdif:dimensionIncrement to express a regularly spaced dimension without enumerating every value: the coordinate of position i is offset + (i x increment)."
+            },
+            "cdif:dimensionIncrement": {
+              "type": "number",
+              "description": "Constant spacing between successive positions along this dimension. Must accompany cdif:dimensionOffset and cdif:dimensionSize."
+            },
+            "cdif:dimensionSize": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Number of positions along this dimension. Required with cdif:dimensionOffset and cdif:dimensionIncrement, which give the spacing but not how far the dimension runs; without it the coordinates cannot be reconstructed. May also stand alone, to state a dimension's extent where no coordinates are given. Not used with cdif:dimensionValues, where the count is the length of that array and a second statement of it could contradict."
             }
           },
           "required": [
             "@type",
             "cdif:isDefinedByRepresentedVariable"
-          ]
+          ],
+          "dependentRequired": {
+            "cdif:dimensionOffset": [
+              "cdif:dimensionIncrement",
+              "cdif:dimensionSize"
+            ],
+            "cdif:dimensionIncrement": [
+              "cdif:dimensionOffset",
+              "cdif:dimensionSize"
+            ]
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "cdif:dimensionValues",
+                  "cdif:dimensionOffset"
+                ]
+              },
+              {
+                "required": [
+                  "cdif:dimensionValues",
+                  "cdif:dimensionSize"
+                ]
+              }
+            ]
+          }
         }
       ]
     },
