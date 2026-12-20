@@ -38,6 +38,39 @@ A `WebAPI` distribution needs `schema:serviceType`, `schema:termsOfService` and 
 `schema:potentialAction` with a name and a target. A member dataset needs no catalog record and no
 `schema:dateModified`; SHACL recommends a description, creator and keywords for it.
 
+### Nested containers and file sets
+
+An archive member may itself be a container, and `schema:hasPart` recurses to say so: a
+bundle holding a zip that holds the data files describes all three levels in one
+structure. Before this a nested container could only be listed as one opaque file, which
+is why a downstream profile grew a parallel list of member names and patterns beside it.
+
+A member may also stand for a **set** of files rather than one named file, selected by
+glob with `cr:includes` and narrowed by `cr:excludes`. These are Croissant's `cr:FileSet`
+properties, borrowed rather than re-minted (`cr:` -> `http://mlcommons.org/croissant/`),
+so a Croissant reader can follow a CDIF manifest. Patterns are evaluated from the root of
+the container the part sits in; several are unioned, then the excludes are subtracted.
+`cr:excludes` without `cr:includes` is rejected -- it would subtract from an empty set.
+Croissant's `containedIn` is deliberately not restated: in a manifest the container is the
+node the part sits under.
+
+**Write patterns against the names the archive carries.** Measured over 60 packages of one
+archive, every record rewrote both `,` and ` ` in a member name to `_`, so a record naming
+`16-bit_TIFF.zip` stood for an entry really called `16-bit TIFF.zip`. A glob built from
+the rewritten spelling matches nothing, and nothing reports that it matched nothing.
+
+`schema:numberOfItems` carries the member count, and is declared on each node this module
+types `schema:Collection`: the dataset, a bundle distribution, a collection part, and an
+archive member that is a container or a set. schema.org puts it on an `ItemList`; the
+looser domain is accepted deliberately, since no narrower schema.org property carries the
+count and a minted `cdif:` synonym would be worse. It is distinct from
+`schema:contentSize`, the size in bytes -- for a nested archive the two answer different
+questions.
+
+A member count and a glob are both claims about an archive this schema cannot open, so
+neither can be checked here. The one glob error JSON Schema *can* see is `cr:excludes`
+with no `cr:includes`; whether a pattern matches anything is a fact about the bytes.
+
 ### What it does *not* add
 
 This module **adds no new `schema:distribution` branch.** The base

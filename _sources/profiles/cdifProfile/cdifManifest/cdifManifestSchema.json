@@ -54,6 +54,9 @@
                 },
                 "wd": {
                     "const": "https://www.wikidata.org/entity/"
+                },
+                "cr": {
+                    "const": "http://mlcommons.org/croissant/"
                 }
             }
         },
@@ -88,6 +91,9 @@
             "$ref": "#/$defs/resourcePartArray",
             "description": "Component resources of a package whose parts are independently accessible, each with its own distribution. Parts may differ in content type, format and data structure. For component files inside an archive, which have no address of their own, use schema:hasPart on the distribution instead."
         },
+        "schema:numberOfItems": {
+            "$ref": "#/$defs/memberCount"
+        },
         "schema:distribution": {
             "type": "array",
             "items": {
@@ -97,6 +103,9 @@
                             "schema:hasPart": {
                                 "$ref": "#/$defs/archivePartArray",
                                 "description": "For bundle/archive distributions (positively typed with schema:Collection in @type), describes the component files. Each component is typed as schema:MediaObject and may include CDIF data description extensions (cdifTabularData, cdifDataCube) to describe its internal structure."
+                            },
+                            "schema:numberOfItems": {
+                                "$ref": "#/$defs/memberCount"
                             }
                         }
                     },
@@ -188,6 +197,20 @@
         "WebAPI": {
             "$ref": "../../../schemaorgProperties/webAPI/webAPISchema.json"
         },
+        "memberCount": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many files a part holds, as a count of members -- a nested archive's entries, the files in a folder, or the files a cr:includes pattern selects. Declared on the nodes this module types schema:Collection: the dataset, a bundle distribution, a collection part, and an archive member that is itself a container.\nschema.org puts schema:numberOfItems on an ItemList. It is used here on a schema:Collection deliberately and with the looser domain accepted: the member count of a set is the fact to be stated, no narrower schema.org property carries it, and minting a cdif: synonym for a term everyone already reads would be worse.\nDistinct from schema:contentSize, which is the part's size in BYTES. A part can carry both, and for a nested archive they answer different questions: how big is the download, and how many files come out of it."
+        },
+        "globPatternArray": {
+            "type": "array",
+            "minItems": 1,
+            "description": "One or more glob patterns. Used by cr:includes and cr:excludes.",
+            "items": {
+                "type": "string",
+                "minLength": 1
+            }
+        },
         "resourcePartArray": {
             "type": "array",
             "description": "Array of the resources that make up a package. Each part is independently retrievable, so unlike an archive part it may carry its own schema:distribution and may be typed schema:DataDownload.",
@@ -213,6 +236,9 @@
                 "@id": {
                     "type": "string",
                     "description": "Identifier for this part."
+                },
+                "schema:numberOfItems": {
+                    "$ref": "#/$defs/memberCount"
                 },
                 "@type": {
                     "type": "array",
@@ -561,6 +587,21 @@
                                 "$ref": "../../../cdifDataType/cdifConceptOrTermOrString/schema.yaml#/$defs/additionalTypeValue"
                             }
                         },
+                        "schema:hasPart": {
+                            "$ref": "#/$defs/archivePartArray",
+                            "description": "Component files of a member that is itself a container -- a nested archive, or a folder inside one. The same shape recurses, so a bundle holding a zip that holds the data files describes all three levels in one structure.\nUntil this existed a nested container could only be listed as one opaque file, which is why a downstream profile (ADA's geochem collection block) grew a parallel ada:filelist of names and patterns beside it. A nested schema:hasPart replaces that, and carries the same information in the shape the rest of the manifest already uses.\nThe SHACL shapes needed no change for this: CDIFCollectionTypeShape and CDIFCollectionPartShape already exclude anything below a distribution or a schema:DataDownload through schema:hasPart+ -- transitively, \"at any depth\" as their own comments say -- so a member one level deeper is excluded for the same reason a member at the first level is, and is not asked for the identifier and landing page a file nobody can fetch separately cannot have."
+                        },
+                        "cr:includes": {
+                            "$ref": "#/$defs/globPatternArray",
+                            "description": "Glob patterns selecting the files this part stands for, instead of naming one file. Croissant's cr:FileSet property, BORROWED rather than re-minted (cr: -> http://mlcommons.org/croissant/, a namespace Croissant keeps stable across its spec versions), so that a Croissant reader can follow a CDIF manifest and CDIF does not carry a synonym for a term that is already read by tooling.\nPatterns are evaluated from the root of the container this part sits in: the enclosing archive, or this part itself where it is a nested archive. Several patterns are unioned, then cr:excludes is subtracted -- the order Croissant specifies. Croissant also accepts a bare string; an array is required here so one pattern and several have the same shape.\nWrite patterns against the names the ARCHIVE carries, not against a catalog's normalised copy of them. Measured on 60 packages of one archive (3,948 GB of nested collection zips): every record rewrote both ',' and ' ' in a member name to '_', so a record naming '16-bit_TIFF.zip' stood for an entry really called '16-bit TIFF.zip'. A glob built from the rewritten spelling matches nothing, and nothing reports that it matched nothing.\nCroissant's containedIn is deliberately NOT restated: in a manifest the container is the node this part sits under, so a reference to it would be a second, contradictable statement of the structure."
+                        },
+                        "cr:excludes": {
+                            "$ref": "#/$defs/globPatternArray",
+                            "description": "Glob patterns removed from the set cr:includes selects, applied after it. Requires cr:includes: excludes alone would subtract from an empty set and select nothing, which is a modelling mistake rather than an empty result."
+                        },
+                        "schema:numberOfItems": {
+                            "$ref": "#/$defs/memberCount"
+                        },
                         "schema:contentSize": {
                             "type": "string",
                             "description": "File size of this component, preferably a byte count (e.g. '245000'); a size with a unit such as '2.5 MB' is accepted. Per schema.org/contentSize, whose domain is schema:MediaObject, which a part here is required to be. The same property as a distribution's file size (dataDownload)."
@@ -664,6 +705,18 @@
                         "@type",
                         "schema:name"
                     ]
+                },
+                {
+                    "if": {
+                        "required": [
+                            "cr:excludes"
+                        ]
+                    },
+                    "then": {
+                        "required": [
+                            "cr:includes"
+                        ]
+                    }
                 },
                 {
                     "if": {

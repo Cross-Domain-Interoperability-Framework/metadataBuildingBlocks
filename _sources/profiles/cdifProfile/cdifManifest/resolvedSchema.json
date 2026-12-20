@@ -54,6 +54,9 @@
         },
         "wd": {
           "const": "https://www.wikidata.org/entity/"
+        },
+        "cr": {
+          "const": "http://mlcommons.org/croissant/"
         }
       }
     },
@@ -88,6 +91,9 @@
       "$ref": "#/$defs/resourcePartArray",
       "description": "Component resources of a package whose parts are independently accessible, each with its own distribution. Parts may differ in content type, format and data structure. For component files inside an archive, which have no address of their own, use schema:hasPart on the distribution instead."
     },
+    "schema:numberOfItems": {
+      "$ref": "#/$defs/memberCount"
+    },
     "schema:distribution": {
       "type": "array",
       "items": {
@@ -95,695 +101,11 @@
           {
             "properties": {
               "schema:hasPart": {
-                "type": "array",
-                "description": "For bundle/archive distributions (positively typed with schema:Collection in @type), describes the component files. Each component is typed as schema:MediaObject and may include CDIF data description extensions (cdifTabularData, cdifDataCube) to describe its internal structure.",
-                "items": {
-                  "allOf": [
-                    {
-                      "type": "object",
-                      "properties": {
-                        "@id": {
-                          "type": "string",
-                          "description": "Identifier for this file, typically a hash-based anchor (e.g. '#abc123'). Used for cross-references from schema:about in metadata sidecar files."
-                        },
-                        "@type": {
-                          "type": "array",
-                          "description": "Must include schema:MediaObject. Must NOT include schema:DataDownload since this file is not independently accessible. May include additional types for categorization.",
-                          "items": {
-                            "type": "string"
-                          },
-                          "contains": {
-                            "const": "schema:MediaObject"
-                          },
-                          "not": {
-                            "contains": {
-                              "const": "schema:DataDownload"
-                            }
-                          },
-                          "minItems": 1
-                        },
-                        "schema:name": {
-                          "type": "string",
-                          "description": "Filename of the component file within the archive."
-                        },
-                        "schema:description": {
-                          "type": "string",
-                          "description": "Description of the file content. May include checksum information."
-                        },
-                        "schema:encodingFormat": {
-                          "type": "array",
-                          "description": "MIME type(s) for this file.",
-                          "items": {
-                            "type": "string"
-                          }
-                        },
-                        "schema:additionalType": {
-                          "type": "array",
-                          "description": "Domain-specific type classification for this member file: what KIND of thing it is, beyond its MIME type. The @type above says only that it is a schema:MediaObject, and using @type to carry a domain classification conflates \"what this node is\" with \"what it is about\". A plain string is accepted; a schema:DefinedTerm carrying schema:inDefinedTermSet is preferred where the value comes from a controlled vocabulary.",
-                          "items": {
-                            "$ref": "#/$defs/additionalTypeValue"
-                          }
-                        },
-                        "schema:contentSize": {
-                          "type": "string",
-                          "description": "File size of this component, preferably a byte count (e.g. '245000'); a size with a unit such as '2.5 MB' is accepted. Per schema.org/contentSize, whose domain is schema:MediaObject, which a part here is required to be. The same property as a distribution's file size (dataDownload)."
-                        },
-                        "schema:width": {
-                          "type": "object",
-                          "description": "Pixel width of a raster file, as a QuantitativeValue. schema:width has schema:MediaObject in its domain, which a part here is required to be, so no more specific type such as schema:ImageObject is needed. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated.",
-                          "properties": {
-                            "@type": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              },
-                              "contains": {
-                                "const": "schema:QuantitativeValue"
-                              },
-                              "minItems": 1
-                            },
-                            "schema:value": {
-                              "type": "number",
-                              "description": "Width in pixels."
-                            },
-                            "schema:unitText": {
-                              "type": "string",
-                              "description": "Unit of measure (e.g. 'pixel')."
-                            }
-                          },
-                          "required": [
-                            "@type",
-                            "schema:value"
-                          ]
-                        },
-                        "schema:height": {
-                          "type": "object",
-                          "description": "Pixel height of a raster file, as a QuantitativeValue. schema:height has schema:MediaObject in its domain, which a part here is required to be, so no more specific type such as schema:ImageObject is needed. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated.",
-                          "properties": {
-                            "@type": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              },
-                              "contains": {
-                                "const": "schema:QuantitativeValue"
-                              },
-                              "minItems": 1
-                            },
-                            "schema:value": {
-                              "type": "number",
-                              "description": "Height in pixels."
-                            },
-                            "schema:unitText": {
-                              "type": "string",
-                              "description": "Unit of measure (e.g. 'pixel')."
-                            }
-                          },
-                          "required": [
-                            "@type",
-                            "schema:value"
-                          ]
-                        },
-                        "schema:about": {
-                          "type": "array",
-                          "description": "For metadata sidecar files, references the data file this metadata describes.",
-                          "items": {
-                            "$ref": "#/$defs/ObjectReference",
-                            "description": "Reference to the @id of the data file described by this sidecar."
-                          }
-                        },
-                        "spdx:checksum": {
-                          "type": "object",
-                          "description": "Checksum for integrity verification of this component file.",
-                          "properties": {
-                            "@type": {
-                              "type": "array",
-                              "items": {
-                                "type": "string"
-                              },
-                              "contains": {
-                                "const": "spdx:Checksum"
-                              },
-                              "minItems": 1
-                            },
-                            "spdx:algorithm": {
-                              "$ref": "#/$defs/CdifConceptOrTermOrString",
-                              "description": "The algorithm that produced the checksum, e.g. SHA256. One value: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept."
-                            },
-                            "spdx:checksumValue": {
-                              "type": "string",
-                              "pattern": "^[0-9a-fA-F]+$",
-                              "description": "The checksum as hexadecimal digits."
-                            }
-                          },
-                          "required": [
-                            "@type",
-                            "spdx:algorithm",
-                            "spdx:checksumValue"
-                          ]
-                        }
-                      },
-                      "required": [
-                        "@type",
-                        "schema:name"
-                      ]
-                    },
-                    {
-                      "if": {
-                        "required": [
-                          "@type"
-                        ],
-                        "properties": {
-                          "@type": {
-                            "type": "array",
-                            "contains": {
-                              "const": "cdi:StructuredDataSet"
-                            }
-                          }
-                        }
-                      },
-                      "then": {
-                        "title": "Data Cube Type",
-                        "description": "Multi-dimensional data cube structure using DDI-CDI. Typed as cdi:StructuredDataSet per CDIF 2026 alignment.",
-                        "type": "object",
-                        "properties": {
-                          "@type": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            },
-                            "contains": {
-                              "const": "cdi:StructuredDataSet"
-                            }
-                          },
-                          "cdif:hasPhysicalMapping": {
-                            "type": "array",
-                            "minItems": 1,
-                            "description": "Links variables to their physical representation in this dataset. Required, with at least one mapping.",
-                            "items": {
-                              "allOf": [
-                                {
-                                  "$ref": "#/$defs/CdifPhysicalMapping"
-                                },
-                                {
-                                  "type": "object",
-                                  "properties": {
-                                    "cdif:locator": {
-                                      "type": "string",
-                                      "description": "String that can be used by software to locate values of the variable in this physical dataset (DDI-CDI LocatorMapping.locator)."
-                                    }
-                                  }
-                                },
-                                {
-                                  "if": {
-                                    "required": [
-                                      "@type"
-                                    ],
-                                    "properties": {
-                                      "@type": {
-                                        "contains": {
-                                          "const": "cdif:TextMapping"
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "then": {
-                                    "title": "Text Mapping Type",
-                                    "description": "Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with text-format properties (column width and number formatting). DDI-CDI TextMapping.",
-                                    "allOf": [
-                                      {
-                                        "$ref": "#/$defs/CdifPhysicalMapping"
-                                      },
-                                      {
-                                        "type": "object",
-                                        "properties": {
-                                          "@type": {
-                                            "type": "array",
-                                            "items": {
-                                              "type": "string"
-                                            },
-                                            "contains": {
-                                              "const": "cdif:TextMapping"
-                                            },
-                                            "minItems": 1,
-                                            "description": "A cdifTextMapping instance must be typed cdif:TextMapping (not the base cdif:PhysicalMapping). It composes cdifPhysicalMapping via allOf for its properties; the base @type accepts the physical-mapping family."
-                                          },
-                                          "cdif:length": {
-                                            "type": "integer",
-                                            "description": "The column width if the tabular text is fixed width (TextMapping.length)."
-                                          },
-                                          "cdif:defaultDecimalSeparator": {
-                                            "type": "string",
-                                            "description": "Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator)."
-                                          },
-                                          "cdif:defaultDigitGroupSeparator": {
-                                            "type": "string",
-                                            "description": "Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator)."
-                                          },
-                                          "cdif:displayLabel": {
-                                            "type": "array",
-                                            "items": {
-                                              "anyOf": [
-                                                {
-                                                  "type": "string"
-                                                },
-                                                {
-                                                  "$ref": "#/$defs/LanguageTaggedValue"
-                                                }
-                                              ]
-                                            },
-                                            "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
-                                          }
-                                        }
-                                      }
-                                    ]
-                                  }
-                                },
-                                {
-                                  "if": {
-                                    "required": [
-                                      "@type"
-                                    ],
-                                    "properties": {
-                                      "@type": {
-                                        "contains": {
-                                          "const": "cdif:LocatorMapping"
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "then": {
-                                    "title": "Locator Mapping Type",
-                                    "description": "Locates a variable's value(s) within a structured (hierarchical) dataset such as XML or JSON, via a locator expression (e.g., XPath or JSONPath). DDI-CDI LocatorMapping. Used in place of column-index/text mappings for cdi:StructuredDataSet distributions.",
-                                    "allOf": [
-                                      {
-                                        "$ref": "#/$defs/CdifPhysicalMapping"
-                                      },
-                                      {
-                                        "type": "object",
-                                        "properties": {
-                                          "@type": {
-                                            "type": "array",
-                                            "items": {
-                                              "type": "string"
-                                            },
-                                            "contains": {
-                                              "const": "cdif:LocatorMapping"
-                                            },
-                                            "minItems": 1,
-                                            "description": "A cdifLocatorMapping instance must be typed cdif:LocatorMapping (not cdif:PhysicalMapping)."
-                                          },
-                                          "cdif:locator": {
-                                            "type": "string",
-                                            "description": "Expression locating the variable's value(s) in the structured document (XPath, JSONPath, pointer, etc.). LocatorMapping.locator."
-                                          }
-                                        },
-                                        "required": [
-                                          "cdif:locator"
-                                        ]
-                                      }
-                                    ]
-                                  }
-                                }
-                              ]
-                            }
-                          }
-                        },
-                        "required": [
-                          "@type",
-                          "cdif:hasPhysicalMapping"
-                        ]
-                      }
-                    },
-                    {
-                      "if": {
-                        "required": [
-                          "@type"
-                        ],
-                        "properties": {
-                          "@type": {
-                            "type": "array",
-                            "contains": {
-                              "const": "cdi:TabularTextDataSet"
-                            }
-                          }
-                        }
-                      },
-                      "then": {
-                        "type": "object",
-                        "title": "Tabular Data Type",
-                        "description": "Tabular data type aligned with CDIF 2026 schema using DDI-CDI and CSVW properties. Typed as cdi:TabularTextDataSet. The layout properties (delimiter, header, quoting, skips, directions, trim, ...) are cdifTabularTextDataSet's, composed by allOf; this block adds the @type, the per-field mappings and the row/column counts. The delimited-xor-fixed-width rule is cdifTabularTextDataSet's too.",
-                        "allOf": [
-                          {
-                            "title": "Tabular Text DataSet",
-                            "description": "Dataset-level physical layout properties of a delimited or fixed-width text dataset (CSV, TSV, fixed-width). A subclass of cdi:PhysicalDataSet, carried on a schema:DataDownload distribution dual-typed cdi:TabularTextDataSet. DDI-CDI TabularTextDataSet. This is an attribute mixin (no @type of its own); the @type token is carried by the distribution. Per-field mappings are cdifTextMapping (on cdif:hasPhysicalMapping).",
-                            "type": "object",
-                            "properties": {
-                              "cdif:arrayBase": {
-                                "type": "integer",
-                                "default": 1,
-                                "description": "Index of the first element/column (TabularTextDataSet.arrayBase)."
-                              },
-                              "cdif:commentPrefix": {
-                                "type": "string",
-                                "description": "Character(s) that mark a line as a comment."
-                              },
-                              "cdif:delimiter": {
-                                "type": "string",
-                                "description": "Field delimiter (e.g., \",\" or tab)."
-                              },
-                              "cdif:escapeCharacter": {
-                                "type": "string",
-                                "description": "The character used to escape special characters in the data. From DDI-CDI PhysicalSegmentLayout.escapeCharacter."
-                              },
-                              "cdif:hasHeader": {
-                                "type": "boolean",
-                                "default": true
-                              },
-                              "cdif:headerIsCaseSensitive": {
-                                "type": "boolean",
-                                "default": false,
-                                "description": "Whether column header names are case-sensitive. From DDI-CDI PhysicalSegmentLayout.headerIsCaseSensitive."
-                              },
-                              "cdif:headerRowCount": {
-                                "type": "integer",
-                                "default": 1
-                              },
-                              "cdif:isDelimited": {
-                                "type": "boolean",
-                                "default": true
-                              },
-                              "cdif:isFixedWidth": {
-                                "type": "boolean",
-                                "default": false
-                              },
-                              "cdif:lineTerminator": {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                },
-                                "description": "Allowed line terminators, in order. No default -- DDI-CDI defines none."
-                              },
-                              "cdif:nullSequence": {
-                                "type": "string",
-                                "description": "Value interpreted as null at the dataset level."
-                              },
-                              "cdif:quoteCharacter": {
-                                "type": "string",
-                                "default": "\""
-                              },
-                              "cdif:skipBlankRows": {
-                                "type": "boolean",
-                                "default": false
-                              },
-                              "cdif:skipDataColumns": {
-                                "type": "integer",
-                                "default": 0
-                              },
-                              "cdif:skipInitialSpace": {
-                                "type": "boolean",
-                                "description": "Whether whitespace at the start of a value is ignored. No default -- DDI-CDI defines none and quotes two sources that disagree (CSVW false, Frictionless CSV Dialect true)."
-                              },
-                              "cdif:skipRows": {
-                                "type": "integer",
-                                "default": 0
-                              },
-                              "cdif:tableDirection": {
-                                "type": "string",
-                                "enum": [
-                                  "Auto",
-                                  "Ltr",
-                                  "Rtl"
-                                ],
-                                "description": "Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection, TableDirectionValues enumeration). No default."
-                              },
-                              "cdif:textDirection": {
-                                "type": "string",
-                                "enum": [
-                                  "Auto",
-                                  "Inherit",
-                                  "Ltr",
-                                  "Rtl"
-                                ],
-                                "description": "Reading order of text within cells (DDI-CDI TabularTextDataSet.textDirection, TextDirectionValues enumeration)."
-                              },
-                              "cdif:treatConsecutiveDelimitersAsOne": {
-                                "type": "boolean",
-                                "default": false,
-                                "description": "Whether consecutive delimiters should be treated as a single delimiter. From DDI-CDI PhysicalSegmentLayout.treatConsecutiveDelimitersAsOne."
-                              },
-                              "cdif:trim": {
-                                "type": "string",
-                                "enum": [
-                                  "Both",
-                                  "End",
-                                  "Neither",
-                                  "Start"
-                                ],
-                                "description": "Which spaces to remove from a data value (DDI-CDI TabularTextDataSet.trim, TrimValues enumeration)."
-                              }
-                            },
-                            "required": [
-                              "cdif:hasPhysicalMapping"
-                            ],
-                            "oneOf": [
-                              {
-                                "properties": {
-                                  "cdif:isDelimited": {
-                                    "const": true
-                                  },
-                                  "cdif:isFixedWidth": {
-                                    "const": false
-                                  }
-                                },
-                                "required": [
-                                  "cdif:isDelimited"
-                                ]
-                              },
-                              {
-                                "properties": {
-                                  "cdif:isDelimited": {
-                                    "const": false
-                                  },
-                                  "cdif:isFixedWidth": {
-                                    "const": true
-                                  }
-                                },
-                                "required": [
-                                  "cdif:isFixedWidth"
-                                ]
-                              }
-                            ]
-                          }
-                        ],
-                        "properties": {
-                          "@type": {
-                            "type": "array",
-                            "items": {
-                              "type": "string"
-                            },
-                            "minItems": 2,
-                            "contains": {
-                              "const": "cdi:TabularTextDataSet"
-                            }
-                          },
-                          "cdif:hasPhysicalMapping": {
-                            "type": "array",
-                            "description": "Links variables to their physical representation in this dataset. An item typed cdif:TextMapping or cdif:LocatorMapping is also held to that specialization.",
-                            "items": {
-                              "allOf": [
-                                {
-                                  "$ref": "#/$defs/CdifPhysicalMapping"
-                                },
-                                {
-                                  "if": {
-                                    "required": [
-                                      "@type"
-                                    ],
-                                    "properties": {
-                                      "@type": {
-                                        "contains": {
-                                          "const": "cdif:TextMapping"
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "then": {
-                                    "title": "Text Mapping Type",
-                                    "description": "Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with text-format properties (column width and number formatting). DDI-CDI TextMapping.",
-                                    "allOf": [
-                                      {
-                                        "$ref": "#/$defs/CdifPhysicalMapping"
-                                      },
-                                      {
-                                        "type": "object",
-                                        "properties": {
-                                          "@type": {
-                                            "type": "array",
-                                            "items": {
-                                              "type": "string"
-                                            },
-                                            "contains": {
-                                              "const": "cdif:TextMapping"
-                                            },
-                                            "minItems": 1,
-                                            "description": "A cdifTextMapping instance must be typed cdif:TextMapping (not the base cdif:PhysicalMapping). It composes cdifPhysicalMapping via allOf for its properties; the base @type accepts the physical-mapping family."
-                                          },
-                                          "cdif:length": {
-                                            "type": "integer",
-                                            "description": "The column width if the tabular text is fixed width (TextMapping.length)."
-                                          },
-                                          "cdif:defaultDecimalSeparator": {
-                                            "type": "string",
-                                            "description": "Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator)."
-                                          },
-                                          "cdif:defaultDigitGroupSeparator": {
-                                            "type": "string",
-                                            "description": "Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator)."
-                                          },
-                                          "cdif:displayLabel": {
-                                            "type": "array",
-                                            "items": {
-                                              "anyOf": [
-                                                {
-                                                  "type": "string"
-                                                },
-                                                {
-                                                  "$ref": "#/$defs/LanguageTaggedValue"
-                                                }
-                                              ]
-                                            },
-                                            "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
-                                          }
-                                        }
-                                      }
-                                    ]
-                                  }
-                                },
-                                {
-                                  "if": {
-                                    "required": [
-                                      "@type"
-                                    ],
-                                    "properties": {
-                                      "@type": {
-                                        "contains": {
-                                          "const": "cdif:LocatorMapping"
-                                        }
-                                      }
-                                    }
-                                  },
-                                  "then": {
-                                    "title": "Locator Mapping Type",
-                                    "description": "Locates a variable's value(s) within a structured (hierarchical) dataset such as XML or JSON, via a locator expression (e.g., XPath or JSONPath). DDI-CDI LocatorMapping. Used in place of column-index/text mappings for cdi:StructuredDataSet distributions.",
-                                    "allOf": [
-                                      {
-                                        "$ref": "#/$defs/CdifPhysicalMapping"
-                                      },
-                                      {
-                                        "type": "object",
-                                        "properties": {
-                                          "@type": {
-                                            "type": "array",
-                                            "items": {
-                                              "type": "string"
-                                            },
-                                            "contains": {
-                                              "const": "cdif:LocatorMapping"
-                                            },
-                                            "minItems": 1,
-                                            "description": "A cdifLocatorMapping instance must be typed cdif:LocatorMapping (not cdif:PhysicalMapping)."
-                                          },
-                                          "cdif:locator": {
-                                            "type": "string",
-                                            "description": "Expression locating the variable's value(s) in the structured document (XPath, JSONPath, pointer, etc.). LocatorMapping.locator."
-                                          }
-                                        },
-                                        "required": [
-                                          "cdif:locator"
-                                        ]
-                                      }
-                                    ]
-                                  }
-                                }
-                              ]
-                            }
-                          },
-                          "schema:additionalProperty": {
-                            "description": "Soft-typed extension properties. The row and column counts live here rather than as bare properties, so that each carries a schema:propertyID identifying the concept it quantifies - DDI Discovery caseQuantity for the row count and variableQuantity for the column count.",
-                            "type": "array",
-                            "items": {
-                              "type": "object",
-                              "title": "additionalProperty PropertyValue",
-                              "description": "PropertyValue values required to define a soft-typed property with a value. ",
-                              "properties": {
-                                "@type": {
-                                  "type": "array",
-                                  "items": {
-                                    "type": "string"
-                                  },
-                                  "contains": {
-                                    "const": "schema:PropertyValue"
-                                  },
-                                  "minItems": 1
-                                },
-                                "schema:propertyID": {
-                                  "type": "array",
-                                  "items": {
-                                    "$ref": "#/$defs/CdifConceptOrTermOrString"
-                                  },
-                                  "minItems": 1,
-                                  "description": "identifier or name for the property concept quantified by the values in this variable slot. Multiple values can specify the property at different levels of granularity."
-                                },
-                                "schema:name": {
-                                  "type": "string"
-                                },
-                                "schema:value": {
-                                  "anyOf": [
-                                    {
-                                      "type": "string"
-                                    },
-                                    {
-                                      "type": "number"
-                                    },
-                                    {
-                                      "type": "boolean"
-                                    },
-                                    {
-                                      "type": "object"
-                                    }
-                                  ]
-                                },
-                                "schema:unitCode": {
-                                  "anyOf": [
-                                    {
-                                      "type": "string"
-                                    },
-                                    {
-                                      "$ref": "#/$defs/DefinedTerm"
-                                    }
-                                  ]
-                                },
-                                "schema:unitText": {
-                                  "type": "string"
-                                }
-                              },
-                              "required": [
-                                "@type",
-                                "schema:name",
-                                "schema:value"
-                              ]
-                            }
-                          }
-                        },
-                        "required": [
-                          "@type",
-                          "cdif:hasPhysicalMapping"
-                        ]
-                      }
-                    }
-                  ]
-                }
+                "$ref": "#/$defs/archivePartArray",
+                "description": "For bundle/archive distributions (positively typed with schema:Collection in @type), describes the component files. Each component is typed as schema:MediaObject and may include CDIF data description extensions (cdifTabularData, cdifDataCube) to describe its internal structure."
+              },
+              "schema:numberOfItems": {
+                "$ref": "#/$defs/memberCount"
               }
             }
           },
@@ -1290,6 +612,11 @@
         }
       ]
     },
+    "memberCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "How many files a part holds, as a count of members -- a nested archive's entries, the files in a folder, or the files a cr:includes pattern selects. Declared on the nodes this module types schema:Collection: the dataset, a bundle distribution, a collection part, and an archive member that is itself a container.\nschema.org puts schema:numberOfItems on an ItemList. It is used here on a schema:Collection deliberately and with the looser domain accepted: the member count of a set is the fact to be stated, no narrower schema.org property carries it, and minting a cdif: synonym for a term everyone already reads would be worse.\nDistinct from schema:contentSize, which is the part's size in BYTES. A part can carry both, and for a nested archive they answer different questions: how big is the download, and how many files come out of it."
+    },
     "resourcePartArray": {
       "type": "array",
       "description": "Array of the resources that make up a package. Each part is independently retrievable, so unlike an archive part it may carry its own schema:distribution and may be typed schema:DataDownload.",
@@ -1315,6 +642,9 @@
         "@id": {
           "type": "string",
           "description": "Identifier for this part."
+        },
+        "schema:numberOfItems": {
+          "$ref": "#/$defs/memberCount"
         },
         "@type": {
           "type": "array",
@@ -2362,6 +1692,737 @@
                 "$ref": "#/$defs/resourcePartArray"
               }
             }
+          }
+        }
+      ]
+    },
+    "archivePartArray": {
+      "type": "array",
+      "description": "Array describing the files contained in the archive. Each item represents a component file that is part of the archive and is not independently accessible.",
+      "items": {
+        "$ref": "#/$defs/archivePartItem"
+      }
+    },
+    "archivePartItem": {
+      "allOf": [
+        {
+          "type": "object",
+          "properties": {
+            "@id": {
+              "type": "string",
+              "description": "Identifier for this file, typically a hash-based anchor (e.g. '#abc123'). Used for cross-references from schema:about in metadata sidecar files."
+            },
+            "@type": {
+              "type": "array",
+              "description": "Must include schema:MediaObject. Must NOT include schema:DataDownload since this file is not independently accessible. May include additional types for categorization.",
+              "items": {
+                "type": "string"
+              },
+              "contains": {
+                "const": "schema:MediaObject"
+              },
+              "not": {
+                "contains": {
+                  "const": "schema:DataDownload"
+                }
+              },
+              "minItems": 1
+            },
+            "schema:name": {
+              "type": "string",
+              "description": "Filename of the component file within the archive."
+            },
+            "schema:description": {
+              "type": "string",
+              "description": "Description of the file content. May include checksum information."
+            },
+            "schema:encodingFormat": {
+              "type": "array",
+              "description": "MIME type(s) for this file.",
+              "items": {
+                "type": "string"
+              }
+            },
+            "schema:additionalType": {
+              "type": "array",
+              "description": "Domain-specific type classification for this member file: what KIND of thing it is, beyond its MIME type. The @type above says only that it is a schema:MediaObject, and using @type to carry a domain classification conflates \"what this node is\" with \"what it is about\". A plain string is accepted; a schema:DefinedTerm carrying schema:inDefinedTermSet is preferred where the value comes from a controlled vocabulary.",
+              "items": {
+                "$ref": "#/$defs/additionalTypeValue"
+              }
+            },
+            "schema:hasPart": {
+              "$ref": "#/$defs/archivePartArray",
+              "description": "Component files of a member that is itself a container -- a nested archive, or a folder inside one. The same shape recurses, so a bundle holding a zip that holds the data files describes all three levels in one structure.\nUntil this existed a nested container could only be listed as one opaque file, which is why a downstream profile (ADA's geochem collection block) grew a parallel ada:filelist of names and patterns beside it. A nested schema:hasPart replaces that, and carries the same information in the shape the rest of the manifest already uses.\nThe SHACL shapes needed no change for this: CDIFCollectionTypeShape and CDIFCollectionPartShape already exclude anything below a distribution or a schema:DataDownload through schema:hasPart+ -- transitively, \"at any depth\" as their own comments say -- so a member one level deeper is excluded for the same reason a member at the first level is, and is not asked for the identifier and landing page a file nobody can fetch separately cannot have."
+            },
+            "cr:includes": {
+              "type": "array",
+              "minItems": 1,
+              "description": "Glob patterns selecting the files this part stands for, instead of naming one file. Croissant's cr:FileSet property, BORROWED rather than re-minted (cr: -> http://mlcommons.org/croissant/, a namespace Croissant keeps stable across its spec versions), so that a Croissant reader can follow a CDIF manifest and CDIF does not carry a synonym for a term that is already read by tooling.\nPatterns are evaluated from the root of the container this part sits in: the enclosing archive, or this part itself where it is a nested archive. Several patterns are unioned, then cr:excludes is subtracted -- the order Croissant specifies. Croissant also accepts a bare string; an array is required here so one pattern and several have the same shape.\nWrite patterns against the names the ARCHIVE carries, not against a catalog's normalised copy of them. Measured on 60 packages of one archive (3,948 GB of nested collection zips): every record rewrote both ',' and ' ' in a member name to '_', so a record naming '16-bit_TIFF.zip' stood for an entry really called '16-bit TIFF.zip'. A glob built from the rewritten spelling matches nothing, and nothing reports that it matched nothing.\nCroissant's containedIn is deliberately NOT restated: in a manifest the container is the node this part sits under, so a reference to it would be a second, contradictable statement of the structure.",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "cr:excludes": {
+              "type": "array",
+              "minItems": 1,
+              "description": "Glob patterns removed from the set cr:includes selects, applied after it. Requires cr:includes: excludes alone would subtract from an empty set and select nothing, which is a modelling mistake rather than an empty result.",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "schema:numberOfItems": {
+              "$ref": "#/$defs/memberCount"
+            },
+            "schema:contentSize": {
+              "type": "string",
+              "description": "File size of this component, preferably a byte count (e.g. '245000'); a size with a unit such as '2.5 MB' is accepted. Per schema.org/contentSize, whose domain is schema:MediaObject, which a part here is required to be. The same property as a distribution's file size (dataDownload)."
+            },
+            "schema:width": {
+              "type": "object",
+              "description": "Pixel width of a raster file, as a QuantitativeValue. schema:width has schema:MediaObject in its domain, which a part here is required to be, so no more specific type such as schema:ImageObject is needed. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated.",
+              "properties": {
+                "@type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "contains": {
+                    "const": "schema:QuantitativeValue"
+                  },
+                  "minItems": 1
+                },
+                "schema:value": {
+                  "type": "number",
+                  "description": "Width in pixels."
+                },
+                "schema:unitText": {
+                  "type": "string",
+                  "description": "Unit of measure (e.g. 'pixel')."
+                }
+              },
+              "required": [
+                "@type",
+                "schema:value"
+              ]
+            },
+            "schema:height": {
+              "type": "object",
+              "description": "Pixel height of a raster file, as a QuantitativeValue. schema:height has schema:MediaObject in its domain, which a part here is required to be, so no more specific type such as schema:ImageObject is needed. A QuantitativeValue rather than a bare number because the same property carries physical dimensions elsewhere, so the unit has to be stated.",
+              "properties": {
+                "@type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "contains": {
+                    "const": "schema:QuantitativeValue"
+                  },
+                  "minItems": 1
+                },
+                "schema:value": {
+                  "type": "number",
+                  "description": "Height in pixels."
+                },
+                "schema:unitText": {
+                  "type": "string",
+                  "description": "Unit of measure (e.g. 'pixel')."
+                }
+              },
+              "required": [
+                "@type",
+                "schema:value"
+              ]
+            },
+            "schema:about": {
+              "type": "array",
+              "description": "For metadata sidecar files, references the data file this metadata describes.",
+              "items": {
+                "$ref": "#/$defs/ObjectReference",
+                "description": "Reference to the @id of the data file described by this sidecar."
+              }
+            },
+            "spdx:checksum": {
+              "type": "object",
+              "description": "Checksum for integrity verification of this component file.",
+              "properties": {
+                "@type": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "contains": {
+                    "const": "spdx:Checksum"
+                  },
+                  "minItems": 1
+                },
+                "spdx:algorithm": {
+                  "$ref": "#/$defs/CdifConceptOrTermOrString",
+                  "description": "The algorithm that produced the checksum, e.g. SHA256. One value: a string, an @id reference, a schema:DefinedTerm or an inline skos:Concept."
+                },
+                "spdx:checksumValue": {
+                  "type": "string",
+                  "pattern": "^[0-9a-fA-F]+$",
+                  "description": "The checksum as hexadecimal digits."
+                }
+              },
+              "required": [
+                "@type",
+                "spdx:algorithm",
+                "spdx:checksumValue"
+              ]
+            }
+          },
+          "required": [
+            "@type",
+            "schema:name"
+          ]
+        },
+        {
+          "if": {
+            "required": [
+              "cr:excludes"
+            ]
+          },
+          "then": {
+            "required": [
+              "cr:includes"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "type": "array",
+                "contains": {
+                  "const": "cdi:StructuredDataSet"
+                }
+              }
+            }
+          },
+          "then": {
+            "title": "Data Cube Type",
+            "description": "Multi-dimensional data cube structure using DDI-CDI. Typed as cdi:StructuredDataSet per CDIF 2026 alignment.",
+            "type": "object",
+            "properties": {
+              "@type": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "contains": {
+                  "const": "cdi:StructuredDataSet"
+                }
+              },
+              "cdif:hasPhysicalMapping": {
+                "type": "array",
+                "minItems": 1,
+                "description": "Links variables to their physical representation in this dataset. Required, with at least one mapping.",
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/CdifPhysicalMapping"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "cdif:locator": {
+                          "type": "string",
+                          "description": "String that can be used by software to locate values of the variable in this physical dataset (DDI-CDI LocatorMapping.locator)."
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "required": [
+                          "@type"
+                        ],
+                        "properties": {
+                          "@type": {
+                            "contains": {
+                              "const": "cdif:TextMapping"
+                            }
+                          }
+                        }
+                      },
+                      "then": {
+                        "title": "Text Mapping Type",
+                        "description": "Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with text-format properties (column width and number formatting). DDI-CDI TextMapping.",
+                        "allOf": [
+                          {
+                            "$ref": "#/$defs/CdifPhysicalMapping"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "@type": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "contains": {
+                                  "const": "cdif:TextMapping"
+                                },
+                                "minItems": 1,
+                                "description": "A cdifTextMapping instance must be typed cdif:TextMapping (not the base cdif:PhysicalMapping). It composes cdifPhysicalMapping via allOf for its properties; the base @type accepts the physical-mapping family."
+                              },
+                              "cdif:length": {
+                                "type": "integer",
+                                "description": "The column width if the tabular text is fixed width (TextMapping.length)."
+                              },
+                              "cdif:defaultDecimalSeparator": {
+                                "type": "string",
+                                "description": "Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator)."
+                              },
+                              "cdif:defaultDigitGroupSeparator": {
+                                "type": "string",
+                                "description": "Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator)."
+                              },
+                              "cdif:displayLabel": {
+                                "type": "array",
+                                "items": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "$ref": "#/$defs/LanguageTaggedValue"
+                                    }
+                                  ]
+                                },
+                                "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "if": {
+                        "required": [
+                          "@type"
+                        ],
+                        "properties": {
+                          "@type": {
+                            "contains": {
+                              "const": "cdif:LocatorMapping"
+                            }
+                          }
+                        }
+                      },
+                      "then": {
+                        "title": "Locator Mapping Type",
+                        "description": "Locates a variable's value(s) within a structured (hierarchical) dataset such as XML or JSON, via a locator expression (e.g., XPath or JSONPath). DDI-CDI LocatorMapping. Used in place of column-index/text mappings for cdi:StructuredDataSet distributions.",
+                        "allOf": [
+                          {
+                            "$ref": "#/$defs/CdifPhysicalMapping"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "@type": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "contains": {
+                                  "const": "cdif:LocatorMapping"
+                                },
+                                "minItems": 1,
+                                "description": "A cdifLocatorMapping instance must be typed cdif:LocatorMapping (not cdif:PhysicalMapping)."
+                              },
+                              "cdif:locator": {
+                                "type": "string",
+                                "description": "Expression locating the variable's value(s) in the structured document (XPath, JSONPath, pointer, etc.). LocatorMapping.locator."
+                              }
+                            },
+                            "required": [
+                              "cdif:locator"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "@type",
+              "cdif:hasPhysicalMapping"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "type": "array",
+                "contains": {
+                  "const": "cdi:TabularTextDataSet"
+                }
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "title": "Tabular Data Type",
+            "description": "Tabular data type aligned with CDIF 2026 schema using DDI-CDI and CSVW properties. Typed as cdi:TabularTextDataSet. The layout properties (delimiter, header, quoting, skips, directions, trim, ...) are cdifTabularTextDataSet's, composed by allOf; this block adds the @type, the per-field mappings and the row/column counts. The delimited-xor-fixed-width rule is cdifTabularTextDataSet's too.",
+            "allOf": [
+              {
+                "title": "Tabular Text DataSet",
+                "description": "Dataset-level physical layout properties of a delimited or fixed-width text dataset (CSV, TSV, fixed-width). A subclass of cdi:PhysicalDataSet, carried on a schema:DataDownload distribution dual-typed cdi:TabularTextDataSet. DDI-CDI TabularTextDataSet. This is an attribute mixin (no @type of its own); the @type token is carried by the distribution. Per-field mappings are cdifTextMapping (on cdif:hasPhysicalMapping).",
+                "type": "object",
+                "properties": {
+                  "cdif:arrayBase": {
+                    "type": "integer",
+                    "default": 1,
+                    "description": "Index of the first element/column (TabularTextDataSet.arrayBase)."
+                  },
+                  "cdif:commentPrefix": {
+                    "type": "string",
+                    "description": "Character(s) that mark a line as a comment."
+                  },
+                  "cdif:delimiter": {
+                    "type": "string",
+                    "description": "Field delimiter (e.g., \",\" or tab)."
+                  },
+                  "cdif:escapeCharacter": {
+                    "type": "string",
+                    "description": "The character used to escape special characters in the data. From DDI-CDI PhysicalSegmentLayout.escapeCharacter."
+                  },
+                  "cdif:hasHeader": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "cdif:headerIsCaseSensitive": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Whether column header names are case-sensitive. From DDI-CDI PhysicalSegmentLayout.headerIsCaseSensitive."
+                  },
+                  "cdif:headerRowCount": {
+                    "type": "integer",
+                    "default": 1
+                  },
+                  "cdif:isDelimited": {
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "cdif:isFixedWidth": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "cdif:lineTerminator": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Allowed line terminators, in order. No default -- DDI-CDI defines none."
+                  },
+                  "cdif:nullSequence": {
+                    "type": "string",
+                    "description": "Value interpreted as null at the dataset level."
+                  },
+                  "cdif:quoteCharacter": {
+                    "type": "string",
+                    "default": "\""
+                  },
+                  "cdif:skipBlankRows": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "cdif:skipDataColumns": {
+                    "type": "integer",
+                    "default": 0
+                  },
+                  "cdif:skipInitialSpace": {
+                    "type": "boolean",
+                    "description": "Whether whitespace at the start of a value is ignored. No default -- DDI-CDI defines none and quotes two sources that disagree (CSVW false, Frictionless CSV Dialect true)."
+                  },
+                  "cdif:skipRows": {
+                    "type": "integer",
+                    "default": 0
+                  },
+                  "cdif:tableDirection": {
+                    "type": "string",
+                    "enum": [
+                      "Auto",
+                      "Ltr",
+                      "Rtl"
+                    ],
+                    "description": "Direction in which columns are arranged in each row (DDI-CDI TabularTextDataSet.tableDirection, TableDirectionValues enumeration). No default."
+                  },
+                  "cdif:textDirection": {
+                    "type": "string",
+                    "enum": [
+                      "Auto",
+                      "Inherit",
+                      "Ltr",
+                      "Rtl"
+                    ],
+                    "description": "Reading order of text within cells (DDI-CDI TabularTextDataSet.textDirection, TextDirectionValues enumeration)."
+                  },
+                  "cdif:treatConsecutiveDelimitersAsOne": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Whether consecutive delimiters should be treated as a single delimiter. From DDI-CDI PhysicalSegmentLayout.treatConsecutiveDelimitersAsOne."
+                  },
+                  "cdif:trim": {
+                    "type": "string",
+                    "enum": [
+                      "Both",
+                      "End",
+                      "Neither",
+                      "Start"
+                    ],
+                    "description": "Which spaces to remove from a data value (DDI-CDI TabularTextDataSet.trim, TrimValues enumeration)."
+                  }
+                },
+                "required": [
+                  "cdif:hasPhysicalMapping"
+                ],
+                "oneOf": [
+                  {
+                    "properties": {
+                      "cdif:isDelimited": {
+                        "const": true
+                      },
+                      "cdif:isFixedWidth": {
+                        "const": false
+                      }
+                    },
+                    "required": [
+                      "cdif:isDelimited"
+                    ]
+                  },
+                  {
+                    "properties": {
+                      "cdif:isDelimited": {
+                        "const": false
+                      },
+                      "cdif:isFixedWidth": {
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "cdif:isFixedWidth"
+                    ]
+                  }
+                ]
+              }
+            ],
+            "properties": {
+              "@type": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2,
+                "contains": {
+                  "const": "cdi:TabularTextDataSet"
+                }
+              },
+              "cdif:hasPhysicalMapping": {
+                "type": "array",
+                "description": "Links variables to their physical representation in this dataset. An item typed cdif:TextMapping or cdif:LocatorMapping is also held to that specialization.",
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "#/$defs/CdifPhysicalMapping"
+                    },
+                    {
+                      "if": {
+                        "required": [
+                          "@type"
+                        ],
+                        "properties": {
+                          "@type": {
+                            "contains": {
+                              "const": "cdif:TextMapping"
+                            }
+                          }
+                        }
+                      },
+                      "then": {
+                        "title": "Text Mapping Type",
+                        "description": "Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with text-format properties (column width and number formatting). DDI-CDI TextMapping.",
+                        "allOf": [
+                          {
+                            "$ref": "#/$defs/CdifPhysicalMapping"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "@type": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "contains": {
+                                  "const": "cdif:TextMapping"
+                                },
+                                "minItems": 1,
+                                "description": "A cdifTextMapping instance must be typed cdif:TextMapping (not the base cdif:PhysicalMapping). It composes cdifPhysicalMapping via allOf for its properties; the base @type accepts the physical-mapping family."
+                              },
+                              "cdif:length": {
+                                "type": "integer",
+                                "description": "The column width if the tabular text is fixed width (TextMapping.length)."
+                              },
+                              "cdif:defaultDecimalSeparator": {
+                                "type": "string",
+                                "description": "Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator)."
+                              },
+                              "cdif:defaultDigitGroupSeparator": {
+                                "type": "string",
+                                "description": "Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator)."
+                              },
+                              "cdif:displayLabel": {
+                                "type": "array",
+                                "items": {
+                                  "anyOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "$ref": "#/$defs/LanguageTaggedValue"
+                                    }
+                                  ]
+                                },
+                                "description": "Human-readable label(s) for display, each a plain string or a language-tagged value ({\"@value\", \"@language\"}). CDIF simplification of DDI-CDI TextMapping.displayLabel, whose model type is LabelForDisplay. Per the cdi/cdif namespace policy a structured-string type simplified in this way is in the cdif namespace."
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "if": {
+                        "required": [
+                          "@type"
+                        ],
+                        "properties": {
+                          "@type": {
+                            "contains": {
+                              "const": "cdif:LocatorMapping"
+                            }
+                          }
+                        }
+                      },
+                      "then": {
+                        "title": "Locator Mapping Type",
+                        "description": "Locates a variable's value(s) within a structured (hierarchical) dataset such as XML or JSON, via a locator expression (e.g., XPath or JSONPath). DDI-CDI LocatorMapping. Used in place of column-index/text mappings for cdi:StructuredDataSet distributions.",
+                        "allOf": [
+                          {
+                            "$ref": "#/$defs/CdifPhysicalMapping"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "@type": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "contains": {
+                                  "const": "cdif:LocatorMapping"
+                                },
+                                "minItems": 1,
+                                "description": "A cdifLocatorMapping instance must be typed cdif:LocatorMapping (not cdif:PhysicalMapping)."
+                              },
+                              "cdif:locator": {
+                                "type": "string",
+                                "description": "Expression locating the variable's value(s) in the structured document (XPath, JSONPath, pointer, etc.). LocatorMapping.locator."
+                              }
+                            },
+                            "required": [
+                              "cdif:locator"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "schema:additionalProperty": {
+                "description": "Soft-typed extension properties. The row and column counts live here rather than as bare properties, so that each carries a schema:propertyID identifying the concept it quantifies - DDI Discovery caseQuantity for the row count and variableQuantity for the column count.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "title": "additionalProperty PropertyValue",
+                  "description": "PropertyValue values required to define a soft-typed property with a value. ",
+                  "properties": {
+                    "@type": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "contains": {
+                        "const": "schema:PropertyValue"
+                      },
+                      "minItems": 1
+                    },
+                    "schema:propertyID": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/CdifConceptOrTermOrString"
+                      },
+                      "minItems": 1,
+                      "description": "identifier or name for the property concept quantified by the values in this variable slot. Multiple values can specify the property at different levels of granularity."
+                    },
+                    "schema:name": {
+                      "type": "string"
+                    },
+                    "schema:value": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "type": "object"
+                        }
+                      ]
+                    },
+                    "schema:unitCode": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "$ref": "#/$defs/DefinedTerm"
+                        }
+                      ]
+                    },
+                    "schema:unitText": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "@type",
+                    "schema:name",
+                    "schema:value"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "@type",
+              "cdif:hasPhysicalMapping"
+            ]
           }
         }
       ]
