@@ -38,6 +38,23 @@ A `WebAPI` distribution needs `schema:serviceType`, `schema:termsOfService` and 
 `schema:potentialAction` with a name and a target. A member dataset needs no catalog record and no
 `schema:dateModified`; SHACL recommends a description, creator and keywords for it.
 
+### hasPart and schema:Collection are equivalent, at every node
+
+A distribution (or a part's own download) that carries `schema:hasPart` **must** be typed
+`schema:Collection`, and one typed `schema:Collection` **must** carry `schema:hasPart`. Both
+halves, at both nodes.
+
+Only one half was stated at each node before, and they were **opposite halves of the same
+biconditional**: the dataset root said `hasPart` implies `schema:Collection`, while a
+distribution said `schema:Collection` implies `hasPart`. So a distribution could list member
+files and omit the marker — and that gap had a measured cost, because this profile is applied
+through `if a distribution is typed schema:Collection`. The ASK in `conformance.json` fires on
+`schema:hasPart`, so records in that shape *declared* conformance to a profile the gate never
+applied. All 7,888 records of the ADA archive sat there, and so did this repo's own
+`exampleCDIFcomplete` — a zip package with five member files and no marker. `tests/type-fail.json`
+pins the `@type` requirement; the marker requirement is exercised by the examples, since the
+negative-case harness rightly refuses an `@type`-path error as evidence of anything.
+
 ### An empty parts list is not a parts list
 
 `schema:hasPart` must hold at least one part, in both positions. That is a

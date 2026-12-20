@@ -132,6 +132,28 @@ properties:
         then:
           required:
             - 'schema:hasPart'
+      # And the converse, which this module stated at the dataset root from the start and
+      # here not at all -- so each node carried one half of the SAME biconditional, and the
+      # two halves were OPPOSITE. A distribution could therefore hold schema:hasPart while
+      # omitting the schema:Collection marker, and that gap had a measured cost: this
+      # profile is applied through `if a distribution is typed schema:Collection`, so the
+      # ASK in conformance.json (which fires on schema:hasPart) declared the profile for
+      # records the gate never validated. All 7,888 records of the ADA archive sat in
+      # exactly that state, declaring conformance to this profile while nothing checked it,
+      # and so did this repo's own exampleCDIFcomplete -- a zip package with five member
+      # files and no marker. Stating both halves at both nodes makes hasPart and
+      # schema:Collection equivalent, which is what the prose always said.
+      - if:
+          required:
+            - 'schema:hasPart'
+        then:
+          required:
+            - '@type'
+          properties:
+            '@type':
+              type: array
+              contains:
+                const: 'schema:Collection'
 # A record using this profile must carry a catalog record (schema:subjectOf) that
 # declares the profile's conformance URI.
 required:
@@ -175,6 +197,15 @@ $defs:
       then:
         required:
         - 'schema:hasPart'
+    - if:
+        required: ['schema:hasPart']
+      then:
+        required: ['@type']
+        properties:
+          '@type':
+            type: array
+            contains:
+              const: 'schema:Collection'
   WebAPI:
     $ref: ../../../schemaorgProperties/webAPI/schema.yaml
   memberCount:
