@@ -23,8 +23,8 @@ pip install -r requirements.txt          # jsonschema, PyYAML (+ optional pyshac
 **Regeneration — run both, always, in the same commit as the source edit:**
 
 ```bash
-python tools/resolve_schema.py --all      # -> resolvedSchema.json (85 blocks, ~5 s)
-python tools/regenerate_schema_json.py    # -> *Schema.json (85 blocks, <1 s)
+python tools/resolve_schema.py --all      # -> resolvedSchema.json (86 blocks, ~5 s)
+python tools/regenerate_schema_json.py    # -> *Schema.json (86 blocks, <1 s)
 ```
 
 Locally, `--all` is the honest thing to run before a commit. To regenerate only what your
@@ -111,8 +111,8 @@ a block the change set cannot reach was never regenerated on that run. The savin
 hugely with position in the graph, so a hub edit
 buys almost nothing. `regenerate_schema_json.py` stays full everywhere: it runs in under a second.
 
-**Building block trees** under `_sources/`, 85 blocks: `schemaorgProperties/` (19),
-`cdifDataType/` (21), `odrlProperties/` (8), `niaidProperties/` (6), `provProperties/` (3),
+**Building block trees** under `_sources/`, 86 blocks: `schemaorgProperties/` (19),
+`cdifDataType/` (22), `odrlProperties/` (8), `niaidProperties/` (6), `provProperties/` (3),
 `skosProperties/` (3), `xasProperties/` (6), `bioschemasProperties/` (2), `qualityProperties/` (2),
 `profiles/` (15). The
 canonical DDI-CDI transcriptions are in `archive/ddiProperties/` -- reference-only,
@@ -242,7 +242,7 @@ their refs are resolved over the network at their build time, not ours.
 - **The JSON Schema gate is clean: `validate_examples.py` reports 0 failed, 0 errors.**
   A failure means you broke something. **Watch all three numbers.** An unreadable or unparseable
   file is an *error*, not a *failure*, so it slips past "0 failed" entirely. The total tracks the
-  corpus (168 examples), so treat the gate as "0 failed, 0 errors" rather than a fixed number.
+  corpus (170 examples), so treat the gate as "0 failed, 0 errors" rather than a fixed number.
 - **An `example*.json` must be referenced from its block's `examples.yaml`**, as
   `snippets: [{language: json, ref: <file>}]` — that is what the OGC postprocessor publishes and
   validates. An unreferenced file still passes locally, because the local tools also glob
@@ -304,7 +304,7 @@ their refs are resolved over the network at their build time, not ours.
 
 - **A negative test that fails for the wrong reason asserts nothing.** The OGC layout puts
   `tests/*-fail.json` beside each block, meaning "this must NOT validate". `tools/test_fail_cases.py`
-  checks *why* each one fails, not just that it does: every case (254 of 254) fails on the
+  checks *why* each one fails, not just that it does: every case (257 of 257) fails on the
   constraint its filename names, and none is a byte-identical copy of a case in another block.
   **That must stay so** — `--strict` is a hard gate in `check-examples.yml`. Five blocks have no
   `tests/`, and none can have one: `cdifConceptOrTerm`, `cdifConceptOrTermOrString`,

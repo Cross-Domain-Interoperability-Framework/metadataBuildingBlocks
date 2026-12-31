@@ -1,0 +1,111 @@
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <http://schema.org/> .
+@prefix skos:   <http://www.w3.org/2004/02/skos/core#> .
+@prefix cdi:    <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
+@prefix cdif:   <https://w3id.org/cdif/> .
+@prefix cdifd:  <https://cdif.org/validation/0.1/shacl#> .
+
+# ------------------------------------------------------------
+# cdi:VariableRelationship — a directed, typed relation from one
+# variable to another: "source <semantics> target".
+#
+# Two node shapes, the Warning first. tools/audit_shacl_coverage.py reads one
+# severity per node shape and keeps the LAST one it meets for a path, so a
+# Warning beside the Violations, or after them, makes it report every required
+# property as "Warning in SHACL".
+#
+# Presence, value form and kind are separate property shapes, each with its
+# own message, so that a malformed value is not reported as a missing property.
+# ------------------------------------------------------------
+
+# -- VALUE FORM OF THE RELATION TYPE (Warning) --
+
+cdifd:cdifVariableRelationshipSemanticsValueShape
+	a sh:NodeShape ;
+	sh:targetClass cdi:VariableRelationship ;
+	sh:property [
+		sh:path cdif:semantics ;
+		sh:or (
+			[ sh:nodeKind sh:IRI ]
+			[ sh:datatype xsd:string ; sh:minLength 1 ]
+			[ sh:class skos:Concept ]
+			[ sh:class schema:DefinedTerm ]
+		) ;
+		sh:severity sh:Warning ;
+		sh:message "cdif:semantics must be an IRI, a non-empty string, a skos:Concept, or a schema:DefinedTerm." ;
+	] ;
+	.
+
+# -- REQUIRED, AND WHAT EACH END MAY BE (Violation): what the JSON Schema requires --
+#
+# The kind check accepts the five DDI-CDI variable classes -- ConceptualVariable and
+# its subclasses -- or a node that states no type, which is a reference to a variable
+# this graph does not describe. sh:class does not follow subclasses without inference,
+# so each class is named.
+
+cdifd:cdifVariableRelationshipShape
+	a sh:NodeShape ;
+	sh:targetClass cdi:VariableRelationship ;
+	sh:property [
+		sh:path cdif:hasSourceVariable ;
+		sh:minCount 1 ;
+		sh:maxCount 1 ;
+		sh:severity sh:Violation ;
+		sh:message "A cdi:VariableRelationship must name exactly one source variable via cdif:hasSourceVariable." ;
+	] ;
+	sh:property [
+		sh:path cdif:hasSourceVariable ;
+		sh:nodeKind sh:BlankNodeOrIRI ;
+		sh:severity sh:Violation ;
+		sh:message "cdif:hasSourceVariable must be a node or an IRI reference, not a literal." ;
+	] ;
+	sh:property [
+		sh:path cdif:hasSourceVariable ;
+		sh:or (
+			[ sh:class cdi:ConceptualVariable ]
+			[ sh:class cdi:RepresentedVariable ]
+			[ sh:class cdi:InstanceVariable ]
+			[ sh:class cdi:DescriptorVariable ]
+			[ sh:class cdi:ReferenceVariable ]
+			[ sh:not [ sh:property [ sh:path rdf:type ; sh:minCount 1 ] ] ]
+		) ;
+		sh:severity sh:Violation ;
+		sh:message "cdif:hasSourceVariable must point at a variable (cdi:ConceptualVariable, cdi:RepresentedVariable, cdi:InstanceVariable, cdi:DescriptorVariable or cdi:ReferenceVariable), or at a node this graph does not describe." ;
+	] ;
+	sh:property [
+		sh:path cdif:hasTargetVariable ;
+		sh:minCount 1 ;
+		sh:maxCount 1 ;
+		sh:severity sh:Violation ;
+		sh:message "A cdi:VariableRelationship must name exactly one target variable via cdif:hasTargetVariable." ;
+	] ;
+	sh:property [
+		sh:path cdif:hasTargetVariable ;
+		sh:nodeKind sh:BlankNodeOrIRI ;
+		sh:severity sh:Violation ;
+		sh:message "cdif:hasTargetVariable must be a node or an IRI reference, not a literal." ;
+	] ;
+	sh:property [
+		sh:path cdif:hasTargetVariable ;
+		sh:or (
+			[ sh:class cdi:ConceptualVariable ]
+			[ sh:class cdi:RepresentedVariable ]
+			[ sh:class cdi:InstanceVariable ]
+			[ sh:class cdi:DescriptorVariable ]
+			[ sh:class cdi:ReferenceVariable ]
+			[ sh:not [ sh:property [ sh:path rdf:type ; sh:minCount 1 ] ] ]
+		) ;
+		sh:severity sh:Violation ;
+		sh:message "cdif:hasTargetVariable must point at a variable (cdi:ConceptualVariable, cdi:RepresentedVariable, cdi:InstanceVariable, cdi:DescriptorVariable or cdi:ReferenceVariable), or at a node this graph does not describe." ;
+	] ;
+	sh:property [
+		sh:path cdif:semantics ;
+		sh:minCount 1 ;
+		sh:maxCount 1 ;
+		sh:severity sh:Violation ;
+		sh:message "A cdi:VariableRelationship must state exactly one relation type via cdif:semantics." ;
+	] ;
+	.

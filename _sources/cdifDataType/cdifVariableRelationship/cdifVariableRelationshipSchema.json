@@ -1,0 +1,68 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "DDI-CDI Variable Relationship",
+    "type": "object",
+    "description": "Relationship between any variables in the variable cascade (conceptual, represented, instance), based on an ordered relation. The relationship is directed: it reads \"source <semantics> target\", so a correction factor that is applied to a measured ratio is the source, the ratio is the target, and cdif:semantics names the relation (\"corrects\"). Use it to state, in a variable registry or in a data description, that one variable corrects, qualifies, is the uncertainty of, or is derived from another. A relationship has one source and one target; a relation among several variables is stated as several relationships.",
+    "properties": {
+        "@type": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "contains": {
+                "const": "cdi:VariableRelationship"
+            },
+            "minItems": 1
+        },
+        "@id": {
+            "type": "string",
+            "description": "Identifier for this VariableRelationship node"
+        },
+        "schema:identifier": {
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "$ref": "../../schemaorgProperties/identifier/identifierSchema.json"
+                }
+            ],
+            "description": "Identifier for objects requiring short- or long-lasting referencing and management."
+        },
+        "cdif:semantics": {
+            "description": "Specifies the semantics of the relationship in reference to a vocabulary, ontology, etc. (VariableRelationship.semantics). This is the TYPE of the relation, read from source to target. One value: a relationship of two kinds is two relationships.",
+            "$ref": "../cdifConceptOrTermOrString/cdifConceptOrTermOrStringSchema.json"
+        },
+        "cdif:hasSourceVariable": {
+            "description": "The variable the relation starts from (VariableRelationship hasSource ConceptualVariable). Inline, or by @id reference to a variable defined elsewhere. One variable, given as a single object and not as an array.",
+            "$ref": "#/$defs/Variable"
+        },
+        "cdif:hasTargetVariable": {
+            "description": "The variable the relation points at (VariableRelationship hasTarget ConceptualVariable). Inline, or by @id reference to a variable defined elsewhere. One variable, given as a single object and not as an array.",
+            "$ref": "#/$defs/Variable"
+        }
+    },
+    "required": [
+        "@type",
+        "cdif:semantics",
+        "cdif:hasSourceVariable",
+        "cdif:hasTargetVariable"
+    ],
+    "$defs": {
+        "Variable": {
+            "description": "A variable at any level of the cascade. CDIF has no ConceptualVariable building block, so the represented variable is the most abstract form that can be given inline.",
+            "anyOf": [
+                {
+                    "$ref": "../cdifRepresentedVariable/cdifRepresentedVariableSchema.json"
+                },
+                {
+                    "$ref": "../cdifInstanceVariable/cdifInstanceVariableSchema.json"
+                },
+                {
+                    "description": "object reference via URI or URI fragment to a variable defined elsewhere",
+                    "$ref": "../objectReference/objectReferenceSchema.json"
+                }
+            ]
+        }
+    }
+}
