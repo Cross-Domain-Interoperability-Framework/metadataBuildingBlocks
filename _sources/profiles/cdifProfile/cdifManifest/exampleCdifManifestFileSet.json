@@ -1,0 +1,69 @@
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "schema": "http://schema.org/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "cr": "http://mlcommons.org/croissant/",
+    "ex": "https://example.org/"
+  },
+  "@type": ["schema:Dataset", "schema:Collection"],
+  "@id": "ex:dataset/xct-73002",
+  "schema:name": "X-ray computed tomography of sample 73002,2018A",
+  "schema:numberOfItems": 3,
+  "schema:subjectOf": {
+    "@id": "ex:metadata/xct-73002",
+    "@type": ["schema:Dataset"],
+    "schema:additionalType": [{"@id": "dcat:CatalogRecord"}],
+    "schema:about": {"@id": "ex:dataset/xct-73002"},
+    "dcterms:conformsTo": [
+      { "@id": "https://w3id.org/cdif/manifest/2.0" }
+    ]
+  },
+  "schema:distribution": [
+    {
+      "@type": ["schema:DataDownload", "schema:Collection"],
+      "schema:name": "Reconstructed volume bundle",
+      "schema:contentUrl": "https://example.org/data/xct-73002.zip",
+      "schema:encodingFormat": ["application/zip"],
+      "schema:numberOfItems": 3,
+      "schema:hasPart": [
+        {
+          "@id": "#contents",
+          "@type": ["schema:MediaObject"],
+          "schema:name": "73002,2018A_contents.docx",
+          "schema:description": "Package contents listing.",
+          "schema:encodingFormat": ["application/vnd.openxmlformats-officedocument.wordprocessingml.document"],
+          "schema:about": [{"@id": "#slices"}]
+        },
+        {
+          "@id": "#preview",
+          "@type": ["schema:MediaObject"],
+          "schema:name": "73002,2018A_TIFF Video.m4v",
+          "schema:description": "Fly-through rendering of the reconstructed volume.",
+          "schema:encodingFormat": ["video/x-m4v"]
+        },
+        {
+          "@id": "#tiff-archive",
+          "@type": ["schema:MediaObject", "schema:Collection"],
+          "schema:name": "16-bit TIFF.zip",
+          "schema:description": "Nested archive holding the reconstructed slices. Named here exactly as the enclosing archive carries it, spaces included.",
+          "schema:encodingFormat": ["application/zip"],
+          "schema:contentSize": "4169299968",
+          "schema:numberOfItems": 1517,
+          "schema:hasPart": [
+            {
+              "@id": "#slices",
+              "@type": ["schema:MediaObject", "schema:Collection"],
+              "schema:name": "reconstructed slices",
+              "schema:description": "The 1517 reconstructed slices, as a set selected by pattern rather than enumerated one file at a time.",
+              "cr:includes": ["73002,2018A_*.tif"],
+              "cr:excludes": ["73002,2018A_*_preview.tif"],
+              "schema:encodingFormat": ["image/tiff"],
+              "schema:numberOfItems": 1517
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
