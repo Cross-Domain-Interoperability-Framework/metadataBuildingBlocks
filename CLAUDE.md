@@ -304,7 +304,7 @@ their refs are resolved over the network at their build time, not ours.
 
 - **A negative test that fails for the wrong reason asserts nothing.** The OGC layout puts
   `tests/*-fail.json` beside each block, meaning "this must NOT validate". `tools/test_fail_cases.py`
-  checks *why* each one fails, not just that it does: every case (254 of 254) fails on the
+  checks *why* each one fails, not just that it does: every case (257 of 257) fails on the
   constraint its filename names, and none is a byte-identical copy of a case in another block.
   **That must stay so** — `--strict` is a hard gate in `check-examples.yml`. Five blocks have no
   `tests/`, and none can have one: `cdifConceptOrTerm`, `cdifConceptOrTermOrString`,
