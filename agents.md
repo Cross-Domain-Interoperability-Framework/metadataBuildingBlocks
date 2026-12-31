@@ -52,6 +52,7 @@ metadataBuildingBlocks/
 │   │   ├── cdifRepresentedVariable/ # CDIF RepresentedVariable — conceptual variable definition referenced by Data Structure components
 │   │   ├── cdifDataStructureComponent/  # CDIF DataStructureComponent — component subclasses (Identifier / Measure / Attribute / Dimension / VariableValue / VariableDescriptor)
 │   │   ├── cdifDescriptorVariable/  # CDIF DescriptorVariable + DescriptorValueDomain — long-format pattern
+│   │   ├── cdifVariableRelationship/  # cdi:VariableRelationship — a directed, typed relation from one variable to another
 │   │   ├── cdifConceptOrTerm/       # Shared union for a controlled-vocabulary value: @id reference, schema:DefinedTerm or inline skos:Concept
 │   │   ├── cdifConceptOrTermOrString/  # The same union plus a plain string
 │   │   └── objectReference/         # Canonical sealed {@id} node reference
@@ -802,7 +803,7 @@ $defs:
 ### Negative tests (`tests/*-fail.json`)
 
 A negative case is a record that must **not** validate: a valid example of the block with one
-deliberate defect. 254 cases across 80 of 85 blocks.
+deliberate defect. 257 cases across 81 of 86 blocks.
 
 **They are not referenced from `examples.yaml`, by design.** The OGC postprocessor discovers any
 file in a block's `tests/` directory and treats one whose name ends `-fail` as required to fail
@@ -944,7 +945,7 @@ paths off the filesystem, so a `bblocks://` ref does not resolve here at all.
 
 One thing the collection is right about that this repo has not done: **CDIF mints `cdif:` terms and
 defines none of them.** `cdif:PrimaryKey`, `cdif:hasPrimaryKey`, `cdif:TextMapping` and the rest bind to
-`https://w3id.org/cdif/` in every context and are published in schemas, but the register holds 85
+`https://w3id.org/cdif/` in every context and are published in schemas, but the register holds 86
 `itemClass: schema` blocks and no `model` block, and no `ontology.ttl`. `https://w3id.org/cdif/`
 returns 200 while the term IRIs under it return **404**. `bblocks-schema-ontology` describes the
 retrofit workflow for exactly this; it is a real gap, not yet scheduled work, and it interacts with
@@ -1064,7 +1065,7 @@ python tools/resolve_schema.py --all
 
 **Writing in place is the default.** Printing (`--stdout`) reports the `$defs` and byte count while leaving `resolvedSchema.json` as it was — a source edit then reaches the `schema.yaml` and nothing that validates against it.
 
-**`--all` covers every BB with external `$ref`s *or* an existing `resolvedSchema.json`** — all 85 here. It reports how many files it changed — `Resolved 85 schemas: 0 updated` — because a count of files processed reads the same whether it rewrote everything or nothing.
+**`--all` covers every BB with external `$ref`s *or* an existing `resolvedSchema.json`** — all 86 here. It reports how many files it changed — `Resolved 86 schemas: 0 updated` — because a count of files processed reads the same whether it rewrote everything or nothing.
 
 **Type libraries keep all their `$defs`.** A block flagged `isTypeLibrary: true` in `bblock.json` publishes definitions for *other* blocks to `$ref`, so nothing local references them: the merge never collects them and `inline_low_use_defs` drops anything used ≤2 times (a def used zero times is inlined into nothing and popped). Both steps are skipped for type libraries.
 
@@ -1109,7 +1110,7 @@ feeds is what gets committed.
 **Why it exists: `cdif:` terms do not resolve.** `https://w3id.org/cdif/`
 returns 200 only because it redirects to the *book* (human HTML, not a namespace document), while
 the term IRIs under it return **404**. The register
-holds 85 `itemClass: schema` blocks, no `model` block, no `ontology.ttl`. So the terms are
+holds 86 `itemClass: schema` blocks, no `model` block, no `ontology.ttl`. So the terms are
 minted, bound in every `@context`, published in schemas — and defined nowhere.
 
 **107 live terms: 8 classes, 99 properties.** A grep finds more; the extras are prose in comments
@@ -1361,7 +1362,7 @@ python tools/validate_examples.py --filter spatialExtent
 **Read the error count, not just the failure count.** The summary is
 `N passed, N failed, N errors` — a file that cannot be read or parsed is an **error**, not a
 **failure**, and is therefore invisible to the "anything but 0 failed is yours" convention.
-Expected output is `168 passed, 0 failed, 0 errors`.
+Expected output is `170 passed, 0 failed, 0 errors`.
 
 **Requirements:** `pyyaml`, `jsonschema`; `pyshacl` for the SHACL pass (skipped with a note when absent)
 
@@ -1411,7 +1412,7 @@ an error whose path ends `@type`, a message that prints the whole instance (an `
 contains every token in the document), and "is not of type 'array'". A match in the error
 **path** is the strong evidence. It is the CI gate in `check-examples.yml`, which also fails on
 a `SKIP` (a case with no `resolvedSchema.json`, or not JSON), since a skipped case would
-otherwise pass. Expected: **254 of 254 `ok`, 0 byte-identical.**
+otherwise pass. Expected: **257 of 257 `ok`, 0 byte-identical.**
 
 ## cross_check_fail_cases.py
 
